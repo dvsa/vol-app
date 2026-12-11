@@ -52,7 +52,8 @@
             "spec": {
               "name": "emailAddress",
               "attributes": {
-                "class": "long"
+                "class": "long",
+                "autocomplete": "email"
               },
               "options": {
                 "label": "email-address",
@@ -86,7 +87,7 @@
               "options": {
                 "label": "translate-to-welsh",
                 "label_attributes": {
-                  "class": "form-control form-control--checkbox form-control--confirm"
+                  "class": "govuk-label govuk-checkboxes__label"
                 },
                 "checked_value": "Y",
                 "unchecked_value": "N"
@@ -148,8 +149,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],

@@ -54,6 +54,7 @@
                 "required": false
               },
               "options": {
+                "input_type": "Common\\InputFilter\\DateTimeParts",
                 "label": "licence-status.curtailment.from",
                 "create_empty_option": true,
                 "max_year_delta": "+10",
@@ -68,6 +69,7 @@
               "name": "curtailTo",
               "type": "DateTimeSelect",
               "options": {
+                "input_type": "Common\\InputFilter\\DateTimeParts",
                 "label": "licence-status.curtailment.to",
                 "create_empty_option": true,
                 "max_year_delta": "+10",
@@ -187,8 +189,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],
@@ -207,6 +211,7 @@
     "licence-decision": {
       "curtailFrom": {
         "name": "curtailFrom",
+        "type": "Common\\InputFilter\\DateTimeParts",
         "filters": [
           {
             "name": "DateTimeSelectNullifier"
@@ -230,6 +235,7 @@
       },
       "curtailTo": {
         "name": "curtailTo",
+        "type": "Common\\InputFilter\\DateTimeParts",
         "filters": [
           {
             "name": "DateTimeSelectNullifier"

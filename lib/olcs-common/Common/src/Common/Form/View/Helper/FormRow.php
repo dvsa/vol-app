@@ -4,9 +4,12 @@ namespace Common\Form\View\Helper;
 
 use Common\Form\Elements\InputFilters\ActionButton;
 use Common\Form\Elements\InputFilters\ActionLink;
+use Laminas\Form\Element\Checkbox;
+use Laminas\Form\Element\MultiCheckbox;
 use Common\Form\Elements\InputFilters\NoRender;
 use Common\Form\Elements\InputFilters\SingleCheckbox;
 use Common\Form\Elements\Types\Table;
+use Common\Util\AriaDescribedBy;
 use Laminas\Form\Element\Button;
 use Laminas\Form\Element\DateSelect;
 use Laminas\Form\Element\Hidden;
@@ -37,7 +40,7 @@ class FormRow extends \Laminas\Form\View\Helper\FormRow
 
     protected $fieldsetLabelWrapper = '<legend>%s</legend>';
 
-    protected $fieldsetHintFormat = '<p class="hint">%s</p>';
+    protected $fieldsetHintFormat = '<p id="%s" class="hint govuk-hint">%s</p>';
 
     public function __construct()
     {
@@ -116,6 +119,13 @@ class FormRow extends \Laminas\Form\View\Helper\FormRow
                 if (!$renderAsFieldset) {
                     if ($element instanceof AttachFilesButton) {
                         $markup = sprintf(self::$formatNoDivClass, $class, $markup);
+                    } elseif ($element->getOption('render-id')) {
+                        $markup = sprintf(
+                            '<div class="field %s" id="%s">%s</div>',
+                            $class,
+                            $this->getEscapeHtmlAttrHelper()($element->getAttribute('id')),
+                            $markup
+                        );
                     } else {
                         $markup = sprintf(self::$format, $class, $markup);
                     }
@@ -145,14 +155,30 @@ class FormRow extends \Laminas\Form\View\Helper\FormRow
         $hintText = $element->getOption('hint');
         $legend = '';
         $label = $element->getLabel();
+        $configuredFieldsetAttributes = $element->getOption('fieldset-attributes');
+        $describedBy = $element->getAttribute('aria-describedby')
+            ?: ($configuredFieldsetAttributes['aria-describedby'] ?? '');
 
         if (isset($hintText) && '' !== $hintText) {
-            $hint = sprintf($this->fieldsetHintFormat, $this->getView()->translate($hintText));
+            $hintId = ($element->getAttribute('id') ?: $element->getName()) . '-hint';
+            $hint = sprintf($this->fieldsetHintFormat, $hintId, $this->getView()->translate($hintText));
+            $describedBy = $describedBy ?: $hintId;
         } else {
             $hint = '';
         }
 
+        if ($element->getMessages() !== []) {
+            $elementErrorsHelper = $this->getView()->plugin('form_element_errors');
+            assert($elementErrorsHelper instanceof FormElementErrors, 'Expected instance of ' . FormElementErrors::class);
+            $describedBy = AriaDescribedBy::merge($describedBy, $elementErrorsHelper->getErrorId($element));
+        }
+
+        $fieldsetAttributes = $describedBy
+            ? ' ' . $this->createAttributesString(['aria-describedby' => $describedBy])
+            : '';
+
         $element->setOption('hint', '');
+        $element->setOption('validation-label', $label);
         $element->setLabel('');
 
         if ($element->getOption('hint-position') === 'end') {
@@ -160,6 +186,8 @@ class FormRow extends \Laminas\Form\View\Helper\FormRow
         } else {
             $markup = $hint . $this->renderRow($element);
         }
+
+        $element->setLabel($label);
 
         if ($label !== null && $label !== '' && $label !== '0') {
             $translator = $this->getTranslator();
@@ -198,12 +226,16 @@ class FormRow extends \Laminas\Form\View\Helper\FormRow
             $markup,
             $legend,
             '',
-            isset($fieldsetClass) ? ' class="' . $fieldsetClass . '"' : ''
+            (isset($fieldsetClass) ? ' class="' . $fieldsetClass . '"' : '') . $fieldsetAttributes
         );
     }
 
     protected function renderRow(ElementInterface $element): string
     {
+        if ($element instanceof Checkbox && !($element instanceof MultiCheckbox)) {
+            return $this->getElementHelper()->render($element);
+        }
+
         $labelHelper         = $this->getLabelHelper();
         $elementHelper       = $this->getElementHelper();
 
@@ -241,6 +273,10 @@ class FormRow extends \Laminas\Form\View\Helper\FormRow
         $elementString = $elementHelper->render($element);
 
         if (isset($label) && '' !== $label) {
+            if ($element->getOption('label-as-heading') === true) {
+                return sprintf('<h2 class="legend">%s</h2>%s', $this->getEscapeHtmlHelper()($label), $elementString);
+            }
+
             // @NOTE commented this out, we need to be able to add HTML to a label, can't see that commenting this out
             // will affect anything
             //$label = $escapeHtmlHelper($label);
@@ -256,6 +292,14 @@ class FormRow extends \Laminas\Form\View\Helper\FormRow
 
             if ($type === 'multi_checkbox' || $type === 'radio') {
                 $fieldsetAttributes = $element->getOption('fieldset-attributes');
+                $describedBy = AriaDescribedBy::merge(
+                    $fieldsetAttributes['aria-describedby'] ?? null,
+                    $element->getAttribute('aria-describedby')
+                );
+                if ($describedBy !== '') {
+                    $fieldsetAttributes['aria-describedby'] = $describedBy;
+                }
+
                 $dataGroup = $element->getOption('fieldset-data-group');
 
                 if (!is_null($dataGroup)) {

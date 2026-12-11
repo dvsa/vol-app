@@ -29,9 +29,7 @@
       "validators": [
         {
           "name": "Digits",
-          "options": {
-            "break_chain_on_failure": true
-          }
+          "break_chain_on_failure": true
         },
         {
           "name": "Between",

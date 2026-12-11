@@ -61,7 +61,11 @@ final class CheckboxTest extends MockeryTestCase
         $response = $this->sut->render($data, $column);
 
         $this->assertEquals(
-            '<input type="checkbox" name="table[id][]" value="7" disabled="disabled" id="table[id][7]" />',
+            '<div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">'
+            . '<div class="govuk-checkboxes__item"><input type="checkbox" name="table[id][]" value="7" '
+            . 'class="govuk-checkboxes__input" disabled="disabled" id="table[id][7]" />'
+            . '<label class="govuk-label govuk-checkboxes__label" for="table&#x5B;id&#x5D;&#x5B;7&#x5D;">'
+            . '<span class="govuk-visually-hidden">Select row</span></label></div></div>',
             $response
         );
     }
@@ -84,7 +88,11 @@ final class CheckboxTest extends MockeryTestCase
         $response = $this->sut->render($data, $column);
 
         $this->assertEquals(
-            '<input type="checkbox" name="table[id][]" value="7" id="table[id][7]" />',
+            '<div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">'
+            . '<div class="govuk-checkboxes__item"><input type="checkbox" name="table[id][]" value="7" '
+            . 'class="govuk-checkboxes__input" id="table[id][7]" />'
+            . '<label class="govuk-label govuk-checkboxes__label" for="table&#x5B;id&#x5D;&#x5B;7&#x5D;">'
+            . '<span class="govuk-visually-hidden">Select row</span></label></div></div>',
             $response
         );
     }
@@ -112,8 +120,44 @@ final class CheckboxTest extends MockeryTestCase
         $response = $this->sut->render($data, $column);
 
         $this->assertEquals(
-            '<input type="checkbox" name="table[id][]" value="7" data-action="foo" id="table[id][7]" />',
+            '<div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">'
+            . '<div class="govuk-checkboxes__item"><input type="checkbox" name="table[id][]" value="7" '
+            . 'class="govuk-checkboxes__input" data-action="foo" id="table[id][7]" />'
+            . '<label class="govuk-label govuk-checkboxes__label" for="table&#x5B;id&#x5D;&#x5B;7&#x5D;">'
+            . '<span class="govuk-visually-hidden">Select row</span></label></div></div>',
             $response
         );
+    }
+
+    public function testRenderWithRowSpecificLabel(): void
+    {
+        $this->table->shouldReceive('getFieldset')->andReturn(null);
+
+        $response = $this->sut->render(
+            ['id' => 7, 'printerName' => 'Office & <Warehouse>'],
+            ['label-callback' => static fn($row) => 'Select printer ' . $row['printerName']]
+        );
+
+        $this->assertStringContainsString('name="id[]" value="7"', $response);
+        $this->assertStringContainsString('id="[id][7]"', $response);
+        $this->assertStringContainsString('for="&#x5B;id&#x5D;&#x5B;7&#x5D;"', $response);
+        $this->assertStringContainsString(
+            '<span class="govuk-visually-hidden">Select printer Office &amp; &lt;Warehouse&gt;</span>',
+            $response
+        );
+    }
+
+    public function testLabelTargetsIdContainingSpecialCharacters(): void
+    {
+        $this->table->shouldReceive('getFieldset')->andReturn('table');
+
+        $response = $this->sut->render(['id' => 'A&B"'], []);
+        $document = new \DOMDocument();
+        $document->loadHTML($response);
+        $input = $document->getElementsByTagName('input')->item(0);
+        $label = $document->getElementsByTagName('label')->item(0);
+
+        self::assertSame('table[id][A&B"]', $input->getAttribute('id'));
+        self::assertSame($input->getAttribute('id'), $label->getAttribute('for'));
     }
 }

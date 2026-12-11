@@ -26,10 +26,11 @@ class NewTmUserDetails
     #[Form\Attributes(['id' => 'dob'])]
     #[Form\Options(['label' => 'tm-add-user-birthDate', 'short-label' => 'tm-add-user-birthDate', 'create_empty_option' => true, 'render_delimiters' => true])]
     #[Form\Type('Common\Form\Elements\Custom\DateSelect')]
+    #[Form\Input('Common\InputFilter\PersonDateOfBirth')]
     #[Form\Filter('DateSelectNullifier')]
     #[Form\Validator('\Common\Validator\Date')]
     #[Form\Validator('Date', options: ['format' => 'Y-m-d'])]
-    #[Form\Validator('DateNotInFuture')]
+    #[Form\Validator('\Dvsa\Olcs\Transfer\Validators\DateOfBirth', options: ['format' => 'Y-m-d'])]
     public $birthDate = null;
 
     #[Form\Attributes(['id' => 'hasEmail'])]
@@ -63,7 +64,7 @@ class NewTmUserDetails
     public $emailConfirm = null;
 
     #[Form\Attributes(['id' => 'translateToWelsh', 'placeholder' => ''])]
-    #[Form\Options(['label' => 'translate-to-welsh', 'label_attributes' => ['class' => 'form-control form-control--checkbox form-control--confirm'], 'checked_value' => 'Y', 'unchecked_value' => 'N'])]
+    #[Form\Options(['label' => 'translate-to-welsh', 'label_attributes' => ['class' => 'govuk-label govuk-checkboxes__label'], 'checked_value' => 'Y', 'unchecked_value' => 'N'])]
     #[Form\Type('Common\Form\Elements\Custom\OlcsCheckbox')]
     public $translateToWelsh = null;
 

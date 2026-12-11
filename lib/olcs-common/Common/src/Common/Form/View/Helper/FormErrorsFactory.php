@@ -6,7 +6,6 @@ namespace Common\Form\View\Helper;
 
 use Common\Form\Elements\Validators\Messages\FormElementMessageFormatter;
 use Psr\Container\ContainerInterface;
-use Laminas\I18n\Translator\TranslatorInterface;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 
 /**
@@ -24,7 +23,7 @@ class FormErrorsFactory implements FactoryInterface
     {
         return new FormErrors(
             $container->get(FormElementMessageFormatter::class),
-            $container->get(TranslatorInterface::class)
+            $container->get('translator')
         );
     }
 }

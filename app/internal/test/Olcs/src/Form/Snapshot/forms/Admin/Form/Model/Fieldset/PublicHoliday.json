@@ -21,7 +21,8 @@
             "isWales": "Wales",
             "isScotland": "Scotland",
             "isNi": "Northern Ireland"
-          }
+          },
+          "error-message": "checkbox.error.public-holiday-areas"
         }
       }
     },
@@ -60,6 +61,7 @@
     "holidayDate": {
       "name": "holidayDate",
       "required": true,
+      "type": "Common\\InputFilter\\DateParts",
       "filters": [
         {
           "name": "DateSelectNullifier"

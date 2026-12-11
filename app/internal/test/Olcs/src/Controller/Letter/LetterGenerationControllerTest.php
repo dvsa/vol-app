@@ -18,6 +18,7 @@ use Dvsa\Olcs\Transfer\Query\Letter\LetterIssue\GetList as LetterIssueList;
 use Dvsa\Olcs\Transfer\Query\Letter\LetterIssueType\GetList as LetterIssueTypeList;
 use Laminas\Http\Request;
 use Laminas\Navigation\Navigation;
+use Laminas\View\Helper\AbstractHelper;
 use Laminas\View\Model\ViewModel;
 use Laminas\View\Renderer\PhpRenderer;
 use Laminas\View\Resolver\TemplatePathStack;
@@ -34,8 +35,13 @@ final class LetterGenerationControllerTest extends MockeryTestCase
 {
     private function bareSut(): Sut
     {
+        $translationHelper = m::mock(TranslationHelperService::class);
+        $translationHelper->shouldReceive('translate')->andReturnUsing(
+            static fn(string $message): string => $message
+        );
+
         return m::mock(Sut::class, [
-            m::mock(TranslationHelperService::class),
+            $translationHelper,
             m::mock(FormHelperService::class),
             m::mock(FlashMessengerHelperService::class),
             m::mock(Navigation::class),
@@ -426,6 +432,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         $renderer->setResolver(new TemplatePathStack([
             'script_paths' => [__DIR__ . '/../../../../../module/Olcs/view'],
         ]));
+        $this->setTranslateHelper($renderer);
 
         $html = $renderer->render('pages/letter/create', [
             'templateId' => 5,
@@ -560,6 +567,7 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         $renderer->setResolver(new TemplatePathStack([
             'script_paths' => [__DIR__ . '/../../../../../module/Olcs/view'],
         ]));
+        $this->setTranslateHelper($renderer);
 
         $page = new \DOMDocument();
         $page->loadHTML($renderer->render('pages/letter/create', [
@@ -573,6 +581,66 @@ final class LetterGenerationControllerTest extends MockeryTestCase
         ]), LIBXML_NOERROR);
 
         return new \DOMXPath($page);
+    }
+
+    private function setTranslateHelper(PhpRenderer $renderer, array $translations = []): void
+    {
+        $renderer->getHelperPluginManager()->setService(
+            'translate',
+            new class ($translations) extends AbstractHelper {
+                public function __construct(private array $translations)
+                {
+                }
+
+                public function __invoke(string $message): string
+                {
+                    return $this->translations[$message] ?? $message;
+                }
+            }
+        );
+    }
+
+    public function testCreateLetterFormUsesTranslatedValidationContent(): void
+    {
+        $renderer = new PhpRenderer();
+        $renderer->setResolver(new TemplatePathStack([
+            'script_paths' => [__DIR__ . '/../../../../../module/Olcs/view'],
+        ]));
+        $this->setTranslateHelper($renderer, [
+            'Error' => 'Gwall',
+            'Please choose at least one issue or appendix' => 'Dewiswch o leiaf un mater neu atodiad',
+        ]);
+
+        $page = new \DOMDocument();
+        $page->loadHTML($renderer->render('pages/letter/create', [
+            'templateId' => 5,
+            'queryParams' => ['template' => 5],
+            'accordionData' => [],
+            'appendicesData' => [],
+            'letterChoicesData' => [
+                ['id' => 1, 'groupLabel' => 'Business type', 'inputType' => 'radio', 'label' => 'Goods'],
+            ],
+            'csrfToken' => 'abc123-token',
+        ]), LIBXML_NOERROR);
+
+        $xpath = new \DOMXPath($page);
+        $form = $xpath->query('//form[@id="letter-create-form"]')->item(0);
+        $this->assertSame(
+            'Dewiswch o leiaf un mater neu atodiad',
+            $form->getAttribute('data-no-selection-error')
+        );
+        $this->assertSame(
+            'Gwall: Select Business type',
+            trim(preg_replace(
+                '/\s+/',
+                ' ',
+                $xpath->query('//p[contains(@class, "letter-choice-group-error")]')->item(0)->textContent
+            ))
+        );
+        $this->assertSame(
+            'Gwall:',
+            trim($xpath->query('//div[@id="validation-error"]//span[@class="govuk-visually-hidden"]')->item(0)->textContent)
+        );
     }
 
     /**

@@ -386,10 +386,7 @@
             "spec": {
               "name": "searchPostcode",
               "options": {
-                "label": "Postcode search",
-                "label_attributes": {
-                  "class": "form-element__label"
-                }
+                "wrapperElement": "div"
               },
               "type": "Common\\Form\\Elements\\Types\\PostcodeSearch"
             }
@@ -472,8 +469,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],
@@ -522,6 +521,7 @@
       "birthDate": {
         "name": "birthDate",
         "required": false,
+        "type": "Common\\InputFilter\\PersonDateOfBirth",
         "validators": [
           {
             "name": "Date",
@@ -530,7 +530,10 @@
             }
           },
           {
-            "name": "\\Common\\Form\\Elements\\Validators\\DateNotInFuture"
+            "name": "\\Dvsa\\Olcs\\Transfer\\Validators\\DateOfBirth",
+            "options": {
+              "format": "Y-m-d"
+            }
           }
         ],
         "filters": [

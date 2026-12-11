@@ -129,7 +129,6 @@
                 "label": "dob",
                 "create_empty_option": false,
                 "render_delimiters": true,
-                "error-message": "person_birthDate-error",
                 "fieldset-attributes": {
                   "id": "dob_day"
                 }
@@ -215,8 +214,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],
@@ -297,6 +298,7 @@
       "birthDate": {
         "name": "birthDate",
         "required": true,
+        "type": "Common\\InputFilter\\PersonDateOfBirth",
         "filters": [
           {
             "name": "DateSelect",
@@ -322,7 +324,10 @@
             }
           },
           {
-            "name": "\\Common\\Form\\Elements\\Validators\\DateNotInFuture"
+            "name": "\\Dvsa\\Olcs\\Transfer\\Validators\\DateOfBirth",
+            "options": {
+              "format": "Y-m-d"
+            }
           }
         ]
       },

@@ -74,7 +74,7 @@ class MissingTranslationProcessor implements ListenerAggregateInterface
             return;
         }
 
-        if (preg_match_all('/\{([^}]+)}/', $message, $matches)) {
+        if (preg_match_all('/(?<!\{)\{([^{}]+)}(?!})/', $message, $matches)) {
             // handles text with translation keys inside curly braces {}
             foreach ($matches[0] as $key => $match) {
                 $message = str_replace($match, $translator->translate($matches[1][$key]), $message);

@@ -50,11 +50,12 @@ class Person
 
     #[Form\Required(true)]
     #[Form\Attributes(['id' => 'dob'])]
-    #[Form\Options(['label' => 'Date of Birth', 'create_empty_option' => true, 'render_delimiters' => false, 'error-message' => 'Enter date of birth'])]
+    #[Form\Options(['label' => 'Date of Birth', 'create_empty_option' => true, 'render_delimiters' => false])]
     #[Form\Type('DateSelect')]
+    #[Form\Input('Common\InputFilter\PersonDateOfBirth')]
     #[Form\Filter('DateSelectNullifier')]
     #[Form\Validator('\Common\Validator\Date')]
     #[Form\Validator('Date', options: ['format' => 'Y-m-d'])]
-    #[Form\Validator('\Common\Form\Elements\Validators\DateNotInFuture')]
+    #[Form\Validator('\Dvsa\Olcs\Transfer\Validators\DateOfBirth', options: ['format' => 'Y-m-d'])]
     public $birthDate;
 }

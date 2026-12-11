@@ -344,10 +344,7 @@
             "spec": {
               "name": "searchPostcode",
               "options": {
-                "label": "Postcode search",
-                "label_attributes": {
-                  "class": "form-element__label"
-                }
+                "wrapperElement": "div"
               },
               "type": "Common\\Form\\Elements\\Types\\PostcodeSearch"
             }
@@ -358,7 +355,8 @@
           "label": "lva-tm-details-details-homeAddress",
           "label_attributes": {
             "id": "homeAddress"
-          }
+          },
+          "address_type": "postcode.type.home"
         }
       }
     },
@@ -512,10 +510,7 @@
             "spec": {
               "name": "searchPostcode",
               "options": {
-                "label": "Postcode search",
-                "label_attributes": {
-                  "class": "form-element__label"
-                }
+                "wrapperElement": "div"
               },
               "type": "Common\\Form\\Elements\\Types\\PostcodeSearch"
             }
@@ -523,7 +518,8 @@
         ],
         "type": "\\Common\\Form\\Elements\\Types\\Address",
         "options": {
-          "label": "lva-tm-details-details-workAddress"
+          "label": "lva-tm-details-details-workAddress",
+          "address_type": "postcode.type.work"
         }
       }
     },
@@ -627,13 +623,14 @@
                 "label": "transport-manager.responsibilities.additional-information.title"
               },
               "options": {
-                "label": "transport-manager.responsibilities.additional-information",
+                "label": "transport-manager.responsibilities.additional-information.label",
                 "label_options": {
                   "disable_html_escape": "true"
                 },
                 "label_attributes": {
                   "id": "additionalInformation"
-                }
+                },
+                "hint": "transport-manager.responsibilities.additional-information.hint"
               }
             }
           }
@@ -785,9 +782,7 @@
                   "spec": {
                     "name": "hasOtherLicences",
                     "options": {
-                      "label": "transport-manager.other-licence.form.radio.label",
-                      "hint": "transport-manager.other-licence.form.radio.hint",
-                      "hint-class": "",
+                      "label": "transport-manager.other-licence.form.radio.hint",
                       "value_options": {
                         "Y": "Yes",
                         "N": "No"
@@ -857,8 +852,12 @@
                   }
                 }
               ],
-              "type": "Laminas\\Form\\Fieldset",
-              "options": []
+              "options": {
+                "label": "transport-manager.other-licence.form.radio.label",
+                "wrapperElement": "div",
+                "label-as-heading": true
+              },
+              "type": "Laminas\\Form\\Fieldset"
             }
           },
           {
@@ -1251,8 +1250,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],
@@ -1265,6 +1266,7 @@
       "birthDate": {
         "name": "birthDate",
         "required": true,
+        "type": "Common\\InputFilter\\PersonDateOfBirth",
         "filters": [
           {
             "name": "DateSelectNullifier"
@@ -1281,7 +1283,10 @@
             }
           },
           {
-            "name": "\\Common\\Form\\Elements\\Validators\\DateNotInFuture"
+            "name": "\\Dvsa\\Olcs\\Transfer\\Validators\\DateOfBirth",
+            "options": {
+              "format": "Y-m-d"
+            }
           }
         ]
       },

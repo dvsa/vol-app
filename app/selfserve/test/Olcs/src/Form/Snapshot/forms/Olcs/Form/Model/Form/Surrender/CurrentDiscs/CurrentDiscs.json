@@ -36,7 +36,8 @@
             "spec": {
               "name": "header",
               "options": {
-                "hint": "Select all options that are relevant to your discs."
+                "hint": "Select all options that are relevant to your discs.",
+                "error-anchor": "surrender-discs-in-possession"
               },
               "attributes": {
                 "value": "markup-licence-surrender-current-disc-form-header"
@@ -62,12 +63,13 @@
               "name": "inPossession",
               "type": "OlcsCheckbox",
               "attributes": {
-                "class": "govuk-checkboxes__item"
+                "class": "govuk-checkboxes__input",
+                "id": "surrender-discs-in-possession"
               },
               "options": {
                 "label": "licence.surrender.current_discs.in_possession.label",
                 "label_attributes": {
-                  "class": "form-control form-control--checkbox form-control--confirm"
+                  "class": "govuk-label govuk-checkboxes__label"
                 },
                 "checked_value": "Y",
                 "unchecked_value": "N"
@@ -121,12 +123,12 @@
               "name": "lost",
               "type": "OlcsCheckbox",
               "attributes": {
-                "class": "govuk-checkboxes__item"
+                "class": "govuk-checkboxes__input"
               },
               "options": {
                 "label": "licence.surrender.operator_licence.lost.label",
                 "label_attributes": {
-                  "class": "form-control form-control--checkbox form-control--confirm"
+                  "class": "govuk-label govuk-checkboxes__label"
                 },
                 "checked_value": "Y",
                 "unchecked_value": "N"
@@ -196,12 +198,12 @@
               "name": "stolen",
               "type": "OlcsCheckbox",
               "attributes": {
-                "class": "govuk-checkboxes__item"
+                "class": "govuk-checkboxes__input"
               },
               "options": {
                 "label": "licence.surrender.operator_licence.stolen.label",
                 "label_attributes": {
-                  "class": "form-control form-control--checkbox form-control--confirm"
+                  "class": "govuk-label govuk-checkboxes__label"
                 },
                 "checked_value": "Y",
                 "unchecked_value": "N"

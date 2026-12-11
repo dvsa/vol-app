@@ -94,13 +94,14 @@
           "label": "transport-manager.responsibilities.additional-information.title"
         },
         "options": {
-          "label": "transport-manager.responsibilities.additional-information",
+          "label": "transport-manager.responsibilities.additional-information.label",
           "label_options": {
             "disable_html_escape": "true"
           },
           "label_attributes": {
             "id": "additionalInformation"
-          }
+          },
+          "hint": "transport-manager.responsibilities.additional-information.hint"
         }
       }
     }
@@ -252,9 +253,7 @@
             "spec": {
               "name": "hasOtherLicences",
               "options": {
-                "label": "transport-manager.other-licence.form.radio.label",
-                "hint": "transport-manager.other-licence.form.radio.hint",
-                "hint-class": "",
+                "label": "transport-manager.other-licence.form.radio.hint",
                 "value_options": {
                   "Y": "Yes",
                   "N": "No"
@@ -324,8 +323,12 @@
             }
           }
         ],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "label": "transport-manager.other-licence.form.radio.label",
+          "wrapperElement": "div",
+          "label-as-heading": true
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     },
     {

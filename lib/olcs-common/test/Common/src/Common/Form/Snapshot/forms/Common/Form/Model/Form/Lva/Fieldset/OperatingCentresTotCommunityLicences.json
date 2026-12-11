@@ -24,7 +24,8 @@
       "name": "totCommunityLicences",
       "validators": [
         {
-          "name": "Digits"
+          "name": "Digits",
+          "break_chain_on_failure": true
         },
         {
           "name": "Between",

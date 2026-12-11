@@ -59,11 +59,12 @@ class TransportManagerDetails
     #[Form\Attributes(['id' => 'dob', 'required' => false])]
     #[Form\Options(['label' => 'transport-manager-details-dob', 'create_empty_option' => true, 'render_delimiters' => false])]
     #[Form\Type('DateSelect')]
+    #[Form\Input('Common\InputFilter\PersonDateOfBirth')]
     #[Form\Filter('DateSelectNullifier')]
     #[Form\Validator('\Common\Validator\Date')]
     #[Form\Validator('Date', options: ['format' => 'Y-m-d'])]
     #[Form\Validator('\Laminas\Validator\NotEmpty')]
-    #[Form\Validator('\Common\Form\Elements\Validators\DateNotInFuture')]
+    #[Form\Validator('\Dvsa\Olcs\Transfer\Validators\DateOfBirth', options: ['format' => 'Y-m-d'])]
     public $birthDate = null;
 
     #[Form\Attributes(['id' => '', 'class' => 'medium'])]

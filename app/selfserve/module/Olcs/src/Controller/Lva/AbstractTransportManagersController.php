@@ -20,6 +20,7 @@ use Dvsa\Olcs\Transfer\Command;
 use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
 use Dvsa\Olcs\Utils\Translation\NiTextTranslation;
 use LmcRbacMvc\Service\AuthorizationService;
+use Olcs\Form\Traits\Autocomplete;
 
 /**
  * Abstract Transport Managers Controller
@@ -29,6 +30,7 @@ use LmcRbacMvc\Service\AuthorizationService;
 abstract class AbstractTransportManagersController extends CommonAbstractTmController
 {
     use GenericUpload;
+    use Autocomplete;
 
     public const TYPE_OTHER_LICENCE = 'OtherLicences';
     public const TYPE_PREVIOUS_CONVICTION = 'PreviousConvictions';
@@ -207,6 +209,25 @@ abstract class AbstractTransportManagersController extends CommonAbstractTmContr
         $formData = $this->formatFormData($transportManagerApplicationData, $postData);
 
         $form = $this->getDetailsForm($transportManagerApplicationData)->setData($formData);
+        $details = $form->get('details');
+        $details->get('emailAddress')->setAttribute('autocomplete', 'email');
+        $birthDate = $details->get('birthDate');
+        $this->addBirthDateAutocomplete($birthDate);
+
+        $homeAddress = $form->get('homeAddress');
+        foreach (
+            [
+                'addressLine1' => 'address-line1',
+                'addressLine2' => 'address-line2',
+                'addressLine3' => 'address-line3',
+                'town' => 'address-level2',
+                'postcode' => 'postal-code',
+                'countryCode' => 'country',
+            ] as $field => $autocomplete
+        ) {
+            $homeAddress->get($field)->setAttribute('autocomplete', $autocomplete);
+        }
+        $homeAddress->get('searchPostcode')->get('postcode')->setAttribute('autocomplete', 'postal-code');
 
         $flashMessenger = $this->flashMessengerHelper;
         $this->maybeSelectOptions($transportManagerApplicationData, $form);
@@ -240,7 +261,10 @@ abstract class AbstractTransportManagersController extends CommonAbstractTmContr
             // If we are saving, but not submitting
             if ($crudAction || $this->isButtonPressed('save')) {
                 $submit = false;
+                $birthDate = $form->getInputFilter()->get('details')->get('birthDate');
+                $birthDateValidators = $birthDate->getValidatorChain();
                 $formHelper->disableValidation($form->getInputFilter());
+                $birthDate->setValidatorChain($birthDateValidators);
             }
 
             if ($form->isValid()) {

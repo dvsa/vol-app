@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Common\Form\Elements\Validators\Messages;
 
 use Psr\Container\ContainerInterface;
-use Laminas\I18n\Translator\TranslatorInterface;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 
 /**
@@ -21,7 +20,7 @@ class FormElementMessageFormatterFactory implements FactoryInterface
     #[\Override]
     public function __invoke(ContainerInterface $container, $requestedName, ?array $options = null): FormElementMessageFormatter
     {
-        $formatter = new FormElementMessageFormatter($container->get(TranslatorInterface::class));
+        $formatter = new FormElementMessageFormatter($container->get('translator'));
 
         $messageTemplates = [];
         if ($container->has('config')) {

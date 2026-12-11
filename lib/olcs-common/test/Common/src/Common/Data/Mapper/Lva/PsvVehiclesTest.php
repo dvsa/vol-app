@@ -46,6 +46,25 @@ final class PsvVehiclesTest extends MockeryTestCase
         $this->assertEquals($expected, PsvVehicles::mapFromResult($data));
     }
 
+    public function testMapFromResultPreservesUnansweredAndNoAnswers(): void
+    {
+        foreach ([null, 'N'] as $answer) {
+            $result = PsvVehicles::mapFromResult([
+                'version' => 1,
+                'hasEnteredReg' => $answer,
+            ]);
+
+            $this->assertSame($answer, $result['data']['hasEnteredReg']);
+        }
+    }
+
+    public function testMapFromResultDefaultsMissingLicenceAnswerToYes(): void
+    {
+        $result = PsvVehicles::mapFromResult(['version' => 1]);
+
+        $this->assertSame('Y', $result['data']['hasEnteredReg']);
+    }
+
     public function testMapFormErrors(): void
     {
         $form = m::mock(Form::class);

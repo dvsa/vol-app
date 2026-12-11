@@ -105,6 +105,7 @@
     "birthDate": {
       "name": "birthDate",
       "required": false,
+      "type": "Common\\InputFilter\\PersonDateOfBirth",
       "validators": [
         {
           "name": "Date",
@@ -113,7 +114,10 @@
           }
         },
         {
-          "name": "\\Common\\Form\\Elements\\Validators\\DateNotInFuture"
+          "name": "\\Dvsa\\Olcs\\Transfer\\Validators\\DateOfBirth",
+          "options": {
+            "format": "Y-m-d"
+          }
         }
       ],
       "filters": [

@@ -164,10 +164,7 @@
             "spec": {
               "name": "searchPostcode",
               "options": {
-                "label": "Postcode search",
-                "label_attributes": {
-                  "class": "form-element__label"
-                }
+                "wrapperElement": "div"
               },
               "type": "Common\\Form\\Elements\\Types\\PostcodeSearch"
             }
@@ -213,7 +210,21 @@
                 "error-message": "Your total number of trailers"
               }
             }
-          },
+          }
+        ],
+        "fieldsets": [],
+        "type": "Laminas\\Form\\Fieldset",
+        "options": {
+          "label": "application_operating-centres_authorisation-sub-action.data"
+        }
+      }
+    },
+    {
+      "flags": [],
+      "spec": {
+        "name": "advertDetails",
+        "attributes": [],
+        "elements": [
           {
             "flags": [],
             "spec": {
@@ -242,9 +253,10 @@
                       "unchecked_value": "N",
                       "label": "application_operating-centres_authorisation-sub-action.data.permission",
                       "label_attributes": {
-                        "class": "form-control form-control--checkbox form-control--advanced"
+                        "class": "govuk-label govuk-checkboxes__label"
                       },
-                      "must_be_value": "Y"
+                      "must_be_value": "Y",
+                      "error-message": "checkbox.error.operating-centre-permission"
                     },
                     "type": "\\Common\\Form\\Elements\\InputFilters\\SingleCheckbox"
                   }
@@ -260,7 +272,7 @@
         ],
         "type": "Laminas\\Form\\Fieldset",
         "options": {
-          "label": "application_operating-centres_authorisation-sub-action.data"
+          "wrapperElement": "div"
         }
       }
     },
@@ -306,9 +318,7 @@
             "spec": {
               "name": "uploadedFileCount",
               "options": {
-                "fieldset-attributes": {
-                  "id": "advertisements[file][file]"
-                }
+                "error-anchor": "advertisements[file][file]"
               },
               "attributes": {
                 "required": false,
@@ -348,6 +358,7 @@
                       "data-container-class": "adPlacedDate"
                     },
                     "options": {
+                      "input_type": "Common\\InputFilter\\ConditionallyValidatedDateParts",
                       "label": "application_operating-centres_authorisation-sub-action.advertisements.adPlacedDate",
                       "legend-attributes": {
                         "class": "form-element__label"
@@ -359,7 +370,8 @@
                       "render_delimiters": false,
                       "fieldset-attributes": {
                         "id": "adPlacedDate_day"
-                      }
+                      },
+                      "fieldsetClass": "date adPlacedDate"
                     },
                     "type": "DateSelect"
                   }
@@ -440,13 +452,17 @@
                       "label": "application_operating-centres_authorisation-sub-action.advertisements.file",
                       "label_attributes": {
                         "class": "form-element__label"
-                      }
+                      },
+                      "wrapperElement": "div",
+                      "label-as-heading": true
                     }
                   }
                 }
               ],
               "type": "Laminas\\Form\\Fieldset",
-              "options": []
+              "options": {
+                "wrapperElement": "div"
+              }
             }
           }
         ],
@@ -513,8 +529,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],
@@ -663,6 +681,7 @@
               "name": "DateSelectNullifier"
             }
           ],
+          "type": "Common\\InputFilter\\ConditionallyValidatedDateParts",
           "validators": [
             {
               "name": "\\Common\\Validator\\Date"

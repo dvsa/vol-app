@@ -72,6 +72,7 @@
                 "id": "raisedDate"
               },
               "options": {
+                "input_type": "Common\\InputFilter\\DateParts",
                 "label": "Date received",
                 "create_empty_option": true,
                 "render_delimiters": true
@@ -583,10 +584,7 @@
             "spec": {
               "name": "searchPostcode",
               "options": {
-                "label": "Postcode search",
-                "label_attributes": {
-                  "class": "form-element__label"
-                }
+                "wrapperElement": "div"
               },
               "type": "Common\\Form\\Elements\\Types\\PostcodeSearch"
             }
@@ -639,8 +637,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],
@@ -679,6 +679,7 @@
       "raisedDate": {
         "name": "raisedDate",
         "required": false,
+        "type": "Common\\InputFilter\\DateParts",
         "filters": [
           {
             "name": "DateSelectNullifier"

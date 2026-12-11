@@ -68,6 +68,7 @@ class PermitStockDetails
     #[Form\Attributes(['id' => 'validFrom', 'placeholder' => '', 'class' => 'medium', 'data-container-class' => 'stockDates'])]
     #[Form\Options(['label' => 'Validity Period Start', 'create_empty_option' => true, 'render_delimiters' => false])]
     #[Form\Type('DateSelect')]
+    #[Form\Input('Admin\InputFilter\PermitStockDate')]
     #[Form\Filter('DateSelectNullifier')]
     #[Form\Validator('\Common\Validator\Date')]
     #[Form\Validator('Date', options: ['format' => 'Y-m-d'])]
@@ -77,6 +78,7 @@ class PermitStockDetails
     #[Form\Attributes(['id' => 'validTo', 'placeholder' => '', 'class' => 'medium', 'data-container-class' => 'stockDates'])]
     #[Form\Options(['label' => 'Validity Period End', 'create_empty_option' => true, 'render_delimiters' => false])]
     #[Form\Type('DateSelect')]
+    #[Form\Input('Admin\InputFilter\PermitStockDate')]
     #[Form\Filter('DateSelectNullifier')]
     #[Form\Validator('\Common\Validator\Date')]
     #[Form\Validator('Date', options: ['format' => 'Y-m-d'])]
@@ -93,7 +95,7 @@ class PermitStockDetails
 
     #[Form\Required(false)]
     #[Form\Attributes(['class' => 'input--hiddenss', 'id' => 'hiddenss'])]
-    #[Form\Options(['checked_value' => '1', 'unchecked_value' => '0', 'label' => 'Hidden from Self Serve?', 'label_attributes' => ['class' => 'form-control form-control--checkbox form-control--advanced'], 'must_be_value' => '1'])]
+    #[Form\Options(['checked_value' => '1', 'unchecked_value' => '0', 'label' => 'Hidden from Self Serve?', 'label_attributes' => ['class' => 'govuk-label govuk-checkboxes__label'], 'must_be_value' => '1'])]
     #[Form\Type('\Common\Form\Elements\InputFilters\SingleCheckbox')]
     public $hiddenSs = null;
 }

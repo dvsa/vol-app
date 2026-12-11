@@ -160,6 +160,37 @@ final class FormRowTest extends MockeryTestCase
         $this->assertMatchesRegularExpression('/^<div class="field "><table><\/table><\/div>$/', $result);
     }
 
+    public function testTrafficAreaSetHasHeadingAndTextWithoutLabel(): void
+    {
+        $this->setUpSut();
+        $element = $this->setUpElement(
+            \Common\Form\Elements\Types\TrafficAreaSet::class,
+            ['label' => 'Traffic area', 'hint' => null, 'label-as-heading' => true]
+        );
+        $element->setValue('Eastern &amp; Western');
+        $this->viewHelperPluginManager()->get('form_element')->setView($this->phpRenderer());
+
+        $result = $this->sut->__invoke($element);
+
+        $this->assertStringContainsString('<h2 class="legend">Traffic area</h2>', $result);
+        $this->assertStringContainsString('<div class="label">Eastern &amp;amp; Western</div>', $result);
+        $this->assertStringNotContainsString('<label', $result);
+    }
+
+    public function testLabelAsHeadingIsReusableAndEscapesHtml(): void
+    {
+        $this->setUpSut();
+        $element = $this->setUpElement('Text', ['label' => 'A & B', 'hint' => null, 'label-as-heading' => true]);
+        $this->viewHelperPluginManager()->setService('formtext', new LaminasHelper\FormText());
+        $this->viewHelperPluginManager()->get('form_element')->setView($this->phpRenderer());
+
+        $result = $this->sut->__invoke($element);
+
+        $this->assertStringContainsString('<h2 class="legend">A &amp; B</h2>', $result);
+        $this->assertStringContainsString('<input', $result);
+        $this->assertStringNotContainsString('<label', $result);
+    }
+
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeRendersSingleCheckbox(): void
@@ -168,12 +199,21 @@ final class FormRowTest extends MockeryTestCase
         $this->setUpSut();
         $element = $this->setUpElement(\Common\Form\Elements\InputFilters\SingleCheckbox::class);
         $element->setLabelOption('always_wrap', true);
+        $this->viewHelperPluginManager()->setService(
+            'formcheckbox',
+            static fn() => '<div class="govuk-form-group"><div class="govuk-checkboxes govuk-checkboxes--small"></div></div>'
+        );
+        $this->viewHelperPluginManager()->get('form_element')->setView($this->phpRenderer());
 
         // Execute
         $result = $this->sut->__invoke($element);
 
         // Assert
-        $this->assertMatchesRegularExpression('/^<div class="field "><label>(.*)<\/label>(.*)<\/div>$/', $result);
+        $this->assertSame(
+            '<div class="field "><p id="test-hint" class="hint govuk-hint">Hint</p>' .
+            '<div class="govuk-form-group"><div class="govuk-checkboxes govuk-checkboxes--small"></div></div></div>',
+            $result
+        );
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
@@ -190,12 +230,21 @@ final class FormRowTest extends MockeryTestCase
                 ],
             ]
         );
+        $this->viewHelperPluginManager()->setService(
+            'formcheckbox',
+            static fn() => '<div class="govuk-form-group"><div class="govuk-checkboxes"></div></div>'
+        );
+        $this->viewHelperPluginManager()->get('form_element')->setView($this->phpRenderer());
 
         // Execute
         $result = $this->sut->__invoke($element);
 
         // Assert
-        $this->assertMatchesRegularExpression('/^<div class="field "><label for="test">(.*)<\/label>(.*)<\/div>$/', $result);
+        $this->assertSame(
+            '<div class="field "><p id="test-hint" class="hint govuk-hint">Hint</p>' .
+            '<div class="govuk-form-group"><div class="govuk-checkboxes"></div></div></div>',
+            $result
+        );
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
@@ -211,6 +260,76 @@ final class FormRowTest extends MockeryTestCase
 
         // Assert
         $this->assertMatchesRegularExpression('/^<fieldset><legend>(.*)<\/legend><\/fieldset>$/', $result);
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('choiceFieldsetDescriptionsProvider')]
+    public function testChoiceFieldsetPreservesDescriptions(
+        string $type,
+        ?string $hint,
+        array $messages,
+        string $configuredDescription,
+        string $expectedDescription
+    ): void {
+        $this->setUpSut();
+        $renderer = $this->phpRenderer();
+        $helpers = $this->viewHelperPluginManager();
+        $helpers->get(Doctype::class)->shouldReceive('isXhtml')->andReturn(false);
+        $helpers->get('form_element')->setView($renderer);
+        $choiceHelper = $type === 'Radio' ? new CommonHelper\FormRadio() : new LaminasHelper\FormMultiCheckbox();
+        $choiceHelper->setView($renderer);
+        $helpers->setService($type === 'Radio' ? 'formradio' : 'formmulticheckbox', $choiceHelper);
+        $element = $this->setUpElement($type, [
+            'hint' => $hint,
+            'fieldset-attributes' => [
+                'class' => 'choice-group',
+                'aria-describedby' => $configuredDescription,
+            ],
+            'value_options' => [
+                [
+                    'value' => 'A',
+                    'label' => 'First option',
+                    'hint' => 'Option hint',
+                    'attributes' => ['id' => 'first-option'],
+                ],
+                ['value' => 'B', 'label' => 'Second option', 'attributes' => ['id' => 'second-option']],
+            ],
+        ], ['id' => 'choice']);
+        $element->setMessages($messages);
+
+        $markup = $this->sut->__invoke($element);
+        $document = new \DOMDocument();
+        $document->loadHTML($markup);
+        $xpath = new \DOMXPath($document);
+
+        $this->assertSame(
+            $expectedDescription,
+            $xpath->evaluate('string(//fieldset/@aria-describedby)')
+        );
+        $this->assertSame('choice-group', $xpath->evaluate('string(//fieldset/@class)'));
+        if ($messages !== []) {
+            $this->assertSame(1, $xpath->query('//*[@id="choice-error"]')->length);
+            foreach ($xpath->query('//input[@type="radio" or @type="checkbox"]') as $input) {
+                $this->assertContains('choice-error', explode(' ', $input->getAttribute('aria-describedby')));
+            }
+        } else {
+            $this->assertStringNotContainsString('choice-error', $markup);
+        }
+    }
+
+    public static function choiceFieldsetDescriptionsProvider(): \Iterator
+    {
+        foreach (['Radio', 'MultiCheckbox'] as $type) {
+            yield $type . ' hint and error' => [$type, 'Hint', ['Required'], '', 'choice-hint choice-error'];
+            yield $type . ' error without hint' => [$type, null, ['Required'], '', 'choice-error'];
+            yield $type . ' configured description' => [
+                $type, 'Hint', ['Required'], 'custom-description', 'custom-description choice-hint choice-error',
+            ];
+            yield $type . ' no duplicate descriptions' => [
+                $type, 'Hint', ['Required'], 'choice-hint choice-error', 'choice-hint choice-error',
+            ];
+            yield $type . ' hint without error' => [$type, 'Hint', [], '', 'choice-hint'];
+            yield $type . ' no descriptions' => [$type, null, [], '', ''];
+        }
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
@@ -371,7 +490,25 @@ final class FormRowTest extends MockeryTestCase
         $markup = $this->sut->__invoke($element);
 
         // Assert
-        $this->assertEquals('<fieldset class="fieldset--primary"><legend>Label</legend><p class="hint">Hint</p></fieldset>', $markup);
+        $this->assertEquals(
+            '<fieldset class="fieldset--primary" aria-describedby="test-hint"><legend>Label</legend>'
+            . '<p id="test-hint" class="hint govuk-hint">Hint</p></fieldset>',
+            $markup
+        );
+    }
+
+    #[\PHPUnit\Framework\Attributes\Test]
+    public function invokePreservesExistingDescribedByForFieldsetHint(): void
+    {
+        $this->setUpSut();
+        $element = $this->setUpElement();
+        $element->setAttribute('aria-describedby', 'existing-description');
+        $element->setOption('render_as_fieldset', true);
+
+        $markup = $this->sut->__invoke($element);
+
+        $this->assertStringContainsString('aria-describedby="existing-description"', $markup);
+        $this->assertStringContainsString('<p id="test-hint" class="hint govuk-hint">Hint</p>', $markup);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
@@ -417,7 +554,11 @@ final class FormRowTest extends MockeryTestCase
         $result = $this->sut->__invoke($element);
 
         // Assert
-        $this->assertEquals('<div class="field "><fieldset class="date"><legend>Foo unit_LabelSfx</legend><p class="hint">Hint</p></fieldset></div>', $result);
+        $this->assertEquals(
+            '<div class="field "><fieldset class="date" aria-describedby="test-hint"><legend>Foo unit_LabelSfx</legend>'
+            . '<p id="test-hint" class="hint govuk-hint">Hint</p></fieldset></div>',
+            $result
+        );
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
@@ -444,6 +585,187 @@ final class FormRowTest extends MockeryTestCase
         $this->assertEquals('<div class="field "><fieldset class="user"><legend>Foo</legend></fieldset></div>', $result);
     }
 
+    public function testDateErrorUsesFieldsetLabelAndRestoresIt(): void
+    {
+        $this->setUpSut();
+        $this->viewHelperPluginManager()->get('form_element')->setView($this->phpRenderer());
+        $dateHelper = new CommonHelper\FormDateSelect();
+        $dateHelper->setView($this->phpRenderer());
+        $dateHelper->setTranslator($this->translator());
+        $this->viewHelperPluginManager()->setService('formdateselect', $dateHelper);
+        $this->viewHelperPluginManager()->setService('forminput', new LaminasHelper\FormInput());
+        $element = $this->setUpElement('DateSelect', ['label' => 'Date of birth', 'short-label' => 'DOB'], ['id' => 'dob']);
+        $element->setMessages(['dateIncomplete' => '{{fieldLabel}} must include a month']);
+        $form = new \Common\Form\Form('person');
+        $form->add($element);
+        $summary = new CommonHelper\FormErrors(new FormElementMessageFormatter($this->translator()), $this->translator());
+        $summary->setView($this->phpRenderer());
+
+        $markup = $this->sut->__invoke($element);
+
+        self::assertStringContainsString('Date of birth must include a month', $markup);
+        self::assertStringContainsString('Date of birth must include a month', $summary->render($form));
+        self::assertSame('Date of birth', $element->getLabel());
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('dateErrorPartsProvider')]
+    public function testDateSummaryAndInputsUseRelevantParts(array $values, array $expectedParts, string $firstPart): void
+    {
+        $this->setUpSut();
+        $this->viewHelperPluginManager()->get('form_element')->setView($this->phpRenderer());
+        $dateHelper = new CommonHelper\FormDateSelect();
+        $dateHelper->setView($this->phpRenderer());
+        $dateHelper->setTranslator($this->translator());
+        $this->viewHelperPluginManager()->setService('formdateselect', $dateHelper);
+        $this->viewHelperPluginManager()->setService('forminput', new LaminasHelper\FormInput());
+
+        $input = new \Common\InputFilter\PersonDateOfBirth('birthDate');
+        $input->setValue($values);
+        self::assertFalse($input->isValid());
+
+        $element = $this->setUpElement('DateSelect', ['label' => 'Date of birth'], ['id' => 'dob']);
+        $element->setValue($values);
+        $element->setMessages($input->getMessages());
+        $form = new \Common\Form\Form('person');
+        $form->add($element);
+        $summary = new CommonHelper\FormErrors(new FormElementMessageFormatter($this->translator()), $this->translator());
+        $summary->setView($this->phpRenderer());
+
+        // The summary is rendered before the form row on the page.
+        $summaryMarkup = $summary->render($form);
+        $rowMarkup = $this->sut->__invoke($element);
+        $document = new \DOMDocument();
+        $document->loadHTML($rowMarkup);
+        $xpath = new \DOMXPath($document);
+
+        self::assertStringContainsString('href="#dob_' . $firstPart . '"', $summaryMarkup);
+        foreach (['day', 'month', 'year'] as $part) {
+            $inputClass = $xpath->evaluate('string(//input[@id="dob_' . $part . '"]/@class)');
+            self::assertSame(in_array($part, $expectedParts, true), str_contains($inputClass, 'govuk-input--error'));
+            self::assertSame($values[$part], $xpath->evaluate('string(//input[@id="dob_' . $part . '"]/@value)'));
+        }
+
+        $inlineMessage = trim($xpath->evaluate('string(//p[contains(@class, "govuk-error-message")])'));
+        $inlineMessage = preg_replace('/^Error:\s*/', '', $inlineMessage);
+        self::assertStringContainsString($inlineMessage, $summaryMarkup);
+    }
+
+    public static function dateErrorPartsProvider(): array
+    {
+        return [
+            'missing month' => [['day' => '1', 'month' => '', 'year' => '1990'], ['month'], 'month'],
+            'missing year' => [['day' => '1', 'month' => '2', 'year' => ''], ['year'], 'year'],
+            'missing day and year' => [['day' => '', 'month' => '2', 'year' => ''], ['day', 'year'], 'day'],
+            'blank date' => [['day' => '', 'month' => '', 'year' => ''], ['day', 'month', 'year'], 'day'],
+            'impossible date' => [['day' => '31', 'month' => '2', 'year' => '1990'], ['day', 'month', 'year'], 'day'],
+            'invalid month' => [['day' => '1', 'month' => '13', 'year' => '1990'], ['month'], 'month'],
+            'invalid year and day' => [['day' => 'ab', 'month' => '2', 'year' => '99'], ['day', 'year'], 'day'],
+        ];
+    }
+
+    public function testSoleTraderDateValidationRendersMatchingSummaryAndInlineError(): void
+    {
+        $this->setUpSut();
+        $this->viewHelperPluginManager()->get('form_element')->setView($this->phpRenderer());
+        $dateHelper = new CommonHelper\FormDateSelect();
+        $dateHelper->setView($this->phpRenderer());
+        $dateHelper->setTranslator($this->translator());
+        $this->viewHelperPluginManager()->setService('formdateselect', $dateHelper);
+        $this->viewHelperPluginManager()->setService('forminput', new LaminasHelper\FormInput());
+
+        $builder = new \Laminas\Form\Annotation\AttributeBuilder();
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            $builder->getFormSpecification(\Common\Form\Model\Form\Lva\SoleTrader::class)
+        );
+        $spec['fieldsets'][0]['spec']['elements'] = array_values(array_filter(
+            $spec['fieldsets'][0]['spec']['elements'],
+            static fn(array $element): bool => $element['spec']['name'] === 'birthDate'
+        ));
+        $spec['fieldsets'] = [$spec['fieldsets'][0]];
+        $spec['input_filter']['data'] = [
+            'birthDate' => $spec['input_filter']['data']['birthDate'],
+            'type' => $spec['input_filter']['data']['type'],
+        ];
+        $elements = new \Laminas\Form\FormElementManager(new ServiceManager());
+        $elements->setAlias('DateSelect', \Common\Form\Elements\Custom\DateSelect::class);
+        $elements->setInvokableClass(\Common\Form\Elements\Custom\DateSelect::class, \Common\Form\Elements\Custom\DateSelect::class);
+        $factory = new \Laminas\Form\Factory($elements);
+        $filters = new \Laminas\Filter\FilterPluginManager(new ServiceManager());
+        $filters->setAlias('DateSelectNullifier', \Common\Filter\DateSelectNullifier::class);
+        $filters->setInvokableClass(\Common\Filter\DateSelectNullifier::class, \Common\Filter\DateSelectNullifier::class);
+        $factory->getInputFilterFactory()->getDefaultFilterChain()->setPluginManager($filters);
+        $form = $factory->createForm($spec);
+        $form->setData(['data' => ['birthDate' => ['day' => '1', 'month' => '', 'year' => '1990']]]);
+
+        self::assertFalse($form->isValid());
+        $form->prepare();
+        $element = $form->get('data')->get('birthDate');
+        $summary = new CommonHelper\FormErrors(new FormElementMessageFormatter($this->translator()), $this->translator());
+        $summary->setView($this->phpRenderer());
+        $summaryMarkup = $summary->render($form);
+        $rowMarkup = $this->sut->__invoke($element);
+
+        $document = new \DOMDocument();
+        $document->loadHTML($rowMarkup);
+        $xpath = new \DOMXPath($document);
+        $inlineMessage = trim($xpath->evaluate('string(//p[contains(@class, "govuk-error-message")])'));
+        $inlineMessage = preg_replace('/^Error:\s*/', '', $inlineMessage);
+
+        self::assertStringContainsString('href="#dob_month"', $summaryMarkup);
+        self::assertStringContainsString('must include a month', $inlineMessage);
+        self::assertStringContainsString($inlineMessage, $summaryMarkup);
+        self::assertStringContainsString('govuk-input--error', $xpath->evaluate('string(//input[@id="dob_month"]/@class)'));
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('dateFieldsetDescriptionsProvider')]
+    #[\PHPUnit\Framework\Attributes\Test]
+    public function invokeDescribesDateFieldsetErrors(
+        ?string $hint,
+        ?string $existingDescription,
+        ?string $configuredDescription,
+        array $messages,
+        string $expectedDescription
+    ): void {
+        $this->setUpSut();
+        $this->viewHelperPluginManager()->get('form_element')->setView($this->phpRenderer());
+        $dateHelper = new CommonHelper\FormDateSelect();
+        $dateHelper->setView($this->phpRenderer());
+        $dateHelper->setTranslator($this->translator());
+        $this->viewHelperPluginManager()->setService('formdateselect', $dateHelper);
+        $this->viewHelperPluginManager()->setService('forminput', new LaminasHelper\FormInput());
+        $element = $this->setUpElement('DateSelect', [
+            'hint' => $hint,
+            'fieldset-attributes' => ['aria-describedby' => $configuredDescription],
+        ], ['id' => 'dob']);
+        $element->setAttribute('aria-describedby', $existingDescription);
+        $element->setMessages($messages);
+
+        $markup = $this->sut->__invoke($element);
+
+        $this->assertStringContainsString(
+            '<fieldset class="date" aria-describedby="' . $expectedDescription . '">',
+            html_entity_decode($markup, ENT_QUOTES, 'UTF-8')
+        );
+        if ($messages !== []) {
+            $this->assertSame(1, substr_count($markup, 'id="dob-error"'));
+        } else {
+            $this->assertStringNotContainsString('dob-error', $markup);
+        }
+    }
+
+    public static function dateFieldsetDescriptionsProvider(): array
+    {
+        return [
+            'hint only' => ['Hint', null, null, [], 'dob-hint'],
+            'hint and error' => ['Hint', null, null, ['Invalid date'], 'dob-hint dob-error'],
+            'multiple errors' => ['Hint', null, null, ['Invalid date', 'Required date'], 'dob-hint dob-error'],
+            'error without hint' => [null, null, null, ['Invalid date'], 'dob-error'],
+            'existing description' => ['Hint', 'existing-description', null, ['Invalid date'], 'existing-description dob-error'],
+            'configured description' => ['Hint', null, 'configured-description', ['Invalid date'], 'configured-description dob-error'],
+            'no duplicate error ID' => ['Hint', 'dob-hint dob-error', null, ['Invalid date'], 'dob-hint dob-error'],
+        ];
+    }
+
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeRendersDateTimeSelectElement(): void
@@ -463,7 +785,11 @@ final class FormRowTest extends MockeryTestCase
         $result = $this->sut->__invoke($element);
 
         // Assert
-        $this->assertEquals('<div class="field "><fieldset class="date"><legend>Foo</legend><p class="hint">Hint</p></fieldset></div>', $result);
+        $this->assertEquals(
+            '<div class="field "><fieldset class="date" aria-describedby="test-hint"><legend>Foo</legend>'
+            . '<p id="test-hint" class="hint govuk-hint">Hint</p></fieldset></div>',
+            $result
+        );
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
@@ -489,6 +815,24 @@ final class FormRowTest extends MockeryTestCase
 
         // Assert
         $this->assertEquals('<div class=""><label for="files">Label</label></div>', $result);
+    }
+
+    public function testAttachFilesButtonErrorHasVisibleValidationWrapper(): void
+    {
+        $this->setUpSut();
+        $helpers = $this->viewHelperPluginManager();
+        $helpers->setService('formfile', new LaminasHelper\FormFile());
+        $helpers->get('form_element')->setView($this->phpRenderer());
+        $element = new AttachFilesButton('files');
+        $element->setOptions(['value' => 'Choose file', 'hint' => 'File hint']);
+        $element->setAttribute('class', 'js-visually-hidden');
+        $element->setMessages(['fileCountTooFew' => 'Upload the advert']);
+
+        $markup = $this->sut->__invoke($element);
+        self::assertStringContainsString('class="validation-wrapper"', $markup);
+        self::assertStringContainsString('Upload the advert', $markup);
+        self::assertStringContainsString('id="files-error"', $markup);
+        self::assertStringContainsString('aria-describedby="files-hint&#x20;files-error"', $markup);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
@@ -600,6 +944,7 @@ final class FormRowTest extends MockeryTestCase
     {
         $serviceManager->setFactory(FormElementMessageFormatter::class, new FormElementMessageFormatterFactory());
         $serviceManager->setService(static::VALIDATOR_MANAGER, $this->setUpValidatorPluginManager());
+        $serviceManager->setService('translator', $this->translator());
         $this->phpRenderer();
         return $serviceManager;
     }

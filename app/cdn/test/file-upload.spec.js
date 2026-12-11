@@ -8,11 +8,11 @@ const FIXTURE = url.pathToFileURL(path.join(__dirname, "fixtures", "file-upload-
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "*" };
 
 const uploader = (group, ...fileNames) => `
-  <fieldset class="file-uploader" data-group="${group}">
+  <div class="file-uploader" data-group="${group}">
     <ul class="js-upload-list">
       ${fileNames.map((fileName) => `<li class="file"><a href="/file/1">${fileName}</a></li>`).join("")}
     </ul>
-  </fieldset>`;
+  </div>`;
 
 const pageWith = (...uploaders) => `<div>${uploaders.join("")}</div>`;
 

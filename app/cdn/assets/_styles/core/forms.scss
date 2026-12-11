@@ -56,6 +56,21 @@ fieldset,
   }
 } // fieldset
 
+[data-company-number-lookup] {
+  display: flow-root;
+}
+
+.date-time-input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+
+  .govuk-date-input__item .govuk-form-group {
+    margin-bottom: 0;
+  }
+}
+
 .field {
   @if $app == "internal" {
     margin-bottom: $gutter-two-thirds;
@@ -106,6 +121,14 @@ fieldset,
   h3 {
     margin-bottom: 0.5em;
   }
+}
+
+.trading-name-field input {
+  display: block;
+}
+
+.trading-name-field + .trading-name-field {
+  margin-top: 10px;
 }
 
 .pre-selected {
@@ -344,9 +367,7 @@ td {
       &:hover {
         color: govuk-colour("black");
       }
-      // Focus is on the visually hidden file input inside (selfserve's accessibility.js also adds
-      // .focused), so give the label the GOV.UK button focus style
-      &.focused,
+      // The file input may be visually hidden, so show its focus on the label.
       &:focus-within {
         outline: $govuk-focus-width solid transparent;
         border-color: govuk-functional-colour(focus);

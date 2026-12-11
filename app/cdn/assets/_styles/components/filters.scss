@@ -2,6 +2,28 @@
  * Filters
  */
 
+.filters,
+.form__filter,
+.search-filter {
+  .govuk-checkboxes {
+    @extend .govuk-checkboxes--small;
+  }
+
+  .govuk-checkboxes__label {
+    box-sizing: border-box;
+  }
+
+  .field > .govuk-form-group:has(> .app-checkboxes--single) {
+    margin-bottom: 0;
+  }
+
+  .field:has(> .govuk-form-group > .app-checkboxes--single):has(
+      + .field > .govuk-form-group > .app-checkboxes--single
+    ) {
+    margin-bottom: 0;
+  }
+}
+
 .filters {
   padding-top: 0.5em;
   background: $white;

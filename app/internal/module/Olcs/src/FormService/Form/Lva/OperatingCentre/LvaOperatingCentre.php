@@ -33,7 +33,7 @@ class LvaOperatingCentre extends CommonOperatingCentre
     #[\Override]
     public function alterForm(Form $form, array $params)
     {
-        $this->formHelper->removeValidator($form, 'data->permission->permission', ValidatorIdentical::class);
+        $this->formHelper->removeValidator($form, 'advertDetails->permission->permission', ValidatorIdentical::class);
         // On Internal uploading the advert isn't mandatory
         $this->formHelper->removeValidator($form, 'advertisements->uploadedFileCount', ValidateIf::class);
 
@@ -56,8 +56,8 @@ class LvaOperatingCentre extends CommonOperatingCentre
         $valueOptions['adSendByPost'] = 'No (operator to post)';
         $adPlaced->setValueOptions($valueOptions);
 
-        $form->get('data')->get('guidance')->setValue('lva-operating-centre-newspaper-advert');
-        $form->get('data')->get('permission')->setLabel('');
+        $form->get('advertDetails')->get('guidance')->setValue('lva-operating-centre-newspaper-advert');
+        $form->get('advertDetails')->get('permission')->setLabel('');
 
         if ($appliedVia === null || $appliedVia !== RefData::APPLIED_VIA_SELFSERVE) {
             $adPlaced = $advertisements->get('radio');

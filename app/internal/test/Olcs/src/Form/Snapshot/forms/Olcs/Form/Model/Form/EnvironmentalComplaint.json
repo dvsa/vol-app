@@ -19,6 +19,7 @@
                 "id": "complaintDate"
               },
               "options": {
+                "input_type": "Common\\InputFilter\\DateParts",
                 "label": "Complaint date",
                 "create_empty_option": true,
                 "render_delimiters": false
@@ -298,10 +299,7 @@
             "spec": {
               "name": "searchPostcode",
               "options": {
-                "label": "Postcode search",
-                "label_attributes": {
-                  "class": "form-element__label"
-                }
+                "wrapperElement": "div"
               },
               "type": "Common\\Form\\Elements\\Types\\PostcodeSearch"
             }
@@ -354,8 +352,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],
@@ -385,7 +385,8 @@
           {
             "name": "\\Common\\Form\\Elements\\Validators\\DateNotInFuture"
           }
-        ]
+        ],
+        "type": "Common\\InputFilter\\DateParts"
       },
       "description": {
         "name": "description",

@@ -95,7 +95,8 @@
                   "class": "legend"
                 },
                 "hint": "markup-traffic-area-help",
-                "hint-position": "below"
+                "hint-position": "below",
+                "label-as-heading": true
               }
             }
           },
@@ -177,8 +178,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],

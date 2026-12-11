@@ -22,6 +22,26 @@ API framework tests that pin the application shell for the laminas-mvc removal.
 
 ## Running the tests
 
+### Error-summary focus and scrolling
+
+From `app/cdn`, run `npm test -- test/error-summary.spec.js` to check error-link
+focus and visibility at desktop and mobile widths using the real GOV.UK component.
+The shared `OLCS.errorSummary` compatibility adapter is applied before `initAll`
+in the selfserve and internal layouts. It rejects a nested fieldset's legend when
+GOV.UK selects it for an unrelated input, falling back to that input's label.
+Recheck these tests when upgrading GOV.UK Frontend, as the adapter wraps its
+`getAssociatedLegendOrLabel` method. Normal question legends and GOV.UK's focus
+handling are unchanged.
+
+`Common\Form\View\Helper\FormErrors` must link to the answer input ID, not a
+`fieldset-attributes` or `label_attributes` ID. Radio and checkbox groups link
+to the first option's ID. Errors attached to non-answer elements, such as the
+current-discs header or the financial-evidence upload count, must set
+`error-anchor` to the relevant answer control. The shared financial-evidence
+fieldset targets the prepared file input ID `evidence[files][file]`.
+
+### PHP tests
+
 Each app (`app/api`, `app/selfserve`, `app/internal`) has two commands, run
 from its own directory:
 

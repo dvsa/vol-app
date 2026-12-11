@@ -20,6 +20,7 @@
                 "required": false
               },
               "options": {
+                "input_type": "Common\\InputFilter\\DateParts",
                 "label": "licence-status.terminate.date.label",
                 "create_empty_option": true,
                 "min_year_delta": "-5"
@@ -73,8 +74,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],
@@ -86,6 +89,7 @@
     "licence-decision": {
       "terminateDate": {
         "name": "terminateDate",
+        "type": "Common\\InputFilter\\DateParts",
         "filters": [
           {
             "name": "DateSelectNullifier"

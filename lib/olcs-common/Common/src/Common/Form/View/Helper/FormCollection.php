@@ -9,6 +9,7 @@
 namespace Common\Form\View\Helper;
 
 use Common\Form\Elements\Types\AbstractInputSearch;
+use Common\Form\Elements\Types\AttachFilesButton;
 use Common\Form\Elements\Types\CheckboxAdvanced;
 use Common\Form\Elements\Types\CompanyNumber;
 use Common\Form\Elements\Types\FileUploadList;
@@ -19,6 +20,7 @@ use Common\Form\Elements\Types\PostcodeSearch;
 use Common\Form\Elements\Types\RadioHorizontal;
 use Common\Form\Elements\Types\RadioVertical;
 use Common\Form\View\Helper\Readonly\FormFieldset;
+use Common\Util\AriaDescribedBy;
 use Laminas\Form\Element\Collection as CollectionElement;
 use Laminas\Form\ElementInterface;
 use Laminas\Form\FieldsetInterface;
@@ -38,7 +40,7 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
      */
     protected $classMap = [
         RadioHorizontal::class => 'formRadioHorizontal',
-        CheckboxAdvanced::class => 'formCheckboxAdvanced',
+        CheckboxAdvanced::class => 'formRow',
         RadioVertical::class => 'formRadioVertical',
         AbstractInputSearch::class => FormInputSearch::class,
     ];
@@ -56,9 +58,9 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
      *
      * @var string
      */
-    private static $hintFormat = '<p class="%s">%s</p>';
+    private static $hintFormat = '<p id="%s" class="%s">%s</p>';
 
-    private static $hintClass = 'hint';
+    private static $hintClass = 'hint govuk-hint';
 
     /**
      * Set Is Form in Read only status
@@ -120,12 +122,16 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
 
         $hint = $element->getOption('hint');
         $hintClass = $element->getOption('hintClass') ?: self::$hintClass;
+        $hintId = ($element->getAttribute('id') ?? $element->getName()) . '-hint';
         if (!empty($hint)) {
             $view = $this->getView();
-            $hint = sprintf(self::$hintFormat, $hintClass, $view->translate($hint));
+            $hint = sprintf(self::$hintFormat, $hintId, $hintClass, $view->translate($hint));
         }
 
         $attributes       = $element->getAttributes();
+
+        unset($attributes['name']);
+
         $markup           = '';
         $templateMarkup   = '';
         $readOnly = $this->isReadOnly() || $element->getOption('readonly');
@@ -158,6 +164,45 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
             $attributes['class'] = '';
         }
 
+        if ($element instanceof PostcodeSearch && $messages !== [] && !$readOnly) {
+            $errorsHelper = $this->view->plugin('form_element_errors');
+            assert($errorsHelper instanceof FormElementErrors, 'Expected instance of ' . FormElementErrors::class);
+            $postcode = $element->get('postcode');
+            $postcode->setAttribute('aria-describedby', AriaDescribedBy::merge(
+                $postcode->getAttribute('aria-describedby'),
+                $errorsHelper->getErrorId($element)
+            ));
+        }
+
+        $uploadInput = null;
+        if (!$readOnly && $element instanceof FieldsetInterface && $element->has('file')) {
+            $file = $element->get('file');
+            if ($file instanceof AttachFilesButton) {
+                $uploadInput = $file;
+                if (!$file->getAttribute('id')) {
+                    $file->setAttribute('id', $file->getName());
+                }
+
+                $describedBy = $file->getAttribute('aria-describedby');
+                if (!empty($hint)) {
+                    $describedBy = AriaDescribedBy::merge($describedBy, $hintId);
+                }
+                foreach (['fileCount', '__messages__'] as $errorFieldName) {
+                    if ($element->has($errorFieldName)) {
+                        $errorField = $element->get($errorFieldName);
+                        if ($errorField->getMessages() !== []) {
+                            $errorsHelper = $this->view->plugin('form_element_errors');
+                            assert($errorsHelper instanceof FormElementErrors);
+                            $describedBy = AriaDescribedBy::merge($describedBy, $errorsHelper->getErrorId($errorField));
+                        }
+                    }
+                }
+                if ($describedBy) {
+                    $file->setAttribute('aria-describedby', $describedBy);
+                }
+            }
+        }
+
         foreach ($element->getIterator() as $elementOrFieldset) {
             // Check if this element class has a bespoke view helper
             foreach ($this->classMap as $class => $helperName) {
@@ -188,6 +233,8 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
             $markup .= $templateMarkup;
         }
 
+        $fieldsetWrapper = $uploadInput ? 'div' : ($element->getOption('wrapperElement') ?: 'fieldset');
+
         // Every collection is wrapped by a fieldset if needed
         if ($element->getOption('shouldWrap') || $this->shouldWrap) {
             $label = $element->getLabel();
@@ -206,17 +253,32 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
                     $label = $escapeHtmlHelper($label);
                 }
 
-                $legendAttributesString = $this->createAttributesString($element->getLabelAttributes());
-
-                if ($legendAttributesString !== '' && $legendAttributesString !== '0') {
-                    $legendAttributesString = ' ' . $legendAttributesString;
+                if ($element->getOption('legend-as-page-heading') === true) {
+                    $label = sprintf('<h1 class="govuk-fieldset__heading">%s</h1>', $label);
                 }
 
-                $legend = sprintf(
-                    '<legend%s>%s</legend>',
-                    $legendAttributesString,
-                    $label
-                );
+                $labelAttributes = $element->getLabelAttributes();
+                if ($uploadInput) {
+                    $labelAttributes['for'] = $uploadInput->getAttribute('id');
+                }
+
+                if (!empty($labelAttributes['for'])) {
+                    $labelHelper = $this->view->plugin('form_label');
+                    $legend = $labelHelper->openTag($labelAttributes) . $label . $labelHelper->closeTag();
+                } else {
+                    $legendAttributesString = $this->createAttributesString($labelAttributes);
+                    if ($legendAttributesString !== '' && $legendAttributesString !== '0') {
+                        $legendAttributesString = ' ' . $legendAttributesString;
+                    }
+                    $legend = $element->getOption('label-as-heading') === true
+                        ? sprintf('<h2 class="legend">%s</h2>', $label)
+                        : sprintf('<legend%s>%s</legend>', $legendAttributesString, $label);
+                }
+            }
+
+            $subtitle = $element->getOption('subtitle');
+            if ($subtitle !== null && $subtitle !== '') {
+                $legend .= $this->view->translate($subtitle);
             }
 
             // it's helpful from a JS perspective to give our containers
@@ -224,6 +286,10 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
             // explicitally rather than sniffing around in the DOM
             if (($fieldsetName = $element->getName()) !== null) {
                 $attributes['data-group'] = $fieldsetName;
+            }
+
+            if (!empty($hint) && !$uploadInput) {
+                $attributes['aria-describedby'] = $hintId;
             }
 
             $attributesString = $this->createAttributesString($attributes);
@@ -246,9 +312,9 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
             } elseif ($element instanceof FileUploadListItem) {
                 $markup = sprintf('<li%s>%s%s</li>', $attributesString, $hint, $markup);
             } elseif ($element->getOption('hint-position') === 'below') {
-                $markup = sprintf('<fieldset%s>%s%s%s</fieldset>', $attributesString, $legend, $markup, $hint);
+                $markup = sprintf('<%s%s>%s%s%s</%s>', $fieldsetWrapper, $attributesString, $legend, $markup, $hint, $fieldsetWrapper);
             } else {
-                $markup = sprintf('<fieldset%s>%s%s%s</fieldset>', $attributesString, $legend, $hint, $markup);
+                $markup = sprintf('<%s%s>%s%s%s</%s>', $fieldsetWrapper, $attributesString, $legend, $hint, $markup, $fieldsetWrapper);
             }
         }
 

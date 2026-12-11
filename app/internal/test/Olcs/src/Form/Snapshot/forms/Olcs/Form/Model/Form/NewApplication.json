@@ -37,6 +37,7 @@
                 "id": "receivedDate"
               },
               "options": {
+                "input_type": "Common\\InputFilter\\DateParts",
                 "label": "Application received",
                 "create_empty_option": true,
                 "render_delimiters": false
@@ -256,7 +257,7 @@
                                   "must_be_value": "1",
                                   "not_checked_message": "lgv-undertakings.form.declaration.error",
                                   "label_attributes": {
-                                    "class": "form-control form-control--checkbox form-control--advanced"
+                                    "class": "govuk-label govuk-checkboxes__label"
                                   }
                                 },
                                 "type": "\\Common\\Form\\Elements\\InputFilters\\SingleCheckbox"
@@ -345,8 +346,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],
@@ -376,7 +379,8 @@
           {
             "name": "\\Common\\Form\\Elements\\Validators\\DateNotInFuture"
           }
-        ]
+        ],
+        "type": "Common\\InputFilter\\DateParts"
       },
       "type": "Laminas\\InputFilter\\InputFilter"
     }

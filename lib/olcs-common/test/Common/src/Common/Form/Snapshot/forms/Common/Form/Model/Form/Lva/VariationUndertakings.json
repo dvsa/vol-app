@@ -39,9 +39,10 @@
                 "label": "variation.review-declarations.confirm-text",
                 "short-label": "variation.review-declarations.confirm-short-label",
                 "label_attributes": {
-                  "class": "form-control form-control--checkbox form-control--advanced",
+                  "class": "govuk-label govuk-checkboxes__label",
                   "id": "label-declarationConfirmation"
-                }
+                },
+                "error-message": "checkbox.error.variation-declaration"
               },
               "type": "\\Common\\Form\\Elements\\InputFilters\\SingleCheckbox"
             }
@@ -58,7 +59,7 @@
                   "N": "N/A"
                 },
                 "label_attributes": {
-                  "class": "form-control form-control--checkbox form-control--advanced",
+                  "class": "govuk-label govuk-checkboxes__label",
                   "id": "label-noTmConfirmation"
                 }
               }
@@ -108,14 +109,26 @@
               "options": {
                 "label": "interim.application.undertakings.form.checkbox.label",
                 "value_options": {
-                  "Y": "Yes",
-                  "N": "No"
+                  "Y": {
+                    "label": "Yes",
+                    "value": "Y",
+                    "attributes": {
+                      "id": "interim-goods-application-yes"
+                    }
+                  },
+                  "N": {
+                    "label": "No",
+                    "value": "N",
+                    "attributes": {
+                      "id": "interim-goods-application-no"
+                    }
+                  }
                 },
                 "label_attributes": {
                   "class": "form-control form-control--radio form-control--inline"
                 }
               },
-              "type": "\\Laminas\\Form\\Element\\Radio"
+              "type": "\\Common\\Form\\Elements\\Types\\Radio"
             }
           }
         ],
@@ -236,8 +249,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],

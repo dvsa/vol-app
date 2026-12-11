@@ -24,7 +24,7 @@ final class FormErrorsFactoryTest extends MockeryTestCase
 
         $container = m::mock(ContainerInterface::class);
         $container->expects('get')->with(FormElementMessageFormatter::class)->andReturn($mockValidator);
-        $container->expects('get')->with(TranslatorInterface::class)->andReturn($mockTranslator);
+        $container->expects('get')->with('translator')->andReturn($mockTranslator);
 
         $sut = new FormErrorsFactory();
         $this->assertInstanceOf(FormErrors::class, $sut->__invoke($container, FormErrors::class));

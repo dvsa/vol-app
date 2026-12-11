@@ -86,7 +86,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                 ->getMock()
             )
             ->shouldReceive('get')
-            ->with('data')
+            ->with('advertDetails')
             ->andReturn(
                 m::mock(ElementInterface::class)
                     ->shouldReceive('get')
@@ -115,7 +115,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
 
         $this->formHelper
             ->shouldReceive('removeValidator')
-            ->with($form, 'data->permission->permission', ValidatorIdentical::class)
+            ->with($form, 'advertDetails->permission->permission', ValidatorIdentical::class)
             ->once()
             ->shouldReceive('removeValidator')
             ->with($form, 'advertisements->uploadedFileCount', \Common\Validator\ValidateIf::class)

@@ -81,15 +81,22 @@
                 "hint_at_bottom": true,
                 "target_element": {
                   "name": "TradingNames",
-                  "attributes": [],
+                  "attributes": {
+                    "class": "trading-name-field"
+                  },
                   "elements": [
                     {
                       "flags": [],
                       "spec": {
                         "name": "name",
                         "attributes": {
-                          "class": "long",
-                          "id": ""
+                          "class": "long"
+                        },
+                        "options": {
+                          "label": "trading-name",
+                          "label_options": {
+                            "always_wrap": true
+                          }
                         },
                         "type": "Text"
                       }
@@ -116,8 +123,8 @@
                     }
                   ],
                   "fieldsets": [],
-                  "type": "Laminas\\Form\\InputFilterProviderFieldset",
                   "options": {
+                    "wrapperElement": "div",
                     "input_filter_spec": {
                       "name": {
                         "name": "name",
@@ -140,7 +147,8 @@
                       "type": "Laminas\\InputFilter\\InputFilter"
                     },
                     "target_type": "Common\\Form\\Model\\Form\\Lva\\Fieldset\\TradingNames"
-                  }
+                  },
+                  "type": "Laminas\\Form\\InputFilterProviderFieldset"
                 }
               }
             }
@@ -353,10 +361,7 @@
             "spec": {
               "name": "searchPostcode",
               "options": {
-                "label": "Postcode search",
-                "label_attributes": {
-                  "class": "form-element__label"
-                }
+                "wrapperElement": "div"
               },
               "type": "Common\\Form\\Elements\\Types\\PostcodeSearch"
             }
@@ -498,8 +503,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],

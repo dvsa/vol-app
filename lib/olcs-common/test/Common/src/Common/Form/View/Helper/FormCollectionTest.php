@@ -6,12 +6,16 @@ namespace CommonTest\Form\View\Helper;
 
 use Common\Form\Elements\Types\FileUploadList;
 use Common\Form\Elements\Types\FileUploadListItem;
+use Common\Form\Elements\Types\Address;
+use Common\Form\Elements\Types\CompanyNumber;
 use Common\Form\Elements\Types\HoursPerWeek;
 use Common\Form\Elements\Types\PostcodeSearch;
 use Common\Form\Elements\Types\RadioHorizontal;
 use Common\Form\Elements\Types\RadioVertical;
 use Common\Form\View\Helper\FormCollection as FormCollectionViewHelper;
 use Common\Form\View\Helper\FormCollection;
+use Common\Form\View\Helper\FormElementErrors;
+use Common\Form\Elements\Validators\Messages\FormElementMessageFormatter;
 use Common\Form\View\Helper\Readonly\FormFieldset;
 use Laminas\View\Helper\Doctype;
 use Mockery as m;
@@ -84,8 +88,8 @@ final class FormCollectionTest extends MockeryTestCase
         echo $viewHelper($this->element, true);
 
         $this->expectOutputRegex(
-            '/^<fieldset name="test" class="class" data-group="test"><legend>(.*)<\/legend>'
-            . '<span data-template="(.*)"><\/span><p class="hint">(.*)<\/p><\/fieldset>$/'
+            '/^<fieldset class="class" data-group="test" aria-describedby="test-hint"><legend>(.*)<\/legend>'
+            . '<span data-template="(.*)"><\/span><p id="test-hint" class="hint govuk-hint">(.*)<\/p><\/fieldset>$/'
         );
     }
 
@@ -101,9 +105,156 @@ final class FormCollectionTest extends MockeryTestCase
         echo $viewHelper($this->element, true);
 
         $this->expectOutputRegex(
-            '/^<fieldset name="test" class="class" data-group="test"><legend>(.*)<\/legend><p class="hint">(.*)<\/p>'
+            '/^<fieldset class="class" data-group="test" aria-describedby="test-hint"><legend>(.*)<\/legend><p id="test-hint" class="hint govuk-hint">(.*)<\/p>'
             . '<span data-template="(.*)"><\/span><\/fieldset>$/'
         );
+    }
+
+    public function testRenderLegendAsPageHeading(): void
+    {
+        $element = new Fieldset('question');
+        $element->setLabel('Question');
+        $element->setLabelAttributes(['class' => 'govuk-fieldset__legend govuk-fieldset__legend--l']);
+        $element->setOption('legend-as-page-heading', true);
+        $element->setOption('shouldWrap', true);
+
+        $viewHelper = $this->prepareViewHelper();
+        $markup = $viewHelper($element, true);
+        $markup = html_entity_decode($markup, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        $this->assertStringContainsString(
+            '<legend class="govuk-fieldset__legend govuk-fieldset__legend--l"><h1 class="govuk-fieldset__heading">Question</h1></legend>',
+            $markup
+        );
+    }
+
+    public function testRenderFieldsetLabelAsHeading(): void
+    {
+        $element = new Fieldset('authorisation');
+        $element->setLabel('Vehicle authorisation');
+        $element->setOptions(['shouldWrap' => true, 'wrapperElement' => 'div', 'label-as-heading' => true]);
+
+        $markup = $this->prepareViewHelper()($element, true);
+
+        $this->assertStringContainsString('<h2 class="legend">Vehicle authorisation</h2>', $markup);
+        $this->assertStringNotContainsString('<legend', $markup);
+        $this->assertStringStartsWith('<div ', $markup);
+    }
+
+    public function testTradingNameInputHasItsOwnLabelWithoutFieldsetMarkup(): void
+    {
+        $element = new Fieldset('tradingNames[0]', ['wrapperElement' => 'div']);
+        $element->setAttribute('class', 'trading-name-field');
+        $name = new \Laminas\Form\Element\Text('name');
+        $name->setLabel('trading-name');
+        $name->setLabelAttributes(['class' => 'form-element__question']);
+        $name->setLabelOption('always_wrap', true);
+        $element->add($name);
+
+        $markup = $this->prepareViewHelper(true)($element, true);
+
+        self::assertStringContainsString('<div class="trading-name-field"', $markup);
+        self::assertMatchesRegularExpression(
+            '/<label class="form-element__question"><span>trading-name<\\/span><input[^>]*><\\/label>/',
+            $markup
+        );
+        self::assertStringNotContainsString('<fieldset', $markup);
+        self::assertStringNotContainsString('<legend', $markup);
+    }
+
+    public function testSafetyTableRendersTranslatedSubtitleAfterLegend(): void
+    {
+        $builder = new \Laminas\Form\Annotation\AttributeBuilder();
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            $builder->getFormSpecification(\Common\Form\Model\Form\Lva\Safety::class)
+        );
+        $tableSpec = array_values(array_filter(
+            $spec['fieldsets'],
+            static fn(array $item): bool => $item['spec']['name'] === 'table'
+        ))[0]['spec'];
+        $element = new Fieldset('table', $tableSpec['options']);
+        $element->add(['name' => 'rows', 'type' => 'Hidden']);
+
+        $translator = m::mock(Translator::class)->makePartial();
+        $translator->shouldReceive('translate')->andReturnUsing(
+            static fn($key) => match ($key) {
+                'safety-inspection-providers.table.title' => 'Inspection providers',
+                'safety-inspection-providers.table.subtitle' => '<p>Provider <strong>guidance</strong></p>',
+                default => $key,
+            }
+        );
+        $helper = $this->prepareViewHelper(true);
+        $helper->setTranslator($translator);
+        $helper->getView()->plugin('translate')->setTranslator($translator);
+        $helper->getView()->getHelperPluginManager()->setService(
+            'formhidden',
+            (new Helper\FormHidden())->setView($helper->getView())
+        );
+
+        $markup = $helper($element, false);
+
+        self::assertStringContainsString(
+            '<h2 class="legend">Inspection providers</h2><p>Provider <strong>guidance</strong></p>',
+            $markup
+        );
+        self::assertMatchesRegularExpression('/<\/p>.*<input[^>]*name="rows"/', $markup);
+        self::assertStringNotContainsString('&lt;strong&gt;', $markup);
+    }
+
+    public function testOperatingCentreGroupsOnlyVehicleNumbers(): void
+    {
+        $builder = new \Laminas\Form\Annotation\AttributeBuilder();
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            $builder->getFormSpecification(\Common\Form\Model\Form\Lva\OperatingCentre::class)
+        );
+        self::assertSame(
+            ['address', 'data', 'advertDetails', 'advertisements', 'form-actions'],
+            array_column(array_column($spec['fieldsets'], 'spec'), 'name')
+        );
+        $spec['fieldsets'] = array_values(array_filter(
+            $spec['fieldsets'],
+            static fn(array $item): bool => in_array($item['spec']['name'], ['data', 'advertDetails'], true)
+        ));
+        $spec['elements'] = [];
+        $spec['input_filter'] = array_intersect_key($spec['input_filter'], array_flip(['data', 'advertDetails']));
+        $form = (new \Laminas\Form\Factory())->createForm($spec);
+        $form->get('advertDetails')->get('guidance')->setValue('<div class="newspaper-advert">Advert guidance</div>');
+        $form->prepare();
+
+        $helper = $this->prepareViewHelper(true);
+        $view = $helper->getView();
+        $view->setResolver(new \Laminas\View\Resolver\TemplatePathStack([
+            'script_paths' => [__DIR__ . '/../../../../../../../Common/view'],
+        ]));
+        $view->getHelperPluginManager()->setService('forminput', (new Helper\FormInput())->setView($view));
+        $view->getHelperPluginManager()->setService('formLabel', (new Helper\FormLabel())->setView($view));
+        $view->getHelperPluginManager()->setService(
+            'formcheckbox',
+            (new \Common\Form\View\Helper\FormCheckbox(new Helper\FormCheckbox()))->setView($view)
+        );
+        $helper->setElementHelper((new \Common\Form\View\Helper\FormRow())->setView($view));
+        $markup = $helper($form->get('data')) . $helper($form->get('advertDetails'));
+
+        $document = new \DOMDocument();
+        $document->loadHTML($markup);
+        $xpath = new \DOMXPath($document);
+        self::assertSame(1, $xpath->query('//fieldset[@data-group="data"]//input[@name="data[noOfVehiclesRequired]"]')->length);
+        self::assertSame(1, $xpath->query('//fieldset[@data-group="data"]//input[@name="data[noOfTrailersRequired]"]')->length);
+        self::assertSame(0, $xpath->query('//fieldset[@data-group="data"]//*[@class="newspaper-advert" or @id="permission"]')->length);
+        self::assertSame(1, $xpath->query('//fieldset[@data-group="data"]/following-sibling::div[@data-group="advertDetails"]//*[@class="newspaper-advert"]')->length);
+        self::assertSame(1, $xpath->query('//div[@data-group="advertDetails"]//input[@id="permission"]')->length);
+
+        $form->setData([
+            'data' => ['noOfVehiclesRequired' => '1', 'noOfTrailersRequired' => '0'],
+            'advertDetails' => ['permission' => ['permission' => 'N']],
+        ]);
+        self::assertFalse($form->isValid());
+        self::assertNotEmpty($form->getMessages()['advertDetails']['permission']['permission']);
+        $form->setData([
+            'data' => ['noOfVehiclesRequired' => '1', 'noOfTrailersRequired' => '0'],
+            'advertDetails' => ['permission' => ['permission' => 'Y']],
+        ]);
+        self::assertTrue($form->isValid(), var_export($form->getMessages(), true));
     }
 
     /**
@@ -118,8 +269,8 @@ final class FormCollectionTest extends MockeryTestCase
         echo $viewHelper($this->element, true);
 
         $this->expectOutputRegex(
-            '/^<fieldset name="test" class="class" data-group="test"><legend>(.*)<\/legend><p class="hint">(.*)<\/p>'
-            . '<fieldset name="(.*)" data-group="(.*)"><\/fieldset><span data-template="(.*)"><\/span><\/fieldset>/'
+            '/^<fieldset class="class" data-group="test" aria-describedby="test-hint"><legend>(.*)<\/legend><p id="test-hint" class="hint govuk-hint">(.*)<\/p>'
+            . '<fieldset data-group="(.*)"><\/fieldset><span data-template="(.*)"><\/span><\/fieldset>/'
         );
     }
 
@@ -128,39 +279,407 @@ final class FormCollectionTest extends MockeryTestCase
      */
     public function testRenderForPostCodeElement(): void
     {
-        $this->element = new PostcodeSearch('postcode');
+        $this->element = $this->postcodeSearch('postcode', ['wrapperElement' => 'div']);
+        $this->element->prepareElement(new Form());
 
         $viewHelper = $this->prepareViewHelper();
 
         echo $viewHelper($this->element, true);
 
         $this->expectOutputRegex(
-            '/^<fieldset name="postcode" data-group="postcode">'
-            . '<label class=\"govuk-visually-hidden\" for=\"postcodeInput([0-9]+)\">Postcode search<\/label>'
+            '/^<div class="postcode-search" data-group="postcode">'
+            . '<label for=\"postcodeInput([0-9]+)\">Address postcode<\/label>'
             . '<label for=\"selectAddress([0-9]+)\">postcode.select_address.label<\/label>'
-            . '<\/fieldset>$/'
+            . '<\/div>$/'
         );
     }
 
-    /**
-     * @outputBuffering disabled
-     */
     public function testRenderForPostCodeElementWithMessages(): void
     {
-        $this->element = new PostcodeSearch('postcode');
+        $this->element = $this->postcodeSearch('postcode');
         $this->element->setMessages(['Message']);
 
-        $viewHelper = $this->prepareViewHelper();
+        $viewHelper = $this->prepareViewHelper(true);
 
-        echo $viewHelper($this->element, true);
+        $markup = $viewHelper($this->element, true);
 
-        $this->expectOutputRegex(
-            '/^<div class="validation-wrapper"><ul><li>(.*)<\/li><\/ul>'
-            . '<fieldset name="postcode" data-group="postcode">'
-            . '<label class=\"govuk-visually-hidden\" for=\"postcodeInput([0-9]+)\">Postcode search<\/label>'
-            . '<label for=\"selectAddress([0-9]+)\">postcode.select_address.label<\/label>'
-            . '<\/fieldset><\/div>$/'
+        $this->assertStringStartsWith('<div class="validation-wrapper">', $markup);
+        $this->assertStringContainsString('id="postcode-error"', $markup);
+        $this->assertStringContainsString('aria-describedby="postcode-error"', $markup);
+    }
+
+    public function testCompanyNumberInputDescribesItsHint(): void
+    {
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            (new \Laminas\Form\Annotation\AttributeBuilder())->getFormSpecification(
+                \Common\Form\Model\Form\Lva\Fieldset\BusinessDetails::class
+            )
         );
+        $element = (new \Laminas\Form\Factory())->createFieldset($spec['fieldsets'][0]['spec']);
+        $form = new Form();
+        $data = new Fieldset('data');
+        $data->add($element);
+        $form->add($data);
+        $form->prepare();
+
+        $viewHelper = $this->prepareViewHelper(true);
+        $view = $viewHelper->getView();
+        $view->getHelperPluginManager()->setService(
+            'form_plain_text',
+            (new \Common\Form\View\Helper\FormPlainText())->setView($view)
+        );
+        $view->getHelperPluginManager()->setService('forminput', (new Helper\FormInput())->setView($view));
+        $viewHelper->setElementHelper((new \Common\Form\View\Helper\FormRow())->setView($view));
+
+        $document = new \DOMDocument();
+        $markup = $viewHelper($element, true);
+        $document->loadHTML($markup);
+        $xpath = new \DOMXPath($document);
+
+        self::assertSame(
+            'company-number-hint',
+            $xpath->evaluate('string(//input[@id="company_number"]/@aria-describedby)')
+        );
+        self::assertSame(1, $xpath->query('//div[@id="company-number-hint" and @class="field hint"]')->length);
+        self::assertSame(0, $xpath->query('//*[@id="company-number-hint"]/*')->length);
+        self::assertSame(
+            'selfserve-business-registered-company-description',
+            $xpath->evaluate('string(//*[@id="company-number-hint"])')
+        );
+        self::assertSame(1, $xpath->query('//div[@data-group="data[companyNumber]"]')->length);
+        self::assertSame(1, $xpath->query('//div[@data-company-number-lookup="true"]')->length);
+        self::assertSame(0, $xpath->query('//fieldset | //legend')->length);
+        self::assertSame(1, $xpath->query('//label[@for="company_number" and @class="legend"]')->length, $markup);
+
+        $element->setMessages([['Invalid company number']]);
+        $document->loadHTML($viewHelper($element, true));
+        $xpath = new \DOMXPath($document);
+        self::assertSame(1, $xpath->query('//div[@class="validation-wrapper"]//div[@data-company-number-lookup="true"]')->length);
+    }
+
+    public function testCollectionCanLabelAChildInput(): void
+    {
+        $element = new Fieldset('search');
+        $element->setLabel('Search');
+        $element->setOption('wrapperElement', 'div');
+        $element->setLabelAttributes(['for' => 'query', 'class' => 'question', 'title' => 'Search "here"']);
+        $input = new \Laminas\Form\Element\Text('query');
+        $input->setAttribute('id', 'query');
+        $element->add($input);
+
+        $helper = $this->prepareViewHelper(true);
+        $view = $helper->getView();
+        $view->getHelperPluginManager()->setService('forminput', (new Helper\FormInput())->setView($view));
+        $helper->setElementHelper((new \Common\Form\View\Helper\FormRow())->setView($view));
+
+        $document = new \DOMDocument();
+        $document->loadHTML($helper($element, true));
+        $xpath = new \DOMXPath($document);
+
+        self::assertSame(1, $xpath->query('//div[@data-group="search"]/label[@for="query" and text()="Search"]')->length);
+        self::assertSame(1, $xpath->query('//input[@id="query"]')->length);
+        $label = $xpath->query('//label[@for="query"]')->item(0);
+        self::assertSame('question', $label->getAttribute('class'));
+        self::assertSame('Search "here"', $label->getAttribute('title'));
+    }
+
+    public function testContextualPostcodeSearchHasVisibleLabelAndNoFieldset(): void
+    {
+        $element = $this->postcodeSearch('searchPostcode', ['wrapperElement' => 'div']);
+        $element->setOption('address_type', 'postcode.type.home');
+        $element->prepareElement(new Form());
+        $element->setMessages(['Please enter a postcode']);
+        $viewHelper = $this->prepareViewHelper(true);
+        $viewHelper->setElementHelper((new \Common\Form\View\Helper\FormRow())->setView($viewHelper->getView()));
+
+        $markup = $viewHelper($element, true);
+        $document = new \DOMDocument();
+        $document->loadHTML($markup);
+        $xpath = new \DOMXPath($document);
+        $id = $element->get('postcode')->getAttribute('id');
+
+        self::assertSame(0, $xpath->query('//fieldset | //legend')->length);
+        self::assertSame(1, $xpath->query('//div[contains(concat(" ", normalize-space(@class), " "), " postcode-search ")]')->length);
+        self::assertSame(1, $xpath->query('//label[@for="' . $id . '" and text()="Home address postcode"]')->length);
+        self::assertSame(1, $xpath->query('//input[@id="' . $id . '" and @aria-describedby="searchPostcode-error"]')->length);
+        self::assertSame(1, $xpath->query('//button[text()="Find home address"]')->length);
+        self::assertSame(1, $xpath->query('//div[contains(@class, "postcode-search__input")]/input[@id="' . $id . '"]')->length);
+        self::assertSame(1, $xpath->query('//div[contains(@class, "postcode-search__button")]/button')->length);
+        self::assertSame(1, $xpath->query('//a[text()="Enter home address manually"]')->length);
+    }
+
+    public function testUntypedAddressRendersGenericPostcodeSearchLabels(): void
+    {
+        $form = new Form('test');
+        $address = new Address('address');
+        $search = $this->postcodeSearch('searchPostcode', ['wrapperElement' => 'div']);
+        $address->add($search);
+        $form->add($address);
+        $form->prepare();
+        $helper = $this->prepareViewHelper(true);
+        $helper->setElementHelper((new \Common\Form\View\Helper\FormRow())->setView($helper->getView()));
+
+        $document = new \DOMDocument();
+        $document->loadHTML($helper($address));
+        $xpath = new \DOMXPath($document);
+        $id = $search->get('postcode')->getAttribute('id');
+
+        self::assertSame(1, $xpath->query('//label[@for="' . $id . '" and text()="Address postcode"]')->length);
+        self::assertSame(1, $xpath->query('//button[text()="Find address"]')->length);
+        self::assertSame(1, $xpath->query('//a[text()="Enter address manually"]')->length);
+    }
+
+    public function testAdvertContentUsesContainersAndKeepsDateFieldset(): void
+    {
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            (new \Laminas\Form\Annotation\AttributeBuilder())->getFormSpecification(
+                \Common\Form\Model\Form\Lva\OperatingCentre::class
+            )
+        );
+        $spec['fieldsets'] = array_values(array_filter(
+            $spec['fieldsets'],
+            static fn(array $item): bool => $item['spec']['name'] === 'advertisements'
+        ));
+        $spec['elements'] = [];
+        unset($spec['input_filter']);
+        $elements = new \Laminas\Form\FormElementManager(new \Laminas\ServiceManager\ServiceManager());
+        $elements->setAlias('DateSelect', \Common\Form\Elements\Custom\DateSelect::class);
+        $elements->setInvokableClass(
+            \Common\Form\Elements\Custom\DateSelect::class,
+            \Common\Form\Elements\Custom\DateSelect::class
+        );
+        $form = (new \Laminas\Form\Factory($elements))->createForm($spec);
+        $form->prepare();
+        $content = $form->get('advertisements')->get('adPlacedContent');
+
+        $helper = $this->prepareViewHelper(true);
+        $view = $helper->getView();
+        $plugins = $view->getHelperPluginManager();
+        $plugins->setService('formfile', new Helper\FormFile());
+        $plugins->setService('formhidden', new Helper\FormHidden());
+        $plugins->setService('forminput', new Helper\FormInput());
+        $plugins->setService('form', new Helper\Form());
+        $dateHelper = new \Common\Form\View\Helper\FormDateSelect();
+        $dateHelper->setView($view);
+        $dateHelper->setTranslator($this->translator());
+        $plugins->setService('formdateselect', $dateHelper);
+        $row = new \Common\Form\View\Helper\FormRow();
+        $row->setView($view);
+        $row->setTranslator($this->translator());
+        $helper->setElementHelper($row);
+
+        $document = new \DOMDocument();
+        $document->loadHTML($helper($content, true));
+        $xpath = new \DOMXPath($document);
+        self::assertSame(1, $xpath->query('//div[@data-group="advertisements[adPlacedContent]"]')->length);
+        self::assertSame(1, $xpath->query('//div[@class="file-uploader"]')->length);
+        self::assertSame(0, $xpath->query('//fieldset[contains(@class, "file-uploader")] | //div/legend')->length);
+        self::assertSame(1, $xpath->query('//div[@class="file-uploader"]/label[@for]')->length);
+        self::assertSame(1, $xpath->query('//fieldset[.//input[@id="adPlacedDate_day"]]')->length);
+        self::assertSame(1, $xpath->query('//div[@class="file-uploader"]//input[@type="file"]')->length);
+        self::assertSame(1, $xpath->query('//fieldset[@class="date adPlacedDate"]/legend')->length);
+
+        $content->get('adPlacedDate')->setMessages(['dateMissing' => 'Enter a date']);
+        $document->loadHTML($helper($content, true));
+        $xpath = new \DOMXPath($document);
+        self::assertSame(1, $xpath->query('//div[@class="validation-wrapper"]//fieldset[@class="date adPlacedDate"]/legend')->length);
+    }
+
+    public function testCertificateUploadLabelsInputAndDescribesHintsAndErrors(): void
+    {
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            (new \Laminas\Form\Annotation\AttributeBuilder())->getFormSpecification(
+                \Common\Form\Model\Form\Lva\Fieldset\TransportManager\Details::class
+            )
+        );
+        $spec['fieldsets'] = array_values(array_filter(
+            $spec['fieldsets'],
+            static fn(array $item): bool => $item['spec']['name'] === 'certificate'
+        ));
+        $spec['elements'] = [];
+        unset($spec['input_filter']);
+        $details = (new \Laminas\Form\Factory())->createFieldset($spec);
+        $details->setName('details');
+        $form = new Form();
+        $form->add($details);
+        $form->prepare();
+        $upload = $form->get('details')->get('certificate');
+        $file = $upload->get('file');
+        $file->setAttribute('aria-describedby', 'existing-description');
+        $file->setMessages(['invalid' => 'Invalid file']);
+        $upload->get('fileCount')->setMessages(['missing' => 'Upload a certificate']);
+        $upload->get('__messages__')->setMessages(['upload' => 'Upload failed']);
+
+        $helper = $this->prepareViewHelper(true);
+        $view = $helper->getView();
+        $plugins = $view->getHelperPluginManager();
+        $plugins->setService('formfile', new Helper\FormFile());
+        $plugins->setService('formhidden', new Helper\FormHidden());
+        $plugins->setService('forminput', new Helper\FormInput());
+        $plugins->setService('form', new Helper\Form());
+        $row = new \Common\Form\View\Helper\FormRow();
+        $row->setView($view);
+        $row->setTranslator($this->translator());
+        $helper->setElementHelper($row);
+
+        $document = new \DOMDocument();
+        $document->loadHTML($helper($upload, true));
+        $xpath = new \DOMXPath($document);
+        $input = $xpath->query('//input[@type="file"]')->item(0);
+        self::assertNotNull($input);
+        $id = $input->getAttribute('id');
+        self::assertSame(1, $xpath->query('//div[contains(@class, "file-uploader")]/label[@for="' . $id . '"]')->length);
+        self::assertSame(0, $xpath->query('//fieldset | //legend')->length);
+        self::assertSame('details[certificate]', $xpath->evaluate('string(//div[contains(@class, "file-uploader")]/@data-group)'));
+        $descriptions = explode(' ', $input->getAttribute('aria-describedby'));
+        self::assertContains('existing-description', $descriptions);
+        foreach (['details[certificate]-hint', $id . '-hint', $id . '-error', 'details[certificate][fileCount]-error', 'details[certificate][__messages__]-error'] as $description) {
+            self::assertContains($description, $descriptions);
+            self::assertSame(1, $xpath->query('//*[@id="' . $description . '"]')->length);
+        }
+    }
+
+    public function testUnlabelledUploadKeepsBrowseLabelWithoutEmptyDescriptions(): void
+    {
+        $upload = new Fieldset('upload');
+        $upload->setAttribute('class', 'file-uploader');
+        $file = new \Common\Form\Elements\Types\AttachFilesButton('file');
+        $file->setOptions(['value' => 'Choose file']);
+        $upload->add($file);
+        $form = new Form();
+        $form->add($upload);
+        $form->prepare();
+
+        $helper = $this->prepareViewHelper(true);
+        $view = $helper->getView();
+        $view->getHelperPluginManager()->setService('formfile', new Helper\FormFile());
+        $row = new \Common\Form\View\Helper\FormRow();
+        $row->setView($view);
+        $row->setTranslator($this->translator());
+        $helper->setElementHelper($row);
+
+        $document = new \DOMDocument();
+        $document->loadHTML($helper($upload, true));
+        $xpath = new \DOMXPath($document);
+        self::assertSame(0, $xpath->query('//fieldset | //legend | //div[@class="file-uploader"]/label')->length);
+        self::assertSame(1, $xpath->query('//label[contains(text(), "Choose file")]/input[@type="file"]')->length);
+        self::assertSame(0, $xpath->query('//input[@type="file"]/@aria-describedby')->length);
+    }
+
+    public function testPostcodeSearchRendersTranslatedLabels(): void
+    {
+        $translations = [
+            [
+                'postcode.input' => '%s address postcode',
+                'postcode.find' => 'Find %s address',
+                'postcode.manual_entry' => 'Enter %s address manually',
+                'postcode.type.home' => 'home',
+            ],
+            [
+                'postcode.input' => 'Cod post y cyfeiriad %s',
+                'postcode.find' => "Dod o hyd i'r cyfeiriad %s",
+                'postcode.manual_entry' => 'Rhowch y cyfeiriad %s â llaw',
+                'postcode.type.home' => 'cartref',
+            ],
+        ];
+
+        foreach ($translations as $messages) {
+            $translator = m::mock(\Laminas\I18n\Translator\TranslatorInterface::class);
+            $translator->shouldReceive('translate')->andReturnUsing(
+                static fn($key) => $messages[$key] ?? $key
+            );
+            $helper = $this->prepareViewHelper(true);
+            $view = $helper->getView();
+            $view->plugin('translate')->setTranslator($translator);
+            $view->plugin('formbutton')->setTranslator($translator);
+            $row = (new \Common\Form\View\Helper\FormRow())->setView($view);
+            $row->setTranslator($translator);
+            $helper->setElementHelper($row);
+
+            $search = new PostcodeSearch($translator, 'searchPostcode', ['wrapperElement' => 'div']);
+            $search->setOption('address_type', 'postcode.type.home');
+            $search->prepareElement(new Form());
+            $markup = $helper($search, true);
+
+            $markup = html_entity_decode($markup, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            foreach (['postcode.input', 'postcode.find', 'postcode.manual_entry'] as $key) {
+                self::assertStringContainsString(
+                    ucfirst(sprintf($messages[$key], $messages['postcode.type.home'])),
+                    $markup
+                );
+            }
+        }
+    }
+
+    public function testAddressFieldsetsRenderDistinctPostcodeSearchControls(): void
+    {
+        $form = new Form('test');
+        $types = ['home', 'work', 'correspondence', 'establishment', 'consultant'];
+        foreach ($types as $name) {
+            $address = new Address($name, [
+                'label' => ucfirst($name) . ' address',
+                'address_type' => 'postcode.type.' . $name,
+            ]);
+            $address->add($this->postcodeSearch('searchPostcode', ['wrapperElement' => 'div']));
+            $form->add($address);
+        }
+        $form->prepare();
+        $helper = $this->prepareViewHelper(true);
+        $markup = '';
+        foreach ($types as $name) {
+            $markup .= $helper($form->get($name));
+        }
+
+        $document = new \DOMDocument();
+        $document->loadHTML($markup);
+        $xpath = new \DOMXPath($document);
+
+        self::assertSame(count($types), $xpath->query('//fieldset')->length);
+        foreach ($types as $type) {
+            $name = ucfirst($type);
+            $fieldset = $xpath->query('//fieldset[legend="' . $name . ' address"]')->item(0);
+            self::assertNotNull($fieldset);
+            self::assertSame(1, $xpath->query('.//label[text()="' . $name . ' address postcode"]', $fieldset)->length);
+            self::assertSame(1, $xpath->query('.//button[text()="Find ' . $type . ' address"]', $fieldset)->length);
+            self::assertSame(1, $xpath->query('.//a[text()="Enter ' . $type . ' address manually"]', $fieldset)->length);
+        }
+    }
+
+    public function testPostcodeInputDescribesFieldsetErrors(): void
+    {
+        $element = $this->postcodeSearch('lookup');
+        $element->setAttribute('id', 'address-lookup');
+        $element->setMessages(['First error', 'Second error']);
+        $postcode = $element->get('postcode');
+        $postcode->setAttribute('type', 'text');
+        $postcode->setAttribute('aria-describedby', 'existing-hint');
+        $viewHelper = $this->prepareViewHelper(true);
+
+        $viewHelper($element, true);
+        $markup = $viewHelper($element, true);
+
+        $this->assertSame('existing-hint address-lookup-error', $postcode->getAttribute('aria-describedby'));
+        $this->assertStringContainsString(
+            'aria-describedby="existing-hint address-lookup-error"',
+            html_entity_decode($markup, ENT_QUOTES, 'UTF-8')
+        );
+        $this->assertStringContainsString('<div id="address-lookup-error">', $markup);
+        $this->assertSame(1, substr_count($markup, 'id="address-lookup-error"'));
+    }
+
+    public function testPostcodeInputWithoutErrorsPreservesDescriptions(): void
+    {
+        $element = $this->postcodeSearch('lookup');
+        $postcode = $element->get('postcode');
+        $postcode->setAttribute('type', 'text');
+        $postcode->setAttribute('aria-describedby', 'existing-hint');
+        $viewHelper = $this->prepareViewHelper(true);
+
+        $markup = $viewHelper($element, true);
+
+        $this->assertSame('existing-hint', $postcode->getAttribute('aria-describedby'));
+        $this->assertStringContainsString('aria-describedby="existing-hint"', $markup);
+        $this->assertStringNotContainsString('lookup-error', $markup);
     }
 
     /**
@@ -168,23 +687,60 @@ final class FormCollectionTest extends MockeryTestCase
      *
      * @return FormCollectionViewHelper
      */
-    private function prepareViewHelper()
+    private function postcodeSearch(string $name, array $options = []): PostcodeSearch
     {
-        $translator = new Translator();
+        return new PostcodeSearch($this->translator(), $name, $options);
+    }
+
+    private function translator(): Translator
+    {
+        $translator = m::mock(Translator::class)->makePartial();
+        $messages = [
+            'postcode.input' => '%s address postcode',
+            'postcode.find' => 'Find %s address',
+            'postcode.manual_entry' => 'Enter %s address manually',
+            'postcode.type.home' => 'home',
+            'postcode.type.work' => 'work',
+            'postcode.type.correspondence' => 'correspondence',
+            'postcode.type.establishment' => 'establishment',
+            'postcode.type.consultant' => 'consultant',
+        ];
+        $translator->shouldReceive('translate')->andReturnUsing(
+            static fn($key) => $messages[$key] ?? $key
+        );
+        return $translator;
+    }
+
+    private function prepareViewHelper(bool $useCommonErrors = false)
+    {
+        $translator = $this->translator();
         $translateHelper = new Translate();
         $translateHelper->setTranslator($translator);
 
-        $doctype = m::mock(Doctype::class);
+        $doctype = $useCommonErrors ? new Doctype() : m::mock(Doctype::class);
 
         $container = m::mock(ContainerInterface::class);
         $helpers = new HelperPluginManager($container);
         $helpers->setService('formrow', new Helper\FormRow());
-        $helpers->setService('form_element_errors', new Helper\FormElementErrors());
+        $helpers->setService(
+            'form_element_errors',
+            $useCommonErrors
+                ? new FormElementErrors(new FormElementMessageFormatter($translator), $translator)
+                : new Helper\FormElementErrors()
+        );
         $helpers->setService('translate', $translateHelper);
         $helpers->setService('doctype', $doctype);
-
         $view = new PhpRenderer();
         $view->setHelperPluginManager($helpers);
+
+        if ($useCommonErrors) {
+            $helpers->setService('form_element', (new \Common\Form\View\Helper\FormElement())->setView($view));
+            $helpers->setService('formtext', (new Helper\FormText())->setView($view));
+            $helpers->setService('form_label', (new Helper\FormLabel())->setView($view));
+            $helpers->setService('formbutton', (new Helper\FormButton())->setView($view));
+            $helpers->setService('formselect', (new Helper\FormSelect())->setView($view));
+            $helpers->get('formrow')->setView($view);
+        }
 
         $viewHelper = new FormCollectionViewHelper();
         $viewHelper->setView($view);
@@ -210,6 +766,7 @@ final class FormCollectionTest extends MockeryTestCase
         $mockFieldset = m::mock(\Laminas\Form\FieldsetInterface::class);
         $mockFieldset->shouldReceive('getMessages')->andReturn([]);
         $mockFieldset->shouldReceive('getAttribute')->with('class')->andReturn('unit_CssClass');
+        $mockFieldset->shouldReceive('getAttribute')->with('id')->andReturn('unit-test');
         $mockFieldset->shouldReceive('getAttributes')->andReturn([]);
         $mockFieldset->shouldReceive('getIterator')->andReturn($iterator);
         $mockFieldset->shouldReceive('getOption')->with('readonly')->andReturn(true);
@@ -269,9 +826,9 @@ final class FormCollectionTest extends MockeryTestCase
 
         $this->assertEquals('<div class="help__text">' .
         '<h3 class="file__heading">_TRANSL_common.file-upload.table.col.FileName</h3>' .
-        '<ul name="files" title="unit_attr1" data-group="files">' .
-        '<p class="hint">_TRANSL_@unit_hint@</p>' .
-        '<li name="file1" data-group="file1"></li>' .
+        '<ul title="unit_attr1" data-group="files" aria-describedby="files-hint">' .
+        '<p id="files-hint" class="hint govuk-hint">_TRANSL_@unit_hint@</p>' .
+        '<li data-group="file1"></li>' .
         '</ul>' .
         '</div>', $actual);
     }
@@ -287,7 +844,7 @@ final class FormCollectionTest extends MockeryTestCase
 
         echo $viewHelper($this->element, true);
 
-        $this->expectOutputRegex('/^<li name="files" data-group="files"><\/li>$/');
+        $this->expectOutputRegex('/^<li data-group="files"><\/li>$/');
     }
 
     /**
@@ -312,7 +869,7 @@ final class FormCollectionTest extends MockeryTestCase
 
         $this->expectOutputRegex(
             '/^<div class="validation-wrapper"><ul><li>(.*)<\/li><\/ul>'
-            . '<fieldset name="hpw" data-group="hpw"><\/fieldset><\/div>$/'
+            . '<fieldset data-group="hpw"><\/fieldset><\/div>$/'
         );
     }
 
@@ -378,8 +935,8 @@ final class FormCollectionTest extends MockeryTestCase
         echo $viewHelper($this->element, true);
 
         $this->expectOutputRegex(
-            '/^<fieldset name="test" class="class" data-group="test"><legend>(.*)<\/legend>'
-            . '<span data-template="(.*)"><\/span><p class="form-hint">(.*)<\/p><\/fieldset>$/'
+            '/^<fieldset class="class" data-group="test" aria-describedby="test-hint"><legend>(.*)<\/legend>'
+            . '<span data-template="(.*)"><\/span><p id="test-hint" class="form-hint">(.*)<\/p><\/fieldset>$/'
         );
     }
 }

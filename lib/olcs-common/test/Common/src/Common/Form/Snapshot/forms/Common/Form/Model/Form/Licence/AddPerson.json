@@ -115,8 +115,7 @@
               "options": {
                 "label": "Date of Birth",
                 "create_empty_option": true,
-                "render_delimiters": false,
-                "error-message": "Enter date of birth"
+                "render_delimiters": false
               },
               "type": "DateSelect"
             }
@@ -182,8 +181,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],
@@ -247,6 +248,7 @@
       "birthDate": {
         "name": "birthDate",
         "required": true,
+        "type": "Common\\InputFilter\\PersonDateOfBirth",
         "filters": [
           {
             "name": "DateSelectNullifier"
@@ -263,7 +265,10 @@
             }
           },
           {
-            "name": "\\Common\\Form\\Elements\\Validators\\DateNotInFuture"
+            "name": "\\Dvsa\\Olcs\\Transfer\\Validators\\DateOfBirth",
+            "options": {
+              "format": "Y-m-d"
+            }
           }
         ]
       },

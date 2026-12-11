@@ -25,7 +25,7 @@ final class Create extends AbstractCommand
     #[Transfer\Optional]
     protected $position;
 
-    #[Transfer\Partial('Dvsa\Olcs\Transfer\Command\Partial\Person')]
+    #[Transfer\Partial('Dvsa\Olcs\Transfer\Command\Partial\OrganisationPerson')]
     protected $person;
 
     public function getOrganisation()

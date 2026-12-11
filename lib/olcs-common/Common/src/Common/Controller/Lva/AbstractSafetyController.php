@@ -525,6 +525,8 @@ abstract class AbstractSafetyController extends AbstractController
         $this->formHelper
             ->populateFormTable($form->get('table'), $table);
 
+        $form->get('table')->get('rows')->setOption('error-anchor', 'add');
+
         return $form;
     }
 }
