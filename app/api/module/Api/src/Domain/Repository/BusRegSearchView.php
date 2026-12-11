@@ -88,6 +88,11 @@ class BusRegSearchView extends AbstractRepository
                 ->setParameter('status', $query->getStatus());
         }
 
+        if (method_exists($query, 'getRegNo') && !empty($query->getRegNo())) {
+            $qb->andWhere($qb->expr()->eq($this->alias . '.regNo', ':regNo'))
+                ->setParameter('regNo', $query->getRegNo());
+        }
+
         // OLCS-14215 - need to group by id
         // otherwise we can get multiple rows per id which dehydrates to one object
         $qb->groupBy($this->alias . '.id');

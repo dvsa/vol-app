@@ -132,4 +132,17 @@ final class BusRegSearchViewTest extends RepositoryTestCase
         );
         $this->assertSame('1234', $qb->getParameter('licId')->getValue());
     }
+
+    public function testApplyListFiltersByRegNo(): void
+    {
+        $qb = $this->createRealQb();
+
+        $this->sut->applyListFilters($qb, SearchViewList::create(['licId' => '1234', 'regNo' => 'PB1234567/1']));
+
+        $this->assertSame(
+            'SELECT m' . self::FROM . ' WHERE m.licId = :licId AND m.regNo = :regNo GROUP BY m.id',
+            $qb->getDQL(),
+        );
+        $this->assertSame('PB1234567/1', $qb->getParameter('regNo')->getValue());
+    }
 }
