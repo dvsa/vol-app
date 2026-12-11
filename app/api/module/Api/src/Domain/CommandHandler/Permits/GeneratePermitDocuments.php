@@ -40,6 +40,9 @@ final class GeneratePermitDocuments extends AbstractCommandHandler
     #[\Override]
     public function handleCommand(CommandInterface $command)
     {
+        $this->result = new Result();
+        $this->coverLetterLicenceIds = [];
+
         foreach ($command->getIds() as $id) {
             $irhpPermit = $this->getRepo()->fetchById($id, Query::HYDRATE_OBJECT);
 

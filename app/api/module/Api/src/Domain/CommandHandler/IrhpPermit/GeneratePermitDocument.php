@@ -93,6 +93,8 @@ final class GeneratePermitDocument extends AbstractCommandHandler
     #[\Override]
     public function handleCommand(CommandInterface $command)
     {
+        $this->result = new Result();
+
         $irhpPermit = $this->getRepo()->fetchById($command->getIrhpPermit(), Query::HYDRATE_OBJECT);
 
         // get document template
