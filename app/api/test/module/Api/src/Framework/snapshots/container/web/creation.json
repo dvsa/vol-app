@@ -85,6 +85,7 @@
     },
     "Dvsa\\Olcs\\Api\\Service\\AddressHelper\\AddressHelperService": "Dvsa\\Olcs\\Api\\Service\\AddressHelper\\AddressHelperService",
     "Dvsa\\Olcs\\Api\\Service\\Common\\CurrentDateTimeFactory": "Dvsa\\Olcs\\Api\\Service\\Common\\CurrentDateTimeFactory",
+    "Dvsa\\Olcs\\Api\\Service\\CompaniesHouse\\CompaniesHousePeople": "Dvsa\\Olcs\\Api\\Service\\CompaniesHouse\\CompaniesHousePeople",
     "Dvsa\\Olcs\\Api\\Service\\Cpms\\ApiServiceFactory": {
       "error": "TypeError: Dvsa\\Olcs\\Cpms\\Service\\ApiServiceFactory::__construct(): Argument #2 ($userId) must be of type string, null given, called in {app}/module/Api/src/Service/Cpms/ApiServiceFactory.php"
     },
@@ -231,6 +232,9 @@
     "Dvsa\\Olcs\\Auth\\Service\\AuthenticationServiceInterface": "Dvsa\\Olcs\\Auth\\Service\\AuthenticationService",
     "Dvsa\\Olcs\\Auth\\Service\\PasswordService": "Dvsa\\Olcs\\Auth\\Service\\PasswordService",
     "Dvsa\\Olcs\\CompaniesHouse\\Service\\Client": "Dvsa\\Olcs\\CompaniesHouse\\Service\\Client",
+    "Dvsa\\Olcs\\CompaniesHouse\\Service\\DisqualificationLookup": "Dvsa\\Olcs\\CompaniesHouse\\Service\\DisqualificationLookup",
+    "Dvsa\\Olcs\\CompaniesHouse\\Service\\InteractiveClient": "Dvsa\\Olcs\\CompaniesHouse\\Service\\InteractiveClient",
+    "Dvsa\\Olcs\\CompaniesHouse\\Service\\PeopleLookup": "Dvsa\\Olcs\\CompaniesHouse\\Service\\PeopleLookup",
     "Dvsa\\Olcs\\DocumentShare\\Service\\S3BucketBrowser": {
       "error": "Laminas\\ServiceManager\\Exception\\ServiceNotCreatedException: Service with name \"Aws\\S3\\S3Client\" could not be created. Reason: The s3 service does not have version: 1."
     },
@@ -823,7 +827,7 @@
     "CommandHandlerManager": {
       "class": "Dvsa\\Olcs\\Api\\Domain\\CommandHandlerManager",
       "config_key": null,
-      "plugins": 905,
+      "plugins": 906,
       "not_created": {
         "Dvsa\\Olcs\\Api\\Domain\\Command\\Bus\\Ebsr\\ProcessRequestMap": {
           "error": "Laminas\\ServiceManager\\Exception\\ServiceNotCreatedException: Service with name \"Dvsa\\Olcs\\Api\\Service\\Ebsr\\S3Processor\" could not be created. Reason: Found 1 error while validating the input provided for the AssumeRole operation:"
@@ -1047,7 +1051,7 @@
     "QueryHandlerManager": {
       "class": "Dvsa\\Olcs\\Api\\Domain\\QueryHandlerManager",
       "config_key": null,
-      "plugins": 507,
+      "plugins": 510,
       "not_created": {
         "Dvsa\\Olcs\\Api\\Domain\\Query\\DataRetention\\Postcheck": {
           "error": "Laminas\\ServiceManager\\Exception\\ServiceNotCreatedException: Service with name \"Dvsa\\Olcs\\Api\\Domain\\Query\\DataRetention\\Postcheck\" could not be created. Reason: An exception occurred in the driver: SQLSTATE[HY000] [2002] No such file or directory"
@@ -1099,7 +1103,7 @@
     "ValidationHandlerManager": {
       "class": "Dvsa\\Olcs\\Api\\Domain\\ValidationHandlerManager",
       "config_key": null,
-      "plugins": 1445,
+      "plugins": 1449,
       "not_created": []
     },
     "ValidatorManager": {

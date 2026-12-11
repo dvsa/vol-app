@@ -14,6 +14,10 @@ class People
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\TableRequiredPeople')]
     public $table;
 
+    #[Form\Name('companiesHouse')]
+    #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\PeopleCompaniesHouse')]
+    public $companiesHouse;
+
     #[Form\Name('form-actions')]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\FormActions')]
     #[Form\Attributes(['class' => 'govuk-button-group'])]

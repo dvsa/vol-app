@@ -122,6 +122,14 @@ abstract class AbstractPerson implements BundleSerializableInterface, JsonSerial
     protected $otherName;
 
     /**
+     * Companies House officer id the person was imported from
+     *
+     * @var string|null
+     */
+    #[ORM\Column(type: 'string', name: 'companies_house_officer_id', length: 64, nullable: true)]
+    protected $companiesHouseOfficerId;
+
+    /**
      * Version
      *
      * @var int
@@ -418,6 +426,30 @@ abstract class AbstractPerson implements BundleSerializableInterface, JsonSerial
     public function getOtherName()
     {
         return $this->otherName;
+    }
+
+    /**
+     * Set the companies house officer id
+     *
+     * @param string $companiesHouseOfficerId new value being set
+     *
+     * @return static
+     */
+    public function setCompaniesHouseOfficerId($companiesHouseOfficerId)
+    {
+        $this->companiesHouseOfficerId = $companiesHouseOfficerId;
+
+        return $this;
+    }
+
+    /**
+     * Get the companies house officer id
+     *
+     * @return string
+     */
+    public function getCompaniesHouseOfficerId()
+    {
+        return $this->companiesHouseOfficerId;
     }
 
     /**

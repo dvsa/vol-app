@@ -11,6 +11,7 @@ namespace Dvsa\Olcs\Api\Domain\CommandHandler\Application;
 use Dvsa\Olcs\Api\Domain\CommandHandler\AbstractCommandHandler;
 use Dvsa\Olcs\Api\Domain\CommandHandler\TransactionedInterface;
 use Dvsa\Olcs\Api\Domain\Command\Result;
+use Dvsa\Olcs\Api\Domain\Util\EntityCloner;
 use Dvsa\Olcs\Api\Entity\Application\Application as ApplicationEntity;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 
@@ -55,7 +56,9 @@ final class UpdatePeople extends AbstractCommandHandler implements Transactioned
                 $result->addMessage("ApplicationOrganisationPerson updated");
             } catch (\Dvsa\Olcs\Api\Domain\Exception\NotFoundException) {
                 // applicationOrganisationPerson was not found
-                $newPerson = new \Dvsa\Olcs\Api\Entity\Person\Person();
+                $newPerson = $person->isFromCompaniesHouse()
+                    ? EntityCloner::cloneEntity($person)
+                    : new \Dvsa\Olcs\Api\Entity\Person\Person();
                 $this->updatePersonFromCommand($newPerson, $command);
                 $this->getRepo('Person')->save($newPerson);
 

@@ -62,6 +62,9 @@ NR==FNR {
     if ($3 != "") $3 = fam[r2];
     if ($6 != "") $6 = fore[r3];
 
+    # $16=companies_house_officer_id: a real officer id would identify the person, so it is never carried over
+    $16 = "";
+
     # Mimics original random birth date format calculation natively in awk: YYYY-MM-DD
     # Random Year (1970-1999), Month (01-12), and Day (01-28)
     if ($4 != "") {
@@ -110,7 +113,9 @@ LOAD DATA LOCAL INFILE '$ANON_DATA_DIR/$PERSON_ANON_DATA_FILE' INTO table person
 ,@last_modified_on
 ,version
 ,@olbs_key
-,@olbs_type)
+,@olbs_type
+-- read and never set: a real Companies House officer id would identify the person
+,@companies_house_officer_id)
 SET forename=NULLIF(@forename,'')
 ,family_name=NULLIF(@family_name,'')
 ,birth_date=NULLIF(@birth_date,'')
