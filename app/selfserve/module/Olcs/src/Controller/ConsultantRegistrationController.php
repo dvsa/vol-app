@@ -11,6 +11,7 @@ use Common\Service\Script\ScriptFactory;
 use Dvsa\Olcs\Transfer\Query\Licence\ExistsWithOperatorAdmin;
 use Dvsa\Olcs\Transfer\Command\User\RegisterConsultantAndOperator;
 use Dvsa\Olcs\Utils\Translation\NiTextTranslation;
+use Laminas\Form\Form;
 use Laminas\Http\Response;
 use Laminas\View\Model\ViewModel;
 use LmcRbacMvc\Service\AuthorizationService;
@@ -180,7 +181,7 @@ class ConsultantRegistrationController extends AbstractController
             $form->setData($this->formatDataMapper->formatPostData($this->params()->fromPost()));
 
             if ($form->isValid()) {
-                $result = $this->registerConsultantAndOperator($form->getData());
+                $result = $this->registerConsultantAndOperator($form->getData(), $form);
                 if ($result === null) {
                     return $this->prepareView('olcs/user-registration/check-email-consultant', [
                         'consultantEmailAddress' => $form->get('fields')->get('emailAddress')->getValue(),
@@ -198,7 +199,7 @@ class ConsultantRegistrationController extends AbstractController
         ]);
     }
 
-    private function registerConsultantAndOperator($consultantFormData)
+    private function registerConsultantAndOperator(array $consultantFormData, Form $form): Response|ViewModel|null
     {
         $operatorData = $this->consultantRegistrationSession->getOperatorDetails();
         if (!empty($this->consultantRegistrationSession->getExistingLicence()) && $this->consultantRegistrationSession->getOperatorAdmin()) {
@@ -221,9 +222,21 @@ class ConsultantRegistrationController extends AbstractController
             return null;
         }
 
+        $messages = $response->getResult()['messages'] ?? [];
+
+        if (!empty($messages['loginId'])) {
+            // stay on the page and flag the username
+            $form->setMessages(['fields' => ['loginId' => $messages['loginId']]]);
+
+            return $this->prepareView('olcs/user-registration/index', [
+                'form' => $this->alterForm($form),
+                'pageTitle' => 'register-consultant-account.form.label'
+            ]);
+        }
+
         $this->flashMessengerHelper->addErrorMessage('unknown-error');
 
-        $this->redirect()->toRoute('user-registration');
+        return $this->redirect()->toRoute('user-registration');
     }
 
 
