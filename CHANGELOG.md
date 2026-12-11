@@ -1,5 +1,29 @@
 # Changelog
 
+## [9.9.0](https://github.com/dvsa/vol-app/compare/v9.8.1...v9.9.0) (2026-12-11)
+
+
+### Features
+
+* 7769 data refresh - line breaks ([#1958](https://github.com/dvsa/vol-app/issues/1958)) ([eac0cc5](https://github.com/dvsa/vol-app/commit/eac0cc5fe008b28c6c8bb488cd03a5a77c3c63e9))
+* add new data refresh workflow ([#1954](https://github.com/dvsa/vol-app/issues/1954)) ([d10509a](https://github.com/dvsa/vol-app/commit/d10509a94875e399cbb515065516d363ac833764))
+* gate IDP on the idp toggle and GuardDuty scan, deploy to int ([#1957](https://github.com/dvsa/vol-app/issues/1957)) ([497d325](https://github.com/dvsa/vol-app/commit/497d325e07960930c2efe96b885196a895dfeb08))
+* import people from Companies House VOL-7127 ([#1964](https://github.com/dvsa/vol-app/issues/1964)) ([9bd127e](https://github.com/dvsa/vol-app/commit/9bd127e07989ce2f62a61034647144270fa141da))
+* show licence number at the top of Notify emails VOL-7731 ([#1947](https://github.com/dvsa/vol-app/issues/1947)) ([f64ec02](https://github.com/dvsa/vol-app/commit/f64ec02d7807fcc795c692e9df0aaba356bde64c))
+* vol 7061 amend minutes clock for suspension, revocation and curtail ([#1959](https://github.com/dvsa/vol-app/issues/1959)) ([e2f975a](https://github.com/dvsa/vol-app/commit/e2f975ad1d06aa58c2dd27d17b1e5b097a3ca09a))
+* vol 7760 google tag manager tracking ([#1949](https://github.com/dvsa/vol-app/issues/1949)) ([a8b9c6f](https://github.com/dvsa/vol-app/commit/a8b9c6ffa069869f663ac80040f4f13caec86916))
+
+
+### Bug Fixes
+
+* build the documentation site with docmd instead of Docusaurus VOL-7808 ([#1935](https://github.com/dvsa/vol-app/issues/1935)) ([1b758cd](https://github.com/dvsa/vol-app/commit/1b758cda0046a240bbe73b795db2c41cd439db48))
+* lock tf providers ([#1972](https://github.com/dvsa/vol-app/issues/1972)) ([f7d39d9](https://github.com/dvsa/vol-app/commit/f7d39d9f8e4969c312663b9ff432c221221c44e3))
+* redirect tasks for a deleted bus registration VOL-7811 ([#1967](https://github.com/dvsa/vol-app/issues/1967)) ([0fb4486](https://github.com/dvsa/vol-app/commit/0fb44868cd728a8692455e198f393341d5467742))
+* reset permit handler state for each call to stop duplicate permit print jobs ([#1970](https://github.com/dvsa/vol-app/issues/1970)) ([d7e115a](https://github.com/dvsa/vol-app/commit/d7e115af3505de2eb751a8f11e8fe175702a2702))
+* txc nonprod env split ([#1961](https://github.com/dvsa/vol-app/issues/1961)) ([7d2c107](https://github.com/dvsa/vol-app/commit/7d2c10741ddd7c283393964813216af80eeba16b))
+* vol 6630 operating centre list export bug ([#1938](https://github.com/dvsa/vol-app/issues/1938)) ([bca31af](https://github.com/dvsa/vol-app/commit/bca31af2da1d60e06646fcb8cad4bbae54458394))
+* vol 7810 existing user error bug and API 400 error flashmessenger bug ([#1953](https://github.com/dvsa/vol-app/issues/1953)) ([8bbf849](https://github.com/dvsa/vol-app/commit/8bbf8495735d388c14a3ebd1290cc60a1e032b33))
+
 ## [9.8.1](https://github.com/dvsa/vol-app/compare/v9.8.0...v9.8.1) (2026-11-26)
 
 
