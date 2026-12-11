@@ -50,4 +50,20 @@ class SearchViewList extends AbstractQuery implements PagedQueryInterface, Order
     {
         return $this->status;
     }
+
+    /**
+     * @var String
+     */
+    #[Transfer\Optional]
+    #[Transfer\Filter('Laminas\Filter\StringTrim')]
+    #[Transfer\Validator('Laminas\Validator\StringLength', options: ['max' => 70])]
+    protected $regNo;
+
+    /**
+     * @return string
+     */
+    public function getRegNo()
+    {
+        return $this->regNo;
+    }
 }

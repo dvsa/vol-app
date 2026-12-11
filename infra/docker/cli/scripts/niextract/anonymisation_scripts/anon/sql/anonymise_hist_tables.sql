@@ -47,6 +47,7 @@ SET a.forename = b.forename,
     a.birth_date = b.birth_date,
     a.birth_place = b.birth_place,
     a.other_name = b.other_name,
+    a.companies_house_officer_id = b.companies_house_officer_id,
     a.hist_db_user = "anon";
 COMMIT;
     
@@ -147,6 +148,7 @@ SET a.insolvency_details = b.insolvency_details,
     a.psv_small_vhl_notes = b.psv_small_vhl_notes,
     a.psv_medium_vhl_notes = b.psv_medium_vhl_notes,
     a.interim_reason = b.interim_reason,
+    a.people_companies_house_details = b.people_companies_house_details,
     a.request_inspection_comment = b.request_inspection_comment,
     a.hist_db_user = "anon";
 COMMIT;

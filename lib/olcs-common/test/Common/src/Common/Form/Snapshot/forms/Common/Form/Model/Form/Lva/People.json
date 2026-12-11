@@ -57,6 +57,34 @@
     {
       "flags": [],
       "spec": {
+        "name": "companiesHouse",
+        "attributes": [],
+        "elements": [
+          {
+            "flags": [],
+            "spec": {
+              "name": "details",
+              "type": "TextArea",
+              "attributes": {
+                "class": "long",
+                "id": "peopleCompaniesHouseDetails"
+              },
+              "options": {
+                "label": "lva-people-companies-house.details.label",
+                "hint": "lva-people-companies-house.details.hint",
+                "hint-position": "above"
+              }
+            }
+          }
+        ],
+        "fieldsets": [],
+        "type": "Laminas\\Form\\Fieldset",
+        "options": []
+      }
+    },
+    {
+      "flags": [],
+      "spec": {
         "name": "form-actions",
         "attributes": {
           "class": "govuk-button-group"
@@ -136,6 +164,26 @@
             "options": [
               "array"
             ]
+          }
+        ]
+      },
+      "type": "Laminas\\InputFilter\\InputFilter"
+    },
+    "companiesHouse": {
+      "details": {
+        "name": "details",
+        "required": false,
+        "filters": [
+          {
+            "name": "Laminas\\Filter\\StringTrim"
+          }
+        ],
+        "validators": [
+          {
+            "name": "Laminas\\Validator\\StringLength",
+            "options": {
+              "max": 4000
+            }
           }
         ]
       },

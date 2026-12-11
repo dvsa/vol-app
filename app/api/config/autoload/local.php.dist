@@ -84,6 +84,13 @@ return [
     'client' => [
       'baseuri' => "https://api.companieshouse.gov.uk/",
     ],
+    // Lookups a person waits for (the People import and the caseworker checks). Leave the key empty to
+    // share the key above; a key of its own keeps these lookups out of the batch compare job's rate limit.
+    'interactive' => [
+      'auth' => [
+        'username' => '',
+      ],
+    ],
   ],
   'message_queue' => [
     'CompanyProfile_URL' => "",
@@ -367,14 +374,6 @@ return [
         'base_dn' => 'ou=users,dc=vol,dc=dvsa',
         'encryption' => 'none',
         'secret' => 'localdev-jwt-secret-key-must-be-at-least-64-characters-for-hs512-algorithm',
-      ],
-    ],
-  ],
-  'acquired_rights' => [
-    'client' => [
-      'base_uri' => 'http://127.0.0.1:3000',
-      'headers' => [
-        'x-api-key' => ''
       ],
     ],
   ],

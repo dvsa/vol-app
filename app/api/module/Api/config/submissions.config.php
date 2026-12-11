@@ -117,7 +117,7 @@ return [
             'people' => [
                 'subcategoryId' => 120,
                 'config' => [],
-                'section_type' => ['list'],
+                'section_type' => ['list', 'text'],
                 'allow_comments' => true,
                 'allow_attachments' => true
             ],

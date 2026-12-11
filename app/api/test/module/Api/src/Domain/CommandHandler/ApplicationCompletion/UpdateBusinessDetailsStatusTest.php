@@ -41,6 +41,7 @@ final class UpdateBusinessDetailsStatusTest extends AbstractUpdateStatusTestCase
         parent::setUp();
 
         $this->organisation = m::mock(Organisation::class)->makePartial();
+        $this->organisation->initCollections();
         $this->licence->setOrganisation($this->organisation);
     }
 
