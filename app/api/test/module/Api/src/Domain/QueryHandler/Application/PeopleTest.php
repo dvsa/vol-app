@@ -136,10 +136,11 @@ final class PeopleTest extends QueryHandlerTestCase
 
         $this->mockedSmServices[ToggleService::class]->shouldReceive('isEnabled')
             ->with(Entity\System\FeatureToggle::COMPANIES_HOUSE_PEOPLE_IMPORT)->andReturn($toggle);
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($query)->andReturn($application);
-        $this->repoMap['OrganisationPerson']->shouldReceive('fetchListForOrganisation')->andReturn([]);
-        $this->repoMap['ApplicationOrganisationPerson']->shouldReceive('fetchListForApplication')->andReturn([]);
-        $this->repoMap['Licence']->shouldReceive('fetchByOrganisationIdAndStatuses')->andReturn([]);
+        $this->repoMap['Application']->expects('fetchUsingId')->with($query)->andReturn($application);
+        $this->repoMap['OrganisationPerson']->expects('fetchListForOrganisation')->with(923)->andReturn([]);
+        $this->repoMap['ApplicationOrganisationPerson']->expects('fetchListForApplication')->with(111)->andReturn([]);
+        $this->repoMap['Licence']->expects('fetchByOrganisationIdAndStatuses')
+            ->with(923, [LicenceEntity::LICENCE_STATUS_VALID, LicenceEntity::LICENCE_STATUS_SURRENDERED, LicenceEntity::LICENCE_STATUS_CURTAILED])->andReturn([]);
 
         $response = $this->sut->handleQuery($query)->serialize();
 

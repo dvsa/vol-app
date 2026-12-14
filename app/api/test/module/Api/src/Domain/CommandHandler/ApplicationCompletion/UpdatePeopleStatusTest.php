@@ -170,7 +170,8 @@ final class UpdatePeopleStatusTest extends AbstractUpdateStatusTestCase
         $this->application->setIsVariation(0);
         $this->organisation->setType(new RefData(Organisation::ORG_TYPE_LLP));
         $this->organisation->setCompanyOrLlpNo('OC123456');
-        $this->mockedSmServices[ToggleService::class]->shouldReceive('isEnabled')->andReturnTrue();
+        $this->mockedSmServices[ToggleService::class]->expects('isEnabled')
+            ->with(FeatureToggle::COMPANIES_HOUSE_PEOPLE_IMPORT)->andReturnTrue();
 
         $original = new Person();
         $original->setId(1);

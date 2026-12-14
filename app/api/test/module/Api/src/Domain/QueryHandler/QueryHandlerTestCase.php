@@ -119,7 +119,7 @@ abstract class QueryHandlerTestCase extends MockeryTestCase
          * $this->mockedSmServices in the extending class
          */
         if (
-            $this->sut instanceof ToggleRequiredInterface || $this->sut instanceof ToggleAwareInterface
+            ($this->sut instanceof ToggleRequiredInterface || $this->sut instanceof ToggleAwareInterface)
             && !array_key_exists(ToggleService::class, $this->mockedSmServices)
         ) {
             $toggleService = m::mock(ToggleService::class);

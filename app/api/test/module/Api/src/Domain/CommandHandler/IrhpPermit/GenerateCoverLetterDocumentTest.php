@@ -20,6 +20,7 @@ use Dvsa\Olcs\Api\Entity\System\Category as CategoryEntity;
 use Dvsa\Olcs\Api\Entity\System\SubCategory as SubCategoryEntity;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 /**
@@ -162,23 +163,32 @@ final class GenerateCoverLetterDocumentTest extends AbstractCommandHandlerTestCa
     {
         foreach ([1 => 123, 2 => 456] as $irhpPermitId => $permitNo) {
             $licence = m::mock(Licence::class);
-            $licence->shouldReceive('getId')->andReturn(10);
+            $licence->shouldReceive('getId')->withNoArgs()->twice()->andReturn(10);
 
             $irhpApplication = m::mock(IrhpApplication::class);
-            $irhpApplication->shouldReceive('getLicence')->andReturn($licence);
-            $irhpApplication->shouldReceive('getId')->andReturn(789);
+            $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+            $irhpApplication->expects('getId')->withNoArgs()->andReturn(789);
+
+            $irhpPermitType = m::mock(IrhpPermitTypeEntity::class);
+            $irhpPermitType->expects('getId')->withNoArgs()
+                ->andReturn(IrhpPermitTypeEntity::IRHP_PERMIT_TYPE_ID_ECMT);
+
+            $irhpPermitStock = m::mock(IrhpPermitStock::class);
+            $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+
+            $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+            $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
 
             $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
-            $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getIrhpPermitType->getId')
-                ->andReturn(IrhpPermitTypeEntity::IRHP_PERMIT_TYPE_ID_ECMT);
-            $irhpPermitApplication->shouldReceive('getIrhpApplication')->andReturn($irhpApplication);
+            $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+            $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
 
             $irhpPermit = m::mock(IrhpPermitEntity::class);
-            $irhpPermit->shouldReceive('getIrhpPermitApplication')->andReturn($irhpPermitApplication);
-            $irhpPermit->shouldReceive('getId')->andReturn($irhpPermitId);
-            $irhpPermit->shouldReceive('getPermitNumber')->andReturn($permitNo);
+            $irhpPermit->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication);
+            $irhpPermit->expects('getId')->withNoArgs()->andReturn($irhpPermitId);
+            $irhpPermit->expects('getPermitNumber')->withNoArgs()->andReturn($permitNo);
 
-            $this->repoMap['IrhpPermit']->shouldReceive('fetchById')
+            $this->repoMap['IrhpPermit']->expects('fetchById')
                 ->with($irhpPermitId, Query::HYDRATE_OBJECT)
                 ->andReturn($irhpPermit);
         }
@@ -194,7 +204,7 @@ final class GenerateCoverLetterDocumentTest extends AbstractCommandHandlerTestCa
         $this->sut->handleCommand(Cmd::create(['irhpPermit' => 1]));
         $result = $this->sut->handleCommand(Cmd::create(['irhpPermit' => 2]));
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => ['coveringLetter' => 201],
                 'messages' => ['IRHP PERMIT ECMT COVERING LETTER 456 RTF created and stored'],

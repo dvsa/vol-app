@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Domain\Command\Result;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Permits\GeneratePermitDocuments as Sut;
 use Dvsa\Olcs\Api\Domain\Repository\IrhpPermit as IrhpPermitRepo;
 use Dvsa\Olcs\Api\Entity\ContactDetails\Country as CountryEntity;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Dvsa\Olcs\Api\Entity\Permits\IrhpPermit as IrhpPermitEntity;
 use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication as IrhpPermitApplicationEntity;
 use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock as IrhpPermitStockEntity;
@@ -628,25 +629,33 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
         $licenceId = 10;
 
         $irhpPermitType = m::mock(IrhpPermitTypeEntity::class);
-        $irhpPermitType->shouldReceive('isBilateral')->withNoArgs()->andReturn(false)
-            ->shouldReceive('isMultilateral')->withNoArgs()->andReturn(true)
-            ->shouldReceive('isEcmtShortTerm')->withNoArgs()->andReturn(false)
-            ->shouldReceive('isEcmtRemoval')->withNoArgs()->andReturn(false);
+        $irhpPermitType->shouldReceive('isBilateral')->withNoArgs()->times(4)->andReturn(false);
+        $irhpPermitType->shouldReceive('isMultilateral')->withNoArgs()->twice()->andReturn(true);
+        $irhpPermitType->shouldNotReceive('isEcmtShortTerm');
+        $irhpPermitType->shouldNotReceive('isEcmtRemoval');
 
         foreach ([1, 2] as $irhpPermitId) {
+            $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
+            $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+
+            $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+            $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+
+            $licence = m::mock(Licence::class);
+            $licence->expects('getId')->withNoArgs()->andReturn($licenceId);
+
+            $irhpApplication = m::mock(IrhpApplication::class);
+            $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+
             $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
-            $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getIrhpPermitType')
-                ->withNoArgs()
-                ->andReturn($irhpPermitType);
-            $irhpPermitApplication->shouldReceive('getIrhpApplication->getLicence->getId')
-                ->withNoArgs()
-                ->andReturn($licenceId);
+            $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+            $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
 
             $irhpPermit = m::mock(IrhpPermitEntity::class);
-            $irhpPermit->shouldReceive('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication);
-            $irhpPermit->shouldReceive('getId')->withNoArgs()->andReturn($irhpPermitId);
+            $irhpPermit->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication);
+            $irhpPermit->shouldReceive('getId')->withNoArgs()->twice()->andReturn($irhpPermitId);
 
-            $this->repoMap['IrhpPermit']->shouldReceive('fetchById')
+            $this->repoMap['IrhpPermit']->expects('fetchById')
                 ->with($irhpPermitId, Query::HYDRATE_OBJECT)
                 ->andReturn($irhpPermit);
         }
@@ -675,7 +684,7 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
         $this->sut->handleCommand(Cmd::create(['ids' => [1]]));
         $result = $this->sut->handleCommand(Cmd::create(['ids' => [2]]));
 
-        $this->assertEquals(
+        $this->assertSame(
             ['coveringLetter' => 102, 'permit' => 202],
             $result->getIds()
         );

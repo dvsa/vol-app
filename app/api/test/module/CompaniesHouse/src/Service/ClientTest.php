@@ -119,8 +119,8 @@ final class ClientTest extends MockeryTestCase
         $secondPage->setContent('{"total_results": 3, "items": [{"name":"Dave"}]}');
 
         $this->mockHttpClient
-            ->shouldReceive('getRequest')->once()->andReturn($this->mockRequest)
-            ->shouldReceive('send')->twice()->andReturn($firstPage, $secondPage);
+            ->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($this->mockRequest)
+            ->shouldReceive('send')->withNoArgs()->twice()->andReturn($firstPage, $secondPage);
 
         $this->assertSame(
             [['name' => 'Bob'], ['name' => 'Dave']],
@@ -141,8 +141,8 @@ final class ClientTest extends MockeryTestCase
         $emptyPage->setContent('{"total_results": 9, "items": []}');
 
         $this->mockHttpClient
-            ->shouldReceive('getRequest')->once()->andReturn($this->mockRequest)
-            ->shouldReceive('send')->twice()->andReturn($firstPage, $emptyPage);
+            ->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($this->mockRequest)
+            ->shouldReceive('send')->withNoArgs()->twice()->andReturn($firstPage, $emptyPage);
 
         $this->assertSame([['name' => 'Bob']], $this->sut->getActiveOfficers(self::COMPANY_NO));
     }
@@ -156,7 +156,7 @@ final class ClientTest extends MockeryTestCase
         $response->setStatusCode(Response::STATUS_CODE_200);
         $response->setContent('{"total_results": 0, "items": []}');
 
-        $this->mockHttpClient->shouldReceive('send')->once()->andReturn($response);
+        $this->mockHttpClient->shouldReceive('send')->withNoArgs()->once()->andReturn($response);
 
         $this->assertSame([], $this->sut->getActiveOfficers('oc/1?2'));
     }
@@ -171,7 +171,7 @@ final class ClientTest extends MockeryTestCase
         $response->setStatusCode(Response::STATUS_CODE_200);
         $response->setContent('{"total_results": 1, "items": [{"name":"Bob"}]}');
 
-        $this->mockHttpClient->shouldReceive('send')->once()->andReturn($response);
+        $this->mockHttpClient->shouldReceive('send')->withNoArgs()->once()->andReturn($response);
 
         $this->assertSame([['name' => 'Bob']], $this->sut->getActiveOfficers(self::COMPANY_NO));
     }
@@ -185,7 +185,7 @@ final class ClientTest extends MockeryTestCase
         $response->setStatusCode(Response::STATUS_CODE_200);
         $response->setContent('{"items": [{"name_elements": {"title": "Mr"}}]}');
 
-        $this->mockHttpClient->shouldReceive('send')->once()->andReturn($response);
+        $this->mockHttpClient->shouldReceive('send')->withNoArgs()->once()->andReturn($response);
 
         $this->assertSame(
             ['items' => [['name_elements' => ['title' => 'Mr']]]],
@@ -210,8 +210,8 @@ final class ClientTest extends MockeryTestCase
         $secondPage->setContent('{"total_results": 2, "items": [{"title": "Jordan Lee O\'NEIL"}]}');
 
         $this->mockHttpClient
-            ->shouldReceive('getRequest')->once()->andReturn($this->mockRequest)
-            ->shouldReceive('send')->twice()->andReturn($firstPage, $secondPage);
+            ->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($this->mockRequest)
+            ->shouldReceive('send')->withNoArgs()->twice()->andReturn($firstPage, $secondPage);
 
         $this->assertSame(
             [['title' => "Jordan O'NEIL"], ['title' => "Jordan Lee O'NEIL"]],
@@ -228,7 +228,7 @@ final class ClientTest extends MockeryTestCase
         $response->setStatusCode(Response::STATUS_CODE_200);
         $response->setContent('{"surname": "SMITHSON"}');
 
-        $this->mockHttpClient->shouldReceive('send')->once()->andReturn($response);
+        $this->mockHttpClient->shouldReceive('send')->withNoArgs()->once()->andReturn($response);
 
         $this->assertSame(['surname' => 'SMITHSON'], $this->sut->getNaturalDisqualification('abc_-123'));
     }

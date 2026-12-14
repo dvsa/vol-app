@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace OlcsTest\Controller;
 
+use Common\Service\Cqrs\Response;
 use Common\Service\Helper\FlashMessengerHelperService;
 use Common\Service\Helper\FormHelperService;
 use Common\Service\Script\ScriptFactory;
@@ -15,6 +16,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\InputFilter\InputFilterInterface;
 use Laminas\Http\Request;
 use Laminas\InputFilter\InputInterface;
+use Laminas\Mvc\Controller\Plugin\Params;
 use Olcs\Controller\DisqualifyController;
 
 /**
@@ -54,21 +56,23 @@ final class DisqualifyControllerTest extends MockeryTestCase
     {
         $data = ['id' => null];
 
-        $this->sut->shouldReceive('params->fromRoute')->with('person')->andReturn(12);
-        $this->sut->shouldReceive('params->fromRoute')->with('organisation')->andReturn(false);
-        $this->sut->shouldReceive('getPerson')->with(12)->andReturn($data);
-        $this->sut->shouldReceive('canCheckCompaniesHouse')->once()->andReturn(true);
+        $params = m::mock(Params::class);
+        $params->expects('fromRoute')->with('person')->andReturn(12);
+        $params->expects('fromRoute')->with('organisation')->andReturn(false);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
+        $this->sut->expects('getPerson')->with(12)->andReturn($data);
+        $this->sut->shouldReceive('canCheckCompaniesHouse')->withNoArgs()->once()->andReturn(true);
 
-        $mockRequest = m::mock();
-        $mockRequest->shouldReceive('isPost')->andReturn(false);
-        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+        $mockRequest = m::mock(Request::class);
+        $mockRequest->shouldReceive('isPost')->withNoArgs()->twice()->andReturn(false);
+        $this->sut->expects('getRequest')->withNoArgs()->andReturn($mockRequest);
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setData')->with($data)->once();
+        $mockForm->shouldReceive('setData')->with($data)->once()->andReturnNull();
 
-        $this->mockFormHelper->shouldReceive('createForm')->with('Disqualify')->andReturn($mockForm);
-        $this->mockFormHelper->shouldReceive('setFormActionFromRequest');
-        $this->mockFormHelper->shouldReceive('attachValidator');
+        $this->mockFormHelper->expects('createForm')->with('Disqualify')->andReturn($mockForm);
+        $this->mockFormHelper->expects('setFormActionFromRequest')->andReturnNull();
+        $this->mockFormHelper->expects('attachValidator')->andReturnNull();
         $this->mockFormHelper->shouldReceive('remove')->never();
 
         $this->sut->shouldReceive('renderView')->once()->andReturn('RENDERED');
@@ -80,24 +84,26 @@ final class DisqualifyControllerTest extends MockeryTestCase
     {
         $data = ['id' => null];
 
-        $this->sut->shouldReceive('params->fromRoute')->with('person')->andReturn(false);
-        $this->sut->shouldReceive('params->fromRoute')->with('organisation')->andReturn(191);
-        $this->sut->shouldReceive('getOrganisation')->with(191)->andReturn($data);
+        $params = m::mock(Params::class);
+        $params->expects('fromRoute')->with('person')->andReturn(false);
+        $params->expects('fromRoute')->with('organisation')->andReturn(191);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
+        $this->sut->expects('getOrganisation')->with(191)->andReturn($data);
         $this->sut->shouldReceive('canCheckCompaniesHouse')->never();
 
-        $mockRequest = m::mock();
-        $mockRequest->shouldReceive('isPost')->andReturn(false);
-        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+        $mockRequest = m::mock(Request::class);
+        $mockRequest->shouldReceive('isPost')->withNoArgs()->twice()->andReturn(false);
+        $this->sut->expects('getRequest')->withNoArgs()->andReturn($mockRequest);
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setData');
+        $mockForm->expects('setData')->with(['id' => null])->andReturnNull();
 
-        $this->mockFormHelper->shouldReceive('createForm')->andReturn($mockForm);
-        $this->mockFormHelper->shouldReceive('setFormActionFromRequest');
-        $this->mockFormHelper->shouldReceive('attachValidator');
-        $this->mockFormHelper->shouldReceive('remove')->with($mockForm, 'checkCompaniesHouse')->once();
+        $this->mockFormHelper->expects('createForm')->with('Disqualify')->andReturn($mockForm);
+        $this->mockFormHelper->expects('setFormActionFromRequest')->andReturnNull();
+        $this->mockFormHelper->expects('attachValidator')->andReturnNull();
+        $this->mockFormHelper->shouldReceive('remove')->with($mockForm, 'checkCompaniesHouse')->once()->andReturnNull();
 
-        $this->sut->shouldReceive('renderView')->andReturn('RENDERED');
+        $this->sut->expects('renderView')->andReturn('RENDERED');
 
         $this->assertSame('RENDERED', $this->sut->indexAction());
     }
@@ -107,25 +113,27 @@ final class DisqualifyControllerTest extends MockeryTestCase
         $postData = ['checkCompaniesHouse' => '', 'notes' => ''];
         $filled = ['isDisqualified' => 'Y', 'startDate' => '2025-10-21', 'period' => '132', 'notes' => 'FOUND'];
 
-        $this->sut->shouldReceive('params->fromRoute')->with('person')->andReturn(12);
-        $this->sut->shouldReceive('params->fromRoute')->with('organisation')->andReturn(false);
-        $this->sut->shouldReceive('getPerson')->with(12)->andReturn(['id' => null]);
-        $this->sut->shouldReceive('canCheckCompaniesHouse')->andReturn(true);
+        $params = m::mock(Params::class);
+        $params->expects('fromRoute')->with('person')->andReturn(12);
+        $params->expects('fromRoute')->with('organisation')->andReturn(false);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
+        $this->sut->expects('getPerson')->with(12)->andReturn(['id' => null]);
+        $this->sut->expects('canCheckCompaniesHouse')->withNoArgs()->andReturn(true);
         $this->sut->shouldReceive('addCompaniesHouseDisqualification')->with(12, $postData)->once()
             ->andReturn($filled);
 
-        $mockRequest = m::mock();
-        $mockRequest->shouldReceive('isPost')->andReturn(true);
-        $mockRequest->shouldReceive('getPost')->andReturn($postData);
-        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+        $mockRequest = m::mock(Request::class);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
+        $mockRequest->expects('getPost')->withNoArgs()->andReturn($postData);
+        $this->sut->expects('getRequest')->withNoArgs()->andReturn($mockRequest);
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setData')->with($filled)->once();
+        $mockForm->shouldReceive('setData')->with($filled)->once()->andReturnNull();
         $mockForm->shouldReceive('isValid')->never();
 
-        $this->mockFormHelper->shouldReceive('createForm')->andReturn($mockForm);
-        $this->mockFormHelper->shouldReceive('setFormActionFromRequest');
-        $this->mockFormHelper->shouldReceive('attachValidator');
+        $this->mockFormHelper->expects('createForm')->with('Disqualify')->andReturn($mockForm);
+        $this->mockFormHelper->expects('setFormActionFromRequest')->andReturnNull();
+        $this->mockFormHelper->expects('attachValidator')->andReturnNull();
 
         $this->sut->shouldReceive('saveDisqualification')->never();
         $this->sut->shouldReceive('renderView')->once()->andReturn('RENDERED');
@@ -137,22 +145,24 @@ final class DisqualifyControllerTest extends MockeryTestCase
     {
         $postData = ['checkCompaniesHouse' => '', 'isDisqualified' => 'Y'];
 
-        $this->sut->shouldReceive('params->fromRoute')->with('person')->andReturn(12);
-        $this->sut->shouldReceive('params->fromRoute')->with('organisation')->andReturn(false);
-        $this->sut->shouldReceive('getPerson')->with(12)->andReturn(['id' => 120, 'isDisqualified' => 'Y']);
+        $params = m::mock(Params::class);
+        $params->expects('fromRoute')->with('person')->andReturn(12);
+        $params->expects('fromRoute')->with('organisation')->andReturn(false);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->twice()->andReturn($params);
+        $this->sut->expects('getPerson')->with(12)->andReturn(['id' => 120, 'isDisqualified' => 'Y']);
         $this->sut->shouldReceive('addCompaniesHouseDisqualification')->never();
 
-        $mockRequest = m::mock();
-        $mockRequest->shouldReceive('isPost')->andReturn(true);
-        $mockRequest->shouldReceive('getPost')->andReturn($postData);
-        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+        $mockRequest = m::mock(Request::class);
+        $mockRequest->shouldReceive('isPost')->withNoArgs()->twice()->andReturn(true);
+        $mockRequest->expects('getPost')->withNoArgs()->andReturn($postData);
+        $this->sut->expects('getRequest')->withNoArgs()->andReturn($mockRequest);
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setData')->with($postData)->once();
-        $mockForm->shouldReceive('isValid')->once()->andReturn(false);
+        $mockForm->shouldReceive('setData')->with($postData)->once()->andReturnNull();
+        $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(false);
 
-        $this->mockFormHelper->shouldReceive('createForm')->andReturn($mockForm);
-        $this->mockFormHelper->shouldReceive('setFormActionFromRequest');
+        $this->mockFormHelper->expects('createForm')->with('Disqualify')->andReturn($mockForm);
+        $this->mockFormHelper->expects('setFormActionFromRequest')->andReturnNull();
 
         $this->sut->shouldReceive('renderView')->once()->andReturn('RENDERED');
 
@@ -162,13 +172,13 @@ final class DisqualifyControllerTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpToggle')]
     public function testCanCheckCompaniesHouseFollowsTheToggle(bool $isOk, array $result, bool $expected): void
     {
-        $response = m::mock();
-        $response->shouldReceive('isOk')->andReturn($isOk);
-        $response->shouldReceive('getResult')->andReturn($result);
+        $response = m::mock(Response::class);
+        $response->expects('isOk')->withNoArgs()->andReturn($isOk);
+        $response->shouldReceive('getResult')->withNoArgs()->andReturn($result);
 
-        $this->sut->shouldReceive('handleQuery')
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->with(m::type(\Dvsa\Olcs\Transfer\Query\FeatureToggle\IsEnabled::class))->once()->andReturn($response);
-        $this->sut->shouldReceive('canCheckCompaniesHouse')->passthru();
+        $this->sut->expects('canCheckCompaniesHouse')->withNoArgs()->passthru();
 
         $this->assertSame($expected, $this->sut->canCheckCompaniesHouse());
     }
@@ -194,7 +204,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
         $this->expectCompaniesHouseResult(true, ['result' => [$match], 'more' => false]);
         $this->mockFlashMessengerHelper->shouldReceive('addCurrentWarningMessage')
-            ->with('form.disqualify.companies-house.found')->once();
+            ->with('form.disqualify.companies-house.found')->once()->andReturnNull();
 
         $data = $this->sut->addCompaniesHouseDisqualification(12, ['notes' => "Existing\nnote", 'id' => '7']);
 
@@ -222,7 +232,8 @@ final class DisqualifyControllerTest extends MockeryTestCase
         ];
 
         $this->expectCompaniesHouseResult(true, ['result' => [$match], 'more' => false], 2);
-        $this->mockFlashMessengerHelper->shouldReceive('addCurrentWarningMessage')->twice();
+        $this->mockFlashMessengerHelper->shouldReceive('addCurrentWarningMessage')
+            ->with('form.disqualify.companies-house.found')->twice()->andReturnNull();
 
         $first = $this->sut->addCompaniesHouseDisqualification(12, ['notes' => '']);
         $second = $this->sut->addCompaniesHouseDisqualification(12, ['notes' => $first['notes']]);
@@ -242,7 +253,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
 
         $this->expectCompaniesHouseResult(true, ['result' => [$match], 'more' => false]);
         $this->mockFlashMessengerHelper->shouldReceive('addCurrentWarningMessage')
-            ->with('form.disqualify.companies-house.found-no-details')->once();
+            ->with('form.disqualify.companies-house.found-no-details')->once()->andReturnNull();
 
         $data = $this->sut->addCompaniesHouseDisqualification(12, ['notes' => '', 'isDisqualified' => 'N']);
 
@@ -265,7 +276,9 @@ final class DisqualifyControllerTest extends MockeryTestCase
         ];
 
         $this->expectCompaniesHouseResult(true, ['result' => [$match], 'more' => false]);
-        $this->mockFlashMessengerHelper->shouldReceive('addCurrentWarningMessage');
+        $this->mockFlashMessengerHelper->expects('addCurrentWarningMessage')
+            ->with('form.disqualify.companies-house.found')
+            ->andReturnNull();
 
         $data = $this->sut->addCompaniesHouseDisqualification(12, ['notes' => str_repeat('a', 3990)]);
 
@@ -276,7 +289,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
     {
         $this->expectCompaniesHouseResult(true, ['result' => [], 'more' => false]);
         $this->mockFlashMessengerHelper->shouldReceive('addCurrentInfoMessage')
-            ->with('form.disqualify.companies-house.none')->once();
+            ->with('form.disqualify.companies-house.none')->once()->andReturnNull();
 
         $this->assertSame(['notes' => 'x'], $this->sut->addCompaniesHouseDisqualification(12, ['notes' => 'x']));
     }
@@ -285,27 +298,27 @@ final class DisqualifyControllerTest extends MockeryTestCase
     {
         $this->expectCompaniesHouseResult(false, []);
         $this->mockFlashMessengerHelper->shouldReceive('addCurrentErrorMessage')
-            ->with('form.disqualify.companies-house.unavailable')->once();
+            ->with('form.disqualify.companies-house.unavailable')->once()->andReturnNull();
 
         $this->assertSame(['notes' => 'x'], $this->sut->addCompaniesHouseDisqualification(12, ['notes' => 'x']));
     }
 
     public function testCompaniesHouseExceptionLeavesTheFormAlone(): void
     {
-        $this->sut->shouldReceive('handleQuery')->once()->andThrow(new \Common\Service\Cqrs\Exception('down'));
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')->once()->andThrow(new \Common\Service\Cqrs\Exception('down'));
         $this->mockFlashMessengerHelper->shouldReceive('addCurrentErrorMessage')
-            ->with('form.disqualify.companies-house.unavailable')->once();
+            ->with('form.disqualify.companies-house.unavailable')->once()->andReturnNull();
 
         $this->assertSame(['notes' => 'x'], $this->sut->addCompaniesHouseDisqualification(12, ['notes' => 'x']));
     }
 
     private function expectCompaniesHouseResult(bool $isOk, array $result, int $times = 1): void
     {
-        $response = m::mock();
-        $response->shouldReceive('isOk')->andReturn($isOk);
-        $response->shouldReceive('getResult')->andReturn($result);
+        $response = m::mock(Response::class);
+        $response->shouldReceive('isOk')->withNoArgs()->andReturn($isOk);
+        $response->shouldReceive('getResult')->withNoArgs()->andReturn($result);
 
-        $this->sut->shouldReceive('handleQuery')
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->with(m::on(
                 fn($query) => $query instanceof \Dvsa\Olcs\Transfer\Query\Person\CompaniesHouseDisqualifications
                     && $query->getId() === 12
