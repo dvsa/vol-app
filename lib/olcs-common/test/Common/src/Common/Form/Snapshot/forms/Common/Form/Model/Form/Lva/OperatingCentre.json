@@ -238,7 +238,9 @@
             "flags": [],
             "spec": {
               "name": "permission",
-              "attributes": [],
+              "attributes": {
+                "class": "govuk-form-group"
+              },
               "elements": [
                 {
                   "flags": [],
@@ -256,7 +258,8 @@
                         "class": "govuk-label govuk-checkboxes__label"
                       },
                       "must_be_value": "Y",
-                      "error-message": "checkbox.error.operating-centre-permission"
+                      "error-message": "checkbox.error.operating-centre-permission",
+                      "render-form-group": false
                     },
                     "type": "\\Common\\Form\\Elements\\InputFilters\\SingleCheckbox"
                   }
@@ -265,7 +268,7 @@
               "fieldsets": [],
               "type": "Laminas\\Form\\Fieldset",
               "options": {
-                "label": "lva-operating-centre-newspaper-permission"
+                "wrapperElement": "div"
               }
             }
           }

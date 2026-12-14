@@ -3,7 +3,9 @@
 $element = $this->element;
 $id = $element->getAttribute('id');
 ?>
+<?php if ($element->getOption('render-form-group') !== false) { ?>
 <div class="govuk-form-group">
+<?php } ?>
     <div class="govuk-checkboxes app-checkboxes--single<?= $this->small ? ' govuk-checkboxes--small' : '' ?>" data-module="govuk-checkboxes">
         <div class="govuk-checkboxes__item">
             <?= $this->input ?>
@@ -16,4 +18,6 @@ $id = $element->getAttribute('id');
             </div>
         <?php } ?>
     </div>
+<?php if ($element->getOption('render-form-group') !== false) { ?>
 </div>
+<?php } ?>

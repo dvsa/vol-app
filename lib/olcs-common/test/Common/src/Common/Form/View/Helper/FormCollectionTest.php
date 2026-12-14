@@ -243,6 +243,12 @@ final class FormCollectionTest extends MockeryTestCase
         self::assertSame(0, $xpath->query('//fieldset[@data-group="data"]//*[@class="newspaper-advert" or @id="permission"]')->length);
         self::assertSame(1, $xpath->query('//fieldset[@data-group="data"]/following-sibling::div[@data-group="advertDetails"]//*[@class="newspaper-advert"]')->length);
         self::assertSame(1, $xpath->query('//div[@data-group="advertDetails"]//input[@id="permission"]')->length);
+        self::assertSame(0, $xpath->query('//div[@data-group="advertDetails"]//fieldset')->length);
+        self::assertSame(0, $xpath->query('//div[@data-group="advertDetails"]//legend')->length);
+        self::assertSame(1, $xpath->query('//div[@data-group="advertDetails[permission]" and @class="govuk-form-group"]')->length);
+        self::assertSame(1, $xpath->query('//div[contains(@class, "govuk-checkboxes--small")]//label[@for="permission"]')->length);
+        self::assertSame(1, $xpath->query('//input[@type="hidden" and @name="advertDetails[permission][permission]" and @value="N"]')->length);
+        self::assertSame(1, $xpath->query('//input[@type="checkbox" and @name="advertDetails[permission][permission]" and @value="Y"]')->length);
 
         $form->setData([
             'data' => ['noOfVehiclesRequired' => '1', 'noOfTrailersRequired' => '0'],
@@ -250,11 +256,96 @@ final class FormCollectionTest extends MockeryTestCase
         ]);
         self::assertFalse($form->isValid());
         self::assertNotEmpty($form->getMessages()['advertDetails']['permission']['permission']);
+        $errorMarkup = $helper($form->get('advertDetails'));
+        self::assertSame(substr_count($errorMarkup, '<div'), substr_count($errorMarkup, '</div>'));
+        $errorDocument = new \DOMDocument();
+        $errorDocument->loadHTML($errorMarkup);
+        $errorXpath = new \DOMXPath($errorDocument);
+        self::assertSame(1, $errorXpath->query('//div[@data-group="advertDetails[permission]" and @class="govuk-form-group govuk-form-group--error"]')->length);
+        self::assertSame(0, $errorXpath->query('//div[@data-group="advertDetails[permission]"]//div[contains(concat(" ", normalize-space(@class), " "), " validation-wrapper ")]')->length);
+        self::assertSame(1, $errorXpath->query('//div[@data-group="advertDetails[permission]"]//p[@id="permission-error"]')->length);
+        self::assertSame(0, $errorXpath->query('//div[@data-group="advertDetails[permission]"]//*[contains(concat(" ", normalize-space(@class), " "), " govuk-form-group ")]')->length);
+        self::assertSame(1, $errorXpath->query('//p[@id="permission-error"]/following::input[@id="permission"]')->length);
+        self::assertSame(1, $errorXpath->query('//input[@id="permission" and @aria-describedby="permission-error"]')->length);
+        self::assertSame(1, $errorXpath->query('//div[@data-group="advertDetails[permission]"]//div[contains(@class, "govuk-checkboxes--small")]')->length);
+        $summary = new \Common\Form\View\Helper\FormErrors(
+            new FormElementMessageFormatter($this->translator()),
+            $this->translator()
+        );
+        $summary->setView($view);
+        self::assertStringContainsString('href="#permission"', $summary($form));
+
         $form->setData([
             'data' => ['noOfVehiclesRequired' => '1', 'noOfTrailersRequired' => '0'],
             'advertDetails' => ['permission' => ['permission' => 'Y']],
         ]);
         self::assertTrue($form->isValid(), var_export($form->getMessages(), true));
+        $checkedDocument = new \DOMDocument();
+        $checkedDocument->loadHTML($helper($form->get('advertDetails')));
+        $checkedXpath = new \DOMXPath($checkedDocument);
+        self::assertSame(1, $checkedXpath->query('//input[@id="permission" and @checked]')->length);
+    }
+
+    public function testFinancialHistoryConfirmationRendersAsSingleCheckbox(): void
+    {
+        $builder = new \Laminas\Form\Annotation\AttributeBuilder();
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            $builder->getFormSpecification(\Common\Form\Model\Form\Lva\FinancialHistory::class)
+        );
+        $spec['fieldsets'] = array_values(array_filter(
+            $spec['fieldsets'],
+            static fn(array $item): bool => $item['spec']['name'] === 'data'
+        ));
+        $spec['elements'] = [];
+        $spec['input_filter'] = array_intersect_key($spec['input_filter'], ['data' => true]);
+        $dataSpec = &$spec['fieldsets'][0]['spec'];
+        $dataSpec['elements'] = [];
+        $dataSpec['fieldsets'] = array_values(array_filter(
+            $dataSpec['fieldsets'],
+            static fn(array $item): bool => $item['spec']['name'] === 'financialHistoryConfirmation'
+        ));
+        $form = (new \Laminas\Form\Factory())->createForm($spec);
+        $form->prepare();
+
+        $helper = $this->prepareViewHelper(true);
+        $view = $helper->getView();
+        $view->setResolver(new \Laminas\View\Resolver\TemplatePathStack([
+            'script_paths' => [__DIR__ . '/../../../../../../../Common/view'],
+        ]));
+        $view->getHelperPluginManager()->setService('forminput', (new Helper\FormInput())->setView($view));
+        $view->getHelperPluginManager()->setService('formLabel', (new Helper\FormLabel())->setView($view));
+        $view->getHelperPluginManager()->setService(
+            'formcheckbox',
+            (new \Common\Form\View\Helper\FormCheckbox(new Helper\FormCheckbox()))->setView($view)
+        );
+        $helper->setElementHelper((new \Common\Form\View\Helper\FormRow())->setView($view));
+        $markup = $helper($form->get('data'));
+
+        $document = new \DOMDocument();
+        $document->loadHTML($markup);
+        $xpath = new \DOMXPath($document);
+        self::assertSame(
+            1,
+            $xpath->query('//div[@data-group="data[financialHistoryConfirmation]" and @class="govuk-form-group"]')->length
+        );
+        self::assertSame(0, $xpath->query('//div[@data-group="data[financialHistoryConfirmation]"]//fieldset')->length);
+        self::assertSame(0, $xpath->query('//div[@data-group="data[financialHistoryConfirmation]"]//legend')->length);
+        self::assertSame(
+            1,
+            $xpath->query('//div[@data-group="data[financialHistoryConfirmation]"]//input[@type="checkbox"]')->length
+        );
+        self::assertSame(
+            1,
+            $xpath->query('//div[@data-group="data[financialHistoryConfirmation]"]//label[contains(@class, "govuk-checkboxes__label") and normalize-space(.) != ""]')->length
+        );
+        self::assertSame(
+            1,
+            $xpath->query('//div[@data-group="data[financialHistoryConfirmation]"]//div[contains(@class, "govuk-checkboxes--small")]')->length
+        );
+        self::assertSame(
+            0,
+            $xpath->query('//div[@data-group="data[financialHistoryConfirmation]"]//div[contains(@class, "govuk-form-group")]')->length
+        );
     }
 
     /**

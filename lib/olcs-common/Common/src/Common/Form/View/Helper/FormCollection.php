@@ -235,6 +235,14 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
 
         $fieldsetWrapper = $uploadInput ? 'div' : ($element->getOption('wrapperElement') ?: 'fieldset');
 
+        if (
+            $fieldsetWrapper === 'div'
+            && $messages !== []
+            && in_array('govuk-form-group', preg_split('/\s+/', trim((string) ($attributes['class'] ?? ''))), true)
+        ) {
+            $attributes['class'] .= ' govuk-form-group--error';
+        }
+
         // Every collection is wrapped by a fieldset if needed
         if ($element->getOption('shouldWrap') || $this->shouldWrap) {
             $label = $element->getLabel();

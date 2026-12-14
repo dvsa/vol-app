@@ -18,7 +18,8 @@
             "class": "govuk-label govuk-checkboxes__label"
           },
           "must_be_value": "Y",
-          "error-message": "checkbox.error.operating-centre-permission"
+          "error-message": "checkbox.error.operating-centre-permission",
+          "render-form-group": false
         },
         "type": "\\Common\\Form\\Elements\\InputFilters\\SingleCheckbox"
       }

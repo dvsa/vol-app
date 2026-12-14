@@ -63,6 +63,8 @@ class FinancialHistoryData
     public $file;
 
     #[Form\ComposedObject('\Common\Form\Model\Form\Lva\Fieldset\FinancialHistoryConfirmation')]
+    #[Form\Attributes(['class' => 'govuk-form-group'])]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $financialHistoryConfirmation;
 
     #[Form\Attributes(['value' => ''])]

@@ -27,6 +27,7 @@ class Safety
     public $table;
 
     #[Form\Name('application')]
+    #[Form\Options(['wrapperElement' => 'div'])]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\SafetyApplication')]
     public $application;
 
