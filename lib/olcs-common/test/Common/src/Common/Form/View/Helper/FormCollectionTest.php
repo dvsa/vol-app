@@ -162,6 +162,43 @@ final class FormCollectionTest extends MockeryTestCase
         self::assertStringNotContainsString('<legend', $markup);
     }
 
+    public function testBusinessDetailsTradingNamesActionIsNotAHint(): void
+    {
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            (new \Laminas\Form\Annotation\AttributeBuilder())->getFormSpecification(
+                \Common\Form\Model\Form\Lva\Fieldset\BusinessDetails::class
+            )
+        );
+        $tradingNamesSpec = array_values(array_filter(
+            $spec['fieldsets'],
+            static fn(array $item): bool => $item['spec']['name'] === 'tradingNames'
+        ))[0]['spec'];
+        $element = new Fieldset('tradingNames', $tradingNamesSpec['options']);
+        $element->setAttributes($tradingNamesSpec['attributes']);
+        $element->add(['name' => 'name', 'type' => 'Text']);
+
+        $actionMarkup = file_get_contents(
+            __DIR__ . '/../../../../../../../Common/config/language/partials/en_GB/markup-trading-name-hint.phtml'
+        );
+        $translator = m::mock(Translator::class)->makePartial();
+        $translator->shouldReceive('translate')->andReturnUsing(
+            static fn($key) => $key === 'markup-trading-name-hint'
+                ? $actionMarkup
+                : $key
+        );
+        $helper = $this->prepareViewHelper(true);
+        $helper->setTranslator($translator);
+        $helper->getView()->plugin('translate')->setTranslator($translator);
+
+        $document = new \DOMDocument();
+        $document->loadHTML($helper($element, true));
+        $xpath = new \DOMXPath($document);
+
+        self::assertSame(1, $xpath->query('//div[@class="add-another" and not(@aria-describedby)]')->length);
+        self::assertSame(1, $xpath->query('//div[@class="add-another"]/p[not(@id) and @class="hint"]/input[@type="submit" and @name="data[submit_add_trading_name]"]')->length);
+        self::assertSame(1, $xpath->query('//div[@class="add-another"]/input[@name="name"]/following-sibling::p')->length);
+    }
+
     public function testSafetyTableRendersTranslatedSubtitleAfterLegend(): void
     {
         $builder = new \Laminas\Form\Annotation\AttributeBuilder();

@@ -296,6 +296,11 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
                 $attributes['data-group'] = $fieldsetName;
             }
 
+            $actionAfter = $element->getOption('action-after');
+            if ($actionAfter) {
+                $markup .= '<p class="hint">' . $this->view->translate($actionAfter) . '</p>';
+            }
+
             if (!empty($hint) && !$uploadInput) {
                 $attributes['aria-describedby'] = $hintId;
             }

@@ -64,8 +64,7 @@
           "label": "application_your-business_business-details.data.trading_names_optional",
           "label-as-heading": true,
           "wrapperElement": "div",
-          "hint": "markup-trading-name-hint",
-          "hint-position": "below",
+          "action-after": "markup-trading-name-hint",
           "target_element": {
             "name": "TradingNames",
             "attributes": {
