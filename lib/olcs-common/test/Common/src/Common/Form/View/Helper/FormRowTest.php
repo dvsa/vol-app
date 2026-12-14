@@ -165,7 +165,13 @@ final class FormRowTest extends MockeryTestCase
         $this->setUpSut();
         $element = $this->setUpElement(
             \Common\Form\Elements\Types\TrafficAreaSet::class,
-            ['label' => 'Traffic area', 'hint' => null, 'label-as-heading' => true]
+            [
+                'label' => 'Traffic area',
+                'hint' => null,
+                'label-as-heading' => true,
+                'supplementary-content' => '<p>More about traffic areas</p>',
+                'supplementary-content-position' => 'below',
+            ]
         );
         $element->setValue('Eastern &amp; Western');
         $this->viewHelperPluginManager()->get('form_element')->setView($this->phpRenderer());
@@ -173,8 +179,34 @@ final class FormRowTest extends MockeryTestCase
         $result = $this->sut->__invoke($element);
 
         $this->assertStringContainsString('<h2 class="legend">Traffic area</h2>', $result);
-        $this->assertStringContainsString('<div class="label">Eastern &amp;amp; Western</div>', $result);
+        $this->assertStringContainsString(
+            '<div class="label">Eastern &amp;amp; Western</div><p>More about traffic areas</p>',
+            $result
+        );
         $this->assertStringNotContainsString('<label', $result);
+        $this->assertStringNotContainsString('aria-describedby', $result);
+        $this->assertStringNotContainsString('-hint', $result);
+    }
+
+    public function testTrafficAreaSelectHasLabelAndSupplementaryContent(): void
+    {
+        $this->setUpSut();
+        $element = $this->setUpElement('Select', [
+            'label' => 'Traffic area',
+            'hint' => null,
+            'supplementary-content' => '<p>More about traffic areas</p>',
+            'value_options' => ['E' => 'Eastern'],
+        ]);
+        $element->setAttribute('id', 'trafficArea');
+        $this->viewHelperPluginManager()->setService('formselect', new LaminasHelper\FormSelect());
+        $this->viewHelperPluginManager()->get('form_element')->setView($this->phpRenderer());
+
+        $result = $this->sut->__invoke($element);
+
+        $this->assertStringContainsString('<label for="trafficArea">Traffic area</label>', $result);
+        $this->assertStringContainsString('<p>More about traffic areas</p><select', $result);
+        $this->assertStringNotContainsString('aria-describedby', $result);
+        $this->assertStringNotContainsString('-hint', $result);
     }
 
     public function testLabelAsHeadingIsReusableAndEscapesHtml(): void

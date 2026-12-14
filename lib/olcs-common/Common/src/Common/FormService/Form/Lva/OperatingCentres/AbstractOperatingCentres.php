@@ -91,7 +91,7 @@ abstract class AbstractOperatingCentres extends AbstractLvaFormService
 
         // if application/licence is NI then don't show trafficArea help
         if ($params['niFlag'] === 'Y') {
-            $form->get('dataTrafficArea')->get('trafficAreaSet')->setOption('hint', null);
+            $form->get('dataTrafficArea')->get('trafficAreaSet')->setOption('supplementary-content', null);
         }
 
         if (empty($trafficAreaId) || $this->allowChangingTrafficArea($trafficAreaId)) {
