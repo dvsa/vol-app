@@ -1,19 +1,9 @@
-# AWS Emulator (https://github.com/aws/aws-emulator): local AWS service APIs over HTTPS on port 9297.
-# No image is published, so this one is built from the Linux package. It installs the latest release
-# (AWS ships security fixes in the latest release only); to upgrade, rebuild without the cache:
-#   docker compose build --pull --no-cache aws-emulator
-# If a release breaks something, set AWS_EMULATOR_VERSION (for example 1.0.588) in the root .env file
-# and rebuild to install that release instead. AWS lists the releases it still serves in
-# https://downloads.aws.com/aws-emulator/packages/aws-emulator/LTS/versions.json
+# No image is published, so this installs AWS's Linux package. See docs/app/local-setup/aws-emulator.md.
 FROM public.ecr.aws/amazonlinux/amazonlinux:2023-minimal
 
-# Set by BuildKit; the legacy builder leaves it empty, so the build falls back to uname -m.
 ARG TARGETARCH
 ARG AWS_EMULATOR_VERSION=latest
-# Fingerprint of the key AWS signs the package with, from the AWS Emulator user guide (Getting
-# started > Linux > "To verify the package before you install it"). The build stops unless the
-# package's signature is valid and made with this key. If AWS changes its key, take the new
-# fingerprint from that page.
+# From the AWS Emulator user guide, Getting started > Linux.
 ARG SIGNING_KEY_FINGERPRINT=98BCF336A3BE53B734E967C52E5BF49BD940F624
 
 RUN arch="${TARGETARCH:-$(uname -m)}" \
@@ -26,7 +16,7 @@ RUN arch="${TARGETARCH:-$(uname -m)}" \
     && case "$AWS_EMULATOR_VERSION" in \
          latest) url="$base/latest/aws-emulator-$a.rpm" ;; \
          [0-9]*.[0-9]*.[0-9]*) url="$base/aws-emulator-$AWS_EMULATOR_VERSION-1-$a.rpm" ;; \
-         *) echo "AWS_EMULATOR_VERSION must be latest or a release such as 1.0.588, not $AWS_EMULATOR_VERSION" >&2; \
+         *) echo "AWS_EMULATOR_VERSION must be latest or a release such as 1.0.1230, not $AWS_EMULATOR_VERSION" >&2; \
             exit 1 ;; \
        esac \
     && d="$(mktemp -d)" \
@@ -53,7 +43,6 @@ USER 1000:1000
 
 ENV HOME=/home/emulator
 ENV PATH=/opt/aws-emulator/bin:$PATH
-# Usage telemetry is on by default upstream. Off here, so no build of this image sends any.
 ENV EMULATOR_TELEMETRY=off
 
 EXPOSE 9297
@@ -61,6 +50,4 @@ EXPOSE 9297
 HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 \
   CMD ["curl", "-sf", "--cacert", "/home/emulator/.aws/emulator/9297/ca.pem", "https://127.0.0.1:9297/__admin/health"]
 
-# 0.0.0.0 inside the container so Docker can forward the port; compose publishes it on the host's
-# loopback only.
 ENTRYPOINT ["aws-emulator", "-b", "0.0.0.0"]

@@ -28,7 +28,7 @@ docker compose build --pull --no-cache aws-emulator && docker compose up -d --wa
 AWS releases a new version several times a day and fixes security problems in the latest release only, so the image isn't pinned. If a release breaks something, install an earlier one: put it in the root `.env` file, then rebuild.
 
 ```bash
-echo AWS_EMULATOR_VERSION=1.0.588 >> .env
+echo AWS_EMULATOR_VERSION=1.0.1230 >> .env
 docker compose build aws-emulator && docker compose up -d --wait aws-emulator
 ```
 
