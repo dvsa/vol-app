@@ -230,7 +230,28 @@ services:
       retries: 3
       start_period: 60s
 
+  # See docs/app/local-setup/aws-emulator.md.
+  aws-emulator:
+    build:
+      context: infra/docker/aws-emulator
+      args:
+        AWS_EMULATOR_VERSION: ${AWS_EMULATOR_VERSION:-latest}
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      # Loopback only: the emulator accepts any request signed with its own keys.
+      - "127.0.0.1:9297:9297"
+    environment:
+      EMULATOR_TELEMETRY: "off"
+    volumes:
+      # Not a bind mount: the emulator (uid 1000) can't write to one owned by another uid.
+      - aws-emulator:/home/emulator/.aws/emulator
+
 volumes:
+  aws-emulator:
   db-data:
   openldap-data:
   printpit-pdfs:
