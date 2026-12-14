@@ -75,7 +75,8 @@ final class FormInputSearchTest extends TestCase
         self::assertTrue($document->loadHTML($html));
         $xpath = new DOMXPath($document);
         $wrapper = $legend === null ? 'div' : 'fieldset';
-        self::assertCount(1, $xpath->query('//' . $wrapper . '[@class="lookup" and @data-group="vehicle-search"]'));
+        $class = $legend === null ? 'lookup govuk-form-group' : 'lookup';
+        self::assertCount(1, $xpath->query('//' . $wrapper . '[@class="' . $class . '" and @data-group="vehicle-search"]'));
         self::assertCount($legend === null ? 0 : 1, $xpath->query('//fieldset/legend/h2'));
         self::assertCount(1, $xpath->query('//label[@for="vehicle-search[search-value]"]'));
         self::assertCount(1, $xpath->query('//input[@id="vehicle-search[search-value]"]'));

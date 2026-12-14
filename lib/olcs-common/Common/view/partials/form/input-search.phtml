@@ -24,7 +24,7 @@ $wrapper = !empty($legend) ? 'fieldset' : 'div';
 ?>
 
 <div class="<?php echo !empty($error) ? "validation-wrapper" : ""; ?>">
-    <<?php echo $wrapper; ?> class="lookup" data-group="<?php echo $fieldSetName; ?>">
+    <<?php echo $wrapper; ?> class="lookup<?php echo $wrapper === 'div' ? ' govuk-form-group' : ''; ?>" data-group="<?php echo $fieldSetName; ?>">
         <?php if (!empty($legend)) : ?>
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
             <h2 class="govuk-fieldset__heading">
