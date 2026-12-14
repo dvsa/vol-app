@@ -23,6 +23,7 @@ class BusinessDetails
 
     #[Form\Name('table')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\Table')]
+    #[Form\Options(['wrapperElement' => 'div'])]
     #[Form\Attributes(['id' => 'table'])]
     public $table;
 

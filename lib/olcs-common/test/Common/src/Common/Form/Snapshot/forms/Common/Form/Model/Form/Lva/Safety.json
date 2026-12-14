@@ -194,7 +194,8 @@
           },
           "label-as-heading": true,
           "subtitle": "safety-inspection-providers.table.subtitle",
-          "shouldWrap": true
+          "shouldWrap": true,
+          "wrapperElement": "div"
         }
       }
     },
@@ -260,7 +261,9 @@
         ],
         "fieldsets": [],
         "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        }
       }
     },
     {
