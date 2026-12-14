@@ -2,6 +2,7 @@
 
 namespace Common\Form\View\Helper;
 
+use Common\Form\Elements\Types\AbstractInputSearch;
 use Common\Form\Elements\Types\PostcodeSearch;
 use Common\Form\Elements\Validators\Messages\FormElementMessageFormatter;
 use Laminas\Form\Element\DateSelect;
@@ -177,6 +178,10 @@ class FormErrors extends AbstractHelper
     {
         if ($element->getOption('error-anchor')) {
             return $element->getOption('error-anchor');
+        }
+
+        if ($element instanceof AbstractInputSearch) {
+            return ($elementPath ?? $element->getName()) . '[' . AbstractInputSearch::ELEMENT_INPUT_NAME . ']';
         }
 
         $fallbackName = $elementPath !== null && str_contains($elementPath, '[')
