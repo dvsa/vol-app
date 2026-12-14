@@ -14,5 +14,12 @@
   },
   "client": {
     "baseuri": "1"
+  },
+  "interactive": {
+    "auth": {
+      "username": ""
+    },
+    "rate_limit": 0,
+    "timeout": 5
   }
 }

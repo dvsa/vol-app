@@ -41,6 +41,272 @@ final class DisqualifyControllerTest extends MockeryTestCase
         ])
             ->makePartial()
             ->shouldAllowMockingProtectedMethods();
+
+        $this->sut->shouldReceive('canCheckCompaniesHouse')->andReturn(false)->byDefault();
+        $this->mockFormHelper->shouldReceive('remove')->with(m::any(), 'checkCompaniesHouse')->byDefault();
+    }
+
+    public function testCompaniesHouseCheckIsOfferedForAPersonWhenTheToggleIsOn(): void
+    {
+        $data = ['id' => null];
+
+        $this->sut->shouldReceive('params->fromRoute')->with('person')->andReturn(12);
+        $this->sut->shouldReceive('params->fromRoute')->with('organisation')->andReturn(false);
+        $this->sut->shouldReceive('getPerson')->with(12)->andReturn($data);
+        $this->sut->shouldReceive('canCheckCompaniesHouse')->once()->andReturn(true);
+
+        $mockRequest = m::mock();
+        $mockRequest->shouldReceive('isPost')->andReturn(false);
+        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+
+        $mockForm = m::mock(Form::class);
+        $mockForm->shouldReceive('setData')->with($data)->once();
+
+        $this->mockFormHelper->shouldReceive('createForm')->with('Disqualify')->andReturn($mockForm);
+        $this->mockFormHelper->shouldReceive('setFormActionFromRequest');
+        $this->mockFormHelper->shouldReceive('attachValidator');
+        $this->mockFormHelper->shouldReceive('remove')->never();
+
+        $this->sut->shouldReceive('renderView')->once()->andReturn('RENDERED');
+
+        $this->assertSame('RENDERED', $this->sut->indexAction());
+    }
+
+    public function testCompaniesHouseCheckIsNotOfferedForAnOrganisation(): void
+    {
+        $data = ['id' => null];
+
+        $this->sut->shouldReceive('params->fromRoute')->with('person')->andReturn(false);
+        $this->sut->shouldReceive('params->fromRoute')->with('organisation')->andReturn(191);
+        $this->sut->shouldReceive('getOrganisation')->with(191)->andReturn($data);
+        $this->sut->shouldReceive('canCheckCompaniesHouse')->never();
+
+        $mockRequest = m::mock();
+        $mockRequest->shouldReceive('isPost')->andReturn(false);
+        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+
+        $mockForm = m::mock(Form::class);
+        $mockForm->shouldReceive('setData');
+
+        $this->mockFormHelper->shouldReceive('createForm')->andReturn($mockForm);
+        $this->mockFormHelper->shouldReceive('setFormActionFromRequest');
+        $this->mockFormHelper->shouldReceive('attachValidator');
+        $this->mockFormHelper->shouldReceive('remove')->with($mockForm, 'checkCompaniesHouse')->once();
+
+        $this->sut->shouldReceive('renderView')->andReturn('RENDERED');
+
+        $this->assertSame('RENDERED', $this->sut->indexAction());
+    }
+
+    public function testCompaniesHouseCheckFillsTheFormWithoutSaving(): void
+    {
+        $postData = ['checkCompaniesHouse' => '', 'notes' => ''];
+        $filled = ['isDisqualified' => 'Y', 'startDate' => '2025-10-21', 'period' => '132', 'notes' => 'FOUND'];
+
+        $this->sut->shouldReceive('params->fromRoute')->with('person')->andReturn(12);
+        $this->sut->shouldReceive('params->fromRoute')->with('organisation')->andReturn(false);
+        $this->sut->shouldReceive('getPerson')->with(12)->andReturn(['id' => null]);
+        $this->sut->shouldReceive('canCheckCompaniesHouse')->andReturn(true);
+        $this->sut->shouldReceive('addCompaniesHouseDisqualification')->with(12, $postData)->once()
+            ->andReturn($filled);
+
+        $mockRequest = m::mock();
+        $mockRequest->shouldReceive('isPost')->andReturn(true);
+        $mockRequest->shouldReceive('getPost')->andReturn($postData);
+        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+
+        $mockForm = m::mock(Form::class);
+        $mockForm->shouldReceive('setData')->with($filled)->once();
+        $mockForm->shouldReceive('isValid')->never();
+
+        $this->mockFormHelper->shouldReceive('createForm')->andReturn($mockForm);
+        $this->mockFormHelper->shouldReceive('setFormActionFromRequest');
+        $this->mockFormHelper->shouldReceive('attachValidator');
+
+        $this->sut->shouldReceive('saveDisqualification')->never();
+        $this->sut->shouldReceive('renderView')->once()->andReturn('RENDERED');
+
+        $this->assertSame('RENDERED', $this->sut->indexAction());
+    }
+
+    public function testCheckButtonIsIgnoredWhenTheToggleIsOff(): void
+    {
+        $postData = ['checkCompaniesHouse' => '', 'isDisqualified' => 'Y'];
+
+        $this->sut->shouldReceive('params->fromRoute')->with('person')->andReturn(12);
+        $this->sut->shouldReceive('params->fromRoute')->with('organisation')->andReturn(false);
+        $this->sut->shouldReceive('getPerson')->with(12)->andReturn(['id' => 120, 'isDisqualified' => 'Y']);
+        $this->sut->shouldReceive('addCompaniesHouseDisqualification')->never();
+
+        $mockRequest = m::mock();
+        $mockRequest->shouldReceive('isPost')->andReturn(true);
+        $mockRequest->shouldReceive('getPost')->andReturn($postData);
+        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+
+        $mockForm = m::mock(Form::class);
+        $mockForm->shouldReceive('setData')->with($postData)->once();
+        $mockForm->shouldReceive('isValid')->once()->andReturn(false);
+
+        $this->mockFormHelper->shouldReceive('createForm')->andReturn($mockForm);
+        $this->mockFormHelper->shouldReceive('setFormActionFromRequest');
+
+        $this->sut->shouldReceive('renderView')->once()->andReturn('RENDERED');
+
+        $this->assertSame('RENDERED', $this->sut->indexAction());
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('dpToggle')]
+    public function testCanCheckCompaniesHouseFollowsTheToggle(bool $isOk, array $result, bool $expected): void
+    {
+        $response = m::mock();
+        $response->shouldReceive('isOk')->andReturn($isOk);
+        $response->shouldReceive('getResult')->andReturn($result);
+
+        $this->sut->shouldReceive('handleQuery')
+            ->with(m::type(\Dvsa\Olcs\Transfer\Query\FeatureToggle\IsEnabled::class))->once()->andReturn($response);
+        $this->sut->shouldReceive('canCheckCompaniesHouse')->passthru();
+
+        $this->assertSame($expected, $this->sut->canCheckCompaniesHouse());
+    }
+
+    public static function dpToggle(): array
+    {
+        return [
+            'on' => [true, ['isEnabled' => true], true],
+            'off' => [true, ['isEnabled' => false], false],
+            'failed' => [false, [], false],
+        ];
+    }
+
+    public function testCompaniesHouseMatchFillsTheForm(): void
+    {
+        $match = [
+            'name' => 'Mr Jordan Lee SMITHSON',
+            'birthDate' => '1985-03-14',
+            'birthDateMatches' => true,
+            'detailsAvailable' => true,
+            'disqualifications' => [['startDate' => '2025-10-21', 'endDate' => '2036-10-20', 'periodMonths' => 132]],
+        ];
+
+        $this->expectCompaniesHouseResult(true, ['result' => [$match], 'more' => false]);
+        $this->mockFlashMessengerHelper->shouldReceive('addCurrentWarningMessage')
+            ->with('form.disqualify.companies-house.found')->once();
+
+        $data = $this->sut->addCompaniesHouseDisqualification(12, ['notes' => "Existing\nnote", 'id' => '7']);
+
+        $this->assertSame('7', $data['id']);
+        $this->assertSame('Y', $data['isDisqualified']);
+        $this->assertSame('2025-10-21', $data['startDate']);
+        $this->assertSame('132', $data['period']);
+        $this->assertSame(
+            "Existing\r\nnote\r\n\r\n"
+            . 'Companies House disqualified officers register, checked ' . date('d/m/Y') . ".\r\n"
+            . "Mr Jordan Lee SMITHSON, born 14/03/1985 (full date of birth matches).\r\n"
+            . 'Disqualified 21/10/2025 to 20/10/2036.',
+            $data['notes']
+        );
+    }
+
+    public function testCheckingAgainDoesNotRepeatTheNotes(): void
+    {
+        $match = [
+            'name' => 'Mr Jordan Lee SMITHSON',
+            'birthDate' => '1985-03-14',
+            'birthDateMatches' => true,
+            'detailsAvailable' => true,
+            'disqualifications' => [['startDate' => '2025-10-21', 'endDate' => '2036-10-20', 'periodMonths' => 132]],
+        ];
+
+        $this->expectCompaniesHouseResult(true, ['result' => [$match], 'more' => false], 2);
+        $this->mockFlashMessengerHelper->shouldReceive('addCurrentWarningMessage')->twice();
+
+        $first = $this->sut->addCompaniesHouseDisqualification(12, ['notes' => '']);
+        $second = $this->sut->addCompaniesHouseDisqualification(12, ['notes' => $first['notes']]);
+
+        $this->assertSame($first['notes'], $second['notes']);
+    }
+
+    public function testAMatchWithoutDetailsIsNotedAndLeavesTheDatesAlone(): void
+    {
+        $match = [
+            'name' => 'Jordan Lee SMITHSON',
+            'birthDate' => '1985-03-14',
+            'birthDateMatches' => true,
+            'detailsAvailable' => false,
+            'disqualifications' => [],
+        ];
+
+        $this->expectCompaniesHouseResult(true, ['result' => [$match], 'more' => false]);
+        $this->mockFlashMessengerHelper->shouldReceive('addCurrentWarningMessage')
+            ->with('form.disqualify.companies-house.found-no-details')->once();
+
+        $data = $this->sut->addCompaniesHouseDisqualification(12, ['notes' => '', 'isDisqualified' => 'N']);
+
+        $this->assertSame('N', $data['isDisqualified']);
+        $this->assertArrayNotHasKey('startDate', $data);
+        $this->assertStringContainsString(
+            'Companies House did not return the details of this disqualification.',
+            $data['notes']
+        );
+    }
+
+    public function testNotesAreCutToTheFieldLength(): void
+    {
+        $match = [
+            'name' => 'Mr Jordan Lee SMITHSON',
+            'birthDate' => '1985-03-14',
+            'birthDateMatches' => true,
+            'detailsAvailable' => true,
+            'disqualifications' => [['startDate' => '2025-10-21', 'endDate' => '2036-10-20', 'periodMonths' => 132]],
+        ];
+
+        $this->expectCompaniesHouseResult(true, ['result' => [$match], 'more' => false]);
+        $this->mockFlashMessengerHelper->shouldReceive('addCurrentWarningMessage');
+
+        $data = $this->sut->addCompaniesHouseDisqualification(12, ['notes' => str_repeat('a', 3990)]);
+
+        $this->assertSame(4000, mb_strlen($data['notes']));
+    }
+
+    public function testCompaniesHouseNoMatchLeavesTheFormAlone(): void
+    {
+        $this->expectCompaniesHouseResult(true, ['result' => [], 'more' => false]);
+        $this->mockFlashMessengerHelper->shouldReceive('addCurrentInfoMessage')
+            ->with('form.disqualify.companies-house.none')->once();
+
+        $this->assertSame(['notes' => 'x'], $this->sut->addCompaniesHouseDisqualification(12, ['notes' => 'x']));
+    }
+
+    public function testCompaniesHouseFailureLeavesTheFormAlone(): void
+    {
+        $this->expectCompaniesHouseResult(false, []);
+        $this->mockFlashMessengerHelper->shouldReceive('addCurrentErrorMessage')
+            ->with('form.disqualify.companies-house.unavailable')->once();
+
+        $this->assertSame(['notes' => 'x'], $this->sut->addCompaniesHouseDisqualification(12, ['notes' => 'x']));
+    }
+
+    public function testCompaniesHouseExceptionLeavesTheFormAlone(): void
+    {
+        $this->sut->shouldReceive('handleQuery')->once()->andThrow(new \Common\Service\Cqrs\Exception('down'));
+        $this->mockFlashMessengerHelper->shouldReceive('addCurrentErrorMessage')
+            ->with('form.disqualify.companies-house.unavailable')->once();
+
+        $this->assertSame(['notes' => 'x'], $this->sut->addCompaniesHouseDisqualification(12, ['notes' => 'x']));
+    }
+
+    private function expectCompaniesHouseResult(bool $isOk, array $result, int $times = 1): void
+    {
+        $response = m::mock();
+        $response->shouldReceive('isOk')->andReturn($isOk);
+        $response->shouldReceive('getResult')->andReturn($result);
+
+        $this->sut->shouldReceive('handleQuery')
+            ->with(m::on(
+                fn($query) => $query instanceof \Dvsa\Olcs\Transfer\Query\Person\CompaniesHouseDisqualifications
+                    && $query->getId() === 12
+            ))
+            ->times($times)->andReturn($response);
     }
 
     public function testIndexActionNoParam(): void

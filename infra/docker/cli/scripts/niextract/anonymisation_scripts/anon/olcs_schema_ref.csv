@@ -126,6 +126,7 @@ application,last_modified_on
 application,version
 application,signature_type
 application,digital_signature_id
+application,people_companies_house_details
 application_completion,id
 application_completion,application_id
 application_completion,type_of_licence_status
@@ -1608,6 +1609,7 @@ person,last_modified_on
 person,version
 person,olbs_key
 person,olbs_type
+person,companies_house_officer_id
 phone_contact,id
 phone_contact,phone_contact_type
 phone_contact,phone_number

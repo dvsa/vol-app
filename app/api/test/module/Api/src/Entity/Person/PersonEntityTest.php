@@ -143,4 +143,67 @@ final class PersonEntityTest extends EntityTester
 
         $this->assertEquals($expected, $person->getRelatedOrganisation());
     }
+    public function testOnlyTheDayOfBirthCanChangeForACompaniesHousePerson(): void
+    {
+        $title = m::mock(RefData::class);
+        $person = new Entity();
+        $person->updatePerson('Jordan Lee', 'SMITHSON', $title, '1985-03-14');
+        $person->setOtherName('Jo SMYTH');
+        $person->setCompaniesHouseOfficerId('aB1_cD2-e');
+
+        $person->updatePerson('Changed', 'Name', null, '1985-03-20');
+        $person->setOtherName('Changed');
+
+        $this->assertTrue($person->isFromCompaniesHouse());
+        $this->assertSame('Jordan Lee', $person->getForename());
+        $this->assertSame('SMITHSON', $person->getFamilyName());
+        $this->assertSame('Jo SMYTH', $person->getOtherName());
+        $this->assertSame($title, $person->getTitle());
+        $this->assertSame('1985-03-20', $person->getBirthDate(true)->format('Y-m-d'));
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('dpLockedBirthDates')]
+    public function testMonthAndYearOfBirthCannotChangeForACompaniesHousePerson(string $birthDate): void
+    {
+        $person = new Entity();
+        $person->updatePerson('Jordan Lee', 'SMITHSON', null, '1985-03-14');
+        $person->setCompaniesHouseOfficerId('aB1_cD2-e');
+
+        $this->expectException(\Dvsa\Olcs\Api\Domain\Exception\ValidationException::class);
+
+        $person->updatePerson('Jordan Lee', 'SMITHSON', null, $birthDate);
+    }
+
+    public static function dpLockedBirthDates(): array
+    {
+        return [
+            'another month' => ['1985-04-14'],
+            'another year' => ['1986-03-14'],
+            'cleared' => [''],
+            'not a date' => ['nonsense'],
+        ];
+    }
+
+    public function testAnUnchangedDateOfBirthIsAcceptedForACompaniesHousePerson(): void
+    {
+        $person = new Entity();
+        $person->updatePerson('Jordan Lee', 'SMITHSON', null, '1985-03-14');
+        $person->setCompaniesHouseOfficerId('aB1_cD2-e');
+
+        $person->updatePerson('Jordan Lee', 'SMITHSON');
+
+        $this->assertSame('1985-03-14', $person->getBirthDate(true)->format('Y-m-d'));
+        $this->assertFalse((new Entity())->isFromCompaniesHouse());
+    }
+
+    public function testADateTimeStringIsAcceptedForACompaniesHousePerson(): void
+    {
+        $person = new Entity();
+        $person->updatePerson('Jordan Lee', 'SMITHSON', null, '1985-03-14');
+        $person->setCompaniesHouseOfficerId('aB1_cD2-e');
+
+        $person->updatePerson('Jordan Lee', 'SMITHSON', null, '1985-03-02T00:00:00+0000');
+
+        $this->assertSame('1985-03-02', $person->getBirthDate(true)->format('Y-m-d'));
+    }
 }
