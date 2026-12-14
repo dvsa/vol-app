@@ -22,6 +22,7 @@ class Safety
         'label-as-heading' => true,
         'subtitle' => 'safety-inspection-providers.table.subtitle',
         'shouldWrap' => true,
+        'wrapperElement' => 'div'
     ])]
     #[Form\Attributes(['id' => 'table'])]
     public $table;
