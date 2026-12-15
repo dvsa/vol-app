@@ -15,6 +15,7 @@ class OtherEmployments
 
     #[Form\Name('otherEmployment')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\Table')]
-    #[Form\Attributes(['id' => 'otherEmployments', 'class' => 'help__text help__text--removePadding'])]
+    #[Form\Attributes(['id' => 'otherEmployments', 'class' => 'help__text help__text--removePadding fieldset'])]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $otherEmployment;
 }

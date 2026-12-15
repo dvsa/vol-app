@@ -16,6 +16,7 @@ class OtherLicencesFieldset
 
     #[Form\Name('otherLicences')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\Table')]
-    #[Form\Attributes(['id' => 'otherLicences', 'class' => 'help__text help__text--removePadding'])]
+    #[Form\Attributes(['id' => 'otherLicences', 'class' => 'help__text help__text--removePadding fieldset'])]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $otherLicences;
 }

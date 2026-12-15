@@ -36,8 +36,9 @@ class Responsibilities
 
     #[Form\Name('hoursOfWeek')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\HoursOfWeekRequired')]
-    #[Form\Attributes(['id' => 'hoursOfWeek'])]
+    #[Form\Attributes(['id' => 'hoursOfWeek', 'class' => 'fieldset'])]
     #[Form\Flags(['priority' => -40])]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $hoursOfWeek;
 
     #[Form\Name('otherLicencesFieldset')]

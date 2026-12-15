@@ -12,7 +12,8 @@
       "spec": {
         "name": "details",
         "attributes": {
-          "id": "details"
+          "id": "details",
+          "class": "fieldset"
         },
         "elements": [
           {
@@ -235,7 +236,9 @@
           }
         ],
         "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        }
       }
     },
     {
@@ -687,7 +690,8 @@
             "spec": {
               "name": "hoursOfWeek",
               "attributes": {
-                "id": "hoursOfWeek"
+                "id": "hoursOfWeek",
+                "class": "fieldset"
               },
               "elements": [],
               "fieldsets": [
@@ -807,7 +811,9 @@
                 }
               ],
               "type": "Common\\Form\\Elements\\Types\\HoursPerWeek",
-              "options": []
+              "options": {
+                "wrapperElement": "div"
+              }
             }
           },
           {
@@ -846,7 +852,7 @@
                     "name": "otherLicences",
                     "attributes": {
                       "id": "otherLicences",
-                      "class": "help__text help__text--removePadding"
+                      "class": "help__text help__text--removePadding fieldset"
                     },
                     "elements": [
                       {
@@ -892,7 +898,9 @@
                     ],
                     "fieldsets": [],
                     "type": "Laminas\\Form\\Fieldset",
-                    "options": []
+                    "options": {
+                      "wrapperElement": "div"
+                    }
                   }
                 }
               ],
@@ -993,7 +1001,7 @@
       "spec": {
         "name": "otherEmployments",
         "attributes": {
-          "class": "table__form",
+          "class": "table__form fieldset",
           "id": "hasOtherEmployments"
         },
         "elements": [
@@ -1024,7 +1032,7 @@
               "name": "otherEmployment",
               "attributes": {
                 "id": "otherEmployments",
-                "class": "help__text help__text--removePadding"
+                "class": "help__text help__text--removePadding fieldset"
               },
               "elements": [
                 {
@@ -1070,12 +1078,16 @@
               ],
               "fieldsets": [],
               "type": "Laminas\\Form\\Fieldset",
-              "options": []
+              "options": {
+                "wrapperElement": "div"
+              }
             }
           }
         ],
         "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        }
       }
     },
     {
@@ -1085,7 +1097,7 @@
       "spec": {
         "name": "previousHistory",
         "attributes": {
-          "class": "table__form",
+          "class": "table__form fieldset",
           "id": "previousHistory"
         },
         "elements": [
@@ -1141,7 +1153,7 @@
               "name": "convictions",
               "attributes": {
                 "id": "previousConvictions",
-                "class": "help__text help__text--removePadding"
+                "class": "help__text help__text--removePadding fieldset"
               },
               "elements": [
                 {
@@ -1187,7 +1199,9 @@
               ],
               "fieldsets": [],
               "type": "Laminas\\Form\\Fieldset",
-              "options": []
+              "options": {
+                "wrapperElement": "div"
+              }
             }
           },
           {
@@ -1198,7 +1212,7 @@
               "name": "previousLicences",
               "attributes": {
                 "id": "previousLicences",
-                "class": "help__text help__text--removePadding"
+                "class": "help__text help__text--removePadding fieldset"
               },
               "elements": [
                 {
@@ -1244,12 +1258,16 @@
               ],
               "fieldsets": [],
               "type": "Laminas\\Form\\Fieldset",
-              "options": []
+              "options": {
+                "wrapperElement": "div"
+              }
             }
           }
         ],
         "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        }
       }
     },
     {
