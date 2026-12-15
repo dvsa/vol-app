@@ -12,6 +12,7 @@ class Safety
 {
     #[Form\Name('licence')]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\SafetyLicence')]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $licence;
 
     #[Form\Name('table')]

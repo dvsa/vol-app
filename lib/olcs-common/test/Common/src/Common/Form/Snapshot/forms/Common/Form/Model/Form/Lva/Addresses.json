@@ -369,7 +369,9 @@
         ],
         "fieldsets": [],
         "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        }
       }
     },
     {
@@ -767,7 +769,9 @@
       "flags": [],
       "spec": {
         "name": "consultantContact",
-        "attributes": [],
+        "attributes": {
+          "class": "fieldset"
+        },
         "elements": [
           {
             "flags": [],
@@ -851,7 +855,9 @@
         ],
         "fieldsets": [],
         "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        }
       }
     },
     {

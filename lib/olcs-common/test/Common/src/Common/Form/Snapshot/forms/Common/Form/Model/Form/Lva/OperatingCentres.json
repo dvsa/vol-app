@@ -134,7 +134,9 @@
       "flags": [],
       "spec": {
         "name": "data",
-        "attributes": [],
+        "attributes": {
+          "class": "fieldset"
+        },
         "elements": [
           {
             "flags": [],
@@ -282,7 +284,9 @@
             }
           }
         ],
-        "options": [],
+        "options": {
+          "wrapperElement": "div"
+        },
         "type": "Laminas\\Form\\Fieldset"
       }
     },

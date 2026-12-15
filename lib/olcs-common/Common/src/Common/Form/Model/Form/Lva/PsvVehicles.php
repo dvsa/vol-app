@@ -12,9 +12,12 @@ class PsvVehicles
 {
     #[Form\Name('data')]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\VehiclesPsvData')]
+    #[Form\Options(['wrapperElement' => 'div'])]
+    #[Form\Attributes(['class' => 'fieldset'])]
     public $data;
 
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\PsvVehicles')]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $vehicles;
 
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\ShareInfo')]

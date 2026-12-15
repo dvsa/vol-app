@@ -20,7 +20,9 @@
       "flags": [],
       "spec": {
         "name": "type-of-licence",
-        "attributes": [],
+        "attributes": {
+          "class": "fieldset"
+        },
         "elements": [
           {
             "flags": [],
@@ -239,7 +241,9 @@
                       }
                     ],
                     "type": "Laminas\\Form\\Fieldset",
-                    "options": []
+                    "options": {
+                      "wrapperElement": "div"
+                    }
                   }
                 }
               ],
@@ -252,7 +256,9 @@
           }
         ],
         "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        }
       }
     },
     {

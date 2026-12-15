@@ -21,6 +21,8 @@ class TypeOfLicence
 
     #[Form\Name('type-of-licence')]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\TypeOfLicence')]
+    #[Form\Options(['wrapperElement' => 'div'])]
+    #[Form\Attributes(['class' => 'fieldset'])]
     public $typeOfLicence;
 
     #[Form\Name('form-actions')]
