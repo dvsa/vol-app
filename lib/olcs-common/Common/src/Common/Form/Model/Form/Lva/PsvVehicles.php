@@ -18,6 +18,7 @@ class PsvVehicles
     public $vehicles;
 
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\ShareInfo')]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $shareInfo;
 
     #[Form\Name('form-actions')]
