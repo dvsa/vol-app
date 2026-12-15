@@ -298,7 +298,7 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
 
             $actionAfter = $element->getOption('action-after');
             if ($actionAfter) {
-                $markup .= '<p class="hint">' . $this->view->translate($actionAfter) . '</p>';
+                $markup .=  $this->view->translate($actionAfter);
             }
 
             if (!empty($hint) && !$uploadInput) {
