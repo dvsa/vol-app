@@ -745,9 +745,10 @@ module "service" {
       # No transxchange-consumer in reg: only int (QA) may use txc-int, so reg map requests fail
       # on purpose (the task role cannot assume the txc-int consumer role).
       {
-        name  = "liquibase",
-        type  = "liquibase",
-        queue = "liquibase"
+        name    = "liquibase",
+        type    = "liquibase",
+        queue   = "liquibase",
+        timeout = 7200, # 120 minutes: long-running patches
       },
       {
         name     = "sas-mi-extract",
