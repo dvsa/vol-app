@@ -65,7 +65,7 @@
       "spec": {
         "name": "dataTrafficArea",
         "attributes": {
-          "class": "traffic-area"
+          "class": "traffic-area govuk-!-margin-bottom-6"
         },
         "elements": [
           {
@@ -78,7 +78,10 @@
               },
               "options": {
                 "label": "application_operating-centres_authorisation.dataTrafficArea.label.new",
-                "hint": "markup-traffic-area-help",
+                "label_attributes": {
+                  "class": "legend"
+                },
+                "supplementary-content": "markup-traffic-area-help",
                 "value_options": [],
                 "empty_option": "Please Select",
                 "disable_inarray_validator": false
@@ -96,8 +99,8 @@
                 "label_attributes": {
                   "class": "legend"
                 },
-                "hint": "markup-traffic-area-help",
-                "hint-position": "below",
+                "supplementary-content": "markup-traffic-area-help",
+                "supplementary-content-position": "below",
                 "label-as-heading": true
               }
             }
@@ -121,8 +124,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     },
     {
