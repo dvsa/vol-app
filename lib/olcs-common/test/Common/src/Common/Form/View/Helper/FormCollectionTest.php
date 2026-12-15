@@ -141,6 +141,55 @@ final class FormCollectionTest extends MockeryTestCase
         $this->assertStringStartsWith('<div ', $markup);
     }
 
+    public function testOperatingCentresHgvHintDescribesInput(): void
+    {
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            (new \Laminas\Form\Annotation\AttributeBuilder())->getFormSpecification(
+                \Common\Form\Model\Form\Lva\Fieldset\OperatingCentres::class
+            )
+        );
+        $hgvSpec = array_values(array_filter(
+            $spec['fieldsets'],
+            static fn(array $item): bool => $item['spec']['name'] === 'totAuthHgvVehiclesFieldset'
+        ))[0]['spec'];
+        $fieldset = (new \Laminas\Form\Factory())->createFieldset($hgvSpec);
+        $data = new Fieldset('data');
+        $data->add($fieldset);
+        $form = new Form();
+        $form->add($data);
+        $form->prepare();
+
+        $helper = $this->prepareViewHelper(true);
+        $view = $helper->getView();
+        $view->getHelperPluginManager()->setService('forminput', (new Helper\FormInput())->setView($view));
+        $helper->setElementHelper((new \Common\Form\View\Helper\FormRow())->setView($view));
+
+        $input = $fieldset->get('totAuthHgvVehicles');
+        $input->setAttribute('aria-describedby', 'existing-description');
+        $hintId = $fieldset->getName() . '-hint';
+        $document = new \DOMDocument();
+        $document->loadHTML($helper($fieldset, true));
+        $xpath = new \DOMXPath($document);
+
+        self::assertSame(1, $xpath->query('//div[@data-group="data[totAuthHgvVehiclesFieldset]" and not(@aria-describedby)]')->length);
+        self::assertSame(1, $xpath->query('//div[@id="' . $hintId . '"]')->length);
+        self::assertSame(
+            'existing-description ' . $hintId,
+            $xpath->evaluate('string(//input[@id="totAuthHgvVehicles"]/@aria-describedby)')
+        );
+
+        $input->setOption('hint-below', 'Current authorisation');
+        $input->setMessages(['Invalid number']);
+        $document->loadHTML($helper($fieldset, true));
+        $xpath = new \DOMXPath($document);
+        $descriptions = explode(' ', $xpath->evaluate('string(//input[@id="totAuthHgvVehicles"]/@aria-describedby)'));
+        self::assertContains('existing-description', $descriptions);
+        self::assertSame(1, count(array_keys($descriptions, $hintId, true)));
+        self::assertContains('totAuthHgvVehicles-hint-below', $descriptions);
+        self::assertContains('totAuthHgvVehicles-error', $descriptions);
+        self::assertSame(1, $xpath->query('//div[@id="totAuthHgvVehicles-hint-below"]/following::div[@id="' . $hintId . '"]')->length);
+    }
+
     public function testTradingNameInputHasItsOwnLabelWithoutFieldsetMarkup(): void
     {
         $element = new Fieldset('tradingNames[0]', ['wrapperElement' => 'div']);

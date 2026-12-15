@@ -58,7 +58,7 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
      *
      * @var string
      */
-    private static $hintFormat = '<p id="%s" class="%s">%s</p>';
+    private static $hintFormat = '<%s id="%s" class="%s">%s</%s>';
 
     private static $hintClass = 'hint govuk-hint';
 
@@ -125,7 +125,8 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
         $hintId = ($element->getAttribute('id') ?? $element->getName()) . '-hint';
         if (!empty($hint)) {
             $view = $this->getView();
-            $hint = sprintf(self::$hintFormat, $hintId, $hintClass, $view->translate($hint));
+            $wrapperElement = $element->getOption('hint-wrapper-element') ?? 'p';
+            $hint = sprintf(self::$hintFormat, $wrapperElement, $hintId, $hintClass, $view->translate($hint), $wrapperElement);
         }
 
         $attributes       = $element->getAttributes();
@@ -201,6 +202,20 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
                     $file->setAttribute('aria-describedby', $describedBy);
                 }
             }
+        }
+
+        $hintTarget = null;
+        if (
+            !$readOnly && !empty($hint)
+            && ($element->getOption('shouldWrap') || $this->shouldWrap)
+            && $element instanceof FieldsetInterface
+            && ($hintTargetName = $element->getOption('hint-for'))
+        ) {
+            $hintTarget = $element->get($hintTargetName);
+            $hintTarget->setAttribute('aria-describedby', AriaDescribedBy::merge(
+                $hintTarget->getAttribute('aria-describedby'),
+                $hintId
+            ));
         }
 
         foreach ($element->getIterator() as $elementOrFieldset) {
@@ -301,7 +316,7 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
                 $markup .=  $this->view->translate($actionAfter);
             }
 
-            if (!empty($hint) && !$uploadInput) {
+            if (!empty($hint) && !$uploadInput && !$hintTarget) {
                 $attributes['aria-describedby'] = $hintId;
             }
 
