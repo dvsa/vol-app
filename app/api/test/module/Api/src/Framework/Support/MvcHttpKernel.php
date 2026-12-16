@@ -154,10 +154,16 @@ final class MvcHttpKernel implements HttpKernel
         $_GET = $request->getQueryParams();
         $_COOKIE = $request->getCookieParams();
 
-        // PHP parses a request body into $_POST and $_FILES for POST only; any other method gets neither
-        $isPost = $request->getMethod() === 'POST';
-        $_POST = $isPost && is_array($request->getParsedBody()) ? $request->getParsedBody() : [];
-        $_FILES = $isPost ? array_map(self::asPhpUpload(...), $request->getUploadedFiles()) : [];
+        // PHP parses a request body into $_POST and $_FILES for POST only, so no other request arrives with either
+        if ($request->getMethod() !== 'POST' && ($request->getParsedBody() !== null || $request->getUploadedFiles() !== [])) {
+            throw new \LogicException(sprintf(
+                'PHP parses a body for POST only: build the %s request without a parsed body or uploaded files',
+                $request->getMethod()
+            ));
+        }
+
+        $_POST = is_array($request->getParsedBody()) ? $request->getParsedBody() : [];
+        $_FILES = array_map(self::asPhpUpload(...), $request->getUploadedFiles());
     }
 
     /**

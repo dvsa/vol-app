@@ -84,6 +84,16 @@ final class HttpContractTest extends FrameworkTestCase
         );
     }
 
+    public function testABodyPhpWouldNotHaveParsedIsRefused(): void
+    {
+        $update = self::json('PUT', '/api/presiding-tc/7/', ['id' => 7])->withParsedBody(['id' => 7]);
+
+        $this->expectException(\LogicException::class);
+        $this->expectExceptionMessage('PHP parses a body for POST only');
+
+        $this->kernel()->handle($update);
+    }
+
     public function testEverySnapshotHasACase(): void
     {
         JsonSnapshot::assertNoOrphans(
