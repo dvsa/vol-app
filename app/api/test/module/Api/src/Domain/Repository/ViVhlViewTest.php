@@ -47,7 +47,7 @@ final class ViVhlViewTest extends RepositoryTestCase
     /** Any failure is reported as one message; the individual cause is not surfaced. */
     public function testclearLicenceVehiclesViIndicatorsException(): void
     {
-        $this->dbQueryService->shouldReceive('get')
+        $this->dbQueryService->expects('get')
             ->with(self::PROCEDURE)
             ->andThrow(new RuntimeException('foo'));
 

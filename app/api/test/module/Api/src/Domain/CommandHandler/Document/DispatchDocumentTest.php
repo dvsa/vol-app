@@ -35,14 +35,10 @@ final class DispatchDocumentTest extends AbstractCommandHandlerTestCase
     /** @var \Dvsa\Olcs\Api\Domain\CommandHandler\Document\DispatchDocument */
     protected $sut;
 
-    /** @var  m\MockInterface | ContactDetails  */
-    private $mockContactDetails;
-    /** @var  m\MockInterface | OrganisationUser */
-    private $mockOrgUser;
-    /** @var  m\MockInterface | Organisation */
-    private $mockOrg;
-    /** @var  Licence | m\MockInterface */
-    private $mockLic;
+    private ContactDetails&m\MockInterface $mockContactDetails;
+    private OrganisationUser&m\MockInterface $mockOrgUser;
+    private Organisation&m\MockInterface $mockOrg;
+    private Licence&m\MockInterface $mockLic;
 
     public function setUp(): void
     {
@@ -112,7 +108,7 @@ final class DispatchDocumentTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $this->mockContactDetails->setEmailAddress('foo@bar.com');
-        $this->mockOrg->shouldReceive('getAdminOrganisationUsers')->andReturn([$this->mockOrgUser]);
+        $this->mockOrg->expects('getAdminOrganisationUsers')->withNoArgs()->andReturn([$this->mockOrgUser]);
 
         $result1 = new Result();
         $result1->addId('document', self::DOC_ID);
@@ -145,7 +141,7 @@ final class DispatchDocumentTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandEnforcePrintNoEmail(): void
@@ -195,7 +191,7 @@ final class DispatchDocumentTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandEmailAndEnforcePrint(): void
@@ -210,7 +206,7 @@ final class DispatchDocumentTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $this->mockContactDetails->setEmailAddress('foo@bar.com');
-        $this->mockOrg->shouldReceive('getAdminOrganisationUsers')->andReturn([$this->mockOrgUser]);
+        $this->mockOrg->expects('getAdminOrganisationUsers')->withNoArgs()->andReturn([$this->mockOrgUser]);
 
         $result1 = new Result();
         $result1->addId('document', self::DOC_ID);
@@ -254,7 +250,7 @@ final class DispatchDocumentTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandPrint(): void
@@ -302,7 +298,7 @@ final class DispatchDocumentTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandPrintWelsh(): void
@@ -315,7 +311,7 @@ final class DispatchDocumentTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
 
-        $this->mockOrg->shouldReceive('getAdminOrganisationUsers')->andReturn([$this->mockOrgUser]);
+        $this->mockOrg->expects('getAdminOrganisationUsers')->withNoArgs()->andReturn([$this->mockOrgUser]);
         $this->mockLic->setTranslateToWelsh('Y');
 
         $result1 = new Result();
@@ -359,7 +355,7 @@ final class DispatchDocumentTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     private function expectQueueSms(): void

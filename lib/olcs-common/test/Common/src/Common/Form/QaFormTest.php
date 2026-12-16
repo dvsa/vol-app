@@ -39,7 +39,8 @@ final class QaFormTest extends MockeryTestCase
             ->andReturn($processedData);
         $qaForm->shouldReceive('callParentSetData')
             ->with($processedData)
-            ->once();
+            ->once()
+            ->andReturnSelf();
 
         $qaForm->setData($unprocessedData);
     }
@@ -62,14 +63,16 @@ final class QaFormTest extends MockeryTestCase
             ->with($data)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $dataHandler = m::mock(DataHandlerInterface::class);
         $dataHandler->shouldReceive('setData')
             ->with($qaForm)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $qaForm->registerDataHandler($formControlType, $dataHandler);
         $qaForm->setApplicationStep($applicationStep);
@@ -95,7 +98,8 @@ final class QaFormTest extends MockeryTestCase
             ->with($data)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $qaForm->setApplicationStep($applicationStep);
         $qaForm->setDataForRedisplay($data);
@@ -105,7 +109,7 @@ final class QaFormTest extends MockeryTestCase
     {
         $qaForm = m::mock(QaForm::class)->makePartial()
             ->shouldAllowMockingProtectedMethods();
-        $qaForm->shouldReceive('callParentIsValid')
+        $qaForm->expects('callParentIsValid')->withNoArgs()
             ->andReturn(false);
 
         $this->assertFalse($qaForm->isValid());
@@ -122,7 +126,7 @@ final class QaFormTest extends MockeryTestCase
 
         $qaForm = m::mock(QaForm::class)->makePartial()
             ->shouldAllowMockingProtectedMethods();
-        $qaForm->shouldReceive('callParentIsValid')
+        $qaForm->expects('callParentIsValid')->withNoArgs()
             ->andReturn(true);
 
         $isValidHandler = m::mock(IsValidHandlerInterface::class);
@@ -134,7 +138,7 @@ final class QaFormTest extends MockeryTestCase
         $qaForm->setApplicationStep($applicationStep);
         $qaForm->registerIsValidHandler($formControlType, $isValidHandler);
 
-        $this->assertEquals(
+        $this->assertSame(
             $isValidHandlerResponse,
             $qaForm->isValid()
         );
@@ -161,7 +165,7 @@ final class QaFormTest extends MockeryTestCase
 
         $qaForm = m::mock(QaForm::class)->makePartial()
             ->shouldAllowMockingProtectedMethods();
-        $qaForm->shouldReceive('callParentIsValid')
+        $qaForm->expects('callParentIsValid')->withNoArgs()
             ->andReturn(true);
 
         $qaForm->setApplicationStep($applicationStep);
@@ -180,7 +184,7 @@ final class QaFormTest extends MockeryTestCase
         $qaForm = m::mock(QaForm::class)->makePartial()
             ->shouldAllowMockingProtectedMethods();
         $qaForm->preventSuccessfulValidation();
-        $qaForm->shouldReceive('callParentIsValid')
+        $qaForm->expects('callParentIsValid')->withNoArgs()
             ->andReturn(true);
 
         $qaForm->setApplicationStep($applicationStep);
@@ -198,7 +202,7 @@ final class QaFormTest extends MockeryTestCase
         $qaForm = new QaForm();
         $qaForm->setApplicationStep($applicationStep);
 
-        $this->assertEquals(
+        $this->assertSame(
             $applicationStep,
             $qaForm->getApplicationStep()
         );
@@ -237,7 +241,7 @@ final class QaFormTest extends MockeryTestCase
         $qaForm->add($qaFieldset);
         $qaForm->setData($data);
 
-        $this->assertEquals(
+        $this->assertSame(
             $fieldset87Data,
             $qaForm->getQuestionFieldsetData()
         );

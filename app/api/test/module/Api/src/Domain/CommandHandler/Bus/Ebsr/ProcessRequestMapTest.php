@@ -21,6 +21,7 @@ use Dvsa\Olcs\Api\Service\Ebsr\FileProcessor;
 use Dvsa\Olcs\Api\Domain\Command\Result;
 use Doctrine\Common\Collections\ArrayCollection;
 use Dvsa\Olcs\Api\Service\File\ContentStoreFileUploader;
+use Dvsa\Olcs\Api\Entity\Doc\Document;
 
 final class ProcessRequestMapTest extends AbstractCommandHandlerTestCase
 {
@@ -86,12 +87,14 @@ final class ProcessRequestMapTest extends AbstractCommandHandlerTestCase
         );
 
         $submission = m::mock(EbsrSubmissionEntity::class);
-        $submission->expects('getDocument->getIdentifier')->withNoArgs()->andReturn($documentIdentifier);
+        $document = m::mock(Document::class);
+        $submission->expects('getDocument')->withNoArgs()->andReturn($document);
+        $document->expects('getIdentifier')->withNoArgs()->andReturn($documentIdentifier);
         $submission->expects('getId')->withNoArgs()->andReturn($submissionId);
 
         $busReg = m::mock(BusRegEntity::class);
 
-        $busReg->expects('getEbsrSubmissions')->andReturn(new ArrayCollection([$submission]));
+        $busReg->expects('getEbsrSubmissions')->withNoArgs()->andReturn(new ArrayCollection([$submission]));
         $busReg->expects('isCancellation')->withNoArgs()->andReturnTrue();
 
         $this->commonAssertions($command, $busReg, $documentIdentifier, $submissionId, 1);
@@ -135,7 +138,9 @@ final class ProcessRequestMapTest extends AbstractCommandHandlerTestCase
         );
 
         $submission = m::mock(EbsrSubmissionEntity::class);
-        $submission->expects('getDocument->getIdentifier')->withNoArgs()->andReturn($documentIdentifier);
+        $document = m::mock(Document::class);
+        $submission->expects('getDocument')->withNoArgs()->andReturn($document);
+        $document->expects('getIdentifier')->withNoArgs()->andReturn($documentIdentifier);
         $submission->expects('getId')->withNoArgs()->andReturn($submissionId);
 
         $busReg = m::mock(BusRegEntity::class);
@@ -180,7 +185,9 @@ final class ProcessRequestMapTest extends AbstractCommandHandlerTestCase
         );
 
         $submission = m::mock(EbsrSubmissionEntity::class);
-        $submission->expects('getDocument->getIdentifier')->withNoArgs()->andReturn($documentIdentifier);
+        $document = m::mock(Document::class);
+        $submission->expects('getDocument')->withNoArgs()->andReturn($document);
+        $document->expects('getIdentifier')->withNoArgs()->andReturn($documentIdentifier);
 
         $busReg = m::mock(BusRegEntity::class);
         $busReg->expects('getEbsrSubmissions')->withNoArgs()->andReturn(new ArrayCollection([$submission]));
@@ -259,6 +266,7 @@ final class ProcessRequestMapTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices[TransExchangeClient::class]
             ->shouldReceive('makeRequest')
             ->times($numRequests)
-            ->with($xmlTemplate);
+            ->with($xmlTemplate)
+            ->andReturnNull();
     }
 }

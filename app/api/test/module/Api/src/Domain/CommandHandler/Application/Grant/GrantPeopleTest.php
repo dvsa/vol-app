@@ -63,7 +63,7 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setApplicationOrganisationPersons(new ArrayCollection());
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -74,7 +74,7 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithoutAdd(): void
@@ -97,7 +97,7 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
 
         $application = $this->createMockApplication($aops);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -138,7 +138,7 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithoutUpdate(): void
@@ -166,7 +166,7 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
 
         $application = $this->createMockApplication($aops);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -187,7 +187,7 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
             $orgPersonRecord
         ];
 
-        $this->repoMap['OrganisationPerson']->shouldReceive('fetchByOrgAndPerson')
+        $this->repoMap['OrganisationPerson']->expects('fetchByOrgAndPerson')
             ->with($org1, $person2)
             ->andReturn($orgPersonRecords)
             ->shouldReceive('save')
@@ -199,7 +199,8 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
             )
             ->shouldReceive('delete')
             ->once()
-            ->with($orgPersonRecord);
+            ->with($orgPersonRecord)
+            ->andReturnNull();
 
         $this->expectCreatePostGrantTasks();
 
@@ -216,7 +217,7 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithoutDelete(): void
@@ -241,7 +242,7 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
         $aops->add($aop1);
         $application = $this->createMockApplication($aops);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -251,12 +252,13 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
             $orgPersonRecord
         ];
 
-        $this->repoMap['OrganisationPerson']->shouldReceive('fetchByOrgAndPerson')
+        $this->repoMap['OrganisationPerson']->expects('fetchByOrgAndPerson')
             ->with($org1, $person2)
             ->andReturn($orgPersonRecords)
             ->shouldReceive('delete')
             ->once()
-            ->with($orgPersonRecord);
+            ->with($orgPersonRecord)
+            ->andReturnNull();
 
         $this->expectCreatePostGrantTasks();
 
@@ -273,7 +275,7 @@ final class GrantPeopleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     private function createMockApplication(mixed $applicationOrganisationPersons): mixed

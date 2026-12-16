@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Query\IrhpApplication\BilateralMetadata;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\IrhpApplication\BilateralMetadata::class)]
 final class BilateralMetadataTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $irhpApplicationId = 30;
 
@@ -18,8 +18,8 @@ final class BilateralMetadataTest extends \PHPUnit\Framework\TestCase
                 'irhpApplication' => $irhpApplicationId,
             ]
         );
-        $this->assertEquals($irhpApplicationId, $sut->getIrhpApplication());
-        $this->assertEquals(
+        $this->assertSame($irhpApplicationId, $sut->getIrhpApplication());
+        $this->assertSame(
             [
                 'irhpApplication' => $irhpApplicationId,
             ],

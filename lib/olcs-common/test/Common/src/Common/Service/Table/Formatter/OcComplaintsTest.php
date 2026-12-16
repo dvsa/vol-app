@@ -19,7 +19,7 @@ final class OcComplaintsTest extends TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpFormatDataProvider')]
     public function testFormat($data, $complaints): void
     {
-        $this->assertEquals(new OcComplaints()->format($data), $complaints);
+        $this->assertSame(new OcComplaints()->format($data), $complaints);
     }
 
     /**

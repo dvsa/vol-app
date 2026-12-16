@@ -35,11 +35,11 @@ final class LicencePsvDiscCountNotCeasedTest extends QueryHandlerTestCase
         $entity->shouldReceive('serialize')->with([])->once()->andReturn(['id' => 1102]);
         $entity->shouldReceive('getPsvDiscsNotCeasedCount')->with()->once()->andReturn(321);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($entity);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['id' => 1102, 'notCeasedPsvDiscCount' => 321],
             $this->sut->handleQuery($query)
         );
@@ -49,11 +49,11 @@ final class LicencePsvDiscCountNotCeasedTest extends QueryHandlerTestCase
     {
         $query = Qry::create(['id' => 1102]);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)
             ->andThrow(\Dvsa\Olcs\Api\Domain\Exception\NotFoundException::class);
 
-        $this->assertEquals(
+        $this->assertSame(
             null,
             $this->sut->handleQuery($query)
         );

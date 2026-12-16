@@ -30,7 +30,7 @@ use Dvsa\Olcs\Api\Entity\Letter\LetterIssue;
  * Shared by real letter generation and the letter type builder's preview, so that the two cannot
  * disagree about what a letter contains.
  */
-class LetterInstanceComposerTest extends TestCase
+final class LetterInstanceComposerTest extends TestCase
 {
     private LetterInstanceComposer $sut;
 
@@ -89,12 +89,12 @@ class LetterInstanceComposerTest extends TestCase
         $issueTodos = [];
         foreach ($todoVersions as $todoVersion) {
             $issueTodo = m::mock(LetterIssueTodo::class)->makePartial();
-            $issueTodo->shouldReceive('getLetterTodoVersion')->andReturn($todoVersion);
+            $issueTodo->shouldReceive('getLetterTodoVersion')->withNoArgs()->andReturn($todoVersion);
             $issueTodos[] = $issueTodo;
         }
 
         $issueVersion = m::mock(LetterIssueVersion::class)->makePartial();
-        $issueVersion->shouldReceive('getLetterIssueTodos')->andReturn($issueTodos);
+        $issueVersion->shouldReceive('getLetterIssueTodos')->withNoArgs()->andReturn($issueTodos);
 
         return $issueVersion;
     }

@@ -22,8 +22,7 @@ final class ReadBusRegTest extends AbstractCommandHandlerTestCase
 {
     public const int USER_ID = 9999;
 
-    /** @var m\MockInterface|User */
-    private $mockUser;
+    private User&m\MockInterface $mockUser;
 
     /** @var \Dvsa\Olcs\Transfer\Command\Audit\ReadBusReg */
     private $command;
@@ -38,7 +37,9 @@ final class ReadBusRegTest extends AbstractCommandHandlerTestCase
         $this->mockUser->setId(self::USER_ID);
 
         $mockAuthSrv = m::mock(AuthorizationService::class);
-        $mockAuthSrv->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $mockAuthSrv->shouldReceive('getIdentity')->withNoArgs()->atLeast()->once()->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()
             ->andReturn($this->mockUser);
         $this->mockedSmServices[AuthorizationService::class] = $mockAuthSrv;
 
@@ -67,7 +68,7 @@ final class ReadBusRegTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommand(): void
@@ -87,7 +88,7 @@ final class ReadBusRegTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['Bus']->shouldReceive('fetchById')
+        $this->repoMap['Bus']->expects('fetchById')
             ->with(111)
             ->andReturn($entity);
 
@@ -100,6 +101,6 @@ final class ReadBusRegTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

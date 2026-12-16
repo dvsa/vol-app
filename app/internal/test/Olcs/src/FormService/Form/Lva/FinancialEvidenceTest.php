@@ -16,20 +16,17 @@ use Laminas\Validator\ValidatorPluginManager;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\FinancialEvidence;
+use Common\Service\Helper\FormHelperService;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\FormService\Form\Lva\FinancialEvidence::class)]
 final class FinancialEvidenceTest extends MockeryTestCase
 {
-    /** @var  FinancialEvidence */
-    protected $sut;
+    private FinancialEvidence $sut;
 
-    /** @var  m\MockInterface|\Common\Service\Helper\FormHelperService */
-    protected $formHelper;
-    /** @var  m\MockInterface */
-    protected $urlHelper;
-    /** @var  m\MockInterface */
-    protected $translator;
+    private FormHelperService&m\MockInterface $formHelper;
+    private UrlHelperService&m\MockInterface $urlHelper;
+    private TranslationHelperService&m\MockInterface $translator;
 
     #[\Override]
     public function setUp(): void
@@ -39,7 +36,7 @@ final class FinancialEvidenceTest extends MockeryTestCase
         $this->urlHelper = m::mock(UrlHelperService::class);
         $this->translator = m::mock(TranslationHelperService::class);
         $validatorPluginManager = m::mock(ValidatorPluginManager::class);
-        $validatorPluginManager->shouldReceive('get')->with(ValidateIf::class)->andReturn($this->createMock(ValidateIf::class));
+        $validatorPluginManager->expects('get')->with(ValidateIf::class)->andReturn($this->createMock(ValidateIf::class));
 
         $serviceManager = $this->createMock(ServiceLocatorInterface::class);
         $serviceManager->method('get')->willReturnMap([
@@ -79,57 +76,62 @@ final class FinancialEvidenceTest extends MockeryTestCase
         $mockForm = m::mock(Form::class);
 
         $validatorChain = m::mock(ValidatorChain::class);
-        $validatorChain->shouldReceive('attach');
-        $validatorChain->shouldReceive('getValidators')->andReturn([]);
+        $validatorChain->expects('attach')->andReturnNull();
 
         $inputFilter = m::mock(InputFilter::class);
-        $inputFilter->shouldReceive('get')->andReturnSelf();
-        $inputFilter->shouldReceive('setRequired');
-        $inputFilter->shouldReceive('getValidatorChain')->andReturn($validatorChain);
+        $inputFilter->shouldReceive('get')->times(4)->andReturnSelf();
+        $inputFilter->shouldAllowMockingMethod('setRequired')->shouldReceive('setRequired')->with(false)->twice()->andReturnNull();
+        $inputFilter->shouldAllowMockingMethod('getValidatorChain')->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChain);
 
-        $mockForm->shouldReceive('getInputFilter')->andReturn($inputFilter);
+        $mockForm->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('get->setLabel')->once();
+        $get = m::mock();
+        $formActions->shouldAllowMockingMethod('get')->expects('get')->with('save')->andReturn($get);
+        $get->shouldReceive('setLabel')->with('internal.save.button')->once()->andReturnNull();
 
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $mockForm->expects('get')->with('form-actions')->andReturn($formActions);
         $mockForm->shouldReceive('get')
             ->with('evidence')
             ->andReturn(
                 m::mock(ElementInterface::class)
-                    ->shouldReceive('get')
+                    ->shouldAllowMockingMethod('get')->shouldReceive('get')
                     ->with('uploadNowRadio')
                     ->andReturn(
                         m::mock(ElementInterface::class)
                         ->shouldReceive('setName')
                         ->with('uploadNow')
                         ->once()
+                        ->andReturnNull()
                         ->getMock()
                     )
                     ->once()
-                    ->shouldReceive('get')
+                    ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
                     ->with('uploadLaterRadio')
                     ->andReturn(
                         m::mock(ElementInterface::class)
                             ->shouldReceive('setName')
                             ->with('uploadNow')
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()
                     ->shouldReceive('setOption')
                     ->with('hint', 'BAR')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once();
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('Lva\FinancialEvidence', $request)
             ->andReturn($mockForm)
             ->shouldReceive('remove')
             ->with($mockForm, 'evidence->uploadNow')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $form = $this->sut->getForm($request);
 

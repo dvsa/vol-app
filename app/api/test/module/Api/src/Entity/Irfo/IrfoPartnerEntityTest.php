@@ -21,8 +21,7 @@ final class IrfoPartnerEntityTest extends EntityTester
      */
     protected $entityClass = Entity::class;
 
-    /** @var  Organisation */
-    private $mockOrg;
+    private Organisation&m\MockInterface $mockOrg;
 
     public function setUp(): void
     {
@@ -37,8 +36,8 @@ final class IrfoPartnerEntityTest extends EntityTester
 
         $sut = new Entity($this->mockOrg, $name);
 
-        $this->assertEquals($this->mockOrg, $sut->getOrganisation());
-        $this->assertEquals($name, $sut->getName());
+        $this->assertSame($this->mockOrg, $sut->getOrganisation());
+        $this->assertSame($name, $sut->getName());
     }
 
     public function testGetCalculatedValues(): void

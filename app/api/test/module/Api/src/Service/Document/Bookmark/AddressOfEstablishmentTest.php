@@ -30,7 +30,7 @@ final class AddressOfEstablishmentTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $bookmark->render()
         );
@@ -49,7 +49,7 @@ final class AddressOfEstablishmentTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'Line 1',
             $bookmark->render()
         );

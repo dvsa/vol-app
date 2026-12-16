@@ -61,7 +61,7 @@ final class SendUsernameSingleTest extends AbstractCommandHandlerTestCase
         $contactDetails->setEmailAddress($emailAddress);
         $user->setContactDetails($contactDetails);
 
-        $this->repoMap['User']->shouldReceive('fetchById')
+        $this->repoMap['User']->expects('fetchById')
             ->with($userId)
             ->andReturn($user);
 
@@ -69,10 +69,6 @@ final class SendUsernameSingleTest extends AbstractCommandHandlerTestCase
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setLicNo($licNo);
         $licence->setTranslateToWelsh(true);
-
-        $this->repoMap['Licence']->shouldReceive('fetchByLicNo')
-            ->with($licNo)
-            ->andReturn($licence);
 
         $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')
             ->once()
@@ -84,7 +80,8 @@ final class SendUsernameSingleTest extends AbstractCommandHandlerTestCase
                     'url' => 'http://selfserve/'
                 ],
                 'default'
-            );
+            )
+            ->andReturnNull();
 
         $result = new Result();
         $data = [
@@ -103,6 +100,6 @@ final class SendUsernameSingleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

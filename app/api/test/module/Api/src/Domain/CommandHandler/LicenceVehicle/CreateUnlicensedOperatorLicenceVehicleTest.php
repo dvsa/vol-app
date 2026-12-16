@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Entity\Organisation\Organisation as OrganisationEntity;
 use Dvsa\Olcs\Transfer\Command\LicenceVehicle\CreateUnlicensedOperatorLicenceVehicle as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Doctrine\Common\Collections\ArrayCollection;
 
 /**
  * Create Unlicensed Operator Licence Vehicle Test
@@ -50,18 +51,19 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
         $licence = m::mock(LicenceEntity::class);
 
         $this->repoMap['Organisation']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($organisationId)
             ->andReturn($organisation);
 
-        $organisation
-            ->shouldReceive('getLicences->first')
+        $licences = m::mock(ArrayCollection::class);
+        $organisation->expects('getLicences')->withNoArgs()->andReturn($licences);
+        $licences->expects('first')->withNoArgs()
             ->andReturn($licence);
 
         $savedLicenceVehicle = null;
 
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('save')
+            ->expects('save')
             ->with(m::type(LicenceVehicleEntity::class))
             ->andReturnUsing(
                 function (
@@ -72,8 +74,8 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
                     $licenceVehicleId
                 ) {
                     $savedLicenceVehicle = $licenceVehicle;
-                    $this->assertEquals('ABC1234', $licenceVehicle->getVehicle()->getVrm());
-                    $this->assertEquals(895, $licenceVehicle->getVehicle()->getPlatedWeight());
+                    $this->assertSame('ABC1234', $licenceVehicle->getVehicle()->getVrm());
+                    $this->assertSame(895, $licenceVehicle->getVehicle()->getPlatedWeight());
                     $licenceVehicle->setId($licenceVehicleId);
                     $licenceVehicle->getVehicle()->setId($vehicleId);
                 }
@@ -81,7 +83,7 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'licenceVehicle' => $licenceVehicleId,
                 'vehicle' => $vehicleId,
@@ -89,7 +91,7 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
             $result->getIds()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'LicenceVehicle created',
                 'Vehicle created',
@@ -119,18 +121,19 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
         $licence = m::mock(LicenceEntity::class);
 
         $this->repoMap['Organisation']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($organisationId)
             ->andReturn($organisation);
 
-        $organisation
-            ->shouldReceive('getLicences->first')
+        $licences = m::mock(ArrayCollection::class);
+        $organisation->expects('getLicences')->withNoArgs()->andReturn($licences);
+        $licences->expects('first')->withNoArgs()
             ->andReturn($licence);
 
         $savedLicenceVehicle = null;
 
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('save')
+            ->expects('save')
             ->with(m::type(LicenceVehicleEntity::class))
             ->andReturnUsing(
                 function (
@@ -141,7 +144,7 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
                     $licenceVehicleId
                 ) {
                     $savedLicenceVehicle = $licenceVehicle;
-                    $this->assertEquals('ABC1234', $licenceVehicle->getVehicle()->getVrm());
+                    $this->assertSame('ABC1234', $licenceVehicle->getVehicle()->getVrm());
                     $licenceVehicle->setId($licenceVehicleId);
                     $licenceVehicle->getVehicle()->setId($vehicleId);
                 }
@@ -149,7 +152,7 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'licenceVehicle' => $licenceVehicleId,
                 'vehicle' => $vehicleId,
@@ -157,7 +160,7 @@ final class CreateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
             $result->getIds()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'LicenceVehicle created',
                 'Vehicle created',

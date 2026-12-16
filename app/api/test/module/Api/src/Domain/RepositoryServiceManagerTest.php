@@ -14,7 +14,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 
 final class RepositoryServiceManagerTest extends MockeryTestCase
 {
-    protected RepositoryServiceManager $sut;
+    private RepositoryServiceManager $sut;
 
     #[\Override]
     public function setUp(): void

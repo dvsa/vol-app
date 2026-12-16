@@ -21,6 +21,7 @@ use Doctrine\ORM\Query;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Email\SendEbsrErrors;
 use Dvsa\Olcs\Api\Domain\Command\Email\SendEbsrErrors as Cmd;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * Send Ebsr Errors Test
@@ -32,7 +33,7 @@ use Dvsa\Olcs\Api\Domain\Command\Email\SendEbsrErrors as Cmd;
 #[\PHPUnit\Framework\Attributes\Group('ebsrEmails')]
 final class SendEbsrErrorsTest extends AbstractCommandHandlerTestCase
 {
-    protected $template = ['ebsr-data-error-start', 'ebsr-data-error-list', 'ebsr-data-error-end'];
+    private array $template = ['ebsr-data-error-start', 'ebsr-data-error-list', 'ebsr-data-error-end'];
 
     /**
      * @var CommandInterface
@@ -81,11 +82,13 @@ final class SendEbsrErrorsTest extends AbstractCommandHandlerTestCase
         $busRegEntity = null; //we're testing what happens when we don't have a bus reg
 
         $ebsrSubmissionEntity = m::mock(EbsrSubmissionEntity::class);
-        $ebsrSubmissionEntity->shouldReceive('getId')->andReturn($ebsrSubmissionId);
-        $ebsrSubmissionEntity->shouldReceive('getOrganisationEmailAddress')->once()->andReturn($orgEmail);
-        $ebsrSubmissionEntity->shouldReceive('getBusReg')->once()->andReturn($busRegEntity);
-        $ebsrSubmissionEntity->shouldReceive('getOrganisation->getAdminEmailAddresses')->andReturn($orgAdminEmails);
-        $ebsrSubmissionEntity->shouldReceive('getDecodedSubmissionResult')->andReturn($submissionResult);
+        $ebsrSubmissionEntity->shouldReceive('getId')->withNoArgs()->twice()->andReturn($ebsrSubmissionId);
+        $ebsrSubmissionEntity->shouldReceive('getOrganisationEmailAddress')->withNoArgs()->once()->andReturn($orgEmail);
+        $ebsrSubmissionEntity->shouldReceive('getBusReg')->withNoArgs()->once()->andReturn($busRegEntity);
+        $organisation = m::mock(Organisation::class);
+        $ebsrSubmissionEntity->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->expects('getAdminEmailAddresses')->withNoArgs()->andReturn($orgAdminEmails);
+        $ebsrSubmissionEntity->expects('getDecodedSubmissionResult')->withNoArgs()->andReturn($submissionResult);
 
         $this->repoMap['EbsrSubmission']
             ->shouldReceive('fetchUsingId')
@@ -93,12 +96,12 @@ final class SendEbsrErrorsTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($ebsrSubmissionEntity);
 
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(\Dvsa\Olcs\Email\Data\Message::class),
             $this->template,
             $expectedTemplateVars,
             'default'
-        );
+        )->andReturnNull();
 
         $result = new Result();
         $data = [

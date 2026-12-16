@@ -25,13 +25,11 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class VariationPeopleReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private VariationPeopleReviewService $sut;
 
-    /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
-    /** @var PeopleReviewService */
-    protected $mockPeopleReview;
+    private PeopleReviewService&m\MockInterface $mockPeopleReview;
 
     #[\Override]
     public function setUp(): void
@@ -39,7 +37,7 @@ final class VariationPeopleReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -64,27 +62,27 @@ final class VariationPeopleReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')->with('variation-review-people-change')
             ->andReturnUsing(
-                fn($string) => $string . '-translated'
+                fn(string $string) => $string . '-translated'
             );
 
         $expected = ['freetext' => 'variation-review-people-change-translated'];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testGetConfigFromData(mixed $data, mixed $noOfPeople, mixed $expected): void
     {
-        $this->mockPeopleReview->shouldReceive('shouldShowPosition')
+        $this->mockPeopleReview->expects('shouldShowPosition')
             ->with($data)
             ->andReturn(true)
             ->shouldReceive('getConfigFromData')
             ->times($noOfPeople)
             ->andReturn('PERSON_CONFIG');
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function provider(): \Iterator

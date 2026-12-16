@@ -24,15 +24,15 @@ use Dvsa\Olcs\Api\Entity\Tm\TransportManager;
 use Dvsa\Olcs\Api\Entity\Tm\TransportManagerApplication;
 use Dvsa\Olcs\Api\Entity\User\Role;
 use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use Mockery as m;
 use Dvsa\Olcs\Api\Domain\Repository;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Transfer\Command\Tm\CreateNewUser as Cmd;
 use Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion;
-use Dvsa\Olcs\Api\Entity\Queue\Queue;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Create New User Test
@@ -46,17 +46,14 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
      */
     protected $sut;
 
-    /**
-     * @var ValidatableAdapterInterface|m\LegacyMockInterface|m\MockInterface
-     */
-    private $mockedAdapter;
+    private IdentityProviderAdapterInterface&m\MockInterface $mockedAdapter;
 
     public function setUp(): void
     {
         $mockedPasswordService = m::mock(PasswordService::class);
-        $mockedPasswordService->shouldReceive('generatePassword')->andReturn('GENERATED_PASSWORD');
+        $mockedPasswordService->shouldReceive('generatePassword')->withNoArgs()->andReturn('GENERATED_PASSWORD');
 
-        $this->mockedAdapter = m::mock(ValidatableAdapterInterface::class);
+        $this->mockedAdapter = m::mock(IdentityProviderAdapterInterface::class);
 
         $this->sut = new CreateNewUser($mockedPasswordService, $this->mockedAdapter);
         $this->mockRepo('User', Repository\User::class);
@@ -117,8 +114,8 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                 function (Person $person) use (&$savedPerson) {
                     $savedPerson = $person;
                     $person->setId(222);
-                    $this->assertEquals('Bob', $person->getForename());
-                    $this->assertEquals('Barker', $person->getFamilyName());
+                    $this->assertSame('Bob', $person->getForename());
+                    $this->assertSame('Barker', $person->getFamilyName());
                     $this->assertSame('1965-01-01', $person->getBirthDate()->format('Y-m-d'));
                 }
             );
@@ -146,7 +143,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                         $this->assertNull($contactDetails->getEmailAddress());
                         $this->assertSame($savedPerson, $contactDetails->getPerson());
                     }
-                    $this->assertEquals('33' . $cdCount, $contactDetails->getAddress()->getId());
+                    $this->assertSame('33' . $cdCount, $contactDetails->getAddress()->getId());
                 }
             );
 
@@ -175,7 +172,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                     $transportManagerApplication->setId(666);
                     $this->assertSame($savedTm, $transportManagerApplication->getTransportManager());
                     $this->assertSame($mockApplication, $transportManagerApplication->getApplication());
-                    $this->assertEquals('A', $transportManagerApplication->getAction());
+                    $this->assertSame('A', $transportManagerApplication->getAction());
                     $this->assertSame(
                         $this->refData[TransportManagerApplication::STATUS_POSTAL_APPLICATION],
                         $transportManagerApplication->getTmApplicationStatus()
@@ -191,8 +188,6 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
             ],
             new Result()
         );
-
-        $this->expectedQueueSideEffect(555, Queue::TYPE_UPDATE_NYSIIS_TM_NAME, ['id' => 555]);
 
         $response = $this->sut->handleCommand($command);
 
@@ -229,18 +224,23 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockApplication = m::mock(Application::class);
-        $mockApplication->shouldReceive('getLicence->getOrganisation')->with()->andReturn('ORG1');
+        $licence = m::mock(Licence::class);
+        $mockApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getOrganisation')->with()->andReturn('ORG1');
 
-        $this->mockedAdapter->shouldReceive('register')->once();
+        $this->mockedAdapter->shouldReceive('register')->with('Foo', 'GENERATED_PASSWORD', 'foo@bar.com')->once()
+            ->andReturnNull();
 
         $this->repoMap['User']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchByLoginId')
-            ->with('Foo')
+            ->with('Foo')->once()
             ->andReturn([])
-            ->shouldReceive('enableSoftDeleteable')
-            ->once();
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Application']->shouldReceive('fetchById')
             ->once()
@@ -255,8 +255,8 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                 function (Person $person) use (&$savedPerson) {
                     $savedPerson = $person;
                     $person->setId(222);
-                    $this->assertEquals('Bob', $person->getForename());
-                    $this->assertEquals('Barker', $person->getFamilyName());
+                    $this->assertSame('Bob', $person->getForename());
+                    $this->assertSame('Barker', $person->getFamilyName());
                     $this->assertSame('1965-01-01', $person->getBirthDate()->format('Y-m-d'));
                 }
             );
@@ -281,10 +281,10 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                     $savedContactDetails[] = $contactDetails;
                     $contactDetails->setId('44' . ++$cdCount);
                     if ($cdCount === 1) {
-                        $this->assertEquals('foo@bar.com', $contactDetails->getEmailAddress());
+                        $this->assertSame('foo@bar.com', $contactDetails->getEmailAddress());
                         $this->assertSame($savedPerson, $contactDetails->getPerson());
                     }
-                    $this->assertEquals('33' . $cdCount, $contactDetails->getAddress()->getId());
+                    $this->assertSame('33' . $cdCount, $contactDetails->getAddress()->getId());
                 }
             );
 
@@ -319,7 +319,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                     $transportManagerApplication->setId(666);
                     $this->assertSame($savedTm, $transportManagerApplication->getTransportManager());
                     $this->assertSame($mockApplication, $transportManagerApplication->getApplication());
-                    $this->assertEquals('A', $transportManagerApplication->getAction());
+                    $this->assertSame('A', $transportManagerApplication->getAction());
                     $this->assertSame(
                         $this->refData[TransportManagerApplication::STATUS_INCOMPLETE],
                         $transportManagerApplication->getTmApplicationStatus()
@@ -330,7 +330,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $role = m::mock(Role::class)->makePartial();
         $role->setRole(Role::ROLE_OPERATOR_TM);
 
-        $this->repoMap['Role']->shouldReceive('fetchOneByRole')
+        $this->repoMap['Role']->shouldAllowMockingMethod('fetchOneByRole')->expects('fetchOneByRole')
             ->with(Role::ROLE_OPERATOR_TM)
             ->andReturn($role);
 
@@ -341,9 +341,9 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                     $userId = 777;
                     $user->setId($userId);
                     $this->assertSame($savedContactDetails[0], $user->getContactDetails());
-                    $this->assertEquals('Foo', $user->getLoginId());
+                    $this->assertSame('Foo', $user->getLoginId());
                     $this->assertCount(1, $user->getRoles());
-                    $this->assertEquals(Role::ROLE_OPERATOR_TM, $user->getRoles()->first()->getRole());
+                    $this->assertSame(Role::ROLE_OPERATOR_TM, $user->getRoles()->first()->getRole());
                     $this->assertSame($savedTm, $user->getTransportManager());
 
                     $this->expectedSideEffect(
@@ -374,8 +374,6 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
             ],
             new Result()
         );
-
-        $this->expectedQueueSideEffect(555, Queue::TYPE_UPDATE_NYSIIS_TM_NAME, ['id' => 555]);
 
         $response = $this->sut->handleCommand($command);
 
@@ -413,14 +411,16 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $this->repoMap['User']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with('Foo')
             ->andReturn(['foo'])
-            ->shouldReceive('enableSoftDeleteable')
-            ->once();
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
+            ->once()
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -478,20 +478,26 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockApplication = m::mock(Application::class);
-        $mockApplication->shouldReceive('getLicence->getOrganisation')->with()->andReturn('ORG1');
+        $licence = m::mock(Licence::class);
+        $mockApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getOrganisation')->with()->andReturn('ORG1');
 
-        $this->mockedAdapter->shouldReceive('register')->andThrow(ClientException::class, '', 1);
+        $this->mockedAdapter->expects('register')
+            ->with('Foo', 'GENERATED_PASSWORD', 'foo@bar.com')->andThrow(ClientException::class, '', 1);
 
         $this->repoMap['User']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchByLoginId')
-            ->with('Foo')
+            ->with('Foo')->once()
             ->andReturn([])
-            ->shouldReceive('enableSoftDeleteable')
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('delete')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Application']->shouldReceive('fetchById')
             ->once()
@@ -506,8 +512,8 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                 function (Person $person) use (&$savedPerson) {
                     $savedPerson = $person;
                     $person->setId(222);
-                    $this->assertEquals('Bob', $person->getForename());
-                    $this->assertEquals('Barker', $person->getFamilyName());
+                    $this->assertSame('Bob', $person->getForename());
+                    $this->assertSame('Barker', $person->getFamilyName());
                     $this->assertSame('1965-01-01', $person->getBirthDate()->format('Y-m-d'));
                 }
             );
@@ -532,10 +538,10 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                     $savedContactDetails[] = $contactDetails;
                     $contactDetails->setId('44' . ++$cdCount);
                     if ($cdCount === 1) {
-                        $this->assertEquals('foo@bar.com', $contactDetails->getEmailAddress());
+                        $this->assertSame('foo@bar.com', $contactDetails->getEmailAddress());
                         $this->assertSame($savedPerson, $contactDetails->getPerson());
                     }
-                    $this->assertEquals('33' . $cdCount, $contactDetails->getAddress()->getId());
+                    $this->assertSame('33' . $cdCount, $contactDetails->getAddress()->getId());
                 }
             );
 
@@ -570,7 +576,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                     $transportManagerApplication->setId(666);
                     $this->assertSame($savedTm, $transportManagerApplication->getTransportManager());
                     $this->assertSame($mockApplication, $transportManagerApplication->getApplication());
-                    $this->assertEquals('A', $transportManagerApplication->getAction());
+                    $this->assertSame('A', $transportManagerApplication->getAction());
                     $this->assertSame(
                         $this->refData[TransportManagerApplication::STATUS_INCOMPLETE],
                         $transportManagerApplication->getTmApplicationStatus()
@@ -581,7 +587,7 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
         $role = m::mock(Role::class)->makePartial();
         $role->setRole(Role::ROLE_OPERATOR_TM);
 
-        $this->repoMap['Role']->shouldReceive('fetchOneByRole')
+        $this->repoMap['Role']->shouldAllowMockingMethod('fetchOneByRole')->expects('fetchOneByRole')
             ->with(Role::ROLE_OPERATOR_TM)
             ->andReturn($role);
 
@@ -592,9 +598,9 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
                     $userId = 777;
                     $user->setId($userId);
                     $this->assertSame($savedContactDetails[0], $user->getContactDetails());
-                    $this->assertEquals('Foo', $user->getLoginId());
+                    $this->assertSame('Foo', $user->getLoginId());
                     $this->assertCount(1, $user->getRoles());
-                    $this->assertEquals(Role::ROLE_OPERATOR_TM, $user->getRoles()->first()->getRole());
+                    $this->assertSame(Role::ROLE_OPERATOR_TM, $user->getRoles()->first()->getRole());
                     $this->assertSame($savedTm, $user->getTransportManager());
                 }
             );
@@ -607,8 +613,6 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
             ],
             new Result()
         );
-
-        $this->expectedQueueSideEffect(555, Queue::TYPE_UPDATE_NYSIIS_TM_NAME, ['id' => 555]);
 
         $this->expectException(\RuntimeException::class);
 

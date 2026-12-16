@@ -29,11 +29,13 @@ final class ReadIrhpApplicationTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockRecord = m::mock();
-        $mockRecord->shouldReceive('serialize')->andReturn(['foo' => 'bar']);
+        $mockRecord->expects('serialize')
+            ->with(['user' => ['contactDetails' => ['person']]])->andReturn(['foo' => 'bar']);
 
         $this->repoMap['IrhpApplicationReadAudit']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchList')
             ->once()
             ->with($query, Query::HYDRATE_OBJECT)
@@ -50,6 +52,6 @@ final class ReadIrhpApplicationTest extends QueryHandlerTestCase
             'count' => 1
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
     }
 }

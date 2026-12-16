@@ -11,7 +11,6 @@ use Dvsa\Olcs\Api\Domain\Repository;
 use Dvsa\Olcs\Api\Entity\Application\Application;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
-use Dvsa\Olcs\Api\Entity\User\Permission;
 use Dvsa\Olcs\Transfer\Query\Messaging\ApplicationLicenceList\ByOrganisation as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
@@ -24,6 +23,8 @@ final class ByOrganisationTest extends QueryHandlerTestCase
      */
     protected $sut;
 
+    private m\MockInterface $user;
+
     public function setUp(): void
     {
         $this->sut = new ByOrganisation();
@@ -32,19 +33,14 @@ final class ByOrganisationTest extends QueryHandlerTestCase
 
         $this->mockedSmServices = [
             'SectionAccessService' => m::mock(),
-            AuthorizationService::class => m::mock(AuthorizationService::class)
-                ->shouldReceive('isGranted')
-                ->with(Permission::SELFSERVE_USER, null)
-                ->andReturn(true)
-                ->shouldReceive('isGranted')
-                ->with(Permission::INTERNAL_USER, null)
-                ->andReturn(false)
-                ->getMock(),
+            AuthorizationService::class => m::mock(AuthorizationService::class),
             ];
 
-        $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser->getId')
-            ->andReturn(1);
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')
+            ->withNoArgs()->andReturn($identity);
+        $this->user = m::mock();
+        $identity->shouldReceive('getUser')->withNoArgs()->andReturn($this->user);
 
         parent::setUp();
     }
@@ -64,28 +60,28 @@ final class ByOrganisationTest extends QueryHandlerTestCase
         );
 
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getLicNo')
+        $licence->shouldReceive('getLicNo')->withNoArgs()
                 ->times(6)
                 ->andReturn('ABC');
         $app1 = m::mock(Application::class);
-        $app1->shouldReceive('getLicence')
+        $app1->shouldReceive('getLicence')->withNoArgs()
              ->times(3)
              ->andReturn($licence);
-        $app1->shouldReceive('getId')
+        $app1->shouldReceive('getId')->withNoArgs()
              ->twice()
              ->andReturn(3);
         $app2 = m::mock(Application::class);
-        $app2->shouldReceive('getLicence')
+        $app2->shouldReceive('getLicence')->withNoArgs()
              ->times(3)
              ->andReturn($licence);
-        $app2->shouldReceive('getId')
+        $app2->shouldReceive('getId')->withNoArgs()
              ->twice()
              ->andReturn(4);
         $app3 = m::mock(Application::class);
-        $app3->shouldReceive('getLicence')
+        $app3->shouldReceive('getLicence')->withNoArgs()
              ->times(3)
              ->andReturn($licence);
-        $app3->shouldReceive('getId')
+        $app3->shouldReceive('getId')->withNoArgs()
              ->twice()
              ->andReturn(5);
 
@@ -99,8 +95,10 @@ final class ByOrganisationTest extends QueryHandlerTestCase
 
         $mockQb = m::mock(QueryBuilder::class);
 
-        $this->repoMap[Repository\Licence::class]->shouldReceive('fetchByOrganisationIdAndStatuses')->andReturn($mockQb)->once()->andReturn($licences);
-        $this->repoMap[Repository\Application::class]->shouldReceive('fetchByOrganisationIdAndStatuses')->andReturn($mockQb)->once()->andReturn($applications);
+        $this->repoMap[Repository\Licence::class]->shouldReceive('fetchByOrganisationIdAndStatuses')
+            ->with(1, ['lsts_valid', 'lsts_suspended', 'lsts_curtailed', 'lsts_surr_consideration'])->andReturn($mockQb)->once()->andReturn($licences);
+        $this->repoMap[Repository\Application::class]->shouldReceive('fetchByOrganisationIdAndStatuses')
+            ->with(1, ['apsts_consideration', 'apsts_consideration', 'apsts_granted'])->andReturn($mockQb)->once()->andReturn($applications);
 
         $result = $this->sut->handleQuery($query);
 
@@ -118,12 +116,14 @@ final class ByOrganisationTest extends QueryHandlerTestCase
     {
         $organisation = m::mock(Organisation::class);
         $organisation
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(1);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser->getOrganisationUsers->isEmpty')->once()->andReturn(false);
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser->getRelatedOrganisation')->once()->andReturn($organisation);
+        $organisationUsers = m::mock();
+        $this->user->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
+        $organisationUsers->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(false);
+        $this->user->shouldReceive('getRelatedOrganisation')->withNoArgs()->once()->andReturn($organisation);
 
         $query = Qry::create([]);
 
@@ -136,28 +136,28 @@ final class ByOrganisationTest extends QueryHandlerTestCase
         );
 
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getLicNo')
+        $licence->shouldReceive('getLicNo')->withNoArgs()
                 ->times(6)
                 ->andReturn('ABC');
         $app1 = m::mock(Application::class);
-        $app1->shouldReceive('getLicence')
+        $app1->shouldReceive('getLicence')->withNoArgs()
              ->times(3)
              ->andReturn($licence);
-        $app1->shouldReceive('getId')
+        $app1->shouldReceive('getId')->withNoArgs()
              ->twice()
              ->andReturn(3);
         $app2 = m::mock(Application::class);
-        $app2->shouldReceive('getLicence')
+        $app2->shouldReceive('getLicence')->withNoArgs()
              ->times(3)
              ->andReturn($licence);
-        $app2->shouldReceive('getId')
+        $app2->shouldReceive('getId')->withNoArgs()
              ->twice()
              ->andReturn(4);
         $app3 = m::mock(Application::class);
-        $app3->shouldReceive('getLicence')
+        $app3->shouldReceive('getLicence')->withNoArgs()
              ->times(3)
              ->andReturn($licence);
-        $app3->shouldReceive('getId')
+        $app3->shouldReceive('getId')->withNoArgs()
              ->twice()
              ->andReturn(5);
 
@@ -171,8 +171,10 @@ final class ByOrganisationTest extends QueryHandlerTestCase
 
         $mockQb = m::mock(QueryBuilder::class);
 
-        $this->repoMap[Repository\Licence::class]->shouldReceive('fetchByOrganisationIdAndStatuses')->andReturn($mockQb)->once()->andReturn($licences);
-        $this->repoMap[Repository\Application::class]->shouldReceive('fetchByOrganisationIdAndStatuses')->andReturn($mockQb)->once()->andReturn($applications);
+        $this->repoMap[Repository\Licence::class]->shouldReceive('fetchByOrganisationIdAndStatuses')
+            ->with(1, ['lsts_valid', 'lsts_suspended', 'lsts_curtailed', 'lsts_surr_consideration'])->andReturn($mockQb)->once()->andReturn($licences);
+        $this->repoMap[Repository\Application::class]->shouldReceive('fetchByOrganisationIdAndStatuses')
+            ->with(1, ['apsts_consideration', 'apsts_consideration', 'apsts_granted'])->andReturn($mockQb)->once()->andReturn($applications);
 
         $result = $this->sut->handleQuery($query);
 

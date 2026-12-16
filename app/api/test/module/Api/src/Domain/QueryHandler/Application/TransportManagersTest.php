@@ -11,6 +11,7 @@ use Dvsa\Olcs\Api\Domain\Repository\TransportManagerApplication as TransportMana
 use Dvsa\Olcs\Api\Domain\Repository\TransportManagerLicence as TransportManagerLicenceRepo;
 use Dvsa\Olcs\Api\Domain\Repository\Application as ApplicationRepo;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * TransportManagersTest
@@ -35,23 +36,23 @@ final class TransportManagersTest extends QueryHandlerTestCase
         $licenceId = 1077;
         $query = Query::create(['id' => $applicationId]);
 
-        $application = m::mock()
-            ->shouldReceive('getId')
+        $application = m::mock(Application::class)
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($applicationId)
             ->twice()
-            ->shouldReceive('getLicenceType')
+            ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn('licType')
                     ->once()
                     ->getMock()
             )
             ->twice()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($licenceId)
                     ->once()
                     ->getMock()
@@ -88,6 +89,6 @@ final class TransportManagersTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

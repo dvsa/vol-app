@@ -19,13 +19,11 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class GoodsOperatingCentreReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private GoodsOperatingCentreReviewService $sut;
 
-    /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
-    /** @var PsvOperatingCentreReviewService */
-    protected $mockPsvService;
+    private PsvOperatingCentreReviewService&m\MockInterface $mockPsvService;
 
     #[\Override]
     public function setUp(): void
@@ -33,7 +31,7 @@ final class GoodsOperatingCentreReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -130,16 +128,16 @@ final class GoodsOperatingCentreReviewServiceTest extends MockeryTestCase
                 ->with('no-files-uploaded')
                 ->andReturn('no-files-uploaded-translated')
                 ->shouldReceive('translate')
-                ->with($expectedAdvertisements[0]['value'])
+                ->with($expectedAdvertisements[0]['value'])->once()
                 ->andReturn($expectedAdvertisements[0]['value']);
         }
 
         // Expectations
-        $this->mockPsvService->shouldReceive('getConfigFromData')
+        $this->mockPsvService->expects('getConfigFromData')
             ->with($data)
             ->andReturn($psvConfig);
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function providerGetConfigFromData(): \Iterator

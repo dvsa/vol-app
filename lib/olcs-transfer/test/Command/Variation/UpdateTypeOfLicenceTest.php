@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Variation\UpdateTypeOfLicence;
  */
 final class UpdateTypeOfLicenceTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 111,
@@ -25,11 +25,11 @@ final class UpdateTypeOfLicenceTest extends \PHPUnit\Framework\TestCase
 
         $command = UpdateTypeOfLicence::create($data);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals(2, $command->getVersion());
-        $this->assertEquals('ltyp_sn', $command->getLicenceType());
-        $this->assertEquals('app_veh_type_mixed', $command->getVehicleType());
-        $this->assertEquals('1', $command->getLgvDeclarationConfirmation());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame(2, $command->getVersion());
+        $this->assertSame('ltyp_sn', $command->getLicenceType());
+        $this->assertSame('app_veh_type_mixed', $command->getVehicleType());
+        $this->assertSame('1', $command->getLgvDeclarationConfirmation());
         $this->assertTrue($command->getConfirm());
     }
 }

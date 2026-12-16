@@ -14,11 +14,12 @@ use Dvsa\Olcs\Api\Domain\QueryHandler\Tm\TransportManager as QueryHandler;
 use Dvsa\Olcs\Transfer\Query\Tm\TransportManager as Query;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
-use Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface;
 use Dvsa\Olcs\Api\Domain\Repository\TransportManager as TransportManagerRepo;
 use Dvsa\Olcs\Api\Domain\Repository\Note as NoteRepo;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\OlcsTest\Api\Entity\User as UserEntity;
+use Dvsa\Olcs\Api\Entity\Tm\AbstractTransportManager;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * Transport Manager Test
@@ -34,16 +35,11 @@ final class TransportManagerTest extends QueryHandlerTestCase
         $this->mockRepo('Note', NoteRepo::class);
 
         /** @var UserEntity $currentUser */
-        $currentUser = m::mock(UserEntity::class)->makePartial();
-        $currentUser->shouldReceive('isAnonymous')->andReturn(false);
+        $currentUser = m::mock(User::class)->makePartial();
 
         $this->mockedSmServices = [
-            AuthorizationService::class => m::mock(AuthorizationService::class)
-                ->shouldReceive('isGranted')->andReturn(false)->getMock(),
+            AuthorizationService::class => m::mock(AuthorizationService::class),
         ];
-
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
-            ->andReturn($currentUser);
 
         parent::setUp();
     }
@@ -75,15 +71,15 @@ final class TransportManagerTest extends QueryHandlerTestCase
         ];
         $query = Query::create(['id' => $tmId]);
 
-        $mock = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('getUsers')
+        $mock = m::mock(AbstractTransportManager::class)
+            ->shouldReceive('getUsers')->withNoArgs()->twice()
             ->andReturn([1,2,3])
-            ->shouldReceive('getMergeToTransportManager')
+            ->shouldReceive('getMergeToTransportManager')->withNoArgs()->once()
             ->andReturn(null)
             ->shouldReceive('serialize')->with($bundle)
             ->once()
             ->andReturn(['foo'])
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($tmId)
             ->getMock();
 
@@ -92,7 +88,7 @@ final class TransportManagerTest extends QueryHandlerTestCase
             ->with($query)
             ->once()
             ->andReturn($mock);
-        $this->repoMap['Note']->shouldReceive('fetchForOverview')
+        $this->repoMap['Note']->expects('fetchForOverview')
             ->with(null, null, $tmId)->andReturn($latestNote);
 
         $this->assertSame(

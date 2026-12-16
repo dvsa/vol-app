@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Util\Attribute\ArrayInput;
  */
 final class ArrayInputTest extends \PHPUnit\Framework\TestCase
 {
-    public function testInstantiationNoValue()
+    public function testInstantiationNoValue(): void
     {
         $sut = new ArrayInput();
 
@@ -23,7 +23,7 @@ final class ArrayInputTest extends \PHPUnit\Framework\TestCase
      * @param  bool $expected
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('valueProvider')]
-    public function testInstantiationValue(mixed $value, $expected)
+    public function testInstantiationValue(mixed $value, $expected): void
     {
         $sut = new ArrayInput($value);
         $this->assertSame($expected, $sut->getArrayInput());

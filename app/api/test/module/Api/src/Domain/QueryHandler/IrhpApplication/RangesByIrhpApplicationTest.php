@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Service\Permits\Availability\CandidatePermitsAvailableCountCal
 use Dvsa\Olcs\Transfer\Query\IrhpApplication\RangesByIrhpApplication as QryClass;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 /**
  * RangesByIrhpApplication Test
@@ -59,12 +60,13 @@ final class RangesByIrhpApplicationTest extends QueryHandlerTestCase
             ->with($range2, 0)
             ->andReturn(22);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($query->getIrhpApplication())
             ->andReturn($irhpApplication);
 
-        $irhpApplication
-            ->shouldReceive('getAssociatedStock->getNonReservedNonReplacementRangesOrderedByFromNo')
+        $associatedStock = m::mock(IrhpPermitStock::class);
+        $irhpApplication->expects('getAssociatedStock')->withNoArgs()->andReturn($associatedStock);
+        $associatedStock->shouldReceive('getNonReservedNonReplacementRangesOrderedByFromNo')
             ->once()
             ->withNoArgs()
             ->andReturn($ranges);
@@ -80,27 +82,27 @@ final class RangesByIrhpApplicationTest extends QueryHandlerTestCase
             $result
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             2,
             $result['count']
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             40,
             $result['ranges'][0]['remainingPermits']
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             1111,
             $result['ranges'][0]['id']
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             2222,
             $result['ranges'][1]['id']
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             22,
             $result['ranges'][1]['remainingPermits']
         );
@@ -112,12 +114,13 @@ final class RangesByIrhpApplicationTest extends QueryHandlerTestCase
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($query->getIrhpApplication())
             ->andReturn($irhpApplication);
 
-        $irhpApplication
-            ->shouldReceive('getAssociatedStock->getNonReservedNonReplacementRangesOrderedByFromNo')
+        $associatedStock = m::mock(IrhpPermitStock::class);
+        $irhpApplication->expects('getAssociatedStock')->withNoArgs()->andReturn($associatedStock);
+        $associatedStock->shouldReceive('getNonReservedNonReplacementRangesOrderedByFromNo')
             ->once()
             ->withNoArgs()
             ->andReturn([]);

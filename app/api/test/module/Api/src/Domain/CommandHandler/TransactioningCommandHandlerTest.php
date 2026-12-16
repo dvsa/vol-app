@@ -25,14 +25,11 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class TransactioningCommandHandlerTest extends MockeryTestCase
 {
-    private $wrapped;
+    private CommandHandlerInterface&m\MockInterface $wrapped;
 
-    private $repo;
+    private TransactionManagerInterface&m\MockInterface $repo;
 
-    /**
-     * @var TransactioningCommandHandler
-     */
-    private $sut;
+    private TransactioningCommandHandler $sut;
 
     #[\Override]
     public function setUp(): void
@@ -52,13 +49,13 @@ final class TransactioningCommandHandlerTest extends MockeryTestCase
     {
         $command = m::mock(CommandInterface::class);
 
-        $this->repo->shouldReceive('beginTransaction')->once();
+        $this->repo->shouldReceive('beginTransaction')->withNoArgs()->once()->andReturnNull();
 
         $this->wrapped->shouldReceive('handleCommand')->once()->with($command)->andReturn(['result']);
 
-        $this->repo->shouldReceive('commit')->once();
+        $this->repo->shouldReceive('commit')->withNoArgs()->once()->andReturnNull();
 
-        $this->assertEquals(['result'], $this->sut->handleCommand($command));
+        $this->assertSame(['result'], $this->sut->handleCommand($command));
     }
 
     public function testHandleCommandException(): void
@@ -67,13 +64,13 @@ final class TransactioningCommandHandlerTest extends MockeryTestCase
 
         $command = m::mock(CommandInterface::class);
 
-        $this->repo->shouldReceive('beginTransaction')->once();
+        $this->repo->shouldReceive('beginTransaction')->withNoArgs()->once()->andReturnNull();
 
         $this->wrapped->shouldReceive('handleCommand')->once()->with($command)->andReturn(['result']);
 
-        $this->repo->shouldReceive('commit')->once()->andThrow(new \Exception());
+        $this->repo->shouldReceive('commit')->withNoArgs()->once()->andThrow(new \Exception());
 
-        $this->repo->shouldReceive('rollback')->once();
+        $this->repo->shouldReceive('rollback')->withNoArgs()->once()->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -85,13 +82,13 @@ final class TransactioningCommandHandlerTest extends MockeryTestCase
 
         $command = m::mock(CommandInterface::class);
 
-        $this->repo->expects('beginTransaction')->withNoArgs();
+        $this->repo->expects('beginTransaction')->withNoArgs()->andReturnNull();
 
         $this->wrapped->expects('handleCommand')
             ->with($command)
             ->andThrow(new \Error('Call to a member function getId() on null'));
 
-        $this->repo->expects('rollback')->withNoArgs();
+        $this->repo->expects('rollback')->withNoArgs()->andReturnNull();
         $this->repo->shouldReceive('commit')->never();
 
         $this->sut->handleCommand($command);
@@ -100,14 +97,14 @@ final class TransactioningCommandHandlerTest extends MockeryTestCase
     public function testCheckEnabled(): void
     {
         $isEnabled = true;
-        $this->wrapped->shouldReceive('checkEnabled')->once()->andReturn($isEnabled);
-        $this->assertEquals($isEnabled, $this->sut->checkEnabled());
+        $this->wrapped->shouldReceive('checkEnabled')->withNoArgs()->once()->andReturn($isEnabled);
+        $this->assertSame($isEnabled, $this->sut->checkEnabled());
     }
 
     public function testCheckEnabledExceptionPassedBack(): void
     {
         $this->expectException(DisabledHandlerException::class);
-        $this->wrapped->shouldReceive('checkEnabled')->once()->andThrow(DisabledHandlerException::class);
+        $this->wrapped->shouldReceive('checkEnabled')->withNoArgs()->once()->andThrow(DisabledHandlerException::class);
         $this->sut->checkEnabled();
     }
 }

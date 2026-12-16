@@ -27,14 +27,14 @@ final class RadioTest extends MockeryTestCase
         ];
 
         $optionList = m::mock(OptionList::class);
-        $optionList->shouldReceive('getRepresentation')
+        $optionList->expects('getRepresentation')
             ->withNoArgs()
             ->andReturn($optionsRepresentation);
 
         $notSelectedMessageTranslateableTextRepresentation = ['notSelectedMessageTranslateableTextRepresentation'];
 
         $notSelectedMessageTranslateableText = m::mock(TranslateableText::class);
-        $notSelectedMessageTranslateableText->shouldReceive('getRepresentation')
+        $notSelectedMessageTranslateableText->expects('getRepresentation')->withNoArgs()
             ->andReturn($notSelectedMessageTranslateableTextRepresentation);
 
         $radio = new Radio(
@@ -49,7 +49,7 @@ final class RadioTest extends MockeryTestCase
             'value' => $value
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $radio->getRepresentation()
         );

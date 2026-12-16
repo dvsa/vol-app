@@ -27,17 +27,17 @@ final class CountryDeletingAnswerSaverTest extends MockeryTestCase
         'key2' => 'value2',
     ];
 
-    private $applicationStep;
+    private ApplicationStep&m\MockInterface $applicationStep;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $genericAnswerFetcher;
+    private GenericAnswerFetcher&m\MockInterface $genericAnswerFetcher;
 
-    private $genericAnswerWriter;
+    private GenericAnswerWriter&m\MockInterface $genericAnswerWriter;
 
-    private $clientReturnCodeHandler;
+    private ClientReturnCodeHandler&m\MockInterface $clientReturnCodeHandler;
 
-    private $countryDeletingAnswerSaver;
+    private CountryDeletingAnswerSaver $countryDeletingAnswerSaver;
 
     #[\Override]
     public function setUp(): void
@@ -45,7 +45,7 @@ final class CountryDeletingAnswerSaverTest extends MockeryTestCase
         $this->applicationStep = m::mock(ApplicationStep::class);
 
         $this->qaContext = m::mock(QaContext::class);
-        $this->qaContext->shouldReceive('getApplicationStepEntity')
+        $this->qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($this->applicationStep);
 
@@ -64,13 +64,14 @@ final class CountryDeletingAnswerSaverTest extends MockeryTestCase
 
     public function testSaveAnswerIsYes(): void
     {
-        $this->genericAnswerFetcher->shouldReceive('fetch')
+        $this->genericAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, self::POST_DATA)
             ->andReturn('Y');
 
         $this->genericAnswerWriter->shouldReceive('write')
             ->with($this->qaContext, self::YES_VALUE)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertNull(
             $this->countryDeletingAnswerSaver->save($this->qaContext, self::POST_DATA, self::YES_VALUE)
@@ -81,7 +82,7 @@ final class CountryDeletingAnswerSaverTest extends MockeryTestCase
     {
         $clientReturnCode = 'RETURN_CODE';
 
-        $this->genericAnswerFetcher->shouldReceive('fetch')
+        $this->genericAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, self::POST_DATA)
             ->andReturn('N');
 
@@ -90,7 +91,7 @@ final class CountryDeletingAnswerSaverTest extends MockeryTestCase
             ->once()
             ->andReturn($clientReturnCode);
 
-        $this->assertEquals(
+        $this->assertSame(
             $clientReturnCode,
             $this->countryDeletingAnswerSaver->save($this->qaContext, self::POST_DATA, self::YES_VALUE)
         );

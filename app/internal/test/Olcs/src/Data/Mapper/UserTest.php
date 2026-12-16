@@ -738,9 +738,10 @@ final class UserTest extends MockeryTestCase
             ->shouldReceive('setMessages')
             ->with($expectedFormErrors)
             ->times($expectedFormErrors ? 1 : 0)
+            ->andReturnNull()
             ->getMock();
 
-        $this->assertEquals($expected, Sut::mapFromErrors($mockForm, $errors));
+        $this->assertSame($expected, Sut::mapFromErrors($mockForm, $errors));
     }
 
     public static function dpMapFromErrors(): \Iterator

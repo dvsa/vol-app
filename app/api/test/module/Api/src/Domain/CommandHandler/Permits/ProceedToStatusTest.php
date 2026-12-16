@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Domain\Repository\IrhpPermit as IrhpPermitRepo;
 use Dvsa\Olcs\Api\Entity\Permits\IrhpPermit;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow as PermitWindowEntity;
 
 /**
  * Proceed to status test
@@ -47,35 +48,41 @@ final class ProceedToStatusTest extends AbstractCommandHandlerTestCase
         $command = ProceedToStatusCmd::create($cmdData);
 
         $p1 = m::mock(PermitWindowEntity::class);
-        $p1->shouldReceive('getId')
+        $p1->expects('getId')->withNoArgs()
             ->andReturn($p1Id)
-            ->shouldReceive('proceedToStatus')
+            ->getMock()->shouldAllowMockingMethod('proceedToStatus')->shouldReceive('proceedToStatus')
             ->with($this->refData[IrhpPermit::STATUS_AWAITING_PRINTING])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $p2 = m::mock(PermitWindowEntity::class);
-        $p2->shouldReceive('getId')
+        $p2->expects('getId')->withNoArgs()
             ->andReturn($p2Id)
-            ->shouldReceive('proceedToStatus')
+            ->getMock()->shouldAllowMockingMethod('proceedToStatus')->shouldReceive('proceedToStatus')
             ->with($this->refData[IrhpPermit::STATUS_AWAITING_PRINTING])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermit']
-            ->shouldReceive('fetchByIds')
+            ->expects('fetchByIds')
             ->with([$p1Id, $p2Id])
             ->andReturn([$p1, $p2])
             ->shouldReceive('refresh')
             ->with($p1)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with($p1)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('refresh')
             ->with($p2)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with($p2)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->refData[IrhpPermit::STATUS_AWAITING_PRINTING]->setDescription('Awaiting printing');
 
@@ -88,6 +95,6 @@ final class ProceedToStatusTest extends AbstractCommandHandlerTestCase
             'messages' => ['Permits proceeded to Awaiting printing']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

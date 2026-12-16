@@ -28,7 +28,7 @@ final class InsolvencyPractitionerTest extends QueryHandlerTestCase
         $query = Query::create($data);
 
         $mockPractitioner = m::mock(InsolvencyPractitionerEntity::class);
-        $this->repoMap['CompaniesHouseInsolvencyPractitioner']->shouldReceive('fetchbyCompany')->with('12345678')->andReturn([$mockPractitioner]);
+        $this->repoMap['CompaniesHouseInsolvencyPractitioner']->expects('fetchByCompany')->with('12345678')->andReturn([$mockPractitioner]);
 
         $result = $this->sut->handleQuery($query);
 
@@ -38,6 +38,6 @@ final class InsolvencyPractitionerTest extends QueryHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

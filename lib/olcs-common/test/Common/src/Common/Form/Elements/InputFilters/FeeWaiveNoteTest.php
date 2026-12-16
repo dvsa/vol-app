@@ -40,7 +40,7 @@ final class FeeWaiveNoteTest extends \PHPUnit\Framework\TestCase
     public function testValidators(): void
     {
         $spec = $this->element->getInputSpecification();
-        $this->assertEquals(\Laminas\Validator\StringLength::class, $spec['validators'][0]['name']);
-        $this->assertEquals(\Laminas\Validator\NotEmpty::class, $spec['validators'][1]['name']);
+        $this->assertSame(\Laminas\Validator\StringLength::class, $spec['validators'][0]['name']);
+        $this->assertSame(\Laminas\Validator\NotEmpty::class, $spec['validators'][1]['name']);
     }
 }

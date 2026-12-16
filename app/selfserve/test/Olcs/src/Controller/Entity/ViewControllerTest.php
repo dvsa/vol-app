@@ -15,6 +15,9 @@ use Olcs\Controller\Entity\ViewController;
 use OlcsTest\TestHelpers\ControllerPluginManagerHelper;
 use Laminas\View\Model\ViewModel;
 use LmcRbacMvc\Mvc\Controller\Plugin\IsGranted;
+use Common\Controller\Plugin\HandleQuery;
+use Common\Service\Cqrs\Response;
+use Dvsa\Olcs\Transfer\Query\Search\Licence as SearchLicence;
 
 /**
  * Entity View Controller Test
@@ -37,14 +40,14 @@ final class ViewControllerTest extends MockeryTestCase
         //  mock plugins
         $this->mockPluginManager = new ControllerPluginManagerHelper()->getMockPluginManager(
             [
-                'handleQuery' => 'handleQuery',
+                'handleQuery' => HandleQuery::class,
                 'url' => 'Url',
                 'params' => 'Params',
             ]
         );
 
         $urlPlugin = $this->mockPluginManager->get('url');
-        $urlPlugin->shouldReceive('fromRoute')->andReturn('foo');
+        $urlPlugin->expects('fromRoute')->with('search')->andReturn('foo');
 
         $this->mockIsGrantedPlgn = m::mock(IsGranted::class);
         $this->mockPluginManager
@@ -96,23 +99,26 @@ final class ViewControllerTest extends MockeryTestCase
         ];
 
         //  mock plugins
+        $response = m::mock(Response::class);
+        $response->expects('isClientError')->withNoArgs()->andReturn(false);
+        $response->expects('isServerError')->withNoArgs()->andReturn(false);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getResult')->withNoArgs()->andReturn($mockResult);
         $mockQueryHandler = $this->mockPluginManager->get('handleQuery');
-        $mockQueryHandler->shouldReceive('isNotFound')->andReturn(false);
-        $mockQueryHandler->shouldReceive('isClientError')->andReturn(false);
-        $mockQueryHandler->shouldReceive('isServerError')->andReturn(false);
-        $mockQueryHandler->shouldReceive('isOk')->andReturn(true);
-        $mockQueryHandler->shouldReceive('getResult')->andReturn($mockResult);
+        $mockQueryHandler->expects('__invoke')
+            ->with(m::on(fn (SearchLicence $query): bool => $query->getId() === $entityId))
+            ->andReturn($response);
 
         $mockParams = $this->mockPluginManager->get('params');
-        $mockParams->shouldReceive('fromRoute')->with('entity')->andReturn($entity);
-        $mockParams->shouldReceive('fromRoute')->with('entityId')->andReturn($entityId);
+        $mockParams->expects('fromRoute')->with('entity')->andReturn($entity);
+        $mockParams->expects('fromRoute')->with('entityId')->andReturn($entityId);
 
         //  mock table
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-related-operator-licences', $mockResult['otherLicences'])
             ->andReturn('otherLicencesTableResult');
 
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-transport-managers', $mockResult['transportManagers'])
             ->andReturn('transportManagersTableResult');
 
@@ -133,24 +139,25 @@ final class ViewControllerTest extends MockeryTestCase
         ];
 
         $mockOperatingCentresTableBuilder = m::mock(TableBuilder::class);
-        $mockOperatingCentresTableBuilder->shouldReceive('getColumns')
+        $mockOperatingCentresTableBuilder->expects('getColumns')
             ->withNoArgs()
             ->andReturn($operatingCentresColumns);
         $mockOperatingCentresTableBuilder->shouldReceive('setColumns')
             ->with($expectedUpdatedOperatingCentresColumns)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-operating-centres-anonymous', $mockResult['operatingCentres'], [], false)
             ->andReturn($mockOperatingCentresTableBuilder);
 
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-oppositions-anonymous', $mockResult['operatingCentres'])
             ->andReturn('operatingCentresTableResult2');
 
         //  mock permissions
         $this->mockIsGrantedPlgn->shouldReceive('__invoke')
-            ->with(\Hamcrest\Matchers::anyOf([RefData::PERMISSION_SELFSERVE_PARTNER_ADMIN, RefData::PERMISSION_SELFSERVE_PARTNER_USER]))
+            ->with(\Hamcrest\Matchers::anyOf([RefData::PERMISSION_SELFSERVE_PARTNER_ADMIN, RefData::PERMISSION_SELFSERVE_PARTNER_USER]))->twice()
             ->andReturn(false);
 
         //  call & check
@@ -163,12 +170,12 @@ final class ViewControllerTest extends MockeryTestCase
         $this->assertInstanceOf(ViewModel::class, $result);
         $this->assertInstanceOf(ViewModel::class, $content);
 
-        $this->assertEquals('MYCOMPANY', $result->pageTitle);
-        $this->assertEquals('OB12345', $result->pageSubtitle);
-        $this->assertEquals(ViewController::USER_TYPE_ANONYMOUS, $result->userType);
-        $this->assertEquals('otherLicencesTableResult', $content->relatedOperatorLicencesTable);
-        $this->assertEquals('transportManagersTableResult', $content->transportManagerTable);
-        $this->assertEquals($content->operatingCentresTable, $mockOperatingCentresTableBuilder);
+        $this->assertSame('MYCOMPANY', $result->pageTitle);
+        $this->assertSame('OB12345', $result->pageSubtitle);
+        $this->assertSame(ViewController::USER_TYPE_ANONYMOUS, $result->userType);
+        $this->assertSame('otherLicencesTableResult', $content->relatedOperatorLicencesTable);
+        $this->assertSame('transportManagersTableResult', $content->transportManagerTable);
+        $this->assertSame($content->operatingCentresTable, $mockOperatingCentresTableBuilder);
     }
 
     /**
@@ -194,40 +201,43 @@ final class ViewControllerTest extends MockeryTestCase
         ];
 
         //  mock plugins
+        $response = m::mock(Response::class);
+        $response->expects('isClientError')->withNoArgs()->andReturn(false);
+        $response->expects('isServerError')->withNoArgs()->andReturn(false);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getResult')->withNoArgs()->andReturn($mockResult);
         $mockQueryHandler = $this->mockPluginManager->get('handleQuery');
-        $mockQueryHandler->shouldReceive('isNotFound')->andReturn(false);
-        $mockQueryHandler->shouldReceive('isClientError')->andReturn(false);
-        $mockQueryHandler->shouldReceive('isServerError')->andReturn(false);
-        $mockQueryHandler->shouldReceive('isOk')->andReturn(true);
-        $mockQueryHandler->shouldReceive('getResult')->andReturn($mockResult);
+        $mockQueryHandler->expects('__invoke')
+            ->with(m::on(fn (SearchLicence $query): bool => $query->getId() === $entityId))
+            ->andReturn($response);
 
         $mockParams = $this->mockPluginManager->get('params');
-        $mockParams->shouldReceive('fromRoute')->with('entity')->andReturn($entity);
-        $mockParams->shouldReceive('fromRoute')->with('entityId')->andReturn($entityId);
+        $mockParams->expects('fromRoute')->with('entity')->andReturn($entity);
+        $mockParams->expects('fromRoute')->with('entityId')->andReturn($entityId);
 
         //  mock table
 
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-related-operator-licences', $mockResult['otherLicences'])
             ->andReturn('otherLicencesTableResult');
 
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-transport-managers', $mockResult['transportManagers'])
             ->andReturn('transportManagersTableResult');
 
         $mockOperatingCentresTableBuilder = m::mock(TableBuilder::class);
 
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-operating-centres-anonymous', $mockResult['operatingCentres'], [], false)
             ->andReturn($mockOperatingCentresTableBuilder);
 
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-oppositions-anonymous', $mockResult['operatingCentres'])
             ->andReturn('operatingCentresTableResult2');
 
         //  mock permissions
         $this->mockIsGrantedPlgn->shouldReceive('__invoke')
-            ->with(\Hamcrest\Matchers::anyOf([RefData::PERMISSION_SELFSERVE_PARTNER_ADMIN, RefData::PERMISSION_SELFSERVE_PARTNER_USER]))
+            ->with(\Hamcrest\Matchers::anyOf([RefData::PERMISSION_SELFSERVE_PARTNER_ADMIN, RefData::PERMISSION_SELFSERVE_PARTNER_USER]))->twice()
             ->andReturn(false);
 
         //  call & check
@@ -240,12 +250,12 @@ final class ViewControllerTest extends MockeryTestCase
         $this->assertInstanceOf(ViewModel::class, $result);
         $this->assertInstanceOf(ViewModel::class, $content);
 
-        $this->assertEquals('MYCOMPANY', $result->pageTitle);
-        $this->assertEquals('OB12345', $result->pageSubtitle);
-        $this->assertEquals(ViewController::USER_TYPE_ANONYMOUS, $result->userType);
-        $this->assertEquals('otherLicencesTableResult', $content->relatedOperatorLicencesTable);
-        $this->assertEquals('transportManagersTableResult', $content->transportManagerTable);
-        $this->assertEquals($content->operatingCentresTable, $mockOperatingCentresTableBuilder);
+        $this->assertSame('MYCOMPANY', $result->pageTitle);
+        $this->assertSame('OB12345', $result->pageSubtitle);
+        $this->assertSame(ViewController::USER_TYPE_ANONYMOUS, $result->userType);
+        $this->assertSame('otherLicencesTableResult', $content->relatedOperatorLicencesTable);
+        $this->assertSame('transportManagersTableResult', $content->transportManagerTable);
+        $this->assertSame($content->operatingCentresTable, $mockOperatingCentresTableBuilder);
     }
 
     /**
@@ -275,22 +285,25 @@ final class ViewControllerTest extends MockeryTestCase
         ];
 
         //  mock plugins
+        $response = m::mock(Response::class);
+        $response->expects('isClientError')->withNoArgs()->andReturn(false);
+        $response->expects('isServerError')->withNoArgs()->andReturn(false);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getResult')->withNoArgs()->andReturn($mockResult);
         $mockQueryHandler = $this->mockPluginManager->get('handleQuery');
-        $mockQueryHandler->shouldReceive('isNotFound')->andReturn(false);
-        $mockQueryHandler->shouldReceive('isClientError')->andReturn(false);
-        $mockQueryHandler->shouldReceive('isServerError')->andReturn(false);
-        $mockQueryHandler->shouldReceive('isOk')->andReturn(true);
-        $mockQueryHandler->shouldReceive('getResult')->andReturn($mockResult);
+        $mockQueryHandler->expects('__invoke')
+            ->with(m::on(fn (SearchLicence $query): bool => $query->getId() === $entityId))
+            ->andReturn($response);
 
         $mockParams = $this->mockPluginManager->get('params');
-        $mockParams->shouldReceive('fromRoute')->with('entity')->andReturn($entity);
-        $mockParams->shouldReceive('fromRoute')->with('entityId')->andReturn($entityId);
+        $mockParams->expects('fromRoute')->with('entity')->andReturn($entity);
+        $mockParams->expects('fromRoute')->with('entityId')->andReturn($entityId);
 
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-related-operator-licences', $mockResult['otherLicences'])
             ->andReturn('otherLicencesTableResult');
 
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-transport-managers', $mockResult['transportManagers'])
             ->andReturn('transportManagersTableResult');
 
@@ -311,35 +324,36 @@ final class ViewControllerTest extends MockeryTestCase
         ];
 
         $mockOperatingCentresTableBuilder = m::mock(TableBuilder::class);
-        $mockOperatingCentresTableBuilder->shouldReceive('getColumns')
+        $mockOperatingCentresTableBuilder->expects('getColumns')
             ->withNoArgs()
             ->andReturn($operatingCentresColumns);
         $mockOperatingCentresTableBuilder->shouldReceive('setColumns')
             ->with($expectedUpdatedOperatingCentresColumns)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-operating-centres-partner', $mockResult['operatingCentres'], [], false)
             ->andReturn($mockOperatingCentresTableBuilder);
 
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-oppositions-partner', $mockResult['operatingCentres'])
             ->andReturn('operatingCentresTableResult2');
 
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-vehicles-partner', $mockResult['vehicles'])
             ->andReturn('vehiclesTableResult');
 
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-current-applications-partner', $mockResult['currentApplications'])
             ->andReturn('currentApplicationsTableResult');
 
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-conditions-undertakings-partner', $mockResult['conditionUndertakings'])
             ->andReturn('conditionsUndertakingsTableResult');
 
         //  mock permissions
-        $this->mockIsGrantedPlgn->shouldReceive('__invoke')
+        $this->mockIsGrantedPlgn->expects('__invoke')
             ->with(\Hamcrest\Matchers::anyOf([RefData::PERMISSION_SELFSERVE_PARTNER_ADMIN, RefData::PERMISSION_SELFSERVE_PARTNER_USER]))
             ->andReturn(true);
 
@@ -353,15 +367,15 @@ final class ViewControllerTest extends MockeryTestCase
         $this->assertInstanceOf(ViewModel::class, $result);
         $this->assertInstanceOf(ViewModel::class, $content);
 
-        $this->assertEquals('MYCOMPANY', $result->pageTitle);
-        $this->assertEquals('OB12345', $result->pageSubtitle);
-        $this->assertEquals(ViewController::USER_TYPE_PARTNER, $result->userType);
-        $this->assertEquals('otherLicencesTableResult', $content->relatedOperatorLicencesTable);
-        $this->assertEquals('transportManagersTableResult', $content->transportManagerTable);
-        $this->assertEquals($content->operatingCentresTable, $mockOperatingCentresTableBuilder);
-        $this->assertEquals('vehiclesTableResult', $content->vehiclesTable);
-        $this->assertEquals('currentApplicationsTableResult', $content->currentApplicationsTable);
-        $this->assertEquals('conditionsUndertakingsTableResult', $content->conditionsUndertakingsTable);
+        $this->assertSame('MYCOMPANY', $result->pageTitle);
+        $this->assertSame('OB12345', $result->pageSubtitle);
+        $this->assertSame(ViewController::USER_TYPE_PARTNER, $result->userType);
+        $this->assertSame('otherLicencesTableResult', $content->relatedOperatorLicencesTable);
+        $this->assertSame('transportManagersTableResult', $content->transportManagerTable);
+        $this->assertSame($content->operatingCentresTable, $mockOperatingCentresTableBuilder);
+        $this->assertSame('vehiclesTableResult', $content->vehiclesTable);
+        $this->assertSame('currentApplicationsTableResult', $content->currentApplicationsTable);
+        $this->assertSame('conditionsUndertakingsTableResult', $content->conditionsUndertakingsTable);
     }
 
     /**
@@ -391,50 +405,53 @@ final class ViewControllerTest extends MockeryTestCase
         ];
 
         //  mock plugins
+        $response = m::mock(Response::class);
+        $response->expects('isClientError')->withNoArgs()->andReturn(false);
+        $response->expects('isServerError')->withNoArgs()->andReturn(false);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getResult')->withNoArgs()->andReturn($mockResult);
         $mockQueryHandler = $this->mockPluginManager->get('handleQuery');
-        $mockQueryHandler->shouldReceive('isNotFound')->andReturn(false);
-        $mockQueryHandler->shouldReceive('isClientError')->andReturn(false);
-        $mockQueryHandler->shouldReceive('isServerError')->andReturn(false);
-        $mockQueryHandler->shouldReceive('isOk')->andReturn(true);
-        $mockQueryHandler->shouldReceive('getResult')->andReturn($mockResult);
+        $mockQueryHandler->expects('__invoke')
+            ->with(m::on(fn (SearchLicence $query): bool => $query->getId() === $entityId))
+            ->andReturn($response);
 
         $mockParams = $this->mockPluginManager->get('params');
-        $mockParams->shouldReceive('fromRoute')->with('entity')->andReturn($entity);
-        $mockParams->shouldReceive('fromRoute')->with('entityId')->andReturn($entityId);
+        $mockParams->expects('fromRoute')->with('entity')->andReturn($entity);
+        $mockParams->expects('fromRoute')->with('entityId')->andReturn($entityId);
 
         //  mock table
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-related-operator-licences', $mockResult['otherLicences'])
             ->andReturn('otherLicencesTableResult');
 
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-transport-managers', $mockResult['transportManagers'])
             ->andReturn('transportManagersTableResult');
 
         $mockOperatingCentresTableBuilder = m::mock(TableBuilder::class);
 
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-operating-centres-partner', $mockResult['operatingCentres'], [], false)
             ->andReturn($mockOperatingCentresTableBuilder);
 
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-oppositions-partner', $mockResult['operatingCentres'])
             ->andReturn('operatingCentresTableResult2');
 
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-vehicles-partner', $mockResult['vehicles'])
             ->andReturn('vehiclesTableResult');
 
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-current-applications-partner', $mockResult['currentApplications'])
             ->andReturn('currentApplicationsTableResult');
 
-        $this->mockTable->shouldReceive('buildTable')
+        $this->mockTable->expects('buildTable')
             ->with('entity-view-conditions-undertakings-partner', $mockResult['conditionUndertakings'])
             ->andReturn('conditionsUndertakingsTableResult');
 
         //  mock permissions
-        $this->mockIsGrantedPlgn->shouldReceive('__invoke')
+        $this->mockIsGrantedPlgn->expects('__invoke')
             ->with(\Hamcrest\Matchers::anyOf([RefData::PERMISSION_SELFSERVE_PARTNER_ADMIN, RefData::PERMISSION_SELFSERVE_PARTNER_USER]))
             ->andReturn(true);
 
@@ -448,14 +465,14 @@ final class ViewControllerTest extends MockeryTestCase
         $this->assertInstanceOf(ViewModel::class, $result);
         $this->assertInstanceOf(ViewModel::class, $content);
 
-        $this->assertEquals('MYCOMPANY', $result->pageTitle);
-        $this->assertEquals('OB12345', $result->pageSubtitle);
-        $this->assertEquals(ViewController::USER_TYPE_PARTNER, $result->userType);
-        $this->assertEquals('otherLicencesTableResult', $content->relatedOperatorLicencesTable);
-        $this->assertEquals('transportManagersTableResult', $content->transportManagerTable);
-        $this->assertEquals($content->operatingCentresTable, $mockOperatingCentresTableBuilder);
-        $this->assertEquals('vehiclesTableResult', $content->vehiclesTable);
-        $this->assertEquals('currentApplicationsTableResult', $content->currentApplicationsTable);
-        $this->assertEquals('conditionsUndertakingsTableResult', $content->conditionsUndertakingsTable);
+        $this->assertSame('MYCOMPANY', $result->pageTitle);
+        $this->assertSame('OB12345', $result->pageSubtitle);
+        $this->assertSame(ViewController::USER_TYPE_PARTNER, $result->userType);
+        $this->assertSame('otherLicencesTableResult', $content->relatedOperatorLicencesTable);
+        $this->assertSame('transportManagersTableResult', $content->transportManagerTable);
+        $this->assertSame($content->operatingCentresTable, $mockOperatingCentresTableBuilder);
+        $this->assertSame('vehiclesTableResult', $content->vehiclesTable);
+        $this->assertSame('currentApplicationsTableResult', $content->currentApplicationsTable);
+        $this->assertSame('conditionsUndertakingsTableResult', $content->conditionsUndertakingsTable);
     }
 }

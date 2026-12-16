@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Options\OptionList;
 use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Options\RefDataSource;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * RefDataSourceTest
@@ -28,17 +29,17 @@ final class RefDataSourceTest extends MockeryTestCase
         $refData1Id = 'permit_app_uc';
         $refData1Description = 'Under Consideration';
         $refData1Entity = m::mock(RefData::class);
-        $refData1Entity->shouldReceive('getId')
+        $refData1Entity->expects('getId')->withNoArgs()
             ->andReturn($refData1Id);
-        $refData1Entity->shouldReceive('getDescription')
+        $refData1Entity->expects('getDescription')->withNoArgs()
             ->andReturn($refData1Description);
 
         $refData2Id = 'permit_app_nys';
         $refData2Description = 'Not Yet Submitted';
         $refData2Entity = m::mock(RefData::class);
-        $refData2Entity->shouldReceive('getId')
+        $refData2Entity->expects('getId')->withNoArgs()
             ->andReturn($refData2Id);
-        $refData2Entity->shouldReceive('getDescription')
+        $refData2Entity->expects('getDescription')->withNoArgs()
             ->andReturn($refData2Description);
 
         $refDataEntities = [
@@ -47,7 +48,7 @@ final class RefDataSourceTest extends MockeryTestCase
         ];
 
         $refDataRepo = m::mock(RefDataRepository::class);
-        $refDataRepo->shouldReceive('fetchByCategoryId')
+        $refDataRepo->expects('fetchByCategoryId')
             ->with($categoryId)
             ->andReturn($refDataEntities);
 
@@ -55,11 +56,13 @@ final class RefDataSourceTest extends MockeryTestCase
         $optionList->shouldReceive('add')
             ->with($refData1Id, $refData1Description)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $optionList->shouldReceive('add')
             ->with($refData2Id, $refData2Description)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $refDataSource = new RefDataSource($refDataRepo);
         $refDataSource->populateOptionList($optionList, $options);

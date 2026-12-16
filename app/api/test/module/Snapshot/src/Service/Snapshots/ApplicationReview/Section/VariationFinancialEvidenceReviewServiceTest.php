@@ -24,10 +24,9 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class VariationFinancialEvidenceReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private VariationFinancialEvidenceReviewService $sut;
 
-    /** @var ApplicationFinancialEvidenceReviewService */
-    protected $mockApplicationService;
+    private ApplicationFinancialEvidenceReviewService&m\MockInterface $mockApplicationService;
 
     #[\Override]
     public function setUp(): void
@@ -35,7 +34,7 @@ final class VariationFinancialEvidenceReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -53,10 +52,10 @@ final class VariationFinancialEvidenceReviewServiceTest extends MockeryTestCase
             'foo' => 'bar'
         ];
 
-        $this->mockApplicationService->shouldReceive('getConfigFromData')
+        $this->mockApplicationService->expects('getConfigFromData')
             ->with($data)
             ->andReturn('CONFIG');
 
-        $this->assertEquals('CONFIG', $this->sut->getConfigFromData($data));
+        $this->assertSame('CONFIG', $this->sut->getConfigFromData($data));
     }
 }

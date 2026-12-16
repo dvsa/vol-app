@@ -21,13 +21,13 @@ final class StandardAndCabotageSubmittedAnswerGeneratorTest extends MockeryTestC
     public function testGenerate($questionData, $expectedSubmittedAnswer): void
     {
         $qaForm = m::mock(QaForm::class);
-        $qaForm->shouldReceive('getQuestionFieldsetData')
+        $qaForm->expects('getQuestionFieldsetData')
             ->withNoArgs()
             ->andReturn($questionData);
 
         $standardAndCabotageSubmittedAnswerGenerator = new StandardAndCabotageSubmittedAnswerGenerator();
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedSubmittedAnswer,
             $standardAndCabotageSubmittedAnswerGenerator->generate($qaForm)
         );

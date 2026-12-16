@@ -9,6 +9,7 @@ use Common\Service\Helper\FormHelperService;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\FieldsetInterface;
 
 /**
  * Licence Taxi Phv Test
@@ -17,15 +18,9 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class LicenceTaxiPhvTest extends MockeryTestCase
 {
-    /**
-     * @var LicenceTaxiPhv
-     */
-    private $sut;
+    private LicenceTaxiPhv $sut;
 
-    /**
-     * @var FormHelperService
-     */
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void
@@ -38,18 +33,18 @@ final class LicenceTaxiPhvTest extends MockeryTestCase
 
     public function testGetForm(): void
     {
-        $formActions = m::mock(\Laminas\Form\ElementInterface::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
+        $formActions = m::mock(FieldsetInterface::class);
+        $formActions->expects('has')->with('save')->andReturn(true);
+        $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->shouldReceive('has')->with('cancel')->twice()->andReturn(true);
 
-        $formActions->shouldReceive('remove')->with('save');
-        $formActions->shouldReceive('remove')->with('saveAndContinue');
-        $formActions->shouldReceive('remove')->with('cancel');
+        $formActions->expects('remove')->with('save')->andReturnNull();
+        $formActions->expects('remove')->with('saveAndContinue')->andReturnNull();
+        $formActions->shouldReceive('remove')->with('cancel')->twice()->andReturnNull();
 
         $form = m::mock(\Common\Form\Form::class);
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->shouldReceive('has')->with('form-actions')->times(4)->andReturn(true);
+        $form->shouldReceive('get')->with('form-actions')->times(4)->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()->with('Lva\TaxiPhv')
             ->andReturn($form);

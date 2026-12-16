@@ -40,7 +40,7 @@ use Common\Service\Helper\FlashMessengerHelperService;
 /**
  * @see AddVehiclesQuestionController
  */
-class AddVehiclesQuestionControllerTest extends MockeryTestCase
+final class AddVehiclesQuestionControllerTest extends MockeryTestCase
 {
     use MocksServicesTrait;
 
@@ -192,10 +192,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
     ];
     protected const CANNOT_RETURN_DATA_AS_VALIDATION_NOT_OCCURRED_EXCEPTION_MESSAGE = 'Laminas\Form\Form::getData cannot return data as validation has not yet occurred';
 
-    /**
-     * @var AddVehiclesQuestionController
-     */
-    protected $sut;
+    protected AddVehiclesQuestionController $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function indexActionIsCallable(): void
@@ -229,7 +226,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
     public function indexActionWhenGettingReturnsViewModelWithTheCorrectTemplate(ViewModel $viewModel): void
     {
         // Assert
-        $this->assertEquals(static::ADD_VEHICLES_VIEW_TEMPLATE, $viewModel->getTemplate());
+        $this->assertSame(static::ADD_VEHICLES_VIEW_TEMPLATE, $viewModel->getTemplate());
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('indexActionWhenGettingReturnsViewModel')]
@@ -247,7 +244,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $result = $this->sut->indexAction($request, $this->routeMatch());
 
         // Assert
-        $this->assertEquals(static::URL_TO_APPLICATION_OVERVIEW_PAGE, $result->getVariable(static::BACK_URL_VARIABLE));
+        $this->assertSame(static::URL_TO_APPLICATION_OVERVIEW_PAGE, $result->getVariable(static::BACK_URL_VARIABLE));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('indexActionWhenGettingReturnsViewModel')]
@@ -304,7 +301,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $form->isValid();
 
         // Assert
-        $this->assertEquals(static::FORM_DATA_FROM_INPUT_WITH_AN_INVALID_RADIO_OPTION, $form->getData());
+        $this->assertSame(static::FORM_DATA_FROM_INPUT_WITH_AN_INVALID_RADIO_OPTION, $form->getData());
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('indexActionWhenGettingReturnsViewModelWithForm')]
@@ -315,7 +312,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->setUpSut();
         $request = new Request();
         $applicationQueryResponse = $this->applicationCqrsResponse(static::APPLICATION_DATA_COMPLETED_WITHOUT_VEHICLES);
-        $this->queryHandler()->allows('__invoke')
+        $this->queryHandler()->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Application::class))
             ->andReturn($applicationQueryResponse);
 
@@ -335,7 +332,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         // Setup
         $this->setUpSut();
         $request = new Request();
-        $this->queryHandler()->allows('__invoke')
+        $this->queryHandler()->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Application::class))
             ->andReturn($this->applicationCqrsResponse(self::APPLICATION_DATA_WITH_VEHICLES));
 
@@ -355,7 +352,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->setUpSut();
         $request = new Request();
         $applicationData = [static::APPLICATION_IS_VARIATION_KEY => static::IS_VARIATION];
-        $this->queryHandler()->allows('__invoke')
+        $this->queryHandler()->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Application::class))
             ->andReturn($this->applicationCqrsResponse($applicationData));
         $routeMatch = new RouteMatch([static::APPLICATION_ID_ROUTE_PARAMETER_NAME => static::VARIATION_ID]);
@@ -375,7 +372,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         // Setup
         $this->setUpSut();
         $expectedException = new NotFoundException();
-        $this->queryHandler()->allows('__invoke')
+        $this->queryHandler()->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Application::class))
             ->andThrow($expectedException);
 
@@ -421,7 +418,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
     {
         // Setup
         $this->setUpSut();
-        $this->queryHandler()->allows('__invoke')
+        $this->queryHandler()->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Application::class))
             ->andReturn($this->invalidCqrsResponse($invalidStatusCode));
 
@@ -514,8 +511,9 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         // Assert
         if ($result instanceof \Laminas\Http\Response) {
             $this->assertNotEquals(\Laminas\Http\Response::STATUS_CODE_404, $result->getStatusCode());
+        } else {
+            $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $result);
         }
-        $this->assertTrue(true);
     }
 
     /**
@@ -540,7 +538,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         // Setup
         $this->setUpSut();
         $request = $this->postRequest();
-        $this->queryHandler()->allows('__invoke')
+        $this->queryHandler()->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Application::class))
             ->andReturn($this->applicationCqrsResponse(static::APPLICATION_DATA_WITH_VEHICLES));
 
@@ -583,13 +581,14 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->setUpSut();
         $request = $this->postRequest(static::INPUT_WITH_AN_INVALID_RADIO_OPTION);
 
-        $this->redirectHelper()->allows('toRoute')->andReturn($this->redirect());
+        $this->redirectHelper()->expects('toRoute')
+            ->with('lva-application/vehicles', ['application' => 1])->andReturn($this->redirect());
 
         // Expect
         $this->flashMessenger()->expects('addMessage')->withArgs(function ($message, $namespace) {
             $this->assertSame(static::FLASH_MESSAGE_INPUT_NAMESPACE, $namespace);
             return true;
-        });
+        })->andReturnSelf();
 
         // Execute
         $this->sut->indexAction($request, $this->routeMatch());
@@ -603,13 +602,14 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->setUpSut();
         $request = $this->postRequest(static::INPUT_WITH_AN_INVALID_RADIO_OPTION);
 
-        $this->redirectHelper()->allows('toRoute')->andReturn($this->redirect());
+        $this->redirectHelper()->expects('toRoute')
+            ->with('lva-application/vehicles', ['application' => 1])->andReturn($this->redirect());
 
         // Expect
         $this->flashMessenger()->expects('addMessage')->withArgs(function ($message) {
             $this->assertJson($message);
             return true;
-        });
+        })->andReturnSelf();
 
         // Execute
         $this->sut->indexAction($request, $this->routeMatch());
@@ -622,13 +622,14 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         // Setup
         $this->setUpSut();
         $request = $this->postRequest(static::INPUT_WITH_AN_INVALID_RADIO_OPTION);
-        $this->redirectHelper()->allows('toRoute')->andReturn($this->redirect());
+        $this->redirectHelper()->expects('toRoute')
+            ->with('lva-application/vehicles', ['application' => 1])->andReturn($this->redirect());
 
         // Expect
         $this->flashMessenger()->expects('addMessage')->withArgs(function ($message) {
             $this->assertSame(static::INPUT_WITH_AN_INVALID_RADIO_OPTION_AND_NULL_FOR_REMAINING_INPUTS, json_decode($message, true));
             return true;
-        });
+        })->andReturnSelf();
 
         // Execute
         $this->sut->indexAction($request, $this->routeMatch());
@@ -641,13 +642,14 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         // Setup
         $this->setUpSut();
         $request = $this->postRequest(static::INPUT_WITH_THE_RADIO_OPTION_SET_TO_YES_STRING);
-        $this->redirectHelper()->allows('toRoute')->andReturn($this->redirect());
+        $this->redirectHelper()->expects('toRoute')
+            ->with('lva-application/vehicles', ['application' => 1])->andReturn($this->redirect());
 
         // Expect
         $this->flashMessenger()->expects('addMessage')->withArgs(function ($message) {
             $this->assertSame(static::INPUT_WITH_THE_RADIO_OPTION_SET_TO_YES_INT_AND_NULL_FOR_REMAINING_INPUTS, json_decode($message, true));
             return true;
-        });
+        })->andReturnSelf();
 
         // Execute
         $this->sut->indexAction($request, $this->routeMatch());
@@ -689,7 +691,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->sut->indexAction($request, $this->routeMatch());
 
         // Assert
-        $this->commandSender()->shouldHaveReceived('send')->withArgs(fn($command) => $this->assertCommandUpdatesVehicleSectionToBeIncomplete($command));
+        $this->commandSender()->shouldHaveReceived('send')->withArgs(fn(UpdateVehicles $command) => $this->assertCommandUpdatesVehicleSectionToBeIncomplete($command));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('indexActionIsCallable')]
@@ -725,7 +727,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         }
 
         // Assert
-        $this->commandSender()->shouldHaveReceived('send')->withArgs(fn($command) => $this->assertCommandUpdatesVehicleSectionToBeIncomplete($command));
+        $this->commandSender()->shouldHaveReceived('send')->withArgs(fn(UpdateVehicles $command) => $this->assertCommandUpdatesVehicleSectionToBeIncomplete($command));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('indexActionIsCallable')]
@@ -764,7 +766,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->sut->indexAction($request, $this->routeMatch());
 
         // Assert
-        $this->commandSender()->shouldHaveReceived('send')->withArgs(fn($command) => $this->assertCommandUpdatesVehicleSectionToBeCompleted($command));
+        $this->commandSender()->shouldHaveReceived('send')->withArgs(fn(UpdateVehicles $command) => $this->assertCommandUpdatesVehicleSectionToBeCompleted($command));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('indexActionIsCallable')]
@@ -780,7 +782,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->sut->indexAction($request, $this->routeMatch());
 
         // Assert
-        $this->commandSender()->shouldHaveReceived('send')->withArgs(fn($command) => $this->assertCommandUpdatesVehicleSectionToBeCompleted($command));
+        $this->commandSender()->shouldHaveReceived('send')->withArgs(fn(UpdateVehicles $command) => $this->assertCommandUpdatesVehicleSectionToBeCompleted($command));
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -790,7 +792,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->enablePopulationOfCsrfDataBeforeFormValidation();
         $this->setUpSut();
         $request = $this->postRequest(static::GO_TO_OVERVIEW_WITHOUT_SUBMITTING_VEHICLES_INPUT_SET);
-        $this->commandSender()->allows('send')->with(IsInstanceOf::anInstanceOf(UpdateVehicles::class))->andThrow(BailOutException::class);
+        $this->commandSender()->expects('send')->with(IsInstanceOf::anInstanceOf(UpdateVehicles::class))->andThrow(BailOutException::class);
 
         // Expect
         $this->expectException(BailOutException::class);
@@ -827,7 +829,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->enablePopulationOfCsrfDataBeforeFormValidation();
         $this->setUpSut();
         $request = $this->postRequest(static::GO_TO_OVERVIEW_WITHOUT_SUBMITTING_VEHICLES_INPUT_SET);
-        $this->commandSender()->allows('send')->andReturn($this->invalidCqrsResponse($invalidStatusCode));
+        $this->commandSender()->expects('send')->andReturn($this->invalidCqrsResponse($invalidStatusCode));
 
         // Expect
         $this->expectException(BadCommandResponseException::class);
@@ -846,7 +848,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $this->setUpSut();
         $request = $this->postRequest(static::GO_TO_OVERVIEW_WITHOUT_SUBMITTING_VEHICLES_INPUT_SET);
         $expectedException = new BailOutException(static::BAILOUT_EXCEPTION_MESSAGE, static::BAILOUT_EXCEPTION_RESPONSE);
-        $this->commandSender()->allows('send')->andThrow($expectedException);
+        $this->commandSender()->expects('send')->andThrow($expectedException);
 
         // Expect
         $this->expectExceptionObject($expectedException);
@@ -866,7 +868,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $expectedRedirect = $this->redirect();
 
         // Expect
-        $this->redirectHelper()->allows('toRoute')->with(...static::APPLICATION_OVERVIEW_ROUTE_CONFIG)->andReturn($expectedRedirect);
+        $this->redirectHelper()->expects('toRoute')->with(...static::APPLICATION_OVERVIEW_ROUTE_CONFIG)->andReturn($expectedRedirect);
 
         // Execute
         $result = $this->sut->indexAction($request, $this->routeMatch());
@@ -885,7 +887,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         $request = $this->postRequest();
         $routeMatch = new RouteMatch([static::APPLICATION_ID_ROUTE_PARAMETER_NAME => static::VARIATION_ID]);
         $applicationData = [static::APPLICATION_IS_VARIATION_KEY => static::IS_VARIATION];
-        $this->queryHandler()->allows('__invoke')
+        $this->queryHandler()->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Application::class))
             ->andReturn($this->applicationCqrsResponse($applicationData));
 
@@ -905,7 +907,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         // Setup
         $this->setUpSut();
         $expectedException = new NotFoundException();
-        $this->queryHandler()->allows('__invoke')
+        $this->queryHandler()->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Application::class))
             ->andThrow($expectedException);
 
@@ -953,7 +955,7 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
     {
         // Setup
         $this->setUpSut();
-        $this->queryHandler()->allows('__invoke')
+        $this->queryHandler()->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Application::class))
             ->andReturn($this->invalidCqrsResponse($invalidStatusCode));
 
@@ -1037,8 +1039,9 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
         // Assert
         if ($result instanceof \Laminas\Http\Response) {
             $this->assertNotEquals(\Laminas\Http\Response::STATUS_CODE_404, $result->getStatusCode());
+        } else {
+            $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $result);
         }
-        $this->assertTrue(true);
     }
 
     #[\Override]
@@ -1204,10 +1207,10 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
     {
         $this->assertInstanceOf(UpdateVehicles::class, $command);
         assert($command instanceof UpdateVehicles);
-        $this->assertEquals(static::APPLICATION_ID, $command->getId());
-        $this->assertEquals(static::HAS_NOT_ENTERED_REGISTRATION, $command->getHasEnteredReg());
-        $this->assertEquals(static::IS_PARTIAL_UPDATE, $command->getPartial());
-        $this->assertEquals(static::APPLICATION_VERSION, $command->getVersion());
+        $this->assertSame(static::APPLICATION_ID, $command->getId());
+        $this->assertSame(static::HAS_NOT_ENTERED_REGISTRATION, $command->getHasEnteredReg());
+        $this->assertSame(static::IS_PARTIAL_UPDATE, $command->getPartial());
+        $this->assertSame(static::APPLICATION_VERSION, $command->getVersion());
         return true;
     }
 
@@ -1218,10 +1221,10 @@ class AddVehiclesQuestionControllerTest extends MockeryTestCase
     {
         $this->assertInstanceOf(UpdateVehicles::class, $command);
         assert($command instanceof UpdateVehicles);
-        $this->assertEquals(static::APPLICATION_ID, $command->getId());
-        $this->assertEquals(static::HAS_ENTERED_REGISTRATION, $command->getHasEnteredReg());
-        $this->assertEquals(static::IS_PARTIAL_UPDATE, $command->getPartial());
-        $this->assertEquals(static::APPLICATION_VERSION, $command->getVersion());
+        $this->assertSame(static::APPLICATION_ID, $command->getId());
+        $this->assertSame(static::HAS_ENTERED_REGISTRATION, $command->getHasEnteredReg());
+        $this->assertSame(static::IS_PARTIAL_UPDATE, $command->getPartial());
+        $this->assertSame(static::APPLICATION_VERSION, $command->getVersion());
         return true;
     }
 

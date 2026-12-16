@@ -34,7 +34,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data + ['id' => 9, 'version' => 1, 'choiceKey' => 'time-limited-interims', 'label' => 'Interims']);
 
         $this->repoMap['LetterChoice']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($choice);
-        $this->repoMap['LetterChoice']->shouldReceive('save')->with($choice)->once();
+        $this->repoMap['LetterChoice']->shouldReceive('save')->with($choice)->once()->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

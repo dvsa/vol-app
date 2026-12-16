@@ -31,11 +31,11 @@ final class ReplacementEntityTest extends EntityTester
         $updatedReplacementText = 'some updated text for this replacement';
 
         $entity = Entity::create($placeholder, $replacementText);
-        $this->assertEquals($placeholder, $entity->getPlaceholder());
-        $this->assertEquals($replacementText, $entity->getReplacementText());
+        $this->assertSame($placeholder, $entity->getPlaceholder());
+        $this->assertSame($replacementText, $entity->getReplacementText());
 
         $entity->update($updatedPlaceholder, $updatedReplacementText);
-        $this->assertEquals($updatedPlaceholder, $entity->getPlaceholder());
-        $this->assertEquals($updatedReplacementText, $entity->getReplacementText());
+        $this->assertSame($updatedPlaceholder, $entity->getPlaceholder());
+        $this->assertSame($updatedReplacementText, $entity->getReplacementText());
     }
 }

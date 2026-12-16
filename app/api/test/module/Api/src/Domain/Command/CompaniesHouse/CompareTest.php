@@ -23,7 +23,7 @@ final class CompareTest extends \PHPUnit\Framework\TestCase
     {
         $command = Compare::create(['companyNumber' => '01234567']);
 
-        $this->assertEquals('01234567', $command->getCompanyNumber());
-        $this->assertEquals(['companyNumber' => '01234567'], $command->getArrayCopy());
+        $this->assertSame('01234567', $command->getCompanyNumber());
+        $this->assertSame(['companyNumber' => '01234567'], $command->getArrayCopy());
     }
 }

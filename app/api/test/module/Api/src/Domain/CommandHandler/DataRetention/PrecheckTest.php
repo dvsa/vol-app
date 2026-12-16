@@ -10,18 +10,24 @@ use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Mockery as m;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use PDOStatement;
+use Doctrine\DBAL\Connection;
+use PDO;
 
 final class PrecheckTest extends AbstractCommandHandlerTestCase
 {
-    private $mockedConnection;
+    private PDO&m\MockInterface $mockedConnection;
 
     public function setUp(): void
     {
         $this->sut = new Precheck();
         $this->mockedConnection = m::mock(\PDO::class);
         $this->mockedSmServices['doctrine.entitymanager.orm_default'] = m::mock(EntityManager::class);
+        $connection = m::mock(Connection::class);
         $this->mockedSmServices['doctrine.entitymanager.orm_default']
-            ->shouldReceive('getConnection->getNativeConnection')
+            ->expects('getConnection')
+            ->withNoArgs()
+            ->andReturn($connection);
+        $connection->expects('getNativeConnection')->withNoArgs()
             ->andReturn($this->mockedConnection);
         parent::setUp();
     }
@@ -29,12 +35,12 @@ final class PrecheckTest extends AbstractCommandHandlerTestCase
     public function testHandleCommand(): void
     {
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getLimit')
+        $command->shouldAllowMockingMethod('getLimit')->expects('getLimit')
             ->withNoArgs()
             ->andReturn(10);
 
         $mockStatement = m::mock(PDOStatement::class);
-        $mockStatement->expects('execute')->withNoArgs();
+        $mockStatement->expects('execute')->withNoArgs()->andReturn(false);
 
         $this->mockedConnection->shouldReceive('prepare')
             ->with("CALL sp_dr_precheck(10);")
@@ -51,6 +57,6 @@ final class PrecheckTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 use Dvsa\Olcs\Api\Service\Permits\Bilateral\Metadata\MoroccoFieldsGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 /**
  * MoroccoFieldsGeneratorTest
@@ -19,15 +20,15 @@ final class MoroccoFieldsGeneratorTest extends MockeryTestCase
 {
     public const string PERIOD_NAME_KEY = 'period.name.key';
 
-    private $irhpPermitStock;
+    private IrhpPermitStock&m\MockInterface $irhpPermitStock;
 
-    private $moroccoFieldsGenerator;
+    private MoroccoFieldsGenerator $moroccoFieldsGenerator;
 
     #[\Override]
     public function setUp(): void
     {
         $this->irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $this->irhpPermitStock->shouldReceive('getPeriodNameKey')
+        $this->irhpPermitStock->expects('getPeriodNameKey')
             ->withNoArgs()
             ->andReturn(self::PERIOD_NAME_KEY);
 
@@ -39,7 +40,9 @@ final class MoroccoFieldsGeneratorTest extends MockeryTestCase
         $moroccoPermitsRequired = 17;
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->expects('getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn($this->irhpPermitStock);
 
@@ -47,7 +50,7 @@ final class MoroccoFieldsGeneratorTest extends MockeryTestCase
             IrhpPermitApplication::BILATERAL_MOROCCO_REQUIRED => $moroccoPermitsRequired
         ];
 
-        $irhpPermitApplication->shouldReceive('getBilateralRequired')
+        $irhpPermitApplication->expects('getBilateralRequired')
             ->withNoArgs()
             ->andReturn($bilateralRequired);
 
@@ -57,7 +60,7 @@ final class MoroccoFieldsGeneratorTest extends MockeryTestCase
             'value' => $moroccoPermitsRequired,
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->moroccoFieldsGenerator->generate($this->irhpPermitStock, $irhpPermitApplication)
         );
@@ -71,7 +74,7 @@ final class MoroccoFieldsGeneratorTest extends MockeryTestCase
             'value' => null,
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->moroccoFieldsGenerator->generate($this->irhpPermitStock, null)
         );
@@ -80,7 +83,9 @@ final class MoroccoFieldsGeneratorTest extends MockeryTestCase
     public function testGenerateNonMatchingIrhpPermitApplication(): void
     {
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->expects('getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn(m::mock(IrhpPermitStock::class));
 
@@ -90,7 +95,7 @@ final class MoroccoFieldsGeneratorTest extends MockeryTestCase
             'value' => null,
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->moroccoFieldsGenerator->generate($this->irhpPermitStock, $irhpPermitApplication)
         );

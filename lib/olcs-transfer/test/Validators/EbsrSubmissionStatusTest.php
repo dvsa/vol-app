@@ -13,7 +13,7 @@ use Dvsa\Olcs\Transfer\Validators\EbsrSubmissionStatus;
  */
 final class EbsrSubmissionStatusTest extends \PHPUnit\Framework\TestCase
 {
-    protected $sut;
+    private EbsrSubmissionStatus $sut;
 
     public function setUp(): void
     {
@@ -21,9 +21,9 @@ final class EbsrSubmissionStatusTest extends \PHPUnit\Framework\TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('isValidProvider')]
-    public function testIsValid($value, $expected)
+    public function testIsValid($value, $expected): void
     {
-        $this->assertEquals($expected, $this->sut->isValid($value));
+        $this->assertSame($expected, $this->sut->isValid($value));
     }
 
     /**

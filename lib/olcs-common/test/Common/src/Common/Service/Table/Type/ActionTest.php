@@ -51,7 +51,7 @@ final class ActionTest extends MockeryTestCase
                 ->andReturn('unit_ValueFormat');
         }
 
-        $this->assertEquals($expect, $this->sut->render($data, $column, $content));
+        $this->assertSame($expect, $this->sut->render($data, $column, $content));
     }
 
     public static function dpTestRender(): \Iterator

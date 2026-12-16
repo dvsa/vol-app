@@ -22,14 +22,14 @@ final class DaysToPayIssueFeeProviderTest extends MockeryTestCase
         $daysToPayIssueFee = 10;
 
         $systemParameterRepo = m::mock(SystemParameterRepository::class);
-        $systemParameterRepo->shouldReceive('fetchValue')
+        $systemParameterRepo->expects('fetchValue')
             ->with(SystemParameter::PERMITS_DAYS_TO_PAY_ISSUE_FEE)
             ->andReturn($daysToPayIssueFee);
 
         $daysToPayIssueFeeProvider = new DaysToPayIssueFeeProvider($systemParameterRepo);
 
         $daysToPayIssueFeeActual = $daysToPayIssueFeeProvider->getDays();
-        $this->assertEquals($daysToPayIssueFeeActual, $daysToPayIssueFee);
+        $this->assertSame($daysToPayIssueFeeActual, $daysToPayIssueFee);
         $this->assertIsInt($daysToPayIssueFeeActual);
     }
 }

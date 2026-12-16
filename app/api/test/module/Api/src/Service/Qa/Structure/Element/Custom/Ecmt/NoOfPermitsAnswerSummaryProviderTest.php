@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Custom\Ecmt\NoOfPermitsAnswerSumm
 use Dvsa\Olcs\Api\Service\Qa\Structure\Element\ElementInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 /**
  * NoOfPermitsAnswerSummaryProviderTest
@@ -21,7 +22,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class NoOfPermitsAnswerSummaryProviderTest extends MockeryTestCase
 {
-    private $noOfPermitsAnswerSummaryProvider;
+    private NoOfPermitsAnswerSummaryProvider $noOfPermitsAnswerSummaryProvider;
 
     #[\Override]
     public function setUp(): void
@@ -31,7 +32,7 @@ final class NoOfPermitsAnswerSummaryProviderTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'ecmt-no-of-permits',
             $this->noOfPermitsAnswerSummaryProvider->getTemplateName()
         );
@@ -55,31 +56,33 @@ final class NoOfPermitsAnswerSummaryProviderTest extends MockeryTestCase
         $requiredEuro6 = 7;
 
         $irhpPermitStockEntity = m::mock(IrhpPermitStockEntity::class);
-        $irhpPermitStockEntity->shouldReceive('getPeriodNameKey')
+        $irhpPermitStockEntity->expects('getPeriodNameKey')
             ->withNoArgs()
             ->andReturn($periodNameKey);
-        $irhpPermitStockEntity->shouldReceive('getValidityYear')
+        $irhpPermitStockEntity->expects('getValidityYear')
             ->withNoArgs()
             ->andReturn($validityYear);
 
         $irhpPermitApplicationEntity = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitApplicationEntity->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplicationEntity->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->expects('getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn($irhpPermitStockEntity);
-        $irhpPermitApplicationEntity->shouldReceive('getRequiredEuro5')
+        $irhpPermitApplicationEntity->expects('getRequiredEuro5')
             ->withNoArgs()
             ->andReturn($requiredEuro5);
-        $irhpPermitApplicationEntity->shouldReceive('getRequiredEuro6')
+        $irhpPermitApplicationEntity->expects('getRequiredEuro6')
             ->withNoArgs()
             ->andReturn($requiredEuro6);
 
         $irhpApplicationEntity = m::mock(IrhpApplicationEntity::class);
-        $irhpApplicationEntity->shouldReceive('getFirstIrhpPermitApplication')
+        $irhpApplicationEntity->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()
             ->andReturn($irhpPermitApplicationEntity);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpApplicationEntity);
 
@@ -106,7 +109,7 @@ final class NoOfPermitsAnswerSummaryProviderTest extends MockeryTestCase
             $isSnapshot
         );
 
-        $this->assertEquals($expectedTemplateVariables, $templateVariables);
+        $this->assertSame($expectedTemplateVariables, $templateVariables);
     }
 
     public static function dpSnapshot(): \Iterator

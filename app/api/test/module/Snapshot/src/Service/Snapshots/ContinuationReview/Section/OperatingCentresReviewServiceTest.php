@@ -12,6 +12,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\ContactDetails\Address;
 
 /**
  * OperatingCentres review service test
@@ -20,8 +21,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class OperatingCentresReviewServiceTest extends MockeryTestCase
 {
-    /** @var OperatingCentresReviewService review service */
-    protected $sut;
+    private OperatingCentresReviewService $sut;
 
     #[\Override]
     public function setUp(): void
@@ -29,7 +29,7 @@ final class OperatingCentresReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -50,7 +50,7 @@ final class OperatingCentresReviewServiceTest extends MockeryTestCase
         );
 
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getOperatingCentres')
+            ->shouldReceive('getOperatingCentres')->withNoArgs()
             ->andReturn($licenceOperatingCentres)
             ->once()
             ->shouldReceive('canHaveTrailer')
@@ -161,17 +161,17 @@ final class OperatingCentresReviewServiceTest extends MockeryTestCase
     private function createLicenceOperatingCentre(string $addressLine1, string $town, int $vehicles, int $trailers): m\MockInterface
     {
         return m::mock()
-            ->shouldReceive('getOperatingCentre')
+            ->expects('getOperatingCentre')
             ->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getAddress')
+                    ->expects('getAddress')
                     ->andReturn(
-                        m::mock()
-                            ->shouldReceive('getAddressLine1')
+                        m::mock(Address::class)
+                            ->expects('getAddressLine1')
                             ->andReturn($addressLine1)
                             ->withNoArgs()
-                            ->shouldReceive('getTown')
+                            ->shouldReceive('getTown')->once()
                             ->andReturn($town)
                             ->withNoArgs()
                             ->getMock()
@@ -179,7 +179,7 @@ final class OperatingCentresReviewServiceTest extends MockeryTestCase
                     ->withNoArgs()
                     ->getMock()
             )
-            ->shouldReceive('getNoOfVehiclesRequired')
+            ->shouldReceive('getNoOfVehiclesRequired')->once()
             ->andReturn($vehicles)
             ->withNoArgs()
             ->shouldReceive('getNoOfTrailersRequired')
@@ -194,26 +194,26 @@ final class OperatingCentresReviewServiceTest extends MockeryTestCase
         $continuationDetail = new ContinuationDetail();
 
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getTotAuthVehicles')
+            ->expects('getTotAuthVehicles')
             ->withNoArgs()
             ->andReturn(8)
             ->shouldReceive('getTotAuthHgvVehicles')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn(5)
             ->shouldReceive('getTotAuthLgvVehicles')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn(3)
             ->shouldReceive('getTotAuthTrailers')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn(2)
             ->shouldReceive('getApplicableAuthProperties')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($applicableAuthProperties)
             ->getMock();
 
         $continuationDetail->setLicence($mockLicence);
 
-        $this->assertEquals($expected, $this->sut->getSummaryFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getSummaryFromData($continuationDetail));
     }
 
     public static function dpGetSummaryFromData(): \Iterator
@@ -259,7 +259,7 @@ final class OperatingCentresReviewServiceTest extends MockeryTestCase
 
     public function testGetSummaryHeader(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'continuations.oc-section.table.authorisation',
             $this->sut->getSummaryHeader()
         );

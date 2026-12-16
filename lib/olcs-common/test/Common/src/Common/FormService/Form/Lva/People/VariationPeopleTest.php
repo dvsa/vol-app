@@ -9,6 +9,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\People\VariationPeople as Sut;
 use Laminas\Form\Form;
 use LmcRbacMvc\Service\AuthorizationService;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Variation People Test
@@ -17,9 +18,9 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class VariationPeopleTest extends MockeryTestCase
 {
-    protected $sut;
+    private Sut $sut;
 
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void
@@ -33,16 +34,16 @@ final class VariationPeopleTest extends MockeryTestCase
     public function testGetForm(): void
     {
         $formActions = m::mock(\Common\Form\Form::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('save');
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('cancel');
-        $formActions->shouldReceive('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
+        $formActions->expects('has')->with('save')->andReturn(true);
+        $formActions->shouldReceive('remove')->once()->with('save')->andReturnNull();
+        $formActions->expects('has')->with('cancel')->andReturn(true);
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
+        $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
 
         $form = m::mock(\Common\Form\Form::class);
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->shouldReceive('has')->with('form-actions')->times(3)->andReturn(true);
+        $form->shouldReceive('get')->with('form-actions')->times(3)->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\People')

@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Query\IrhpApplication\BilateralCountryAccessible;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\IrhpApplication\BilateralCountryAccessible::class)]
 final class BilateralCountryAccessibleTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $id = 25;
         $country = 'DE';
@@ -20,9 +20,9 @@ final class BilateralCountryAccessibleTest extends \PHPUnit\Framework\TestCase
                 'country' => $country,
             ]
         );
-        $this->assertEquals($id, $sut->getId());
-        $this->assertEquals($country, $sut->getCountry());
-        $this->assertEquals(
+        $this->assertSame($id, $sut->getId());
+        $this->assertSame($country, $sut->getCountry());
+        $this->assertSame(
             [
                 'id' => $id,
                 'country' => $country,

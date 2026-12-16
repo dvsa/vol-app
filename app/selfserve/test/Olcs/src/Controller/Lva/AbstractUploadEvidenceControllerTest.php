@@ -35,7 +35,7 @@ final class AbstractUploadEvidenceControllerTest extends AbstractLvaControllerTe
     {
         $before = time();
         $this->setUpController($controllerClass);
-        $this->sut->shouldNotReceive('handleCommand');
+        $this->sut->shouldAllowMockingMethod('handleCommand')->shouldNotReceive('handleCommand');
 
         $view = $this->sut->indexAction();
 
@@ -92,7 +92,7 @@ final class AbstractUploadEvidenceControllerTest extends AbstractLvaControllerTe
             'correlationId' => $renderedCutoff,
             'supportingEvidence' => ['files' => ['upload' => 'Upload']],
         ]));
-        $this->sut->shouldNotReceive('handleCommand');
+        $this->sut->shouldAllowMockingMethod('handleCommand')->shouldNotReceive('handleCommand');
         $this->sut->indexAction();
 
         $this->assertSame(
@@ -143,7 +143,7 @@ final class AbstractUploadEvidenceControllerTest extends AbstractLvaControllerTe
         $constructorParams[] = m::mock(TranslationHelperService::class);
         $this->mockController($controllerClass, $constructorParams);
 
-        $this->sut->shouldReceive('getIdentifier')->andReturn(123);
+        $this->sut->shouldReceive('getIdentifier')->withNoArgs()->twice()->andReturn(123);
         $this->sut->shouldReceive('getApplicationData')->with(123)->once()->andReturn([
             'goodsOrPsv' => ['id' => RefData::LICENCE_CATEGORY_PSV],
             'status' => ['id' => RefData::APPLICATION_STATUS_UNDER_CONSIDERATION],

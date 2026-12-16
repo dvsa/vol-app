@@ -8,16 +8,13 @@ use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Dvsa\Olcs\Api\Entity\Types\DateTimeType;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Doctrine\DBAL\Types\Type;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Entity\Types\DateTimeType::class)]
 final class DateTimeTypeTest extends MockeryTestCase
 {
-    /**
-     * @var DateTimeType
-     */
-    private $sut;
-    /** @var  AbstractPlatform */
-    private $mockPlatform;
+    private Type $sut;
+    private AbstractPlatform&m\MockInterface $mockPlatform;
 
     public function setUp(): void
     {

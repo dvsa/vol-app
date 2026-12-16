@@ -62,7 +62,7 @@ abstract class AbstractDeleteLetterContentTestCase extends AbstractCommandHandle
         $repo->expects('fetchById')->with(self::ID)->andReturn($entity);
         $repo->expects($this->usedByMethod)->with(self::ID)->andReturn([]);
         $repo->expects($this->referencedMethod)->with(self::ID)->andReturnTrue();
-        $repo->expects('softDelete')->with($entity);
+        $repo->expects('softDelete')->with($entity)->andReturnNull();
         $repo->shouldNotReceive('hardDelete');
 
         $this->assertDeleted($this->sut->handleCommand($this->command()));
@@ -74,7 +74,7 @@ abstract class AbstractDeleteLetterContentTestCase extends AbstractCommandHandle
         $repo->expects('fetchById')->with(self::ID)->andReturn($this->entity());
         $repo->expects($this->usedByMethod)->with(self::ID)->andReturn([]);
         $repo->expects($this->referencedMethod)->with(self::ID)->andReturnFalse();
-        $repo->expects('hardDelete')->with(self::ID);
+        $repo->expects('hardDelete')->with(self::ID)->andReturnNull();
         $repo->shouldNotReceive('softDelete');
 
         $this->assertDeleted($this->sut->handleCommand($this->command()));

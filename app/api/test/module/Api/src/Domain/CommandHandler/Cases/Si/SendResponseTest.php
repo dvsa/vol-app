@@ -17,6 +17,7 @@ use Dvsa\Olcs\Api\Service\Nr\InrClient;
 use Laminas\Http\Client\Adapter\Exception\RuntimeException as AdapterRuntimeException;
 use Dvsa\Olcs\Api\Service\File\ContentStoreFileUploader;
 use Dvsa\Olcs\DocumentShare\Data\Object\File;
+use Dvsa\Olcs\Api\Entity\Doc\Document;
 
 final class SendResponseTest extends AbstractCommandHandlerTestCase
 {
@@ -52,7 +53,7 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
         $command = SendResponseCmd::create(['id' => $erruId]);
 
         $xmlFile = m::mock(File::class);
-        $xmlFile->shouldReceive('getContent')->once()->andReturn($xml);
+        $xmlFile->shouldReceive('getContent')->withNoArgs()->once()->andReturn($xml);
 
         $this->mockedSmServices['FileUploader']
             ->shouldReceive('download')
@@ -61,19 +62,23 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
             ->andReturn($xmlFile);
 
         $case = m::mock(Cases::class);
-        $case->expects('hasErruRequestedPenalties')->andReturnTrue();
+        $case->expects('hasErruRequestedPenalties')->withNoArgs()->andReturnTrue();
 
         $erruRequest = m::mock(ErruRequestEntity::class)->makePartial();
         $erruRequest->expects('getCase')->withNoArgs()->andReturn($case);
-        $erruRequest->shouldReceive('getId')->once()->andReturn($erruId);
-        $erruRequest->shouldReceive('getResponseDocument->getIdentifier')->once()->andReturn($xmlIdentifier);
+        $erruRequest->shouldReceive('getId')->withNoArgs()->once()->andReturn($erruId);
+        $responseDocument = m::mock(Document::class);
+        $erruRequest->expects('getResponseDocument')->withNoArgs()->andReturn($responseDocument);
+        $responseDocument->shouldReceive('getIdentifier')->withNoArgs()->once()->andReturn($xmlIdentifier);
         $erruRequest
             ->shouldReceive('setMsiType')
             ->once()
-            ->with($this->refData[ErruRequestEntity::SENT_CASE_TYPE]);
+            ->with($this->refData[ErruRequestEntity::SENT_CASE_TYPE])
+            ->andReturnNull();
 
         $this->repoMap['ErruRequest']->shouldReceive('fetchUsingId')->once()->with($command)->andReturn($erruRequest);
-        $this->repoMap['ErruRequest']->shouldReceive('save')->once()->with(m::type(ErruRequestEntity::class));
+        $this->repoMap['ErruRequest']->shouldReceive('save')->once()->with(m::type(ErruRequestEntity::class))
+            ->andReturnNull();
 
         $this->inrService
             ->expects('makeRequestReturnStatusCode')
@@ -82,7 +87,8 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
 
         $this->inrService
             ->expects('close')
-            ->withNoArgs();
+            ->withNoArgs()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -95,7 +101,7 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
         $this->assertInstanceOf(Result::class, $result);
     }
 
@@ -113,7 +119,7 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
         $command = SendResponseCmd::create(['id' => $erruId]);
 
         $xmlFile = m::mock(File::class);
-        $xmlFile->shouldReceive('getContent')->once()->andReturn($xml);
+        $xmlFile->shouldReceive('getContent')->withNoArgs()->once()->andReturn($xml);
 
         $this->mockedSmServices['FileUploader']
             ->shouldReceive('download')
@@ -122,18 +128,22 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
             ->andReturn($xmlFile);
 
         $case = m::mock(Cases::class);
-        $case->expects('hasErruRequestedPenalties')->andReturnTrue();
+        $case->expects('hasErruRequestedPenalties')->withNoArgs()->andReturnTrue();
 
         $erruRequest = m::mock(ErruRequestEntity::class)->makePartial();
         $erruRequest->expects('getCase')->withNoArgs()->andReturn($case);
-        $erruRequest->shouldReceive('getResponseDocument->getIdentifier')->once()->andReturn($xmlIdentifier);
+        $responseDocument = m::mock(Document::class);
+        $erruRequest->expects('getResponseDocument')->withNoArgs()->andReturn($responseDocument);
+        $responseDocument->shouldReceive('getIdentifier')->withNoArgs()->once()->andReturn($xmlIdentifier);
         $erruRequest
             ->shouldReceive('setMsiType')
             ->once()
-            ->with($this->refData[ErruRequestEntity::FAILED_CASE_TYPE]);
+            ->with($this->refData[ErruRequestEntity::FAILED_CASE_TYPE])
+            ->andReturnNull();
 
         $this->repoMap['ErruRequest']->shouldReceive('fetchUsingId')->once()->with($command)->andReturn($erruRequest);
-        $this->repoMap['ErruRequest']->shouldReceive('save')->once()->with(m::type(ErruRequestEntity::class));
+        $this->repoMap['ErruRequest']->shouldReceive('save')->once()->with(m::type(ErruRequestEntity::class))
+            ->andReturnNull();
 
         $this->inrService
             ->expects('makeRequestReturnStatusCode')
@@ -142,7 +152,8 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
 
         $this->inrService
             ->expects('close')
-            ->withNoArgs();
+            ->withNoArgs()
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -161,7 +172,7 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
         $command = SendResponseCmd::create(['id' => $erruId]);
 
         $xmlFile = m::mock(File::class);
-        $xmlFile->shouldReceive('getContent')->once()->andReturn($xml);
+        $xmlFile->shouldReceive('getContent')->withNoArgs()->once()->andReturn($xml);
 
         $this->mockedSmServices['FileUploader']
             ->shouldReceive('download')
@@ -170,18 +181,22 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
             ->andReturn($xmlFile);
 
         $case = m::mock(Cases::class);
-        $case->expects('hasErruRequestedPenalties')->andReturnTrue();
+        $case->expects('hasErruRequestedPenalties')->withNoArgs()->andReturnTrue();
 
         $erruRequest = m::mock(ErruRequestEntity::class)->makePartial();
         $erruRequest->expects('getCase')->withNoArgs()->andReturn($case);
-        $erruRequest->shouldReceive('getResponseDocument->getIdentifier')->once()->andReturn($xmlIdentifier);
+        $responseDocument = m::mock(Document::class);
+        $erruRequest->expects('getResponseDocument')->withNoArgs()->andReturn($responseDocument);
+        $responseDocument->shouldReceive('getIdentifier')->withNoArgs()->once()->andReturn($xmlIdentifier);
         $erruRequest
             ->shouldReceive('setMsiType')
             ->once()
-            ->with($this->refData[ErruRequestEntity::FAILED_CASE_TYPE]);
+            ->with($this->refData[ErruRequestEntity::FAILED_CASE_TYPE])
+            ->andReturnNull();
 
         $this->repoMap['ErruRequest']->shouldReceive('fetchUsingId')->once()->with($command)->andReturn($erruRequest);
-        $this->repoMap['ErruRequest']->shouldReceive('save')->once()->with(m::type(ErruRequestEntity::class));
+        $this->repoMap['ErruRequest']->shouldReceive('save')->once()->with(m::type(ErruRequestEntity::class))
+            ->andReturnNull();
 
         $this->inrService
             ->expects('makeRequestReturnStatusCode')
@@ -203,7 +218,7 @@ final class SendResponseTest extends AbstractCommandHandlerTestCase
         $command = SendResponseCmd::create(['id' => $erruId]);
 
         $case = m::mock(Cases::class);
-        $case->expects('hasErruRequestedPenalties')->andReturnFalse();
+        $case->expects('hasErruRequestedPenalties')->withNoArgs()->andReturnFalse();
 
         $erruRequest = m::mock(ErruRequestEntity::class)->makePartial();
         $erruRequest->expects('getCase')->withNoArgs()->andReturn($case);

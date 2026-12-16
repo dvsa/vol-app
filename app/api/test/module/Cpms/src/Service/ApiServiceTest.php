@@ -22,15 +22,9 @@ final class ApiServiceTest extends TestCase
     use ClientOptionsTestTrait;
     use GuzzleTestTrait;
 
-    /**
-     * @var RecordingLogger
-     */
-    private $logger;
+    private RecordingLogger $logger;
 
-    /**
-     * @var ApiService
-     */
-    private $sut;
+    private ApiService $sut;
 
     /**
      * @var CpmsIdentityProvider
@@ -79,7 +73,7 @@ final class ApiServiceTest extends TestCase
     private function setUpGatewayModeSut(): void
     {
         $tokenProvider = m::mock(GatewayTokenProviderInterface::class);
-        $tokenProvider->shouldReceive('getToken')->andReturn('an-entra-jwt');
+        $tokenProvider->shouldReceive('getToken')->withNoArgs()->andReturn('an-entra-jwt');
 
         $this->requestHistory = [];
 
@@ -105,12 +99,12 @@ final class ApiServiceTest extends TestCase
         $tokenRequest = $this->requestHistory[0]['request'];
         // note: the test domain has no scheme, so the URI path includes it — assert on the suffix
         $this->assertStringEndsWith('/api/token', (string)$tokenRequest->getUri());
-        $this->assertEquals(['Bearer an-entra-jwt'], $tokenRequest->getHeader('Authorization'));
+        $this->assertSame(['Bearer an-entra-jwt'], $tokenRequest->getHeader('Authorization'));
         $this->assertSame([], $tokenRequest->getHeader('X-Authorization'));
 
         $apiRequest = $this->requestHistory[1]['request'];
-        $this->assertEquals(['Bearer an-entra-jwt'], $apiRequest->getHeader('Authorization'));
-        $this->assertEquals(['Bearer LKAJDA01KDJKDK32AJNDK212AJ'], $apiRequest->getHeader('X-Authorization'));
+        $this->assertSame(['Bearer an-entra-jwt'], $apiRequest->getHeader('Authorization'));
+        $this->assertSame(['Bearer LKAJDA01KDJKDK32AJNDK212AJ'], $apiRequest->getHeader('X-Authorization'));
     }
 
     public function testGatewayModeStripsPersistedCpmsTokenFromTokenRequests(): void
@@ -130,7 +124,7 @@ final class ApiServiceTest extends TestCase
         $secondTokenRequest = $this->requestHistory[2]['request'];
         $this->assertStringEndsWith('/api/token', (string)$secondTokenRequest->getUri());
         $this->assertSame([], $secondTokenRequest->getHeader('X-Authorization'));
-        $this->assertEquals(['Bearer an-entra-jwt'], $secondTokenRequest->getHeader('Authorization'));
+        $this->assertSame(['Bearer an-entra-jwt'], $secondTokenRequest->getHeader('Authorization'));
     }
 
     public function testLegacyModeSendsNoGatewayHeaders(): void
@@ -150,7 +144,7 @@ final class ApiServiceTest extends TestCase
         $this->sut->get('/api/payment', ApiService::SCOPE_QUERY_TXN);
 
         $apiRequest = $this->requestHistory[1]['request'];
-        $this->assertEquals(['Bearer LKAJDA01KDJKDK32AJNDK212AJ'], $apiRequest->getHeader('Authorization'));
+        $this->assertSame(['Bearer LKAJDA01KDJKDK32AJNDK212AJ'], $apiRequest->getHeader('Authorization'));
         $this->assertSame([], $apiRequest->getHeader('X-Authorization'));
     }
 
@@ -176,19 +170,19 @@ final class ApiServiceTest extends TestCase
 
         $response = $this->sut->get('/get/payment-status/', 'CARD', $params);
 
-        $this->assertEquals(['payment_status' => 'success'], $response);
-        $this->assertEquals('GET', $this->getLastRequest()->getMethod());
-        $this->assertEquals('api.cpms.domain/get/payment-status/', $this->getLastRequest()->getUri()->getPath());
-        $this->assertEquals(
+        $this->assertSame(['payment_status' => 'success'], $response);
+        $this->assertSame('GET', $this->getLastRequest()->getMethod());
+        $this->assertSame('api.cpms.domain/get/payment-status/', $this->getLastRequest()->getUri()->getPath());
+        $this->assertSame(
             'api.cpms.domain/get/payment-status/?required_fields%5Bpayment%5D%5B0%5D=payment_status&payment_data%5B0%5D%5Bsales_reference%5D=1234455',
             $this->getLastRequest()->getRequestTarget()
         );
-        $this->assertEquals(
+        $this->assertSame(
             ['application/vnd.dvsa-gov-uk.v2; charset=UTF-8'],
             $this->getLastRequest()->getHeader('Content-Type')
         );
-        $this->assertEquals(['application/json'], $this->getLastRequest()->getHeader('Accept'));
-        $this->assertEquals(['Bearer LKAJDA01KDJKDK32AJNDK212AJ'], $this->getLastRequest()->getHeader('Authorization'));
+        $this->assertSame(['application/json'], $this->getLastRequest()->getHeader('Accept'));
+        $this->assertSame(['Bearer LKAJDA01KDJKDK32AJNDK212AJ'], $this->getLastRequest()->getHeader('Authorization'));
     }
 
     public function testPost(): void
@@ -206,16 +200,16 @@ final class ApiServiceTest extends TestCase
 
         $response = $this->sut->post('/post/payment', 'CARD', $params);
 
-        $this->assertEquals('POST', $this->getLastRequest()->getMethod());
-        $this->assertEquals('api.cpms.domain/post/payment', $this->getLastRequest()->getRequestTarget());
-        $this->assertEquals(json_encode($params), $this->getLastRequest()->getBody()->getContents());
-        $this->assertEquals(
+        $this->assertSame('POST', $this->getLastRequest()->getMethod());
+        $this->assertSame('api.cpms.domain/post/payment', $this->getLastRequest()->getRequestTarget());
+        $this->assertSame(json_encode($params), $this->getLastRequest()->getBody()->getContents());
+        $this->assertSame(
             ['application/vnd.dvsa-gov-uk.v2+json; charset=UTF-8'],
             $this->getLastRequest()->getHeader('Content-Type')
         );
-        $this->assertEquals(['application/json'], $this->getLastRequest()->getHeader('Accept'));
-        $this->assertEquals(['status' => 'success'], $response);
-        $this->assertEquals(['Bearer LKAJDA01KDJKDK32AJNDK212AJ'], $this->getLastRequest()->getHeader('Authorization'));
+        $this->assertSame(['application/json'], $this->getLastRequest()->getHeader('Accept'));
+        $this->assertSame(['status' => 'success'], $response);
+        $this->assertSame(['Bearer LKAJDA01KDJKDK32AJNDK212AJ'], $this->getLastRequest()->getHeader('Authorization'));
     }
 
     public function testPut(): void
@@ -232,16 +226,16 @@ final class ApiServiceTest extends TestCase
 
         $response = $this->sut->put('/put/payment', 'CARD', $params);
 
-        $this->assertEquals('PUT', $this->getLastRequest()->getMethod());
-        $this->assertEquals('api.cpms.domain/put/payment', $this->getLastRequest()->getRequestTarget());
-        $this->assertEquals(json_encode($params), $this->getLastRequest()->getBody()->getContents());
-        $this->assertEquals(
+        $this->assertSame('PUT', $this->getLastRequest()->getMethod());
+        $this->assertSame('api.cpms.domain/put/payment', $this->getLastRequest()->getRequestTarget());
+        $this->assertSame(json_encode($params), $this->getLastRequest()->getBody()->getContents());
+        $this->assertSame(
             ['application/vnd.dvsa-gov-uk.v2+json; charset=UTF-8'],
             $this->getLastRequest()->getHeader('Content-Type')
         );
-        $this->assertEquals(['application/json'], $this->getLastRequest()->getHeader('Accept'));
-        $this->assertEquals(['status' => 'success'], $response);
-        $this->assertEquals(['Bearer LKAJDA01KDJKDK32AJNDK212AJ'], $this->getLastRequest()->getHeader('Authorization'));
+        $this->assertSame(['application/json'], $this->getLastRequest()->getHeader('Accept'));
+        $this->assertSame(['status' => 'success'], $response);
+        $this->assertSame(['Bearer LKAJDA01KDJKDK32AJNDK212AJ'], $this->getLastRequest()->getHeader('Authorization'));
     }
 
     public function testGetCpmsAccessTokenSuccessful(): void
@@ -257,7 +251,7 @@ final class ApiServiceTest extends TestCase
 
         $response = $this->sut->get('/get/payment-status', 'CARD', $params);
 
-        $this->assertEquals(['status' => 'successful'], $response);
+        $this->assertSame(['status' => 'successful'], $response);
     }
 
     public function testGetCpmsAccessTokenFailureWithSuccessfulResponse(): void
@@ -288,15 +282,15 @@ final class ApiServiceTest extends TestCase
 
         $response = $this->sut->get('/get/payment-status', 'CARD', $params);
 
-        $this->assertEquals('cannot process payment', $response);
+        $this->assertSame('cannot process payment', $response);
     }
 
     public function testGetCpmsAccessTokenFailureWithNonGuzzleException(): void
     {
         $mockHttpClient = m::mock(HttpClient::class);
-        $mockHttpClient->shouldReceive('getClientOptions')->andReturn($this->getClientOptions());
-        $mockHttpClient->shouldReceive('hasGatewayTokenProvider')->andReturn(false);
-        $mockHttpClient->shouldReceive('post')->andThrow(\Exception::class, 'This is a non-guzzle exception');
+        $mockHttpClient->expects('getClientOptions')->withNoArgs()->andReturn($this->getClientOptions());
+        $mockHttpClient->expects('hasGatewayTokenProvider')->withNoArgs()->andReturn(false);
+        $mockHttpClient->expects('post')->andThrow(\Exception::class, 'This is a non-guzzle exception');
 
         $sut = new ApiService(
             $mockHttpClient,
@@ -311,7 +305,7 @@ final class ApiServiceTest extends TestCase
         ];
 
         $response = $sut->get('/get/payment-status', 'CARD', $params);
-        $this->assertEquals('This is a non-guzzle exception', $response);
+        $this->assertSame('This is a non-guzzle exception', $response);
     }
 
     public function testReturnErrorMessageWhenResponse503(): void
@@ -341,7 +335,7 @@ final class ApiServiceTest extends TestCase
 
         $response = $this->sut->get('/get/payment-status', 'CARD', $params);
 
-        $this->assertEquals("CPMS error empty body", $response);
+        $this->assertSame("CPMS error empty body", $response);
     }
 
 
@@ -358,7 +352,7 @@ final class ApiServiceTest extends TestCase
 
         $response = $this->sut->get('/get/payment-status', 'CARD', $params);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Error: Request time out',
             $response
         );

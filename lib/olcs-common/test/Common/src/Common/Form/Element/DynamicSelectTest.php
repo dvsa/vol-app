@@ -37,17 +37,17 @@ final class DynamicSelectTest extends TestCase
     {
         $this->sut->setOptions(['context' => 'testing', 'use_groups' => true, 'other_option' => true, 'label' => 'Testing']);
 
-        $this->assertEquals('testing', $this->sut->getContext());
+        $this->assertSame('testing', $this->sut->getContext());
         $this->assertTrue($this->sut->useGroups());
         $this->assertTrue($this->sut->otherOption());
-        $this->assertEquals('Testing', $this->sut->getLabel());
+        $this->assertSame('Testing', $this->sut->getLabel());
     }
 
     public function testBcSetOptions(): void
     {
         $this->sut->setOptions(['category' => 'testing']);
 
-        $this->assertEquals('testing', $this->sut->getContext());
+        $this->assertSame('testing', $this->sut->getContext());
     }
 
     public function testGetValueOptions(): void
@@ -61,7 +61,7 @@ final class DynamicSelectTest extends TestCase
         $this->sut->setDataService($this->mockRefDataService);
         $this->sut->setContext('category');
 
-        $this->assertEquals(['key' => 'value'], $this->sut->getValueOptions());
+        $this->assertSame(['key' => 'value'], $this->sut->getValueOptions());
 
         //check that the values are only fetched once
         $this->sut->getValueOptions();
@@ -79,7 +79,7 @@ final class DynamicSelectTest extends TestCase
         $this->sut->setDataService($this->mockRefDataService);
         $this->sut->setContext('category');
 
-        $this->assertEquals(['key' => 'value', 'other' => 'Other'], $this->sut->getValueOptions());
+        $this->assertSame(['key' => 'value', 'other' => 'Other'], $this->sut->getValueOptions());
 
         //check that the values are only fetched once
         $this->sut->getValueOptions();
@@ -97,7 +97,7 @@ final class DynamicSelectTest extends TestCase
         $this->sut->setDataService($this->mockRefDataService);
         $this->sut->setContext('category');
 
-        $this->assertEquals(['key' => 'value', 'one_more' => 'one more value'], $this->sut->getValueOptions());
+        $this->assertSame(['key' => 'value', 'one_more' => 'one more value'], $this->sut->getValueOptions());
 
         //check that the values are only fetched once
         $this->sut->getValueOptions();
@@ -115,11 +115,11 @@ final class DynamicSelectTest extends TestCase
         $this->sut->setEmptyOption('choose one');
         $this->sut->setContext('category');
 
-        $this->assertEquals(['key' => 'value'], $this->sut->getValueOptions());
+        $this->assertSame(['key' => 'value'], $this->sut->getValueOptions());
 
         // empty option does not get returned from getValueOptions,
         // it's appended in the view helper - @see Laminas\Form\View\Helper\FormSelect::render
-        $this->assertEquals('choose one', $this->sut->getEmptyOption());
+        $this->assertSame('choose one', $this->sut->getEmptyOption());
     }
 
     /**
@@ -132,7 +132,7 @@ final class DynamicSelectTest extends TestCase
         $this->sut->setAttribute('multiple', $multiple);
         $this->sut->setValue($value);
 
-        $this->assertEquals($expected, $this->sut->getValue());
+        $this->assertSame($expected, $this->sut->getValue());
     }
 
     /**
@@ -178,7 +178,7 @@ final class DynamicSelectTest extends TestCase
         $this->sut->setValueOptions($original);
         $this->sut->addValueOption($additional);
 
-        $this->assertEquals($this->sut->getValueOptions(), array_merge($original, $additional));
+        $this->assertSame($this->sut->getValueOptions(), array_merge($original, $additional));
     }
 
     public function testExtraOption(): void

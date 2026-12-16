@@ -25,7 +25,7 @@ final class IrhpPermitJurisdictionPermitNumberTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('formatProvider')]
     public function testFormat($data, $expected): void
     {
-        $this->assertEquals($expected, new IrhpPermitJurisdictionPermitNumber()->format($data));
+        $this->assertSame($expected, new IrhpPermitJurisdictionPermitNumber()->format($data));
     }
 
     /**

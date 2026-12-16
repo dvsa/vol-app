@@ -31,12 +31,9 @@ final class UpdateTaskTest extends AbstractCommandHandlerTestCase
 
     /** @var UpdateTask */
     protected $sut;
-    /** @var  m\MockInterface | Team */
-    private $mockTeam;
-    /** @var  m\MockInterface | Team */
-    private $mockTeam2;
-    /** @var  m\MockInterface | User */
-    private $mockUser;
+    private Team&m\MockInterface $mockTeam;
+    private Team&m\MockInterface $mockTeam2;
+    private User&m\MockInterface $mockUser;
 
     public function setUp(): void
     {
@@ -48,7 +45,7 @@ final class UpdateTaskTest extends AbstractCommandHandlerTestCase
         $this->mockTeam2 = m::mock(Team::class);
 
         $this->mockUser = m::mock(User::class);
-        $this->mockUser->shouldReceive('getTeam')->andReturn($this->mockTeam2);
+        $this->mockUser->shouldReceive('getTeam')->withNoArgs()->andReturn($this->mockTeam2);
 
         parent::setUp();
     }
@@ -99,8 +96,8 @@ final class UpdateTaskTest extends AbstractCommandHandlerTestCase
         $task = m::mock(\Dvsa\Olcs\Api\Entity\Task\Task::class)->makePartial();
 
         $this->repoMap['Task']
-            ->shouldReceive('fetchUsingId')->with($command, Query::HYDRATE_OBJECT, 1)->andReturn($task)
-            ->shouldReceive('save')->with($task);
+            ->expects('fetchUsingId')->with($command, Query::HYDRATE_OBJECT, 1)->andReturn($task)
+            ->shouldReceive('save')->with($task)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -110,11 +107,11 @@ final class UpdateTaskTest extends AbstractCommandHandlerTestCase
                 'Task updated'
             ]
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('foo bar', $task->getDescription());
+        $this->assertSame('foo bar', $task->getDescription());
         $this->assertSame('2015-01-01', $task->getActionDate()->format('Y-m-d'));
-        $this->assertEquals('Y', $task->getUrgent());
+        $this->assertSame('Y', $task->getUrgent());
         $this->assertSame($this->categoryReferences[self::CAT_ID], $task->getCategory());
         $this->assertSame($this->subCategoryReferences[self::SUB_CAT_ID], $task->getSubCategory());
         $this->assertSame($this->mockUser, $task->getAssignedToUser());
@@ -139,11 +136,11 @@ final class UpdateTaskTest extends AbstractCommandHandlerTestCase
         /** @var \Dvsa\Olcs\Api\Entity\Task\Task $task */
         $task = m::mock(\Dvsa\Olcs\Api\Entity\Task\Task::class)->makePartial();
 
-        $this->repoMap['Task']->shouldReceive('fetchUsingId')
+        $this->repoMap['Task']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($task)
             ->shouldReceive('save')
-            ->with($task);
+            ->with($task)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -154,11 +151,11 @@ final class UpdateTaskTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('foo bar', $task->getDescription());
+        $this->assertSame('foo bar', $task->getDescription());
         $this->assertSame('2015-01-01', $task->getActionDate()->format('Y-m-d'));
-        $this->assertEquals('Y', $task->getUrgent());
+        $this->assertSame('Y', $task->getUrgent());
         $this->assertSame($this->categoryReferences[self::CAT_ID], $task->getCategory());
         $this->assertSame($this->subCategoryReferences[self::SUB_CAT_ID], $task->getSubCategory());
         $this->assertNull($task->getAssignedToUser());
@@ -179,8 +176,8 @@ final class UpdateTaskTest extends AbstractCommandHandlerTestCase
         $task = m::mock(\Dvsa\Olcs\Api\Entity\Task\Task::class)->makePartial();
 
         $this->repoMap['Task']
-            ->shouldReceive('fetchUsingId')->with($command, Query::HYDRATE_OBJECT, 1)->andReturn($task)
-            ->shouldReceive('save')->with($task);
+            ->expects('fetchUsingId')->with($command, Query::HYDRATE_OBJECT, 1)->andReturn($task)
+            ->shouldReceive('save')->with($task)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -190,7 +187,7 @@ final class UpdateTaskTest extends AbstractCommandHandlerTestCase
                 'Task updated',
             ],
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame($this->mockUser, $task->getAssignedToUser());
         $this->assertSame($this->mockTeam2, $task->getAssignedToTeam());

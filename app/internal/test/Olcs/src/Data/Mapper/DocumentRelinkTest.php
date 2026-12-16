@@ -47,6 +47,6 @@ final class DocumentRelinkTest extends MockeryTestCase
             'general' => ['error3']
         ];
 
-        $this->assertEquals($expected, Sut::mapFromErrors($mockForm, $errors));
+        $this->assertSame($expected, Sut::mapFromErrors($mockForm, $errors));
     }
 }

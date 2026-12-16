@@ -14,6 +14,8 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use DateTime;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
 
 final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandlerTestCase
 {
@@ -33,10 +35,12 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
         $irhpPermitTypeId = IrhpPermitType::IRHP_PERMIT_TYPE_ID_MULTILATERAL;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock(IrhpPermitType::class);
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
@@ -51,9 +55,9 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
         $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindowsByType')
             ->once()
             ->andReturnUsing(
-                function ($irhpPermitTypeIdParam, $now) use ($irhpPermitTypeId, $openWindows) {
-                    $this->assertEquals($irhpPermitTypeId, $irhpPermitTypeIdParam);
-                    $this->assertEquals(
+                function (int $irhpPermitTypeIdParam, DateTime $now) use ($irhpPermitTypeId, $openWindows) {
+                    $this->assertSame($irhpPermitTypeId, $irhpPermitTypeIdParam);
+                    $this->assertSame(
                         date('Y-m-d'),
                         $now->format('Y-m-d')
                     );
@@ -68,7 +72,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
             ->twice()
             ->andReturnUsing(
                 function (
-                    $irhpPermitApplication
+                    IrhpPermitApplication $irhpPermitApplication
                 ) use (
                     $irhpApplication,
                     &$windowsWithCreatedIrhpPermitApplications
@@ -79,7 +83,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
             );
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $result = $this->sut->handleCommand($command);
@@ -87,7 +91,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
         $this->assertSame($openWindow1, $windowsWithCreatedIrhpPermitApplications[0]);
         $this->assertSame($openWindow2, $windowsWithCreatedIrhpPermitApplications[1]);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Created 2 irhp permit applications'],
             $result->getMessages()
         );
@@ -99,20 +103,22 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
         $irhpPermitTypeId = IrhpPermitType::IRHP_PERMIT_TYPE_ID_BILATERAL;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock(IrhpPermitType::class);
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['No default irhp permit applications need to be created'],
             $result->getMessages()
         );
@@ -125,16 +131,18 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
         $stockId = 22;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock(IrhpPermitType::class);
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
         $openWindow1 = m::mock(IrhpPermitWindow::class);
 
-        $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchLastOpenWindowByStockId')
+        $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchLastOpenWindowByStockId')->with(22)
             ->once()
             ->andReturn($openWindow1);
 
@@ -144,7 +152,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
             ->once()
             ->andReturnUsing(
                 function (
-                    $irhpPermitApplication
+                    IrhpPermitApplication $irhpPermitApplication
                 ) use (
                     $irhpApplication,
                     &$windowsWithCreatedIrhpPermitApplications
@@ -156,12 +164,12 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
 
         $command = m::mock(CommandInterface::class);
 
-        $command->shouldReceive('getId')
+        $command->shouldAllowMockingMethod('getId')->shouldReceive('getId')
             ->once()
             ->withNoArgs()
             ->andReturn($irhpApplicationId);
 
-        $command->shouldReceive('getIrhpPermitStock')
+        $command->shouldAllowMockingMethod('getIrhpPermitStock')->shouldReceive('getIrhpPermitStock')
             ->once()
             ->withNoArgs()
             ->andReturn($stockId);
@@ -170,7 +178,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
 
         $this->assertSame($openWindow1, $windowsWithCreatedIrhpPermitApplications[0]);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Created 1 irhp permit applications'],
             $result->getMessages()
         );
@@ -182,10 +190,12 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
         $irhpApplicationId = 5;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock(IrhpPermitType::class);
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
@@ -198,9 +208,9 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
         $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindowsByType')
             ->once()
             ->andReturnUsing(
-                function ($irhpPermitTypeIdParam, $now) use ($irhpPermitTypeId, $openWindows) {
-                    $this->assertEquals($irhpPermitTypeId, $irhpPermitTypeIdParam);
-                    $this->assertEquals(
+                function (int $irhpPermitTypeIdParam, DateTime $now) use ($irhpPermitTypeId, $openWindows) {
+                    $this->assertSame($irhpPermitTypeId, $irhpPermitTypeIdParam);
+                    $this->assertSame(
                         date('Y-m-d'),
                         $now->format('Y-m-d')
                     );
@@ -215,7 +225,7 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
             ->once()
             ->andReturnUsing(
                 function (
-                    $irhpPermitApplication
+                    IrhpPermitApplication $irhpPermitApplication
                 ) use (
                     $irhpApplication,
                     &$windowsWithCreatedIrhpPermitApplications
@@ -227,17 +237,14 @@ final class CreateDefaultIrhpPermitApplicationsTest extends AbstractCommandHandl
 
         $command = m::mock(CommandInterface::class);
 
-        $command->shouldReceive('getId')
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
-
-        $command->shouldReceive('getIrhpPermitStock')
-            ->andReturn(22);
 
         $result = $this->sut->handleCommand($command);
 
         $this->assertSame($openWindow1, $windowsWithCreatedIrhpPermitApplications[0]);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Created 1 irhp permit applications'],
             $result->getMessages()
         );

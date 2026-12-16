@@ -25,11 +25,11 @@ final class SeriousInfringementInputFactoryTest extends TestCase
         $mockValidator = m::mock(\Laminas\Validator\AbstractValidator::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('FilterManager')->andReturnSelf();
-        $mockSl->shouldReceive('get')->with('ValidatorManager')->andReturnSelf();
-        $mockSl->shouldReceive('get')->with(IsExecuted::class)->andReturn($mockFilter);
-        $mockSl->shouldReceive('get')->with(SiDatesFilter::class)->andReturn($mockFilter);
-        $mockSl->shouldReceive('get')->with(SiPenaltyImposedDate::class)->andReturn($mockValidator);
+        $mockSl->shouldReceive('get')->with('FilterManager')->twice()->andReturnSelf();
+        $mockSl->expects('get')->with('ValidatorManager')->andReturnSelf();
+        $mockSl->expects('get')->with(IsExecuted::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(SiDatesFilter::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(SiPenaltyImposedDate::class)->andReturn($mockValidator);
 
         $sut = new SeriousInfringementInputFactory();
 

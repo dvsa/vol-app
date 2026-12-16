@@ -17,6 +17,7 @@ use Dvsa\Olcs\Transfer\Command\Document\CreateLetter as Cmd;
 use Dvsa\Olcs\Api\Entity;
 use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\Doc\Document;
 
 /**
  * Create Letter Test
@@ -67,7 +68,7 @@ final class CreateLetterTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('followUpTaskForApplicationOrVariationFirstLetterProvider')]
@@ -129,7 +130,7 @@ final class CreateLetterTest extends AbstractCommandHandlerTestCase
                 'CreateTask'
             ]
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('followUpTaskForApplicationOrVariationFirstLetterExceptionProvider')]
@@ -222,7 +223,7 @@ final class CreateLetterTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('followUpTaskForApplicationOrVariationFirstLetterExceptionProvider')]
@@ -273,10 +274,12 @@ final class CreateLetterTest extends AbstractCommandHandlerTestCase
         /** @var Entity\Doc\DocTemplate $template */
         $template = m::mock(Entity\Doc\DocTemplate::class)->makePartial();
         $template->setDescription('Foo-:Bar_Cake Cheese');
-        $template->shouldReceive('getDocument->getIdentifier')
+        $document = m::mock(Document::class);
+        $template->expects('getDocument')->withNoArgs()->andReturn($document);
+        $document->expects('getIdentifier')->withNoArgs()
             ->andReturn('Foo-Bar_Cake Cheese.rtf');
 
-        $this->repoMap['DocTemplate']->shouldReceive('fetchById')
+        $this->repoMap['DocTemplate']->expects('fetchById')
             ->with(111)
             ->andReturn($template);
 
@@ -301,7 +304,7 @@ final class CreateLetterTest extends AbstractCommandHandlerTestCase
         $this->sut->handleCommand($command);
     }
 
-    protected function getGenerateAndStoreData(string $templateIdentifier, array $expectedQueryData): array
+    private function getGenerateAndStoreData(string $templateIdentifier, array $expectedQueryData): array
     {
         $generateAndStoreData = [
             'template' => $templateIdentifier,
@@ -317,33 +320,35 @@ final class CreateLetterTest extends AbstractCommandHandlerTestCase
         return $generateAndStoreData;
     }
 
-    protected function setupDocTemplateRepo(string $templateIdentifier): void
+    private function setupDocTemplateRepo(string $templateIdentifier): void
     {
         /** @var Entity\Doc\DocTemplate $template */
         $template = m::mock(Entity\Doc\DocTemplate::class)->makePartial();
         $template->setDescription('Foo-:Bar_Cake Cheese');
-        $template->shouldReceive('getDocument->getIdentifier')
+        $document = m::mock(Document::class);
+        $template->shouldReceive('getDocument')->withNoArgs()->atLeast()->once()->andReturn($document);
+        $document->shouldReceive('getIdentifier')->withNoArgs()
             ->andReturn($templateIdentifier);
 
-        $this->repoMap['DocTemplate']->shouldReceive('fetchById')
+        $this->repoMap['DocTemplate']->expects('fetchById')
             ->with(111)
             ->andReturn($template);
     }
 
-    protected function setupAuthService(): void
+    private function setupAuthService(): void
     {
         $mockUser = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(static::USER_ID)
             ->once()
             ->getMock();
         $mockIdentity = m::mock()
-            ->shouldReceive('getUser')
+            ->shouldReceive('getUser')->withNoArgs()
             ->andReturn($mockUser)
             ->once()
             ->getMock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()
             ->andReturn($mockIdentity)
             ->once();
     }

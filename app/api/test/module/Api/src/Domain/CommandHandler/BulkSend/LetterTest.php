@@ -18,10 +18,11 @@ use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\Doc\Document;
 
 final class LetterTest extends AbstractCommandHandlerTestCase
 {
-    private $mockFileUploader;
+    private ContentStoreFileUploader&m\MockInterface $mockFileUploader;
 
     public function setUp(): void
     {
@@ -36,7 +37,6 @@ final class LetterTest extends AbstractCommandHandlerTestCase
         $mockUser->setId(291);
 
         $mockAuthSrv = m::mock(AuthorizationService::class);
-        $mockAuthSrv->shouldReceive('getIdentity->getUser')->andReturn($mockUser);
         $this->mockedSmServices[AuthorizationService::class] = $mockAuthSrv;
 
         parent::setUp();
@@ -70,28 +70,30 @@ final class LetterTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($template);
 
-        $template->shouldReceive('getDocument->getIdentifier')
+        $document = m::mock(Document::class);
+        $template->shouldReceive('getDocument')->withNoArgs()->times(4)->andReturn($document);
+        $document->shouldReceive('getIdentifier')->withNoArgs()
             ->times(4)
             ->andReturn('SOME-DOC');
 
-        $template->shouldReceive('getDescription')->andReturn('SOME-DESC');
+        $template->shouldReceive('getDescription')->withNoArgs()->times(6)->andReturn('SOME-DESC');
 
         $processResult = new Result();
         $processResult->addMessage('Generating Doc');
 
         $command = m::mock(CommandInterface::class);
 
-        $command->shouldReceive('getDocumentIdentifier')
+        $command->shouldAllowMockingMethod('getDocumentIdentifier')->shouldReceive('getDocumentIdentifier')
             ->once()
             ->withNoArgs()
             ->andReturn($documentIdentifier);
 
-        $command->shouldReceive('getTemplateSlug')
+        $command->shouldAllowMockingMethod('getTemplateSlug')->shouldReceive('getTemplateSlug')
             ->once()
             ->withNoArgs()
             ->andReturn('template-slug');
 
-        $command->shouldReceive('getUser')
+        $command->shouldAllowMockingMethod('getUser')->shouldReceive('getUser')
             ->times(4)
             ->withNoArgs()
             ->andReturn(291);
@@ -156,6 +158,6 @@ final class LetterTest extends AbstractCommandHandlerTestCase
             'Processing completed successfully',
         ];
 
-        $this->assertEquals($expectedMessages, $result->getMessages());
+        $this->assertSame($expectedMessages, $result->getMessages());
     }
 }

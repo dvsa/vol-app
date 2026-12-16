@@ -113,9 +113,11 @@ final class TransferToTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($fromOrganisation)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with($toOrganisation)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);
@@ -183,13 +185,15 @@ final class TransferToTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($fromOrganisation)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with($toOrganisation)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['Licence']->shouldReceive('save')->with($licence1)->once();
-        $this->repoMap['Licence']->shouldReceive('save')->with($licence2)->once();
+        $this->repoMap['Licence']->shouldReceive('save')->with($licence1)->once()->andReturnNull();
+        $this->repoMap['Licence']->shouldReceive('save')->with($licence2)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -258,13 +262,15 @@ final class TransferToTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($fromOrganisation)->once()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with($toOrganisation)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['Note']->shouldReceive('save')->with($note1)->once();
-        $this->repoMap['Note']->shouldReceive('save')->with($note2)->once();
+        $this->repoMap['Note']->shouldReceive('save')->with($note1)->once()->andReturnNull();
+        $this->repoMap['Note']->shouldReceive('save')->with($note2)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -339,13 +345,15 @@ final class TransferToTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($fromOrganisation)->once()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with($toOrganisation)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['IrfoGvPermit']->shouldReceive('save')->with($irfoGvPermit1)->once();
-        $this->repoMap['IrfoGvPermit']->shouldReceive('save')->with($irfoGvPermit2)->once();
+        $this->repoMap['IrfoGvPermit']->shouldReceive('save')->with($irfoGvPermit1)->once()->andReturnNull();
+        $this->repoMap['IrfoGvPermit']->shouldReceive('save')->with($irfoGvPermit2)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -420,13 +428,15 @@ final class TransferToTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($fromOrganisation)->once()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with($toOrganisation)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['IrfoPsvAuth']->shouldReceive('save')->with($irfoPsvAuth1)->once();
-        $this->repoMap['IrfoPsvAuth']->shouldReceive('save')->with($irfoPsvAuth2)->once();
+        $this->repoMap['IrfoPsvAuth']->shouldReceive('save')->with($irfoPsvAuth1)->once()->andReturnNull();
+        $this->repoMap['IrfoPsvAuth']->shouldReceive('save')->with($irfoPsvAuth2)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -501,13 +511,15 @@ final class TransferToTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($fromOrganisation)->once()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with($toOrganisation)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['Task']->shouldReceive('save')->with($task1)->once();
-        $this->repoMap['Task']->shouldReceive('save')->with($task2)->once();
+        $this->repoMap['Task']->shouldReceive('save')->with($task1)->once()->andReturnNull();
+        $this->repoMap['Task']->shouldReceive('save')->with($task2)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -574,12 +586,14 @@ final class TransferToTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($fromOrganisation)->once()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with($toOrganisation)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['Disqualification']->shouldReceive('save')->with($disqualification)->once();
+        $this->repoMap['Disqualification']->shouldReceive('save')->with($disqualification)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -647,13 +661,15 @@ final class TransferToTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($fromOrganisation)->once()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with($toOrganisation)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['EbsrSubmission']->shouldReceive('save')->with($ebsrSubmission1)->once();
-        $this->repoMap['EbsrSubmission']->shouldReceive('save')->with($ebsrSubmission2)->once();
+        $this->repoMap['EbsrSubmission']->shouldReceive('save')->with($ebsrSubmission1)->once()->andReturnNull();
+        $this->repoMap['EbsrSubmission']->shouldReceive('save')->with($ebsrSubmission2)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -722,13 +738,15 @@ final class TransferToTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($fromOrganisation)->once()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with($toOrganisation)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['TxcInbox']->shouldReceive('save')->with($txcInbox1)->once();
-        $this->repoMap['TxcInbox']->shouldReceive('save')->with($txcInbox2)->once();
+        $this->repoMap['TxcInbox']->shouldReceive('save')->with($txcInbox1)->once()->andReturnNull();
+        $this->repoMap['TxcInbox']->shouldReceive('save')->with($txcInbox2)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -797,13 +815,15 @@ final class TransferToTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($fromOrganisation)->once()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with($toOrganisation)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['EventHistory']->shouldReceive('save')->with($eventHistory1)->once();
-        $this->repoMap['EventHistory']->shouldReceive('save')->with($eventHistory2)->once();
+        $this->repoMap['EventHistory']->shouldReceive('save')->with($eventHistory1)->once()->andReturnNull();
+        $this->repoMap['EventHistory']->shouldReceive('save')->with($eventHistory2)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -874,13 +894,15 @@ final class TransferToTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($fromOrganisation)->once()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with($toOrganisation)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['OrganisationUser']->shouldReceive('save')->with($organisationUser1)->once();
-        $this->repoMap['OrganisationUser']->shouldReceive('save')->with($organisationUser2)->once();
+        $this->repoMap['OrganisationUser']->shouldReceive('save')->with($organisationUser1)->once()->andReturnNull();
+        $this->repoMap['OrganisationUser']->shouldReceive('save')->with($organisationUser2)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -951,13 +973,17 @@ final class TransferToTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($fromOrganisation)->once()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with($toOrganisation)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['OrganisationPerson']->shouldReceive('save')->with($organisationPerson1)->once();
-        $this->repoMap['OrganisationPerson']->shouldReceive('save')->with($organisationPerson2)->once();
+        $this->repoMap['OrganisationPerson']->shouldReceive('save')->with($organisationPerson1)->once()
+            ->andReturnNull();
+        $this->repoMap['OrganisationPerson']->shouldReceive('save')->with($organisationPerson2)->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -1017,12 +1043,14 @@ final class TransferToTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($fromOrganisation)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with($toOrganisation)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['Licence']->shouldReceive('save')->with($licence1)->once();
+        $this->repoMap['Licence']->shouldReceive('save')->with($licence1)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

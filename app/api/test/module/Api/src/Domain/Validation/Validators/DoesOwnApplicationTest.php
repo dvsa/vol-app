@@ -39,11 +39,11 @@ final class DoesOwnApplicationTest extends AbstractValidatorsTestCase
         $entity = m::mock(Application::class);
 
         $repo = $this->mockRepo('Application');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
+        $repo->expects('fetchById')->with(111)->andReturn($entity);
 
         $this->setIsValid('isOwner', [$entity], $isOwner);
 
-        $this->assertEquals($expected, $this->sut->isValid(111));
+        $this->assertSame($expected, $this->sut->isValid(111));
     }
 
     public static function provider(): \Iterator

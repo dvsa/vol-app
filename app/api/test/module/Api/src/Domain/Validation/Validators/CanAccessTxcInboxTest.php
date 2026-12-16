@@ -32,9 +32,9 @@ final class CanAccessTxcInboxTest extends AbstractValidatorsTestCase
         $this->setIsValid('isOwner', [$entity], $canAccess);
 
         $repo = $this->mockRepo('Bus');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
+        $repo->expects('fetchById')->with(111)->andReturn($entity);
 
-        $this->assertEquals($canAccess, $this->sut->isValid(111));
+        $this->assertSame($canAccess, $this->sut->isValid(111));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
@@ -47,9 +47,9 @@ final class CanAccessTxcInboxTest extends AbstractValidatorsTestCase
         $this->setIsValid('isOwner', [$entity], $canAccess);
 
         $repo = $this->mockRepo('Bus');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
+        $repo->expects('fetchById')->with(111)->andReturn($entity);
 
-        $this->assertEquals($canAccess, $this->sut->isValid(111));
+        $this->assertSame($canAccess, $this->sut->isValid(111));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
@@ -63,9 +63,9 @@ final class CanAccessTxcInboxTest extends AbstractValidatorsTestCase
         $this->setIsValid('isOwner', [$entity], $canAccess);
 
         $repo = $this->mockRepo('Bus');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
+        $repo->expects('fetchById')->with(111)->andReturn($entity);
 
-        $this->assertEquals($canAccess, $this->sut->isValid(111));
+        $this->assertSame($canAccess, $this->sut->isValid(111));
     }
 
     public function testIsValidWithEmptyId(): void
@@ -76,18 +76,18 @@ final class CanAccessTxcInboxTest extends AbstractValidatorsTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testIsValidForLocalAuthority(mixed $canAccess): void
     {
-        $this->auth->shouldReceive('isGranted')->with(Permission::OPERATOR_USER, null)
+        $this->auth->expects('isGranted')->with(Permission::OPERATOR_USER, null)
             ->andReturnFalse();
-        $this->auth->shouldReceive('isGranted')->with(Permission::OPERATOR_ADMIN, null)
+        $this->auth->expects('isGranted')->with(Permission::OPERATOR_ADMIN, null)
             ->andReturnFalse();
-        $this->auth->shouldReceive('isGranted')->with(Permission::OPERATOR_TC, null)
+        $this->auth->expects('isGranted')->with(Permission::OPERATOR_TC, null)
             ->andReturnFalse();
-        $this->auth->shouldReceive('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)
+        $this->auth->expects('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)
             ->andReturn($canAccess);
         $this->auth->shouldReceive('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)
             ->andReturn($canAccess);
 
-        $this->assertEquals($canAccess, $this->sut->isValid(111));
+        $this->assertSame($canAccess, $this->sut->isValid(111));
     }
 
     public function testIsValidWithOtherUsers(): void

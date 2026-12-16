@@ -10,15 +10,16 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Assertion\Licence\UpdateLicenceType;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Check whether the current user can update the type of licence for the given licence
  */
 final class UpdateLicenceTypeTest extends MockeryTestCase
 {
-    protected $sut;
+    private UpdateLicenceType $sut;
 
-    protected $auth;
+    private AuthorizationService&m\MockInterface $auth;
 
     #[\Override]
     public function setUp(): void
@@ -32,10 +33,14 @@ final class UpdateLicenceTypeTest extends MockeryTestCase
     {
         $licence = m::mock(Licence::class);
 
-        $licence->shouldReceive('getGoodsOrPsv->getId')
+        $goodsOrPsv = m::mock(RefData::class);
+        $licence->shouldReceive('getGoodsOrPsv')->withNoArgs()->zeroOrMoreTimes()->andReturn($goodsOrPsv);
+        $goodsOrPsv->shouldReceive('getId')->withNoArgs()
             ->andReturn($licCat);
 
-        $licence->shouldReceive('getLicenceType->getId')
+        $licenceType = m::mock(RefData::class);
+        $licence->shouldReceive('getLicenceType')->withNoArgs()->zeroOrMoreTimes()->andReturn($licenceType);
+        $licenceType->shouldReceive('getId')->withNoArgs()
             ->andReturn($licTyp);
 
         $this->auth->shouldReceive('isGranted')
@@ -43,7 +48,7 @@ final class UpdateLicenceTypeTest extends MockeryTestCase
             ->with(Permission::INTERNAL_USER)
             ->andReturn($isInternal);
 
-        $this->assertEquals($expected, $this->sut->assert($this->auth, $licence));
+        $this->assertSame($expected, $this->sut->assert($this->auth, $licence));
     }
 
     public static function providerAssert(): \Iterator

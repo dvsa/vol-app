@@ -27,7 +27,7 @@ final class MeetingvenueTest extends \PHPUnit\Framework\TestCase
         $bookmark = new Sut();
         $bookmark->setData(['venue' => ['name' => 'VENUE']]);
 
-        $this->assertEquals('VENUE', $bookmark->render());
+        $this->assertSame('VENUE', $bookmark->render());
     }
 
     public function testRenderVenueOther(): void
@@ -35,6 +35,6 @@ final class MeetingvenueTest extends \PHPUnit\Framework\TestCase
         $bookmark = new Sut();
         $bookmark->setData(['venueOther' => 'OTHER_VENUE']);
 
-        $this->assertEquals('OTHER_VENUE', $bookmark->render());
+        $this->assertSame('OTHER_VENUE', $bookmark->render());
     }
 }

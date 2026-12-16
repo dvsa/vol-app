@@ -19,6 +19,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Repository\Application as ApplicationRepo;
 use Dvsa\Olcs\Transfer\Query\Variation\TypeOfLicence as Qry;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Type Of Licence Test
@@ -41,20 +42,24 @@ final class TypeOfLicenceTest extends QueryHandlerTestCase
     {
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('canBecomeSpecialRestricted')
+        $licence->shouldReceive('canBecomeSpecialRestricted')->withNoArgs()
             ->once()
             ->andReturn(true);
 
-        $licence->shouldReceive('getLicenceType->getId')
+        $licenceType = m::mock(RefData::class);
+        $licence->expects('getLicenceType')->withNoArgs()->andReturn($licenceType);
+        $licenceType->expects('getId')
             ->withNoArgs()
             ->andReturn('curLicType');
-        $licence->shouldReceive('getVehicleType->getId')
+        $vehicleType = m::mock(RefData::class);
+        $licence->expects('getVehicleType')->withNoArgs()->andReturn($vehicleType);
+        $vehicleType->expects('getId')
             ->withNoArgs()
             ->andReturn('curVehType');
 
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial()
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn(['foo' => 'bar'])
             ->getMock();
@@ -82,6 +87,6 @@ final class TypeOfLicenceTest extends QueryHandlerTestCase
         ];
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

@@ -34,10 +34,10 @@ final class VariationOverviewTest extends \PHPUnit\Framework\TestCase
             'targetCompletionDate' => '2014-01-01'
         ];
         $overview = new VariationOverview($data);
-        $this->assertEquals(1, $overview->applicationId);
-        $this->assertEquals('01 January 2014', $overview->createdOn);
-        $this->assertEquals('status', $overview->status);
-        $this->assertEquals('2014-01-01', $overview->receivedDate);
-        $this->assertEquals('2014-01-01', $overview->completionDate);
+        $this->assertSame(1, $overview->applicationId);
+        $this->assertSame('01 January 2014', $overview->createdOn);
+        $this->assertSame('status', $overview->status);
+        $this->assertSame('2014-01-01', $overview->receivedDate);
+        $this->assertSame('2014-01-01', $overview->completionDate);
     }
 }

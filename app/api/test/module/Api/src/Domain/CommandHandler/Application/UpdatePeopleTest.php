@@ -287,9 +287,9 @@ final class UpdatePeopleTest extends AbstractCommandHandlerTestCase
         $person->setOtherName('Jo SMYTH');
         $person->setCompaniesHouseOfficerId('aB1_cD2-e');
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($command)->andReturn($application);
-        $this->repoMap['Person']->shouldReceive('fetchById')->andReturn($person);
-        $this->repoMap['ApplicationOrganisationPerson']->shouldReceive('fetchForApplicationAndPerson')
+        $this->repoMap['Application']->expects('fetchUsingId')->with($command)->andReturn($application);
+        $this->repoMap['Person']->expects('fetchById')->with(79, 1, 122)->andReturn($person);
+        $this->repoMap['ApplicationOrganisationPerson']->expects('fetchForApplicationAndPerson')->with(52, 79)
             ->andThrow(\Dvsa\Olcs\Api\Domain\Exception\NotFoundException::class);
 
         $this->repoMap['Person']->shouldReceive('save')->once()->andReturnUsing(
@@ -304,7 +304,7 @@ final class UpdatePeopleTest extends AbstractCommandHandlerTestCase
                 $this->assertSame('1985-03-14', $person->getBirthDate(true)->format('Y-m-d'));
             }
         );
-        $this->repoMap['ApplicationOrganisationPerson']->shouldReceive('save')->once();
+        $this->repoMap['ApplicationOrganisationPerson']->shouldReceive('save')->once()->andReturnNull();
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion::class,
             ['section' => 'people', 'id' => 52],

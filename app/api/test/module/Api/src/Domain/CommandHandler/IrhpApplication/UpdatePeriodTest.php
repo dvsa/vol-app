@@ -27,20 +27,20 @@ final class UpdatePeriodTest extends AbstractCommandHandlerTestCase
 {
     public $command;
 
-    public $data = [
+    public array $data = [
         'id' => 100000,
         'irhpPermitStock' => 12
     ];
 
-    public $irhpApplicationEntity;
+    public IrhpApplication&m\MockInterface $irhpApplicationEntity;
 
-    public $irhpPermitWindowEntity;
+    public IrhpPermitWindow&m\MockInterface $irhpPermitWindowEntity;
 
-    public $countryEntity;
+    public Country&m\MockInterface $countryEntity;
 
-    public $irhpPermitStockEntity;
+    public IrhpPermitStockEntity&m\MockInterface $irhpPermitStockEntity;
 
-    public $irhpPermitApplicationEntity;
+    public IrhpPermitApplicationEntity&m\MockInterface $irhpPermitApplicationEntity;
 
     public function setUp(): void
     {
@@ -73,7 +73,7 @@ final class UpdatePeriodTest extends AbstractCommandHandlerTestCase
      */
     public function testHandleCommand(): void
     {
-        $this->irhpApplicationEntity->shouldReceive('getId')
+        $this->irhpApplicationEntity->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn($this->data['id']);
 
@@ -100,7 +100,7 @@ final class UpdatePeriodTest extends AbstractCommandHandlerTestCase
             ->with($this->data['irhpPermitStock'])
             ->andReturn($this->irhpPermitWindowEntity);
 
-        $this->irhpPermitWindowEntity->shouldReceive('getId')
+        $this->irhpPermitWindowEntity->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(5343);
 
@@ -180,17 +180,18 @@ final class UpdatePeriodTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn(3665);
 
-        $this->irhpPermitWindowEntity->shouldReceive('getId')
+        $this->irhpPermitWindowEntity->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(5343);
 
-        $this->irhpPermitWindowEntity->shouldReceive('getId')
+        $this->irhpPermitWindowEntity->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn(6643);
 
         $this->mockedSmServices['QaApplicationAnswersClearer']->shouldReceive('clear')
             ->with($this->irhpPermitApplicationEntity)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $cmdResult = new Result();
         $cmdResult->addId('irhpPermitApplication', 333);
@@ -268,7 +269,7 @@ final class UpdatePeriodTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn(3665);
 
-        $this->irhpPermitWindowEntity->shouldReceive('getId')
+        $this->irhpPermitWindowEntity->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn(5343);
 

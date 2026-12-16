@@ -46,8 +46,8 @@ final class UpdateSubmissionTest extends AbstractCommandHandlerTestCase
 
         $mockSubmissionGenerator = m::mock(SubmissionGenerator::class);
         $mockSubmissionGenerator
-            ->shouldReceive('generateSubmission')
-            ->andReturn(m::mock(SubmissionEntity::class)->shouldReceive('getId')->andReturn(111)->getMock());
+            ->expects('generateSubmission')
+            ->andReturn(m::mock(SubmissionEntity::class)->expects('getId')->withNoArgs()->andReturn(111)->getMock());
 
         $this->mockedSmServices = [
             'config' => $this->submissionConfig,
@@ -57,14 +57,7 @@ final class UpdateSubmissionTest extends AbstractCommandHandlerTestCase
         ];
 
         /** @var UserEntity $mockUser */
-        $mockUser = m::mock(UserEntity::class)
-            ->shouldReceive('getLoginId')
-            ->andReturn('bob')
-            ->getMock();
-
-        $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
-            ->andReturn($mockUser);
+        $mockUser = m::mock(UserEntity::class);
 
         parent::setUp();
     }
@@ -100,14 +93,15 @@ final class UpdateSubmissionTest extends AbstractCommandHandlerTestCase
         ];
 
         $mockSubmissionEntity = m::mock(SubmissionEntity::class);
-        $mockSubmissionEntity->shouldReceive('setSubmissionType')->once()->getMock();
+        $mockSubmissionEntity->shouldReceive('setSubmissionType')->once()->andReturnNull()->getMock();
         $this->repoMap['Submission']
             ->shouldReceive('fetchUsingId')
             ->once()
             ->andReturn($mockSubmissionEntity);
         $this->repoMap['Submission']
             ->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $command = Cmd::create($data);
         $result = $this->sut->handleCommand($command);
@@ -121,6 +115,6 @@ final class UpdateSubmissionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

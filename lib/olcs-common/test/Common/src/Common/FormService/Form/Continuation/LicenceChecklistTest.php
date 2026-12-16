@@ -16,6 +16,8 @@ use Common\Service\Helper\FormHelperService;
 use Common\RefData;
 use Common\FormService\FormServiceManager;
 use Laminas\Form\Form;
+use Laminas\Form\ElementInterface;
+use Laminas\InputFilter\InputInterface;
 
 /**
  * Licence checklist form service test
@@ -44,9 +46,9 @@ final class LicenceChecklistTest extends MockeryTestCase
 
     private function smsInputFilter()
     {
-        $input = m::mock()->shouldReceive('setRequired')->with(true)->once()->getMock();
-        return m::mock()->shouldReceive('get')->with('smsNumber')->andReturn(
-            m::mock()->shouldReceive('get')->with('smsNumber')->andReturn($input)->getMock()
+        $input = m::mock(InputInterface::class)->shouldReceive('setRequired')->with(true)->once()->andReturnNull()->getMock();
+        return m::mock()->expects('get')->with('smsNumber')->andReturn(
+            m::mock()->expects('get')->with('smsNumber')->andReturn($input)->getMock()
         )->getMock();
     }
 
@@ -153,7 +155,7 @@ final class LicenceChecklistTest extends MockeryTestCase
     {
         $form = $this->smsForm();
         $this->captureOn(false);
-        $this->formHelper->shouldReceive('remove')->with($form, 'smsNumber')->once();
+        $this->formHelper->shouldReceive('remove')->with($form, 'smsNumber')->once()->andReturnNull();
 
         $sut = m::mock(LicenceChecklist::class, [$this->formHelper, $this->urlHelper, $this->querySender])
             ->makePartial()
@@ -173,20 +175,21 @@ final class LicenceChecklistTest extends MockeryTestCase
     {
         $this->captureOn(true);
         $form = m::mock(LicenceChecklistForm::class)
-            ->shouldReceive('get')
+            ->shouldAllowMockingMethod('get')->shouldReceive('get')
             ->with('data')
             ->andReturn(
                 m::mock()
                     ->shouldReceive('get')
                     ->with('peopleCheckbox')
                     ->andReturn(
-                        m::mock()
-                            ->shouldReceive('getLabel')
+                        m::mock(ElementInterface::class)
+                            ->shouldReceive('getLabel')->withNoArgs()
                             ->andReturn('label.')
                             ->once()
                             ->shouldReceive('setLabel')
                             ->with('label.' . RefData::ORG_TYPE_REGISTERED_COMPANY)
                             ->once()
+                            ->andReturnNull()
                             ->shouldReceive('getOption')
                             ->with('not_checked_message')
                             ->andReturn('message.')
@@ -194,13 +197,14 @@ final class LicenceChecklistTest extends MockeryTestCase
                             ->shouldReceive('setOption')
                             ->with('not_checked_message', 'message.'  . RefData::ORG_TYPE_REGISTERED_COMPANY)
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('get')
+            ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
             ->with('licenceChecklistConfirmation')
             ->andReturn(
                 m::mock()
@@ -215,6 +219,7 @@ final class LicenceChecklistTest extends MockeryTestCase
                                     ->shouldReceive('setValue')
                                     ->with('url')
                                     ->once()
+                                    ->andReturnNull()
                                     ->getMock()
                             )
                             ->once()
@@ -232,6 +237,7 @@ final class LicenceChecklistTest extends MockeryTestCase
                                     ->shouldReceive('setLabel')
                                     ->with('continuations.checklist.confirmation.yes-button-declaration')
                                     ->once()
+                                    ->andReturnNull()
                                     ->getMock()
                             )
                             ->once()
@@ -241,12 +247,12 @@ final class LicenceChecklistTest extends MockeryTestCase
                     ->getMock()
             )
             ->twice()
-            ->shouldReceive('get')
-            ->with('smsNumber')
-            ->andReturn(m::mock()->shouldReceive('get')->with('smsNumber')->andReturn(
-                m::mock()->shouldReceive('setLabel')->with('contact-number-sms')->once()->getMock()
+            ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
+            ->with('smsNumber')->once()
+            ->andReturn(m::mock()->expects('get')->with('smsNumber')->andReturn(
+                m::mock()->shouldReceive('setLabel')->with('contact-number-sms')->once()->andReturnNull()->getMock()
             )->getMock())
-            ->shouldReceive('getInputFilter')
+            ->getMock()->shouldAllowMockingMethod('getInputFilter')->shouldReceive('getInputFilter')->withNoArgs()->once()
             ->andReturn($this->smsInputFilter())
             ->getMock();
 
@@ -302,7 +308,7 @@ final class LicenceChecklistTest extends MockeryTestCase
                 'users'
             ]
         ];
-        $this->assertEquals($form, $this->sut->getForm($data));
+        $this->assertSame($form, $this->sut->getForm($data));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpAlterOperatingCentresSection')]
@@ -323,12 +329,12 @@ final class LicenceChecklistTest extends MockeryTestCase
         $sut = m::mock(LicenceChecklist::class)->makePartial();
         $sut->alterOperatingCentresSection($form, $vehicleTypeId);
 
-        $this->assertEquals(
+        $this->assertSame(
             $updatedLabel,
             $operatingCentresCheckbox->getLabel()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $updatedNotCheckedMessage,
             $operatingCentresCheckbox->getOption('not_checked_message')
         );
@@ -385,6 +391,7 @@ final class LicenceChecklistTest extends MockeryTestCase
                                         'continuations.checklist.confirmation.yes-button-conditions-undertakings'
                                     )
                                     ->once()
+                                    ->andReturnNull()
                                     ->getMock()
                             )
                             ->once()

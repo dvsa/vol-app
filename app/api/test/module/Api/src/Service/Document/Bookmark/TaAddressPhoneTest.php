@@ -46,7 +46,7 @@ final class TaAddressPhoneTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             "TA Address 1\nLine 1\nLine 2\nLine 3\nLine 4\nLS2 4DD",
             $bookmark->render()
         );
@@ -82,7 +82,7 @@ final class TaAddressPhoneTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             "TA Address 1\nLine 1\nLine 2\nLine 3\nLine 4\nLS2 4DD",
             $bookmark->render()
         );
@@ -131,7 +131,7 @@ final class TaAddressPhoneTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $bookmark->render()
         );

@@ -20,6 +20,7 @@ use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Dvsa\Olcs\Api\Entity\Cases\ConditionUndertaking;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Doctrine\Common\Collections\Criteria;
 
 /**
  * Delete Condition/Undertakings Test
@@ -65,7 +66,7 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
         $oc = $this->mapReference(OperatingCentre::class, 1);
         $application = $this->mapReference(Application::class, 11);
 
-        $application->shouldReceive('isUnderConsideration')->andReturn(false);
+        $application->expects('isUnderConsideration')->withNoArgs()->andReturn(false);
 
         $data = [
             'operatingCentre' => $oc,
@@ -81,7 +82,7 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandApplication(): void
@@ -89,7 +90,7 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
         $oc = $this->mapReference(OperatingCentre::class, 1);
         $application = $this->mapReference(Application::class, 11);
 
-        $application->shouldReceive('isUnderConsideration')->andReturn(true);
+        $application->expects('isUnderConsideration')->withNoArgs()->andReturn(true);
 
         $data = [
             'operatingCentre' => $oc,
@@ -102,10 +103,12 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
             $this->mapReference(ConditionUndertaking::class, 102)->setApplication($application),
             m::mock(ConditionUndertaking::class)->makePartial()->setApplication(m::mock(Application::class)->makePartial()),
         ]);
-        $oc->shouldReceive('getConditionUndertakings->matching')
+        $conditionUndertakingsMock = m::mock(ArrayCollection::class);
+        $oc->expects('getConditionUndertakings')->withNoArgs()->andReturn($conditionUndertakingsMock);
+        $conditionUndertakingsMock->shouldReceive('matching')
             ->once()
             ->andReturnUsing(
-                function ($c) use (&$criteria, $conditionUndertakings) {
+                function (Criteria $c) use (&$criteria, $conditionUndertakings) {
                     $criteria = $c;
                     return $conditionUndertakings->matching($c);
                 }
@@ -115,18 +118,20 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
             ->shouldReceive('delete')
             ->with($this->mapReference(ConditionUndertaking::class, 101))
             ->once()
+            ->andReturnNull()
             ->shouldReceive('delete')
             ->with($this->mapReference(ConditionUndertaking::class, 102))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $command = Cmd::create($data);
 
         $result = $this->sut->handleCommand($command);
 
         $expr = $criteria->getWhereExpression();
-        $this->assertEquals('application', $expr->getField());
-        $this->assertEquals($application, $expr->getValue()->getValue());
-        $this->assertEquals('=', $expr->getOperator());
+        $this->assertSame('application', $expr->getField());
+        $this->assertSame($application, $expr->getValue()->getValue());
+        $this->assertSame('=', $expr->getOperator());
 
         $expected = [
             'id' => [],
@@ -135,15 +140,13 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandLicence(): void
     {
         $oc = $this->mapReference(OperatingCentre::class, 1);
         $licence = $this->mapReference(Licence::class, 22);
-
-        $licence->shouldReceive('isUnderConsideration')->andReturn(true);
 
         $data = [
             'operatingCentre' => $oc,
@@ -156,10 +159,12 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
             $this->mapReference(ConditionUndertaking::class, 102)->setLicence($licence),
             m::mock(ConditionUndertaking::class)->makePartial()->setLicence(m::mock(Licence::class)->makePartial()),
         ]);
-        $oc->shouldReceive('getConditionUndertakings->matching')
+        $conditionUndertakingsMock = m::mock(ArrayCollection::class);
+        $oc->expects('getConditionUndertakings')->withNoArgs()->andReturn($conditionUndertakingsMock);
+        $conditionUndertakingsMock->shouldReceive('matching')
             ->once()
             ->andReturnUsing(
-                function ($c) use (&$criteria, $conditionUndertakings) {
+                function (Criteria $c) use (&$criteria, $conditionUndertakings) {
                     $criteria = $c;
                     return $conditionUndertakings->matching($c);
                 }
@@ -169,18 +174,20 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
             ->shouldReceive('delete')
             ->with($this->mapReference(ConditionUndertaking::class, 101))
             ->once()
+            ->andReturnNull()
             ->shouldReceive('delete')
             ->with($this->mapReference(ConditionUndertaking::class, 102))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $command = Cmd::create($data);
 
         $result = $this->sut->handleCommand($command);
 
         $expr = $criteria->getWhereExpression();
-        $this->assertEquals('licence', $expr->getField());
-        $this->assertEquals($licence, $expr->getValue()->getValue());
-        $this->assertEquals('=', $expr->getOperator());
+        $this->assertSame('licence', $expr->getField());
+        $this->assertSame($licence, $expr->getValue()->getValue());
+        $this->assertSame('=', $expr->getOperator());
 
         $expected = [
             'id' => [],
@@ -189,6 +196,6 @@ final class DeleteConditionUndertakingsTest extends AbstractCommandHandlerTestCa
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Entity;
 use Dvsa\Olcs\Transfer\Query\InspectionRequest\OperatingCentres as Query;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Operating Centres Test
@@ -43,8 +44,8 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             ->andReturn('SERIALIZED')
             ->getMock();
 
-        $mockLicence = m::mock()
-            ->shouldReceive('getOcForInspectionRequest')
+        $mockLicence = m::mock(Licence::class)
+            ->shouldReceive('getOcForInspectionRequest')->withNoArgs()
             ->once()
             ->andReturn([$mockOperCentreEntity, $mockOperCentreEntity, $mockOperCentreEntity])
             ->getMock();
@@ -56,7 +57,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             ->andReturn($mockLicence)
             ->getMock();
 
-        $this->assertEquals([
+        $this->assertSame([
             'result' => ['SERIALIZED', 'SERIALIZED', 'SERIALIZED'],
             'count' => 3,
         ], $this->sut->handleQuery($query));
@@ -67,13 +68,13 @@ final class OperatingCentresTest extends QueryHandlerTestCase
         $query = Query::create(['type' => 'application', 'identifier' => self::ID]);
 
         $mockOperCentreEntity = m::mock(Entity\Application\ApplicationOperatingCentre::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with(['address'])
             ->times(2)
             ->andReturn('SERIALIZED')
             ->getMock();
 
         $mockLicence = m::mock()
-            ->shouldReceive('getOcForInspectionRequest')
+            ->shouldReceive('getOcForInspectionRequest')->withNoArgs()
             ->once()
             ->andReturn([$mockOperCentreEntity, $mockOperCentreEntity])
             ->getMock();
@@ -85,7 +86,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->assertEquals([
+        $this->assertSame([
             'result' => ['SERIALIZED', 'SERIALIZED'],
             'count' => 2,
         ], $this->sut->handleQuery($query));

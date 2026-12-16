@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Dvsa\OlcsTest\Api\Domain\CommandHandler\MyAccount;
 
 use Dvsa\Olcs\Api\Rbac\JWTIdentityProvider;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Transfer\Service\CacheEncryption;
 use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use Mockery as m;
@@ -51,7 +52,7 @@ final class UpdateMyAccountTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices = [
             CacheEncryption::class => m::mock(CacheEncryption::class),
             AuthorizationService::class => m::mock(AuthorizationService::class),
-            ValidatableAdapterInterface::class => m::mock(ValidatableAdapterInterface::class),
+            ValidatableAdapterInterface::class => m::mock(IdentityProviderAdapterInterface::class),
             'config' => $mockConfig
         ];
 
@@ -133,7 +134,12 @@ final class UpdateMyAccountTest extends AbstractCommandHandlerTestCase
         $property = $reflectionClass->getProperty('userType');
         $property->setValue($user, \Dvsa\Olcs\Api\Entity\User\User::USER_TYPE_LOCAL_AUTHORITY);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         $this->mockedSmServices[ValidatableAdapterInterface::class]->shouldReceive('changeAttribute')
@@ -178,10 +184,10 @@ final class UpdateMyAccountTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(ContactDetailsEntity::class, $savedUser->getContactDetails());
-        $this->assertEquals(
+        $this->assertSame(
             $data['contactDetails']['emailAddress'],
             $savedUser->getContactDetails()->getEmailAddress()
         );
@@ -198,7 +204,12 @@ final class UpdateMyAccountTest extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(UserEntity::class)->makePartial();
         $mockUser->setId($userId);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         $command = Cmd::create($data);
@@ -249,6 +260,7 @@ final class UpdateMyAccountTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($existingPhoneContact)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with(m::type(PhoneContactEntity::class))
             ->andReturnUsing(
@@ -269,19 +281,22 @@ final class UpdateMyAccountTest extends AbstractCommandHandlerTestCase
         $contactDetails->shouldReceive('setPerson')
             ->with(m::type(PersonEntity::class))
             ->times($isInternal)
+            ->andReturnNull()
             ->shouldReceive('setAddress')
             ->with(m::type(AddressEntity::class))
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setEmailAddress')
             ->with('test1@test.me')
             ->once()
-            ->shouldReceive('getPhoneContacts')
+            ->andReturnNull()
+            ->shouldReceive('getPhoneContacts')->withNoArgs()
             ->andReturn([$existingPhoneContact])
             ->once()
-            ->shouldReceive('getPerson')
+            ->shouldReceive('getPerson')->withNoArgs()
             ->andReturnNull()
             ->times($isInternal)
-            ->shouldReceive('getAddress')
+            ->shouldReceive('getAddress')->withNoArgs()
             ->andReturnNull()
             ->once()
             ->getMock();
@@ -338,7 +353,7 @@ final class UpdateMyAccountTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $contactDetails,
@@ -461,7 +476,12 @@ final class UpdateMyAccountTest extends AbstractCommandHandlerTestCase
         $property = $reflectionClass->getProperty('userType');
         $property->setValue($user, \Dvsa\Olcs\Api\Entity\User\User::USER_TYPE_LOCAL_AUTHORITY);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         $this->repoMap['User']->shouldReceive('fetchById')
@@ -506,10 +526,10 @@ final class UpdateMyAccountTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(ContactDetailsEntity::class, $savedUser->getContactDetails());
-        $this->assertEquals(
+        $this->assertSame(
             $data['contactDetails']['emailAddress'],
             $savedUser->getContactDetails()->getEmailAddress()
         );

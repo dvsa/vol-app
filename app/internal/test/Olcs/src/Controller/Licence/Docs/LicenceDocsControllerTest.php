@@ -18,6 +18,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Controller\Licence\Docs\LicenceDocsController;
 use Olcs\Service\Data\DocumentSubCategory;
+use Laminas\Navigation\Navigation;
 
 final class LicenceDocsControllerTest extends MockeryTestCase
 {
@@ -33,7 +34,7 @@ final class LicenceDocsControllerTest extends MockeryTestCase
         $complaintsHelper = m::mock(ComplaintsHelperService::class);
         $translationHelper = m::mock(TranslationHelperService::class);
         $docSubCategoryDataService = m::mock(DocumentSubCategory::class);
-        $navigation = m::mock('navigation');
+        $navigation = m::mock(Navigation::class);
         $flashMessengerHelper = m::mock(FlashMessengerHelperService::class);
 
         $this->sut = m::mock(LicenceDocsController::class, [
@@ -56,7 +57,7 @@ final class LicenceDocsControllerTest extends MockeryTestCase
     {
         $controller = $this->sut;
 
-        $controller->shouldReceive('getFromRoute')->with('licence')->andReturn(123);
+        $controller->expects('getFromRoute')->with('licence')->andReturn(123);
 
         $expectedFilters = [
             'sort' => 'issuedDate',
@@ -73,7 +74,7 @@ final class LicenceDocsControllerTest extends MockeryTestCase
 
         $controller->shouldReceive('getDocumentsTable')->with($expectedFilters)->once()->andReturn($table);
         $controller->shouldReceive('getViewWithLicence')->with(['table' => $table])->once()->andReturn($view);
-        $controller->shouldReceive('loadScripts')->with(['documents', 'table-actions'])->once();
+        $controller->shouldReceive('loadScripts')->with(['documents', 'table-actions'])->once()->andReturnNull();
         $controller->shouldReceive('renderView')->with($view)->once()->andReturn('RENDERED');
 
         self::assertSame('RENDERED', $controller->documentsAction());

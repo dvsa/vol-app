@@ -91,7 +91,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         $application->setLicenceType($this->refData[LicenceEntity::LICENCE_TYPE_STANDARD_NATIONAL]);
         $application->setVehicleType($this->refData[RefData::APP_VEHICLE_TYPE_HGV]);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application);
 
@@ -104,7 +104,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpHandleCommandWithChangeWhenNotAllowed')]
@@ -132,11 +132,11 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         $application->setLicenceType($this->refData[$applicationLicenceType]);
         $application->setVehicleType($this->refData[$applicationVehicleType]);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::CAN_UPDATE_LICENCE_LICENCE_TYPE, $licence)
             ->andReturn(false);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application);
 
@@ -179,11 +179,11 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setLicenceType($this->refData[LicenceEntity::LICENCE_TYPE_STANDARD_NATIONAL]);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::CAN_UPDATE_LICENCE_LICENCE_TYPE, $licence)
             ->andReturn(true);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application);
 
@@ -212,11 +212,11 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setLicenceType($this->refData[$applicationLicenceType]);
         $application->setVehicleType($this->refData[$applicationVehicleType]);
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::CAN_UPDATE_LICENCE_LICENCE_TYPE, $licence)
             ->andReturn(true);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application);
 
@@ -335,11 +335,11 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         $licence->setGoodsOrPsv($this->refData[$existingGoodsOrPsv]);
 
         $fee = m::mock(Fee::class)
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(222)
-            ->shouldReceive('isVariationFee')
+            ->shouldReceive('isVariationFee')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('isFullyOutstanding')
+            ->shouldReceive('isFullyOutstanding')->withNoArgs()->once()
             ->andReturn(true)
             ->getMock();
 
@@ -356,7 +356,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnFalse();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::CAN_UPDATE_LICENCE_LICENCE_TYPE, $licence)
             ->andReturn(true);
 
@@ -366,12 +366,13 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         $this->expectedSideEffect(UpdateApplicationCompletion::class, $sideEffectData, $result1);
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
             ->with($application)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result2 = new Result();
         $result2->addMessage('fee 222 cancelled');
@@ -399,7 +400,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $expectedLicenceType = $commandData['licenceType'];
 
@@ -474,11 +475,11 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         $licence->setGoodsOrPsv($this->refData[LicenceEntity::LICENCE_CATEGORY_GOODS_VEHICLE]);
 
         $fee = m::mock(Fee::class)
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(222)
-            ->shouldReceive('isVariationFee')
+            ->shouldReceive('isVariationFee')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('isFullyOutstanding')
+            ->shouldReceive('isFullyOutstanding')->withNoArgs()->once()
             ->andReturn(true)
             ->getMock();
 
@@ -494,7 +495,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnTrue();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::CAN_UPDATE_LICENCE_LICENCE_TYPE, $licence)
             ->andReturn(true);
 
@@ -511,12 +512,13 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         );
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
             ->with($application)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result2 = new Result();
         $result2->addMessage('fee 222 cancelled');
@@ -545,7 +547,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $this->refData[LicenceEntity::LICENCE_TYPE_STANDARD_INTERNATIONAL],
@@ -581,11 +583,11 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         $licence->setOperatingCentres($locs);
 
         $fee = m::mock(Fee::class)
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(222)
-            ->shouldReceive('isVariationFee')
+            ->shouldReceive('isVariationFee')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('isFullyOutstanding')
+            ->shouldReceive('isFullyOutstanding')->withNoArgs()->once()
             ->andReturn(true)
             ->getMock();
 
@@ -612,7 +614,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnFalse();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::CAN_UPDATE_LICENCE_LICENCE_TYPE, $licence)
             ->andReturn(true);
 
@@ -623,27 +625,31 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         );
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
             ->with($application)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['ApplicationOperatingCentre']
             ->shouldReceive('delete')
             ->with($aoc1)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('delete')
             ->with($aoc2)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
-            ->withArgs(function ($aoc) use ($application) {
-                $this->assertEquals(ApplicationOperatingCentreEntity::ACTION_DELETE, $aoc->getAction());
+            ->withArgs(function (ApplicationOperatingCentreEntity $aoc) use ($application) {
+                $this->assertSame(ApplicationOperatingCentreEntity::ACTION_DELETE, $aoc->getAction());
                 $this->assertSame($application, $aoc->getApplication());
                 return true;
             })
-            ->times(2);
+            ->times(2)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             UpdateApplicationCompletion::class,
@@ -681,7 +687,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $this->refData[LicenceEntity::LICENCE_TYPE_STANDARD_INTERNATIONAL],

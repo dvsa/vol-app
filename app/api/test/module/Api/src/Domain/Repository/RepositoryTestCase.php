@@ -30,7 +30,7 @@ use Doctrine\ORM\Query\Expr;
  *
  * @author Rob Caiger <rob@clocal.co.uk>
  */
-class RepositoryTestCase extends MockeryTestCase
+abstract class RepositoryTestCase extends MockeryTestCase
 {
     /**
      * @var m\MockInterface|RepositoryInterface
@@ -74,7 +74,9 @@ class RepositoryTestCase extends MockeryTestCase
 
     protected function mockCreateQueryBuilder(mixed $mock): void
     {
-        $this->em->shouldReceive('getRepository->createQueryBuilder')
+        $repository = m::mock(EntityRepository::class);
+        $this->em->shouldReceive('getRepository')->withAnyArgs()->zeroOrMoreTimes()->andReturn($repository);
+        $repository->shouldReceive('createQueryBuilder')
             ->andReturn($mock);
     }
 
@@ -208,7 +210,7 @@ class RepositoryTestCase extends MockeryTestCase
                 ->andReturn($queryResponse);
         }
 
-        $this->dbQueryService->shouldReceive('get')
+        $this->dbQueryService->expects('get')
             ->with($queryName)
             ->andReturn($query);
     }
@@ -275,7 +277,9 @@ class RepositoryTestCase extends MockeryTestCase
     {
         $instance = m::mock(EntityManager::class);
         $instance->shouldIgnoreMissing();
-        $instance->shouldReceive('getRepository->createQueryBuilder')->andReturnUsing(fn() => $serviceLocator->get(QueryBuilder::class))->byDefault();
+        $repository = m::mock(EntityRepository::class);
+        $instance->shouldReceive('getRepository')->andReturn($repository)->byDefault();
+        $repository->shouldReceive('createQueryBuilder')->andReturnUsing(fn() => $serviceLocator->get(QueryBuilder::class))->byDefault();
         return $instance;
     }
 

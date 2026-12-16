@@ -13,6 +13,8 @@ use Dvsa\Olcs\Api\Service\Helper\FormatAddress;
 use Dvsa\Olcs\Api\Service\Publication\Context\Application\ConditionUndertaking as ConditionUndertakingContext;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * Class ConditionUndertakingTest
@@ -34,21 +36,25 @@ final class ConditionUndertakingTest extends MockeryTestCase
 
         $addressEntityMock = m::mock(AddressEntity::class);
         $operatingCentre = m::mock(OperatingCentreEntity::class);
-        $operatingCentre->shouldReceive('getAddress')->andReturn($addressEntityMock);
+        $operatingCentre->expects('getAddress')->withNoArgs()->andReturn($addressEntityMock);
 
         $conditionUndertaking = m::mock(ConditionUndertakingEntity::class);
-        $conditionUndertaking->shouldReceive('getNotes')->andReturn($notes);
-        $conditionUndertaking->shouldReceive('getOperatingCentre')->andReturn($operatingCentre);
-        $conditionUndertaking->shouldReceive('getConditionType->getDescription')->andReturn($conditionTypeDescription);
-        $conditionUndertaking->shouldReceive('getAction')->andReturn($action);
+        $conditionUndertaking->expects('getNotes')->withNoArgs()->andReturn($notes);
+        $conditionUndertaking->expects('getOperatingCentre')->withNoArgs()->andReturn($operatingCentre);
+        $conditionType = m::mock(RefData::class);
+        $conditionUndertaking->expects('getConditionType')->withNoArgs()->andReturn($conditionType);
+        $conditionType->expects('getDescription')->withNoArgs()->andReturn($conditionTypeDescription);
+        $conditionUndertaking->expects('getAction')->withNoArgs()->andReturn($action);
 
         $conditionUndertakings = new ArrayCollection([$conditionUndertaking]);
 
         $mockAddressFormatter = m::mock(FormatAddress::class);
-        $mockAddressFormatter->shouldReceive('format')->andReturn($ocAddress);
+        $mockAddressFormatter->expects('format')->andReturn($ocAddress);
 
         $publication = m::mock(PublicationLink::class);
-        $publication->shouldReceive('getApplication->getConditionUndertakings')->andReturn($conditionUndertakings);
+        $application = m::mock(Application::class);
+        $publication->expects('getApplication')->withNoArgs()->andReturn($application);
+        $application->expects('getConditionUndertakings')->withNoArgs()->andReturn($conditionUndertakings);
 
         $sut = new ConditionUndertakingContext(m::mock(\Dvsa\Olcs\Api\Domain\QueryHandlerManager::class));
         $sut->setAddressFormatter($mockAddressFormatter);
@@ -78,15 +84,19 @@ Test the application condition undertakings filter')]
         $operatingCentre = null;
 
         $conditionUndertaking = m::mock(ConditionUndertakingEntity::class);
-        $conditionUndertaking->shouldReceive('getNotes')->andReturn($notes);
-        $conditionUndertaking->shouldReceive('getOperatingCentre')->andReturn($operatingCentre);
-        $conditionUndertaking->shouldReceive('getConditionType->getDescription')->andReturn($conditionTypeDescription);
-        $conditionUndertaking->shouldReceive('getAction')->andReturn($action);
+        $conditionUndertaking->shouldReceive('getNotes')->withNoArgs()->twice()->andReturn($notes);
+        $conditionUndertaking->expects('getOperatingCentre')->withNoArgs()->andReturn($operatingCentre);
+        $conditionType = m::mock(RefData::class);
+        $conditionUndertaking->expects('getConditionType')->withNoArgs()->andReturn($conditionType);
+        $conditionType->expects('getDescription')->withNoArgs()->andReturn($conditionTypeDescription);
+        $conditionUndertaking->expects('getAction')->withNoArgs()->andReturn($action);
 
         $conditionUndertakings = new ArrayCollection([$conditionUndertaking]);
 
         $publication = m::mock(PublicationLink::class);
-        $publication->shouldReceive('getApplication->getConditionUndertakings')->andReturn($conditionUndertakings);
+        $application = m::mock(Application::class);
+        $publication->expects('getApplication')->withNoArgs()->andReturn($application);
+        $application->expects('getConditionUndertakings')->withNoArgs()->andReturn($conditionUndertakings);
 
         $output = [
             'conditionUndertaking' => [

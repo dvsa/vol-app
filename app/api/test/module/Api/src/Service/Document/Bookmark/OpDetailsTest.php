@@ -90,6 +90,6 @@ final class OpDetailsTest extends \PHPUnit\Framework\TestCase
         $bookmark = new OpDetails();
         $bookmark->setData($results);
 
-        $this->assertEquals($expected, $bookmark->render());
+        $this->assertSame($expected, $bookmark->render());
     }
 }

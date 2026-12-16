@@ -57,6 +57,6 @@ final class LetterGenerationDocumentTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, LetterGenerationDocument::mapFromResult($data));
+        $this->assertSame($expected, LetterGenerationDocument::mapFromResult($data));
     }
 }

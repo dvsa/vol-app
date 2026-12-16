@@ -12,7 +12,7 @@ use Permits\Data\Mapper\PermitTypeTitle;
  */
 final class PermitTypeTitleTest extends TestCase
 {
-    private $pageTypeTitle;
+    private PermitTypeTitle $pageTypeTitle;
 
     #[\Override]
     public function setUp(): void
@@ -37,7 +37,7 @@ final class PermitTypeTitleTest extends TestCase
             ['prependTitle' => 'Annual Bilateral']
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedData,
             $this->pageTypeTitle->mapForDisplay($data)
         );

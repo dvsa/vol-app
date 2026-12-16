@@ -22,12 +22,9 @@ final class ApplicationFinancialHistoryTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    /**
-     * @var ApplicationFinancialHistory
-     */
-    protected $sut;
+    private ApplicationFinancialHistory $sut;
 
-    protected $fh;
+    private FormHelperService&m\MockInterface $fh;
 
     #[\Override]
     public function setUp(): void

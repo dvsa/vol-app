@@ -9,6 +9,7 @@ use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
 use Olcs\Service\Data\Licence;
 use Mockery as m;
 use Dvsa\Olcs\Transfer\Query\Licence\GetList as Qry;
+use Common\Service\Cqrs\Response;
 
 /**
  * Licence data service test
@@ -17,11 +18,9 @@ use Dvsa\Olcs\Transfer\Query\Licence\GetList as Qry;
  */
 final class LicenceTest extends AbstractDataServiceTestCase
 {
-    /** @var Licence */
-    private $sut;
+    private Licence $sut;
 
-    /** @var FlashMessengerHelperService */
-    protected $flashMessengerHelper;
+    private FlashMessengerHelperService&m\MockInterface $flashMessengerHelper;
 
     protected function setUp(): void
     {
@@ -53,20 +52,20 @@ final class LicenceTest extends AbstractDataServiceTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
-                    $this->assertEquals($params['sort'], $dto->getSort());
-                    $this->assertEquals($params['order'], $dto->getOrder());
+                function (Qry $dto) use ($params) {
+                    $this->assertSame($params['sort'], $dto->getSort());
+                    $this->assertSame($params['order'], $dto->getOrder());
                     $this->assertSame($params['excludeStatuses'], []);
                     $this->assertSame(1, $params['organisation']);
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->twice()
             ->getMock();
@@ -74,7 +73,7 @@ final class LicenceTest extends AbstractDataServiceTestCase
         $this->sut->setOrganisationId(1);
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchLicenceListData());
+        $this->assertSame($results['results'], $this->sut->fetchLicenceListData());
     }
 
     /**
@@ -87,8 +86,8 @@ final class LicenceTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
@@ -97,9 +96,10 @@ final class LicenceTest extends AbstractDataServiceTestCase
 
         $this->flashMessengerHelper->shouldReceive('addErrorMessage')
             ->with('unknown-error')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $this->assertEquals([], $this->sut->fetchLicenceListData());
+        $this->assertSame([], $this->sut->fetchLicenceListData());
     }
 
     public function testFetchListOption(): void
@@ -109,18 +109,18 @@ final class LicenceTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn(['results' => [['licNo' => 'AB123', 'id' => 123]]])
             ->twice()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals([123 => 'AB123'], $this->sut->fetchListOptions('context'));
+        $this->assertSame([123 => 'AB123'], $this->sut->fetchListOptions('context'));
     }
 
     public function testFetchListOptionNoResults(): void
@@ -130,17 +130,17 @@ final class LicenceTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn(['results' => 'foo'])
             ->twice()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals([], $this->sut->fetchListOptions('context'));
+        $this->assertSame([], $this->sut->fetchListOptions('context'));
     }
 }

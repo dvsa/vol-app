@@ -47,13 +47,13 @@ final class SlaTargetDateTest extends QueryHandlerTestCase
             ->once()
             ->andReturn(
                 m::mock(BundleSerializableInterface::class)
-                    ->shouldReceive('serialize')
+                    ->expects('serialize')->with(['document'])
                     ->andReturn(['foo'])
                     ->getMock()
             );
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals(['foo'], $result->serialize());
+        $this->assertSame(['foo'], $result->serialize());
     }
 }

@@ -66,28 +66,30 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = UpdateCommand::create($data);
 
         $this->repoMap['ProhibitionDefect']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($id, \Doctrine\Orm\Query::HYDRATE_OBJECT, $version)
             ->andReturn(
                 m::mock(ProhibitionDefectEntity::class)
 
-                    ->shouldReceive('setProhibition')
+                    ->expects('setProhibition')
                     ->with(m::type(Entity\Prohibition\Prohibition::class))
+                    ->andReturnNull()
 
                     // Get ID
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()->once()
                     ->andReturn($id)
 
                     ->shouldReceive('setDefectType')
-                    ->with("My Defect Type String")
+                    ->with("My Defect Type String")->once()->andReturnNull()
 
                     ->shouldReceive('setNotes')
-                    ->with("My Defect Info String")
+                    ->with("My Defect Info String")->once()->andReturnNull()
 
                     ->getMock()
             )
             ->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -100,6 +102,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expectedResult, $result->toArray());
+        $this->assertSame($expectedResult, $result->toArray());
     }
 }

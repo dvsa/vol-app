@@ -59,15 +59,17 @@ final class RefuseIrfoGvPermitTest extends AbstractCommandHandlerTestCase
         $irfoGvPermit->shouldReceive('refuse')
             ->once()
             ->with($this->refData[IrfoGvPermitEntity::STATUS_REFUSED])
-            ->shouldReceive('getId')
+            ->andReturnNull()
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($id);
 
-        $this->repoMap['IrfoGvPermit']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrfoGvPermit']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($irfoGvPermit)
             ->shouldReceive('save')
             ->with(m::type(IrfoGvPermitEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(CancelFeesDto::class, ['id' => $id], new Result());
 

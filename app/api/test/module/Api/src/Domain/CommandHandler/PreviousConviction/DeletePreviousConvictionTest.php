@@ -44,9 +44,10 @@ final class DeletePreviousConvictionTest extends AbstractCommandHandlerTestCase
         $this->repoMap['PreviousConviction']
             ->shouldReceive('fetchById')
             ->times(3)
-            ->andReturn(m::mock(PreviousConvictionEntity::class))
+            ->andReturn(m::mock(PrevConvictionEntity::class))
             ->shouldReceive('delete')
-            ->times(3);
+            ->times(3)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -63,6 +64,6 @@ final class DeletePreviousConvictionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

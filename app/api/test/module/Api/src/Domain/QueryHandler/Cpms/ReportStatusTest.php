@@ -24,7 +24,7 @@ use Mockery as m;
  */
 final class ReportStatusTest extends QueryHandlerTestCase
 {
-    protected $mockCpmsService;
+    private CpmsHelper&m\MockInterface $mockCpmsService;
 
     public function setUp(): void
     {
@@ -78,7 +78,7 @@ final class ReportStatusTest extends QueryHandlerTestCase
             'extension' => 'csv',
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     public function testHandleQueryNotFound(): void

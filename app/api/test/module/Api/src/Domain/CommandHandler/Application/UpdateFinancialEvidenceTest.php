@@ -43,6 +43,7 @@ final class UpdateFinancialEvidenceTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setFinancialEvidenceUploaded')
             ->with(\Dvsa\Olcs\Api\Entity\Application\Application::FINANCIAL_EVIDENCE_UPLOADED)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
@@ -52,6 +53,7 @@ final class UpdateFinancialEvidenceTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $updateData = ['id' => 1, 'section' => 'financialEvidence'];
@@ -70,10 +72,10 @@ final class UpdateFinancialEvidenceTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
-    protected function getCommand(): mixed
+    private function getCommand(): mixed
     {
         $data = [
             'id' => 1,
@@ -84,7 +86,7 @@ final class UpdateFinancialEvidenceTest extends AbstractCommandHandlerTestCase
         return Cmd::create($data);
     }
 
-    protected function getApplication(): m\MockInterface
+    private function getApplication(): m\MockInterface
     {
         return m::mock(ApplicationEntity::class)->makePartial();
     }

@@ -13,7 +13,7 @@ use Dvsa\Olcs\Transfer\Router\CommandConfig;
  */
 final class CommandConfigTest extends \PHPUnit\Framework\TestCase
 {
-    public function testGetDeleteConfig()
+    public function testGetDeleteConfig(): void
     {
         $config = CommandConfig::getDeleteConfig('Foo\Bar');
 
@@ -27,10 +27,10 @@ final class CommandConfigTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, $config);
+        $this->assertSame($expected, $config);
     }
 
-    public function testGetPutConfig()
+    public function testGetPutConfig(): void
     {
         $config = CommandConfig::getPutConfig('Foo\Bar');
 
@@ -44,10 +44,10 @@ final class CommandConfigTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, $config);
+        $this->assertSame($expected, $config);
     }
 
-    public function testGetPostConfig()
+    public function testGetPostConfig(): void
     {
         $config = CommandConfig::getPostConfig('Foo\Bar');
 
@@ -61,6 +61,6 @@ final class CommandConfigTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, $config);
+        $this->assertSame($expected, $config);
     }
 }

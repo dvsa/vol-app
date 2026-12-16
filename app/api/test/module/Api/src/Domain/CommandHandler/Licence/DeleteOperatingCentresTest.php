@@ -75,13 +75,14 @@ final class DeleteOperatingCentresTest extends AbstractCommandHandlerTestCase
         $application->setOperatingCentres($locs);
         $this->expectedLicenceCacheClear($application);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(111)
             ->andReturn($application);
 
         $this->repoMap['LicenceOperatingCentre']->shouldReceive('delete')
             ->once()
-            ->with($loc1);
+            ->with($loc1)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\OperatingCentre\DeleteConditionUndertakings::class,
@@ -109,7 +110,7 @@ final class DeleteOperatingCentresTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandCannotDelete(): void
@@ -134,7 +135,7 @@ final class DeleteOperatingCentresTest extends AbstractCommandHandlerTestCase
         $application = m::mock(Licence::class)->makePartial();
         $application->setOperatingCentres($locs);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(111)
             ->andReturn($application);
 

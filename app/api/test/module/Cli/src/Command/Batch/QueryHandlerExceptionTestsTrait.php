@@ -18,7 +18,7 @@ trait QueryHandlerExceptionTestsTrait
             ->willThrowException(new \Exception('Generic exception'));
 
         $this->executeCommand();
-        $this->assertEquals(Command::FAILURE, $this->commandTester->getStatusCode());
+        $this->assertSame(Command::FAILURE, $this->commandTester->getStatusCode());
     }
 
     /**
@@ -30,7 +30,7 @@ trait QueryHandlerExceptionTestsTrait
             ->willThrowException(new NotFoundException('Not found exception'));
 
         $this->executeCommand();
-        $this->assertEquals(Command::FAILURE, $this->commandTester->getStatusCode());
+        $this->assertSame(Command::FAILURE, $this->commandTester->getStatusCode());
     }
 
     public function testExecuteHandlesThrowable(): void
@@ -38,6 +38,6 @@ trait QueryHandlerExceptionTestsTrait
         $this->mockQueryHandlerManager->method('handleQuery')
             ->will($this->throwException(new \Error('Test throwable')));
         $this->executeCommand();
-        $this->assertEquals(Command::FAILURE, $this->commandTester->getStatusCode());
+        $this->assertSame(Command::FAILURE, $this->commandTester->getStatusCode());
     }
 }

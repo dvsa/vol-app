@@ -30,11 +30,11 @@ use Olcs\Logging\Log\Logger;
  */
 final class QueueProcessorTest extends MockeryTestCase
 {
-    protected $sut;
+    private QueueProcessor $sut;
 
-    private $mockQueryHandlerManager;
+    private QueryHandlerManager&m\MockInterface $mockQueryHandlerManager;
 
-    private $mockMsm;
+    private MessageConsumerManager&m\MockInterface $mockMsm;
 
     #[\Override]
     public function setUp(): void
@@ -89,7 +89,7 @@ final class QueueProcessorTest extends MockeryTestCase
             ->andReturn('foo');
 
         // Assertions
-        $this->assertEquals('foo', $this->sut->processNextItem($includeTypes, $excludeTypes));
+        $this->assertSame('foo', $this->sut->processNextItem($includeTypes, $excludeTypes));
     }
 
     public function testProcessMessageHandlesException(): void
@@ -122,7 +122,7 @@ final class QueueProcessorTest extends MockeryTestCase
             ->andReturn('error message');
 
         // Assertions
-        $this->assertEquals('error message', $this->sut->processNextItem($includeTypes, $excludeTypes));
+        $this->assertSame('error message', $this->sut->processNextItem($includeTypes, $excludeTypes));
     }
 
     public function testProcessMessageHandlesOrmException(): void
@@ -198,7 +198,7 @@ final class QueueProcessorTest extends MockeryTestCase
             ->shouldReceive('handleQuery')
             ->with(
                 m::on(
-                    function ($cmd) use ($expectedDtoData, $class) {
+                    function (NextQueueItemQry $cmd) use ($expectedDtoData, $class) {
                         $matched = (
                             is_a($cmd, $class)
                             &&

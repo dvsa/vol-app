@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Service\Permits\Bilateral\Metadata\CountryGenerator;
 use Dvsa\Olcs\Api\Service\Permits\Bilateral\Metadata\PeriodArrayGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 /**
  * CountryGeneratorTest
@@ -20,21 +21,21 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class CountryGeneratorTest extends MockeryTestCase
 {
-    private $countryId;
+    private int $countryId;
 
-    private $countryName;
+    private string $countryName;
 
-    private $hasCountryId;
+    private string $hasCountryId;
 
-    private $periodArray;
+    private array $periodArray;
 
-    private $country;
+    private Country&m\MockInterface $country;
 
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
-    private $periodArrayGenerator;
+    private PeriodArrayGenerator&m\MockInterface $periodArrayGenerator;
 
-    private $countryGenerator;
+    private CountryGenerator $countryGenerator;
 
     #[\Override]
     public function setUp(): void
@@ -51,15 +52,15 @@ final class CountryGeneratorTest extends MockeryTestCase
         ];
 
         $this->country = m::mock(Country::class);
-        $this->country->shouldReceive('getId')
+        $this->country->expects('getId')
             ->withNoArgs()
             ->andReturn($this->countryId);
-        $this->country->shouldReceive('getCountryDesc')
+        $this->country->expects('getCountryDesc')
             ->withNoArgs()
             ->andReturn($this->countryName);
 
         $this->irhpApplication = m::mock(IrhpApplication::class);
-        $this->irhpApplication->shouldReceive('hasCountryId')
+        $this->irhpApplication->expects('hasCountryId')
             ->with($this->countryId)
             ->andReturn($this->hasCountryId);
 
@@ -74,19 +75,23 @@ final class CountryGeneratorTest extends MockeryTestCase
         $selectedPeriodId = 42;
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getId')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getId')
             ->withNoArgs()
             ->andReturn($selectedPeriodId);
 
-        $this->irhpApplication->shouldReceive('getIrhpPermitApplicationByStockCountryId')
+        $this->irhpApplication->expects('getIrhpPermitApplicationByStockCountryId')
             ->with($this->countryId)
             ->andReturn($irhpPermitApplication);
 
-        $this->periodArrayGenerator->shouldReceive('generate')
+        $this->periodArrayGenerator->expects('generate')
             ->with($behaviour, $this->country, $irhpPermitApplication)
             ->andReturn($this->periodArray);
 
-        $this->country->shouldReceive('isMorocco')
+        $this->country->expects('isMorocco')
             ->withNoArgs()
             ->andReturn($isMorocco);
 
@@ -100,7 +105,7 @@ final class CountryGeneratorTest extends MockeryTestCase
             'periods' => $this->periodArray
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->countryGenerator->generate($this->country, $this->irhpApplication)
         );
@@ -109,15 +114,15 @@ final class CountryGeneratorTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpGenerate')]
     public function testGenerateNoPeriodSelected(mixed $isMorocco, mixed $behaviour, mixed $periodLabel): void
     {
-        $this->irhpApplication->shouldReceive('getIrhpPermitApplicationByStockCountryId')
+        $this->irhpApplication->expects('getIrhpPermitApplicationByStockCountryId')
             ->with($this->countryId)
             ->andReturnNull();
 
-        $this->periodArrayGenerator->shouldReceive('generate')
+        $this->periodArrayGenerator->expects('generate')
             ->with($behaviour, $this->country, null)
             ->andReturn($this->periodArray);
 
-        $this->country->shouldReceive('isMorocco')
+        $this->country->expects('isMorocco')
             ->withNoArgs()
             ->andReturn($isMorocco);
 
@@ -131,7 +136,7 @@ final class CountryGeneratorTest extends MockeryTestCase
             'periods' => $this->periodArray
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->countryGenerator->generate($this->country, $this->irhpApplication)
         );

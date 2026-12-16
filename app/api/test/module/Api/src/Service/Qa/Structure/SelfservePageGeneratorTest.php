@@ -20,6 +20,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\SelfservePageFactory;
 use Dvsa\Olcs\Api\Service\Qa\Structure\SelfservePageGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * SelfservePageGeneratorTest
@@ -48,41 +49,43 @@ final class SelfservePageGeneratorTest extends MockeryTestCase
         $questionText = m::mock(QuestionText::class);
 
         $questionTextEntity = m::mock(QuestionTextEntity::class);
-        $questionTextEntity->shouldReceive('getTranslationKeyFromQuestionKey')
+        $questionTextEntity->expects('getTranslationKeyFromQuestionKey')
             ->withNoArgs()
             ->andReturn($questionKey);
 
         $questionEntity = m::mock(QuestionEntity::class);
-        $questionEntity->shouldReceive('getActiveQuestionText')
+        $questionEntity->expects('getActiveQuestionText')
             ->withNoArgs()
             ->andReturn($questionTextEntity);
-        $questionEntity->shouldReceive('getSubmitOptions->getId')
+        $submitOptions = m::mock(RefData::class);
+        $questionEntity->expects('getSubmitOptions')->withNoArgs()->andReturn($submitOptions);
+        $submitOptions->expects('getId')
             ->withNoArgs()
             ->andReturn($submitOptionsName);
 
         $applicationStepEntity = m::mock(ApplicationStepEntity::class);
-        $applicationStepEntity->shouldReceive('getQuestion')
+        $applicationStepEntity->expects('getQuestion')
             ->withNoArgs()
             ->andReturn($questionEntity);
-        $applicationStepEntity->shouldReceive('getNextStepSlug')
+        $applicationStepEntity->expects('getNextStepSlug')
             ->withNoArgs()
             ->andReturn($nextStepSlug);
 
         $qaEntity = m::mock(QaEntityInterface::class);
-        $qaEntity->shouldReceive('getAdditionalQaViewData')
+        $qaEntity->expects('getAdditionalQaViewData')
             ->with($applicationStepEntity)
             ->andReturn($additionalQaViewData);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getApplicationStepEntity')
+        $qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStepEntity);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($qaEntity);
 
         $selfservePageFactory = m::mock(SelfservePageFactory::class);
-        $selfservePageFactory->shouldReceive('create')
+        $selfservePageFactory->expects('create')
             ->with(
                 $questionKey,
                 $additionalQaViewData,
@@ -94,17 +97,17 @@ final class SelfservePageGeneratorTest extends MockeryTestCase
             ->andReturn($selfservePage);
 
         $applicationStepGenerator = m::mock(ApplicationStepGenerator::class);
-        $applicationStepGenerator->shouldReceive('generate')
+        $applicationStepGenerator->expects('generate')
             ->with($qaContext, ElementContainer::SELFSERVE_PAGE)
             ->andReturn($applicationStep);
 
         $formControlStrategy = m::mock(FormControlStrategyInterface::class);
-        $formControlStrategy->shouldReceive('getQuestionText')
+        $formControlStrategy->expects('getQuestionText')
             ->with($qaContext)
             ->andReturn($questionText);
 
         $formControlServiceManager = m::mock(FormControlServiceManager::class);
-        $formControlServiceManager->shouldReceive('getByApplicationStep')
+        $formControlServiceManager->expects('getByApplicationStep')
             ->with($applicationStepEntity)
             ->andReturn($formControlStrategy);
 

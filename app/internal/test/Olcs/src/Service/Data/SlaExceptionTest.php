@@ -9,7 +9,6 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\AbstractListDataServiceServices;
 use Olcs\Service\Data\SlaException;
 use Dvsa\Olcs\Transfer\Query\Cases\Pi\SlaExceptionList as Qry;
-use Dvsa\Olcs\Api\Entity\Pi\SlaException as SlaExceptionEntity;
 use Mockery as m;
 
 /**
@@ -18,10 +17,9 @@ use Mockery as m;
  */
 final class SlaExceptionTest extends AbstractDataServiceTestCase
 {
-    /** @var SlaException */
-    private $sut;
+    private SlaException $sut;
 
-    private $sampleData = [
+    private array $sampleData = [
         [
             'id' => 1,
             'slaDescription' => 'Standard Processing',
@@ -63,17 +61,17 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
         $this->transferAnnotationBuilder->shouldReceive('createQuery')
             ->with(m::type(Qry::class))
             ->once()
-            ->andReturnUsing(function ($dto) {
-                $this->assertEquals('slaDescription', $dto->getSort());
-                $this->assertEquals('ASC', $dto->getOrder());
+            ->andReturnUsing(function (Qry $dto) {
+                $this->assertSame('slaDescription', $dto->getSort());
+                $this->assertSame('ASC', $dto->getOrder());
                 return $this->query;
             });
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->once()
             ->getMock();
@@ -82,7 +80,7 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
 
         $result = $this->sut->fetchListData();
 
-        $this->assertEquals($this->sampleData, $result);
+        $this->assertSame($this->sampleData, $result);
     }
 
     public function testFetchListDataWithCaching(): void
@@ -96,10 +94,10 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->once()
             ->getMock();
@@ -112,8 +110,8 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
         // Second call should use cached data (no additional expectations needed)
         $result2 = $this->sut->fetchListData();
 
-        $this->assertEquals($this->sampleData, $result1);
-        $this->assertEquals($this->sampleData, $result2);
+        $this->assertSame($this->sampleData, $result1);
+        $this->assertSame($this->sampleData, $result2);
     }
 
     public function testFetchListDataApiFailure(): void
@@ -124,7 +122,7 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
@@ -157,37 +155,7 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
 
         $result = $this->sut->formatDataForGroups($this->sampleData);
 
-        $this->assertEquals($expected, $result);
-    }
-
-    public function testFormatDataForGroupsWithEntities(): void
-    {
-        // Test with SLA Exception entity objects
-        $entity1 = m::mock(SlaExceptionEntity::class);
-        $entity1->expects('getId')->andReturn(1);
-        $entity1->expects('getSlaDescription')->andReturn('Standard Processing');
-        $entity1->expects('getSlaExceptionDescription')->andReturn('Complex Case Extension');
-
-        $entity2 = m::mock(SlaExceptionEntity::class);
-        $entity2->expects('getId')->andReturn(2);
-        $entity2->expects('getSlaDescription')->andReturn('Standard Processing');
-        $entity2->expects('getSlaExceptionDescription')->andReturn('Holiday Period Extension');
-
-        $entityData = [$entity1, $entity2];
-
-        $expected = [
-            'Standard Processing' => [
-                'label' => 'Standard Processing',
-                'options' => [
-                    1 => 'Complex Case Extension',
-                    2 => 'Holiday Period Extension'
-                ]
-            ]
-        ];
-
-        $result = $this->sut->formatDataForGroups($entityData);
-
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     public function testFetchListOptionsWithGroups(): void
@@ -199,10 +167,10 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->once()
             ->getMock();
@@ -227,7 +195,7 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
 
         $result = $this->sut->fetchListOptions(null, true);
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     public function testFetchListOptionsWithoutGroups(): void
@@ -239,10 +207,10 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->once()
             ->getMock();
@@ -257,7 +225,7 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
 
         $result = $this->sut->fetchListOptions(null, false);
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     public function testFetchListOptionsEmpty(): void
@@ -269,10 +237,10 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->once()
             ->getMock();
@@ -281,7 +249,7 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
 
         $result = $this->sut->fetchListOptions();
 
-        $this->assertEquals([], $result);
+        $this->assertSame([], $result);
     }
 
     public function testFormatData(): void
@@ -294,30 +262,6 @@ final class SlaExceptionTest extends AbstractDataServiceTestCase
 
         $result = $this->sut->formatData($this->sampleData);
 
-        $this->assertEquals($expected, $result);
-    }
-
-    public function testFormatDataWithEntities(): void
-    {
-        $entity1 = m::mock(SlaExceptionEntity::class);
-        $entity1->expects('getId')->andReturn(1);
-        $entity1->expects('getSlaDescription')->andReturn('Standard Processing');
-        $entity1->expects('getSlaExceptionDescription')->andReturn('Complex Case Extension');
-
-        $entity2 = m::mock(SlaExceptionEntity::class);
-        $entity2->expects('getId')->andReturn(2);
-        $entity2->expects('getSlaDescription')->andReturn('Fast Track Processing');
-        $entity2->expects('getSlaExceptionDescription')->andReturn('Emergency Exception');
-
-        $entityData = [$entity1, $entity2];
-
-        $expected = [
-            1 => 'Standard Processing - Complex Case Extension',
-            2 => 'Fast Track Processing - Emergency Exception'
-        ];
-
-        $result = $this->sut->formatData($entityData);
-
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

@@ -40,7 +40,7 @@ final class CorrespondenceTest extends QueryHandlerTestCase
             ->getMock();
 
         $this->repoMap['Correspondence']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockEntity);
 
@@ -48,6 +48,6 @@ final class CorrespondenceTest extends QueryHandlerTestCase
         $actual = $this->sut->handleQuery($query);
 
         $this->assertInstanceOf(QueryHandler\Result::class, $actual);
-        $this->assertEquals($expect, $actual->serialize());
+        $this->assertSame($expect, $actual->serialize());
     }
 }

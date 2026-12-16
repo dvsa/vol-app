@@ -9,6 +9,7 @@ use Common\Service\Cqrs\Query\QuerySender;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
 use Laminas\Mvc\MvcEvent;
+use Laminas\Router\RouteMatch;
 
 /**
  * FeaturesEnabled Test
@@ -27,7 +28,9 @@ final class FeaturesEnabledTest extends MockeryTestCase
     protected function setUp(): void
     {
         $this->mvcEvent = m::mock(MvcEvent::class);
-        $this->mvcEvent->shouldReceive('getRouteMatch->getParam')->with('action')->andReturn($this->action);
+        $routeMatch = m::mock(RouteMatch::class);
+        $this->mvcEvent->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
+        $routeMatch->expects('getParam')->with('action')->andReturn($this->action);
         $this->querySender = m::mock(QuerySender::class);
     }
 
@@ -35,7 +38,7 @@ final class FeaturesEnabledTest extends MockeryTestCase
     {
         $this->querySender->shouldNotReceive('featuresEnabled');
         $sut = new FeaturesEnabled($this->querySender);
-        $this->assertEquals(false, $sut->__invoke([], $this->mvcEvent));
+        $this->assertSame(false, $sut->__invoke([], $this->mvcEvent));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestInvoke')]
@@ -43,7 +46,7 @@ final class FeaturesEnabledTest extends MockeryTestCase
     {
         $this->querySender->shouldReceive('featuresEnabled')->times($numChecks)->with($checkedToggles)->andReturn($expectedResult);
         $sut = new FeaturesEnabled($this->querySender);
-        $this->assertEquals($expectedResult, $sut->__invoke($config, $this->mvcEvent));
+        $this->assertSame($expectedResult, $sut->__invoke($config, $this->mvcEvent));
     }
 
     /**

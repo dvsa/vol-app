@@ -12,7 +12,7 @@ use Laminas\Mvc\Router\RouteMatch;
  * Class ControllerRouteMatchHelper
  * @author Ian Lindsay <ian@hemera-business-services.co.uk>
  */
-class ControllerRouteMatchHelper
+final class ControllerRouteMatchHelper
 {
     /**
      * @param array $params

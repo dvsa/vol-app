@@ -12,7 +12,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Task as TaskRepo;
 use Dvsa\Olcs\Api\Domain\Repository\User as UserRepo;
 use Dvsa\Olcs\Api\Entity\User\Permission as PermissionEntity;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
-use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Exception\DeleteUserException;
 use Dvsa\Olcs\Transfer\Command\User\DeleteUser as Cmd;
 use Dvsa\Olcs\Transfer\Result\Auth\DeleteUserResult;
@@ -27,14 +27,13 @@ use Mockery as m;
  */
 final class DeleteUserTest extends AbstractCommandHandlerTestCase
 {
-    /** @var UserEntity|m\Mock */
-    private $userEntity;
+    private UserEntity&m\MockInterface $userEntity;
 
-    private $adapter;
+    private IdentityProviderAdapterInterface&m\MockInterface $adapter;
 
     public function setUp(): void
     {
-        $this->adapter = m::mock(CognitoAdapter::class);
+        $this->adapter = m::mock(IdentityProviderAdapterInterface::class);
 
         $this->sut = new Sut($this->adapter);
         $this->mockRepo('User', UserRepo::class);
@@ -102,7 +101,7 @@ final class DeleteUserTest extends AbstractCommandHandlerTestCase
         $this->expectDeleteOrganisationUser();
         $this->expectedUserCacheClear(['DUMMY-USER-ID']);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['id' => ['user' => 'DUMMY-USER-ID'], 'messages' => ['User deleted successfully']],
             $this->sut->handleCommand(Cmd::create(['id' => 'DUMMY-USER-ID']))->toArray()
         );
@@ -118,7 +117,7 @@ final class DeleteUserTest extends AbstractCommandHandlerTestCase
         $this->expectCognitoDelete();
         $this->expectedUserCacheClear(['DUMMY-USER-ID']);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['id' => ['user' => 'DUMMY-USER-ID'], 'messages' => ['User deleted successfully']],
             $this->sut->handleCommand(Cmd::create(['id' => 'DUMMY-USER-ID']))->toArray()
         );
@@ -126,7 +125,7 @@ final class DeleteUserTest extends AbstractCommandHandlerTestCase
 
     private function setPermissionGranted(mixed $granted): void
     {
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
             ->andReturn($granted);
     }
@@ -134,7 +133,7 @@ final class DeleteUserTest extends AbstractCommandHandlerTestCase
     private function setUserTasks(mixed $tasks): void
     {
         $this->repoMap['Task']
-            ->shouldReceive('fetchByUser')
+            ->expects('fetchByUser')
             ->with('DUMMY-USER-ID', true)
             ->andReturn($tasks);
     }
@@ -167,7 +166,8 @@ final class DeleteUserTest extends AbstractCommandHandlerTestCase
         $this->repoMap['User']
             ->shouldReceive('delete')
             ->with($this->userEntity)
-            ->once();
+            ->once()
+            ->andReturnNull();
     }
 
     private function expectDeleteOrganisationUser(): void
@@ -175,6 +175,7 @@ final class DeleteUserTest extends AbstractCommandHandlerTestCase
         $this->repoMap['OrganisationUser']
             ->shouldReceive('deleteByUserId')
             ->with('DUMMY-USER-ID')
-            ->once();
+            ->once()
+            ->andReturnNull();
     }
 }

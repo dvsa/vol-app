@@ -86,9 +86,9 @@ final class DashboardTmActionLinkTest extends MockeryTestCase
             ->with('dashboard.tm-applications.table.aria.' . $expectTextKey, [323])
             ->andReturn('ARIA');
 
-        $this->viewHelperManager->shouldReceive('get')->with('translateReplace')->andReturn($mockTranslateReplace);
+        $this->viewHelperManager->expects('get')->with('translateReplace')->andReturn($mockTranslateReplace);
 
-        $this->urlHelper->shouldReceive('fromRoute')
+        $this->urlHelper->expects('fromRoute')
             ->with(
                 (
                     $isVariation
@@ -116,6 +116,6 @@ final class DashboardTmActionLinkTest extends MockeryTestCase
         ];
         $column = [];
 
-        $this->assertEquals('<a class="govuk-link" href="http://url.com" aria-label="ARIA">LINK TEXT</a>', $this->sut->format($data, $column));
+        $this->assertSame('<a class="govuk-link" href="http://url.com" aria-label="ARIA">LINK TEXT</a>', $this->sut->format($data, $column));
     }
 }

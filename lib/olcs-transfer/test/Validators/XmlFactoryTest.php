@@ -13,12 +13,12 @@ use Mockery as m;
 
 final class XmlFactoryTest extends TestCase
 {
-    public function testInvoke()
+    public function testInvoke(): void
     {
         $mockXmlSecurity = m::mock(XmlSecurityValidator::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with(XmlSecurityValidator::class)->andReturn($mockXmlSecurity);
+        $mockSl->expects('get')->with(XmlSecurityValidator::class)->andReturn($mockXmlSecurity);
 
         $sut = new XmlFactory();
         $service = $sut->__invoke($mockSl, XmlValidator::class);

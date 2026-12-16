@@ -28,27 +28,27 @@ final class LinkNewWindowTest extends MockeryTestCase
         $urlEscaped = 'http://url/escaped';
 
         $view = m::mock(RendererInterface::class);
-        $view->expects('translate')
+        $view->shouldAllowMockingMethod('translate')->expects('translate')
             ->with($linkText)
             ->andReturn($translatedLinkText);
 
-        $view->expects('escapeHtml')
+        $view->shouldAllowMockingMethod('escapeHtml')->expects('escapeHtml')
             ->with($translatedLinkText)
             ->andReturn($translatedLinkTextEscaped);
 
-        $view->expects('translate')
+        $view->shouldAllowMockingMethod('translate')->expects('translate')
             ->with(LinkNewWindow::NEW_TAB_MESSAGE)
             ->andReturn($translatedNewTabText);
 
-        $view->expects('escapeHtml')
+        $view->shouldAllowMockingMethod('escapeHtml')->expects('escapeHtml')
             ->with($translatedNewTabText)
             ->andReturn($translatedNewTabTextEscaped);
 
-        $view->expects('escapeHtmlAttr')
+        $view->shouldAllowMockingMethod('escapeHtmlAttr')->expects('escapeHtmlAttr')
             ->with($url)
             ->andReturn($urlEscaped);
 
-        $view->expects('escapeHtmlAttr')
+        $view->shouldAllowMockingMethod('escapeHtmlAttr')->expects('escapeHtmlAttr')
             ->with($linkClass)
             ->andReturn($linkClassEscaped);
 

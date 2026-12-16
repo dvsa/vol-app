@@ -23,6 +23,7 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Command\CommunityLic\GenerateBatch as Cmd;
 use Dvsa\Olcs\Api\Domain\Command\PrintScheduler\Enqueue as EnqueueFileCmd;
 use Olcs\Logging\Log\Logger;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * Create Other Licence Test
@@ -68,14 +69,14 @@ final class GenerateBatchTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockLicence = m::mock()
-            ->shouldReceive('isPsv')
+            ->shouldReceive('isPsv')->withNoArgs()
             ->andReturn($isPsv)
             ->twice()
-            ->shouldReceive('isLgv')
+            ->shouldReceive('isLgv')->withNoArgs()
             ->andReturn($isLgv)
-            ->shouldReceive('getNiFlag')
+            ->shouldReceive('getNiFlag')->withNoArgs()
             ->andReturn($niFlag)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn(1)
             ->getMock();
 
@@ -86,7 +87,7 @@ final class GenerateBatchTest extends AbstractCommandHandlerTestCase
             ->andReturn($ukLicenceDisabled);
 
         $this->repoMap['Licence']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($licenceId)
             ->andReturn($mockLicence);
 
@@ -160,21 +161,21 @@ final class GenerateBatchTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockLicence = m::mock()
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(1)
             ->getMock();
 
-        $mockApplication = m::mock()
-            ->shouldReceive('isPsv')
+        $mockApplication = m::mock(Application::class)
+            ->shouldReceive('isPsv')->withNoArgs()
             ->andReturn($isPsv)
             ->twice()
-            ->shouldReceive('isLgv')
+            ->shouldReceive('isLgv')->withNoArgs()
             ->andReturn($isLgv)
-            ->shouldReceive('getNiFlag')
+            ->shouldReceive('getNiFlag')->withNoArgs()
             ->andReturn($niFlag)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn(2)
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()->once()
             ->andReturn($mockLicence)
             ->getMock();
 
@@ -185,7 +186,7 @@ final class GenerateBatchTest extends AbstractCommandHandlerTestCase
             ->andReturn($ukLicenceDisabled);
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($identifier)
             ->andReturn($mockApplication);
 

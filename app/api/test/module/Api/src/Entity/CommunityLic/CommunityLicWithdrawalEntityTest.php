@@ -36,7 +36,7 @@ final class CommunityLicWithdrawalEntityTest extends EntityTester
         $dateTimeObject = new \DateTime('29 June 2017');
         $sut->setStartDate($dateTimeObject);
 
-        $this->assertEquals($communityLic, $sut->getCommunityLic());
-        $this->assertEquals($dateTimeObject, $sut->getStartDate());
+        $this->assertSame($communityLic, $sut->getCommunityLic());
+        $this->assertSame($dateTimeObject, $sut->getStartDate());
     }
 }

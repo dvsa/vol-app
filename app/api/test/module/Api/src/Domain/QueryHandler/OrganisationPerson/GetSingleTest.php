@@ -33,7 +33,7 @@ final class GetSingleTest extends QueryHandlerTestCase
             ['person' => ['title']]
         )->once()->andReturn(['SERIALIZED']);
 
-        $this->repoMap['OrganisationPerson']->shouldReceive('fetchUsingId')->with($query)
+        $this->repoMap['OrganisationPerson']->expects('fetchUsingId')->with($query)
             ->andReturn($mockOrganisationPerson);
 
         $result = $this->sut->handleQuery($query);

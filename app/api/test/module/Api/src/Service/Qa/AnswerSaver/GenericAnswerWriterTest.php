@@ -16,6 +16,7 @@ use Dvsa\Olcs\Api\Service\Qa\QaContext;
 use Dvsa\Olcs\Api\Service\Qa\QaEntityInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Generic\Answer;
 
 /**
  * GenericAnswerWriterTest
@@ -24,23 +25,23 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class GenericAnswerWriterTest extends MockeryTestCase
 {
-    private $answerValue;
+    private int $answerValue;
 
-    private $answer;
+    private Answer&m\MockInterface $answer;
 
-    private $answerRepo;
+    private AnswerRepository&m\MockInterface $answerRepo;
 
-    private $answerFactory;
+    private AnswerFactory&m\MockInterface $answerFactory;
 
-    private $question;
+    private Question&m\MockInterface $question;
 
-    private $qaEntity;
+    private QaEntityInterface&m\MockInterface $qaEntity;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $genericAnswerProvider;
+    private GenericAnswerProvider&m\MockInterface $genericAnswerProvider;
 
-    private $genericAnswerWriter;
+    private GenericAnswerWriter $genericAnswerWriter;
 
     #[\Override]
     public function setUp(): void
@@ -62,20 +63,21 @@ final class GenericAnswerWriterTest extends MockeryTestCase
         $this->question = m::mock(Question::class);
 
         $applicationStep = m::mock(ApplicationStep::class);
-        $applicationStep->shouldReceive('getQuestion')
+        $applicationStep->expects('getQuestion')
             ->withNoArgs()
             ->andReturn($this->question);
 
         $this->qaEntity = m::mock(QaEntityInterface::class);
-        $this->qaEntity->shouldReceive('addAnswers')
+        $this->qaEntity->shouldAllowMockingMethod('addAnswers')->shouldReceive('addAnswers')
             ->with($this->answer)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->qaContext = m::mock(QaContext::class);
-        $this->qaContext->shouldReceive('getApplicationStepEntity')
+        $this->qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStep);
-        $this->qaContext->shouldReceive('getQaEntity')
+        $this->qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($this->qaEntity);
 
@@ -95,17 +97,19 @@ final class GenericAnswerWriterTest extends MockeryTestCase
             ->with($expectedType, $this->answerValue)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->answerRepo->shouldReceive('save')
             ->with($this->answer)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->question->shouldReceive('getQuestionType')
+        $this->question->expects('getQuestionType')->withNoArgs()
             ->andReturn($questionType);
 
-        $this->genericAnswerProvider->shouldReceive('get')
+        $this->genericAnswerProvider->expects('get')
             ->with($this->qaContext)
             ->andReturn($this->answer);
 
@@ -121,12 +125,12 @@ final class GenericAnswerWriterTest extends MockeryTestCase
     {
         $questionText = m::mock(QuestionText::class);
 
-        $this->question->shouldReceive('getActiveQuestionText')
+        $this->question->expects('getActiveQuestionText')->withNoArgs()
             ->andReturn($questionText);
-        $this->question->shouldReceive('getQuestionType')
+        $this->question->expects('getQuestionType')->withNoArgs()
             ->andReturn($questionType);
 
-        $this->genericAnswerProvider->shouldReceive('get')
+        $this->genericAnswerProvider->expects('get')
             ->with($this->qaContext)
             ->andThrow(new NotFoundException());
 
@@ -134,15 +138,17 @@ final class GenericAnswerWriterTest extends MockeryTestCase
             ->with($expectedType, $this->answerValue)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->answerRepo->shouldReceive('save')
             ->with($this->answer)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->answerFactory->shouldReceive('create')
+        $this->answerFactory->expects('create')
             ->with($questionText, $this->qaEntity)
             ->andReturn($this->answer);
 

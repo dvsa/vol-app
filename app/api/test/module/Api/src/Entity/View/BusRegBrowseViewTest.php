@@ -11,12 +11,9 @@ use Dvsa\Olcs\Api\Entity\View\BusRegBrowseView;
  */
 final class BusRegBrowseViewTest extends \PHPUnit\Framework\TestCase
 {
-    protected $entity;
+    private BusRegBrowseView $entity;
 
-    /**
-     * @var array
-     */
-    protected $testData;
+    private array $testData;
 
     public function setUp(): void
     {
@@ -59,7 +56,7 @@ final class BusRegBrowseViewTest extends \PHPUnit\Framework\TestCase
     {
         foreach ($this->testData as $property => $value) {
             $getter = ($property === 'isShortNotice') ? $property : 'get' . ucfirst((string) $property);
-            $this->assertEquals($value, $this->entity->$getter());
+            $this->assertSame($value, $this->entity->$getter());
         }
     }
 }

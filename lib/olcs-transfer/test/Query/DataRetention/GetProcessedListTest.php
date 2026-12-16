@@ -13,7 +13,7 @@ use Dvsa\Olcs\Transfer\Query\Fee\FeeList;
  */
 final class GetProcessedListTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $query = GetProcessedList::create(
             [
@@ -23,8 +23,8 @@ final class GetProcessedListTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(11, $query->getDataRetentionRuleId());
-        $this->assertEquals('2017-08-01', $query->getStartDate());
-        $this->assertEquals('2017-09-01', $query->getEndDate());
+        $this->assertSame(11, $query->getDataRetentionRuleId());
+        $this->assertSame('2017-08-01', $query->getStartDate());
+        $this->assertSame('2017-09-01', $query->getEndDate());
     }
 }

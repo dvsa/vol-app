@@ -16,7 +16,7 @@ use Mockery as m;
  */
 final class UniqueCountriesByLicenceTest extends QueryHandlerTestCase
 {
-    private $query;
+    private QueryInterface&m\MockInterface $query;
 
     public function setUp(): void
     {
@@ -31,10 +31,7 @@ final class UniqueCountriesByLicenceTest extends QueryHandlerTestCase
         $licenceId = 797;
         $irhpPermitTypeId = IrhpPermitType::IRHP_PERMIT_TYPE_ID_BILATERAL;
 
-        $this->query->shouldReceive('getLicence')
-            ->withNoArgs()
-            ->andReturn($licenceId);
-        $this->query->shouldReceive('getIrhpPermitType')
+        $this->query->shouldAllowMockingMethod('getIrhpPermitType')->expects('getIrhpPermitType')
             ->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
@@ -43,7 +40,7 @@ final class UniqueCountriesByLicenceTest extends QueryHandlerTestCase
             'irhpPermitType' => $irhpPermitTypeId,
         ];
 
-        $this->query->shouldReceive('getArrayCopy')
+        $this->query->expects('getArrayCopy')
             ->withNoArgs()
             ->andReturn($arrayCopy);
 
@@ -102,15 +99,15 @@ final class UniqueCountriesByLicenceTest extends QueryHandlerTestCase
             ]
         ];
 
-        $this->queryHandler->shouldReceive('handleQuery')
+        $this->queryHandler->expects('handleQuery')
             ->with(m::type(GetListByLicenceQuery::class), false)
-            ->andReturnUsing(function ($query) use (
+            ->andReturnUsing(function (GetListByLicenceQuery $query) use (
                 $licenceId,
                 $irhpPermitTypeId,
                 $getListByLicenceResults
             ) {
-                $this->assertEquals($licenceId, $query->getLicence());
-                $this->assertEquals($irhpPermitTypeId, $query->getIrhpPermitType());
+                $this->assertSame($licenceId, $query->getLicence());
+                $this->assertSame($irhpPermitTypeId, $query->getIrhpPermitType());
 
                 return $getListByLicenceResults;
             });
@@ -121,7 +118,7 @@ final class UniqueCountriesByLicenceTest extends QueryHandlerTestCase
             'SE' => 'Sweden',
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->handleQuery($this->query)
         );
@@ -130,13 +127,13 @@ final class UniqueCountriesByLicenceTest extends QueryHandlerTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpHandleQueryNonBilateral')]
     public function testHandleQueryNonBilateral(mixed $irhpPermitTypeId): void
     {
-        $this->query->shouldReceive('getIrhpPermitType')
+        $this->query->shouldAllowMockingMethod('getIrhpPermitType')->expects('getIrhpPermitType')
             ->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
         $expected = [];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->handleQuery($this->query)
         );

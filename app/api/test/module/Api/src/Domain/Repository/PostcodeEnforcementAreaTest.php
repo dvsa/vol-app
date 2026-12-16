@@ -25,11 +25,11 @@ final class PostcodeEnforcementAreaTest extends RepositoryTestCase
 
         /** @var EntityRepository $repo */
         $repo = m::mock(EntityRepository::class);
-        $repo->shouldReceive('findOneBy')
+        $repo->expects('findOneBy')
             ->with(['postcodeId' => 'AB1'])
             ->andReturn($postcodeEnforcementAreaMock);
 
-        $this->em->shouldReceive('getRepository')
+        $this->em->expects('getRepository')
             ->with(PostcodeEnforcementArea::class)
             ->andReturn($repo);
 

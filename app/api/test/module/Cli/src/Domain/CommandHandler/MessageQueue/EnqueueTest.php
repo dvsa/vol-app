@@ -16,12 +16,13 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use Olcs\Logging\Log\Logger;
 use Psr\Log\NullLogger;
+use Psr\Log\LoggerInterface;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class EnqueueTest extends AbstractCommandHandlerTestCase
 {
     protected $sut;
-    protected $logger;
+    private LoggerInterface&m\MockInterface $logger;
 
     public function setUp(): void
     {
@@ -54,14 +55,14 @@ final class EnqueueTest extends AbstractCommandHandlerTestCase
 
     public function testHandleCommand(): void
     {
-        $this->mockedSmServices[MessageBuilder::class]->shouldReceive('buildMessages')->andReturn([
+        $this->mockedSmServices[MessageBuilder::class]->expects('buildMessages')->andReturn([
             new CompanyProfile(['companyOrLlpNo' => 123], 'queue_url'),
             new CompanyProfile(['companyOrLlpNo' => 754], 'queue_url'),
             new CompanyProfile(['companyOrLlpNo' => 938], 'queue_url'),
             new CompanyProfile(['companyOrLlpNo' => 345], 'queue_url'),
             new CompanyProfile(['companyOrLlpNo' => 456], 'queue_url'),
         ]);
-        $this->mockedSmServices[Queue::class]->shouldReceive('sendMessage')->times(3);
+        $this->mockedSmServices[Queue::class]->shouldReceive('sendMessage')->times(3)->andReturnNull();
 
         $context = [
             'message' => 'message failed',
@@ -89,7 +90,7 @@ final class EnqueueTest extends AbstractCommandHandlerTestCase
          */
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 '3 messages of type CompanyProfile successfully added to the queue.',
                 '2 messages of type CompanyProfile could not be added to the queue.'
@@ -100,14 +101,14 @@ final class EnqueueTest extends AbstractCommandHandlerTestCase
 
     public function testExceptionHandling(): void
     {
-        $this->mockedSmServices[MessageBuilder::class]->shouldReceive('buildMessages')->andReturn([
+        $this->mockedSmServices[MessageBuilder::class]->expects('buildMessages')->andReturn([
             new CompanyProfile(['companyOrLlpNo' => 123], 'queue_url'),
         ]);
-        $this->mockedSmServices[Queue::class]->shouldReceive('sendMessage')->times(1)->andThrow(\Exception::class);
+        $this->mockedSmServices[Queue::class]->shouldReceive('sendMessage')
+            ->with(['QueueUrl' => 'queue_url', 'MessageBody' => 123, 'DelaySeconds' => 1])->times(1)->andThrow(\Exception::class);
 
         $this->logger = m::mock(\Psr\Log\LoggerInterface::class);
-        $this->logger->shouldReceive('notice')->atLeast()->once();
-        $this->logger->shouldIgnoreMissing();
+        $this->logger->shouldReceive('notice')->once()->andReturnNull();
 
         Logger::setLogger($this->logger);
 

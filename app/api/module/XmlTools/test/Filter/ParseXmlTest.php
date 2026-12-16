@@ -11,7 +11,7 @@ use org\bovigo\vfs\vfsStream;
  * Class ParseXmlTest
  * @package OlcsTest\XmlTools\src\Filter
  */
-class ParseXmlTest extends \PHPUnit\Framework\TestCase
+final class ParseXmlTest extends \PHPUnit\Framework\TestCase
 {
     public function testFilter(): void
     {

@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class PreviewTemplateSourceTest extends TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $id = 47;
         $source = '{{ var1 }} test {{ var2 }}';
@@ -24,10 +24,10 @@ final class PreviewTemplateSourceTest extends TestCase
 
         $sut = PreviewTemplateSource::create($data);
 
-        $this->assertEquals($id, $sut->getId());
-        $this->assertEquals($source, $sut->getSource());
+        $this->assertSame($id, $sut->getId());
+        $this->assertSame($source, $sut->getSource());
 
-        $this->assertEquals(
+        $this->assertSame(
             $data,
             $sut->getArrayCopy()
         );

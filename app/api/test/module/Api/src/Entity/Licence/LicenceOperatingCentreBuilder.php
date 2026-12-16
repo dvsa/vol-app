@@ -9,14 +9,11 @@ use Dvsa\Olcs\Api\Entity\OperatingCentre\OperatingCentre;
 use Dvsa\Olcs\Api\Entity\Licence\LicenceOperatingCentre;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
-class LicenceOperatingCentreBuilder implements BuilderInterface
+final class LicenceOperatingCentreBuilder implements BuilderInterface
 {
     protected const AN_ID = 1;
 
-    /**
-     * @var LicenceOperatingCentre
-     */
-    protected $instance;
+    private LicenceOperatingCentre $instance;
 
     public function __construct(Licence $licence, ?int $id = self::AN_ID)
     {

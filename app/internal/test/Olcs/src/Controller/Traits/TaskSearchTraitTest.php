@@ -9,6 +9,9 @@ use Dvsa\Olcs\Utils\Constants\FilterOptions;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
 use Olcs\Service\Data\SubCategory as SubCategoryDS;
+use Laminas\Form\Element\Select;
+use Laminas\Mvc\Controller\Plugin\Redirect;
+use OlcsTest\Controller\Traits\Stub\StubTaskSearchTrait;
 
 #[\PHPUnit\Framework\Attributes\CoversTrait(\Olcs\Controller\Traits\TaskSearchTrait::class)]
 final class TaskSearchTraitTest extends MockeryTestCase
@@ -16,10 +19,9 @@ final class TaskSearchTraitTest extends MockeryTestCase
     public const int ID = 99999;
     public const int TEAM_ID = 8888;
 
-    /** @var \OlcsTest\Controller\Traits\Stub\StubTaskSearchTrait */
-    private $sut;
-    protected $mockFormHelper;
-    protected $mockSubCategoryDataService;
+    private StubTaskSearchTrait&m\MockInterface $sut;
+    private FormHelperService&m\MockInterface $mockFormHelper;
+    private SubCategoryDS&m\MockInterface $mockSubCategoryDataService;
 
     #[\Override]
     public function setUp(): void
@@ -49,11 +51,12 @@ final class TaskSearchTraitTest extends MockeryTestCase
             ];
 
         $mockEl = m::mock(\Laminas\Form\Element\Select::class);
-        $mockEl->shouldReceive('getValueOptions')->once()->andReturn($options);
+        $mockEl->shouldReceive('getValueOptions')->withNoArgs()->once()->andReturn($options);
         $mockEl->shouldReceive('setValueOptions')
+            ->with(['exists2' => 'exists2_NewVal', 'new1' => 'new Val', 'new2' => '', 'exists3' => 'exists3_Val'])
             ->once()
             ->andReturnUsing(
-                function ($arg) {
+                function (array $arg) {
                     $this->assertEquals([
                         'exists2' => 'exists2_NewVal',
                         'exists3' => 'exists3_Val',
@@ -79,17 +82,19 @@ final class TaskSearchTraitTest extends MockeryTestCase
         ];
 
         $mockUser = m::mock(\Laminas\Http\Request::class)
-            ->shouldReceive('getUserData')->once()->andReturn($userData)
+            ->shouldAllowMockingMethod('getUserData')->shouldReceive('getUserData')->withNoArgs()->once()->andReturn($userData)
             ->getMock();
 
         $mockRequest = m::mock(\Laminas\Http\Request::class);
-        $mockRequest->shouldReceive('getQuery->toArray')->once()->andReturn(['query' => 'unit_Query']);
+        $query = m::mock();
+        $mockRequest->expects('getQuery')->withNoArgs()->andReturn($query);
+        $query->shouldReceive('toArray')->withNoArgs()->once()->andReturn(['query' => 'unit_Query']);
 
         $this->sut
-            ->shouldReceive('getRequest')->once()->andReturn($mockRequest)
-            ->shouldReceive('currentUser')->once()->andReturn($mockUser);
+            ->shouldAllowMockingMethod('getRequest')->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($mockRequest)
+            ->shouldReceive('currentUser')->withNoArgs()->once()->andReturn($mockUser);
 
-        $this->assertEquals($expect, $this->sut->traitMapTaskFilters($extra));
+        $this->assertSame($expect, $this->sut->traitMapTaskFilters($extra));
     }
 
     public static function dpTestMapTaskFilters(): \Iterator
@@ -131,16 +136,17 @@ final class TaskSearchTraitTest extends MockeryTestCase
             'assignedToUser' => ['unit_ListDataUser'],
         ];
 
-        $mockShowField = m::mock(\Laminas\Form\Element::class);
-        $mockShowField->shouldReceive('setValueOptions')->once()->with(m::hasKey(FilterOptions::SHOW_ALL));
+        $mockShowField = m::mock(Select::class);
+        $mockShowField->shouldReceive('setValueOptions')->once()->with(m::hasKey(FilterOptions::SHOW_ALL))
+            ->andReturnNull();
 
         $mockTeamField = m::mock(\Laminas\Form\Element\Select::class);
-        $mockTeamField->shouldReceive('setValueOptions')->once()->with($listData['assignedToTeam']);
+        $mockTeamField->shouldReceive('setValueOptions')->once()->with($listData['assignedToTeam'])->andReturnNull();
         $mockUserField = m::mock(\Laminas\Form\Element\Select::class);
-        $mockUserField->shouldReceive('setValueOptions')->once()->with($listData['assignedToUser']);
+        $mockUserField->shouldReceive('setValueOptions')->once()->with($listData['assignedToUser'])->andReturnNull();
 
         $mockForm = m::mock(\Laminas\Form\FormInterface::class)->makePartial()
-            ->shouldReceive('setData')->once()->with($filters)
+            ->shouldReceive('setData')->once()->with($filters)->andReturnNull()
             ->shouldReceive('get')->once()->with('assignedToTeam')->andReturn($mockTeamField)
             ->shouldReceive('get')->once()->with('assignedToUser')->andReturn($mockUserField)
             ->shouldReceive('get')->once()->with('showTasks')->andReturn($mockShowField)
@@ -149,7 +155,7 @@ final class TaskSearchTraitTest extends MockeryTestCase
         $mockReq = m::mock(\Laminas\Http\Request::class);
 
         $this->mockSubCategoryDataService
-            ->shouldReceive('setCategory')->once()->with($expectCategory)
+            ->shouldReceive('setCategory')->once()->with($expectCategory)->andReturnNull()
             ->getMock();
 
         $this->mockFormHelper
@@ -159,9 +165,9 @@ final class TaskSearchTraitTest extends MockeryTestCase
         //  call
         /** @var \OlcsTest\Controller\Traits\Stub\StubTaskSearchTrait $sut */
         $this->sut
-            ->shouldReceive('getRequest')->once()->andReturn($mockReq)
-            ->shouldReceive('getListDataTeam')->once()->andReturn($listData['assignedToTeam'])
-            ->shouldReceive('getListDataUser')->once()->with($expectTeam, 'All')->andReturn($listData['assignedToUser'])
+            ->shouldAllowMockingMethod('getRequest')->shouldReceive('getRequest')->withNoArgs()->once()->andReturn($mockReq)
+            ->getMock()->shouldAllowMockingMethod('getListDataTeam')->shouldReceive('getListDataTeam')->with('All')->once()->andReturn($listData['assignedToTeam'])
+            ->getMock()->shouldAllowMockingMethod('getListDataUser')->shouldReceive('getListDataUser')->once()->with($expectTeam, 'All')->andReturn($listData['assignedToUser'])
             ->getMock();
 
         $this->sut->traitGetTaskForm($filters);
@@ -173,22 +179,26 @@ final class TaskSearchTraitTest extends MockeryTestCase
         $query = ['query' => 'unit_Query'];
 
         $mockRequest = m::mock(\Laminas\Http\Request::class);
-        $mockRequest->shouldReceive('isPost')->once()->andReturn(true);
-        $mockRequest->shouldReceive('getQuery->toArray')->once()->andReturn($query);
+        $mockRequest->shouldReceive('isPost')->withNoArgs()->once()->andReturn(true);
+        $queryMock = m::mock();
+        $mockRequest->expects('getQuery')->withNoArgs()->andReturn($queryMock);
+        $queryMock->shouldReceive('toArray')->withNoArgs()->once()->andReturn($query);
 
         $mockParams = m::mock();
-        $mockParams->shouldReceive('fromPost')->with('action')->andReturn($action);
+        $mockParams->expects('fromPost')->with('action')->andReturn($action);
         $mockParams->shouldReceive('fromPost')->with('id')->andReturn($id);
 
         $this->sut
-            ->shouldReceive('getRequest')->andReturn($mockRequest)
-            ->shouldReceive('params')->withNoArgs()->andReturn($mockParams)
-            ->shouldReceive('params')->with($paramName)->andReturn(200)
-            ->shouldReceive('redirect->toRoute')
+            ->shouldAllowMockingMethod('getRequest')->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest)
+            ->getMock()->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->andReturn($mockParams)
+            ->getMock()->shouldAllowMockingMethod('params')->shouldReceive('params')->with($paramName)->andReturn(200);
+        $redirect = m::mock(Redirect::class);
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->expects('toRoute')
             ->with('task_action', $expected, ['query' => $query])
             ->andReturn('REDIR');
 
-        $this->assertEquals(
+        $this->assertSame(
             'REDIR',
             $this->sut->traitProcessTasksActions($type)
         );

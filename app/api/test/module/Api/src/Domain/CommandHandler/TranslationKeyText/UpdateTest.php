@@ -49,17 +49,19 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->globally()
             ->ordered()
             ->once()
-            ->with($translatedText);
+            ->with($translatedText)
+            ->andReturnNull();
 
         $this->repoMap['TranslationKeyText']
             ->shouldReceive('save')
             ->globally()
             ->ordered()
             ->with($entity)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $entity->shouldReceive('getId')
-            ->withNoArgs()
+            ->withNoArgs()->twice()
             ->andReturn(232);
 
         $result = $this->sut->handleCommand($command);
@@ -73,6 +75,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

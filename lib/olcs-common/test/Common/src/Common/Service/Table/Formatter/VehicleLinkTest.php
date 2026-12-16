@@ -38,7 +38,7 @@ final class VehicleLinkTest extends MockeryTestCase
     {
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with(
                 'licence/vehicle/view/GET',
                 ['vehicle' => 1],
@@ -47,7 +47,7 @@ final class VehicleLinkTest extends MockeryTestCase
             )
             ->andReturn('the_url');
 
-        $this->assertEquals(
+        $this->assertSame(
             '<a class="govuk-link" href="the_url">VRM</a>',
             $this->sut->format(
                 [

@@ -16,10 +16,7 @@ final class CognitoAdapterFactoryTest extends MockeryTestCase
 {
     use MocksServicesTrait;
 
-    /**
-     * @var CognitoAdapterFactory
-     */
-    protected $sut;
+    private CognitoAdapterFactory $sut;
 
     #[\Override]
     public function setUp(): void
@@ -51,7 +48,7 @@ final class CognitoAdapterFactoryTest extends MockeryTestCase
         $this->assertInstanceOf(CognitoAdapter::class, $result);
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new CognitoAdapterFactory();
     }

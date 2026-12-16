@@ -45,33 +45,36 @@ final class CreateViExtractFilesTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->repoMap['ViOpView']
-            ->shouldReceive('fetchForExport')
+            ->shouldReceive('fetchForExport')->withNoArgs()
             ->once()
             ->andReturn([['line' => 'foo', 'licId' => 3]])
             ->shouldReceive('clearLicencesViIndicators')
             ->with([['licId' => 3]])
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['ViOcView']
-            ->shouldReceive('fetchForExport')
+            ->shouldReceive('fetchForExport')->withNoArgs()
             ->once()
             ->andReturn([['line' => 'bar', 'ocId' => 1]])
             ->shouldReceive('clearOcViIndicators')
             ->with([['ocId' => 1]])
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['ViTnmView']
-            ->shouldReceive('fetchForExport')
+            ->shouldReceive('fetchForExport')->withNoArgs()
             ->once()
             ->andReturn([['line' => 'cake', 'tradingNameId' => 2]])
             ->shouldReceive('clearTradingNamesViIndicators')
             ->with([['tradingNameId' => 2]])
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['ViVhlView']->shouldReceive('fetchForExport')
+        $this->repoMap['ViVhlView']->shouldReceive('fetchForExport')->withNoArgs()
             ->once()->andReturn([]);
 
         $response = $this->sut->handleCommand(\Dvsa\Olcs\Cli\Domain\Command\CreateViExtractFiles::create($params));
@@ -93,7 +96,7 @@ final class CreateViExtractFilesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $response->toArray());
+        $this->assertSame($expected, $response->toArray());
 
         $datetime = new DateTime()->format('YmdHis');
         $this->assertFileExists(sprintf('%s/tanopc%s.dat', $params['path'], $datetime));

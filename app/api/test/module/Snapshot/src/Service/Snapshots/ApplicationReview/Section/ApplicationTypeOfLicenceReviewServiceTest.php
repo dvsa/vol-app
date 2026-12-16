@@ -25,7 +25,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class ApplicationTypeOfLicenceReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private ApplicationTypeOfLicenceReviewService $sut;
 
     #[\Override]
     public function setUp(): void
@@ -33,7 +33,7 @@ final class ApplicationTypeOfLicenceReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -43,7 +43,7 @@ final class ApplicationTypeOfLicenceReviewServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('providerGetConfigFromData')]
     public function testGetConfigFromData(mixed $data, mixed $expected): void
     {
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function providerGetConfigFromData(): \Iterator

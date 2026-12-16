@@ -34,17 +34,14 @@ final class NoOfPermitsMoroccoAnswerSaverTest extends MockeryTestCase
         ];
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getDefaultBilateralRequired')
-            ->withNoArgs()
-            ->andReturn($defaultBilateralRequired);
 
         $applicationStep = m::mock(ApplicationStep::class);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
-        $qaContext->shouldReceive('getApplicationStepEntity')
+        $qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStep);
 
@@ -60,11 +57,7 @@ final class NoOfPermitsMoroccoAnswerSaverTest extends MockeryTestCase
             IrhpPermitApplication::BILATERAL_MOROCCO_REQUIRED => $oldPermitsRequired,
         ];
 
-        $irhpPermitApplication->shouldReceive('getBilateralRequired')
-            ->withNoArgs()
-            ->andReturn($bilateralRequired);
-
-        $genericAnswerFetcher->shouldReceive('fetch')
+        $genericAnswerFetcher->expects('fetch')
             ->with($applicationStep, $postData)
             ->andReturn($newPermitsRequired);
 
@@ -76,7 +69,8 @@ final class NoOfPermitsMoroccoAnswerSaverTest extends MockeryTestCase
 
         $noOfPermitsConditionalUpdater->shouldReceive('update')
             ->with($irhpPermitApplication, $expectedUpdatedAnswers)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $noOfPermitsMoroccoAnswerSaver = new NoOfPermitsMoroccoAnswerSaver(
             $genericAnswerFetcher,

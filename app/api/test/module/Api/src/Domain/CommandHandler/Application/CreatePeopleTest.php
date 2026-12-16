@@ -193,7 +193,7 @@ final class CreatePeopleTest extends AbstractCommandHandlerTestCase
                 $person->setId(753);
             }
         );
-        $this->repoMap['OrganisationPerson']->shouldReceive('save')->once();
+        $this->repoMap['OrganisationPerson']->shouldReceive('save')->once()->andReturnNull();
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion::class,
             ['section' => 'people', 'id' => 52],
@@ -208,13 +208,13 @@ final class CreatePeopleTest extends AbstractCommandHandlerTestCase
         $command = $this->companiesHouseCommand(['birthDate' => '1985-03-14', 'title' => 'title_dr']);
         $this->companiesHouseApplication($command, []);
 
-        $this->mockedSmServices[PeopleLookup::class]->shouldReceive('getPerson')
+        $this->mockedSmServices[PeopleLookup::class]->expects('getPerson')->with('01234567', 'aB1_cD2-e')
             ->andReturn(['title' => null] + $this->officer());
 
         $this->repoMap['Person']->shouldReceive('save')->once()->andReturnUsing(
             fn(Person $person) => $this->assertSame($this->refData['title_dr'], $person->getTitle())
         );
-        $this->repoMap['OrganisationPerson']->shouldReceive('save')->once();
+        $this->repoMap['OrganisationPerson']->shouldReceive('save')->once()->andReturnNull();
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion::class,
             ['section' => 'people', 'id' => 52],
@@ -238,7 +238,7 @@ final class CreatePeopleTest extends AbstractCommandHandlerTestCase
                 $this->assertFalse($person->isFromCompaniesHouse());
             }
         );
-        $this->repoMap['OrganisationPerson']->shouldReceive('save')->once();
+        $this->repoMap['OrganisationPerson']->shouldReceive('save')->once()->andReturnNull();
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion::class,
             ['section' => 'people', 'id' => 52],
@@ -272,7 +272,8 @@ final class CreatePeopleTest extends AbstractCommandHandlerTestCase
         $this->companiesHouseApplication($command, $existing, $toggle, $orgType, $isVariation);
 
         if ($lookupResult instanceof \Throwable) {
-            $this->mockedSmServices[PeopleLookup::class]->shouldReceive('getPerson')->andThrow($lookupResult);
+            $this->mockedSmServices[PeopleLookup::class]->expects('getPerson')
+                ->with('01234567', 'aB1_cD2-e')->andThrow($lookupResult);
         } else {
             $this->mockedSmServices[PeopleLookup::class]->shouldReceive('getPerson')->andReturn($lookupResult);
         }
@@ -363,7 +364,7 @@ final class CreatePeopleTest extends AbstractCommandHandlerTestCase
         $application = new \Dvsa\Olcs\Api\Entity\Application\Application($licence, new RefData(), $isVariation);
         $application->setId(52);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($command)->andReturn($application);
+        $this->repoMap['Application']->expects('fetchUsingId')->with($command)->andReturn($application);
         $this->mockedSmServices[ToggleService::class]->shouldReceive('isEnabled')
             ->with(FeatureToggle::COMPANIES_HOUSE_PEOPLE_IMPORT)->andReturn($toggle);
     }

@@ -19,7 +19,7 @@ final class RevocationsSlaTest extends MockeryTestCase
     {
 
         $actual = Sut::mapFromForm($input);
-        $this->assertEquals($expected, $actual);
+        $this->assertSame($expected, $actual);
     }
 
     public static function mapFromFormDataProvider(): \Iterator
@@ -144,6 +144,6 @@ final class RevocationsSlaTest extends MockeryTestCase
         $mockForm = m::mock(FormInterface::class);
         $errors = ['field' => 'data'];
 
-        $this->assertEquals($errors, Sut::mapFromErrors($mockForm, $errors));
+        $this->assertSame($errors, Sut::mapFromErrors($mockForm, $errors));
     }
 }
