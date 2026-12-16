@@ -7,11 +7,45 @@ namespace AdminTest\Controller;
 use Admin\Controller\EditableTranslationsController;
 use Common\Service\Cqrs\Response as CqrsResponse;
 use Common\Service\Helper\FlashMessengerHelperService;
+use Dvsa\Olcs\Transfer\Query\TranslationKey\GetList;
 use Laminas\Http\Request;
+use Laminas\View\Model\JsonModel;
+use Mockery as m;
+use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
 use PHPUnit\Framework\TestCase;
 
 final class EditableTranslationsControllerTest extends TestCase
 {
+    use MockeryPHPUnitIntegration;
+
+    public function testSearchResultsCarryTheLinkToTheirDetailsPage(): void
+    {
+        $response = $this->createStub(CqrsResponse::class);
+        $response->method('getResult')->willReturn([
+            'count' => 1,
+            'results' => [['id' => 40, 'translationKey' => 'markup-privacy-notice']],
+        ]);
+
+        $controller = m::mock(EditableTranslationsController::class)->makePartial();
+        $controller->shouldReceive('params->fromQuery')->with('translationSearch')->andReturn('privacy');
+        $controller->shouldReceive('params->fromQuery')->with('includeText')->andReturnNull();
+        $controller->shouldReceive('handleQuery')
+            ->with(m::on(static fn(GetList $query): bool => $query->getTranslationSearch() === 'privacy' && $query->getFormat() === 'text'))
+            ->once()
+            ->andReturn($response);
+        $controller->shouldReceive('url->fromRoute')
+            ->with('admin-dashboard/admin-editable-translations', ['action' => 'details', 'id' => 40])
+            ->andReturn('/admin/editable-translations/details/40');
+
+        $view = $controller->xhrsearchAction();
+
+        self::assertInstanceOf(JsonModel::class, $view);
+        self::assertSame(
+            [['id' => 40, 'translationKey' => 'markup-privacy-notice', 'detailsUrl' => '/admin/editable-translations/details/40']],
+            $view->getVariable('results')
+        );
+    }
+
     public function testClientErrorShowsNestedMessagesFromTheApi(): void
     {
         $result = ['messages' => ['description' => ['stringLengthTooLong' => 'Description is too long']]];

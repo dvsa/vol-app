@@ -96,7 +96,16 @@ class EditableTranslationsController extends AbstractInternalController implemen
                 ] + $this->getListFilters((bool) $this->params()->fromQuery('includeText'))
             )
         );
-        return new JsonModel($response->getResult());
+
+        $result = $response->getResult();
+        foreach ($result['results'] ?? [] as $index => $row) {
+            $result['results'][$index]['detailsUrl'] = $this->url()->fromRoute(
+                $this->translationRoute,
+                ['action' => 'details', 'id' => $row['id']]
+            );
+        }
+
+        return new JsonModel($result);
     }
 
     /**
@@ -144,30 +153,21 @@ class EditableTranslationsController extends AbstractInternalController implemen
     {
         $request = $this->getRequest();
         if ($request->isPost()) {
-            try {
-                $commandData = $this->mapperClass::mapFromForm((array)$request->getPost());
-            } catch (\InvalidArgumentException $exception) {
-                $this->flashMessengerHelperService->addErrorMessage($exception->getMessage());
-                $commandData = null;
-            }
+            $commandData = $this->mapperClass::mapFromForm((array)$request->getPost());
+            $cmdHandler = $addedit == 'edit' ? UpdateCommand::class : CreateCommand::class;
 
-            if ($commandData !== null) {
-                $cmdHandler = $addedit == 'edit' ? UpdateCommand::class : CreateCommand::class;
-                $response = $this->handleCommand($cmdHandler::create($commandData));
+            $response = $this->handleCommand($cmdHandler::create($commandData));
 
-                $result = $response->getResult();
-                if ($response->isOk()) {
-                    $this->flashMessengerHelperService->addSuccessMessage($this->editSuccessMessage);
-                    return $this->redirectTo($response->getResult());
-                } else {
-                    if ($response->isClientError()) {
-                        if ($this->flashMessengerHelperService->addErrorMessages($result) === 0) {
-                            $this->flashMessengerHelperService->addErrorMessage('Error saving translations');
-                        }
-                    } elseif ($response->isServerError()) {
-                        $this->handleErrors($result);
-                    }
+            $result = $response->getResult();
+            if ($response->isOk()) {
+                $this->flashMessengerHelperService->addSuccessMessage($this->editSuccessMessage);
+                return $this->redirectTo($response->getResult());
+            } elseif ($response->isClientError()) {
+                if ($this->flashMessengerHelperService->addErrorMessages($result) === 0) {
+                    $this->flashMessengerHelperService->addErrorMessage('Error saving translations');
                 }
+            } elseif ($response->isServerError()) {
+                $this->handleErrors($result);
             }
         }
 
@@ -208,6 +208,10 @@ class EditableTranslationsController extends AbstractInternalController implemen
         $form->get('addedit')->setValue($addEdit);
         $form->get('longTextMode')->setValue($this->longTextMode ? '1' : '0');
         $form->get('fields')->get('format')->setValue($this->longTextMode && $addEdit == 'add' ? 'editorjs' : 'text');
+        if ($this->longTextMode) {
+            $form->get('fields')->get('translationKey')->setLabel('UID / Content key');
+            $form->get('fields')->get('description')->setLabel('Page name / description');
+        }
 
         $this->placeholder()->setPlaceholder('pageTitle', ucfirst((string) $addEdit) . ($this->longTextMode ? ' Long Text' : ' Translation Key'));
 
@@ -313,12 +317,12 @@ class EditableTranslationsController extends AbstractInternalController implemen
      */
     public function gettextAction()
     {
-        $query = ['id' => $this->params()->fromRoute('id')];
-        if ($this->params()->fromQuery('previewEditorJs')) {
-            $query['previewEditorJs'] = true;
-        }
         $response = $this->handleQuery(
-            ItemDTO::create($query)
+            ItemDTO::create(
+                [
+                    'id' => $this->params()->fromRoute('id'),
+                ]
+            )
         );
         return new JsonModel($response->getResult());
     }
