@@ -31,7 +31,6 @@ use Dvsa\Olcs\Api\Domain\Repository;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Transfer\Command\Tm\CreateNewUser as Cmd;
 use Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion;
-use Dvsa\Olcs\Api\Entity\Queue\Queue;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
@@ -189,8 +188,6 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
             ],
             new Result()
         );
-
-        $this->expectedQueueSideEffect(555, Queue::TYPE_UPDATE_NYSIIS_TM_NAME, ['id' => 555]);
 
         $response = $this->sut->handleCommand($command);
 
@@ -377,8 +374,6 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
             ],
             new Result()
         );
-
-        $this->expectedQueueSideEffect(555, Queue::TYPE_UPDATE_NYSIIS_TM_NAME, ['id' => 555]);
 
         $response = $this->sut->handleCommand($command);
 
@@ -618,8 +613,6 @@ final class CreateNewUserTest extends AbstractCommandHandlerTestCase
             ],
             new Result()
         );
-
-        $this->expectedQueueSideEffect(555, Queue::TYPE_UPDATE_NYSIIS_TM_NAME, ['id' => 555]);
 
         $this->expectException(\RuntimeException::class);
 

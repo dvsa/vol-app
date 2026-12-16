@@ -22,7 +22,6 @@ use Dvsa\Olcs\Api\Entity\Tm\TransportManager as TransportManagerEntity;
 use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails as ContactDetailsEntity;
 use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Domain\Command\Result;
-use Dvsa\Olcs\Api\Entity\Queue\Queue;
 use Mockery\MockInterface;
 use Dvsa\OlcsTest\MocksServicesTrait;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\MocksAbstractCommandHandlerServicesTrait;
@@ -169,7 +168,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             )
             ->once()
             ->andReturnNull()
-            ->shouldReceive('getId')->withNoArgs()->twice()
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($id)
             ->getMock();
 
@@ -185,8 +184,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnNull()
             ->getMock();
-
-        $this->expectedQueueSideEffect($id, Queue::TYPE_UPDATE_NYSIIS_TM_NAME, ['id' => $id]);
 
         $result = $this->sut->handleCommand($command);
 
@@ -229,7 +226,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         // Execute
         $sut->handleCommand($command);
     }
-
 
     #[\PHPUnit\Framework\Attributes\Depends('handleCommandIsCallable')]
     #[\PHPUnit\Framework\Attributes\Test]

@@ -27,7 +27,6 @@ use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\Olcs\Transfer\Command\Tm\CreateNewUser as Cmd;
 use Dvsa\Olcs\Api\Domain\CommandHandler\TransactionedInterface;
-use Dvsa\Olcs\Api\Domain\QueueAwareTrait;
 use Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion;
 
 /**
@@ -37,8 +36,6 @@ use Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion;
  */
 final class CreateNewUser extends AbstractUserCommandHandler implements TransactionedInterface
 {
-    use QueueAwareTrait;
-
     public const string ERR_EMAIL_REQUIRED = 'ERR_EMAIL_REQUIRED';
     public const string ERR_USERNAME_REQUIRED = 'ERR_USERNAME_REQUIRED';
 
@@ -60,7 +57,6 @@ final class CreateNewUser extends AbstractUserCommandHandler implements Transact
     public function __construct(private PasswordService $passwordService, private ?IdentityProviderAdapterInterface $adapter)
     {
     }
-
 
     /**
      * Handle command
@@ -94,13 +90,10 @@ final class CreateNewUser extends AbstractUserCommandHandler implements Transact
         $transportManagerApplication = $this->createTmApplication($transportManager, $application, $command);
 
         $this->result->merge(
-            $this->handleSideEffects(
-                [
-                    UpdateApplicationCompletion::create(
-                        ['id' => $command->getApplication(), 'section' => 'transportManagers']
-                    ),
-                    $this->nysiisQueueCmd($transportManager->getId())
-                ]
+            $this->handleSideEffect(
+                UpdateApplicationCompletion::create(
+                    ['id' => $command->getApplication(), 'section' => 'transportManagers']
+                )
             )
         );
 
