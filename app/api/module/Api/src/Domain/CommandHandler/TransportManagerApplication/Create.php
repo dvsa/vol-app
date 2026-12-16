@@ -17,7 +17,6 @@ use Dvsa\Olcs\Api\Entity\Application\Application;
 use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
 use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
 use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
-use Dvsa\Olcs\Api\Domain\QueueAwareTrait;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 use Psr\Container\ContainerInterface;
 
@@ -31,7 +30,6 @@ final class Create extends AbstractCommandHandler implements
     \Dvsa\Olcs\Api\Domain\CommandHandler\TransactionedInterface
 {
     use \Dvsa\Olcs\Api\Domain\AuthAwareTrait;
-    use QueueAwareTrait;
 
     protected $repoServiceName = 'TransportManagerApplication';
     /**
@@ -71,8 +69,6 @@ final class Create extends AbstractCommandHandler implements
             $transportManager->addUsers($user);
             $user->setTransportManager($transportManager);
             $this->userRepo->save($user);
-
-            $result->merge($this->handleSideEffect($this->nysiisQueueCmd($transportManager->getId())));
         }
 
         if ($command->getDob()) {

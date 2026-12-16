@@ -9,7 +9,6 @@
 namespace Dvsa\Olcs\Api\Domain\CommandHandler\Tm;
 
 use Dvsa\Olcs\Api\Domain\CommandHandler\AbstractCommandHandler;
-use Dvsa\Olcs\Api\Domain\QueueAwareTrait;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\Olcs\Api\Domain\Command\Result;
 use Dvsa\Olcs\Api\Entity\Tm\TransportManager as TransportManagerEntity;
@@ -27,8 +26,6 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\TransactionedInterface;
  */
 final class Create extends AbstractCommandHandler implements TransactionedInterface
 {
-    use QueueAwareTrait;
-
     protected $repoServiceName = 'TransportManager';
 
     protected $extraRepos = ['ContactDetails'];
@@ -98,12 +95,6 @@ final class Create extends AbstractCommandHandler implements TransactionedInterf
 
         $this->getRepo()->save($transportManager);
         $transportManagerId = $transportManager->getId();
-
-        $this->result->merge(
-            $this->handleSideEffect(
-                $this->nysiisQueueCmd($transportManagerId)
-            )
-        );
 
         $result->addId('transportManager', $transportManagerId);
         $result->addMessage('Transport Manager created successfully');
