@@ -75,9 +75,9 @@ final class TranslationKeyTest extends RepositoryTestCase
     {
         $qb = $this->createRealQb();
         $query = m::mock(GetList::class);
-        $query->shouldReceive('getTranslationSearch')->andReturn('declaration');
-        $query->shouldReceive('getFormat')->andReturn('editorjs');
-        $query->shouldReceive('getMarkupOnly')->andReturn(true);
+        $query->shouldReceive('getTranslationSearch')->withNoArgs()->andReturn('declaration')->twice();
+        $query->shouldReceive('getFormat')->withNoArgs()->andReturn('editorjs')->twice();
+        $query->expects('getMarkupOnly')->withNoArgs()->andReturn(true);
 
         $this->sut->applyListFilters($qb, $query);
 

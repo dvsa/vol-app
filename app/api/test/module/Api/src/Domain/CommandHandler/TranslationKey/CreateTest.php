@@ -126,7 +126,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             'format' => 'editorjs',
             'translationsArray' => ['en_GB' => $json],
         ]);
-        $this->repoMap['TranslationKey']->shouldReceive('save')->once()->andReturnUsing(
+        $this->repoMap['TranslationKey']->shouldReceive('save')->with(m::type(TranslationKeyEntity::class))->once()->andReturnUsing(
             function (TranslationKeyEntity $key): void {
                 $this->assertSame('markup-application_undertakings_GV79', $key->getTranslationKey());
                 $this->assertSame('editorjs', $key->getFormat());

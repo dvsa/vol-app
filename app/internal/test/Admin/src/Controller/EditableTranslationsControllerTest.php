@@ -9,6 +9,8 @@ use Common\Service\Cqrs\Response as CqrsResponse;
 use Common\Service\Helper\FlashMessengerHelperService;
 use Dvsa\Olcs\Transfer\Query\TranslationKey\GetList;
 use Laminas\Http\Request;
+use Laminas\Mvc\Controller\Plugin\Params;
+use Laminas\Mvc\Controller\Plugin\Url;
 use Laminas\View\Model\JsonModel;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
@@ -26,16 +28,22 @@ final class EditableTranslationsControllerTest extends TestCase
             'results' => [['id' => 40, 'translationKey' => 'markup-privacy-notice']],
         ]);
 
+        $params = m::mock(Params::class);
+        $params->expects('fromQuery')->with('translationSearch')->andReturn('privacy');
+        $params->expects('fromQuery')->with('includeText')->andReturnNull();
+
+        $url = m::mock(Url::class);
+        $url->expects('fromRoute')
+            ->with('admin-dashboard/admin-editable-translations', ['action' => 'details', 'id' => 40])
+            ->andReturn('/admin/editable-translations/details/40');
+
         $controller = m::mock(EditableTranslationsController::class)->makePartial();
-        $controller->shouldReceive('params->fromQuery')->with('translationSearch')->andReturn('privacy');
-        $controller->shouldReceive('params->fromQuery')->with('includeText')->andReturnNull();
-        $controller->shouldReceive('handleQuery')
+        $controller->shouldAllowMockingMethod('params')->shouldReceive('params')->twice()->withNoArgs()->andReturn($params);
+        $controller->shouldAllowMockingMethod('url')->shouldReceive('url')->once()->withNoArgs()->andReturn($url);
+        $controller->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->with(m::on(static fn(GetList $query): bool => $query->getTranslationSearch() === 'privacy' && $query->getFormat() === 'text'))
             ->once()
             ->andReturn($response);
-        $controller->shouldReceive('url->fromRoute')
-            ->with('admin-dashboard/admin-editable-translations', ['action' => 'details', 'id' => 40])
-            ->andReturn('/admin/editable-translations/details/40');
 
         $view = $controller->xhrsearchAction();
 

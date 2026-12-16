@@ -19,13 +19,13 @@ final class LongTextControllerFactoryTest extends MockeryTestCase
     public function testInvokeCreatesLongTextController(): void
     {
         $container = m::mock(ContainerInterface::class);
-        $container->shouldReceive('get')->with(TranslationHelperService::class)
+        $container->expects('get')->with(TranslationHelperService::class)
             ->andReturn(m::mock(TranslationHelperService::class));
-        $container->shouldReceive('get')->with(FormHelperService::class)
+        $container->expects('get')->with(FormHelperService::class)
             ->andReturn(m::mock(FormHelperService::class));
-        $container->shouldReceive('get')->with(FlashMessengerHelperService::class)
+        $container->expects('get')->with(FlashMessengerHelperService::class)
             ->andReturn(m::mock(FlashMessengerHelperService::class));
-        $container->shouldReceive('get')->with('navigation')
+        $container->expects('get')->with('navigation')
             ->andReturn(m::mock(Navigation::class));
 
         $controller = (new LongTextControllerFactory())($container, LongTextController::class);
