@@ -128,9 +128,9 @@ class FormDateTimeSelect extends LaminasFormDateTimeSelect
      * They are also stripped from quoted literal text, so the en_GB pattern "d MMMM y 'at' HH:mm:ss"
      * renders " t " between the date and time (VOL-6996).
      *
-     * To avoid this, each quoted literal is swapped for a Unicode private-use character before
-     * the parent parses the pattern, then restored in the returned delimiters. Field parsing and
-     * symbol stripping are still left to the parent.
+     * To avoid this, each quoted literal (and each '' escaped apostrophe) is swapped for a Unicode
+     * private-use character before the parent parses the pattern, then restored in the returned
+     * delimiters. Field parsing and symbol stripping are still left to the parent.
      *
      * Remove this override once laminas-form keeps quoted literals intact.
      *
@@ -143,10 +143,11 @@ class FormDateTimeSelect extends LaminasFormDateTimeSelect
         $literals = [];
 
         $this->pattern = (string) preg_replace_callback(
-            "/'([^']+)'/",
+            "/''|'((?:[^']|'')+)'/",
             static function (array $match) use (&$literals): string {
                 $placeholder = (string) \IntlChar::chr(0xE000 + count($literals));
-                $literals[$placeholder] = $match[1];
+                // ICU uses '' for a literal apostrophe, both on its own and inside a quoted literal
+                $literals[$placeholder] = $match[0] === "''" ? "'" : str_replace("''", "'", $match[1]);
                 return "'" . $placeholder . "'";
             },
             $original

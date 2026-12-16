@@ -328,6 +328,21 @@ final class FormDateTimeSelectTest extends MockeryTestCase
                 false,
                 ['day' => 'd', 'month' => 'MMMM', 'year' => 'y', 'hour' => 'HH', 'minute' => 'mm'],
             ],
+            'escaped apostrophes do not hide fields' => [
+                "d MMMM y ''HH:mm:ss''",
+                true,
+                ['day' => 'd', 0 => ' ', 'month' => 'MMMM', 1 => ' ', 'year' => 'y', 2 => " '", 'hour' => 'HH', 3 => ':', 'minute' => 'mm', 4 => ':', 'second' => 'ss', 5 => "'"],
+            ],
+            'escaped apostrophe inside a quoted literal is unescaped' => [
+                "d MMMM y 'o''clock' HH:mm",
+                true,
+                ['day' => 'd', 0 => ' ', 'month' => 'MMMM', 1 => ' ', 'year' => 'y', 2 => " o'clock ", 'hour' => 'HH', 3 => ':', 'minute' => 'mm'],
+            ],
+            'consecutive escaped apostrophes are each kept' => [
+                "d MMMM y '''' HH:mm",
+                true,
+                ['day' => 'd', 0 => ' ', 'month' => 'MMMM', 1 => ' ', 'year' => 'y', 2 => " '", 3 => "' ", 'hour' => 'HH', 4 => ':', 'minute' => 'mm'],
+            ],
         ];
     }
 
