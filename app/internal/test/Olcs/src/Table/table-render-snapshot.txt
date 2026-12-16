@@ -4,7 +4,7 @@
 # something which was not a row value got escaped. Regenerate deliberately, never to
 # make a red build green.
 #
-# 154 rendered, 0 could not be rendered by the probe.
+# 155 rendered, 0 could not be rendered by the probe.
 #
 c697a638a08d93bf6f818dceac9a6869da87559bea9a599c0a6ff8360715a135  Bus/conditions.table.php
 e94fbf874af15d408aebf9c9b66dea031419c32e89a227f746151bcc79ef26d9  Bus/registration-history.table.php
@@ -121,6 +121,7 @@ b5cf242c59a7d079269ac570e0c5a5e642edfc9eb7af504d68a6ac2aafd1be9c  issued-permits
 f7e025fab1e8739eb49cad6ae3c50509c6816318133353ff7df9ccba2859ba6d  legacyOffences.table.php
 7af727c7457f5c68345ef13bcf5f50cae6309744015c1ff80d244b5f7fafaad5  licence-surrender-busreg.table.php
 32fab7bea4f1bf2933789f0889fe4665d53c44b01ab5344550aea0830b7f4803  licence.grace-periods.table.php
+af88dc85ea57d98439a65c26df3a8bb6885e22c71221a7e162ece8af86d657b9  long-text-texts.table.php
 cad218f23dbd843653cbe51337cc32430239c45218644c45d05b09cff6144d28  messages-list.table.php
 4ec358cf13ebe4608e74805ea19618c16c8739a02bf2861e9e67bc7b723a5d4d  note.table.php
 86e7705dc958e8a594644c1413bf1bbf42fb87adb49d20b42d83dfa0f88e9fae  open-cases.table.php
