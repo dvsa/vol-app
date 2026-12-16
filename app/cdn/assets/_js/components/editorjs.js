@@ -192,6 +192,7 @@ OLCS.editorjs = (function (document, $, undefined) {
     if (govuk) {
       tools = EditorJsGovukFrontend.govukTools({
         components: ["heading", "paragraph", "list"],
+        heading: { sizes: { 1: "l", 2: "m", 3: "s" } },
         paragraph: { placeholder: placeholder },
       });
       delete tools.govukTag;
