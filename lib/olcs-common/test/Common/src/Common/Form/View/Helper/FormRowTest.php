@@ -1001,6 +1001,7 @@ final class FormRowTest extends MockeryTestCase
             $translateHelper = new Translate();
             $translateHelper->setTranslator($this->translator());
             $instance->setService('translate', $translateHelper);
+            $instance->setService('addTags', new \Common\View\Helper\AddTags());
             $instance->setService('form_label', new LaminasHelper\FormLabel());
             $instance->setService('form_element', new CommonHelper\FormElement());
             $instance->setService('form_text', new LaminasHelper\FormText());

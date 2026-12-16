@@ -163,6 +163,9 @@ final class OperatingCentreAdvertisementValidationTest extends TestCase
                 new \Common\Form\Elements\Validators\Messages\FormElementMessageFormatter($translator),
                 $translator
             );
+            $view = new \Laminas\View\Renderer\PhpRenderer();
+            $view->getHelperPluginManager()->setService('addTags', new \Common\View\Helper\AddTags());
+            $summary->setView($view);
             $markup = $summary($form);
             $form->prepare();
             self::assertStringContainsString('href="#' . $file->getName() . '"', $markup);

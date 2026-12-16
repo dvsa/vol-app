@@ -52,6 +52,9 @@ final class CheckboxErrorMessageTest extends TestCase
             $formatter = new FormElementMessageFormatter($translator);
             $inline = new FormElementErrors($formatter, $translator);
             $summary = new FormErrors($formatter, $translator);
+            $view = new \Laminas\View\Renderer\PhpRenderer();
+            $view->getHelperPluginManager()->setService('addTags', new \Common\View\Helper\AddTags());
+            $summary->setView($view);
             self::assertStringContainsString('Translated checkbox error', $inline->render($checkbox));
             self::assertStringContainsString('Translated checkbox error', $summary->render($form));
         }
@@ -97,7 +100,11 @@ final class CheckboxErrorMessageTest extends TestCase
         );
         $formatter = new FormElementMessageFormatter($translator);
         self::assertStringContainsString('Existing translated error', (new FormElementErrors($formatter, $translator))->render($checkbox));
-        self::assertStringContainsString('Existing translated error', (new FormErrors($formatter, $translator))->render($form));
+        $view = new \Laminas\View\Renderer\PhpRenderer();
+        $view->getHelperPluginManager()->setService('addTags', new \Common\View\Helper\AddTags());
+        $summary = new FormErrors($formatter, $translator);
+        $summary->setView($view);
+        self::assertStringContainsString('Existing translated error', $summary->render($form));
     }
 
     public static function uncheckedValues(): array

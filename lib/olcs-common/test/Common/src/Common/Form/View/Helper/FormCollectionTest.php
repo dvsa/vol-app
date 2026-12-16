@@ -358,6 +358,7 @@ final class FormCollectionTest extends MockeryTestCase
             new FormElementMessageFormatter($this->translator()),
             $this->translator()
         );
+        $view->getHelperPluginManager()->setService('addTags', new \Common\View\Helper\AddTags());
         $summary->setView($view);
         self::assertStringContainsString('href="#permission"', $summary($form));
 
