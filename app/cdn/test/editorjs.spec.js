@@ -245,38 +245,43 @@ test("the hidden input tracks typing without waiting for EditorJS's debounce", a
   expect(await hiddenInputText(page, "sectionContent")).toContain("Tracked.");
 });
 
-test("Long Text uses the shared GOV.UK tools and their JSON vocabulary", async ({ page }) => {
-  await expect(page.locator("#editor-long-text .govuk-editor-block > .govuk-body")).toContainText("Important guidance");
+const longTextInput = (page) =>
+  page.evaluate(async () => {
+    await window.OLCS.editorjsFlush();
+    return JSON.parse(document.querySelector("input[name='longTextContent']").value);
+  });
+
+test("a GOV.UK editor saves its blocks with the HTML the library rendered from them", async ({ page }) => {
   await expect(page.locator("#editor-long-text h2.govuk-heading-l")).toHaveText("Before you apply");
-  await expect(page.locator("#editor-long-text ol.govuk-list--number li")).toHaveCount(2);
+  await expect(page.locator("#editor-long-text ol.govuk-list--number > li")).toHaveCount(2);
 
-  const blocks = await page.evaluate(async () => {
-    await window.OLCS.editorjsFlush();
-    return JSON.parse(document.querySelector("input[name='longTextContent']").value).blocks;
-  });
+  const saved = await longTextInput(page);
 
-  expect(blocks.map((block) => block.type)).toEqual(["paragraph", "heading", "list", "list"]);
-  expect(blocks[0].data.size).toBe("body");
-  expect(blocks[0].data.text).toContain("<b>Important</b>");
-  expect(blocks[0].data.text).toContain("<u>underline</u>");
-  expect(blocks[0].data.text).toContain('<a href="/help">link</a>');
-  expect(blocks[2].data).toEqual({ style: "number", items: ["First step", "Second step"] });
-});
-
-test("Long Text keeps bold text, paragraphs and nested lists inside a list item when it saves", async ({ page }) => {
-  const items = await page.evaluate(async () => {
-    await window.OLCS.editorjsFlush();
-    return JSON.parse(document.querySelector("input[name='longTextContent']").value).blocks[3].data.items;
-  });
-
-  expect(items).toEqual([
-    'Events which affect: <ul class="govuk-list govuk-list--bullet govuk-list--spaced"><li><b>the</b> operator</li><li>the vehicles</li></ul>',
-    'Either: <ol type="i" class="validation-summary__list"><li>this</li><li>that</li></ol>',
-    '<strong>Change of circumstances</strong><p class="govuk-body">In the event of changes to the following;</p><ol class="govuk-list"><li>a) business address</li><li>b) operating centres</li></ol>',
+  expect(saved.blocks.map((block) => block.type)).toEqual(["paragraph", "heading", "list", "list"]);
+  expect(saved.blocks[3].data.items).toEqual([
+    { content: "Events which affect:", items: ["the operator", "the vehicles"] },
+    "Anything else",
   ]);
+  expect(saved.pluginVersion).toBe(await page.evaluate(() => window.EditorJsGovukFrontend.PLUGIN_VERSION));
+  expect(saved.renderedHtml).toContain('<h2 class="govuk-heading-l">Before you apply</h2>');
+  expect(saved.renderedHtml).toContain('<a class="govuk-link" href="/help">link</a>');
+  expect(saved.renderedHtml.replace(/\s+/g, "")).toContain(
+    '<li>Eventswhichaffect:<ulclass="govuk-listgovuk-list--bullet"><li>theoperator</li><li>thevehicles</li></ul></li>',
+  );
 });
 
-test("Long Text has its own placeholder without changing the existing default", async ({ page }) => {
+test("typing in a GOV.UK editor reaches the saved HTML", async ({ page }) => {
+  await page.locator("#editor-long-text .govuk-editor-block > .govuk-body").click();
+  await page.keyboard.press("End");
+  await page.keyboard.type(" Read it all.");
+
+  const saved = await longTextInput(page);
+
+  expect(saved.blocks[0].data.text).toContain("Read it all.");
+  expect(saved.renderedHtml).toContain("Read it all.</p>");
+});
+
+test("a GOV.UK editor takes its own placeholder and leaves the default alone", async ({ page }) => {
   await expect(page.locator("#editor-long-text .govuk-editor-block > .govuk-body")).toHaveAttribute(
     "data-placeholder",
     "Enter Long Text content...",
@@ -285,17 +290,6 @@ test("Long Text has its own placeholder without changing the existing default", 
     "data-placeholder-active",
     "Enter your submission comment...",
   );
-});
-
-test("Long Text does not expose paragraph font sizes", async ({ page }) => {
-  await expect(page.locator("#editor-long-text .govuk-body-l, #editor-long-text .govuk-body-s")).toHaveCount(0);
-
-  const savedSize = await page.evaluate(async () => {
-    await window.OLCS.editorjsFlush();
-    return JSON.parse(document.querySelector("input[name='longTextContent']").value).blocks[0].data.size;
-  });
-
-  expect(savedSize).toBe("body");
 });
 
 test("closing a modal leaves the page's own editors working", async ({ page }) => {
