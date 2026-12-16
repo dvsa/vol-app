@@ -4,6 +4,7 @@ namespace Olcs\Controller;
 
 use Common\Exception\BadRequestException;
 use Common\Form\Form;
+use Common\Service\Cqrs\Exception\NotFoundException;
 use Common\Service\Helper\FlashMessengerHelperService;
 use Common\Service\Helper\FormHelperService;
 use Common\Service\Script\ScriptFactory;
@@ -13,6 +14,7 @@ use Dvsa\Olcs\Transfer\Command\Task\CreateTask;
 use Dvsa\Olcs\Transfer\Command\Task\ReassignTasks;
 use Dvsa\Olcs\Transfer\Command\Task\UpdateTask;
 use Dvsa\Olcs\Transfer\Query\Application\Application;
+use Dvsa\Olcs\Transfer\Query\Bus\SearchViewList as BusSearchViewList;
 use Dvsa\Olcs\Transfer\Query\Cases\Cases;
 use Dvsa\Olcs\Transfer\Query\IrhpApplication\ById as IrhpApplicationById;
 use Dvsa\Olcs\Transfer\Query\Licence\Licence;
@@ -59,11 +61,50 @@ class TaskController extends AbstractController
     /**
      * Edit a task
      *
-     * @return ViewModel
+     * @return ViewModel|\Laminas\Http\Response
      */
     public function editAction()
     {
+        $task = $this->getTaskDetails();
+
+        if ($task['linkType'] === 'Bus Registration') {
+            try {
+                $this->getBusReg($task['linkId']);
+            } catch (NotFoundException) {
+                return $this->redirectFromDeletedBusReg($task);
+            }
+        }
+
         return $this->formAction(self::METHOD_EDIT);
+    }
+
+    /**
+     * The bus reg has been deleted, so go to another variation of it if there is one, otherwise the bus reg list
+     *
+     * @param array $task Task details
+     *
+     * @return \Laminas\Http\Response
+     */
+    private function redirectFromDeletedBusReg(array $task)
+    {
+        $query = BusSearchViewList::create([
+            'licId' => $task['licenceId'],
+            'regNo' => $task['linkDisplay'],
+            'page' => 1,
+            'limit' => 10,
+            'sort' => 'routeNo',
+            'order' => 'ASC',
+        ]);
+        $variations = $this->handleQuery($query)->getResult()['results'];
+
+        if ($variations === []) {
+            return $this->redirect()->toRouteAjax('licence/bus', ['licence' => $task['licenceId']]);
+        }
+
+        return $this->redirect()->toRouteAjax(
+            'licence/bus-details/service',
+            ['licence' => $task['licenceId'], 'busRegId' => $variations[0]['id']]
+        );
     }
 
     /**

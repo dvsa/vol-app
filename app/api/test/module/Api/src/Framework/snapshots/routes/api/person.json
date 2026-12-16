@@ -21,5 +21,18 @@
       "id": "101"
     },
     "withoutTrailingSlash": "api/person/single/PUT"
+  },
+  "api/person/single/companies-house-disqualifications/GET": {
+    "request": "GET /api/person/101/companies-house-disqualifications/",
+    "query": {
+      "dto": "Dvsa\\Olcs\\Transfer\\Query\\Person\\CompaniesHouseDisqualifications"
+    },
+    "matches": "api/person/single/companies-house-disqualifications/GET",
+    "params": {
+      "controller": "Api\\Generic",
+      "dto": "Dvsa\\Olcs\\Transfer\\Query\\Person\\CompaniesHouseDisqualifications",
+      "id": "101"
+    },
+    "withoutTrailingSlash": "api/person/single/companies-house-disqualifications/GET"
   }
 }

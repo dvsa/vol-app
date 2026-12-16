@@ -3,7 +3,9 @@
 use Common\Service\Table\Formatter\Date;
 use Common\Service\Table\Formatter\DisqualifyUrl;
 use Common\Service\Table\Formatter\NameActionAndStatus;
+use Common\Service\Table\Formatter\Translate;
 use Common\Service\Table\Formatter\YesNo;
+use Common\Util\Escape;
 
 return [
     'variables' => [
@@ -38,6 +40,26 @@ return [
             'title' => 'selfserve-app-subSection-your-business-people-columnDate',
             'name' => 'birthDate',
             'formatter' => Date::class,
+        ],
+        [
+            'title' => 'lva-people.column.source',
+            'name' => 'companiesHouse',
+            'formatter' => function ($row) {
+                if (empty($row['companiesHouseOfficerId'])) {
+                    return '';
+                }
+
+                /**
+                 * @var \Common\Service\Table\TableBuilder $this
+                 * @psalm-scope-this \Common\Service\Table\TableBuilder
+                 */
+                return Escape::html(
+                    $this->callFormatter(
+                        ['formatter' => Translate::class, 'content' => 'lva-people.source.companies-house'],
+                        $row
+                    )
+                );
+            },
         ],
         [
             'title' => 'Disqual',

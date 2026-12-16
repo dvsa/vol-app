@@ -15,6 +15,8 @@ use Dvsa\Olcs\Api\Entity\System\RefData as RefdataEntity;
  */
 final class People extends AbstractSection
 {
+    public const COMPANIES_HOUSE_DETAILS_LABEL = 'Operator explanation of differences from Companies House: ';
+
     /**
      * Generate People section of submission
      *
@@ -31,6 +33,7 @@ final class People extends AbstractSection
         $organisationPersons = !empty($organisation) ? $organisation->getOrganisationPersons() : new ArrayCollection();
 
         $persons = new ArrayCollection($organisationPersons->toArray());
+        $companiesHouseDetails = null;
 
         // If case type is application, add application persons to list
         if ($case->getCaseType()->getId() === CasesEntity::APP_CASE_TYPE) {
@@ -39,6 +42,7 @@ final class People extends AbstractSection
             $caseApplication = $case->getApplication();
 
             if ($caseApplication instanceof Application) {
+                $companiesHouseDetails = $caseApplication->getPeopleCompaniesHouseDetails();
                 $applicationPersons = $caseApplication->getApplicationOrganisationPersons();
                 $persons = new ArrayCollection(
                     array_merge($applicationPersons->toArray(), $organisationPersons->toArray())
@@ -65,12 +69,19 @@ final class People extends AbstractSection
             $persons->next();
         }
 
-        return [
+        $section = [
             'data' => [
                 'tables' => [
                     'people' => $data
                 ]
             ]
         ];
+
+        if (!empty($companiesHouseDetails)) {
+            // Section text becomes a comment, and comments are output as HTML
+            $section['data']['text'] = self::COMPANIES_HOUSE_DETAILS_LABEL . htmlspecialchars($companiesHouseDetails);
+        }
+
+        return $section;
     }
 }

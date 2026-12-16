@@ -87,6 +87,9 @@ return [
     TransferQuery\Application\EnforcementArea::class => QueryHandler\Application\EnforcementArea::class,
     TransferQuery\Application\Grant::class => QueryHandler\Application\Grant::class,
     TransferQuery\Application\People::class => QueryHandler\Application\People::class,
+    TransferQuery\Application\CompaniesHouseOfficers::class => QueryHandler\Application\CompaniesHouseOfficers::class,
+    TransferQuery\Application\CompaniesHousePeopleComparison::class =>
+        QueryHandler\Application\CompaniesHousePeopleComparison::class,
     TransferQuery\Application\OperatingCentre::class => QueryHandler\Application\OperatingCentre::class,
     TransferQuery\Application\TaxiPhv::class => QueryHandler\Application\TaxiPhv::class,
     TransferQuery\Application\Interim::class => QueryHandler\Application\Interim::class,
@@ -496,6 +499,8 @@ return [
 
     // Person
     TransferQuery\Person\Person::class => QueryHandler\Person\Person::class,
+    TransferQuery\Person\CompaniesHouseDisqualifications::class =>
+        QueryHandler\Person\CompaniesHouseDisqualifications::class,
 
     // Continuation Detail
     TransferQuery\ContinuationDetail\ChecklistReminders::class =>

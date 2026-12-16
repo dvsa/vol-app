@@ -18,6 +18,12 @@ return [
                 [
                     'GET' => QueryConfig::getConfig(Query\Person\Person::class),
                     'PUT' => CommandConfig::getPutConfig(Command\Person\Update::class),
+                    'companies-house-disqualifications' => RouteConfig::getRouteConfig(
+                        'companies-house-disqualifications',
+                        [
+                            'GET' => QueryConfig::getConfig(Query\Person\CompaniesHouseDisqualifications::class),
+                        ]
+                    ),
                 ]
             ),
         ]
