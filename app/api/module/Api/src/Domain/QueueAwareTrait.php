@@ -31,19 +31,6 @@ trait QueueAwareTrait
     }
 
     /**
-     * Generates command for adding a nysiis request to the queue
-     *
-     * @param int         $entityId         entity id (transport manager)
-     * @param string|null $processAfterDate wait until this date to process
-     *
-     * @return CreateQueue
-     */
-    public function nysiisQueueCmd($entityId, $processAfterDate = null)
-    {
-        return $this->createQueue($entityId, Queue::TYPE_UPDATE_NYSIIS_TM_NAME, ['id' => $entityId], $processAfterDate);
-    }
-
-    /**
      * Generates command for adding a queue job
      *
      * @param int         $entityId         id of the record being processed

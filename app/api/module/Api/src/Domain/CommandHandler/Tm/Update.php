@@ -12,7 +12,6 @@ use Dvsa\Olcs\Transfer\Command\Tm\Update as UpdateTmCmd;
 use Dvsa\Olcs\Api\Domain\Command\Result;
 use Dvsa\Olcs\Api\Domain\CommandHandler\AbstractCommandHandler;
 use Dvsa\Olcs\Api\Domain\CommandHandler\TransactionedInterface;
-use Dvsa\Olcs\Api\Domain\QueueAwareTrait;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\Olcs\Api\Entity\Tm\TransportManager as TransportManagerEntity;
 use Dvsa\Olcs\Api\Domain\Exception\RuntimeException;
@@ -21,7 +20,6 @@ use Dvsa\Olcs\Api\Domain\Exception\NotFoundException;
 
 final class Update extends AbstractCommandHandler implements TransactionedInterface, CacheAwareInterface
 {
-    use QueueAwareTrait;
     use CacheAwareTrait;
 
     /**
@@ -173,12 +171,6 @@ final class Update extends AbstractCommandHandler implements TransactionedInterf
         );
 
         $this->getRepo('TransportManager')->save($transportManager);
-
-        $this->result->merge(
-            $this->handleSideEffect(
-                $this->nysiisQueueCmd($transportManager->getId())
-            )
-        );
 
         return $transportManager;
     }
