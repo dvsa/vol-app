@@ -140,7 +140,6 @@
     },
     "Dvsa\\Olcs\\Api\\Service\\Nr\\Mapping\\CgrResponseXml": "Dvsa\\Olcs\\Api\\Service\\Nr\\Mapping\\CgrResponseXml",
     "Dvsa\\Olcs\\Api\\Service\\Nr\\MsiResponse": "Dvsa\\Olcs\\Api\\Service\\Nr\\MsiResponse",
-    "Dvsa\\Olcs\\Api\\Service\\Nysiis\\NysiisRestClient": "Dvsa\\Olcs\\Api\\Service\\Nysiis\\NysiisRestClient",
     "Dvsa\\Olcs\\Api\\Service\\Permits\\Allocate\\BilateralCriteriaFactory": "Dvsa\\Olcs\\Api\\Service\\Permits\\Allocate\\BilateralCriteriaFactory",
     "Dvsa\\Olcs\\Api\\Service\\Permits\\Allocate\\EmissionsStandardCriteriaFactory": "Dvsa\\Olcs\\Api\\Service\\Permits\\Allocate\\EmissionsStandardCriteriaFactory",
     "Dvsa\\Olcs\\Api\\Service\\Permits\\AnswersSummary\\AnswersSummaryFactory": "Dvsa\\Olcs\\Api\\Service\\Permits\\AnswersSummary\\AnswersSummaryFactory",
@@ -827,7 +826,7 @@
     "CommandHandlerManager": {
       "class": "Dvsa\\Olcs\\Api\\Domain\\CommandHandlerManager",
       "config_key": null,
-      "plugins": 906,
+      "plugins": 905,
       "not_created": {
         "Dvsa\\Olcs\\Api\\Domain\\Command\\Bus\\Ebsr\\ProcessRequestMap": {
           "error": "Laminas\\ServiceManager\\Exception\\ServiceNotCreatedException: Service with name \"Dvsa\\Olcs\\Api\\Service\\Ebsr\\S3Processor\" could not be created. Reason: Found 1 error while validating the input provided for the AssumeRole operation:"
@@ -1103,7 +1102,7 @@
     "ValidationHandlerManager": {
       "class": "Dvsa\\Olcs\\Api\\Domain\\ValidationHandlerManager",
       "config_key": null,
-      "plugins": 1449,
+      "plugins": 1448,
       "not_created": []
     },
     "ValidatorManager": {

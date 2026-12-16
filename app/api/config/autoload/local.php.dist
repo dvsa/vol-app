@@ -283,15 +283,6 @@ return [
       ],
     ],
   ],
-  'nysiis' => [
-    'soap' => new \Laminas\Stdlib\ArrayUtils\MergeRemoveKey(),
-    'rest' => [
-      'uri' => 'http://localhost:8080/nysiis-1.0/nysiis/convert',
-      'options' => [
-        'timeout' => 5
-      ]
-    ]
-  ],
   'olcs-doctrine' => [
     // Filled in by the AWS sync step of `npm run refresh`. Left null, encrypted columns can't be read or written.
     'encryption_key' => null
