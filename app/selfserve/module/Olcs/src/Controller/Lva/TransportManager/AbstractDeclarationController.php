@@ -79,8 +79,8 @@ abstract class AbstractDeclarationController extends AbstractController
         $params = [
             // No vsprintf without params: the wording can be admin-edited Long Text, and a % in it would break the page
             'content' => $markupParams === []
-                ? $translationHelper->translate($this->declarationMarkup)
-                : $translationHelper->translateReplace($this->declarationMarkup, $markupParams),
+                ? $translationHelper->translate($this->getDeclarationMarkup())
+                : $translationHelper->translateReplace($this->getDeclarationMarkup(), $markupParams),
             'tmFullName' => $this->getTmName(),
             'backText' => 'common.link.back.label',
             'backLink' => $this->getBackLink()
@@ -123,6 +123,11 @@ abstract class AbstractDeclarationController extends AbstractController
     protected function getTranslatedDeclarationMarkupParams(TranslationHelperService $translator)
     {
         return [];
+    }
+
+    protected function getDeclarationMarkup(): string
+    {
+        return $this->declarationMarkup;
     }
 
     protected function digitalSignatureAction(): \Laminas\Http\Response

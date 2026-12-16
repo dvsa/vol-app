@@ -12,6 +12,14 @@ use PHPUnit\Framework\TestCase;
 final class DeclarationPartialsTest extends TestCase
 {
     private const string PARTIALS = __DIR__ . '/../../../../../../module/Snapshot/config/language/partials';
+    private const string COMMON_PARTIALS = __DIR__
+        . '/../../../../../../../../lib/olcs-common/Common/config/language/partials';
+    private const array LONG_TEXT = [
+        'markup-application-declaration-*',
+        'markup-variation-declaration-*',
+        'markup-continuation-full-declaration-*',
+        TransportManagerDeclarationReviewService::GB_DECLARATION,
+    ];
 
     #[DataProvider('dpDeclarations')]
     public function testShippedWordingIsWhatTheLongTextEditorWouldSave(string $file): void
@@ -24,22 +32,24 @@ final class DeclarationPartialsTest extends TestCase
     public function testTheTmDeclarationShipsTheSameWordingToSelfserveAndTheSnapshot(): void
     {
         $this->assertFileEquals(
-            __DIR__ . '/../../../../../../../../lib/olcs-common/Common/config/language/partials/en_GB/'
-                . TransportManagerDeclarationReviewService::GB_DECLARATION . '.phtml',
+            self::COMMON_PARTIALS . '/en_GB/' . TransportManagerDeclarationReviewService::GB_DECLARATION . '.phtml',
             self::PARTIALS . '/en_GB/' . TransportManagerDeclarationReviewService::GB_DECLARATION . '.phtml'
         );
     }
 
+    public function testNoNiPartialSharesALongTextKey(): void
+    {
+        // An NI text saved on the record would replace such a partial, and NI wording that has slots would lose them
+        foreach ([self::PARTIALS, self::COMMON_PARTIALS] as $root) {
+            foreach (self::LONG_TEXT as $pattern) {
+                $this->assertSame([], glob($root . '/*_NI/' . $pattern . '.phtml'));
+            }
+        }
+    }
+
     public static function dpDeclarations(): \Iterator
     {
-        $patterns = [
-            'markup-application-declaration-*',
-            'markup-variation-declaration-*',
-            'markup-continuation-full-declaration-*',
-            TransportManagerDeclarationReviewService::GB_DECLARATION,
-        ];
-
-        foreach ($patterns as $pattern) {
+        foreach (self::LONG_TEXT as $pattern) {
             foreach (glob(self::PARTIALS . '/*/' . $pattern . '.phtml') as $file) {
                 yield basename(dirname($file)) . '/' . basename($file, '.phtml') => [$file];
             }
