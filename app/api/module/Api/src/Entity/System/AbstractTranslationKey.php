@@ -82,20 +82,6 @@ abstract class AbstractTranslationKey implements BundleSerializableInterface, Js
     #[ORM\Column(type: 'string', name: 'description', length: 512, nullable: true)]
     protected $description;
 
-    #[ORM\Column(type: 'string', name: 'format', length: 16, nullable: false, options: ['default' => 'text'])]
-    protected string $format = 'text';
-
-    public function getFormat(): string
-    {
-        return $this->format;
-    }
-
-    public function setFormat(string $format): static
-    {
-        $this->format = $format;
-        return $this;
-    }
-
     /**
      * Version
      *
@@ -112,6 +98,14 @@ abstract class AbstractTranslationKey implements BundleSerializableInterface, Js
      */
     #[ORM\OneToMany(targetEntity: \Dvsa\Olcs\Api\Entity\System\TranslationKeyText::class, mappedBy: 'translationKey')]
     protected $translationKeyTexts;
+
+    /**
+     * Format
+     *
+     * @var string
+     */
+    #[ORM\Column(type: 'string', name: 'format', length: 16, nullable: false, options: ['default' => 'text'])]
+    protected $format = 'text';
 
     /**
      * Initialise the collections
@@ -335,6 +329,30 @@ abstract class AbstractTranslationKey implements BundleSerializableInterface, Js
         }
 
         return $this;
+    }
+
+    /**
+     * Set the format
+     *
+     * @param string $format new value being set
+     *
+     * @return static
+     */
+    public function setFormat($format)
+    {
+        $this->format = $format;
+
+        return $this;
+    }
+
+    /**
+     * Get the format
+     *
+     * @return string
+     */
+    public function getFormat()
+    {
+        return $this->format;
     }
 
     /**

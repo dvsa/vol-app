@@ -32,16 +32,12 @@ final class Create extends AbstractCommandHandler implements TransactionedInterf
         /**
          * @var CreateTranslationKeyCmd $command
          */
-        if ($command->getFormat() === 'editorjs' && Update::prepareTranslations($command->getTranslationsArray(), 'editorjs') === []) {
-            throw new ValidationException(['translationsArray' => 'At least one language is required']);
-        }
-
         $repo = $this->getRepo('TranslationKey');
 
         $translationKey = TranslationKey::create(
             $command->getTranslationKey(),
             (string) $command->getDescription(),
-            $command->getFormat() ?? 'text',
+            $command->getFormat() ?? TranslationKey::FORMAT_TEXT,
         );
         try {
             $repo->save($translationKey);

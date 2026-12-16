@@ -15,8 +15,11 @@ use Setono\EditorJS\BlockRenderer\ParagraphBlockRenderer;
  */
 class ConverterService
 {
+    private const string GOVUK_SANITIZE_SCHEMA = __DIR__ . '/../../../config/editorjs/govuk-sanitize-schema.json';
+
     private readonly Parser $parser;
     private readonly Renderer $renderer;
+    private ?GovukHtmlPurifier $govukPurifier = null;
 
     public function __construct()
     {
@@ -43,7 +46,7 @@ class ConverterService
         }
 
         try {
-            $parserResult = $this->parser->parse($this->adaptGovukLongTextForParser($jsonData));
+            $parserResult = $this->parser->parse($jsonData);
             $html = $this->renderer->render($parserResult);
             return $this->cleanOutputHtml($html, $allowInlineImages);
         } catch (\Exception $e) {
@@ -51,41 +54,19 @@ class ConverterService
         }
     }
 
+
     /**
-     * The shared GOV.UK Editor.js tool uses newer block names and list-style
-     * values than Setono's parser. Adapt those values at the conversion
-     * boundary, leaving stored JSON and existing EditorJS consumers unchanged.
+     * Purify HTML the GOV.UK EditorJS library rendered in the browser
      */
-    private function adaptGovukLongTextForParser(string $jsonData): string
+    public function purifyGovukHtml(string $html): string
     {
-        $data = json_decode($jsonData, true, flags: JSON_THROW_ON_ERROR);
+        $this->govukPurifier ??= GovukHtmlPurifier::fromSchemaFile(
+            $this->buildPurifierConfig(),
+            self::GOVUK_SANITIZE_SCHEMA
+        );
 
-        if (!is_array($data) || !isset($data['blocks']) || !is_array($data['blocks'])) {
-            return $jsonData;
-        }
-
-        foreach ($data['blocks'] as $index => $block) {
-            if (!is_array($block)) {
-                continue;
-            }
-
-            if (($block['type'] ?? null) === 'heading') {
-                $data['blocks'][$index]['type'] = 'header';
-            }
-
-            if (($block['type'] ?? null) === 'list' && isset($block['data']) && is_array($block['data'])) {
-                $style = $block['data']['style'] ?? null;
-                if ($style === 'number') {
-                    $data['blocks'][$index]['data']['style'] = 'ordered';
-                } elseif ($style === 'bullet') {
-                    $data['blocks'][$index]['data']['style'] = 'unordered';
-                }
-            }
-        }
-
-        return json_encode($data, JSON_THROW_ON_ERROR);
+        return $this->govukPurifier->purify($html);
     }
-
 
     /**
      * Clean HTML output after conversion
