@@ -208,6 +208,9 @@ final class HttpContractTest extends FrameworkTestCase
 
         yield 'command replace list' => [$replaceList, StandIns::command(RenewIrfoPsvAuth::class, $result)];
         yield 'command replace list not found' => [$replaceList, StandIns::command(RenewIrfoPsvAuth::class, new NotFoundException())];
+        // Only these two answer differently from update(), so only they show which method a collection PUT reached
+        yield 'command replace list forbidden' => [$replaceList, StandIns::command(RenewIrfoPsvAuth::class, new ForbiddenException())];
+        yield 'command replace list optimistic lock' => [$replaceList, StandIns::command(RenewIrfoPsvAuth::class, new OptimisticLockException('Locked', null))];
         yield 'command delete list' => [$deleteList, StandIns::command(DeleteConditionUndertakingList::class, $result)];
         yield 'command delete list not found' => [$deleteList, StandIns::command(DeleteConditionUndertakingList::class, new NotFoundException())];
     }
