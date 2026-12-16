@@ -43,25 +43,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
         $this->continuationDetail->setLicence($mockLicence);
 
         $mockTranslator = m::mock(TranslatorInterface::class)->shouldReceive('translate')->andReturnUsing(
-            function ($message) {
-                // No managed wording yet, so the long text key falls back to the partials
-                if (str_starts_with((string) $message, 'markup-continuation-full-declaration-')) {
-                    return $message;
-                }
-
-                if (
-                    $message == 'markup-continuation-declaration-goods-gb' ||
-                    $message == 'markup-continuation-declaration-goods-ni'
-                ) {
-                    return $message . '_translated(%s,%s)';
-                }
-
-                if ($message == 'markup-continuation-declaration-goods-gb-sn') {
-                    return $message . '_translated(%s)';
-                }
-
-                return $message . '_translated(%s)';
-            }
+            static fn($message) => $message . '_translated(%s)'
         )->getMock();
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
@@ -79,7 +61,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
         $this->assertEquals(
             [
                 'mainItems' => [
-                    ['markup' => 'markup-continuation-declaration-psv-restricted_translated()'],
+                    ['markup' => 'markup-continuation-full-declaration-psv-restricted_translated(%s)'],
                     [
                         'header' => 'continuations.declaration.signature-details',
                         'items' => [
@@ -129,255 +111,41 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
 
     public static function getConfigFromDataDeclarationMarkupDataProvider(): \Iterator
     {
-        yield [
-            'markup-continuation-declaration-goods-gb_translated'
-                . '(markup-continuation-declaration-goods-gb-operating-centres-not-lgv_translated(%s),)',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            Licence::LICENCE_TYPE_RESTRICTED,
-            false,
-            false,
-        ];
-        yield [
-            'markup-continuation-declaration-goods-ni_translated'
-                . '(markup-continuation-declaration-goods-ni-operating-centres-not-lgv_translated(%s),)',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            Licence::LICENCE_TYPE_RESTRICTED,
-            true,
-            false,
-        ];
-        yield [
-            'markup-continuation-declaration-goods-gb_translated'
-                . '(markup-continuation-declaration-goods-gb-operating-centres-not-lgv_translated(%s),)',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            Licence::LICENCE_TYPE_SPECIAL_RESTRICTED,
-            false,
-            false,
-        ];
-        yield [
-            'markup-continuation-declaration-goods-ni_translated'
-                . '(markup-continuation-declaration-goods-ni-operating-centres-not-lgv_translated(%s),)',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            Licence::LICENCE_TYPE_SPECIAL_RESTRICTED,
-            true,
-            false,
-        ];
-        yield [
-            'markup-continuation-declaration-goods-gb-sn_translated'
-                . '(markup-continuation-declaration-goods-gb-sn-standard_translated(%s))',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            Licence::LICENCE_TYPE_STANDARD_NATIONAL,
-            false,
-            false,
-        ];
-        yield [
-            'markup-continuation-declaration-goods-ni_translated'
-                . '(markup-continuation-declaration-goods-ni-operating-centres-not-lgv_translated(%s),'
-                . 'markup-continuation-declaration-goods-ni-standard_translated(%s))',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            Licence::LICENCE_TYPE_STANDARD_NATIONAL,
-            true,
-            false,
-        ];
-        yield [
-            'markup-continuation-declaration-goods-gb-sn_translated'
-                . '(markup-continuation-declaration-goods-gb-sn-standard_translated(%s))',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL,
-            false,
-            false,
-        ];
-        yield [
-            'markup-continuation-declaration-goods-ni_translated'
-                . '(markup-continuation-declaration-goods-ni-operating-centres-not-lgv_translated(%s),'
-                . 'markup-continuation-declaration-goods-ni-standard_translated(%s))',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL,
-            true,
-            false,
-        ];
-        yield [
-            'markup-continuation-declaration-goods-gb-sn_translated'
-                . '(markup-continuation-declaration-goods-gb-sn-standard_translated(%s))',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL,
-            false,
-            true,
-        ];
-        yield [
-            'markup-continuation-declaration-goods-ni_translated'
-                . '(markup-continuation-declaration-goods-operating-centres-lgv_translated(%s),'
-                . 'markup-continuation-declaration-goods-ni-standard_translated(%s))',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL,
-            true,
-            true,
-        ];
-        yield [
-            'markup-continuation-declaration-psv-restricted_translated()',
-            Licence::LICENCE_CATEGORY_PSV,
-            Licence::LICENCE_TYPE_RESTRICTED,
-            false,
-            false,
-        ];
-        yield [
-            'markup-continuation-declaration-psv-restricted_translated()',
-            Licence::LICENCE_CATEGORY_PSV,
-            Licence::LICENCE_TYPE_RESTRICTED,
-            true,
-            false,
-        ];
-        yield [
-            'markup-continuation-declaration-psv-sr_translated()',
-            Licence::LICENCE_CATEGORY_PSV,
-            Licence::LICENCE_TYPE_SPECIAL_RESTRICTED,
-            false,
-            false,
-        ];
-        yield [
-            'markup-continuation-declaration-psv-sr_translated()',
-            Licence::LICENCE_CATEGORY_PSV,
-            Licence::LICENCE_TYPE_SPECIAL_RESTRICTED,
-            true,
-            false,
-        ];
-        yield [
-            'markup-continuation-declaration-psv_translated()',
-            Licence::LICENCE_CATEGORY_PSV,
-            Licence::LICENCE_TYPE_STANDARD_NATIONAL,
-            false,
-            false,
-        ];
-        yield [
-            'markup-continuation-declaration-psv_translated()',
-            Licence::LICENCE_CATEGORY_PSV,
-            Licence::LICENCE_TYPE_STANDARD_NATIONAL,
-            true,
-            false,
-        ];
-        yield [
-            'markup-continuation-declaration-psv_translated()',
-            Licence::LICENCE_CATEGORY_PSV,
-            Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL,
-            false,
-            false,
-        ];
-        yield [
-            'markup-continuation-declaration-psv_translated()',
-            Licence::LICENCE_CATEGORY_PSV,
-            Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL,
-            true,
-            false,
-        ];
-    }
+        $goods = Licence::LICENCE_CATEGORY_GOODS_VEHICLE;
+        $psv = Licence::LICENCE_CATEGORY_PSV;
+        $restricted = Licence::LICENCE_TYPE_RESTRICTED;
+        $national = Licence::LICENCE_TYPE_STANDARD_NATIONAL;
+        $international = Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL;
+        $special = Licence::LICENCE_TYPE_SPECIAL_RESTRICTED;
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('getLongTextDeclarationMarkupDataProvider')]
-    public function testGetLongTextDeclarationMarkup(
-        string $expected,
-        string $goodsOrPsv,
-        string $licenceType,
-        bool $isNi,
-        bool $isLgv,
-    ): void {
-        $this->continuationDetail->getLicence()->setGoodsOrPsv(new RefData($goodsOrPsv));
-        $this->continuationDetail->getLicence()->setLicenceType(new RefData($licenceType));
-        if ($isNi) {
-            $this->continuationDetail->getLicence()->setTrafficArea(new TrafficArea()->setIsNi(true));
+        $cases = [
+            'goods, restricted' => ['goods-gb-restricted', $goods, $restricted, false, false],
+            'goods, restricted, ni' => ['goods-ni-restricted', $goods, $restricted, true, false],
+            'goods, standard national' => ['goods-gb-standard', $goods, $national, false, false],
+            'goods, standard national, ni' => ['goods-ni-standard', $goods, $national, true, false],
+            'goods, standard international' => ['goods-gb-standard', $goods, $international, false, false],
+            'goods, standard international, ni' => ['goods-ni-standard', $goods, $international, true, false],
+            'goods, standard international, lgv' => ['goods-gb-standard', $goods, $international, false, true],
+            'goods, standard international, lgv, ni' => ['goods-ni-lgv', $goods, $international, true, true],
+            'psv, restricted' => ['psv-restricted', $psv, $restricted, false, false],
+            'psv, restricted, ni' => ['psv-restricted', $psv, $restricted, true, false],
+            'psv, special restricted' => ['psv-special-restricted', $psv, $special, false, false],
+            'psv, special restricted, ni' => ['psv-special-restricted', $psv, $special, true, false],
+            'psv, standard national' => ['psv-standard', $psv, $national, false, false],
+            'psv, standard national, ni' => ['psv-standard', $psv, $national, true, false],
+            'psv, standard international' => ['psv-standard', $psv, $international, false, false],
+            'psv, standard international, ni' => ['psv-standard', $psv, $international, true, false],
+        ];
+
+        foreach ($cases as $name => [$variant, $goodsOrPsv, $licenceType, $isNi, $isLgv]) {
+            yield $name => [
+                'markup-continuation-full-declaration-' . $variant . '_translated(%s)',
+                $goodsOrPsv,
+                $licenceType,
+                $isNi,
+                $isLgv,
+            ];
         }
-        $this->continuationDetail->getLicence()->shouldReceive('isLgv')->andReturn($isLgv);
-
-        $translator = m::mock(TranslatorInterface::class);
-        $translator->expects('translate')->with($expected)->andReturn('managed wording');
-
-        $services = m::mock(AbstractReviewServiceServices::class);
-        $services->expects('getTranslator')->withNoArgs()->andReturn($translator);
-
-        self::assertSame(
-            'managed wording',
-            (new DeclarationReviewService($services))->getLongTextDeclarationMarkup($this->continuationDetail)
-        );
-    }
-
-    public static function getLongTextDeclarationMarkupDataProvider(): \Iterator
-    {
-        yield 'goods GB standard' => [
-            'markup-continuation-full-declaration-goods-gb-standard',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            Licence::LICENCE_TYPE_STANDARD_NATIONAL,
-            false,
-            false,
-        ];
-        yield 'goods GB LGV' => [
-            'markup-continuation-full-declaration-goods-gb-standard',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL,
-            false,
-            true,
-        ];
-        yield 'goods GB restricted' => [
-            'markup-continuation-full-declaration-goods-gb-restricted',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            Licence::LICENCE_TYPE_RESTRICTED,
-            false,
-            false,
-        ];
-        yield 'goods NI LGV' => [
-            'markup-continuation-full-declaration-goods-ni-lgv',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL,
-            true,
-            true,
-        ];
-        yield 'goods NI restricted' => [
-            'markup-continuation-full-declaration-goods-ni-restricted',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            Licence::LICENCE_TYPE_RESTRICTED,
-            true,
-            false,
-        ];
-        yield 'PSV special restricted' => [
-            'markup-continuation-full-declaration-psv-special-restricted',
-            Licence::LICENCE_CATEGORY_PSV,
-            Licence::LICENCE_TYPE_SPECIAL_RESTRICTED,
-            false,
-            false,
-        ];
-    }
-
-    public function testGetLongTextDeclarationMarkupFallsBackToThePartialsWhenThereIsNoContent(): void
-    {
-        $translator = m::mock(TranslatorInterface::class);
-        $translator->expects('translate')
-            ->with('markup-continuation-full-declaration-psv-restricted')
-            ->andReturn('markup-continuation-full-declaration-psv-restricted');
-        $translator->expects('translate')
-            ->with('markup-continuation-declaration-psv-restricted')
-            ->andReturn('partial wording');
-
-        $services = m::mock(AbstractReviewServiceServices::class);
-        $services->expects('getTranslator')->withNoArgs()->andReturn($translator);
-
-        self::assertSame(
-            'partial wording',
-            (new DeclarationReviewService($services))->getLongTextDeclarationMarkup($this->continuationDetail)
-        );
-    }
-
-    public function testGetConfigFromDataUsesTheManagedWording(): void
-    {
-        $translator = m::mock(TranslatorInterface::class);
-        $translator->expects('translate')
-            ->with('continuations.declaration.signature-type.unknown')
-            ->andReturn('unknown');
-        $translator->expects('translate')
-            ->with('markup-continuation-full-declaration-psv-restricted')
-            ->andReturn('managed wording');
-
-        $services = m::mock(AbstractReviewServiceServices::class);
-        $services->expects('getTranslator')->withNoArgs()->andReturn($translator);
-
-        $config = (new DeclarationReviewService($services))->getConfigFromData($this->continuationDetail);
-
-        self::assertSame(['markup' => 'managed wording'], $config['mainItems'][0]);
     }
 
     public function testGetConfigFromDataNoSignature(): void
@@ -387,7 +155,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
         $this->assertEquals(
             [
                 'mainItems' => [
-                    ['markup' => 'markup-continuation-declaration-psv-restricted_translated()'],
+                    ['markup' => 'markup-continuation-full-declaration-psv-restricted_translated(%s)'],
                     [
                         'header' => 'continuations.declaration.signature-details',
                         'items' => [
@@ -411,7 +179,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
         $this->assertEquals(
             [
                 'mainItems' => [
-                    ['markup' => 'markup-continuation-declaration-psv-restricted_translated()'],
+                    ['markup' => 'markup-continuation-full-declaration-psv-restricted_translated(%s)'],
                     [
                         'header' => 'continuations.declaration.signature-details',
                         'items' => [
@@ -444,7 +212,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
         $this->assertEquals(
             [
                 'mainItems' => [
-                    ['markup' => 'markup-continuation-declaration-psv-restricted_translated()'],
+                    ['markup' => 'markup-continuation-full-declaration-psv-restricted_translated(%s)'],
                     [
                         'header' => 'continuations.declaration.signature-details',
                         'items' => [

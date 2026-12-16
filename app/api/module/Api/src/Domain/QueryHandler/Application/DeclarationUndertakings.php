@@ -5,7 +5,6 @@ namespace Dvsa\Olcs\Api\Domain\QueryHandler\Application;
 use Dvsa\Olcs\Api\Domain\QueryHandler\AbstractQueryHandler;
 use Dvsa\Olcs\Api\Entity\Application\Application as ApplicationEntity;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\ApplicationReview\Section\ApplicationUndertakingsReviewService;
-use Dvsa\Olcs\Snapshot\Service\Snapshots\ApplicationReview\Section\VariationUndertakingsReviewService;
 use Dvsa\Olcs\Transfer\Query\QueryInterface;
 use Psr\Container\ContainerInterface;
 use Psr\Container\ContainerExceptionInterface;
@@ -24,8 +23,6 @@ class DeclarationUndertakings extends AbstractQueryHandler
      * @var ApplicationUndertakingsReviewService
      */
     protected $reviewService;
-
-    private VariationUndertakingsReviewService $variationReviewService;
 
     #[\Override]
     public function handleQuery(QueryInterface $query)
@@ -50,13 +47,11 @@ class DeclarationUndertakings extends AbstractQueryHandler
 
     protected function getUndertakings(ApplicationEntity $application)
     {
-        $data = $application->serialize(['licence' => ['licenceType']]);
+        $data = $application->serialize();
         $data['isGoods'] = $application->isGoods();
         $data['isInternal'] = false;
 
-        $reviewService = $application->isVariation() ? $this->variationReviewService : $this->reviewService;
-
-        return $reviewService->getLongTextMarkup($data);
+        return $this->reviewService->getMarkup($data);
     }
 
     /**
@@ -73,7 +68,6 @@ class DeclarationUndertakings extends AbstractQueryHandler
         $fullContainer = $container;
 
         $this->reviewService = $container->get('Review\ApplicationUndertakings');
-        $this->variationReviewService = $container->get('Review\VariationUndertakings');
         return parent::__invoke($fullContainer, $requestedName, $options);
     }
 }

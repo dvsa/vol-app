@@ -47,7 +47,7 @@ class DeclarationReviewService extends AbstractReviewService
         }
         $mainItems = [
             [
-                'markup' => $this->getLongTextDeclarationMarkup($continuationDetail)
+                'markup' => $this->getDeclarationMarkup($continuationDetail)
             ],
             [
                 'header' => 'continuations.declaration.signature-details',
@@ -99,65 +99,10 @@ class DeclarationReviewService extends AbstractReviewService
      */
     public function getDeclarationMarkup(ContinuationDetail $continuationDetail)
     {
-        $additional = [];
-
-        $licence = $continuationDetail->getLicence();
-        if ($licence->isGoods()) {
-            // Goods
-            if ($licence->isNi()) {
-                $markupKey = 'markup-continuation-declaration-goods-ni';
-                $markupStandard = 'markup-continuation-declaration-goods-ni-standard';
-                $markupOperatingCentres = 'markup-continuation-declaration-goods-ni-operating-centres-not-lgv';
-            } elseif ($licence->isStandardNational() || $licence->isStandardInternational()) {
-                $markupKey = 'markup-continuation-declaration-goods-gb-sn';
-                $markupStandard = 'markup-continuation-declaration-goods-gb-sn-standard';
-                // Operating centres text is hardcoded in the goods-gb-sn template
-                $markupOperatingCentres = null;
-            } else {
-                $markupKey = 'markup-continuation-declaration-goods-gb';
-                $markupStandard = 'markup-continuation-declaration-goods-gb-standard';
-                $markupOperatingCentres = 'markup-continuation-declaration-goods-gb-operating-centres-not-lgv';
-            }
-
-            if ($licence->isLgv() && $markupOperatingCentres !== null) {
-                $markupOperatingCentres = 'markup-continuation-declaration-goods-operating-centres-lgv';
-            }
-
-            if ($markupOperatingCentres !== null) {
-                $additional[] = $this->translate($markupOperatingCentres);
-            }
-        } else {
-            // PSV
-            if ($licence->isSpecialRestricted()) {
-                $markupKey = 'markup-continuation-declaration-psv-sr';
-            } elseif ($licence->isRestricted()) {
-                $markupKey = 'markup-continuation-declaration-psv-restricted';
-            } else {
-                $markupKey = 'markup-continuation-declaration-psv';
-            }
-        }
-
-        if (!empty($markupStandard) && ($licence->isStandardNational() || $licence->isStandardInternational())) {
-            // add extra bullets if licence is a standard
-            $additional[] = $this->translate($markupStandard);
-        } else {
-            $additional[] = '';
-        }
-        $markup = $this->translateReplace($markupKey, $additional);
-
-        return $markup;
-    }
-
-    /**
-     * Declaration wording managed in Long Text, falling back to the partials
-     * until the content has been added
-     */
-    public function getLongTextDeclarationMarkup(ContinuationDetail $continuationDetail): string
-    {
         $licence = $continuationDetail->getLicence();
         $isStandard = $licence->isStandardNational() || $licence->isStandardInternational();
 
-        $type = match (true) {
+        $variant = match (true) {
             !$licence->isGoods() && $licence->isSpecialRestricted() => 'psv-special-restricted',
             !$licence->isGoods() && $licence->isRestricted() => 'psv-restricted',
             !$licence->isGoods() => 'psv-standard',
@@ -168,10 +113,7 @@ class DeclarationReviewService extends AbstractReviewService
             default => 'goods-gb-restricted',
         };
 
-        $key = 'markup-continuation-full-declaration-' . $type;
-        $markup = $this->translate($key);
-
-        return $markup === $key ? $this->getDeclarationMarkup($continuationDetail) : $markup;
+        return $this->translate('markup-continuation-full-declaration-' . $variant);
     }
 
     /**
