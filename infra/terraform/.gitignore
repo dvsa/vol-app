@@ -1,6 +1,5 @@
-#Ignore tf lock files and associated transient lock files
+# Ignore transient Terraform lock files
 .terraform.tfstate.lock.info
-.terraform.lock.hcl
 #Ignore state files, this uses a remote state
 *.tfstate
 *.tfstate.*

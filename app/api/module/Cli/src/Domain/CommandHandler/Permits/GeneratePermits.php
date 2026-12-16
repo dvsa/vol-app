@@ -31,6 +31,8 @@ final class GeneratePermits extends AbstractCommandHandler
     #[\Override]
     public function handleCommand(CommandInterface $command)
     {
+        $this->result = new Result();
+
         $ids = $command->getIds();
 
         if (empty($ids)) {

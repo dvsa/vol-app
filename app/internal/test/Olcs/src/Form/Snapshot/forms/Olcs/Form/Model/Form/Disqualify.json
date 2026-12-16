@@ -41,6 +41,22 @@
     {
       "flags": [],
       "spec": {
+        "name": "checkCompaniesHouse",
+        "attributes": {
+          "id": "checkCompaniesHouse",
+          "data-module": "govuk-button",
+          "type": "submit",
+          "class": "govuk-button govuk-button--secondary"
+        },
+        "options": {
+          "label": "form.disqualify.check-companies-house"
+        },
+        "type": "\\Common\\Form\\Elements\\InputFilters\\ActionButton"
+      }
+    },
+    {
+      "flags": [],
+      "spec": {
         "name": "isDisqualified",
         "attributes": {
           "id": "isDisqualified"

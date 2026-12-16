@@ -16,6 +16,12 @@ if (isset($sectionText)) {
     ?><p><?php echo $this->translate($sectionText); ?></p><?php
 }
 
+// Text typed by someone else, shown as written: it is not a translation key and must not go through translate()
+if (!empty($quotedText)) {
+    ?><p><?php echo $this->translate($quotedTextLabel); ?></p>
+    <div class="govuk-inset-text"><?php echo nl2br($this->escapeHtml($quotedText)); ?></div><?php
+}
+
 $messages = $this->flashMessengerAll('norender')->getMessagesFromNamespace('prominent-error');
 
 foreach ($messages as $message) {

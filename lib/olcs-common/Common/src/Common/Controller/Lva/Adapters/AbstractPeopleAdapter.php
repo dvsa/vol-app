@@ -220,6 +220,20 @@ abstract class AbstractPeopleAdapter extends AbstractControllerAwareAdapter impl
     {
     }
 
+    public function createImportTable(array $officers): TableBuilder
+    {
+        return $this->container
+            ->get('Table')
+            ->prepareTable('lva-people-import', $officers);
+    }
+
+    public function createCompareTable(array $rows): TableBuilder
+    {
+        return $this->container
+            ->get('Table')
+            ->prepareTable('lva-people-compare', $rows);
+    }
+
     /**
      * Alter form for organisation
      *

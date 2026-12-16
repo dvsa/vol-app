@@ -568,6 +568,68 @@ final class GeneratePermitDocumentsTest extends AbstractCommandHandlerTestCase
         $this->assertEquals($expected, $result->toArray());
     }
 
+    /**
+     * Handler instances are shared, so a second batch must not include ids from the first batch
+     * and must still generate a cover letter for a licence already seen in the first batch
+     */
+    public function testHandleCommandCalledTwiceResetsState(): void
+    {
+        $licenceId = 10;
+
+        $irhpPermitType = m::mock(IrhpPermitTypeEntity::class);
+        $irhpPermitType->shouldReceive('isBilateral')->withNoArgs()->andReturn(false)
+            ->shouldReceive('isMultilateral')->withNoArgs()->andReturn(true)
+            ->shouldReceive('isEcmtShortTerm')->withNoArgs()->andReturn(false)
+            ->shouldReceive('isEcmtRemoval')->withNoArgs()->andReturn(false);
+
+        foreach ([1, 2] as $irhpPermitId) {
+            $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
+            $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getIrhpPermitType')
+                ->withNoArgs()
+                ->andReturn($irhpPermitType);
+            $irhpPermitApplication->shouldReceive('getIrhpApplication->getLicence->getId')
+                ->withNoArgs()
+                ->andReturn($licenceId);
+
+            $irhpPermit = m::mock(IrhpPermitEntity::class);
+            $irhpPermit->shouldReceive('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication);
+            $irhpPermit->shouldReceive('getId')->withNoArgs()->andReturn($irhpPermitId);
+
+            $this->repoMap['IrhpPermit']->shouldReceive('fetchById')
+                ->with($irhpPermitId, Query::HYDRATE_OBJECT)
+                ->andReturn($irhpPermit);
+        }
+
+        $this->expectedSideEffect(
+            GenerateCoverLetterDocument::class,
+            ['irhpPermit' => 1],
+            new Result()->addId('coveringLetter', 101)
+        );
+        $this->expectedSideEffect(
+            GenerateCoverLetterDocument::class,
+            ['irhpPermit' => 2],
+            new Result()->addId('coveringLetter', 102)
+        );
+        $this->expectedSideEffect(
+            GeneratePermitDocument::class,
+            ['irhpPermit' => 1],
+            new Result()->addId('permit', 201)
+        );
+        $this->expectedSideEffect(
+            GeneratePermitDocument::class,
+            ['irhpPermit' => 2],
+            new Result()->addId('permit', 202)
+        );
+
+        $this->sut->handleCommand(Cmd::create(['ids' => [1]]));
+        $result = $this->sut->handleCommand(Cmd::create(['ids' => [2]]));
+
+        $this->assertEquals(
+            ['coveringLetter' => 102, 'permit' => 202],
+            $result->getIds()
+        );
+    }
+
     public function testHandleCommandForEcmtShortTerm(): void
     {
         $irhpPermitId1 = 1;
