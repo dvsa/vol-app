@@ -162,7 +162,7 @@ export default class ResetDatabase implements ActionInterface {
 
     try {
       exec(
-        dedent`docker compose exec db /bin/bash -c "\
+        dedent`docker compose exec -T db /bin/bash -c "\
           echo '${myCnf}' > ~/.my.cnf \
           && cd /var/lib/etl \
           && bash -e ./create-base.sh olcs_be
