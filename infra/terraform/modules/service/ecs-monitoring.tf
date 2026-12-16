@@ -328,3 +328,49 @@ resource "aws_cloudwatch_dashboard" "services" {
     widgets = local.dashboard_widgets
   })
 }
+
+resource "aws_cloudwatch_metric_alarm" "alb_5xx_spike" {
+  for_each = var.environment == "prod" && var.slack_alerts_sns_topic_arn != null ? local.lb_details : {}
+
+  alarm_name          = "vol-app-prod-${each.key}-alb-5xx-spike"
+  alarm_description   = "Critical: sustained ALB 5xx responses indicate an application outage or widespread service failure"
+  comparison_operator = "GreaterThanThreshold"
+  evaluation_periods  = 2
+  datapoints_to_alarm = 2
+  threshold           = 20
+  period              = 300
+  metric_name         = "HTTPCode_ELB_5XX_Count"
+  namespace           = "AWS/ApplicationELB"
+  statistic           = "Sum"
+  treat_missing_data  = "notBreaching"
+
+  dimensions = {
+    LoadBalancer = each.value.lb_arn
+  }
+
+  alarm_actions = [var.slack_alerts_sns_topic_arn]
+  ok_actions    = [var.slack_alerts_sns_topic_arn]
+}
+
+resource "aws_cloudwatch_metric_alarm" "ecs_healthy_capacity" {
+  for_each = var.environment == "prod" && var.slack_alerts_sns_topic_arn != null ? var.services : {}
+
+  alarm_name          = "vol-app-prod-${each.key}-ecs-below-healthy-capacity"
+  alarm_description   = "Critical: ECS running task capacity is below the configured minimum healthy capacity"
+  comparison_operator = "LessThanThreshold"
+  evaluation_periods  = 2
+  datapoints_to_alarm = 2
+  threshold           = try(each.value.autoscaling_min, 1)
+  period              = 300
+  metric_name         = "RunningTaskCount"
+  namespace           = "ECS/ContainerInsights"
+  statistic           = "Average"
+  treat_missing_data  = "breaching"
+
+  dimensions = {
+    ClusterName = "vol-app-prod-${each.key}-cluster"
+  }
+
+  alarm_actions = [var.slack_alerts_sns_topic_arn]
+  ok_actions    = [var.slack_alerts_sns_topic_arn]
+}

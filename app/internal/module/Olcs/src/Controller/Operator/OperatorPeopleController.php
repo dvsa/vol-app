@@ -211,7 +211,24 @@ class OperatorPeopleController extends AbstractInternalController implements
      */
     protected function alterFormForEdit($form)
     {
-        return $this->alterForm($form);
+        $form = $this->alterForm($form);
+
+        if ($this->isPersonFromCompaniesHouse((int) $this->params()->fromRoute('id'))) {
+            $this->formHelperService->lockPersonFromCompaniesHouse($form, true, true);
+        }
+
+        return $form;
+    }
+
+    private function isPersonFromCompaniesHouse(int $organisationPersonId): bool
+    {
+        foreach ($this->loadOrganisationData()['organisationPersons'] ?? [] as $organisationPerson) {
+            if ((int) $organisationPerson['id'] === $organisationPersonId) {
+                return !empty($organisationPerson['person']['companiesHouseOfficerId']);
+            }
+        }
+
+        return false;
     }
 
     /**

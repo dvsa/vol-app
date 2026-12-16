@@ -319,6 +319,14 @@ abstract class AbstractApplication implements BundleSerializableInterface, JsonS
     protected $insolvencyDetails;
 
     /**
+     * Operator explanation of differences between people on the application and Companies House
+     *
+     * @var string|null
+     */
+    #[ORM\Column(type: 'string', name: 'people_companies_house_details', length: 4000, nullable: true)]
+    protected $peopleCompaniesHouseDetails;
+
+    /**
      * User confirms they have read safety information in application and will comply
      *
      * @var string
@@ -1644,6 +1652,30 @@ abstract class AbstractApplication implements BundleSerializableInterface, JsonS
     public function getInsolvencyDetails()
     {
         return $this->insolvencyDetails;
+    }
+
+    /**
+     * Set the people companies house details
+     *
+     * @param string $peopleCompaniesHouseDetails new value being set
+     *
+     * @return static
+     */
+    public function setPeopleCompaniesHouseDetails($peopleCompaniesHouseDetails)
+    {
+        $this->peopleCompaniesHouseDetails = $peopleCompaniesHouseDetails;
+
+        return $this;
+    }
+
+    /**
+     * Get the people companies house details
+     *
+     * @return string
+     */
+    public function getPeopleCompaniesHouseDetails()
+    {
+        return $this->peopleCompaniesHouseDetails;
     }
 
     /**

@@ -39,6 +39,8 @@ class Organisation extends AbstractOrganisation implements ContextProviderInterf
     public const ORG_TYPE_SOLE_TRADER = 'org_t_st';
     public const ORG_TYPE_IRFO = 'org_t_ir';
 
+    public const COMPANIES_HOUSE_NUMBER_LENGTH = 8;
+
     public const OPERATOR_CPID_ALL = 'op_cpid_all';
 
     public const ALLOWED_OPERATOR_LOCATION_NI = 'NI';
@@ -178,6 +180,74 @@ class Organisation extends AbstractOrganisation implements ContextProviderInterf
         return $this->getType()->getId() === self::ORG_TYPE_REGISTERED_COMPANY;
     }
 
+    public function getCompaniesHouseNumber(): ?string
+    {
+        $companyNumber = strtoupper(trim((string) $this->getCompanyOrLlpNo()));
+        $isCompany = in_array(
+            $this->getType()?->getId(),
+            [self::ORG_TYPE_REGISTERED_COMPANY, self::ORG_TYPE_LLP],
+            true
+        );
+
+        if ($companyNumber === '' || !$isCompany) {
+            return null;
+        }
+
+        $companyNumber = str_pad($companyNumber, self::COMPANIES_HOUSE_NUMBER_LENGTH, '0', STR_PAD_LEFT);
+
+        return preg_match('/^[A-Z0-9]{' . self::COMPANIES_HOUSE_NUMBER_LENGTH . '}$/', $companyNumber) === 1
+            ? $companyNumber
+            : null;
+    }
+
+    #[\Override]
+    public function setType($type)
+    {
+        $previousCompaniesHouseNumber = $this->getCompaniesHouseNumber();
+
+        parent::setType($type);
+
+        return $this->unlinkPeopleIfCompaniesHouseNumberChanged($previousCompaniesHouseNumber);
+    }
+
+    #[\Override]
+    public function setCompanyOrLlpNo($companyOrLlpNo)
+    {
+        $previousCompaniesHouseNumber = $this->getCompaniesHouseNumber();
+
+        parent::setCompanyOrLlpNo($companyOrLlpNo);
+
+        return $this->unlinkPeopleIfCompaniesHouseNumberChanged($previousCompaniesHouseNumber);
+    }
+
+    /**
+     * Imported people are only known to match the company they were imported from. Only the setters above call
+     * this, so assigning $this->type or $this->companyOrLlpNo directly would leave people linked to the old company
+     */
+    private function unlinkPeopleIfCompaniesHouseNumberChanged(?string $previousCompaniesHouseNumber): static
+    {
+        if ($previousCompaniesHouseNumber !== $this->getCompaniesHouseNumber()) {
+            $this->unlinkPeopleFromCompaniesHouse();
+        }
+
+        return $this;
+    }
+
+    private function unlinkPeopleFromCompaniesHouse(): void
+    {
+        foreach ($this->getOrganisationPersons() as $organisationPerson) {
+            $organisationPerson->getPerson()->setCompaniesHouseOfficerId(null);
+        }
+
+        foreach ($this->getLicences() as $licence) {
+            foreach ($licence->getApplications() as $application) {
+                foreach ($application->getApplicationOrganisationPersons() as $applicationOrganisationPerson) {
+                    $applicationOrganisationPerson->getPerson()->setCompaniesHouseOfficerId(null);
+                }
+            }
+        }
+    }
+
     /**
      * @return array
      * @deprecated
@@ -236,7 +306,7 @@ class Organisation extends AbstractOrganisation implements ContextProviderInterf
             $this->isIrfo = 'N';
         }
         if ($companyNumber) {
-            $this->companyOrLlpNo = $companyNumber;
+            $this->setCompanyOrLlpNo($companyNumber);
         }
         if (!empty($lastName)) {
             $this->name = trim($firstName . ' ' . $lastName);

@@ -260,4 +260,57 @@ final class UpdatePeopleTest extends AbstractCommandHandlerTestCase
         $this->assertSame(['ApplicationOrganisationPerson created'], $response->getMessages());
         $this->assertSame(['person' => 7353, 'applicationOrganisationPerson' => 54], $response->getIds());
     }
+    public function testEditingAnImportedOrgPersonKeepsTheCompaniesHouseDetails(): void
+    {
+        $command = Command::create(
+            [
+                'id' => 52,
+                'person' => 79,
+                'version' => 122,
+                'forename' => 'Changed',
+                'familyName' => 'Name',
+                'title' => 'title_mr',
+                'birthDate' => '1985-03-20',
+                'otherName' => 'Changed',
+            ]
+        );
+
+        $organisation = new \Dvsa\Olcs\Api\Entity\Organisation\Organisation();
+        $organisation->setType($this->refData['org_t_llp']);
+        $licence = new \Dvsa\Olcs\Api\Entity\Licence\Licence($organisation, new \Dvsa\Olcs\Api\Entity\System\RefData());
+        $application = new ApplicationEntity($licence, new \Dvsa\Olcs\Api\Entity\System\RefData(), 1);
+        $application->setId(52);
+
+        $person = new \Dvsa\Olcs\Api\Entity\Person\Person();
+        $person->setId(79);
+        $person->updatePerson('Jordan Lee', 'SMITHSON', null, '1985-03-14');
+        $person->setOtherName('Jo SMYTH');
+        $person->setCompaniesHouseOfficerId('aB1_cD2-e');
+
+        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($command)->andReturn($application);
+        $this->repoMap['Person']->shouldReceive('fetchById')->andReturn($person);
+        $this->repoMap['ApplicationOrganisationPerson']->shouldReceive('fetchForApplicationAndPerson')
+            ->andThrow(\Dvsa\Olcs\Api\Domain\Exception\NotFoundException::class);
+
+        $this->repoMap['Person']->shouldReceive('save')->once()->andReturnUsing(
+            function (\Dvsa\Olcs\Api\Entity\Person\Person $newPerson) use ($person) {
+                $this->assertNotSame($person, $newPerson);
+                $this->assertNull($newPerson->getId());
+                $this->assertSame('aB1_cD2-e', $newPerson->getCompaniesHouseOfficerId());
+                $this->assertSame('Jordan Lee', $newPerson->getForename());
+                $this->assertSame('SMITHSON', $newPerson->getFamilyName());
+                $this->assertSame('Jo SMYTH', $newPerson->getOtherName());
+                $this->assertSame('1985-03-20', $newPerson->getBirthDate(true)->format('Y-m-d'));
+                $this->assertSame('1985-03-14', $person->getBirthDate(true)->format('Y-m-d'));
+            }
+        );
+        $this->repoMap['ApplicationOrganisationPerson']->shouldReceive('save')->once();
+        $this->expectedSideEffect(
+            \Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion::class,
+            ['section' => 'people', 'id' => 52],
+            new \Dvsa\Olcs\Api\Domain\Command\Result()
+        );
+
+        $this->sut->handleCommand($command);
+    }
 }

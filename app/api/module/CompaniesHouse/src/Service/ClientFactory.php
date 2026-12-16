@@ -20,13 +20,35 @@ class ClientFactory implements FactoryInterface
     #[\Override]
     public function __invoke(ContainerInterface $container, $requestedName, ?array $options = null): Client
     {
-        $client = new Client();
+        $isInteractive = $requestedName === InteractiveClient::class;
+        $client = $isInteractive ? new InteractiveClient() : new Client();
 
         $httpOptions = $this->getOptions($container, 'http');
+        $authOptions = $this->getOptions($container, 'auth');
+
+        if ($isInteractive) {
+            $interactiveOptions = $this->options['interactive'] ?? [];
+            $interactiveKey = trim((string) ($interactiveOptions['auth']['username'] ?? ''));
+
+            // A parameter store value cannot be empty, so a deployed environment without its own key has " " or "null"
+            if ($interactiveKey !== '' && $interactiveKey !== 'null') {
+                $authOptions['username'] = $interactiveKey;
+                // Deployed config sets the key twice, as basic auth and as CURLOPT_USERPWD. Both must change.
+                if (isset($httpOptions['curloptions'][CURLOPT_USERPWD])) {
+                    $httpOptions['curloptions'][CURLOPT_USERPWD] = $interactiveKey . ':';
+                }
+            }
+
+            if (isset($interactiveOptions['timeout'])) {
+                $httpOptions['timeout'] = $interactiveOptions['timeout'];
+            }
+
+            $client->setRateLimit($interactiveOptions['rate_limit'] ?? 0);
+        }
+
         $httpClient = new HttpClient();
         $httpClient->setOptions($httpOptions);
 
-        $authOptions = $this->getOptions($container, 'auth');
         if (isset($authOptions['username']) && isset($authOptions['password'])) {
             $httpClient->setAuth($authOptions['username'], $authOptions['password']);
         }

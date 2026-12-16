@@ -1,4 +1,4 @@
-FROM liquibase/liquibase:5.0.2
+FROM liquibase/liquibase:5.0.5
 ARG ETL_SHA=unknown
 LABEL org.opencontainers.image.revision=$ETL_SHA
 USER root
