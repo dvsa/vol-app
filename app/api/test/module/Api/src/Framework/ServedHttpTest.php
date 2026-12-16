@@ -68,6 +68,11 @@ final class ServedHttpTest extends TestCase
 
         $response = $api->send($case, self::scenarios()[$case][0]);
 
+        self::assertSame(
+            '',
+            $api->unmetExpectations(),
+            'The stand-ins for ' . $case . " were not used as expected\nServer log:\n" . $api->log()
+        );
         JsonSnapshot::assertMatches(
             self::snapshotFile($case),
             // A fresh request: sending read the body

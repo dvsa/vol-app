@@ -1194,7 +1194,9 @@ about 12 seconds on a developer Mac. Each HTTP case boots a fresh application
 (about 70ms), and `ContainerTest`'s two creation runs each get their own
 process (see below). `ServedHttpTest` runs an unchanged copy of
 `public/index.php` from a temporary directory, on a free port on 127.0.0.1,
-and stops the server when it finishes.
+and stops the server when it finishes. The server checks the stand-ins'
+Mockery expectations as each request ends, and the test fails if one was not
+met.
 
 ### Regenerating the snapshots
 

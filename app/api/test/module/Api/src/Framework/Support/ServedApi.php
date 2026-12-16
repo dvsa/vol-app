@@ -19,19 +19,27 @@ use Psr\Http\Message\ResponseInterface;
  * for the paths it includes: vendor/autoload.php loads the real autoloader, and config/container.php
  * builds the api as ApiApplication does, so no AWS, database or Redis is needed. Each request names its
  * case in a header; the container file asks $standIns, a static method of the test, for that case's
- * stand-ins.
+ * stand-ins. Their Mockery expectations are checked in the server, as the request ends, and send() waits
+ * for the outcome: a controller that catches Mockery's exception can otherwise answer just as the case
+ * expects.
  */
 final class ServedApi
 {
     public const string CASE_HEADER = 'X-Served-Case';
 
+    private const string REQUEST_HEADER = 'X-Served-Request';
+
     private const float START_TIMEOUT_SECONDS = 15.0;
+
+    private const float VERIFY_TIMEOUT_SECONDS = 10.0;
 
     /**
      * As the api's image runs PHP (php.ini-production, infra/docker/api/php.ini). display_errors matters
      * beyond the body: Monolog's ErrorHandler sets a 500 for an uncaught exception only when it is off.
      */
     private const array INI = ['display_errors=0', 'log_errors=1', 'expose_php=0', 'memory_limit=2G'];
+
+    private string $unmetExpectations = '';
 
     /**
      * @param resource $process
@@ -53,7 +61,7 @@ final class ServedApi
         $directory = sys_get_temp_dir() . '/vol-api-served-' . bin2hex(random_bytes(6));
         $root = ApiApplication::root();
 
-        foreach (['public', 'vendor', 'config'] as $folder) {
+        foreach (['public', 'vendor', 'config', 'verified'] as $folder) {
             mkdir($directory . '/' . $folder, 0700, true);
         }
 
@@ -66,7 +74,7 @@ final class ServedApi
         file_put_contents(
             $directory . '/config/container.php',
             '<?php chdir(' . var_export($root, true) . '); return \\' . self::class . '::container('
-            . var_export($standIns, true) . ");\n"
+            . var_export($standIns, true) . ', ' . var_export($directory . '/verified', true) . ");\n"
         );
 
         $port = self::freePort();
@@ -95,26 +103,60 @@ final class ServedApi
      * Runs in the served process, from the stand-in config/container.php
      *
      * @param callable-string $standIns
+     * @param string $verified where the outcome of checking the stand-ins' expectations is written
      */
-    public static function container(string $standIns): ServiceManager
+    public static function container(string $standIns, string $verified): ServiceManager
     {
-        $case = $_SERVER['HTTP_' . strtoupper(str_replace('-', '_', self::CASE_HEADER))] ?? '';
+        $case = self::header(self::CASE_HEADER);
+        $request = self::header(self::REQUEST_HEADER);
+
+        // Shutdown functions run however the request ends, including when an exception escapes the application
+        register_shutdown_function(static function () use ($verified, $request): void {
+            try {
+                \Mockery::close();
+                $outcome = '';
+            } catch (\Throwable $e) {
+                $outcome = $e::class . ': ' . $e->getMessage();
+            }
+
+            if (preg_match('/^[0-9a-f]+$/', $request) === 1) {
+                file_put_contents($verified . '/' . $request . '.tmp', $outcome);
+                rename($verified . '/' . $request . '.tmp', $verified . '/' . $request);
+            }
+        });
 
         return ApiApplication::bootstrap(Entrypoint::Web, $standIns($case))->serviceManager;
     }
 
     /**
-     * The request is sent as given, to this server, with its case named; redirects are not followed
+     * The request is sent as given, to this server, with its case named; redirects are not followed. Returns
+     * once the server has checked the case's stand-ins.
      */
     public function send(string $case, RequestInterface $request): ResponseInterface
     {
         $uri = $request->getUri()->withScheme('http')->withHost('127.0.0.1')->withPort($this->port);
+        $id = bin2hex(random_bytes(6));
 
-        return $this->client->send($request->withUri($uri)->withHeader(self::CASE_HEADER, $case), [
-            RequestOptions::HTTP_ERRORS => false,
-            RequestOptions::ALLOW_REDIRECTS => false,
-            RequestOptions::TIMEOUT => 60,
-        ]);
+        $response = $this->client->send(
+            $request->withUri($uri)->withHeader(self::CASE_HEADER, $case)->withHeader(self::REQUEST_HEADER, $id),
+            [
+                RequestOptions::HTTP_ERRORS => false,
+                RequestOptions::ALLOW_REDIRECTS => false,
+                RequestOptions::TIMEOUT => 60,
+            ]
+        );
+        $this->unmetExpectations = $this->verification($id);
+
+        return $response;
+    }
+
+    /**
+     * What Mockery reported when the server checked the stand-ins of the last request sent: '' if their
+     * expectations were all met
+     */
+    public function unmetExpectations(): string
+    {
+        return $this->unmetExpectations;
     }
 
     /**
@@ -134,7 +176,11 @@ final class ServedApi
             @unlink($this->directory . '/' . $file);
         }
 
-        foreach (['public', 'vendor', 'config', ''] as $folder) {
+        foreach (glob($this->directory . '/verified/*') ?: [] as $file) {
+            @unlink($file);
+        }
+
+        foreach (['public', 'vendor', 'config', 'verified', ''] as $folder) {
             @rmdir($this->directory . '/' . $folder);
         }
     }
@@ -163,6 +209,35 @@ final class ServedApi
         $this->stop();
 
         throw new \RuntimeException("The PHP built-in web server did not start:\n" . $log);
+    }
+
+    /**
+     * The server writes the outcome as the request shuts down, which can be after the client has the response
+     */
+    private function verification(string $id): string
+    {
+        $file = $this->directory . '/verified/' . $id;
+        $deadline = microtime(true) + self::VERIFY_TIMEOUT_SECONDS;
+
+        while (!is_file($file)) {
+            if (microtime(true) >= $deadline) {
+                return 'The server reported no outcome for its stand-ins\' expectations';
+            }
+
+            usleep(5_000);
+        }
+
+        $outcome = (string) file_get_contents($file);
+        unlink($file);
+
+        return $outcome;
+    }
+
+    private static function header(string $name): string
+    {
+        $value = $_SERVER['HTTP_' . strtoupper(str_replace('-', '_', $name))] ?? '';
+
+        return is_string($value) ? $value : '';
     }
 
     /**
