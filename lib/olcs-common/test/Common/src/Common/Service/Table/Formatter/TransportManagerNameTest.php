@@ -45,7 +45,7 @@ final class TransportManagerNameTest extends MockeryTestCase
         $column = [];
         $expected = 'Arthur Smith';
 
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 
     public function testFormatApplicationInternal(): void
@@ -74,7 +74,7 @@ final class TransportManagerNameTest extends MockeryTestCase
             ->with('transport-manager/details', ['transportManager' => 432], [], true)
             ->andReturn('a-url');
 
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 
     public function testFormatApplicationExternal(): void
@@ -104,7 +104,7 @@ final class TransportManagerNameTest extends MockeryTestCase
             ->with('lva-application/transport_manager_details', ['action' => null, 'child_id' => 333], [], true)
             ->andReturn('a-url');
 
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 
     public function testFormatVariationInternal(): void
@@ -139,7 +139,7 @@ final class TransportManagerNameTest extends MockeryTestCase
             ->with('tm_application.table.status.updated')
             ->andReturn('translated');
 
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 
     public function testFormatVariationInternalInvalidAction(): void
@@ -168,7 +168,7 @@ final class TransportManagerNameTest extends MockeryTestCase
             ->with('transport-manager/details', ['transportManager' => 432], [], true)
             ->andReturn('a-url');
 
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 
     public function testFormatVariationExternal(): void
@@ -204,7 +204,7 @@ final class TransportManagerNameTest extends MockeryTestCase
             ->with('tm_application.table.status.updated')
             ->andReturn('translated');
 
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 
     public function testFormatVariationExternalNoLink(): void
@@ -235,7 +235,7 @@ final class TransportManagerNameTest extends MockeryTestCase
             ->with('tm_application.table.status.removed')
             ->andReturn('translated');
 
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 
     public function testFormatLicenceInternal(): void
@@ -260,7 +260,7 @@ final class TransportManagerNameTest extends MockeryTestCase
             ->with('transport-manager/details', ['transportManager' => 432], [], true)
             ->andReturn('a-url');
 
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 
     public function testFormatLicenceExternal(): void
@@ -277,6 +277,6 @@ final class TransportManagerNameTest extends MockeryTestCase
         ];
         $expected = 'Arthur Smith';
 
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 }

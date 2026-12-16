@@ -33,12 +33,12 @@ final class PsvLicenceSurrenderListTest extends QueryHandlerTestCase
         $query = Qry::create(['date' => $date]);
 
         $this->repoMap['Licence']
-            ->shouldReceive('fetchPsvLicenceIdsToSurrender')
+            ->expects('fetchPsvLicenceIdsToSurrender')
             ->with($date)
             ->andReturn([1, 2]);
 
         $this->repoMap['Task']
-            ->shouldReceive('fetchOpenedTasksForLicences')
+            ->expects('fetchOpenedTasksForLicences')
             ->with(
                 [1, 2],
                 Category::CATEGORY_LICENSING,
@@ -54,6 +54,6 @@ final class PsvLicenceSurrenderListTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals(['result' => [1 => 2], 'count' => 1], $result);
+        $this->assertSame(['result' => [1 => 2], 'count' => 1], $result);
     }
 }

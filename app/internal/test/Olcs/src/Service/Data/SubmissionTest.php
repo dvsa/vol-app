@@ -12,11 +12,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 final class SubmissionTest extends TestCase
 {
-    /** @var Submission */
-    protected $sut;
+    private Submission $sut;
 
-    /** @var  m\MockInterface */
-    private $refDataService;
+    private RefData&m\MockInterface $refDataService;
 
     #[\Override]
     protected function setUp(): void
@@ -77,17 +75,17 @@ final class SubmissionTest extends TestCase
             ->once()
             ->andReturn($mockSectionRefData);
 
-        $this->assertEquals($this->getMockSectionRefData(), $this->sut->getAllSectionsRefData());
+        $this->assertSame($this->getMockSectionRefData(), $this->sut->getAllSectionsRefData());
 
         // check cached
-        $this->assertEquals($this->getMockSectionRefData(), $this->sut->getAllSectionsRefData());
+        $this->assertSame($this->getMockSectionRefData(), $this->sut->getAllSectionsRefData());
     }
 
     public function testSetAllSectionsRefData(): void
     {
         $this->sut->setAllSectionsRefData($this->getMockSectionRefData());
 
-        $this->assertEquals($this->getMockSectionRefData(), $this->sut->getAllSectionsRefData());
+        $this->assertSame($this->getMockSectionRefData(), $this->sut->getAllSectionsRefData());
     }
 
     public function testFilterCommentsBySection(): void
@@ -110,7 +108,7 @@ final class SubmissionTest extends TestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 0 => [
                     'submissionSection' => [
@@ -124,7 +122,7 @@ final class SubmissionTest extends TestCase
             $this->sut->filterCommentsBySection('section_foo', $comments)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 0 => [
                     'submissionSection' => [

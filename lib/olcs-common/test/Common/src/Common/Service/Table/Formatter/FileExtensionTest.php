@@ -27,7 +27,7 @@ final class FileExtensionTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testFormat($data, $column, $expected): void
     {
-        $this->assertEquals($expected, new \Common\Service\Table\Formatter\FileExtension()->format($data, $column));
+        $this->assertSame($expected, new \Common\Service\Table\Formatter\FileExtension()->format($data, $column));
     }
 
     /**

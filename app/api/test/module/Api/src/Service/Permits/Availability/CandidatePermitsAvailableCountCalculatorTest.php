@@ -28,18 +28,18 @@ final class CandidatePermitsAvailableCountCalculatorTest extends MockeryTestCase
         $expectedCount = 57;
 
         $irhpPermitRange = m::mock(IrhpPermitRange::class);
-        $irhpPermitRange->shouldReceive('getId')
+        $irhpPermitRange->expects('getId')->withNoArgs()
             ->andReturn($rangeId);
-        $irhpPermitRange->shouldReceive('getSize')
+        $irhpPermitRange->expects('getSize')->withNoArgs()
             ->andReturn($rangeSize);
 
         $irhpCandidatePermitRepo = m::mock(IrhpCandidatePermitRepository::class);
-        $irhpCandidatePermitRepo->shouldReceive('fetchCountInRangeWhereApplicationAwaitingFee')
+        $irhpCandidatePermitRepo->expects('fetchCountInRangeWhereApplicationAwaitingFee')
             ->with($rangeId)
             ->andReturn($grantedCount);
 
         $irhpPermitRepo = m::mock(IrhpPermitRepository::class);
-        $irhpPermitRepo->shouldReceive('getPermitCountByRange')
+        $irhpPermitRepo->expects('getPermitCountByRange')
             ->with($rangeId)
             ->andReturn($issuedCount);
 
@@ -48,7 +48,7 @@ final class CandidatePermitsAvailableCountCalculatorTest extends MockeryTestCase
             $irhpPermitRepo
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedCount,
             $candidatePermitsAvailableCountCalculator->getCount($irhpPermitRange, $permitsRequired)
         );

@@ -74,7 +74,8 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             UpdateApplicationCompletionCommand::class,
@@ -90,10 +91,10 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals('Y', $application->getDeclarationConfirmation());
-        $this->assertEquals('STATUS', $application->getInterimStatus());
-        $this->assertEquals('SOME REASON', $application->getInterimReason());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame('Y', $application->getDeclarationConfirmation());
+        $this->assertSame('STATUS', $application->getInterimStatus());
+        $this->assertSame('SOME REASON', $application->getInterimReason());
         $this->assertEquals('sig_physical_signature', $application->getSignatureType());
     }
 
@@ -120,7 +121,8 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             CancelAllInterimFeesCommand::class,
@@ -141,10 +143,10 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals('Y', $application->getDeclarationConfirmation());
-        $this->assertEquals(null, $application->getInterimStatus());
-        $this->assertEquals(null, $application->getInterimReason());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame('Y', $application->getDeclarationConfirmation());
+        $this->assertSame(null, $application->getInterimStatus());
+        $this->assertSame(null, $application->getInterimReason());
     }
 
     public function testHandleCommandInterimYesExistingFee(): void
@@ -170,7 +172,8 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->repoMap['Fee']
             ->shouldReceive('fetchInterimFeesByApplicationId')
@@ -197,10 +200,10 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals('Y', $application->getDeclarationConfirmation());
-        $this->assertEquals($this->mapRefData('int_sts_requested'), $application->getInterimStatus());
-        $this->assertEquals('SOME REASON', $application->getInterimReason());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame('Y', $application->getDeclarationConfirmation());
+        $this->assertSame($this->mapRefData('int_sts_requested'), $application->getInterimStatus());
+        $this->assertSame('SOME REASON', $application->getInterimReason());
     }
 
     public function testHandleCommandInterimYesExistingFeeVar(): void
@@ -220,7 +223,7 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
         $application = $this->getApplication($command);
 
         // Expectations
-        $application->shouldReceive('isVariation')
+        $application->shouldReceive('isVariation')->withNoArgs()
             ->once()
             ->andReturn(true)
             ->getMock();
@@ -231,13 +234,14 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->repoMap['Fee']
             ->shouldReceive('fetchInterimFeesByApplicationId')
             ->with(627, true, true)
             ->once()
-            ->andReturn()
+            ->andReturnNull()
             ->shouldReceive('fetchFeeByTypeAndApplicationId')
             ->with(FeeTypeEntity::FEE_TYPE_VAR, 627)
             ->andReturn('foo')
@@ -263,10 +267,10 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals('Y', $application->getDeclarationConfirmation());
-        $this->assertEquals($this->mapRefData('int_sts_requested'), $application->getInterimStatus());
-        $this->assertEquals('SOME REASON', $application->getInterimReason());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame('Y', $application->getDeclarationConfirmation());
+        $this->assertSame($this->mapRefData('int_sts_requested'), $application->getInterimStatus());
+        $this->assertSame('SOME REASON', $application->getInterimReason());
     }
 
     public function testHandleCommandInterimYesNoFee(): void
@@ -292,7 +296,8 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->repoMap['Fee']->shouldReceive('fetchInterimFeesByApplicationId')->with(627, true, true)->once()
             ->andReturn([]);
@@ -317,10 +322,10 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals('Y', $application->getDeclarationConfirmation());
-        $this->assertEquals($this->mapRefData('int_sts_requested'), $application->getInterimStatus());
-        $this->assertEquals('SOME REASON', $application->getInterimReason());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame('Y', $application->getDeclarationConfirmation());
+        $this->assertSame($this->mapRefData('int_sts_requested'), $application->getInterimStatus());
+        $this->assertSame('SOME REASON', $application->getInterimReason());
     }
 
     public function testHandleCommandWhenNoTmConfirmationIsNo(): void
@@ -347,7 +352,8 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             CancelAllInterimFeesCommand::class,
@@ -368,11 +374,11 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals('Y', $application->getDeclarationConfirmation());
-        $this->assertEquals('N', $application->getNoTmConfirmation());
-        $this->assertEquals(null, $application->getInterimStatus());
-        $this->assertEquals(null, $application->getInterimReason());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame('Y', $application->getDeclarationConfirmation());
+        $this->assertSame('N', $application->getNoTmConfirmation());
+        $this->assertSame(null, $application->getInterimStatus());
+        $this->assertSame(null, $application->getInterimReason());
     }
 
     public function testHandleCommandWhenNoTmConfirmationIsYes(): void
@@ -399,7 +405,8 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             CancelAllInterimFeesCommand::class,
@@ -420,11 +427,11 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals('Y', $application->getDeclarationConfirmation());
-        $this->assertEquals('Y', $application->getNoTmConfirmation());
-        $this->assertEquals(null, $application->getInterimStatus());
-        $this->assertEquals(null, $application->getInterimReason());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame('Y', $application->getDeclarationConfirmation());
+        $this->assertSame('Y', $application->getNoTmConfirmation());
+        $this->assertSame(null, $application->getInterimStatus());
+        $this->assertSame(null, $application->getInterimReason());
     }
 
     public function testHandleCommandWhenNoTmConfirmationIsNotNeeded(): void
@@ -450,7 +457,8 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             CancelAllInterimFeesCommand::class,
@@ -471,14 +479,14 @@ final class UpdateDeclarationTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals('Y', $application->getDeclarationConfirmation());
-        $this->assertEquals(null, $application->getNoTmConfirmation());
-        $this->assertEquals(null, $application->getInterimStatus());
-        $this->assertEquals(null, $application->getInterimReason());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame('Y', $application->getDeclarationConfirmation());
+        $this->assertSame(null, $application->getNoTmConfirmation());
+        $this->assertSame(null, $application->getInterimStatus());
+        $this->assertSame(null, $application->getInterimReason());
     }
 
-    protected function getApplication(mixed $command): mixed
+    private function getApplication(mixed $command): mixed
     {
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId($command->getId());

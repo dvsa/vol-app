@@ -21,6 +21,7 @@ use Mockery as m;
 use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
 use Dvsa\Olcs\Api\Entity\Tm\TransportManagerApplication as TransportManagerApplicationEntity;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
+use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
 
 /**
  * CreateTest
@@ -29,7 +30,7 @@ use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
  */
 final class CreateTest extends AbstractCommandHandlerTestCase
 {
-    protected $loggedInUser;
+    private UserEntity&m\MockInterface $loggedInUser;
 
     public function setUp(): void
     {
@@ -43,8 +44,13 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->loggedInUser = m::mock(UserEntity::class)->makePartial();
+        $identity = m::mock();
         $this->mockedSmServices[\LmcRbacMvc\Service\AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')->andReturn($this->loggedInUser);
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->andReturn($this->loggedInUser);
 
         parent::setUp();
     }
@@ -69,7 +75,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
 
         $user = $this->loggedInUser;
         $mockTm = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(21)
             ->getMock();
 
@@ -111,23 +117,27 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $command = Command::create(['application' => 863, 'user' => 234, 'action' => 'D', 'dob' => '2015-11-26']);
 
         $user = $this->loggedInUser;
-        $this->loggedInUser->shouldReceive('getContactDetails->getPerson->setBirthDate')
+        $contactDetails = m::mock(ContactDetails::class);
+        $this->loggedInUser->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails);
+        $person = m::mock();
+        $contactDetails->expects('getPerson')->withNoArgs()->andReturn($person);
+        $person->shouldReceive('setBirthDate')
             ->andReturnUsing(
-                function ($date) {
+                function (DateTime $date) {
                     $this->assertEquals(new \Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime('2015-11-26'), $date);
                 }
             )
             ->once();
 
         $mockTm = m::mock()
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(21)
             ->getMock();
 
         $user->setTransportManager($mockTm);
 
         $this->repoMap['User']->shouldReceive('fetchForTma')->with(234)->once()->andReturn($user);
-        $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once()
+        $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once()->andReturnNull()
             ->shouldReceive('fetchByTmAndApplication')
             ->with(21, 863, true)
             ->once()
@@ -151,7 +161,6 @@ final class CreateTest extends AbstractCommandHandlerTestCase
 
         $user = m::mock(UserEntity::class)->makePartial();
         $mockCd = m::mock(ContactDetails::class);
-        $mockCd->shouldReceive('getEmailAddress')->andReturn('test@test.com');
         $user->setContactDetails($mockCd);
 
         $this->repoMap['User']->shouldReceive('fetchForTma')->with(234)->once()->andReturn($user);
@@ -216,13 +225,13 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $command = Command::create(['application' => 863, 'user' => 234, 'action' => 'D']);
 
         $mockContactDetails = m::mock()
-            ->shouldReceive('getPerson')
+            ->shouldReceive('getPerson')->withNoArgs()->twice()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getForename')
+                ->shouldReceive('getForename')->withNoArgs()
                 ->andReturn('forename')
                 ->once()
-                ->shouldReceive('getFamilyname')
+                ->shouldReceive('getFamilyname')->withNoArgs()
                 ->andReturn('familyName')
                 ->once()
                 ->getMock()
@@ -232,7 +241,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $user = m::mock(UserEntity::class)->makePartial();
         $user->setContactDetails($mockContactDetails);
         $mockTm = m::mock()
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(21)
             ->getMock();
 

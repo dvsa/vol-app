@@ -25,12 +25,13 @@ use Dvsa\Olcs\Api\Service\Permits\Allocate\EmissionsStandardCriteriaFactory;
 use Dvsa\Olcs\Api\Service\Permits\Allocate\IrhpPermitAllocator;
 use Mockery as m;
 use RuntimeException;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTestCase
 {
-    private $irhpApplicationId;
+    private int $irhpApplicationId;
 
-    private $command;
+    private Cmd&m\MockInterface $command;
 
     public function setUp(): void
     {
@@ -47,7 +48,7 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
         $this->irhpApplicationId = 110;
 
         $this->command = m::mock(Cmd::class);
-        $this->command->shouldReceive('getId')
+        $this->command->expects('getId')->withNoArgs()
             ->andReturn($this->irhpApplicationId);
 
         parent::setUp();
@@ -67,59 +68,68 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
     {
         $irhpPermitApplication1PermitsRequired = 3;
         $irhpPermitApplication1 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication1->shouldReceive('countPermitsRequired')
+        $irhpPermitApplication1->expects('countPermitsRequired')->withNoArgs()
             ->andReturn($irhpPermitApplication1PermitsRequired);
 
         $irhpPermitApplication2PermitsRequired = 5;
         $irhpPermitApplication2 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication2->shouldReceive('countPermitsRequired')
+        $irhpPermitApplication2->expects('countPermitsRequired')->withNoArgs()
             ->andReturn($irhpPermitApplication2PermitsRequired);
 
         $irhpPermitApplication3PermitsRequired = 0;
         $irhpPermitApplication3 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication3->shouldReceive('countPermitsRequired')
+        $irhpPermitApplication3->expects('countPermitsRequired')->withNoArgs()
             ->andReturn($irhpPermitApplication3PermitsRequired);
 
         $irhpPermitApplications = new ArrayCollection([$irhpPermitApplication1, $irhpPermitApplication2, $irhpPermitApplication3]);
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIssuedEmailCommand')
+        $irhpApplication->expects('getIssuedEmailCommand')->withNoArgs()
             ->andReturnNull();
-        $irhpApplication->shouldReceive('getIrhpPermitApplications')
+        $irhpApplication->expects('getIrhpPermitApplications')->withNoArgs()
             ->andReturn($irhpPermitApplications);
-        $irhpPermitApplication1->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getAllocationMode')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication1->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getAllocationMode')->withNoArgs()
             ->andReturn(IrhpPermitStock::ALLOCATION_MODE_STANDARD);
         $this->repoMap['IrhpApplication']->shouldReceive('refresh')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $irhpApplication->shouldReceive('proceedToValid')
             ->with($this->refData[IrhpInterface::STATUS_VALID])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($this->irhpApplicationId)
             ->andReturn($irhpApplication);
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication1, null, null)
-            ->times($irhpPermitApplication1PermitsRequired);
+            ->times($irhpPermitApplication1PermitsRequired)
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication2, null, null)
-            ->times($irhpPermitApplication2PermitsRequired);
+            ->times($irhpPermitApplication2PermitsRequired)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->irhpApplicationId,
             $result->getId('irhpApplication')
         );
@@ -131,36 +141,43 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
 
         $irhpPermitApplication1PermitsRequired = 10;
         $irhpPermitApplication1 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication1->shouldReceive('countPermitsRequired')
+        $irhpPermitApplication1->expects('countPermitsRequired')->withNoArgs()
             ->andReturn($irhpPermitApplication1PermitsRequired);
-        $irhpPermitApplication1->shouldReceive('generateExpiryDate')
+        $irhpPermitApplication1->expects('generateExpiryDate')
             ->withNoArgs()
             ->andReturn($expiryDate);
 
         $irhpPermitApplications = new ArrayCollection([$irhpPermitApplication1]);
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIssuedEmailCommand')
+        $irhpApplication->expects('getIssuedEmailCommand')->withNoArgs()
             ->andReturnNull();
-        $irhpApplication->shouldReceive('getIrhpPermitApplications')
+        $irhpApplication->expects('getIrhpPermitApplications')->withNoArgs()
             ->andReturn($irhpPermitApplications);
-        $irhpPermitApplication1->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getAllocationMode')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication1->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getAllocationMode')->withNoArgs()
             ->andReturn(IrhpPermitStock::ALLOCATION_MODE_STANDARD_WITH_EXPIRY);
         $this->repoMap['IrhpApplication']->shouldReceive('refresh')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $irhpApplication->shouldReceive('proceedToValid')
             ->with($this->refData[IrhpInterface::STATUS_VALID])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
             ->with($this->irhpApplicationId)
@@ -169,11 +186,12 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication1, null, $expiryDate)
-            ->times($irhpPermitApplication1PermitsRequired);
+            ->times($irhpPermitApplication1PermitsRequired)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->irhpApplicationId,
             $result->getId('irhpApplication')
         );
@@ -184,85 +202,96 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
         $irhpPermitApplication1RequiredEuro5 = 0;
         $irhpPermitApplication1RequiredEuro6 = 3;
         $irhpPermitApplication1 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication1->shouldReceive('getRequiredEuro5')
+        $irhpPermitApplication1->expects('getRequiredEuro5')->withNoArgs()
             ->andReturn($irhpPermitApplication1RequiredEuro5);
-        $irhpPermitApplication1->shouldReceive('getRequiredEuro6')
+        $irhpPermitApplication1->expects('getRequiredEuro6')->withNoArgs()
             ->andReturn($irhpPermitApplication1RequiredEuro6);
 
         $irhpPermitApplication2RequiredEuro5 = 7;
         $irhpPermitApplication2RequiredEuro6 = 8;
         $irhpPermitApplication2 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication2->shouldReceive('getRequiredEuro5')
+        $irhpPermitApplication2->expects('getRequiredEuro5')->withNoArgs()
             ->andReturn($irhpPermitApplication2RequiredEuro5);
-        $irhpPermitApplication2->shouldReceive('getRequiredEuro6')
+        $irhpPermitApplication2->expects('getRequiredEuro6')->withNoArgs()
             ->andReturn($irhpPermitApplication2RequiredEuro6);
 
         $irhpPermitApplication3RequiredEuro5 = 5;
         $irhpPermitApplication3RequiredEuro6 = 0;
         $irhpPermitApplication3 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication3->shouldReceive('getRequiredEuro5')
+        $irhpPermitApplication3->expects('getRequiredEuro5')->withNoArgs()
             ->andReturn($irhpPermitApplication3RequiredEuro5);
-        $irhpPermitApplication3->shouldReceive('getRequiredEuro6')
+        $irhpPermitApplication3->expects('getRequiredEuro6')->withNoArgs()
             ->andReturn($irhpPermitApplication3RequiredEuro6);
 
         $irhpPermitApplications = new ArrayCollection([$irhpPermitApplication1, $irhpPermitApplication2, $irhpPermitApplication3]);
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIssuedEmailCommand')
+        $irhpApplication->expects('getIssuedEmailCommand')->withNoArgs()
             ->andReturnNull();
-        $irhpApplication->shouldReceive('getIrhpPermitApplications')
+        $irhpApplication->expects('getIrhpPermitApplications')->withNoArgs()
             ->andReturn($irhpPermitApplications);
-        $irhpPermitApplication1->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getAllocationMode')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication1->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getAllocationMode')->withNoArgs()
             ->andReturn(IrhpPermitStock::ALLOCATION_MODE_EMISSIONS_CATEGORIES);
         $this->repoMap['IrhpApplication']->shouldReceive('refresh')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $irhpApplication->shouldReceive('proceedToValid')
             ->with($this->refData[IrhpInterface::STATUS_VALID])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($this->irhpApplicationId)
             ->andReturn($irhpApplication);
 
         $euro5EmissionsStandardCriteria = m::mock(EmissionsStandardCriteria::class);
         $this->mockedSmServices['PermitsAllocateEmissionsStandardCriteriaFactory']->shouldReceive('create')
-            ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
+            ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)->times(3)
             ->andReturn($euro5EmissionsStandardCriteria);
 
         $euro6EmissionsStandardCriteria = m::mock(EmissionsStandardCriteria::class);
         $this->mockedSmServices['PermitsAllocateEmissionsStandardCriteriaFactory']->shouldReceive('create')
-            ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)
+            ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)->times(3)
             ->andReturn($euro6EmissionsStandardCriteria);
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication1, $euro6EmissionsStandardCriteria, null)
-            ->times($irhpPermitApplication1RequiredEuro6);
+            ->times($irhpPermitApplication1RequiredEuro6)
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication2, $euro5EmissionsStandardCriteria, null)
-            ->times($irhpPermitApplication2RequiredEuro5);
+            ->times($irhpPermitApplication2RequiredEuro5)
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication2, $euro6EmissionsStandardCriteria, null)
-            ->times($irhpPermitApplication2RequiredEuro6);
+            ->times($irhpPermitApplication2RequiredEuro6)
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication3, $euro5EmissionsStandardCriteria, null)
-            ->times($irhpPermitApplication3RequiredEuro5);
+            ->times($irhpPermitApplication3RequiredEuro5)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->irhpApplicationId,
             $result->getId('irhpApplication')
         );
@@ -278,9 +307,9 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
         ];
         $irhpPermitApplication1PermitUsage = RefData::JOURNEY_SINGLE;
         $irhpPermitApplication1 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication1->shouldReceive('getFilteredBilateralRequired')
+        $irhpPermitApplication1->expects('getFilteredBilateralRequired')->withNoArgs()
             ->andReturn($irhpPermitApplication1FilteredBilateralRequired);
-        $irhpPermitApplication1->shouldReceive('getBilateralPermitUsageSelection')
+        $irhpPermitApplication1->shouldReceive('getBilateralPermitUsageSelection')->withNoArgs()->twice()
             ->andReturn($irhpPermitApplication1PermitUsage);
 
         $irhpPermitApplication2StandardRequired = 5;
@@ -289,9 +318,9 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
         ];
         $irhpPermitApplication2PermitUsage = RefData::JOURNEY_MULTIPLE;
         $irhpPermitApplication2 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication2->shouldReceive('getFilteredBilateralRequired')
+        $irhpPermitApplication2->expects('getFilteredBilateralRequired')->withNoArgs()
             ->andReturn($irhpPermitApplication2FilteredBilateralRequired);
-        $irhpPermitApplication2->shouldReceive('getBilateralPermitUsageSelection')
+        $irhpPermitApplication2->expects('getBilateralPermitUsageSelection')->withNoArgs()
             ->andReturn($irhpPermitApplication2PermitUsage);
 
         $irhpPermitApplication3MoroccoRequired = 10;
@@ -299,9 +328,15 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
             IrhpPermitApplication::BILATERAL_MOROCCO_REQUIRED => $irhpPermitApplication3MoroccoRequired,
         ];
         $irhpPermitApplication3 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication3->shouldReceive('getFilteredBilateralRequired')
+        $irhpPermitApplication3->expects('getFilteredBilateralRequired')->withNoArgs()
             ->andReturn($irhpPermitApplication3FilteredBilateralRequired);
-        $irhpPermitApplication3->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getPermitCategory->getId')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication3->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $permitCategory = m::mock();
+        $irhpPermitStock->expects('getPermitCategory')->withNoArgs()->andReturn($permitCategory);
+        $permitCategory->expects('getId')
             ->withNoArgs()
             ->andReturn(RefData::PERMIT_CAT_STANDARD_MULTIPLE_15);
 
@@ -311,12 +346,18 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
         ];
         $irhpPermitApplication4ExpiryDate = m::mock(DateTime::class);
         $irhpPermitApplication4 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication4->shouldReceive('getFilteredBilateralRequired')
+        $irhpPermitApplication4->expects('getFilteredBilateralRequired')->withNoArgs()
             ->andReturn($irhpPermitApplication4FilteredBilateralRequired);
-        $irhpPermitApplication4->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getPermitCategory->getId')
+        $irhpPermitWindowMock = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication4->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock);
+        $irhpPermitStockMock = m::mock(IrhpPermitStock::class);
+        $irhpPermitWindowMock->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock);
+        $permitCategoryMock = m::mock();
+        $irhpPermitStockMock->expects('getPermitCategory')->withNoArgs()->andReturn($permitCategoryMock);
+        $permitCategoryMock->expects('getId')
             ->withNoArgs()
             ->andReturn(RefData::PERMIT_CAT_STANDARD_SINGLE);
-        $irhpPermitApplication4->shouldReceive('generateExpiryDate')
+        $irhpPermitApplication4->expects('generateExpiryDate')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication4ExpiryDate);
 
@@ -326,12 +367,18 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
         ];
         $irhpPermitApplication5ExpiryDate = m::mock(DateTime::class);
         $irhpPermitApplication5 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication5->shouldReceive('getFilteredBilateralRequired')
+        $irhpPermitApplication5->expects('getFilteredBilateralRequired')->withNoArgs()
             ->andReturn($irhpPermitApplication5FilteredBilateralRequired);
-        $irhpPermitApplication5->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getPermitCategory->getId')
+        $irhpPermitWindowMock2 = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication5->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock2);
+        $irhpPermitStockMock2 = m::mock(IrhpPermitStock::class);
+        $irhpPermitWindowMock2->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock2);
+        $permitCategoryMock2 = m::mock();
+        $irhpPermitStockMock2->expects('getPermitCategory')->withNoArgs()->andReturn($permitCategoryMock2);
+        $permitCategoryMock2->expects('getId')
             ->withNoArgs()
             ->andReturn(RefData::PERMIT_CAT_EMPTY_ENTRY);
-        $irhpPermitApplication5->shouldReceive('generateExpiryDate')
+        $irhpPermitApplication5->expects('generateExpiryDate')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication5ExpiryDate);
 
@@ -341,12 +388,18 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
         ];
         $irhpPermitApplication6ExpiryDate = m::mock(DateTime::class);
         $irhpPermitApplication6 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication6->shouldReceive('getFilteredBilateralRequired')
+        $irhpPermitApplication6->expects('getFilteredBilateralRequired')->withNoArgs()
             ->andReturn($irhpPermitApplication6FilteredBilateralRequired);
-        $irhpPermitApplication6->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getPermitCategory->getId')
+        $irhpPermitWindowMock3 = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication6->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock3);
+        $irhpPermitStockMock3 = m::mock(IrhpPermitStock::class);
+        $irhpPermitWindowMock3->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock3);
+        $permitCategoryMock3 = m::mock();
+        $irhpPermitStockMock3->expects('getPermitCategory')->withNoArgs()->andReturn($permitCategoryMock3);
+        $permitCategoryMock3->expects('getId')
             ->withNoArgs()
             ->andReturn(RefData::PERMIT_CAT_HORS_CONTINGENT);
-        $irhpPermitApplication6->shouldReceive('generateExpiryDate')
+        $irhpPermitApplication6->expects('generateExpiryDate')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication6ExpiryDate);
 
@@ -362,78 +415,92 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
         );
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIssuedEmailCommand')
+        $irhpApplication->expects('getIssuedEmailCommand')->withNoArgs()
             ->andReturnNull();
-        $irhpApplication->shouldReceive('getIrhpPermitApplications')
+        $irhpApplication->expects('getIrhpPermitApplications')->withNoArgs()
             ->andReturn($irhpPermitApplications);
-        $irhpPermitApplication1->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getAllocationMode')
+        $irhpPermitWindowMock4 = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication1->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock4);
+        $irhpPermitStockMock4 = m::mock();
+        $irhpPermitWindowMock4->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock4);
+        $irhpPermitStockMock4->expects('getAllocationMode')->withNoArgs()
             ->andReturn(IrhpPermitStock::ALLOCATION_MODE_BILATERAL);
         $this->repoMap['IrhpApplication']->shouldReceive('refresh')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $irhpApplication->shouldReceive('proceedToValid')
             ->with($this->refData[IrhpInterface::STATUS_VALID])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($this->irhpApplicationId)
             ->andReturn($irhpApplication);
 
         $standardSingleCriteria = m::mock(BilateralCriteria::class);
-        $this->mockedSmServices['PermitsAllocateBilateralCriteriaFactory']->shouldReceive('create')
+        $this->mockedSmServices['PermitsAllocateBilateralCriteriaFactory']->expects('create')
             ->with(IrhpPermitApplication::BILATERAL_STANDARD_REQUIRED, RefData::JOURNEY_SINGLE)
             ->andReturn($standardSingleCriteria);
 
         $cabotageSingleCriteria = m::mock(BilateralCriteria::class);
-        $this->mockedSmServices['PermitsAllocateBilateralCriteriaFactory']->shouldReceive('create')
+        $this->mockedSmServices['PermitsAllocateBilateralCriteriaFactory']->expects('create')
             ->with(IrhpPermitApplication::BILATERAL_CABOTAGE_REQUIRED, RefData::JOURNEY_SINGLE)
             ->andReturn($cabotageSingleCriteria);
 
         $standardMultipleCriteria = m::mock(BilateralCriteria::class);
-        $this->mockedSmServices['PermitsAllocateBilateralCriteriaFactory']->shouldReceive('create')
+        $this->mockedSmServices['PermitsAllocateBilateralCriteriaFactory']->expects('create')
             ->with(IrhpPermitApplication::BILATERAL_STANDARD_REQUIRED, RefData::JOURNEY_MULTIPLE)
             ->andReturn($standardMultipleCriteria);
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication1, $standardSingleCriteria, null)
-            ->times($irhpPermitApplication1StandardRequired);
+            ->times($irhpPermitApplication1StandardRequired)
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication1, $cabotageSingleCriteria, null)
-            ->times($irhpPermitApplication1CabotageRequired);
+            ->times($irhpPermitApplication1CabotageRequired)
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication2, $standardMultipleCriteria, null)
-            ->times($irhpPermitApplication2StandardRequired);
+            ->times($irhpPermitApplication2StandardRequired)
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication3, null, null)
-            ->times($irhpPermitApplication3MoroccoRequired);
+            ->times($irhpPermitApplication3MoroccoRequired)
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication4, null, $irhpPermitApplication4ExpiryDate)
-            ->times($irhpPermitApplication4MoroccoRequired);
+            ->times($irhpPermitApplication4MoroccoRequired)
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication5, null, $irhpPermitApplication5ExpiryDate)
-            ->times($irhpPermitApplication5MoroccoRequired);
+            ->times($irhpPermitApplication5MoroccoRequired)
+            ->andReturnNull();
 
         $this->mockedSmServices['PermitsAllocateIrhpPermitAllocator']->shouldReceive('allocate')
             ->with(m::type(Result::class), $irhpPermitApplication6, null, $irhpPermitApplication6ExpiryDate)
-            ->times($irhpPermitApplication6MoroccoRequired);
+            ->times($irhpPermitApplication6MoroccoRequired)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->irhpApplicationId,
             $result->getId('irhpApplication')
         );
@@ -448,28 +515,37 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
             IrhpPermitApplication::BILATERAL_MOROCCO_REQUIRED => 4,
         ];
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getFilteredBilateralRequired')
+        $irhpPermitApplication->expects('getFilteredBilateralRequired')->withNoArgs()
             ->andReturn($irhpPermitApplicationFilteredBilateralRequired);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getPermitCategory->getId')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication
+            ->shouldReceive('getIrhpPermitWindow')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
+        $irhpPermitWindow->shouldReceive('getIrhpPermitStock')->withNoArgs()->twice()->andReturn($irhpPermitStock);
+        $permitCategory = m::mock();
+        $irhpPermitStock->expects('getPermitCategory')->withNoArgs()->andReturn($permitCategory);
+        $permitCategory->expects('getId')
             ->withNoArgs()
             ->andReturn('other_permit_cat');
 
         $irhpPermitApplications = new ArrayCollection([$irhpPermitApplication]);
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIssuedEmailCommand')
-            ->andReturnNull();
-        $irhpApplication->shouldReceive('getIrhpPermitApplications')
+        $irhpApplication->expects('getIrhpPermitApplications')->withNoArgs()
             ->andReturn($irhpPermitApplications);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getAllocationMode')
+        $irhpPermitStock->expects('getAllocationMode')->withNoArgs()
             ->andReturn(IrhpPermitStock::ALLOCATION_MODE_BILATERAL);
         $this->repoMap['IrhpApplication']->shouldReceive('refresh')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($this->irhpApplicationId)
             ->andReturn($irhpApplication);
 
@@ -480,35 +556,42 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
     {
         $irhpPermitApplication1Id = 57;
         $irhpPermitApplication1 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication1->shouldReceive('getId')
+        $irhpPermitApplication1->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitApplication1Id);
 
         $irhpPermitApplications = new ArrayCollection([$irhpPermitApplication1]);
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIssuedEmailCommand')
+        $irhpApplication->expects('getIssuedEmailCommand')->withNoArgs()
             ->andReturnNull();
-        $irhpApplication->shouldReceive('getIrhpPermitApplications')
+        $irhpApplication->expects('getIrhpPermitApplications')->withNoArgs()
             ->andReturn($irhpPermitApplications);
-        $irhpPermitApplication1->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getAllocationMode')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication1->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getAllocationMode')->withNoArgs()
             ->andReturn(IrhpPermitStock::ALLOCATION_MODE_CANDIDATE_PERMITS);
         $this->repoMap['IrhpApplication']->shouldReceive('refresh')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $irhpApplication->shouldReceive('proceedToValid')
             ->with($this->refData[IrhpInterface::STATUS_VALID])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($this->irhpApplicationId)
             ->andReturn($irhpApplication);
 
@@ -520,7 +603,7 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->irhpApplicationId,
             $result->getId('irhpApplication')
         );
@@ -530,35 +613,42 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
     {
         $irhpPermitApplication1Id = 57;
         $irhpPermitApplication1 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication1->shouldReceive('getId')
+        $irhpPermitApplication1->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitApplication1Id);
 
         $irhpPermitApplications = new ArrayCollection([$irhpPermitApplication1]);
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIssuedEmailCommand')
+        $irhpApplication->expects('getIssuedEmailCommand')->withNoArgs()
             ->andReturn(SendEcmtApsgIssued::class);
-        $irhpApplication->shouldReceive('getIrhpPermitApplications')
+        $irhpApplication->expects('getIrhpPermitApplications')->withNoArgs()
             ->andReturn($irhpPermitApplications);
-        $irhpPermitApplication1->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getAllocationMode')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication1->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getAllocationMode')->withNoArgs()
             ->andReturn(IrhpPermitStock::ALLOCATION_MODE_CANDIDATE_PERMITS);
         $this->repoMap['IrhpApplication']->shouldReceive('refresh')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $irhpApplication->shouldReceive('proceedToValid')
             ->with($this->refData[IrhpInterface::STATUS_VALID])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($this->irhpApplicationId)
             ->andReturn($irhpApplication);
 
@@ -577,7 +667,7 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->irhpApplicationId,
             $result->getId('irhpApplication')
         );
@@ -590,23 +680,24 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractCommandHandlerTes
 
         $irhpPermitApplication1Id = 57;
         $irhpPermitApplication1 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication1->shouldReceive('getId')
-            ->andReturn($irhpPermitApplication1Id);
 
         $irhpPermitApplications = new ArrayCollection([$irhpPermitApplication1]);
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIssuedEmailCommand')
-            ->andReturnNull();
-        $irhpApplication->shouldReceive('getIrhpPermitApplications')
+        $irhpApplication->expects('getIrhpPermitApplications')->withNoArgs()
             ->andReturn($irhpPermitApplications);
-        $irhpPermitApplication1->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getAllocationMode')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication1->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getAllocationMode')->withNoArgs()
             ->andReturn('unknown-allocation-mode');
         $this->repoMap['IrhpApplication']->shouldReceive('refresh')
             ->with($irhpApplication)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($this->irhpApplicationId)
             ->andReturn($irhpApplication);
 

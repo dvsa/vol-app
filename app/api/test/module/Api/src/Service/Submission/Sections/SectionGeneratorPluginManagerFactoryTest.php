@@ -16,17 +16,7 @@ final class SectionGeneratorPluginManagerFactoryTest extends MockeryTestCase
     public function testCanCreateServiceWithName(): void
     {
         /** @var  \Laminas\ServiceManager\ServiceLocatorInterface $mockSl */
-        $mockSl = m::mock(ContainerInterface::class)
-            ->shouldReceive('get')
-            ->with('config')
-            ->andReturn(
-                [
-                    'submissions' => [
-                        'sections' => [],
-                    ],
-                ]
-            )
-            ->getMock();
+        $mockSl = m::mock(ContainerInterface::class);
 
         $actual = new SectionGeneratorPluginManagerFactory()->__invoke($mockSl, SectionGeneratorPluginManager::class);
 

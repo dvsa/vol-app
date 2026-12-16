@@ -11,13 +11,13 @@ use Mockery as m;
 use Dvsa\Olcs\Transfer\Query\User\UserListInternal as Qry;
 use Dvsa\Olcs\Transfer\Query\MyAccount\MyAccount as MyAccount;
 use CommonTest\Common\Service\Data\AbstractListDataServiceTestCase;
+use Common\Service\Cqrs\Response;
 
 final class AssignedToListTest extends AbstractListDataServiceTestCase
 {
-    /** @var AssignedToList */
-    private $sut;
-    protected $queryA;
-    protected $queryB;
+    private AssignedToList $sut;
+    private QueryContainerInterface&m\MockInterface $queryA;
+    private QueryContainerInterface&m\MockInterface $queryB;
 
     protected function setUp(): void
     {
@@ -29,7 +29,7 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
         $this->sut = new AssignedToList($this->abstractListDataServiceServices);
     }
 
-    private $userList = [
+    private array $userList = [
         [
             'id' => 5,
             'team' => [
@@ -58,7 +58,7 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
         ]
     ];
 
-    private $currentUser = [
+    private array $currentUser = [
         'id' => 10,
         'contactDetails' => [
             'person' => [
@@ -68,7 +68,7 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
         ]
     ];
 
-    private $userListParams = [
+    private array $userListParams = [
         'sort' => 'p.forename',
         'order' => 'ASC',
         'team' => 1
@@ -81,9 +81,9 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
             ->andReturnUsing(
                 function ($dto) {
                     if (is_a($dto, 'Dvsa\Olcs\Transfer\Query\User\UserListInternal')) {
-                        $this->assertEquals($this->userListParams['sort'], $dto->getSort());
-                        $this->assertEquals($this->userListParams['order'], $dto->getOrder());
-                        $this->assertEquals($this->userListParams['team'], $dto->getTeam());
+                        $this->assertSame($this->userListParams['sort'], $dto->getSort());
+                        $this->assertSame($this->userListParams['order'], $dto->getOrder());
+                        $this->assertSame($this->userListParams['team'], $dto->getTeam());
                         return $this->queryA;
                     }
                     if (is_a($dto, 'Dvsa\Olcs\Transfer\Query\MyAccount\MyAccount')) {
@@ -98,11 +98,11 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
         $this->transferAnnotationBuilder->shouldReceive('createQuery')
             ->once()
             ->andReturnUsing(
-                function ($dto) {
+                function (Qry $dto) {
                     $this->assertInstanceOf(\Dvsa\Olcs\Transfer\Query\User\UserListInternal::class, $dto);
-                    $this->assertEquals($this->userListParams['sort'], $dto->getSort());
-                    $this->assertEquals($this->userListParams['order'], $dto->getOrder());
-                    $this->assertEquals($this->userListParams['team'], $dto->getTeam());
+                    $this->assertSame($this->userListParams['sort'], $dto->getSort());
+                    $this->assertSame($this->userListParams['order'], $dto->getOrder());
+                    $this->assertSame($this->userListParams['team'], $dto->getTeam());
                     return $this->queryA;
                 }
             );
@@ -110,11 +110,11 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
 
     public function mockUserListResponse(): m\MockInterface
     {
-        $mockUserListResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockUserListResponse = m::mock(Response::class)
+            ->expects('isOk')->withNoArgs()
             ->isCallCountConstrained()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()->once()
             ->andReturn(['results' => $this->userList])
             ->getMock();
 
@@ -123,11 +123,11 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
 
     public function mockUserListResponseEmpty(): m\MockInterface
     {
-        $mockUserListResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockUserListResponse = m::mock(Response::class)
+            ->expects('isOk')->withNoArgs()
             ->isCallCountConstrained()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()->once()
             ->andReturn([])
             ->getMock();
 
@@ -139,11 +139,11 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
      */
     public function mockCurrentUserResponse(): m\MockInterface
     {
-        $mockCurrentUserResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockCurrentUserResponse = m::mock(Response::class)
+            ->expects('isOk')->withNoArgs()
             ->isCallCountConstrained()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()->once()
             ->andReturn($this->currentUser)
             ->getMock();
         return $mockCurrentUserResponse;
@@ -151,8 +151,8 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
 
     public function mockCurrentUserResponseIsOkFalse(): m\MockInterface
     {
-        $mockCurrentUserResponseIsOkFalse = m::mock()
-            ->shouldReceive('isOk')
+        $mockCurrentUserResponseIsOkFalse = m::mock(Response::class)
+            ->expects('isOk')->withNoArgs()
             ->isCallCountConstrained()
             ->andReturn(false)
             ->getMock();
@@ -189,7 +189,7 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
             6 => 'Adam Peterbottom'
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**
@@ -210,7 +210,7 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
 
         $expected = [];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**
@@ -257,7 +257,7 @@ final class AssignedToListTest extends AbstractListDataServiceTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**

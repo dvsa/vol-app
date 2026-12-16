@@ -10,7 +10,7 @@ use Olcs\XmlTools\Xml\XmlNodeBuilder;
  * Class XmlNodeBuilderTest
  * @package XmlTools\src\Xml
  */
-class XmlNodeBuilderTest extends \PHPUnit\Framework\TestCase
+final class XmlNodeBuilderTest extends \PHPUnit\Framework\TestCase
 {
     public function testBuildTemplate(): void
     {

@@ -13,8 +13,7 @@ use Laminas\Form\FormInterface;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Data\Mapper\Task::class)]
 final class TaskTest extends MockeryTestCase
 {
-    /** @var  m\MockInterface | FlashMessengerHelperService */
-    private $mockFlashMsg;
+    private FlashMessengerHelperService&m\MockInterface $mockFlashMsg;
 
     #[\Override]
     public function setUp(): void
@@ -36,10 +35,10 @@ final class TaskTest extends MockeryTestCase
         $formErrs = [];
 
         $mockForm = m::mock(FormInterface::class);
-        $mockForm->shouldReceive('setMessages')->once()->with($formErrs);
+        $mockForm->shouldReceive('setMessages')->once()->with($formErrs)->andReturnNull();
 
         $this->mockFlashMsg
-            ->shouldReceive('addCurrentErrorMessage')->once()->with('unit_DETACH_ERR_MSG');
+            ->shouldReceive('addCurrentErrorMessage')->once()->with('unit_DETACH_ERR_MSG')->andReturnNull();
 
         Mapper\Task::mapFormErrors($errors, $mockForm, $this->mockFlashMsg);
     }

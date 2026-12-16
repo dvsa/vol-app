@@ -11,7 +11,7 @@ use Mockery as m;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\BusRegSearchView\BusRegSearchViewList::class)]
 final class BusRegSearchViewListTest extends MockeryTestCase
 {
-    public function testGetSet()
+    public function testGetSet(): void
     {
         $sut = BusRegSearchViewList::create(
             [
@@ -21,8 +21,8 @@ final class BusRegSearchViewListTest extends MockeryTestCase
             ]
         );
 
-        $this->assertEquals(9999, $sut->getOrganisationId());
-        $this->assertEquals(8888, $sut->getLicId());
-        $this->assertEquals('unit_BusRegStatus', $sut->getBusRegStatus());
+        $this->assertSame(9999, $sut->getOrganisationId());
+        $this->assertSame(8888, $sut->getLicId());
+        $this->assertSame('unit_BusRegStatus', $sut->getBusRegStatus());
     }
 }

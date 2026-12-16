@@ -17,5 +17,5 @@ final class ResetToNotYetSubmittedFromValidTest extends AbstractUpdateDefinedVal
     protected $definedValue = IrhpInterface::STATUS_NOT_YET_SUBMITTED;
     protected $entityClass = IrhpApplication::class;
     protected $repoClass = IrhpApplicationRepo::class;
-    protected $sutClass = ResetToNotYetSubmittedFromValid::class;
+    protected string $sutClass = ResetToNotYetSubmittedFromValid::class;
 }

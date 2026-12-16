@@ -17,7 +17,7 @@ use CommonTest\Common\Controller\Traits\Stubs\MethodToggleTraitStub;
 
 final class MethodToggleTraitTest extends MockeryTestCase
 {
-    protected $sut;
+    private MethodToggleTraitStub&m\MockInterface $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -28,17 +28,19 @@ final class MethodToggleTraitTest extends MockeryTestCase
 
     public function testTogglableMethodWhenToggleOn(): void
     {
-        $this->sut->shouldReceive('featuresEnabledForMethod')->andReturn(true);
+        $this->sut->shouldAllowMockingMethod('featuresEnabledForMethod')->expects('featuresEnabledForMethod')
+            ->with(['default' => 'some-feature-toggle'], 'someMethod')->andReturn(true);
         $this->sut->togglableMethod($this->sut, 'someMethod');
 
-        $this->assertEquals('method was called', $this->sut->someMethodString);
+        $this->assertSame('method was called', $this->sut->someMethodString);
     }
 
     public function testTogglableMethodWhenToggleOff(): void
     {
-        $this->sut->shouldReceive('featuresEnabledForMethod')->andReturn(false);
+        $this->sut->shouldAllowMockingMethod('featuresEnabledForMethod')->expects('featuresEnabledForMethod')
+            ->with(['default' => 'some-feature-toggle'], 'someMethod')->andReturn(false);
         $this->sut->togglableMethod($this->sut, 'someMethod');
 
-        $this->assertEquals('method was not called', $this->sut->someMethodString);
+        $this->assertSame('method was not called', $this->sut->someMethodString);
     }
 }

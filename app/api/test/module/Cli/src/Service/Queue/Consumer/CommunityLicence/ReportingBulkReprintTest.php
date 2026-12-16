@@ -31,7 +31,7 @@ final class ReportingBulkReprintTest extends AbstractConsumerTestCase
 
         $result = $this->sut->getCommandData($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'documentIdentifier' => 'documents/Report/Community_licence/2019/02/20190214154659264859__community_licence_bulk_reprint.csv',
                 'user' => 41

@@ -107,7 +107,7 @@ final class CreateDocumentTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(\Dvsa\Olcs\Api\Entity\User\Permission::SELFSERVE_USER, null)
             ->andReturn(true);
 

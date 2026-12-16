@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Entity\Licence\Licence as LicenceEntity;
 use Dvsa\Olcs\Transfer\Query\Bus\PaginatedRegistrationHistoryList as RegListQuery;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Domain\QueryHandlerManager;
 
 /**
  * PaginatedRegistrationHistoryList Test
@@ -50,17 +51,19 @@ final class PaginatedRegistrationHistoryListTest extends QueryHandlerTestCase
         $mockLicence = m::mock(LicenceEntity::class)->makePartial();
         $mockLicence->setId(9999);
 
-        $mockBusReg->shouldReceive('getRouteNo')->andReturn($routeNo);
-        $mockBusReg->shouldReceive('getLicence')->andReturn($mockLicence);
+        $mockBusReg->expects('getRouteNo')->withNoArgs()->andReturn($routeNo);
+        $mockBusReg->expects('getLicence')->withNoArgs()->andReturn($mockLicence);
 
-        $this->repoMap['Bus']->shouldReceive('fetchUsingId')
+        $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($regListQuery)
             ->andReturn($mockBusReg);
 
-        $this->sut->shouldReceive('getQueryHandler->handleQuery')
+        $queryHandler = m::mock(QueryHandlerManager::class);
+        $this->sut->expects('getQueryHandler')->withNoArgs()->andReturn($queryHandler);
+        $queryHandler->expects('handleQuery')
             ->with(m::type(LicenceRouteNoQuery::class), false)
             ->andReturn(['foo']);
 
-        $this->assertEquals(['foo'], $this->sut->handleQuery($regListQuery));
+        $this->assertSame(['foo'], $this->sut->handleQuery($regListQuery));
     }
 }

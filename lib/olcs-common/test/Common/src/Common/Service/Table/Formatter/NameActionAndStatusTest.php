@@ -24,7 +24,7 @@ final class NameActionAndStatusTest extends MockeryTestCase
     {
         $mockPermissionService = m::mock(Permission::class);
         $mockPermissionService->expects('isInternalReadOnly')->withNoArgs()->andReturn($isInternalReadOnly);
-        $this->assertEquals($expected, new NameActionAndStatus($mockPermissionService)->format($data));
+        $this->assertSame($expected, new NameActionAndStatus($mockPermissionService)->format($data));
     }
 
     public static function provider(): \Iterator

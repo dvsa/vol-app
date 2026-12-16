@@ -31,7 +31,7 @@ final class SupportingDocumentsTest extends TestCase
 
         $sut = new SupportingDocuments();
 
-        $this->assertEquals($valid, $sut->isValid($dom, $context));
+        $this->assertSame($valid, $sut->isValid($dom, $context));
     }
 
     public static function isValidProvider(): \Iterator

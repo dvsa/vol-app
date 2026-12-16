@@ -33,7 +33,7 @@ final class QuestionTextTest extends MockeryTestCase
             $this->createFilteredTranslateableText($additionalGuidanceRepresentation)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $questionText->getRepresentation()
         );
@@ -92,7 +92,7 @@ final class QuestionTextTest extends MockeryTestCase
         }
 
         $filteredTranslateableText = m::mock(FilteredTranslateableText::class);
-        $filteredTranslateableText->shouldReceive('getRepresentation')
+        $filteredTranslateableText->expects('getRepresentation')->withNoArgs()
             ->andReturn($representation);
 
         return $filteredTranslateableText;

@@ -37,6 +37,6 @@ final class PrintLettersTest extends AbstractCommandHandlerTestCase
             'id' => [],
             'messages' => []
         ];
-        $this->assertEquals($expectedResult, $result->toArray());
+        $this->assertSame($expectedResult, $result->toArray());
     }
 }

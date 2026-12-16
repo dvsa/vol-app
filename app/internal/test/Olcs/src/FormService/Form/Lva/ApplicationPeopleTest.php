@@ -9,14 +9,13 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\ApplicationPeople;
 use LmcRbacMvc\Service\AuthorizationService;
+use Common\Service\Helper\FormHelperService;
 
 final class ApplicationPeopleTest extends MockeryTestCase
 {
-    /** @var  ApplicationPeople */
-    protected $sut;
+    private ApplicationPeople $sut;
 
-    /** @var  m\MockInterface|\Common\Service\Helper\FormHelperService */
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void
@@ -31,9 +30,9 @@ final class ApplicationPeopleTest extends MockeryTestCase
     {
         $formActions = m::mock(Form::class);
         $formActions->shouldReceive('has')->with('cancel')->andReturn(true)->once();
-        $formActions->shouldReceive('remove')->once()->with('cancel')->once();
+        $formActions->shouldReceive('remove')->once()->with('cancel')->once()->andReturnNull();
         $formActions->shouldReceive('has')->with('save')->andReturn(true)->once();
-        $formActions->shouldReceive('remove')->with('save')->once();
+        $formActions->shouldReceive('remove')->with('save')->once()->andReturnNull();
 
         $form = m::mock(Form::class);
         $form->shouldReceive('has')->with('form-actions')->andReturn(true)->twice();

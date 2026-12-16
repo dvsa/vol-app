@@ -25,10 +25,10 @@ use Olcs\Logging\Log\Logger;
 final class VolGrabReplacementServiceTest extends MockeryTestCase
 {
     private VolGrabReplacementService $service;
-    private $mockBookmarkFactory;
-    private $mockQueryHandler;
-    private $mockDateService;
-    private $mockTranslator;
+    private BookmarkFactory&m\MockInterface $mockBookmarkFactory;
+    private QueryHandlerManager&m\MockInterface $mockQueryHandler;
+    private DateService&m\MockInterface $mockDateService;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void
@@ -68,7 +68,7 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
 
         $result = $this->service->replaceGrabs($json, ['licence' => 7]);
 
-        $this->assertEquals($json, $result);
+        $this->assertSame($json, $result);
     }
 
     public function testReplaceGrabsSuccessfullyReplacesStaticBookmark(): void
@@ -81,10 +81,10 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
 
         // Mock static bookmark
         $mockBookmark = m::mock(StaticBookmark::class);
-        $mockBookmark->shouldReceive('setParser')->once();
-        $mockBookmark->shouldReceive('isStatic')->andReturn(true);
-        $mockBookmark->shouldReceive('render')->andReturn('11/11/2025');
-        $mockBookmark->shouldReceive('isPreformatted')->andReturn(false);
+        $mockBookmark->shouldReceive('setParser')->once()->andReturnNull();
+        $mockBookmark->shouldReceive('isStatic')->withNoArgs()->twice()->andReturn(true);
+        $mockBookmark->expects('render')->withNoArgs()->andReturn('11/11/2025');
+        $mockBookmark->expects('isPreformatted')->withNoArgs()->andReturn(false);
 
         $this->mockBookmarkFactory->shouldReceive('locate')
             ->with('TODAYS_DATE')
@@ -108,9 +108,9 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
 
         // Mock dynamic bookmark
         $mockBookmark = m::mock(DynamicBookmark::class, DateHelperAwareInterface::class);
-        $mockBookmark->shouldReceive('setParser')->once();
-        $mockBookmark->shouldReceive('setDateHelper')->with($this->mockDateService)->once();
-        $mockBookmark->shouldReceive('isStatic')->andReturn(false);
+        $mockBookmark->shouldReceive('setParser')->once()->andReturnNull();
+        $mockBookmark->shouldReceive('setDateHelper')->with($this->mockDateService)->once()->andReturnNull();
+        $mockBookmark->shouldReceive('isStatic')->withNoArgs()->twice()->andReturn(false);
 
         $mockQuery = m::mock(QueryInterface::class);
         $mockBookmark->shouldReceive('validateDataAndGetQuery')
@@ -124,9 +124,9 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
             ->once()
             ->andReturn($queryResult);
 
-        $mockBookmark->shouldReceive('setData')->with($queryResult)->once();
-        $mockBookmark->shouldReceive('render')->andReturn('Test Company Ltd');
-        $mockBookmark->shouldReceive('isPreformatted')->andReturn(false);
+        $mockBookmark->shouldReceive('setData')->with($queryResult)->once()->andReturnNull();
+        $mockBookmark->expects('render')->withNoArgs()->andReturn('Test Company Ltd');
+        $mockBookmark->expects('isPreformatted')->withNoArgs()->andReturn(false);
 
         $this->mockBookmarkFactory->shouldReceive('locate')
             ->with('OP_NAME')
@@ -149,11 +149,11 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
         ]);
 
         $mockBookmark = m::mock(StaticBookmark::class, TranslatorAwareInterface::class);
-        $mockBookmark->shouldReceive('setParser')->once();
-        $mockBookmark->shouldReceive('setTranslator')->with($this->mockTranslator)->once();
-        $mockBookmark->shouldReceive('isStatic')->andReturn(true);
-        $mockBookmark->shouldReceive('render')->andReturn('Translated Value');
-        $mockBookmark->shouldReceive('isPreformatted')->andReturn(false);
+        $mockBookmark->shouldReceive('setParser')->once()->andReturnNull();
+        $mockBookmark->shouldReceive('setTranslator')->with($this->mockTranslator)->once()->andReturnNull();
+        $mockBookmark->shouldReceive('isStatic')->withNoArgs()->twice()->andReturn(true);
+        $mockBookmark->expects('render')->withNoArgs()->andReturn('Translated Value');
+        $mockBookmark->expects('isPreformatted')->withNoArgs()->andReturn(false);
 
         $this->mockBookmarkFactory->shouldReceive('locate')
             ->with('TEST_TOKEN')
@@ -195,8 +195,8 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
         ]);
 
         $mockBookmark = m::mock(DynamicBookmark::class);
-        $mockBookmark->shouldReceive('setParser')->once();
-        $mockBookmark->shouldReceive('isStatic')->andReturn(false);
+        $mockBookmark->shouldReceive('setParser')->once()->andReturnNull();
+        $mockBookmark->shouldReceive('isStatic')->withNoArgs()->twice()->andReturn(false);
 
         $mockQuery = m::mock(QueryInterface::class);
         $mockBookmark->shouldReceive('validateDataAndGetQuery')
@@ -231,9 +231,9 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
         ]);
 
         $mockBookmark = m::mock(StaticBookmark::class);
-        $mockBookmark->shouldReceive('setParser')->once();
-        $mockBookmark->shouldReceive('isStatic')->andReturn(true);
-        $mockBookmark->shouldReceive('render')
+        $mockBookmark->shouldReceive('setParser')->once()->andReturnNull();
+        $mockBookmark->shouldReceive('isStatic')->withNoArgs()->twice()->andReturn(true);
+        $mockBookmark->shouldReceive('render')->withNoArgs()
             ->once()
             ->andThrow(new \Exception('Rendering failed'));
 
@@ -271,10 +271,10 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
 
         // Good token
         $mockGoodBookmark = m::mock(StaticBookmark::class);
-        $mockGoodBookmark->shouldReceive('setParser')->once();
-        $mockGoodBookmark->shouldReceive('isStatic')->andReturn(true);
-        $mockGoodBookmark->shouldReceive('render')->andReturn('SUCCESS');
-        $mockGoodBookmark->shouldReceive('isPreformatted')->andReturn(false);
+        $mockGoodBookmark->shouldReceive('setParser')->once()->andReturnNull();
+        $mockGoodBookmark->shouldReceive('isStatic')->withNoArgs()->twice()->andReturn(true);
+        $mockGoodBookmark->expects('render')->withNoArgs()->andReturn('SUCCESS');
+        $mockGoodBookmark->expects('isPreformatted')->withNoArgs()->andReturn(false);
 
         $this->mockBookmarkFactory->shouldReceive('locate')
             ->with('GOOD_TOKEN')
@@ -304,10 +304,10 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
         ]);
 
         $mockBookmark = m::mock(StaticBookmark::class);
-        $mockBookmark->shouldReceive('setParser')->once();
-        $mockBookmark->shouldReceive('isStatic')->andReturn(true);
-        $mockBookmark->shouldReceive('render')->andReturn('Static Value');
-        $mockBookmark->shouldReceive('isPreformatted')->andReturn(false);
+        $mockBookmark->shouldReceive('setParser')->once()->andReturnNull();
+        $mockBookmark->shouldReceive('isStatic')->withNoArgs()->twice()->andReturn(true);
+        $mockBookmark->expects('render')->withNoArgs()->andReturn('Static Value');
+        $mockBookmark->expects('isPreformatted')->withNoArgs()->andReturn(false);
 
         $this->mockBookmarkFactory->shouldReceive('locate')
             ->with('STATIC_TOKEN')
@@ -345,8 +345,8 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
         $html = '<html><body><p>Date: [[TODAYS_DATE]]</p></body></html>';
 
         $mockBookmark = m::mock(StaticBookmark::class);
-        $mockBookmark->shouldReceive('isStatic')->andReturn(true);
-        $mockBookmark->shouldReceive('render')->andReturn('23rd January 2026');
+        $mockBookmark->shouldReceive('isStatic')->withNoArgs()->twice()->andReturn(true);
+        $mockBookmark->expects('render')->withNoArgs()->andReturn('23rd January 2026');
 
         $this->mockBookmarkFactory->shouldReceive('locate')
             ->with('TODAYS_DATE')
@@ -364,8 +364,8 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
         $html = '<div>Operator: [[OP_NAME]]</div>';
 
         $mockBookmark = m::mock(DynamicBookmark::class, DateHelperAwareInterface::class);
-        $mockBookmark->shouldReceive('setDateHelper')->with($this->mockDateService)->once();
-        $mockBookmark->shouldReceive('isStatic')->andReturn(false);
+        $mockBookmark->shouldReceive('setDateHelper')->with($this->mockDateService)->once()->andReturnNull();
+        $mockBookmark->shouldReceive('isStatic')->withNoArgs()->twice()->andReturn(false);
 
         $mockQuery = m::mock(QueryInterface::class);
         $mockBookmark->shouldReceive('validateDataAndGetQuery')
@@ -379,8 +379,8 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
             ->once()
             ->andReturn($queryResult);
 
-        $mockBookmark->shouldReceive('setData')->with($queryResult)->once();
-        $mockBookmark->shouldReceive('render')->andReturn('Test Company Ltd');
+        $mockBookmark->shouldReceive('setData')->with($queryResult)->once()->andReturnNull();
+        $mockBookmark->expects('render')->withNoArgs()->andReturn('Test Company Ltd');
 
         $this->mockBookmarkFactory->shouldReceive('locate')
             ->with('OP_NAME')
@@ -398,9 +398,9 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
         $html = '<p>[[TEST_TOKEN]]</p>';
 
         $mockBookmark = m::mock(StaticBookmark::class, TranslatorAwareInterface::class);
-        $mockBookmark->shouldReceive('setTranslator')->with($this->mockTranslator)->once();
-        $mockBookmark->shouldReceive('isStatic')->andReturn(true);
-        $mockBookmark->shouldReceive('render')->andReturn('Translated Value');
+        $mockBookmark->shouldReceive('setTranslator')->with($this->mockTranslator)->once()->andReturnNull();
+        $mockBookmark->shouldReceive('isStatic')->withNoArgs()->twice()->andReturn(true);
+        $mockBookmark->expects('render')->withNoArgs()->andReturn('Translated Value');
 
         $this->mockBookmarkFactory->shouldReceive('locate')
             ->with('TEST_TOKEN')
@@ -432,11 +432,11 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
         $html = '<html>Date: [[TODAYS_DATE]] Name: [[OP_NAME]]</html>';
 
         $mockDateBookmark = m::mock(StaticBookmark::class);
-        $mockDateBookmark->shouldReceive('isStatic')->andReturn(true);
-        $mockDateBookmark->shouldReceive('render')->andReturn('23rd January 2026');
+        $mockDateBookmark->shouldReceive('isStatic')->withNoArgs()->twice()->andReturn(true);
+        $mockDateBookmark->expects('render')->withNoArgs()->andReturn('23rd January 2026');
 
         $mockNameBookmark = m::mock(DynamicBookmark::class);
-        $mockNameBookmark->shouldReceive('isStatic')->andReturn(false);
+        $mockNameBookmark->shouldReceive('isStatic')->withNoArgs()->twice()->andReturn(false);
 
         $mockQuery = m::mock(QueryInterface::class);
         $mockNameBookmark->shouldReceive('validateDataAndGetQuery')
@@ -449,8 +449,8 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
             ->once()
             ->andReturn(['name' => 'ACME Ltd']);
 
-        $mockNameBookmark->shouldReceive('setData')->once();
-        $mockNameBookmark->shouldReceive('render')->andReturn('ACME Ltd');
+        $mockNameBookmark->shouldReceive('setData')->with(['name' => 'ACME Ltd'])->once()->andReturnNull();
+        $mockNameBookmark->expects('render')->withNoArgs()->andReturn('ACME Ltd');
 
         $this->mockBookmarkFactory->shouldReceive('locate')
             ->with('TODAYS_DATE')
@@ -478,8 +478,8 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
         </div>';
 
         $mockBookmark = m::mock(StaticBookmark::class);
-        $mockBookmark->shouldReceive('isStatic')->andReturn(true);
-        $mockBookmark->shouldReceive('render')->andReturn('23rd January 2026');
+        $mockBookmark->shouldReceive('isStatic')->withNoArgs()->twice()->andReturn(true);
+        $mockBookmark->expects('render')->withNoArgs()->andReturn('23rd January 2026');
 
         $this->mockBookmarkFactory->shouldReceive('locate')
             ->with('TODAYS_DATE')
@@ -499,8 +499,8 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
         $html = '<div>Address: [[TA_ADDRESS]]</div>';
 
         $mockBookmark = m::mock(StaticBookmark::class);
-        $mockBookmark->shouldReceive('isStatic')->andReturn(true);
-        $mockBookmark->shouldReceive('render')->andReturn("Line 1\nLine 2\nLine 3");
+        $mockBookmark->shouldReceive('isStatic')->withNoArgs()->twice()->andReturn(true);
+        $mockBookmark->expects('render')->withNoArgs()->andReturn("Line 1\nLine 2\nLine 3");
 
         $this->mockBookmarkFactory->shouldReceive('locate')
             ->with('TA_ADDRESS')
@@ -518,8 +518,8 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
         $html = '<p>Dear [[OP_NAME]]</p>';
 
         $mockBookmark = m::mock(StaticBookmark::class);
-        $mockBookmark->shouldReceive('isStatic')->andReturn(true);
-        $mockBookmark->shouldReceive('render')->andReturn("Acme <img src=x onerror=alert(1)>\n& Sons");
+        $mockBookmark->shouldReceive('isStatic')->withNoArgs()->twice()->andReturn(true);
+        $mockBookmark->expects('render')->withNoArgs()->andReturn("Acme <img src=x onerror=alert(1)>\n& Sons");
 
         $this->mockBookmarkFactory->shouldReceive('locate')
             ->with('OP_NAME')
@@ -542,7 +542,7 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
             ],
         ]);
 
-        $this->mockBookmarkFactory->shouldReceive('locate')
+        $this->mockBookmarkFactory->expects('locate')
             ->with('NO_SUCH_GRAB')
             ->andThrow(new \InvalidArgumentException('Unknown bookmark'));
 
@@ -562,10 +562,10 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
         ]);
 
         $mockGoodBookmark = m::mock(StaticBookmark::class);
-        $mockGoodBookmark->shouldReceive('setParser')->once();
-        $mockGoodBookmark->shouldReceive('isStatic')->andReturn(true);
-        $mockGoodBookmark->shouldReceive('render')->andReturn('SUCCESS');
-        $mockGoodBookmark->shouldReceive('isPreformatted')->andReturn(false);
+        $mockGoodBookmark->shouldReceive('setParser')->once()->andReturnNull();
+        $mockGoodBookmark->shouldReceive('isStatic')->withNoArgs()->twice()->andReturn(true);
+        $mockGoodBookmark->expects('render')->withNoArgs()->andReturn('SUCCESS');
+        $mockGoodBookmark->expects('isPreformatted')->withNoArgs()->andReturn(false);
 
         $this->mockBookmarkFactory->shouldReceive('locate')
             ->with('GOOD_TOKEN')
@@ -595,10 +595,10 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
         ]);
 
         $mockBookmark = m::mock(StaticBookmark::class);
-        $mockBookmark->shouldReceive('setParser')->once();
-        $mockBookmark->shouldReceive('isStatic')->andReturn(true);
-        $mockBookmark->shouldReceive('render')->andReturn('');
-        $mockBookmark->shouldReceive('isPreformatted')->andReturn(false);
+        $mockBookmark->shouldReceive('setParser')->once()->andReturnNull();
+        $mockBookmark->shouldReceive('isStatic')->withNoArgs()->twice()->andReturn(true);
+        $mockBookmark->expects('render')->withNoArgs()->andReturn('');
+        $mockBookmark->expects('isPreformatted')->withNoArgs()->andReturn(false);
 
         $this->mockBookmarkFactory->shouldReceive('locate')
             ->with('TRADING_NAMES')
@@ -621,10 +621,10 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
         ]);
 
         $mockBookmark = m::mock(StaticBookmark::class);
-        $mockBookmark->shouldReceive('setParser')->once();
-        $mockBookmark->shouldReceive('isStatic')->andReturn(true);
-        $mockBookmark->shouldReceive('render')->andReturn('ACME Ltd');
-        $mockBookmark->shouldReceive('isPreformatted')->andReturn(false);
+        $mockBookmark->shouldReceive('setParser')->once()->andReturnNull();
+        $mockBookmark->shouldReceive('isStatic')->withNoArgs()->twice()->andReturn(true);
+        $mockBookmark->expects('render')->withNoArgs()->andReturn('ACME Ltd');
+        $mockBookmark->expects('isPreformatted')->withNoArgs()->andReturn(false);
 
         $this->mockBookmarkFactory->shouldReceive('locate')
             ->with('OP_NAME')
@@ -642,7 +642,7 @@ final class VolGrabReplacementServiceTest extends MockeryTestCase
     {
         $html = '<p>Signed: [[NO_SUCH_GRAB]]</p>';
 
-        $this->mockBookmarkFactory->shouldReceive('locate')
+        $this->mockBookmarkFactory->expects('locate')
             ->with('NO_SUCH_GRAB')
             ->andThrow(new \InvalidArgumentException('Unknown bookmark'));
 

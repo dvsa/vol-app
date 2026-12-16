@@ -45,17 +45,19 @@ final class ResetBusRegTest extends AbstractCommandHandlerTestCase
 
         /** @var BusEntity $busReg */
         $busReg = m::mock(BusEntity::class);
-        $busReg->shouldReceive('resetStatus')
+        $busReg->shouldReceive('resetStatus')->withNoArgs()
             ->once()
-            ->shouldReceive('getId')
+            ->andReturnNull()
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($id);
 
-        $this->repoMap['Bus']->shouldReceive('fetchUsingId')
+        $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($busReg)
             ->shouldReceive('save')
             ->with(m::type(BusEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

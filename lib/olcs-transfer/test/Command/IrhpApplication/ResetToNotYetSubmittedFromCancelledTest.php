@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpApplication\ResetToNotYetSubmittedFromCancell
  */
 final class ResetToNotYetSubmittedFromCancelledTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $id = 127;
 
@@ -19,6 +19,6 @@ final class ResetToNotYetSubmittedFromCancelledTest extends \PHPUnit\Framework\T
 
         $command = ResetToNotYetSubmittedFromCancelled::create($data);
 
-        $this->assertEquals($id, $command->getId());
+        $this->assertSame($id, $command->getId());
     }
 }

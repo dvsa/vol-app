@@ -12,6 +12,8 @@ use Dvsa\Olcs\Api\Entity\Generic\ApplicationPathGroup;
 use Dvsa\Olcs\Transfer\Query\IrhpPermitStock\AvailableBilateral as AvailableBilateralQuery;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Generic\ApplicationPath;
+use Dvsa\Olcs\Api\Entity\Generic\Question;
 
 final class AvailableBilateralTest extends QueryHandlerTestCase
 {
@@ -61,30 +63,50 @@ final class AvailableBilateralTest extends QueryHandlerTestCase
             ]
         ];
 
-        $this->repoMap['IrhpPermitStock']->shouldReceive('fetchOpenBilateralStocksByCountry')
+        $this->repoMap['IrhpPermitStock']->expects('fetchOpenBilateralStocksByCountry')
             ->with($countryId, m::type(DateTime::class))
             ->andReturn($stocks);
 
         $stock1ApplicationPathGroup = m::mock(ApplicationPathGroup::class);
+        $activeApplicationPath = m::mock(ApplicationPath::class);
         $stock1ApplicationPathGroup
-            ->shouldReceive('getActiveApplicationPath->getApplicationSteps->first->getQuestion->getSlug')
+            ->expects('getActiveApplicationPath')
+            ->withNoArgs()
+            ->andReturn($activeApplicationPath);
+        $applicationSteps = m::mock();
+        $activeApplicationPath->expects('getApplicationSteps')->withNoArgs()->andReturn($applicationSteps);
+        $first = m::mock();
+        $applicationSteps->expects('first')->withNoArgs()->andReturn($first);
+        $question = m::mock(Question::class);
+        $first->expects('getQuestion')->withNoArgs()->andReturn($question);
+        $question->expects('getSlug')->withNoArgs()
             ->andReturn($stock1FirstStepSlug);
 
         $stock2ApplicationPathGroup = m::mock(ApplicationPathGroup::class);
+        $activeApplicationPathMock = m::mock(ApplicationPath::class);
         $stock2ApplicationPathGroup
-            ->shouldReceive('getActiveApplicationPath->getApplicationSteps->first->getQuestion->getSlug')
+            ->expects('getActiveApplicationPath')
+            ->withNoArgs()
+            ->andReturn($activeApplicationPathMock);
+        $applicationStepsMock = m::mock();
+        $activeApplicationPathMock->expects('getApplicationSteps')->withNoArgs()->andReturn($applicationStepsMock);
+        $firstMock = m::mock();
+        $applicationStepsMock->expects('first')->withNoArgs()->andReturn($firstMock);
+        $questionMock = m::mock(Question::class);
+        $firstMock->expects('getQuestion')->withNoArgs()->andReturn($questionMock);
+        $questionMock->expects('getSlug')->withNoArgs()
             ->andReturn($stock2FirstStepSlug);
 
-        $this->repoMap['ApplicationPathGroup']->shouldReceive('fetchById')
+        $this->repoMap['ApplicationPathGroup']->expects('fetchById')
             ->with($stock1ApplicationPathGroupId)
             ->andReturn($stock1ApplicationPathGroup);
-        $this->repoMap['ApplicationPathGroup']->shouldReceive('fetchById')
+        $this->repoMap['ApplicationPathGroup']->expects('fetchById')
             ->with($stock2ApplicationPathGroupId)
             ->andReturn($stock2ApplicationPathGroup);
 
         $query = AvailableBilateralQuery::create(['country' => $countryId]);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedAugmentedStocks,
             $this->sut->handleQuery($query)
         );

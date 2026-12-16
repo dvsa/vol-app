@@ -22,14 +22,14 @@ final class ThirdCountryGeneratorTest extends MockeryTestCase
     public function testGenerate(mixed $answerValue, mixed $expectedYesNo): void
     {
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->shouldReceive('getAnswerValue')
+        $elementGeneratorContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($answerValue);
 
         $thirdCountry = m::mock(ThirdCountry::class);
 
         $thirdCountryFactory = m::mock(ThirdCountryFactory::class);
-        $thirdCountryFactory->shouldReceive('create')
+        $thirdCountryFactory->expects('create')
             ->with($expectedYesNo)
             ->andReturn($thirdCountry);
 

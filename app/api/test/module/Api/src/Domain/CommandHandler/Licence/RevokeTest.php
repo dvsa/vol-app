@@ -346,7 +346,7 @@ final class RevokeTest extends AbstractCommandHandlerTestCase
         $this->stubApplication($licence, 878, Application::APPLICATION_STATUS_VALID, true);
 
         $this->repoMap['Licence']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($licence);
-        $this->repoMap['Licence']->shouldReceive('save')->once();
+        $this->repoMap['Licence']->shouldReceive('save')->once()->andReturnNull();
 
         $this->expectedSideEffect(
             CeaseGoodsDiscs::class,

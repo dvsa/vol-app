@@ -17,11 +17,9 @@ use LmcRbacMvc\Service\AuthorizationService;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\Rbac\Navigation\IsAllowedListener::class)]
 final class IsAllowedListenerTest extends MockeryTestCase
 {
-    /** @var  m\MockInterface|ModuleOptions */
-    private $mockModuleOptions;
+    private ModuleOptions&m\MockInterface $mockModuleOptions;
 
-    /** @var  m\MockInterface|AuthorizationService */
-    private $mockAuthSrv;
+    private AuthorizationService&m\MockInterface $mockAuthSrv;
 
     #[\Override]
     protected function setUp(): void
@@ -60,6 +58,7 @@ final class IsAllowedListenerTest extends MockeryTestCase
             ->shouldReceive('stopPropagation')
             ->once()
             ->withNoArgs()
+            ->andReturnNull()
             ->getMock();
 
         $sut = new IsAllowedListener();
@@ -78,11 +77,11 @@ final class IsAllowedListenerTest extends MockeryTestCase
         }
 
         $this->mockModuleOptions
-            ->shouldReceive('getProtectionPolicy')
+            ->shouldReceive('getProtectionPolicy')->withNoArgs()
             ->once()
             ->andReturn($policy)
             //
-            ->shouldReceive('getGuards')
+            ->shouldReceive('getGuards')->withNoArgs()->once()
             ->andReturn(
                 [
                     \LmcRbacMvc\Guard\RoutePermissionsGuard::class => $rules,
@@ -92,7 +91,7 @@ final class IsAllowedListenerTest extends MockeryTestCase
 
         /** @var Navigation\Page\Mvc $mockPage */
         $mockPage = m::mock(Navigation\Page\Mvc::class)->makePartial()
-            ->shouldReceive('getRoute')
+            ->shouldReceive('getRoute')->withNoArgs()
             ->once()
             ->andReturn($route)
             ->getMock();
@@ -103,7 +102,7 @@ final class IsAllowedListenerTest extends MockeryTestCase
                 IsAllowedListener::class
             );
 
-        $this->assertEquals($expect, $sut->isGranted($mockPage));
+        $this->assertSame($expect, $sut->isGranted($mockPage));
     }
 
     /**
@@ -160,7 +159,7 @@ final class IsAllowedListenerTest extends MockeryTestCase
      */
     private function mockServiceLocator()
     {
-        $closure = function ($class): \Mockery\MockInterface|\LmcRbacMvc\Options\ModuleOptions|\LmcRbacMvc\Service\AuthorizationService {
+        $closure = function (string $class): \Mockery\MockInterface|\LmcRbacMvc\Options\ModuleOptions|\LmcRbacMvc\Service\AuthorizationService {
             $map = [
                 AuthorizationService::class => $this->mockAuthSrv,
                 ModuleOptions::class => $this->mockModuleOptions,
@@ -170,7 +169,7 @@ final class IsAllowedListenerTest extends MockeryTestCase
         };
 
         return m::mock(ContainerInterface::class)
-            ->shouldReceive('get')
+            ->shouldReceive('get')->twice()
             ->andReturnUsing($closure)
             ->getMock();
     }

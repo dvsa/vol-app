@@ -76,7 +76,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::INTERNAL_USER, null)
+            ->with(Permission::INTERNAL_USER, null)->times(4)
             ->andReturn(true)
             ->shouldReceive('isGranted')
             ->once()
@@ -102,20 +102,20 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
         $licence->setLicenceType($this->refData[LicenceEntity::LICENCE_TYPE_STANDARD_INTERNATIONAL]);
         $trafficArea = m::mock(TrafficArea::class)->makePartial();
         $trafficArea->expects('getIsNi')->withNoArgs()->andReturn(false);
-        $licence->shouldReceive('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
-        $licence->shouldReceive('canHaveVariation')->andReturn(true);
+        $licence->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
+        $licence->expects('canHaveVariation')->withNoArgs()->andReturn(true);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($licence);
 
-        $this->repoMap['Application']->shouldReceive('save')
+        $this->repoMap['Application']->expects('save')
             ->with(m::type(ApplicationEntity::class))
             ->andReturnUsing(
                 function (ApplicationEntity $app) use ($expectedTargetCompletionDate) {
                     $app->setId(222);
                     $this->assertSame('2015-01-01', $app->getReceivedDate()->format('Y-m-d'));
-                    $this->assertEquals($expectedTargetCompletionDate, $app->getTargetCompletionDate());
+                    $this->assertSame($expectedTargetCompletionDate, $app->getTargetCompletionDate());
                     $this->assertSame(
                         $this->refData[ApplicationEntity::APPLICATION_STATUS_UNDER_CONSIDERATION],
                         $app->getStatus()
@@ -147,7 +147,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandInternalWithVariationType(): void
@@ -158,7 +158,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::INTERNAL_USER, null)
+            ->with(Permission::INTERNAL_USER, null)->times(4)
             ->andReturn(true)
             ->shouldReceive('isGranted')
             ->once()
@@ -171,13 +171,13 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setLicenceType($this->refData[LicenceEntity::LICENCE_TYPE_STANDARD_INTERNATIONAL]);
 
-        $licence->shouldReceive('canHaveVariation')->andReturn(true);
+        $licence->expects('canHaveVariation')->withNoArgs()->andReturn(true);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($licence);
 
-        $this->repoMap['Application']->shouldReceive('save')
+        $this->repoMap['Application']->expects('save')
             ->with(m::type(ApplicationEntity::class))
             ->andReturnUsing(
                 function (ApplicationEntity $app) {
@@ -200,7 +200,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandInternalNoFee(): void
@@ -214,7 +214,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::INTERNAL_USER, null)
+            ->with(Permission::INTERNAL_USER, null)->times(4)
             ->andReturn(true)
             ->shouldReceive('isGranted')
             ->once()
@@ -239,15 +239,15 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
         $licence->setLicenceType($this->refData[LicenceEntity::LICENCE_TYPE_STANDARD_INTERNATIONAL]);
         $trafficArea = m::mock(TrafficArea::class)->makePartial();
         $trafficArea->expects('getIsNi')->withNoArgs()->andReturn(false);
-        $licence->shouldReceive('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
+        $licence->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
 
-        $licence->shouldReceive('canHaveVariation')->andReturn(true);
+        $licence->expects('canHaveVariation')->withNoArgs()->andReturn(true);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($licence);
 
-        $this->repoMap['Application']->shouldReceive('save')
+        $this->repoMap['Application']->expects('save')
             ->with(m::type(ApplicationEntity::class))
             ->andReturnUsing(
                 function (ApplicationEntity $app) {
@@ -277,7 +277,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandInternalNoLicenceType(): void
@@ -290,7 +290,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::INTERNAL_USER, null)
+            ->with(Permission::INTERNAL_USER, null)->times(4)
             ->andReturn(true)
             ->shouldReceive('isGranted')
             ->once()
@@ -316,15 +316,15 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
         $licence->setLicenceType($this->refData[LicenceEntity::LICENCE_TYPE_STANDARD_INTERNATIONAL]);
         $trafficArea = m::mock(TrafficArea::class)->makePartial();
         $trafficArea->expects('getIsNi')->withNoArgs()->andReturn(false);
-        $licence->shouldReceive('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
+        $licence->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
 
-        $licence->shouldReceive('canHaveVariation')->andReturn(true);
+        $licence->expects('canHaveVariation')->withNoArgs()->andReturn(true);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($licence);
 
-        $this->repoMap['Application']->shouldReceive('save')
+        $this->repoMap['Application']->expects('save')
             ->with(m::type(ApplicationEntity::class))
             ->andReturnUsing(
                 function (ApplicationEntity $app) {
@@ -348,7 +348,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandInternalNoReceivedDate(): void
@@ -360,7 +360,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::INTERNAL_USER, null)
+            ->with(Permission::INTERNAL_USER, null)->times(4)
             ->andReturn(true)
             ->shouldReceive('isGranted')
             ->once()
@@ -376,13 +376,13 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setLicenceType($this->refData[LicenceEntity::LICENCE_TYPE_STANDARD_INTERNATIONAL]);
 
-        $licence->shouldReceive('canHaveVariation')->andReturn(true);
+        $licence->expects('canHaveVariation')->withNoArgs()->andReturn(true);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($licence);
 
-        $this->repoMap['Application']->shouldReceive('save')
+        $this->repoMap['Application']->expects('save')
             ->with(m::type(ApplicationEntity::class))
             ->andReturnUsing(
                 function (ApplicationEntity $app) {
@@ -406,7 +406,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandSelfserveNoReceivedDate(): void
@@ -417,7 +417,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::INTERNAL_USER, null)
+            ->with(Permission::INTERNAL_USER, null)->times(4)
             ->andReturn(false)
             ->shouldReceive('isGranted')
             ->once()
@@ -430,16 +430,16 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setLicenceType($this->refData[LicenceEntity::LICENCE_TYPE_STANDARD_INTERNATIONAL]);
 
-        $licence->shouldReceive('canHaveVariation')->andReturn(true);
+        $licence->expects('canHaveVariation')->withNoArgs()->andReturn(true);
 
         $this->mockedSmServices[SlaCalculatorInterface::class]
             ->shouldNotReceive('applySla');
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($licence);
 
-        $this->repoMap['Application']->shouldReceive('save')
+        $this->repoMap['Application']->expects('save')
             ->with(m::type(ApplicationEntity::class))
             ->andReturnUsing(
                 function (ApplicationEntity $app) {
@@ -463,7 +463,7 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandVariationException(): void
@@ -475,22 +475,18 @@ final class CreateVariationTest extends AbstractCommandHandlerTestCase
             'feeRequired' => 'N'
         ];
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::INTERNAL_USER, null)
-            ->andReturn(false);
-
         $command = \Dvsa\Olcs\Transfer\Command\Licence\CreateVariation::create($data);
 
         /** @var m\Mock|LicenceEntity $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setLicenceType($this->refData[LicenceEntity::LICENCE_TYPE_STANDARD_INTERNATIONAL]);
 
-        $licence->shouldReceive('canHaveVariation')->andReturn(false);
+        $licence->expects('canHaveVariation')->withNoArgs()->andReturn(false);
 
         $this->mockedSmServices[SlaCalculatorInterface::class]
             ->shouldNotReceive('applySla');
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($licence);
 

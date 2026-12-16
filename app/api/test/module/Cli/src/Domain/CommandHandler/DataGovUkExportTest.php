@@ -24,6 +24,7 @@ use Dvsa\Olcs\Email\Service\Email;
 use Psr\Container\ContainerInterface;
 use Mockery as m;
 use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
+use Dvsa\Olcs\Api\Service\Exception as ServiceException;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Cli\Domain\CommandHandler\DataGovUkExport::class)]
 final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
@@ -38,12 +39,9 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
      */
     private $tmpPath;
 
-    /**
-     * @var  m\MockInterface
-     */
-    private $mockDbalResult;
+    private \Doctrine\DBAL\Result&m\MockInterface $mockDbalResult;
 
-    protected $mockS3client;
+    private S3Client&m\MockInterface $mockS3client;
 
 
     public function setUp(): void
@@ -82,7 +80,6 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
         $this->mockS3client = m::mock(S3Client::class);
         $this->mockedSmServices[S3Client::class] = $this->mockS3client;
         $sm = m::mock(ContainerInterface::class);
-        $sm->shouldReceive('get')->with(S3Client::class)->andReturn($this->mockS3client);
 
         $this->sut = new DataGovUkExport();
 
@@ -148,7 +145,7 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
         $this->mockDbalResult->expects('fetchAssociative')->withNoArgs()->andReturnFalse();
 
         $this->repoMap['Licence']
-            ->shouldReceive('internationalGoodsReport')
+            ->shouldReceive('internationalGoodsReport')->withNoArgs()
             ->once()
             ->andReturn($this->mockDbalResult);
 
@@ -182,7 +179,7 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
         );
 
         $this->mockS3client->shouldAllowMockingMethod('putObject');
-        $this->mockS3client->shouldReceive('putObject')
+        $this->mockS3client->shouldAllowMockingMethod('putObject')->shouldReceive('putObject')
             ->once()
             ->with(m::on(
                 // the SDK must be given the file path, never an open resource:
@@ -239,45 +236,16 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
         $this->mockDbalResult->expects('fetchAssociative')->withNoArgs()->andReturnFalse();
 
         $this->repoMap['DataGovUk']
-            ->shouldReceive('fetchPsvOperatorList')
+            ->shouldReceive('fetchPsvOperatorList')->withNoArgs()
             ->once()
             ->andReturn($this->mockDbalResult);
 
-        $this->mockedSmServices['DocumentNamingService']
-            ->shouldReceive('generateName')
-            ->with(
-                'PsvOperatorList',
-                'csv',
-                $this->categoryReferences[Category::CATEGORY_REPORT],
-                $this->subCategoryReferences[SubCategory::REPORT_SUB_CATEGORY_PSV]
-            )
-            ->andReturn($this->tmpPath . '/' . $fileName);
-
         /** @var File|m\mock $contentStoreFile */
         $contentStoreFile = m::mock(File::class);
-        $contentStoreFile->shouldReceive('getContent')
-            ->andReturn(
-                '"Licence number",col1,col2' . PHP_EOL .
-                'areaName1,val11,"v""\'-/\\,"' . PHP_EOL .
-                'areaName2,val21,val22' . PHP_EOL .
-                'areaName1,val31,val32' . PHP_EOL .
-                ''
-            );
-        $contentStoreFile->shouldReceive('getResource')
-            ->andReturn($this->tmpPath . '/' . $fileName);
-        $contentStoreFile->shouldReceive('getMimeType')
-            ->andReturn('text/csv');
-        $contentStoreFile->shouldReceive('getSize')
-            ->andReturn(98);
-        $contentStoreFile->shouldReceive('getIdentifier')
-            ->andReturn($fileName);
 
         // Upload file
         $this->mockedSmServices['FileUploader']
             ->shouldAllowMockingMethod('upload');
-
-        $this->mockedSmServices['FileUploader']
-            ->shouldReceive('upload')->andReturn($contentStoreFile);
 
         // Create document in database
         $documentData['description'] = 'PSV Operator list';
@@ -309,7 +277,7 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
         );
 
         $this->mockS3client->shouldAllowMockingMethod('putObject');
-        $this->mockS3client->shouldReceive('putObject')
+        $this->mockS3client->shouldAllowMockingMethod('putObject')->shouldReceive('putObject')
             ->once()
             ->andReturn([]);
 
@@ -358,12 +326,12 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
         $this->mockDbalResult->expects('fetchAssociative')->withNoArgs()->andReturnFalse();
 
         $this->repoMap['DataGovUk']
-            ->shouldReceive('fetchOperatorLicences')
+            ->shouldReceive('fetchOperatorLicences')->with(['areaName1', 'areaName2'])
             ->once()
             ->andReturn($this->mockDbalResult);
 
         $this->mockS3client->shouldAllowMockingMethod('putObject');
-        $this->mockS3client->shouldReceive('putObject')
+        $this->mockS3client->shouldAllowMockingMethod('putObject')->shouldReceive('putObject')
             ->twice()
             ->andReturn([]);
 
@@ -410,11 +378,11 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
         $this->mockDbalResult->expects('fetchAssociative')->withNoArgs()->andReturnFalse();
 
         $this->repoMap['DataGovUk']
-            ->shouldReceive('fetchBusRegisteredOnly')
+            ->shouldReceive('fetchBusRegisteredOnly')->with(['areaId1', 'areaId2'])
             ->once()
             ->andReturn($this->mockDbalResult);
 
-        $this->mockS3client->shouldReceive('putObject')
+        $this->mockS3client->shouldAllowMockingMethod('putObject')->shouldReceive('putObject')
             ->once()
             ->andReturn([]);
 
@@ -452,11 +420,11 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
         $this->mockDbalResult->expects('fetchAssociative')->withNoArgs()->andReturnFalse();
 
         $this->repoMap['DataGovUk']
-            ->shouldReceive('fetchBusVariation')
+            ->shouldReceive('fetchBusVariation')->with(['areaId1', 'areaId2'])
             ->once()
             ->andReturn($this->mockDbalResult);
 
-        $this->mockS3client->shouldReceive('putObject')
+        $this->mockS3client->shouldAllowMockingMethod('putObject')->shouldReceive('putObject')
             ->once()
             ->andReturn([]);
 
@@ -475,12 +443,12 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
     public function testTrafficAreaNotFound(): void
     {
         $this->repoMap['TrafficArea']
-            ->shouldReceive('fetchAll')
+            ->shouldReceive('fetchAll')->withNoArgs()
             ->once()
             ->andReturn([]);
 
         //  expect
-        $this->expectException(\Exception::class);
+        $this->expectException(ServiceException::class);
         $this->expectExceptionMessage(DataGovUkExport::ERR_NO_TRAFFIC_AREAS);
 
         //  call
@@ -492,17 +460,17 @@ final class DataGovUkExportTest extends AbstractCommandHandlerTestCase
     private function mockTrafficAreaRepo(): void
     {
         $this->repoMap['TrafficArea']
-            ->shouldReceive('fetchAll')
+            ->shouldReceive('fetchAll')->withNoArgs()
             ->once()
             ->andReturn(
                 [
                     m::mock(TrafficArea::class)
-                        ->shouldReceive('getId')->atMost()->andReturn('areaId1')
-                        ->shouldReceive('getName')->andReturn('areaName1')
+                        ->shouldReceive('getId')->withNoArgs()->atMost()->andReturn('areaId1')
+                        ->shouldReceive('getName')->withNoArgs()->andReturn('areaName1')
                         ->getMock(),
                     m::mock(TrafficArea::class)
-                        ->shouldReceive('getId')->zeroOrMoreTimes()->andReturn('areaId2')
-                        ->shouldReceive('getName')->andReturn('areaName2')
+                        ->shouldReceive('getId')->withNoArgs()->zeroOrMoreTimes()->andReturn('areaId2')
+                        ->shouldReceive('getName')->withNoArgs()->andReturn('areaName2')
                         ->getMock(),
                 ]
             );

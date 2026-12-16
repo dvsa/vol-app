@@ -12,10 +12,10 @@ use Dvsa\Olcs\Transfer\Validators\DateNotInFuture as Sut;
 final class DateNotInFutureTest extends \Mockery\Adapter\Phpunit\MockeryTestCase
 {
     #[\PHPUnit\Framework\Attributes\DataProvider('dataProvider')]
-    public function testIsValid($expected, $value)
+    public function testIsValid($expected, $value): void
     {
         $sut = \Mockery::mock(Sut::class)->makePartial()->shouldAllowMockingProtectedMethods();
-        $sut->shouldReceive('getNowDateTime')->andReturn(new \DateTime('2015-05-22 15:43'));
+        $sut->expects('getNowDateTime')->withNoArgs()->andReturn(new \DateTime('2015-05-22 15:43'));
 
         $this->assertSame($expected, $sut->isValid($value));
     }
@@ -34,7 +34,7 @@ final class DateNotInFutureTest extends \Mockery\Adapter\Phpunit\MockeryTestCase
         yield 'Date in future' => [false, '2016-05-23'];
     }
 
-    public function testIsValidNoMock()
+    public function testIsValidNoMock(): void
     {
         $sut = new Sut();
 

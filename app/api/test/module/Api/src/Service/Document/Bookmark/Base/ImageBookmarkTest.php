@@ -7,6 +7,7 @@ namespace Dvsa\OlcsTest\Api\Service\Document\Bookmark\Base;
 use Dvsa\OlcsTest\Api\Service\Document\Bookmark\Base\Stub\ImageBookmarkStub;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Service\Document\Parser\ParserInterface;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Service\Document\Bookmark\Base\ImageBookmark::class)]
 final class ImageBookmarkTest extends MockeryTestCase
@@ -16,7 +17,7 @@ final class ImageBookmarkTest extends MockeryTestCase
         $name = 'unit_Name';
 
         $mockFs = m::mock();
-        $mockFs->shouldReceive('read')->andReturn(null);
+        $mockFs->expects('read')->with('/templates/Image/unit_Name.jpg')->andReturn(null);
 
         /** @var ImageBookmarkStub|m\MockInterface $sut */
         $sut = new ImageBookmarkStub();
@@ -34,7 +35,7 @@ final class ImageBookmarkTest extends MockeryTestCase
         $mockFs = m::mock();
         // The content store returns File|false (never null); a missing image must still raise,
         // not fatal on getContent() against a bool.
-        $mockFs->shouldReceive('read')->andReturn(false);
+        $mockFs->expects('read')->with('/templates/Image/unit_Name.jpg')->andReturn(false);
 
         $sut = new ImageBookmarkStub();
         $sut->setFileStore($mockFs);
@@ -59,20 +60,20 @@ final class ImageBookmarkTest extends MockeryTestCase
         );
 
         $mockFile = m::mock()
-            ->shouldReceive('getContent')
+            ->expects('getContent')
             ->withNoArgs()
             ->andReturn($expectContent)
             ->getMock();
 
         $mockFs = m::mock()
-            ->shouldReceive('read')
+            ->expects('read')
             ->with('/templates/Image/' . $name . '.jpg')
             ->andReturn($mockFile)
             ->getMock();
 
         /** @var \Dvsa\Olcs\Api\Service\Document\Parser\ParserInterface|m\MockInterface $mockParser */
-        $mockParser = m::mock()
-            ->shouldReceive('renderImage')
+        $mockParser = m::mock(ParserInterface::class)
+            ->expects('renderImage')
             ->with($expectContent, $expectWidth, $expectHeight, 'jpeg')
             ->andReturn('EXPECTED')
             ->getMock();
@@ -82,6 +83,6 @@ final class ImageBookmarkTest extends MockeryTestCase
         $sut->setParser($mockParser);
         $sut->setFileStore($mockFs);
 
-        $this->assertEquals('EXPECTED', $sut->getImage($name));
+        $this->assertSame('EXPECTED', $sut->getImage($name));
     }
 }

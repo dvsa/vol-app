@@ -38,15 +38,15 @@ final class CanAccessCompanySubsidiaryTest extends AbstractValidatorsTestCase
     public function testIsValid(mixed $isOwner, mixed $expected): void
     {
         $this->setIsGranted(Permission::INTERNAL_USER, false);
-        $this->auth->shouldReceive('getIdentity')->andReturn(null);
+        $this->auth->expects('getIdentity')->withNoArgs()->andReturn(null);
         $entity = m::mock(CompanySubsidiary::class);
 
         $repo = $this->mockRepo('CompanySubsidiary');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
+        $repo->expects('fetchById')->with(111)->andReturn($entity);
 
         $this->setIsValid('isOwner', [$entity], $isOwner);
 
-        $this->assertEquals($expected, $this->sut->isValid(111));
+        $this->assertSame($expected, $this->sut->isValid(111));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
@@ -56,11 +56,10 @@ final class CanAccessCompanySubsidiaryTest extends AbstractValidatorsTestCase
         $entity = m::mock(CompanySubsidiary::class);
 
         $repo = $this->mockRepo('CompanySubsidiary');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
 
         $this->setIsValid('isOwner', [$entity], $isOwner);
 
-        $this->assertEquals(true, $this->sut->isValid(111));
+        $this->assertSame(true, $this->sut->isValid(111));
     }
 
     public static function provider(): \Iterator

@@ -34,7 +34,7 @@ final class YesNoRadioTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedAttributes,
             $this->yesNoRadio->getAttributes()
         );
@@ -71,7 +71,7 @@ final class YesNoRadioTest extends MockeryTestCase
             if (is_array($value)) {
                 $this->assertArraySubsetRecursive($value, $array[$key]);
             } else {
-                $this->assertEquals($value, $array[$key]);
+                $this->assertSame($value, $array[$key]);
             }
         }
     }

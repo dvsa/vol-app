@@ -12,7 +12,7 @@ use Laminas\Form\Annotation\ComposedObject;
  */
 final class PartialTest extends \PHPUnit\Framework\TestCase
 {
-    public function testGetComposedObjectTargetObject()
+    public function testGetComposedObjectTargetObject(): void
     {
         $sut = new Partial(\stdClass::class);
 

@@ -38,6 +38,8 @@ use Dvsa\OlcsTest\Api\Domain\Repository\MocksApplicationRepositoryTrait;
 use Dvsa\OlcsTest\Api\Domain\Repository\MocksApplicationOperatingCentreRepositoryTrait;
 use Dvsa\OlcsTest\Api\Domain\Repository\MocksLicenceOperatingCentreRepositoryTrait;
 use Dvsa\OlcsTest\Api\Domain\Repository\MocksUserRepositoryTrait;
+use Doctrine\Common\Collections\Collection;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * @see UpdateVariationCompletion
@@ -64,19 +66,19 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
      * @var  UpdateOperatingCentreHelper
      * @deprecated Use new test structure where possible
      */
-    protected $updateHelper;
+    private $updateHelper;
 
     /**
      * @var  VariationOperatingCentreHelper
      * @deprecated Use new test structure where possible
      */
-    protected $vocHelper;
+    private VariationOperatingCentreHelper&m\MockInterface $vocHelper;
 
     /**
      * @var  FinancialStandingHelperService
      * @deprecated Use new test structure where possible
      */
-    protected $financialStandingHelper;
+    private FinancialStandingHelperService&m\MockInterface $financialStandingHelper;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function handleCommandIsCallable(): void
@@ -930,6 +932,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
                     ->shouldReceive('validatePsv')
                     ->with($application, m::type(UpdateOperatingCentresCmd::class))
                     ->once()
+                    ->andReturnNull()
                     ->getMock();
 
                 $this->vocHelper
@@ -942,6 +945,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
                     ->shouldReceive('validateTotalAuthTrailers')
                     ->with($application, m::type(UpdateOperatingCentresCmd::class), $totals)
                     ->once()
+                    ->andReturnNull()
                     ->getMock();
 
                 $this->vocHelper
@@ -954,10 +958,12 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
                 ->shouldReceive('validateTotalAuthHgvVehicles')
                 ->with($application, m::type(UpdateOperatingCentresCmd::class), $totals)
                 ->once()
+                ->andReturnNull()
                 ->shouldReceive('validateTotalAuthLgvVehicles')
                 ->with($application, m::type(UpdateOperatingCentresCmd::class))
                 ->once()
-                ->shouldReceive('getMessages')
+                ->andReturnNull()
+                ->shouldReceive('getMessages')->withNoArgs()
                 ->andReturn(['foo'])
                 ->once();
         }
@@ -968,7 +974,8 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -979,10 +986,10 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
         $this->assertExpectedStatuses($expectedStatuses, $ac);
         if ($section !== 'declarationsInternal') {
-            $this->assertEquals($expectedDeclarationConfirmation, $application->getDeclarationConfirmation());
+            $this->assertSame($expectedDeclarationConfirmation, $application->getDeclarationConfirmation());
         } else {
             $this->assertEquals($expectedDeclarationConfirmation, $application->getAuthSignature());
         }
@@ -999,7 +1006,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
             ->withCompletionShowingUpdatedOperatingCentres()
             ->build();
         $this->injectEntities($application);
-        $this->updateHelper()->allows('getMessages')->andReturn(static::VALIDATION_MESSAGES);
+        $this->updateHelper()->expects('getMessages')->withNoArgs()->andReturn(static::VALIDATION_MESSAGES);
         $this->applyStandardFinancialStandingHelperExpectations($application);
 
         $command = Cmd::create([
@@ -1023,7 +1030,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $this->setUpSut();
         $application = ApplicationBuilder::variationForLicence(LicenceBuilder::aLicence())->withCompletionShowingUpdatedOperatingCentres()->build();
         $this->injectEntities($application);
-        $this->updateHelper()->allows('getMessages')->andReturn(static::NO_VALIDATION_MESSAGES);
+        $this->updateHelper()->expects('getMessages')->withNoArgs()->andReturn(static::NO_VALIDATION_MESSAGES);
         $this->applyStandardFinancialStandingHelperExpectations($application);
 
         // Execute
@@ -1045,11 +1052,11 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $this->injectEntities($application);
 
         // Expect
-        $this->updateHelper()->expects('validateTotalAuthHgvVehicles')->withArgs(function ($arg1, $arg2, $arg3) use ($expectedVehicles) {
+        $this->updateHelper()->expects('validateTotalAuthHgvVehicles')->withArgs(function (ApplicationEntity $arg1, UpdateOperatingCentresCmd $arg2, array $arg3) use ($expectedVehicles) {
             $this->assertInstanceOf(UpdateOperatingCentres::class, $arg2);
             $this->assertSame($expectedVehicles, $arg2->getTotAuthHgvVehicles());
             return true;
-        });
+        })->andReturnNull();
 
         $this->applyStandardFinancialStandingHelperExpectations($application);
 
@@ -1079,7 +1086,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $this->injectEntities($application, ...$application->getOperatingCentres());
 
         // Expect
-        $this->updateHelper()->expects('validateTotalAuthHgvVehicles')->withArgs(function ($arg1, $arg2, $arg3) use ($expectedVehicleConstraints) {
+        $this->updateHelper()->expects('validateTotalAuthHgvVehicles')->withArgs(function (ApplicationEntity $arg1, UpdateOperatingCentresCmd $arg2, array $arg3) use ($expectedVehicleConstraints) {
             $this->assertIsArray($arg3);
             foreach ($expectedVehicleConstraints as $key => $expectedTotal) {
                 $this->assertSame(
@@ -1089,7 +1096,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
                 );
             }
             return true;
-        });
+        })->andReturnNull();
 
         $this->applyStandardFinancialStandingHelperExpectations($application);
 
@@ -1109,11 +1116,11 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $this->injectEntities($application);
 
         // Expect
-        $this->updateHelper()->expects('validateTotalAuthHgvVehicles')->withArgs(function ($arg1, $arg2, $arg3) use ($expectedVehicles) {
+        $this->updateHelper()->expects('validateTotalAuthHgvVehicles')->withArgs(function (ApplicationEntity $arg1, UpdateOperatingCentresCmd $arg2, array $arg3) use ($expectedVehicles) {
             $this->assertInstanceOf(UpdateOperatingCentres::class, $arg2);
             $this->assertSame($expectedVehicles, $arg2->getTotAuthHgvVehicles());
             return true;
-        });
+        })->andReturnNull();
 
         $this->applyStandardFinancialStandingHelperExpectations($application);
 
@@ -1143,7 +1150,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $this->injectEntities($application, ...$application->getOperatingCentres());
 
         // Expect
-        $this->updateHelper()->expects('validateTotalAuthHgvVehicles')->withArgs(function ($arg1, $arg2, $arg3) use ($expectedVehicleConstraints) {
+        $this->updateHelper()->expects('validateTotalAuthHgvVehicles')->withArgs(function (ApplicationEntity $arg1, UpdateOperatingCentresCmd $arg2, array $arg3) use ($expectedVehicleConstraints) {
             $this->assertIsArray($arg3);
             foreach ($expectedVehicleConstraints as $key => $expectedTotal) {
                 $this->assertSame(
@@ -1153,7 +1160,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
                 );
             }
             return true;
-        });
+        })->andReturnNull();
 
         $this->applyStandardFinancialStandingHelperExpectations($application);
 
@@ -1163,10 +1170,10 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
 
     private function applyStandardFinancialStandingHelperExpectations(mixed $application): void
     {
-        $this->financialStandingHelperService()->shouldReceive('getRequiredFinance')
+        $this->financialStandingHelperService()->expects('getRequiredFinance')
             ->with($application)
             ->andReturn(2000);
-        $this->financialStandingHelperService()->shouldReceive('getRequiredFinance')
+        $this->financialStandingHelperService()->expects('getRequiredFinance')
             ->with($application, false)
             ->andReturn(2000);
     }
@@ -1181,11 +1188,11 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
             ->withCompletionShowingUpdatedOperatingCentres()
             ->build();
         $this->injectEntities($application);
-        $this->updateHelper()->allows('getMessages')->andReturn(static::VALIDATION_MESSAGES);
-        $this->financialStandingHelperService()->shouldReceive('getRequiredFinance')
+        $this->updateHelper()->expects('getMessages')->withNoArgs()->andReturn(static::VALIDATION_MESSAGES);
+        $this->financialStandingHelperService()->expects('getRequiredFinance')
             ->with($application)
             ->andReturn(2001);
-        $this->financialStandingHelperService()->shouldReceive('getRequiredFinance')
+        $this->financialStandingHelperService()->expects('getRequiredFinance')
             ->with($application, false)
             ->andReturn(2000);
         $command = Cmd::create([
@@ -1215,11 +1222,11 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
             ->withCompletionShowingUpdatedOperatingCentres()
             ->build();
         $this->injectEntities($application);
-        $this->updateHelper()->allows('getMessages')->andReturn(static::VALIDATION_MESSAGES);
-        $this->financialStandingHelperService()->shouldReceive('getRequiredFinance')
+        $this->updateHelper()->expects('getMessages')->withNoArgs()->andReturn(static::VALIDATION_MESSAGES);
+        $this->financialStandingHelperService()->expects('getRequiredFinance')
             ->with($application)
             ->andReturn($applicationRequiredFinance);
-        $this->financialStandingHelperService()->shouldReceive('getRequiredFinance')
+        $this->financialStandingHelperService()->expects('getRequiredFinance')
             ->with($application, false)
             ->andReturn(2000);
         $command = Cmd::create([
@@ -1262,7 +1269,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $this->financialStandingHelperService();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new UpdateVariationCompletion();
 
@@ -1274,7 +1281,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
     /**
      * @return m\MockInterface|UpdateOperatingCentreHelper
      */
-    protected function updateHelper(): mixed
+    private function updateHelper(): mixed
     {
         $sm = $this->serviceManager();
         if (! $sm->has('UpdateOperatingCentreHelper')) {
@@ -1285,17 +1292,17 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         return $sm->get('UpdateOperatingCentreHelper');
     }
 
-    protected function overrideUpdateHelperWithMock(): void
+    private function overrideUpdateHelperWithMock(): void
     {
         $instance = $this->setUpMockService(UpdateOperatingCentreHelper::class);
-        $instance->allows('getMessages')->andReturn([])->byDefault();
+        $instance->expects('getMessages')->andReturn([])->byDefault();
         $this->serviceManager()->setService('UpdateOperatingCentreHelper', $instance);
     }
 
     /**
      * @return FinancialStandingHelperService
      */
-    protected function financialStandingHelperService(): FinancialStandingHelperService
+    private function financialStandingHelperService(): FinancialStandingHelperService
     {
         $sm = $this->serviceManager();
         if (!$sm->has('FinancialStandingHelperService')) {
@@ -1308,7 +1315,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
     /**
      * @return VariationOperatingCentreHelper
      */
-    protected function variationOperatingCentreHelper(): VariationOperatingCentreHelper
+    private function variationOperatingCentreHelper(): VariationOperatingCentreHelper
     {
         $sm = $this->serviceManager();
         if (! $sm->has('VariationOperatingCentreHelper')) {
@@ -1322,7 +1329,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
     /**
      * @return m\MockInterface|AuthorizationService
      */
-    protected function authService(): m\MockInterface
+    private function authService(): m\MockInterface
     {
         $sm = $this->serviceManager();
         if (! $sm->has(AuthorizationService::class)) {
@@ -1335,7 +1342,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
     /**
      * @return Cmd
      */
-    protected function commandToUpdateOperatingCentresSectionForApplication(Application $application): Cmd
+    private function commandToUpdateOperatingCentresSectionForApplication(Application $application): Cmd
     {
         return Cmd::create([
             static::ID_PROPERTY => $application->getId(),
@@ -1346,7 +1353,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
     public function setUpLegacy(): void
     {
         $this->updateHelper = $this->setUpMockService(UpdateOperatingCentreHelper::class);
-        $this->vocHelper = m::mock();
+        $this->vocHelper = m::mock(VariationOperatingCentreHelper::class);
         $this->financialStandingHelper = m::mock(FinancialStandingHelperService::class);
 
         $this->mockedSmServices = [
@@ -1386,7 +1393,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
     private function assertExpectedStatuses(array $expectedStatuses, ApplicationCompletionEntity $ac): void
     {
         foreach ($expectedStatuses as $property => $status) {
-            $this->assertEquals($status, $ac->{'get' . $property . 'Status'}());
+            $this->assertSame($status, $ac->{'get' . $property . 'Status'}());
         }
     }
 
@@ -1457,7 +1464,9 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $aop->add('foo');
         $application->setApplicationOrganisationPersons($aop);
 
-        $application->shouldReceive('getActiveVehicles->count')->andReturn($activeVehiclesCount);
+        $activeVehicles = m::mock(ArrayCollection::class);
+        $application->shouldReceive('getActiveVehicles')->withNoArgs()->zeroOrMoreTimes()->andReturn($activeVehicles);
+        $activeVehicles->shouldReceive('count')->withNoArgs()->andReturn($activeVehiclesCount);
         $application->updateTotAuthHgvVehicles(10);
 
         return $application;
@@ -1541,7 +1550,7 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
 
         if (isset($action)) {
             $aop1 = m::mock()
-                ->shouldReceive('getAction')
+                ->expects('getAction')->withNoArgs()
                 ->andReturn($action)
                 ->getMock();
             $aop->add($aop1);
@@ -1564,10 +1573,20 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
 
         $licence->updateTotAuthHgvVehicles(5);
 
-        $licence->shouldReceive('getPsvDiscsNotCeasedCount')->andReturn(6);
-        $licence->shouldReceive('getActiveCommunityLicences->count')->andReturn(6);
+        $licence->shouldReceive('getPsvDiscsNotCeasedCount')->withNoArgs()->andReturn(6);
+        $activeCommunityLicences = m::mock(Collection::class);
+        $licence
+            ->shouldReceive('getActiveCommunityLicences')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($activeCommunityLicences);
+        $activeCommunityLicences->shouldReceive('count')->withNoArgs()->andReturn(6);
 
-        $licence->shouldReceive('getOrganisation->getType->getId')->andReturn('bar');
+        $organisation = m::mock(Organisation::class);
+        $licence->shouldReceive('getOrganisation')->withNoArgs()->zeroOrMoreTimes()->andReturn($organisation);
+        $type = m::mock();
+        $organisation->shouldReceive('getType')->withNoArgs()->zeroOrMoreTimes()->andReturn($type);
+        $type->shouldReceive('getId')->withNoArgs()->andReturn('bar');
 
         return $licence;
     }
@@ -1596,8 +1615,6 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $vehicleCollection = new ArrayCollection();
         $licence->setLicenceVehicles($vehicleCollection);
 
-        $licence->shouldReceive('getActiveCommunityLicences->count')->andReturn(6);
-
         $licence->updateTotAuthHgvVehicles(10);
 
         return $licence;
@@ -1618,7 +1635,13 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
         $psvDiscsCollection->add(['foo' => 'bar', 'ceasedDate' => null]);
         $licence->setPsvDiscs($psvDiscsCollection);
 
-        $licence->shouldReceive('getActiveCommunityLicences->count')->andReturn(6);
+        $activeCommunityLicences = m::mock(Collection::class);
+        $licence
+            ->shouldReceive('getActiveCommunityLicences')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($activeCommunityLicences);
+        $activeCommunityLicences->shouldReceive('count')->withNoArgs()->andReturn(6);
 
         return $licence;
     }
@@ -1638,7 +1661,9 @@ final class UpdateVariationCompletionTest extends AbstractCommandHandlerTestCase
 
         $licence->updateTotAuthHgvVehicles(3);
 
-        $licence->shouldReceive('getActiveCommunityLicences->count')->andReturn(6);
+        $activeCommunityLicences = m::mock(Collection::class);
+        $licence->expects('getActiveCommunityLicences')->withNoArgs()->andReturn($activeCommunityLicences);
+        $activeCommunityLicences->expects('count')->withNoArgs()->andReturn(6);
 
         return $licence;
     }

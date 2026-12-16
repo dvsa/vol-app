@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Dvsa\OlcsTest\Api\Domain\CommandHandler\Auth;
 
 use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\ChangePassword;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Exception\ChangePasswordException;
 use Dvsa\Olcs\Transfer\Command\Auth\ChangePassword as ChangePasswordCmd;
 use Dvsa\Olcs\Api\Entity\User\User;
@@ -30,7 +31,7 @@ final class ChangePasswordTest extends AbstractCommandHandlerTestCase
 
     public function setUp(): void
     {
-        $this->adapter = m::mock(ValidatableAdapterInterface::class);
+        $this->adapter = m::mock(IdentityProviderAdapterInterface::class);
 
         $this->mockedSmServices = [
             ValidatableAdapterInterface::class => $this->adapter,
@@ -49,7 +50,7 @@ final class ChangePasswordTest extends AbstractCommandHandlerTestCase
         $mockUser->expects('getLoginId')->withNoArgs()->andReturn($this->username);
 
         $identity = m::mock(IdentityInterface::class);
-        $identity->expects('getUser')->withNoArgs()->andReturn($mockUser);
+        $identity->shouldAllowMockingMethod('getUser')->expects('getUser')->withNoArgs()->andReturn($mockUser);
 
         $authService = m::mock(AuthorizationService::class);
         $authService->expects('getIdentity')->withNoArgs()->andReturn($identity);
@@ -62,7 +63,7 @@ final class ChangePasswordTest extends AbstractCommandHandlerTestCase
         $this->adapterResult(new ChangePasswordResult(ChangePasswordResult::SUCCESS));
 
         $result = $this->sut->handleCommand($this->command);
-        $this->assertEquals(ChangePasswordResult::SUCCESS, $result->getFlag('code'));
+        $this->assertSame(ChangePasswordResult::SUCCESS, $result->getFlag('code'));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpChangeResult')]
@@ -72,8 +73,8 @@ final class ChangePasswordTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals($changeResult->getCode(), $result->getFlag('code'));
-        $this->assertEquals($changeResult->getMessage(), $result->getFlag('message'));
+        $this->assertSame($changeResult->getCode(), $result->getFlag('code'));
+        $this->assertSame($changeResult->getMessage(), $result->getFlag('message'));
     }
 
     public static function dpChangeResult(): \Iterator

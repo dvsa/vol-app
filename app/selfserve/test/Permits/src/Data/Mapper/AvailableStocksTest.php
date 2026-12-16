@@ -16,7 +16,7 @@ use RuntimeException;
  */
 final class AvailableStocksTest extends TestCase
 {
-    private $sut;
+    private AvailableStocks $sut;
 
     #[\Override]
     public function setUp(): void
@@ -88,9 +88,10 @@ final class AvailableStocksTest extends TestCase
             ->with('stock')
             ->once()
             ->andReturnSelf()
-            ->shouldReceive('setValueOptions')
+            ->getMock()->shouldAllowMockingMethod('setValueOptions')->shouldReceive('setValueOptions')
             ->with($expectedValueOptions)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expectedData = [
             'type' => RefData::ECMT_SHORT_TERM_PERMIT_TYPE_ID,
@@ -111,7 +112,7 @@ final class AvailableStocksTest extends TestCase
 
         $returnedData = $this->sut->mapForFormOptions($data, $form);
 
-        $this->assertEquals($expectedData, $returnedData);
+        $this->assertSame($expectedData, $returnedData);
     }
 
     public function testEcmtShortTermMultipleOptions(): void
@@ -158,9 +159,10 @@ final class AvailableStocksTest extends TestCase
             ->with('stock')
             ->once()
             ->andReturnSelf()
-            ->shouldReceive('setValueOptions')
+            ->getMock()->shouldAllowMockingMethod('setValueOptions')->shouldReceive('setValueOptions')
             ->with($expectedValueOptions)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expectedData = [
             'type' => RefData::ECMT_SHORT_TERM_PERMIT_TYPE_ID,
@@ -185,6 +187,6 @@ final class AvailableStocksTest extends TestCase
 
         $returnedData = $this->sut->mapForFormOptions($data, $form);
 
-        $this->assertEquals($expectedData, $returnedData);
+        $this->assertSame($expectedData, $returnedData);
     }
 }

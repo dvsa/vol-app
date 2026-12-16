@@ -16,6 +16,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication;
 use Dvsa\Olcs\Api\Entity;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication\Section\TransportManagerPreviousLicenceReviewService;
 
 /**
  * Transport Manager Previous Licence Review Service Test
@@ -24,10 +25,9 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class TransportManagerPreviousLicenceReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private TransportManagerPreviousLicenceReviewService $sut;
 
-    /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void
@@ -37,7 +37,7 @@ final class TransportManagerPreviousLicenceReviewServiceTest extends MockeryTest
         $abstractReviewServiceServices = m::mock(
             TransportManagerApplication\Section\AbstractReviewServiceServices::class
         );
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -51,12 +51,12 @@ final class TransportManagerPreviousLicenceReviewServiceTest extends MockeryTest
     {
         $tma = self::createTransportManagerApplications()[$tmaKey];
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->shouldReceive('translate')->with('tm-review-previous-licence-none')
             ->andReturnUsing(
-                fn($string) => $string . '-translated'
+                fn(string $string) => $string . '-translated'
             );
 
-        $this->assertEquals($expected, $this->sut->getConfig($tma));
+        $this->assertSame($expected, $this->sut->getConfig($tma));
     }
 
     public static function provider(): array

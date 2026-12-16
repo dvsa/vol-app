@@ -60,6 +60,6 @@ final class DashboardTmApplicationsTest extends \Mockery\Adapter\Phpunit\Mockery
             ]
         ];
 
-        $this->assertEquals($formattedData, $this->sut->map($data));
+        $this->assertSame($formattedData, $this->sut->map($data));
     }
 }

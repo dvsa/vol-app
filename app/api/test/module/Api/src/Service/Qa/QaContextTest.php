@@ -6,27 +6,27 @@ namespace Dvsa\OlcsTest\Api\Service\Qa;
 
 use Dvsa\Olcs\Api\Entity\Generic\ApplicationStep;
 use Dvsa\Olcs\Api\Service\Qa\QaContext;
-use Dvsa\Olcs\Api\Service\Qa\QaEntityInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpApplication;
 
 /**
  * @see QaContext
  */
 final class QaContextTest extends MockeryTestCase
 {
-    private $applicationStep;
+    private ApplicationStep&m\MockInterface $applicationStep;
 
-    private $qaEntity;
+    private IrhpApplication&m\MockInterface $qaEntity;
 
-    private $qaContext;
+    private QaContext $qaContext;
 
     #[\Override]
     public function setUp(): void
     {
         $this->applicationStep = m::mock(ApplicationStep::class);
 
-        $this->qaEntity = m::mock(QaEntityInterface::class);
+        $this->qaEntity = m::mock(IrhpApplication::class);
 
         $this->qaContext = new QaContext($this->applicationStep, $this->qaEntity);
     }
@@ -51,11 +51,11 @@ final class QaContextTest extends MockeryTestCase
     {
         $answerValue = 'foo';
 
-        $this->qaEntity->shouldReceive('getAnswer')
+        $this->qaEntity->expects('getAnswer')
             ->with($this->applicationStep)
             ->andReturn($answerValue);
 
-        $this->assertEquals(
+        $this->assertSame(
             $answerValue,
             $this->qaContext->getAnswerValue()
         );
@@ -68,7 +68,7 @@ final class QaContextTest extends MockeryTestCase
         mixed $enabledAfterSubmission,
         mixed $expected
     ): void {
-        $this->qaEntity->shouldReceive('isNotYetSubmitted')
+        $this->qaEntity->expects('isNotYetSubmitted')
             ->withNoArgs()
             ->andReturn($isNotYetSubmitted);
 
@@ -80,7 +80,7 @@ final class QaContextTest extends MockeryTestCase
             ->withNoArgs()
             ->andReturn($enabledAfterSubmission);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->qaContext->isApplicationStepEnabled()
         );

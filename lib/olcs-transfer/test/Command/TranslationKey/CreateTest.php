@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\TranslationKey\Create;
  */
 final class CreateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'translationKey' => 'STRID',
@@ -26,8 +26,8 @@ final class CreateTest extends \PHPUnit\Framework\TestCase
 
         $command = Create::create($data);
 
-        $this->assertEquals($data['translationKey'], $command->getTranslationKey());
-        $this->assertEquals($data['description'], $command->getDescription());
-        $this->assertEquals($data['translationsArray'], $command->getTranslationsArray());
+        $this->assertSame($data['translationKey'], $command->getTranslationKey());
+        $this->assertSame($data['description'], $command->getDescription());
+        $this->assertSame($data['translationsArray'], $command->getTranslationsArray());
     }
 }

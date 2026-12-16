@@ -117,7 +117,7 @@ final class AriaAttributeTranslationTest extends MockeryTestCase
     private function makeTranslator(): TranslatorInterface
     {
         $translator = m::mock(TranslatorInterface::class);
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->andReturn('TRANSLATED');
         return $translator;
     }

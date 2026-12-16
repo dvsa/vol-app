@@ -25,7 +25,7 @@ final class OrganisationsTest extends QueryHandlerTestCase
     {
         $query = Qry::create([]);
 
-        $this->repoMap['Organisation']->shouldReceive('getAllOrganisationsForCompaniesHouse')
+        $this->repoMap['Organisation']->shouldReceive('getAllOrganisationsForCompaniesHouse')->withNoArgs()
             ->andReturn([
                 ['company_or_llp_no' => 123],
                 ['company_or_llp_no' => 456],
@@ -40,6 +40,6 @@ final class OrganisationsTest extends QueryHandlerTestCase
             ['company_or_llp_no' => 456],
         ];
 
-        $this->assertEquals($result, $expected);
+        $this->assertSame($result, $expected);
     }
 }

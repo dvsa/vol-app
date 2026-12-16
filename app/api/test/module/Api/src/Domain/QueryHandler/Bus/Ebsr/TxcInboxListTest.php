@@ -48,8 +48,6 @@ final class TxcInboxListTest extends QueryHandlerTestCase
     private function getCurrentUser(mixed $localAuthorityId = null, mixed $organisationId = null): m\MockInterface
     {
         $mockUser = m::mock(\Dvsa\Olcs\Api\Entity\User\User::class)->makePartial();
-        $mockUser->shouldReceive('getUser')
-            ->andReturnSelf();
 
         if (!empty($localAuthorityId)) {
             $localAuthority = new \Dvsa\Olcs\Api\Entity\Bus\LocalAuthority();
@@ -79,19 +77,23 @@ final class TxcInboxListTest extends QueryHandlerTestCase
     {
         $query = Qry::create([]);
 
+        $identity = m::mock();
         $this->mockedSmServices[\LmcRbacMvc\Service\AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($this->getCurrentUser(5));
 
         $mockResult = m::mock(TxcInboxEntity::class)->makePartial();
 
-        $this->repoMap['TxcInbox']->shouldReceive('fetchList')
+        $this->repoMap['TxcInbox']->expects('fetchList')
             ->andReturn([$mockResult])
-            ->shouldReceive('fetchCount')
+            ->shouldReceive('fetchCount')->once()
             ->andReturn(1);
 
         $result = $this->sut->handleQuery($query);
         $this->assertCount(2, $result);
-        $this->assertEquals(1, $result['count']);
+        $this->assertSame(1, $result['count']);
     }
 }

@@ -31,15 +31,15 @@ final class CommunityLicenceTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockCommunityLic = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->andReturn(['id' => 111])
             ->once()
             ->getMock();
 
-        $this->repoMap['CommunityLic']->shouldReceive('fetchUsingId')
+        $this->repoMap['CommunityLic']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockCommunityLic);
 
-        $this->assertEquals(['id' => 111], $this->sut->handleQuery($query)->serialize());
+        $this->assertSame(['id' => 111], $this->sut->handleQuery($query)->serialize());
     }
 }

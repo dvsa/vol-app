@@ -19,10 +19,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class ConditionUndertakingTest extends MockeryTestCase
 {
-    /**
-     * @var \Dvsa\Olcs\Api\Service\Publication\Context\Variation\ConditionUndertaking
-     */
-    private $sut;
+    private \Dvsa\Olcs\Api\Service\Publication\Context\Variation\ConditionUndertaking $sut;
 
     public function setUp(): void
     {

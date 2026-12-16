@@ -53,7 +53,7 @@ final class EcmtNoOfPermitsBothElementTest extends MockeryTestCase
             ]
         ];
 
-        $ecmtNoOfPermitsBothElement->shouldReceive('callParentGetInputSpecification')
+        $ecmtNoOfPermitsBothElement->expects('callParentGetInputSpecification')
             ->withNoArgs()
             ->andReturn($parentInputSpecification);
 
@@ -103,7 +103,7 @@ final class EcmtNoOfPermitsBothElementTest extends MockeryTestCase
 
         $this->assertInstanceOf(EcmtNoOfPermitsElement::class, $ecmtNoOfPermitsBothElement);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedInputSpecification,
             $ecmtNoOfPermitsBothElement->getInputSpecification()
         );

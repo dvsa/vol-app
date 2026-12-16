@@ -29,6 +29,8 @@ use Dvsa\Olcs\Api\Service\Sms\SmsNumberCapture;
 use Dvsa\Olcs\Api\Service\Toggle\ToggleService;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Fee\Fee;
+use Dvsa\Olcs\Api\Entity\DigitalSignature;
 
 final class DeclarationTest extends QueryHandlerTestCase
 {
@@ -39,7 +41,7 @@ final class DeclarationTest extends QueryHandlerTestCase
     public function setUp(): void
     {
         $this->toggleService = m::mock(ToggleService::class);
-        $this->toggleService->shouldReceive('isEnabled')->andReturn(false)->byDefault();
+        $this->toggleService->expects('isEnabled')->andReturn(false)->byDefault();
 
         $this->sut = new Declaration();
         $this->mockRepo('Application', ApplicationRepo::class);
@@ -54,7 +56,8 @@ final class DeclarationTest extends QueryHandlerTestCase
             AuthorizationService::class => m::mock(AuthorizationService::class),
         ];
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->andReturnUsing(fn ($permission) => $permission === Permission::SELFSERVE_USER && $this->isExternal);
+            ->with(Permission::SELFSERVE_USER, null)
+            ->andReturnUsing(fn (string $permission) => $permission === Permission::SELFSERVE_USER && $this->isExternal);
 
         parent::setUp();
     }
@@ -64,24 +67,24 @@ final class DeclarationTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockApplication = m::mock(\Dvsa\Olcs\Api\Entity\Application\Application::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(111)
             ->twice()
-            ->shouldReceive('getVariationCompletion')
+            ->shouldReceive('getVariationCompletion')->withNoArgs()
             ->andReturn('foo')
             ->once()
-            ->shouldReceive('getDigitalSignature')
+            ->shouldReceive('getDigitalSignature')->withNoArgs()
             ->andReturn(null)
             ->once()
             ->getMock();
 
-        $mockFee = m::mock()
-            ->shouldReceive('getGrossAmount')
+        $mockFee = m::mock(Fee::class)
+            ->shouldReceive('getGrossAmount')->withNoArgs()
             ->andReturn(123.45)
             ->once()
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockApplication);
 
@@ -100,7 +103,7 @@ final class DeclarationTest extends QueryHandlerTestCase
         $mockApplication->shouldReceive('canHaveInterimLicence')->with()->once()->andReturn(true);
         $mockApplication->shouldReceive('isLicenceUpgrade')->with()->once()->andReturn('yyy');
         $mockApplication->shouldReceive('isGoods')->with()->once()->andReturn(true);
-        $mockApplication->expects('showPeriodOfGraceQuestion')->andReturnFalse();
+        $mockApplication->expects('showPeriodOfGraceQuestion')->withNoArgs()->andReturnFalse();
 
         $this->mockedSmServices['FeesHelperService']
             ->shouldReceive('getTotalOutstandingFeeAmountForApplication')
@@ -137,30 +140,30 @@ final class DeclarationTest extends QueryHandlerTestCase
             'showPeriodOfGraceQuestion' => false,
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query)->serialize());
+        $this->assertSame($expected, $this->sut->handleQuery($query)->serialize());
     }
 
     public function testHandleQueryWithSignature(): void
     {
         $query = Qry::create(['id' => 111]);
 
-        $mockDigitalSignature = m::mock();
+        $mockDigitalSignature = m::mock(DigitalSignature::class);
         $mockDigitalSignature->shouldReceive('getSignatureName')->with()->once()->andReturn('Bob Smith');
         $mockDigitalSignature->shouldReceive('getCreatedOn')->with()->once()->andReturn('CREATED_ON');
         $mockDigitalSignature->shouldReceive('getDateOfBirth')->with()->once()->andReturn('DOB');
 
         $mockApplication = m::mock(\Dvsa\Olcs\Api\Entity\Application\Application::class);
-        $mockApplication->shouldReceive('getId')->twice()->andReturn(111);
-        $mockApplication->shouldReceive('getVariationCompletion')->once()->andReturn('foo');
-        $mockApplication->shouldReceive('getDigitalSignature')->with()->atLeast(1)->andReturn($mockDigitalSignature);
+        $mockApplication->shouldReceive('getId')->withNoArgs()->twice()->andReturn(111);
+        $mockApplication->shouldReceive('getVariationCompletion')->withNoArgs()->once()->andReturn('foo');
+        $mockApplication->shouldReceive('getDigitalSignature')->with()->times(4)->atLeast(1)->andReturn($mockDigitalSignature);
 
-        $mockFee = m::mock()
-            ->shouldReceive('getGrossAmount')
+        $mockFee = m::mock(Fee::class)
+            ->shouldReceive('getGrossAmount')->withNoArgs()
             ->andReturn(123.45)
             ->once()
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockApplication);
 
@@ -179,7 +182,7 @@ final class DeclarationTest extends QueryHandlerTestCase
         $mockApplication->shouldReceive('canHaveInterimLicence')->with()->once()->andReturn(true);
         $mockApplication->shouldReceive('isLicenceUpgrade')->with()->once()->andReturn('yyy');
         $mockApplication->shouldReceive('isGoods')->with()->once()->andReturn(true);
-        $mockApplication->expects('showPeriodOfGraceQuestion')->andReturnTrue();
+        $mockApplication->expects('showPeriodOfGraceQuestion')->withNoArgs()->andReturnTrue();
 
         $this->mockedSmServices['FeesHelperService']
             ->shouldReceive('getTotalOutstandingFeeAmountForApplication')
@@ -220,7 +223,7 @@ final class DeclarationTest extends QueryHandlerTestCase
             'showPeriodOfGraceQuestion' => true,
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query)->serialize());
+        $this->assertSame($expected, $this->sut->handleQuery($query)->serialize());
     }
 
     public function testHandleQueryInterimFeeNotExist(): void
@@ -233,33 +236,33 @@ final class DeclarationTest extends QueryHandlerTestCase
         $createdOn = '2017-01-01';
 
         $mockApplication = m::mock(\Dvsa\Olcs\Api\Entity\Application\Application::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(111)
             ->twice()
-            ->shouldReceive('getVariationCompletion')
+            ->shouldReceive('getVariationCompletion')->withNoArgs()
             ->andReturn('foo')
             ->once()
-            ->shouldReceive('getDigitalSignature')
+            ->shouldReceive('getDigitalSignature')->withNoArgs()
             ->andReturn(null)
             ->once()
-            ->shouldReceive('getGoodsOrPsv')
+            ->shouldReceive('getGoodsOrPsv')->withNoArgs()
             ->andReturn($mockGoodsOrPsv)
             ->once()
-            ->shouldReceive('getLicenceType')
+            ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn($mockLicenceType)
             ->once()
-            ->shouldReceive('getCreatedOn')
+            ->shouldReceive('getCreatedOn')->withNoArgs()
             ->andReturn($createdOn)
             ->once()
-            ->shouldReceive('getNiFlag')
+            ->shouldReceive('getNiFlag')->withNoArgs()
             ->andReturn('Y')
             ->once()
-            ->shouldReceive('hasHgvAuthorisationIncreased')
+            ->shouldReceive('hasHgvAuthorisationIncreased')->withNoArgs()
             ->andReturn(true)
             ->once()
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockApplication)
             ->shouldReceive('getRefdataReference')
@@ -282,8 +285,8 @@ final class DeclarationTest extends QueryHandlerTestCase
             ->andReturn([])
             ->once();
 
-        $mockFeeType = m::mock()
-            ->shouldReceive('getFixedValue')
+        $mockFeeType = m::mock(FeeTypeEntity::class)
+            ->shouldReceive('getFixedValue')->withNoArgs()
             ->twice()
             ->andReturn(123.45)
             ->getMock();
@@ -305,7 +308,7 @@ final class DeclarationTest extends QueryHandlerTestCase
         $mockApplication->shouldReceive('canHaveInterimLicence')->with()->once()->andReturn(true);
         $mockApplication->shouldReceive('isLicenceUpgrade')->with()->once()->andReturn('yyy');
         $mockApplication->shouldReceive('isGoods')->with()->once()->andReturn(true);
-        $mockApplication->expects('showPeriodOfGraceQuestion')->andReturnTrue();
+        $mockApplication->expects('showPeriodOfGraceQuestion')->withNoArgs()->andReturnTrue();
 
         $this->mockedSmServices['FeesHelperService']
             ->shouldReceive('getTotalOutstandingFeeAmountForApplication')
@@ -342,7 +345,7 @@ final class DeclarationTest extends QueryHandlerTestCase
             'showPeriodOfGraceQuestion' => true,
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query)->serialize());
+        $this->assertSame($expected, $this->sut->handleQuery($query)->serialize());
     }
 
     public function testHandleQueryInterimFeeNotExistAndNotApplicable(): void
@@ -355,45 +358,45 @@ final class DeclarationTest extends QueryHandlerTestCase
         $createdOn = '2017-01-01';
 
         $mockApplication = m::mock(\Dvsa\Olcs\Api\Entity\Application\Application::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(111)
             ->twice()
-            ->shouldReceive('getVariationCompletion')
+            ->shouldReceive('getVariationCompletion')->withNoArgs()
             ->andReturn('foo')
             ->once()
-            ->shouldReceive('getDigitalSignature')
+            ->shouldReceive('getDigitalSignature')->withNoArgs()
             ->andReturn(null)
             ->once()
-            ->shouldReceive('getGoodsOrPsv')
+            ->shouldReceive('getGoodsOrPsv')->withNoArgs()
             ->andReturn($mockGoodsOrPsv)
             ->once()
-            ->shouldReceive('getLicenceType')
+            ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn($mockLicenceType)
             ->once()
-            ->shouldReceive('getCreatedOn')
+            ->shouldReceive('getCreatedOn')->withNoArgs()
             ->andReturn($createdOn)
             ->once()
-            ->shouldReceive('getNiFlag')
+            ->shouldReceive('getNiFlag')->withNoArgs()
             ->andReturn('Y')
             ->once()
-            ->shouldReceive('hasHgvAuthorisationIncreased')
+            ->shouldReceive('hasHgvAuthorisationIncreased')->withNoArgs()
             ->andReturn(false)
             ->once()
-            ->shouldReceive('hasLgvAuthorisationIncreased')
+            ->shouldReceive('hasLgvAuthorisationIncreased')->withNoArgs()
             ->once()
             ->andReturn(false)
-            ->shouldReceive('hasAuthTrailersIncrease')
+            ->shouldReceive('hasAuthTrailersIncrease')->withNoArgs()
             ->andReturn(false)
             ->once()
-            ->shouldReceive('hasNewOperatingCentre')
+            ->shouldReceive('hasNewOperatingCentre')->withNoArgs()
             ->andReturn(false)
             ->once()
-            ->shouldReceive('hasIncreaseInOperatingCentre')
+            ->shouldReceive('hasIncreaseInOperatingCentre')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockApplication)
             ->shouldReceive('getRefdataReference')
@@ -433,7 +436,7 @@ final class DeclarationTest extends QueryHandlerTestCase
         $mockApplication->shouldReceive('canHaveInterimLicence')->with()->once()->andReturn(true);
         $mockApplication->shouldReceive('isLicenceUpgrade')->with()->once()->andReturn('yyy');
         $mockApplication->shouldReceive('isGoods')->with()->once()->andReturn(true);
-        $mockApplication->expects('showPeriodOfGraceQuestion')->andReturnTrue();
+        $mockApplication->expects('showPeriodOfGraceQuestion')->withNoArgs()->andReturnTrue();
 
         $this->mockedSmServices['FeesHelperService']
             ->shouldReceive('getTotalOutstandingFeeAmountForApplication')
@@ -470,7 +473,7 @@ final class DeclarationTest extends QueryHandlerTestCase
             'showPeriodOfGraceQuestion' => true,
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query)->serialize());
+        $this->assertSame($expected, $this->sut->handleQuery($query)->serialize());
     }
 
     public function testHandleQueryInterimFeeTypeNotExist(): void
@@ -483,30 +486,30 @@ final class DeclarationTest extends QueryHandlerTestCase
         $createdOn = '2017-01-01';
 
         $mockApplication = m::mock(\Dvsa\Olcs\Api\Entity\Application\Application::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(111)
             ->twice()
-            ->shouldReceive('getVariationCompletion')
+            ->shouldReceive('getVariationCompletion')->withNoArgs()
             ->andReturn('foo')
             ->once()
-            ->shouldReceive('getDigitalSignature')
+            ->shouldReceive('getDigitalSignature')->withNoArgs()
             ->andReturn(null)
             ->once()
-            ->shouldReceive('getGoodsOrPsv')
+            ->shouldReceive('getGoodsOrPsv')->withNoArgs()
             ->andReturn($mockGoodsOrPsv)
             ->once()
-            ->shouldReceive('getLicenceType')
+            ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn($mockLicenceType)
             ->once()
-            ->shouldReceive('getCreatedOn')
+            ->shouldReceive('getCreatedOn')->withNoArgs()
             ->andReturn($createdOn)
             ->once()
-            ->shouldReceive('getNiFlag')
+            ->shouldReceive('getNiFlag')->withNoArgs()
             ->andReturn('Y')
             ->once()
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockApplication)
             ->shouldReceive('getRefdataReference')
@@ -546,7 +549,7 @@ final class DeclarationTest extends QueryHandlerTestCase
         $mockApplication->shouldReceive('canHaveInterimLicence')->with()->once()->andReturn(true);
         $mockApplication->shouldReceive('isLicenceUpgrade')->with()->once()->andReturn('yyy');
         $mockApplication->shouldReceive('isGoods')->with()->once()->andReturn(true);
-        $mockApplication->expects('showPeriodOfGraceQuestion')->andReturnTrue();
+        $mockApplication->expects('showPeriodOfGraceQuestion')->withNoArgs()->andReturnTrue();
 
         $this->mockedSmServices['FeesHelperService']
             ->shouldReceive('getTotalOutstandingFeeAmountForApplication')
@@ -583,40 +586,49 @@ final class DeclarationTest extends QueryHandlerTestCase
             'showPeriodOfGraceQuestion' => true,
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query)->serialize());
+        $this->assertSame($expected, $this->sut->handleQuery($query)->serialize());
     }
 
     public function testStaleAddressesCompletionShownIncompleteSoSubmitIsNotOffered(): void
     {
         // Addresses completed before sms_number_capture went on, no SMS number yet
         $this->isExternal = true;
-        $this->toggleService->shouldReceive('isEnabled')->with(FeatureToggle::SMS_NUMBER_CAPTURE)->andReturn(true);
+        $this->toggleService->expects('isEnabled')->with(FeatureToggle::SMS_NUMBER_CAPTURE)->andReturn(true);
 
         $query = Qry::create(['id' => 7]);
 
         $correspondenceCd = m::mock(ContactDetails::class);
-        $correspondenceCd->shouldReceive('getPhoneContacts')->andReturn(new \Doctrine\Common\Collections\ArrayCollection());
+        $correspondenceCd->expects('getPhoneContacts')
+            ->withNoArgs()->andReturn(new \Doctrine\Common\Collections\ArrayCollection());
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getCorrespondenceCd')->andReturn($correspondenceCd);
+        $licence->expects('getCorrespondenceCd')->withNoArgs()->andReturn($correspondenceCd);
         $completion = m::mock(ApplicationCompletion::class);
-        $completion->shouldReceive('getAddressesStatus')->andReturn(ApplicationCompletion::STATUS_COMPLETE);
+        $completion->expects('getAddressesStatus')->withNoArgs()->andReturn(ApplicationCompletion::STATUS_COMPLETE);
 
-        $application = m::mock(ApplicationEntity::class)->shouldIgnoreMissing();
-        $application->shouldReceive('isVariation')->andReturn(false);
-        $application->shouldReceive('getStatus')
+        $application = m::mock(ApplicationEntity::class);
+        $application->expects('isVariation')->withNoArgs()->andReturn(false);
+        $application->expects('isLicenceUpgrade')->withNoArgs()->andReturnNull();
+        $application->expects('getDigitalSignature')->withNoArgs()->andReturnNull();
+        $application->expects('getVariationCompletion')->withNoArgs()->andReturnNull();
+        $application->expects('showPeriodOfGraceQuestion')->withNoArgs()->andReturnFalse();
+        $application->expects('getId')->withNoArgs()->andReturnNull();
+        $application->expects('isGoods')->withNoArgs()->andReturnNull();
+        $application->expects('getStatus')->withNoArgs()
             ->andReturn(new RefDataEntity(ApplicationEntity::APPLICATION_STATUS_NOT_SUBMITTED));
-        $application->shouldReceive('getApplicationCompletion')->andReturn($completion);
-        $application->shouldReceive('getLicence')->andReturn($licence);
-        $application->shouldReceive('canHaveInterimLicence')->andReturn(false);
-        $application->shouldReceive('serialize')->andReturn([
+        $application->expects('getApplicationCompletion')->withNoArgs()->andReturn($completion);
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $application->expects('canHaveInterimLicence')->withNoArgs()->andReturn(false);
+        $application->shouldReceive('serialize')->twice()->andReturn([
             'applicationCompletion' => ['addressesStatus' => ApplicationCompletion::STATUS_COMPLETE, 'peopleStatus' => 2],
         ]);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($query)->andReturn($application);
-        $this->repoMap['SystemParameter']->shouldReceive('fetchValue')->andReturn(false);
-        $this->mockedSmServices['FeesHelperService']->shouldReceive('getTotalOutstandingFeeAmountForApplication')->andReturn(0);
-        $this->mockedSmServices['SectionAccessService']->shouldReceive('getAccessibleSections')->andReturn([]);
-        $this->mockedSmServices['Review\ApplicationUndertakings']->shouldReceive('getMarkup')->andReturn('markup');
+        $this->repoMap['Application']->expects('fetchUsingId')->with($query)->andReturn($application);
+        $this->repoMap['SystemParameter']->expects('fetchValue')
+            ->with(SystemParameterEntity::DISABLE_GDS_VERIFY_SIGNATURES)->andReturn(false);
+        $this->mockedSmServices['FeesHelperService']->expects('getTotalOutstandingFeeAmountForApplication')
+            ->with(null)->andReturn(0);
+        $this->mockedSmServices['SectionAccessService']->expects('getAccessibleSections')->andReturn([]);
+        $this->mockedSmServices['Review\ApplicationUndertakings']->expects('getMarkup')->andReturn('markup');
 
         $data = $this->sut->handleQuery($query)->serialize();
 

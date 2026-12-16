@@ -29,16 +29,16 @@ final class ByLicenceRouteTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockResult = m::mock(\ArrayIterator::class);
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')->with([])->once()->andReturn('foo');
 
-        $this->repoMap['Bus']->shouldReceive('fetchList')
+        $this->repoMap['Bus']->expects('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult])
             ->shouldReceive('fetchCount')
-            ->with($query)
+            ->with($query)->once()
             ->andReturn(1);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'results' => ['foo'],
                 'count' => 1

@@ -32,30 +32,30 @@ final class CanEditLicenceTest extends AbstractValidatorsTestCase
     public function testIsValid(mixed $isOwner, mixed $expected): void
     {
         $this->setIsGranted(Permission::INTERNAL_EDIT, false);
-        $this->auth->shouldReceive('getIdentity')->andReturn(null);
+        $this->auth->expects('getIdentity')->withNoArgs()->andReturn(null);
         $entity = m::mock(Licence::class);
 
         $repo = $this->mockRepo('Licence');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
+        $repo->expects('fetchById')->with(111)->andReturn($entity);
 
         $this->setIsValid('isOwner', [$entity], $isOwner);
 
-        $this->assertEquals($expected, $this->sut->isValid(111));
+        $this->assertSame($expected, $this->sut->isValid(111));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testIsValidLicNo(mixed $isOwner, mixed $expected): void
     {
         $this->setIsGranted(Permission::INTERNAL_EDIT, false);
-        $this->auth->shouldReceive('getIdentity')->andReturn(null);
+        $this->auth->expects('getIdentity')->withNoArgs()->andReturn(null);
         $entity = m::mock(Licence::class);
 
         $repo = $this->mockRepo('Licence');
-        $repo->shouldReceive('fetchByLicNo')->with('XY12345')->andReturn($entity);
+        $repo->shouldAllowMockingMethod('fetchByLicNo')->expects('fetchByLicNo')->with('XY12345')->andReturn($entity);
 
         $this->setIsValid('isOwner', [$entity], $isOwner);
 
-        $this->assertEquals($expected, $this->sut->isValid('XY12345'));
+        $this->assertSame($expected, $this->sut->isValid('XY12345'));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
@@ -65,11 +65,10 @@ final class CanEditLicenceTest extends AbstractValidatorsTestCase
         $entity = m::mock(Licence::class);
 
         $repo = $this->mockRepo('Licence');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
 
         $this->setIsValid('isOwner', [$entity], $isOwner);
 
-        $this->assertEquals(true, $this->sut->isValid(111));
+        $this->assertSame(true, $this->sut->isValid(111));
     }
 
     public static function provider(): \Iterator

@@ -7,15 +7,14 @@ namespace CommonTest\Common\FormService\Form\Lva;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\CommonPsvVehiclesFilters;
+use Common\Service\Helper\FormHelperService;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\FormService\Form\Lva\CommonPsvVehiclesFilters::class)]
 final class CommonPsvVehiclesFiltersTest extends MockeryTestCase
 {
-    /** @var CommonPsvVehiclesFilters  */
-    protected $sut;
+    private CommonPsvVehiclesFilters $sut;
 
-    /** @var  \Common\Service\Helper\FormHelperService | m\MockInterface */
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void
@@ -30,11 +29,11 @@ final class CommonPsvVehiclesFiltersTest extends MockeryTestCase
         $mockForm = m::mock();
 
         $this->formHelper
-            ->shouldReceive('createForm')->with('Lva\PsvVehicleFilter', false)->andReturn($mockForm)
-            ->shouldReceive('remove')->once()->with($mockForm, 'vrm')
-            ->shouldReceive('remove')->once()->with($mockForm, 'specified')
-            ->shouldReceive('remove')->once()->with($mockForm, 'disc')
-            ->shouldReceive('remove')->once()->with($mockForm, 'limit');
+            ->expects('createForm')->with('Lva\PsvVehicleFilter', false)->andReturn($mockForm)
+            ->shouldReceive('remove')->once()->with($mockForm, 'vrm')->andReturnNull()
+            ->shouldReceive('remove')->once()->with($mockForm, 'specified')->andReturnNull()
+            ->shouldReceive('remove')->once()->with($mockForm, 'disc')->andReturnNull()
+            ->shouldReceive('remove')->once()->with($mockForm, 'limit')->andReturnNull();
 
         $form = $this->sut->getForm();
 

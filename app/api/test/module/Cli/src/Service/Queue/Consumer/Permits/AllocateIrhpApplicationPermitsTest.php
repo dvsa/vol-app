@@ -30,6 +30,6 @@ final class AllocateIrhpApplicationPermitsTest extends AbstractConsumerTestCase
 
         $result = $this->sut->getCommandData($item);
 
-        $this->assertEquals(['id' => 763], $result);
+        $this->assertSame(['id' => 763], $result);
     }
 }

@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\Permits\ReadyToPrintRangeType;
  */
 final class ReadyToPrintRangeTypeTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $irhpPermitStock = 123;
 
@@ -20,8 +20,8 @@ final class ReadyToPrintRangeTypeTest extends \PHPUnit\Framework\TestCase
                 'irhpPermitStock' => $irhpPermitStock,
             ]
         );
-        $this->assertEquals($irhpPermitStock, $sut->getIrhpPermitStock());
-        $this->assertEquals([
+        $this->assertSame($irhpPermitStock, $sut->getIrhpPermitStock());
+        $this->assertSame([
             'irhpPermitStock' => $irhpPermitStock,
         ], $sut->getArrayCopy());
     }

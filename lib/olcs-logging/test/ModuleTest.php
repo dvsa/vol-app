@@ -92,7 +92,8 @@ final class ModuleTest extends MockeryTestCase
                     && ($ctx['errno'] ?? null) === E_USER_ERROR
                     && ($ctx['file'] ?? null) === '/x.php'
                     && ($ctx['line'] ?? null) === 42)
-            );
+            )
+            ->andReturnNull();
         StaticLogger::setLogger($logger);
 
         $previousCalled = false;

@@ -28,13 +28,13 @@ final class ApplicationCountryUpdaterTest extends MockeryTestCase
         'key2' => 'value2',
     ];
 
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $irhpPermitApplicationCreator;
+    private IrhpPermitApplicationCreator&m\MockInterface $irhpPermitApplicationCreator;
 
-    private $applicationCountryUpdater;
+    private ApplicationCountryUpdater $applicationCountryUpdater;
 
     #[\Override]
     public function setUp(): void
@@ -48,7 +48,8 @@ final class ApplicationCountryUpdaterTest extends MockeryTestCase
         $existingIrhpPermitApplicationHandler = m::mock(ExistingIrhpPermitApplicationHandler::class);
         $existingIrhpPermitApplicationHandler->shouldReceive('handle')
             ->with($this->irhpPermitApplication, self::STOCK_ID, self::REQUIRED_PERMITS)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->applicationCountryUpdater = new ApplicationCountryUpdater(
             $this->irhpPermitApplicationCreator,
@@ -58,7 +59,7 @@ final class ApplicationCountryUpdaterTest extends MockeryTestCase
 
     public function testUpdateIrhpPermitApplicationExists(): void
     {
-        $this->irhpApplication->shouldReceive('getIrhpPermitApplicationByStockCountryId')
+        $this->irhpApplication->expects('getIrhpPermitApplicationByStockCountryId')
             ->with(self::COUNTRY_ID)
             ->andReturn($this->irhpPermitApplication);
 
@@ -72,7 +73,7 @@ final class ApplicationCountryUpdaterTest extends MockeryTestCase
 
     public function testUpdateIrhpPermitApplicationNotFound(): void
     {
-        $this->irhpApplication->shouldReceive('getIrhpPermitApplicationByStockCountryId')
+        $this->irhpApplication->expects('getIrhpPermitApplicationByStockCountryId')
             ->with(self::COUNTRY_ID)
             ->andReturnNull();
 

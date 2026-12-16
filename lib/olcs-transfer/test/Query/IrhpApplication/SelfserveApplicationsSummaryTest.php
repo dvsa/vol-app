@@ -9,15 +9,15 @@ use Dvsa\Olcs\Transfer\Query\IrhpApplication\SelfserveApplicationsSummary;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\IrhpApplication\SelfserveApplicationsSummary::class)]
 final class SelfserveApplicationsSummaryTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = SelfserveApplicationsSummary::create(
             [
               'organisation' => 17,
             ]
         );
-        $this->assertEquals(17, $sut->getOrganisation());
-        $this->assertEquals(
+        $this->assertSame(17, $sut->getOrganisation());
+        $this->assertSame(
             [
                 'organisation' => 17,
             ],

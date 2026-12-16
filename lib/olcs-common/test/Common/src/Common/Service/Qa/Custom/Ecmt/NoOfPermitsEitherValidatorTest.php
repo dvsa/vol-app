@@ -42,8 +42,8 @@ final class NoOfPermitsEitherValidatorTest extends MockeryTestCase
 
         $isValid = $noOfPermitsEitherValidator->isValid($value, $context);
 
-        $this->assertEquals($expectedIsValid, $isValid);
-        $this->assertEquals(
+        $this->assertSame($expectedIsValid, $isValid);
+        $this->assertSame(
             $expectedMessages,
             $noOfPermitsEitherValidator->getMessages()
         );

@@ -6,10 +6,11 @@ namespace Dvsa\OlcsTest\Api\Entity\Types;
 
 use Doctrine\DBAL\Platforms\MySQLPlatform;
 use Dvsa\Olcs\Api\Entity\Types\YesNoNullType;
+use Doctrine\DBAL\Types\Type;
 
 final class YesNoNullTypeTest extends \PHPUnit\Framework\TestCase
 {
-    private $type;
+    private Type $type;
 
     protected function setUp(): void
     {
@@ -25,7 +26,7 @@ final class YesNoNullTypeTest extends \PHPUnit\Framework\TestCase
     public function testGetSqlDeclaration(): void
     {
         $mockPlatform = $this->createStub(\Doctrine\DBAL\Platforms\MySQLPlatform::class);
-        $this->assertEquals(
+        $this->assertSame(
             'tinyint(1) NULL COMMENT \'(DC2Type:yesnonull)\'',
             $this->type->getSqlDeclaration([], $mockPlatform)
         );
@@ -38,7 +39,7 @@ final class YesNoNullTypeTest extends \PHPUnit\Framework\TestCase
     public function testConvertToPhpValue(mixed $input, mixed $output): void
     {
         $mockPlatform = $this->createStub(MySQLPlatform::class);
-        $this->assertEquals($output, $this->type->convertToPHPValue($input, $mockPlatform));
+        $this->assertSame($output, $this->type->convertToPHPValue($input, $mockPlatform));
     }
 
     /**
@@ -60,7 +61,7 @@ final class YesNoNullTypeTest extends \PHPUnit\Framework\TestCase
     public function testConvertToDatabaseValue(mixed $input, mixed $output): void
     {
         $mockPlatform = $this->createStub(MySQLPlatform::class);
-        $this->assertEquals($output, $this->type->convertToDatabaseValue($input, $mockPlatform));
+        $this->assertSame($output, $this->type->convertToDatabaseValue($input, $mockPlatform));
     }
 
     /**

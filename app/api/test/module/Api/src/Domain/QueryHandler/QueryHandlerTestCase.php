@@ -25,7 +25,7 @@ use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\OlcsTest\Api\Domain\Repository\ValidateMockRepoTypeTrait;
 use Dvsa\Olcs\Api\Domain\Logger\EntityAccessLogger;
 
-class QueryHandlerTestCase extends MockeryTestCase
+abstract class QueryHandlerTestCase extends MockeryTestCase
 {
     use ValidateMockRepoTypeTrait;
 
@@ -96,8 +96,8 @@ class QueryHandlerTestCase extends MockeryTestCase
         }
 
         $sm = m::mock(ContainerInterface::class);
-        $sm->shouldReceive('get')->with('RepositoryServiceManager')->andReturn($this->repoManager);
-        $sm->shouldReceive('get')->with('CommandHandlerManager')->andReturn($this->commandHandler);
+        $sm->expects('get')->with('RepositoryServiceManager')->andReturn($this->repoManager);
+        $sm->expects('get')->with('CommandHandlerManager')->andReturn($this->commandHandler);
         $sm->shouldReceive('get')->with(EntityAccessLogger::class)->andReturn($this->entityAccessLogger);
         $sm->expects('get')->with('QueryHandlerManager')->andReturn($this->queryHandler);
 
@@ -107,9 +107,10 @@ class QueryHandlerTestCase extends MockeryTestCase
 
         // if not already mocked AuthorizationService then do it
         if (!isset($this->mockedSmServices[AuthorizationService::class])) {
-            $sm->shouldReceive('get')->with(AuthorizationService::class)
+            $sm->expects('get')->with(AuthorizationService::class)
                 ->andReturn(
-                    m::mock(AuthorizationService::class)->shouldReceive('isGranted')->andReturn(false)->getMock()
+                    m::mock(AuthorizationService::class)->shouldReceive('isGranted')
+                        ->with(Permission::INTERNAL_USER, null)->andReturn(false)->getMock()
                 );
         }
 
@@ -118,11 +119,11 @@ class QueryHandlerTestCase extends MockeryTestCase
          * $this->mockedSmServices in the extending class
          */
         if (
-            $this->sut instanceof ToggleRequiredInterface || $this->sut instanceof ToggleAwareInterface
+            ($this->sut instanceof ToggleRequiredInterface || $this->sut instanceof ToggleAwareInterface)
             && !array_key_exists(ToggleService::class, $this->mockedSmServices)
         ) {
             $toggleService = m::mock(ToggleService::class);
-            $sm->shouldReceive('get')->with(ToggleService::class)->andReturn($toggleService);
+            $sm->expects('get')->with(ToggleService::class)->andReturn($toggleService);
         }
 
         $this->initReferences();
@@ -276,7 +277,7 @@ class QueryHandlerTestCase extends MockeryTestCase
                 $qryDataToMatch[$key] = $qryData[$key] ?? null;
             }
 
-            $this->assertEquals($data, $qryDataToMatch, $qry::class . ' has unexpected data');
+            $this->assertSame($data, $qryDataToMatch, $qry::class . ' has unexpected data');
         }
     }
 
@@ -317,7 +318,7 @@ class QueryHandlerTestCase extends MockeryTestCase
         $this->mockedSmServices[AuthorizationService::class]
             ->shouldReceive('isGranted')
             ->with(Permission::INTERNAL_USER, null)
-            ->atLeast()->once()
+            ->once()
             ->andReturn($isInternalUser);
     }
 }

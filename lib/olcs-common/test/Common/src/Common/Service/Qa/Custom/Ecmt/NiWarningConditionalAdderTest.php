@@ -42,7 +42,8 @@ final class NiWarningConditionalAdderTest extends MockeryTestCase
                 WarningAdder::DEFAULT_PRIORITY,
                 'niWarning'
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->niWarningConditionalAdder->addIfRequired($this->fieldset, true);
     }

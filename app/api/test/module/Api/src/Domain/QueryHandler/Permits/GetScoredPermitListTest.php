@@ -91,7 +91,7 @@ final class GetScoredPermitListTest extends QueryHandlerTestCase
             ],
         ];
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchScoringReport')
+        $this->repoMap['IrhpApplication']->expects('fetchScoringReport')
             ->with($stockId)
             ->andReturn($scoringReport);
 
@@ -118,7 +118,7 @@ final class GetScoredPermitListTest extends QueryHandlerTestCase
             ]
         ];
 
-        $this->repoMap['IrhpPermitRange']->shouldReceive('fetchRangeIdToCountryIdAssociations')
+        $this->repoMap['IrhpPermitRange']->expects('fetchRangeIdToCountryIdAssociations')
             ->with($stockId)
             ->andReturn($rangeIdToCountryIdAssociations);
 
@@ -141,7 +141,7 @@ final class GetScoredPermitListTest extends QueryHandlerTestCase
             ]
         ];
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchApplicationIdToCountryIdAssociations')
+        $this->repoMap['IrhpApplication']->expects('fetchApplicationIdToCountryIdAssociations')
             ->with($stockId)
             ->andReturn($applicationIdToCountryIdAssociations);
 
@@ -168,7 +168,7 @@ final class GetScoredPermitListTest extends QueryHandlerTestCase
             ],
         ];
 
-        $this->repoMap['Country']->shouldReceive('fetchIdsAndDescriptions')
+        $this->repoMap['Country']->expects('fetchIdsAndDescriptions')->withNoArgs()
             ->andReturn($countryIdsAndDescriptions);
 
         $expected = [
@@ -225,10 +225,10 @@ final class GetScoredPermitListTest extends QueryHandlerTestCase
         ];
 
         $query = m::mock(QryClass::class);
-        $query->shouldReceive('getStockId')
+        $query->expects('getStockId')->withNoArgs()
             ->andReturn($stockId);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->handleQuery($query)
         );

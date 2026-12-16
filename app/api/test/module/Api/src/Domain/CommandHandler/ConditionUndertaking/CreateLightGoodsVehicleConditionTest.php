@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Entity\Cases\ConditionUndertaking as ConditionUndertakingEntit
 use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Transfer\Command\ConditionUndertaking\Create as CreateConditionUndertakingCmd;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Create light goods vehicle condition test
@@ -39,10 +40,14 @@ final class CreateLightGoodsVehicleConditionTest extends AbstractCommandHandlerT
         $licenceId = 62;
 
         $application = m::mock(ApplicationEntity::class);
-        $application->shouldReceive('getVehicleType->getId')
+        $vehicleType = m::mock(RefData::class);
+        $application->expects('getVehicleType')->withNoArgs()->andReturn($vehicleType);
+        $vehicleType->expects('getId')
             ->withNoArgs()
             ->andReturn(RefData::APP_VEHICLE_TYPE_LGV);
-        $application->shouldReceive('getLicence->getId')
+        $licence = m::mock(Licence::class);
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')
             ->withNoArgs()
             ->andReturn($licenceId);
 
@@ -51,7 +56,7 @@ final class CreateLightGoodsVehicleConditionTest extends AbstractCommandHandlerT
             ->once()
             ->andReturn($application);
 
-        $this->repoMap['ConditionUndertaking']->shouldReceive('hasLightGoodsVehicleUndertakings')
+        $this->repoMap['ConditionUndertaking']->expects('hasLightGoodsVehicleUndertakings')
             ->with($licenceId)
             ->andReturnFalse();
 
@@ -76,11 +81,15 @@ final class CreateLightGoodsVehicleConditionTest extends AbstractCommandHandlerT
         $licenceId = 31;
 
         $application = m::mock(ApplicationEntity::class);
-        $application->shouldReceive('getVehicleType->getId')
+        $vehicleType = m::mock(RefData::class);
+        $application->expects('getVehicleType')->withNoArgs()->andReturn($vehicleType);
+        $vehicleType->expects('getId')
             ->withNoArgs()
             ->andReturn($vehicleTypeId);
 
-        $application->shouldReceive('getLicence->getId')
+        $licence = m::mock(Licence::class);
+        $application->shouldReceive('getLicence')->withNoArgs()->zeroOrMoreTimes()->andReturn($licence);
+        $licence->shouldReceive('getId')
             ->withNoArgs()
             ->andReturn($licenceId);
 

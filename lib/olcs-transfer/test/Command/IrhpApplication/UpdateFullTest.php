@@ -13,7 +13,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpApplication\UpdateFull;
  */
 final class UpdateFullTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $id = 456;
         $dateReceived = '2020-09-01';
@@ -41,12 +41,12 @@ final class UpdateFullTest extends \PHPUnit\Framework\TestCase
 
         $command = UpdateFull::create($data);
 
-        $this->assertEquals($id, $command->getId());
-        $this->assertEquals($dateReceived, $command->getDateReceived());
-        $this->assertEquals($permitsRequired, $command->getPermitsRequired());
-        $this->assertEquals($declaration, $command->getDeclaration());
-        $this->assertEquals($postData, $command->getPostData());
-        $this->assertEquals($checked, $command->getChecked());
-        $this->assertEquals($corCertificateNumber, $command->getCorCertificateNumber());
+        $this->assertSame($id, $command->getId());
+        $this->assertSame($dateReceived, $command->getDateReceived());
+        $this->assertSame($permitsRequired, $command->getPermitsRequired());
+        $this->assertSame($declaration, $command->getDeclaration());
+        $this->assertSame($postData, $command->getPostData());
+        $this->assertSame($checked, $command->getChecked());
+        $this->assertSame($corCertificateNumber, $command->getCorCertificateNumber());
     }
 }

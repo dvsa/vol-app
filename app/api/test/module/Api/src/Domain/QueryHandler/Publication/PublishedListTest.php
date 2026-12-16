@@ -48,19 +48,20 @@ final class PublishedListTest extends QueryHandlerTestCase
         $serializedResult = 'foo';
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn($serializedResult);
+        $mockResult->shouldReceive('serialize')
+            ->with(['trafficArea', 'document'])->once()->andReturn($serializedResult);
 
         $queryResult = [
             'results' => [0 => $mockResult],
             'count' => $count
         ];
 
-        $this->repoMap['Publication']->shouldReceive('fetchPublishedList')
+        $this->repoMap['Publication']->expects('fetchPublishedList')
             ->with($query, 'DUMMY_PUB_TYPE', 'DUMMY_PUB_DATE_FROM', 'DUMMY_PUB_DATE_TO', 'DUMMY_TRAFFIC_AREA')
             ->andReturn($queryResult);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals($result['count'], $count);
-        $this->assertEquals($result['result'], [$serializedResult]);
+        $this->assertSame($result['count'], $count);
+        $this->assertSame($result['result'], [$serializedResult]);
     }
 }

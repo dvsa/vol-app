@@ -86,7 +86,7 @@ final class TmNominatedTaskTest extends AbstractCommandHandlerTestCase
             $licence2
         ];
 
-        $this->repoMap['Licence']->shouldReceive('fetchByIds')
+        $this->repoMap['Licence']->expects('fetchByIds')
             ->with([111, 222])
             ->andReturn($licences);
 
@@ -99,7 +99,13 @@ final class TmNominatedTaskTest extends AbstractCommandHandlerTestCase
         $user->setId(11);
         $user->setTeam($team);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($user);
 
         $result1 = new Result();
@@ -123,6 +129,6 @@ final class TmNominatedTaskTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

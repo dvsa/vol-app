@@ -8,6 +8,7 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\FeeType;
 use Dvsa\Olcs\Transfer\Query\FeeType\GetDistinctList as Qry;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class Fee Type Test
@@ -15,8 +16,7 @@ use Mockery as m;
  */
 final class FeeTypeTest extends AbstractDataServiceTestCase
 {
-    /** @var FeeType */
-    private $sut;
+    private FeeType $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -30,7 +30,7 @@ final class FeeTypeTest extends AbstractDataServiceTestCase
         $source = self::getSingleSource();
         $expected = self::getSingleExpected();
 
-        $this->assertEquals($expected, $this->sut->formatData($source));
+        $this->assertSame($expected, $this->sut->formatData($source));
     }
 
     /**
@@ -42,7 +42,7 @@ final class FeeTypeTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('FeeType', $input);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(''));
+        $this->assertSame($expected, $this->sut->fetchListOptions(''));
     }
 
     /**
@@ -65,18 +65,18 @@ final class FeeTypeTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->twice()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData());
     }
 
     public function testFetchListDataWithException(): void
@@ -88,8 +88,8 @@ final class FeeTypeTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
@@ -102,7 +102,7 @@ final class FeeTypeTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleExpected()
+    private static function getSingleExpected()
     {
         return [
             'FEETYPE1' => 'FEETYPE1',
@@ -114,7 +114,7 @@ final class FeeTypeTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleSource()
+    private static function getSingleSource()
     {
         return [
             ['id' => 'FEETYPE1'],

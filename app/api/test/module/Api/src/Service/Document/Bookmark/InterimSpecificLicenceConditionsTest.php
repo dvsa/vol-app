@@ -90,7 +90,7 @@ final class InterimSpecificLicenceConditionsTest extends \PHPUnit\Framework\Test
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             "an updated note\n\nan original note\n\na new note",
             $bookmark->render()
         );

@@ -43,14 +43,18 @@ final class UpdateTxcInboxTest extends AbstractCommandHandlerTestCase
         $user = m::mock();
         $mockLocalAuthority = m::mock(\Dvsa\Olcs\Api\Entity\Bus\LocalAuthority::class)->makePartial();
 
-        $mockLocalAuthority->shouldReceive('getId')
+        $mockLocalAuthority->expects('getId')->withNoArgs()
             ->andReturn($localAuthorityId);
 
-        $user->shouldReceive('getLocalAuthority')
+        $user->expects('getLocalAuthority')->withNoArgs()
             ->andReturn($mockLocalAuthority);
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         $command = Cmd::Create(
@@ -64,15 +68,15 @@ final class UpdateTxcInboxTest extends AbstractCommandHandlerTestCase
         $txcInbox->shouldReceive('setFileRead')
             ->with('Y')
             ->once()
-            ->shouldReceive('getId')
-            ->andReturn($id);
+            ->andReturnNull();
 
-        $this->repoMap['TxcInbox']->shouldReceive('fetchByIdsForLocalAuthority')
+        $this->repoMap['TxcInbox']->expects('fetchByIdsForLocalAuthority')
             ->with($command->getIds(), $localAuthorityId, Query::HYDRATE_OBJECT)
             ->andReturn([$txcInbox])
             ->shouldReceive('save')
             ->with(m::type(TxcInboxEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -88,11 +92,15 @@ final class UpdateTxcInboxTest extends AbstractCommandHandlerTestCase
 
         $user = m::mock();
 
-        $user->shouldReceive('getLocalAuthority')
+        $user->expects('getLocalAuthority')->withNoArgs()
             ->andReturnNull();
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         $command = Cmd::Create(

@@ -14,6 +14,7 @@ use Laminas\Http\Client\Adapter\Curl;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
 use Psr\Container\ContainerInterface;
+use Laminas\ServiceManager\ServiceLocatorInterface;
 
 final class InrClientFactoryTest extends TestCase
 {
@@ -22,7 +23,7 @@ final class InrClientFactoryTest extends TestCase
         $this->expectException(\RuntimeException::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('config')->andReturn([]);
+        $mockSl->expects('get')->with('config')->andReturn([]);
 
         $sut = new InrClientFactory();
         $sut->__invoke($mockSl, InrClient::class);
@@ -43,16 +44,15 @@ final class InrClientFactoryTest extends TestCase
         ];
 
         $restClient = m::mock(RestClient::class)
-            ->shouldReceive('getHeaders')->andReturn(['Authorization' => 'Bearer token']);
+            ->shouldAllowMockingMethod('getHeaders')->shouldReceive('getHeaders')->andReturn(['Authorization' => 'Bearer token']);
 
         $mockTokenProvider = m::mock(Provider::class)
-            ->expects('getToken')->andReturn('token')->getMock();
+            ->expects('getToken')->withNoArgs()->andReturn('token')->getMock();
 
-        $mockSl = m::mock(ContainerInterface::class);
+        $mockSl = m::mock(ServiceLocatorInterface::class);
 
-        $mockSl->shouldReceive('get')->with('config')->andReturn($config);
-        $mockSl->shouldReceive('get')->with(RestClient::class)->andReturn($restClient);
-        $mockSl->shouldReceive('build')->with(Provider::class, $oauth2)->andReturn($mockTokenProvider);
+        $mockSl->expects('get')->with('config')->andReturn($config);
+        $mockSl->expects('build')->with(Provider::class, $oauth2)->andReturn($mockTokenProvider);
 
         $sut = new InrClientFactory();
 
@@ -67,6 +67,6 @@ final class InrClientFactoryTest extends TestCase
         $this->assertInstanceOf(RestClient::class, $restClient);
         $this->assertInstanceOf(ClientAdapterLoggingWrapper::class, $wrapper);
         $this->assertInstanceOf(Curl::class, $curl);
-        $this->assertEquals('Bearer token', $restClient->getHeader('Authorization'));
+        $this->assertSame('Bearer token', $restClient->getHeader('Authorization'));
     }
 }

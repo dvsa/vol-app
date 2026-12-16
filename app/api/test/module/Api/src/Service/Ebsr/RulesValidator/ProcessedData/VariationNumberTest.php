@@ -8,6 +8,7 @@ use Dvsa\Olcs\Api\Entity\Bus\BusReg as BusRegEntity;
 use Dvsa\Olcs\Api\Service\Ebsr\RulesValidator\ProcessedData\VariationNumber;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Class VariationNumberTest
@@ -25,7 +26,7 @@ final class VariationNumberTest extends MockeryTestCase
         $value = $this->getValue(BusRegEntity::TXC_APP_NEW, 0);
         $isValid = $sut->isValid($value, ['busReg' => null]);
 
-        $this->assertEquals(true, $isValid);
+        $this->assertSame(true, $isValid);
         $this->assertCount(0, $sut->getMessages());
     }
 
@@ -40,8 +41,8 @@ final class VariationNumberTest extends MockeryTestCase
         $isValid = $sut->isValid($value, ['busReg' => null]);
         $messages = $sut->getMessages();
 
-        $this->assertEquals(false, $isValid);
-        $this->assertEquals(
+        $this->assertSame(false, $isValid);
+        $this->assertSame(
             $sut->getMessageTemplates()[VariationNumber::NEW_VARIATION_NUMBER_ERROR],
             $messages[VariationNumber::NEW_VARIATION_NUMBER_ERROR]
         );
@@ -62,7 +63,7 @@ final class VariationNumberTest extends MockeryTestCase
         $value = $this->getValue(BusRegEntity::TXC_APP_CANCEL, $variationNo);
         $isValid = $sut->isValid($value, ['busReg' => $busReg]);
 
-        $this->assertEquals(true, $isValid);
+        $this->assertSame(true, $isValid);
         $this->assertCount(0, $sut->getMessages());
     }
 
@@ -83,8 +84,8 @@ final class VariationNumberTest extends MockeryTestCase
         $isValid = $sut->isValid($value, ['busReg' => $busReg]);
         $messages = $sut->getMessages();
 
-        $this->assertEquals(false, $isValid);
-        $this->assertEquals(
+        $this->assertSame(false, $isValid);
+        $this->assertSame(
             $messages[VariationNumber::CANCELLATION_VARIATION_NUMBER_ERROR],
             $error
         );
@@ -110,13 +111,15 @@ final class VariationNumberTest extends MockeryTestCase
         $regNo = 'OB1234567/8';
         $busReg = m::mock(BusRegEntity::class);
         $busReg->shouldReceive('getRegNo')->once()->withNoArgs()->andReturn($regNo);
-        $busReg->shouldReceive('getLicence->getLatestBusVariation')
+        $licence = m::mock(Licence::class);
+        $busReg->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getLatestBusVariation')
             ->once()
             ->with($regNo, [])
             ->andReturn($variationBusReg);
 
         $value = $this->getValue($txcAppType, $variationNoValue);
-        $this->assertEquals(true, $sut->isValid($value, ['busReg' => $busReg]));
+        $this->assertSame(true, $sut->isValid($value, ['busReg' => $busReg]));
         $this->assertCount(0, $sut->getMessages());
     }
 
@@ -156,16 +159,18 @@ final class VariationNumberTest extends MockeryTestCase
         $regNo = 'OB1234567/8';
         $busReg = m::mock(BusRegEntity::class);
         $busReg->shouldReceive('getRegNo')->once()->withNoArgs()->andReturn($regNo);
-        $busReg->shouldReceive('getLicence->getLatestBusVariation')
+        $licence = m::mock(Licence::class);
+        $busReg->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getLatestBusVariation')
             ->once()
             ->with($regNo, [])
             ->andReturn($variationBusReg);
 
         $value = $this->getValue($txcAppType, $variationNoValue);
-        $this->assertEquals(false, $sut->isValid($value, ['busReg' => $busReg]));
+        $this->assertSame(false, $sut->isValid($value, ['busReg' => $busReg]));
         $messages = $sut->getMessages();
 
-        $this->assertEquals($error, $messages[VariationNumber::VARIATION_VARIATION_NUMBER_ERROR]);
+        $this->assertSame($error, $messages[VariationNumber::VARIATION_VARIATION_NUMBER_ERROR]);
         $this->assertCount(1, $messages);
     }
 

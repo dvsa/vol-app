@@ -23,15 +23,15 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class NoOfPermitsGeneratorTest extends MockeryTestCase
 {
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $elementGeneratorContext;
+    private ElementGeneratorContext&m\MockInterface $elementGeneratorContext;
 
-    private $noOfPermits;
+    private NoOfPermits&m\MockInterface $noOfPermits;
 
-    private $noOfPermitsTextFactory;
+    private NoOfPermitsTextFactory&m\MockInterface $noOfPermitsTextFactory;
 
-    private $noOfPermitsGenerator;
+    private NoOfPermitsGenerator $noOfPermitsGenerator;
 
     #[\Override]
     public function setUp(): void
@@ -39,14 +39,14 @@ final class NoOfPermitsGeneratorTest extends MockeryTestCase
         $this->irhpPermitApplication = m::mock(IrhpPermitApplication::class);
 
         $this->elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $this->elementGeneratorContext->shouldReceive('getQaEntity')
+        $this->elementGeneratorContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($this->irhpPermitApplication);
 
         $this->noOfPermits = m::mock(NoOfPermits::class);
 
         $noOfPermitsFactory = m::mock(NoOfPermitsFactory::class);
-        $noOfPermitsFactory->shouldReceive('create')
+        $noOfPermitsFactory->expects('create')
             ->withNoArgs()
             ->andReturn($this->noOfPermits);
 
@@ -63,27 +63,28 @@ final class NoOfPermitsGeneratorTest extends MockeryTestCase
         mixed $required,
         mixed $expectedText
     ): void {
-        $this->irhpPermitApplication->shouldReceive('getBilateralPermitUsageSelection')
+        $this->irhpPermitApplication->expects('getBilateralPermitUsageSelection')
             ->withNoArgs()
             ->andReturn($permitUsageSelection);
-        $this->irhpPermitApplication->shouldReceive('getBilateralCabotageSelection')
+        $this->irhpPermitApplication->expects('getBilateralCabotageSelection')
             ->withNoArgs()
             ->andReturn($cabotageSelection);
-        $this->irhpPermitApplication->shouldReceive('getBilateralRequired')
+        $this->irhpPermitApplication->expects('getBilateralRequired')
             ->withNoArgs()
             ->andReturn($required);
-        $this->irhpPermitApplication->shouldReceive('isAssociatedWithBilateralCabotageOnlyApplicationPathGroup')
+        $this->irhpPermitApplication->expects('isAssociatedWithBilateralCabotageOnlyApplicationPathGroup')
             ->withNoArgs()
             ->andReturn($isAssociatedWithBilateralCabotageOnlyApplicationPathGroup);
 
         $noOfPermitsText = m::mock(NoOfPermitsText::class);
-        $this->noOfPermitsTextFactory->shouldReceive('create')
+        $this->noOfPermitsTextFactory->expects('create')
             ->with($expectedText['name'], $expectedText['label'], $expectedText['hint'], $expectedText['value'])
             ->andReturn($noOfPermitsText);
 
         $this->noOfPermits->shouldReceive('addText')
             ->with($noOfPermitsText)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertSame(
             $this->noOfPermits,
@@ -188,21 +189,21 @@ final class NoOfPermitsGeneratorTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpGenerateTwoTextboxes')]
     public function testGenerateTwoTextboxes(mixed $permitUsageSelection, mixed $required, mixed $expectedText1, mixed $expectedText2): void
     {
-        $this->irhpPermitApplication->shouldReceive('getBilateralPermitUsageSelection')
+        $this->irhpPermitApplication->expects('getBilateralPermitUsageSelection')
             ->withNoArgs()
             ->andReturn($permitUsageSelection);
-        $this->irhpPermitApplication->shouldReceive('getBilateralCabotageSelection')
+        $this->irhpPermitApplication->expects('getBilateralCabotageSelection')
             ->withNoArgs()
             ->andReturn(Answer::BILATERAL_STANDARD_AND_CABOTAGE);
-        $this->irhpPermitApplication->shouldReceive('getBilateralRequired')
+        $this->irhpPermitApplication->expects('getBilateralRequired')
             ->withNoArgs()
             ->andReturn($required);
         $this->irhpPermitApplication->shouldReceive('isAssociatedWithBilateralCabotageOnlyApplicationPathGroup')
-            ->withNoArgs()
+            ->withNoArgs()->twice()
             ->andReturn(false);
 
         $noOfPermitsText1 = m::mock(NoOfPermitsText::class);
-        $this->noOfPermitsTextFactory->shouldReceive('create')
+        $this->noOfPermitsTextFactory->expects('create')
             ->with(
                 IrhpPermitApplication::BILATERAL_STANDARD_REQUIRED,
                 $expectedText1['label'],
@@ -212,7 +213,7 @@ final class NoOfPermitsGeneratorTest extends MockeryTestCase
             ->andReturn($noOfPermitsText1);
 
         $noOfPermitsText2 = m::mock(NoOfPermitsText::class);
-        $this->noOfPermitsTextFactory->shouldReceive('create')
+        $this->noOfPermitsTextFactory->expects('create')
             ->with(
                 IrhpPermitApplication::BILATERAL_CABOTAGE_REQUIRED,
                 $expectedText2['label'],
@@ -224,11 +225,13 @@ final class NoOfPermitsGeneratorTest extends MockeryTestCase
         $this->noOfPermits->shouldReceive('addText')
             ->with($noOfPermitsText1)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->noOfPermits->shouldReceive('addText')
             ->with($noOfPermitsText2)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->assertSame(
             $this->noOfPermits,

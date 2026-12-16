@@ -16,13 +16,12 @@ use Olcs\Listener\RouteParams;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
 use Laminas\View\Helper\Url;
+use Common\Service\Cqrs\Response;
+use Laminas\View\Helper\Placeholder;
 
 final class SubmissionFurnitureTest extends MockeryTestCase
 {
-    /**
-     * @var SubmissionsFurniture
-     */
-    protected $sut;
+    private SubmissionsFurniture $sut;
 
     #[\Override]
     public function setUp(): void
@@ -35,7 +34,7 @@ final class SubmissionFurnitureTest extends MockeryTestCase
         unset($id);
         $mockQuerySender  = m::mock(QuerySender::class);
 
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
         $mockResult->shouldReceive('isOk')->with()->once()->andReturn(true);
         $mockResult->shouldReceive('getResult')->with()->once()->andReturn($data);
 
@@ -55,7 +54,8 @@ final class SubmissionFurnitureTest extends MockeryTestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onSubmission';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -93,22 +93,24 @@ final class SubmissionFurnitureTest extends MockeryTestCase
 
         $this->setupMockCase($id, $case);
 
-        $mockPlaceholder = m::mock()
+        $mockPlaceholder = m::mock(Placeholder::class)
             ->shouldReceive('getContainer')->once()
             ->with('status')
             ->andReturn(
-                m::mock()->shouldReceive('set')->once()->getMock()
+                m::mock()->shouldReceive('set')->with(['colour' => 'orange', 'value' => 'Open'])->once()
+                    ->andReturnNull()->getMock()
             )
             ->shouldReceive('getContainer')->once()
             ->with('horizontalNavigationId')
             ->andReturn(
-                m::mock()->shouldReceive('set')->once()->with('case')->getMock()
+                m::mock()->shouldReceive('set')->once()->with('case')->andReturnNull()->getMock()
             )
             ->shouldReceive('getContainer')->once()
             ->with('pageTitle')
             ->andReturn(
                 m::mock()->shouldReceive('set')->once()
                     ->with('<a class="govuk-link" href="tm">Bob Smith</a> / <a class="govuk-link" href="lic">AB12345</a> / <a class="govuk-link" href="app">100</a> / Case 69')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->getMock();
@@ -145,9 +147,9 @@ final class SubmissionFurnitureTest extends MockeryTestCase
         $mockCommandSender = m::mock(CommandSender::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
-        $mockSl->shouldReceive('get')->with('QuerySender')->andReturn($mockQuerySender);
-        $mockSl->shouldReceive('get')->with('CommandSender')->andReturn($mockCommandSender);
+        $mockSl->expects('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
+        $mockSl->expects('get')->with('QuerySender')->andReturn($mockQuerySender);
+        $mockSl->expects('get')->with('CommandSender')->andReturn($mockCommandSender);
 
         $service = $this->sut->__invoke($mockSl, SubmissionsFurniture::class);
 
@@ -169,7 +171,7 @@ final class SubmissionFurnitureTest extends MockeryTestCase
 
         $mockQuerySender  = m::mock(QuerySender::class);
 
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
         $mockResult->shouldReceive('isOk')->with()->once()->andReturn(false);
 
         $mockQuerySender->shouldReceive('send')->once()->andReturn($mockResult);
@@ -184,7 +186,7 @@ final class SubmissionFurnitureTest extends MockeryTestCase
     {
         $method = new \ReflectionMethod($this->sut, 'getStatusArray');
 
-        $this->assertEquals($expected, $method->invoke($this->sut, $case));
+        $this->assertSame($expected, $method->invoke($this->sut, $case));
     }
 
     public static function getStatusArrayProvider(): \Iterator

@@ -18,14 +18,11 @@ use Dvsa\Olcs\Transfer\Command\TransportManagerLicence\Delete;
 
 final class LicenceTransportManagerAdapterTest extends MockeryTestCase
 {
-    /** @var LicenceTransportManagerAdapter */
-    protected $sut;
+    private LicenceTransportManagerAdapter $sut;
 
-    /** @var TransferAnnotationBuilder $mockAnnotationBuilder */
-    protected $mockAnnotationBuilder;
+    private TransferAnnotationBuilder&m\MockInterface $mockAnnotationBuilder;
 
-    /** @var CommandService $mockCommandSrv */
-    protected $mockCommandSrv;
+    private CommandService&m\MockInterface $mockCommandSrv;
 
     #[\Override]
     protected function setUp(): void
@@ -58,6 +55,6 @@ final class LicenceTransportManagerAdapterTest extends MockeryTestCase
 
         $this->mockCommandSrv->shouldReceive('send')->with($commandContainer)->once()->andReturn($httpResponse);
 
-        $this->assertEquals($responseIsOk, $this->sut->delete([111, 222], 333));
+        $this->assertSame($responseIsOk, $this->sut->delete([111, 222], 333));
     }
 }

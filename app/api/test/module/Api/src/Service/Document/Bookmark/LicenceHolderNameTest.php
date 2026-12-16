@@ -32,7 +32,7 @@ final class LicenceHolderNameTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'Org 1',
             $bookmark->render()
         );
@@ -59,7 +59,7 @@ final class LicenceHolderNameTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             "Org 1\nT/A Alias 1, Alias 2",
             $bookmark->render()
         );
@@ -90,7 +90,7 @@ final class LicenceHolderNameTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             "Org 1\nT/A Quite Long Alias 1, Quite Long Alia",
             $bookmark->render()
         );

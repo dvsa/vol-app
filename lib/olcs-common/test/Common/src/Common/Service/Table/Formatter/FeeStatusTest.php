@@ -27,7 +27,7 @@ final class FeeStatusTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testFormat($data, $expected): void
     {
-        $this->assertEquals($expected, new \Common\Service\Table\Formatter\FeeStatus()->format($data));
+        $this->assertSame($expected, new \Common\Service\Table\Formatter\FeeStatus()->format($data));
     }
 
     /**

@@ -10,16 +10,15 @@ use Dvsa\Olcs\Snapshot\Service\Snapshots\Surrender\Section\DeclarationReviewServ
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 final class DeclarationReviewServiceTest extends MockeryTestCase
 {
     use \Dvsa\Olcs\Snapshot\Service\Snapshots\FormatReviewDataTrait;
 
-    /** @var DeclarationReviewService */
-    protected $sut;
+    private DeclarationReviewService $sut;
 
-    /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void
@@ -27,7 +26,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -38,15 +37,17 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
     {
         $mockEntity = m::mock(Surrender::class);
 
-        $mockEntity->shouldReceive('getLicence->getLicNo')->andReturn(7)->once();
+        $licence = m::mock(Licence::class);
+        $mockEntity->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getLicNo')->withNoArgs()->andReturn(7)->once();
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')->with('markup-licence-surrender-declaration')
             ->andReturnUsing(
-                fn($expected) => $expected . '-translated'
+                fn(string $expected) => $expected . '-translated'
             );
 
         $expected = ['markup' => 'markup-licence-surrender-declaration-translated'];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($mockEntity));
+        $this->assertSame($expected, $this->sut->getConfigFromData($mockEntity));
     }
 }

@@ -17,7 +17,7 @@ final class CookieStateTest extends MockeryTestCase
     {
         $sut = new CookieState($isValid, m::mock(Preferences::class));
 
-        $this->assertEquals(
+        $this->assertSame(
             $isValid,
             $sut->isValid()
         );
@@ -77,12 +77,12 @@ final class CookieStateTest extends MockeryTestCase
     {
         $sut = new CookieState(false);
 
-        $this->assertEquals(
+        $this->assertSame(
             Preferences::DEFAULT_PREFERENCE_VALUE,
             $sut->isActive(Preferences::KEY_ANALYTICS)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             Preferences::DEFAULT_PREFERENCE_VALUE,
             $sut->isActive(Preferences::KEY_SETTINGS)
         );

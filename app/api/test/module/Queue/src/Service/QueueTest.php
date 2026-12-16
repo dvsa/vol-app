@@ -13,15 +13,15 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Logging\Log\Logger;
 use Psr\Log\NullLogger;
+use Psr\Log\LoggerInterface;
 
 final class QueueTest extends MockeryTestCase
 {
-    protected $sut;
+    private Queue $sut;
 
-    protected $queue;
+    private SqsClient&m\MockInterface $queue;
 
-    /** @var  m\MockInterface|\Psr\Log\LoggerInterface */
-    protected $logger;
+    private LoggerInterface&m\MockInterface $logger;
 
     public function setUp(): void
     {
@@ -49,11 +49,10 @@ final class QueueTest extends MockeryTestCase
             'QueueUrl' => 'some_url'
         ];
 
-        $this->queue->shouldReceive('sendMessage');
+        $this->queue->shouldAllowMockingMethod('sendMessage')->expects('sendMessage')->with(['MessageBody' => 'some_message_body', 'QueueUrl' => 'some_url'])
+            ->andReturnNull();
 
         $this->sut->sendMessage($message);
-
-        $this->assertTrue(true);
     }
 
     public function testSendMessageWithExceptionThrown(): void
@@ -61,7 +60,8 @@ final class QueueTest extends MockeryTestCase
         $this->logger = m::mock(\Psr\Log\LoggerInterface::class);
         $this->logger->shouldReceive('error')
             ->with('Failed to send message. Error code: contents error. Error msg: message failed', [])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         Logger::setLogger($this->logger);
 
@@ -82,7 +82,7 @@ final class QueueTest extends MockeryTestCase
         ];
         $exceptionCommand = new Command('name', []);
 
-        $this->queue->shouldReceive('sendMessage')
+        $this->queue->shouldAllowMockingMethod('sendMessage')->expects('sendMessage')
             ->andThrow(new AwsException('failed to send message', $exceptionCommand, $context));
 
         $this->expectException(AwsException::class);
@@ -92,7 +92,7 @@ final class QueueTest extends MockeryTestCase
 
     public function testFetchMessagesEmpty(): void
     {
-        $this->queue->shouldReceive('receiveMessage')
+        $this->queue->shouldAllowMockingMethod('receiveMessage')->expects('receiveMessage')
             ->with([
                 'MaxNumberOfMessages' => 3,
                 'MessageAttributeNames' => ['All'],
@@ -107,7 +107,7 @@ final class QueueTest extends MockeryTestCase
 
     public function testFetchMessagesNotEmpty(): void
     {
-        $this->queue->shouldReceive('receiveMessage')
+        $this->queue->shouldAllowMockingMethod('receiveMessage')->expects('receiveMessage')
             ->with([
                 'MaxNumberOfMessages' => 1,
                 'MessageAttributeNames' => ['All'],
@@ -138,7 +138,8 @@ final class QueueTest extends MockeryTestCase
         $this->logger = m::mock(\Psr\Log\LoggerInterface::class);
         $this->logger->shouldReceive('error')
             ->with('Failed to fetch message. Error code: contents error. Error msg: message failed', [])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         Logger::setLogger($this->logger);
 
@@ -148,7 +149,7 @@ final class QueueTest extends MockeryTestCase
         ];
         $exceptionCommand = new Command('name', []);
 
-        $this->queue->shouldReceive('receiveMessage')
+        $this->queue->shouldAllowMockingMethod('receiveMessage')->expects('receiveMessage')
             ->andThrow(new AwsException('', $exceptionCommand, $context));
 
         $this->expectException(AwsException::class);
@@ -169,7 +170,8 @@ final class QueueTest extends MockeryTestCase
         $this->logger = m::mock(\Psr\Log\LoggerInterface::class);
         $this->logger->shouldReceive('error')
             ->with('Failed to delete message. Error code: contents error. Error msg: message failed', [])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         Logger::setLogger($this->logger);
 
@@ -179,7 +181,7 @@ final class QueueTest extends MockeryTestCase
         ];
         $exceptionCommand = new Command('name', []);
 
-        $this->queue->shouldReceive('deleteMessage')->with([
+        $this->queue->shouldAllowMockingMethod('deleteMessage')->expects('deleteMessage')->with([
             'QueueUrl' => 'queue_url',
             'ReceiptHandle' => 'receipt_handle'
         ])
@@ -191,7 +193,7 @@ final class QueueTest extends MockeryTestCase
 
     public function testDelete(): void
     {
-        $this->queue->shouldReceive('deleteMessage')->with([
+        $this->queue->shouldAllowMockingMethod('deleteMessage')->shouldReceive('deleteMessage')->with([
             'QueueUrl' => 'queue_url',
             'ReceiptHandle' => 'receipt_handle'
         ])->once()->andReturn(new Result([]));

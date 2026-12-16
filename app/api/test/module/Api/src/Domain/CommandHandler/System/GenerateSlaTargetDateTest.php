@@ -24,6 +24,7 @@ use Dvsa\Olcs\Api\Entity\System\Sla as SlaEntity;
 use Dvsa\Olcs\Api\Entity\System\SlaTargetDate as SlaTargetDateEntity;
 use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea as TrafficAreaEntity;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Cases\Cases;
 
 /**
  * GenerateSlaTargetDate command handler test
@@ -108,19 +109,24 @@ final class GenerateSlaTargetDateTest extends AbstractCommandHandlerTestCase
         $entity = m::mock($entityClass)->makePartial();
         $entity->setId($params[$entityParam]);
         $entity->setSlaTargetDates(new ArrayCollection());
-        $entity->shouldReceive('getCase->isTm')->once()->andReturn(false);
-        $entity->shouldReceive('getCase->getLicence->getTrafficArea')->once()
+        $case = m::mock(Cases::class);
+        $entity->shouldReceive('getCase')->withNoArgs()->twice()->andReturn($case);
+        $case->shouldReceive('isTm')->withNoArgs()->once()->andReturn(false);
+        $licence = m::mock();
+        $case->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getTrafficArea')->withNoArgs()->once()
             ->andReturn($this->references[TrafficAreaEntity::class][TrafficAreaEntity::SE_MET_TRAFFIC_AREA_CODE]);
-        $entity->shouldReceive('getField1')->andReturn($v1);
-        $entity->shouldReceive('getField2')->andReturn($v2);
-        $entity->shouldReceive('getField3')->andReturn(null);
+        $entity->shouldAllowMockingMethod('getField1')->shouldReceive('getField1')->withNoArgs()->times(3)->andReturn($v1);
+        $entity->shouldAllowMockingMethod('getField2')->shouldReceive('getField2')->withNoArgs()->times(3)->andReturn($v2);
+        $entity->shouldAllowMockingMethod('getField3')->expects('getField3')->withNoArgs()->andReturn(null);
 
         $this->repoMap[$repoName]->shouldReceive('fetchById')
             ->once()
             ->with($params[$entityParam])
             ->andReturn($entity)
             ->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $sla1 = m::mock(SlaEntity::class)->makePartial();
         $sla1->setId(1);
@@ -166,18 +172,18 @@ final class GenerateSlaTargetDateTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['SLA Target Dates successfully saved'], $result->getMessages());
+        $this->assertSame(['SLA Target Dates successfully saved'], $result->getMessages());
 
-        $this->assertEquals(2, $entity->getSlaTargetDates()->count());
+        $this->assertSame(2, $entity->getSlaTargetDates()->count());
 
         $std1 = $entity->getSlaTargetDates()->get($sla1->getId());
-        $this->assertEquals($sla1, $std1->getSla());
-        $this->assertEquals($v1, $std1->getAgreedDate());
-        $this->assertEquals($v1Sla, $std1->getTargetDate());
+        $this->assertSame($sla1, $std1->getSla());
+        $this->assertSame($v1, $std1->getAgreedDate());
+        $this->assertSame($v1Sla, $std1->getTargetDate());
 
         $std2 = $entity->getSlaTargetDates()->get($sla2->getId());
-        $this->assertEquals($sla2, $std2->getSla());
-        $this->assertEquals($v2, $std2->getAgreedDate());
-        $this->assertEquals($v2Sla, $std2->getTargetDate());
+        $this->assertSame($sla2, $std2->getSla());
+        $this->assertSame($v2, $std2->getAgreedDate());
+        $this->assertSame($v2Sla, $std2->getTargetDate());
     }
 }

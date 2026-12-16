@@ -11,6 +11,7 @@ use Dvsa\Olcs\Api\Entity;
 use Dvsa\Olcs\Transfer\Command as TransferCmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * @author Mat Evans <mat.evans@valtech.co.uk>
@@ -25,8 +26,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
     /** @var  CommandHandler\OrganisationPerson\Create */
     protected $sut;
 
-    /** @var  Entity\Organisation\Organisation */
-    private $mockOrg;
+    private Organisation&m\MockInterface $mockOrg;
 
     public function setUp(): void
     {

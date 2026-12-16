@@ -31,7 +31,8 @@ final class CertificatesAnswerSaverTest extends MockeryTestCase
         $baseAnswerSaver = m::mock(BaseAnswerSaver::class);
         $baseAnswerSaver->shouldReceive('save')
             ->with($qaContext, $postData, QuestionEntity::QUESTION_TYPE_BOOLEAN)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $certificatesAnswerSaver = new CertificatesAnswerSaver($baseAnswerSaver);
         $certificatesAnswerSaver->save($qaContext, $postData);

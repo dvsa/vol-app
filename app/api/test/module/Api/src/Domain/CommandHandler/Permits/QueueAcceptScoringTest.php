@@ -41,13 +41,13 @@ final class QueueAcceptScoringTest extends AbstractCommandHandlerTestCase
         $stockId = 47;
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($stockId);
 
-        $this->sut->shouldReceive('handleQuery')
-            ->andReturnUsing(function ($query) use ($stockId) {
+        $this->sut->expects('handleQuery')
+            ->andReturnUsing(function (QueueAcceptScoringAndPostScoringReportPermitted $query) use ($stockId) {
                 $this->assertInstanceOf(QueueAcceptScoringandPostScoringReportPermitted::class, $query);
-                $this->assertEquals($stockId, $query->getId());
+                $this->assertSame($stockId, $query->getId());
 
                 return [
                     'result' => true,
@@ -62,9 +62,10 @@ final class QueueAcceptScoringTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[IrhpPermitStockEntity::STATUS_ACCEPT_PENDING])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->repoMap['IrhpPermitStock']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermitStock']->expects('fetchById')
             ->with($stockId)
             ->andReturn($stock);
 
@@ -72,11 +73,12 @@ final class QueueAcceptScoringTest extends AbstractCommandHandlerTestCase
             ->with($stock)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Queueing accept scoring of ECMT applications'],
             $result->getMessages()
         );
@@ -87,13 +89,13 @@ final class QueueAcceptScoringTest extends AbstractCommandHandlerTestCase
         $stockId = 47;
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($stockId);
 
-        $this->sut->shouldReceive('handleQuery')
-            ->andReturnUsing(function ($query) use ($stockId) {
+        $this->sut->expects('handleQuery')
+            ->andReturnUsing(function (QueueAcceptScoringAndPostScoringReportPermitted $query) use ($stockId) {
                 $this->assertInstanceOf(QueueAcceptScoringAndPostScoringReportPermitted::class, $query);
-                $this->assertEquals($stockId, $query->getId());
+                $this->assertSame($stockId, $query->getId());
 
                 return [
                     'result' => false,

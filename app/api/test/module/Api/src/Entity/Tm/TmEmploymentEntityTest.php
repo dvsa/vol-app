@@ -29,26 +29,26 @@ final class TmEmploymentEntityTest extends EntityTester
         $sut = new Entity();
 
         $mockOrg1 = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->twice()
             ->getMock();
 
         $mockOrg2 = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(2)
             ->twice()
             ->getMock();
 
         $tmApplications = new ArrayCollection();
         $tmApplication = m::mock()
-            ->shouldReceive('getApplication')
+            ->shouldReceive('getApplication')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getLicence')
+                ->shouldReceive('getLicence')->withNoArgs()
                 ->andReturn(
                     m::mock()
-                    ->shouldReceive('getOrganisation')
+                    ->shouldReceive('getOrganisation')->withNoArgs()
                     ->andReturn($mockOrg1)
                     ->once()
                     ->getMock()
@@ -62,10 +62,10 @@ final class TmEmploymentEntityTest extends EntityTester
 
         $tmLicences = new ArrayCollection();
         $tmLicence = m::mock()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getOrganisation')
+                ->shouldReceive('getOrganisation')->withNoArgs()
                 ->andReturn($mockOrg2)
                 ->once()
                 ->getMock()
@@ -80,7 +80,7 @@ final class TmEmploymentEntityTest extends EntityTester
 
         $sut->setTransportManager($tm);
         $organisations = $sut->getRelatedOrganisation();
-        $this->assertEquals(1, $organisations[1]->getId());
-        $this->assertEquals(2, $organisations[2]->getId());
+        $this->assertSame(1, $organisations[1]->getId());
+        $this->assertSame(2, $organisations[2]->getId());
     }
 }

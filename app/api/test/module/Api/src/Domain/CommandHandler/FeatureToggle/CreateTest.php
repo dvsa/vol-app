@@ -56,6 +56,6 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             'messages' => ["Feature toggle '999' created"]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

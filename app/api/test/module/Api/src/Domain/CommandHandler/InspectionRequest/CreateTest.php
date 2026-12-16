@@ -106,14 +106,14 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('fetchWithLicence')
             ->with($applicationId)
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getId')
+                m::mock(ApplicationEntity::class)
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn($applicationId)
                 ->once()
-                ->shouldReceive('getLicence')
+                ->shouldReceive('getLicence')->withNoArgs()
                 ->andReturn(
                     m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($licenceId)
                     ->once()
                     ->getMock()
@@ -159,7 +159,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandCreateFromLicence(): void
@@ -195,7 +195,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->with($licenceId)
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn($licenceId)
                 ->once()
                 ->getMock()
@@ -238,10 +238,10 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
-    protected function mockAuthService(): void
+    private function mockAuthService(): void
     {
         /** @var Team $mockTeam */
         $mockTeam = m::mock(Team::class)->makePartial();
@@ -252,7 +252,12 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $mockUser->setId(1);
         $mockUser->setTeam($mockTeam);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
     }
 }

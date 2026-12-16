@@ -27,13 +27,13 @@ use Laminas\ServiceManager\ServiceLocatorInterface;
 
 final class OperatingCentreHelperTest extends MockeryTestCase
 {
-    protected OperatingCentreHelper $sut;
+    private OperatingCentreHelper $sut;
 
-    protected m\MockInterfac|AddressHelperService $addressService;
+    private m\MockInterfac|AddressHelperService $addressService;
 
-    protected m\MockInterface|DocumentRepository $documentRepo;
+    private m\MockInterface|DocumentRepository $documentRepo;
 
-    protected m\MockInterface|TrafficAreaValidator $trafficAreaValidator;
+    private m\MockInterface|TrafficAreaValidator $trafficAreaValidator;
 
     #[\Override]
     public function setUp(): void
@@ -43,19 +43,19 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         $this->trafficAreaValidator = m::mock(TrafficAreaValidator::class);
 
         $sm = m::mock(ServiceLocatorInterface::class);
-        $sm->allows('get')
+        $sm->expects('get')
             ->with(AddressHelperService::class)
             ->andReturn($this->addressService);
 
-        $sm->allows('get')
+        $sm->expects('get')
             ->with('RepositoryServiceManager')
             ->andReturnSelf()
             ->getMock()
-            ->allows('get')
+            ->expects('get')
             ->with('Document')
             ->andReturn($this->documentRepo)
             ->getMock()
-            ->allows('get')
+            ->expects('get')
             ->with('TrafficAreaValidator')
             ->andReturn($this->trafficAreaValidator);
 
@@ -67,22 +67,17 @@ final class OperatingCentreHelperTest extends MockeryTestCase
     public function testValidateWithErrorsInternal(bool $isPsv, bool $isRestricted, array $commandData, array $expected): void
     {
         $entity = m::mock();
-        $entity->allows('isPsv')->andReturn($isPsv);
+        $entity->shouldReceive('isPsv')->withNoArgs()->twice()->andReturn($isPsv);
         $entity->allows('isRestricted')->andReturn($isRestricted);
-        $entity->allows('isGoods')->andReturn(!$isPsv);
+        $entity->expects('isGoods')->withNoArgs()->andReturn(!$isPsv);
 
         $command = CreateOperatingCentre::create($commandData);
 
         $docCollection = new ArrayCollection();
 
-        $this->documentRepo->shouldReceive('fetchUnlinkedOcDocumentsForEntity')->with($entity)
-            ->andReturn($docCollection);
-
         if (!empty($expected)) {
             $this->expectException(ValidationException::class);
             $this->expectExceptionMessage(var_export($expected, true));
-        } else {
-            $this->expectNotToPerformAssertions();
         }
 
         $this->sut->validate($entity, $command, false);
@@ -92,9 +87,9 @@ final class OperatingCentreHelperTest extends MockeryTestCase
     public function testValidateWithErrorsExternal(mixed $isPsv, mixed $isRestricted, mixed $commandData, mixed $expected): void
     {
         $entity = m::mock();
-        $entity->shouldReceive('isPsv')->andReturn($isPsv);
-        $entity->shouldReceive('isRestricted')->andReturn($isRestricted);
-        $entity->shouldReceive('isGoods')->andReturn(!$isPsv);
+        $entity->shouldReceive('isPsv')->withNoArgs()->twice()->andReturn($isPsv);
+        $entity->shouldReceive('isRestricted')->withNoArgs()->andReturn($isRestricted);
+        $entity->expects('isGoods')->withNoArgs()->andReturn(!$isPsv);
 
         $command = CreateOperatingCentre::create($commandData);
 
@@ -115,7 +110,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
                 $this->fail('Validation Exception was thrown');
             }
 
-            $this->assertEquals($expected, $ex->getMessages());
+            $this->assertSame($expected, $ex->getMessages());
         }
     }
 
@@ -123,9 +118,9 @@ final class OperatingCentreHelperTest extends MockeryTestCase
     public function testValidateUpdateWithErrors(mixed $isPsv, mixed $isRestricted, mixed $commandData, mixed $expected): void
     {
         $entity = m::mock();
-        $entity->shouldReceive('isPsv')->andReturn($isPsv);
-        $entity->shouldReceive('isRestricted')->andReturn($isRestricted);
-        $entity->shouldReceive('isGoods')->andReturn(!$isPsv);
+        $entity->shouldReceive('isPsv')->withNoArgs()->twice()->andReturn($isPsv);
+        $entity->shouldReceive('isRestricted')->withNoArgs()->andReturn($isRestricted);
+        $entity->expects('isGoods')->withNoArgs()->andReturn(!$isPsv);
 
         $command = CreateOperatingCentre::create($commandData);
 
@@ -133,13 +128,9 @@ final class OperatingCentreHelperTest extends MockeryTestCase
 
         $docCollection = new ArrayCollection();
 
-        $xoc->shouldReceive('getOperatingCentre->getAdDocuments')->andReturn($docCollection);
-
         if (!empty($expected)) {
             $this->expectException(ValidationException::class);
             $this->expectExceptionMessage(var_export($expected, true));
-        } else {
-            $this->expectNotToPerformAssertions();
         }
 
         $this->sut->validate($entity, $command, false, $xoc);
@@ -159,7 +150,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
 
         $this->sut->validateTrafficArea($entity, $command);
 
-        $this->assertEquals([], $this->sut->getMessages());
+        $this->assertSame([], $this->sut->getMessages());
     }
 
     public function testValidateTrafficAreaWithPostcodeGbWithoutTa(): void
@@ -174,7 +165,6 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         $entity = m::mock(Application::class)->makePartial();
         $entity->setIsVariation(true);
         $entity->setNiFlag('N');
-        $entity->shouldReceive('getTrafficArea')->andReturn(null);
 
         $command = CreateOperatingCentre::create($commandData);
 
@@ -184,7 +174,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
 
         $this->sut->validateTrafficArea($entity, $command);
 
-        $this->assertEquals([], $this->sut->getMessages());
+        $this->assertSame([], $this->sut->getMessages());
     }
 
     public function testValidateTrafficAreaValidaetSameTrafficAreas(): void
@@ -197,11 +187,11 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         ];
 
         $trafficArea = m::mock(TrafficArea::class);
-        $trafficArea->shouldReceive('getId')->andReturn('TA');
+        $trafficArea->shouldReceive('getId')->withNoArgs()->twice()->andReturn('TA');
 
         /** @var Application $entity */
         $entity = m::mock(Application::class)->makePartial();
-        $entity->shouldReceive('getTrafficArea')->andReturn($trafficArea);
+        $entity->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
 
         $command = CreateOperatingCentre::create($commandData);
 
@@ -209,12 +199,12 @@ final class OperatingCentreHelperTest extends MockeryTestCase
             ->with('AA11AAA')
             ->andReturn($trafficArea);
 
-        $this->trafficAreaValidator->shouldReceive('validateForSameTrafficAreas')
+        $this->trafficAreaValidator->expects('validateForSameTrafficAreas')
             ->with($entity, 'TA')->andReturn(['CODE' => 'MESSAGE']);
 
         $this->sut->validateTrafficArea($entity, $command);
 
-        $this->assertEquals(['postcode' => [['CODE' => 'MESSAGE']]], $this->sut->getMessages());
+        $this->assertSame(['postcode' => [['CODE' => 'MESSAGE']]], $this->sut->getMessages());
     }
 
     public function testValidateTrafficAreaWithPostcodeGbWithTaWithoutMatchingPostcode(): void
@@ -238,7 +228,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
 
         $this->sut->validateTrafficArea($entity, $command);
 
-        $this->assertEquals([], $this->sut->getMessages());
+        $this->assertSame([], $this->sut->getMessages());
     }
 
     public function testValidateTrafficAreaWithPostcodeGbWithTaWithMatchingPostcodeWithWrongTa(): void
@@ -264,7 +254,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         $entity = m::mock(Application::class)->makePartial();
         $entity->setIsVariation(true);
         $entity->setNiFlag('N');
-        $entity->shouldReceive('getTrafficArea')->andReturn($ta);
+        $entity->shouldReceive('getTrafficArea')->withNoArgs()->twice()->andReturn($ta);
 
         $command = CreateOperatingCentre::create($commandData);
 
@@ -277,7 +267,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
                 ]
             ]
         ];
-        $this->assertEquals($messages, $this->sut->getMessages());
+        $this->assertSame($messages, $this->sut->getMessages());
     }
 
     public function testValidateTrafficAreaWithPostcodeGbWithTaWithMatchingPostcodeWithMatchingTa(): void
@@ -298,13 +288,13 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         $entity = m::mock(Application::class)->makePartial();
         $entity->setIsVariation(true);
         $entity->setNiFlag('N');
-        $entity->shouldReceive('getTrafficArea')->andReturn($ta);
+        $entity->shouldReceive('getTrafficArea')->withNoArgs()->twice()->andReturn($ta);
 
         $command = CreateOperatingCentre::create($commandData);
 
         $this->sut->validateTrafficArea($entity, $command);
 
-        $this->assertEquals([], $this->sut->getMessages());
+        $this->assertSame([], $this->sut->getMessages());
     }
 
     public function testValidateTrafficAreaWithPostcodeNiWithoutMatchingPostcode(): void
@@ -328,7 +318,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
 
         $this->sut->validateTrafficArea($entity, $command);
 
-        $this->assertEquals([], $this->sut->getMessages());
+        $this->assertSame([], $this->sut->getMessages());
     }
 
     public function testValidateTrafficAreaWithPostcodeNiWithMatchingPostcodeWithNiTa(): void
@@ -355,7 +345,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
 
         $this->sut->validateTrafficArea($entity, $command);
 
-        $this->assertEquals([], $this->sut->getMessages());
+        $this->assertSame([], $this->sut->getMessages());
     }
 
     public function testValidateTrafficAreaWithPostcodeNiWithMatchingPostcodeWithoutNiTa(): void
@@ -390,7 +380,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($messages, $this->sut->getMessages());
+        $this->assertSame($messages, $this->sut->getMessages());
     }
 
     public function testValidateTrafficAreaWithPostcodeNiAndNewAppGb(): void
@@ -425,7 +415,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($messages, $this->sut->getMessages());
+        $this->assertSame($messages, $this->sut->getMessages());
     }
 
     public function testSaveDocuments(): void
@@ -442,11 +432,11 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         ];
 
         $documentRepo = m::mock(DocumentRepository::class);
-        $documentRepo->shouldReceive('fetchUnlinkedOcDocumentsForEntity')
+        $documentRepo->expects('fetchUnlinkedOcDocumentsForEntity')
             ->with($entity)
             ->andReturn($documents)
             ->shouldReceive('save')
-            ->with($document);
+            ->with($document)->once()->andReturnNull();
 
         $this->sut->saveDocuments($entity, $operatingCentre, $documentRepo);
 
@@ -466,7 +456,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         $result->addId('address', 123);
 
         $commandHandler = m::mock(CommandHandlerManager::class);
-        $commandHandler->shouldReceive('handleCommand')
+        $commandHandler->expects('handleCommand')
             ->with(m::type(SaveAddress::class), false)
             ->andReturn($result);
 
@@ -475,11 +465,11 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         $address = m::mock(Address::class);
 
         $ocRepo = m::mock(\Dvsa\Olcs\Api\Domain\Repository\OperatingCentre::class);
-        $ocRepo->shouldReceive('getReference')
+        $ocRepo->expects('getReference')
             ->with(Address::class, 123)
             ->andReturn($address)
             ->shouldReceive('save')
-            ->with(m::type(OperatingCentre::class));
+            ->with(m::type(OperatingCentre::class))->once()->andReturnNull();
 
         $oc = $this->sut->createOperatingCentre($command, $commandHandler, $result, $ocRepo);
 
@@ -491,7 +481,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         ];
 
         $this->assertSame($address, $oc->getAddress());
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testUpdateOperatingCentreLinkPsv(): void
@@ -506,19 +496,19 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
         $licence->initCollections();
-        $licence->shouldReceive('isPsv')->andReturn(true);
+        $licence->expects('isPsv')->withNoArgs()->andReturn(true);
 
         /** @var LicenceOperatingCentre $loc */
         $loc = m::mock(LicenceOperatingCentre::class)->makePartial();
 
         $repo = m::mock();
-        $repo->shouldReceive('save')->once()->with($loc);
+        $repo->shouldReceive('save')->once()->with($loc)->andReturnNull();
 
         $this->sut->updateOperatingCentreLink($loc, $licence, $command, $repo);
 
-        $this->assertEquals(10, $loc->getNoOfVehiclesRequired());
+        $this->assertSame(10, $loc->getNoOfVehiclesRequired());
         $this->assertNull($loc->getNoOfTrailersRequired());
-        $this->assertEquals('Y', $loc->getPermission());
+        $this->assertSame('Y', $loc->getPermission());
     }
 
     public function testUpdateOperatingCentreLink(): void
@@ -536,22 +526,22 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
         $licence->initCollections();
-        $licence->shouldReceive('isPsv')->andReturn(false);
+        $licence->expects('isPsv')->withNoArgs()->andReturn(false);
 
         /** @var LicenceOperatingCentre $loc */
         $loc = m::mock(LicenceOperatingCentre::class)->makePartial();
 
         $repo = m::mock();
-        $repo->shouldReceive('save')->once()->with($loc);
+        $repo->shouldReceive('save')->once()->with($loc)->andReturnNull();
 
         $this->sut->updateOperatingCentreLink($loc, $licence, $command, $repo);
 
-        $this->assertEquals(10, $loc->getNoOfVehiclesRequired());
-        $this->assertEquals(11, $loc->getNoOfTrailersRequired());
-        $this->assertEquals('Y', $loc->getPermission());
+        $this->assertSame(10, $loc->getNoOfVehiclesRequired());
+        $this->assertSame(11, $loc->getNoOfTrailersRequired());
+        $this->assertSame('Y', $loc->getPermission());
 
-        $this->assertEquals(ApplicationOperatingCentre::AD_UPLOAD_NOW, $loc->getAdPlaced());
-        $this->assertEquals('Foo', $loc->getAdPlacedIn());
+        $this->assertSame(ApplicationOperatingCentre::AD_UPLOAD_NOW, $loc->getAdPlaced());
+        $this->assertSame('Foo', $loc->getAdPlacedIn());
         $this->assertSame('2015-01-01', $loc->getAdPlacedDate()->format('Y-m-d'));
     }
 
@@ -779,9 +769,9 @@ final class OperatingCentreHelperTest extends MockeryTestCase
             'permission' => ''
         ];
         $entity = m::mock()
-            ->shouldReceive('isPsv')
+            ->shouldReceive('isPsv')->withNoArgs()->twice()
             ->andReturn(false)
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->withNoArgs()->once()
             ->andReturn(false)
             ->getMock();
 
@@ -840,7 +830,7 @@ final class OperatingCentreHelperTest extends MockeryTestCase
         $entity = m::mock(Application::class)->makePartial();
         $entity->setIsVariation(true);
         $entity->setNiFlag('N');
-        $entity->shouldReceive('getTrafficArea')->andReturn($ta);
+        $entity->shouldReceive('getTrafficArea')->withNoArgs()->twice()->andReturn($ta);
 
         $command = CreateOperatingCentre::create($commandData);
 
@@ -848,6 +838,6 @@ final class OperatingCentreHelperTest extends MockeryTestCase
 
         $messages = [];
 
-        $this->assertEquals($messages, $this->sut->getMessages());
+        $this->assertSame($messages, $this->sut->getMessages());
     }
 }

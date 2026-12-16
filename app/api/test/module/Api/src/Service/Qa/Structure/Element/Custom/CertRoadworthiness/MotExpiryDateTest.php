@@ -25,7 +25,7 @@ final class MotExpiryDateTest extends MockeryTestCase
         ];
 
         $dateWithThreshold = m::mock(DateWithThreshold::class);
-        $dateWithThreshold->shouldReceive('getRepresentation')
+        $dateWithThreshold->expects('getRepresentation')->withNoArgs()
             ->andReturn($dateWithThresholdRepresentation);
 
         $motExpiryDate = new MotExpiryDate($enableFileUploads, $dateWithThreshold);
@@ -35,7 +35,7 @@ final class MotExpiryDateTest extends MockeryTestCase
             'dateWithThreshold' => $dateWithThresholdRepresentation,
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $motExpiryDate->getRepresentation()
         );

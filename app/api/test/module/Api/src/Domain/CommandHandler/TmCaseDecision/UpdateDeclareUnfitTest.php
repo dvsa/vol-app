@@ -71,18 +71,18 @@ final class UpdateDeclareUnfitTest extends AbstractCommandHandlerTestCase
         $decision->setId(TmCaseDecisionEntity::DECISION_DECLARE_UNFIT);
 
         $task = m::mock(Task::class);
-        $task->shouldReceive('getActionDate')
+        $task->expects('getActionDate')->withNoArgs()
             ->andReturn('01-05-2005')
             ->shouldReceive('setActionDate')
-            ->with($data['unfitnessStartDate'])
-            ->shouldReceive('getId')
+            ->with($data['unfitnessStartDate'])->once()->andReturnNull()
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($taskId);
 
         $transportManager = m::mock(TransportManager::class)->makePartial();
         $transportManager->setId($transportManagerId);
 
         $case = m::mock(Cases::class);
-        $case->shouldReceive('getTransportManager')
+        $case->shouldReceive('getTransportManager')->withNoArgs()
             ->once()
             ->andReturn($transportManager);
 
@@ -93,7 +93,7 @@ final class UpdateDeclareUnfitTest extends AbstractCommandHandlerTestCase
         $tmCaseDecision->shouldReceive('update')
             ->once()
             ->andReturnSelf();
-        $tmCaseDecision->shouldReceive('getCase')
+        $tmCaseDecision->shouldReceive('getCase')->withNoArgs()
             ->once()
             ->andReturn($case);
 
@@ -107,11 +107,12 @@ final class UpdateDeclareUnfitTest extends AbstractCommandHandlerTestCase
             ->with($case, $transportManager, SubCategory::TM_SUB_CATEGORY_DECLARED_UNFIT)
             ->andReturn($task)
             ->shouldReceive('save')
-            ->with($task);
+            ->with($task)->once()->andReturnNull();
 
         $this->repoMap['TmCaseDecision']->shouldReceive('save')
             ->once()
-            ->with(m::type(TmCaseDecisionEntity::class));
+            ->with(m::type(TmCaseDecisionEntity::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -126,7 +127,7 @@ final class UpdateDeclareUnfitTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandThrowsIncorrectActionException(): void
@@ -156,7 +157,7 @@ final class UpdateDeclareUnfitTest extends AbstractCommandHandlerTestCase
         $transportManager->setId($transportManagerId);
 
         $case = m::mock(Cases::class);
-        $case->shouldReceive('getTransportManager')
+        $case->shouldReceive('getTransportManager')->withNoArgs()
             ->once()
             ->andReturn($transportManager);
 
@@ -164,7 +165,7 @@ final class UpdateDeclareUnfitTest extends AbstractCommandHandlerTestCase
         $tmCaseDecision = m::mock(TmCaseDecisionEntity::class)->makePartial();
         $tmCaseDecision->setId(111);
         $tmCaseDecision->setDecision($decision);
-        $tmCaseDecision->shouldReceive('getCase')
+        $tmCaseDecision->shouldReceive('getCase')->withNoArgs()
             ->once()
             ->andReturn($case);
 

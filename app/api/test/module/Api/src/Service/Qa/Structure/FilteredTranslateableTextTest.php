@@ -16,11 +16,11 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class FilteredTranslateableTextTest extends MockeryTestCase
 {
-    private $filter;
+    private string $filter;
 
-    private $translateableText;
+    private TranslateableText&m\MockInterface $translateableText;
 
-    private $filteredTranslateableText;
+    private FilteredTranslateableText $filteredTranslateableText;
 
     #[\Override]
     public function setUp(): void
@@ -47,10 +47,10 @@ final class FilteredTranslateableTextTest extends MockeryTestCase
             'translateableText' => $translateableTextRepresentation
         ];
 
-        $this->translateableText->shouldReceive('getRepresentation')
+        $this->translateableText->expects('getRepresentation')->withNoArgs()
             ->andReturn($translateableTextRepresentation);
 
-        $this->assertEquals(
+        $this->assertSame(
             $filteredTranslateableTextRepresentation,
             $this->filteredTranslateableText->getRepresentation()
         );
@@ -58,7 +58,7 @@ final class FilteredTranslateableTextTest extends MockeryTestCase
 
     public function testGetTranslateableText(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             $this->translateableText,
             $this->filteredTranslateableText->getTranslateableText()
         );

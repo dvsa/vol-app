@@ -36,10 +36,10 @@ final class LicenceRegisteredAddressTest extends QueryHandlerTestCase
 
         /** @var LicenceEntity $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
-        $licence->shouldReceive('serialize')
+        $licence->expects('serialize')->with(['correspondenceCd' => ['address'], 0 => 'organisation'])
             ->andReturn(['foo' => 'bar']);
 
-        $this->repoMap['Licence']->shouldReceive('fetchForUserRegistration')
+        $this->repoMap['Licence']->expects('fetchForUserRegistration')
             ->with($licNo)
             ->andReturn($licence);
 
@@ -49,6 +49,6 @@ final class LicenceRegisteredAddressTest extends QueryHandlerTestCase
             'foo' => 'bar',
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

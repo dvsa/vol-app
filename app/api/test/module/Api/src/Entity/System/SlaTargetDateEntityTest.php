@@ -43,8 +43,8 @@ final class SlaTargetDateEntityTest extends EntityTester
         }
 
         $this->assertSame($entity, $actual);
-        $this->assertEquals($agreedDate, $sut->getAgreedDate());
-        $this->assertEquals($underDelegation, $sut->getUnderDelegation());
+        $this->assertSame($agreedDate, $sut->getAgreedDate());
+        $this->assertSame($underDelegation, $sut->getUnderDelegation());
     }
 
     public static function dpTestConstruct(): \Iterator

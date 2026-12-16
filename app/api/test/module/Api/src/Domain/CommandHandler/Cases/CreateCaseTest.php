@@ -69,7 +69,8 @@ final class CreateCaseTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Cases']->shouldReceive('save')
             ->with(m::type(CasesEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

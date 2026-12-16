@@ -42,7 +42,7 @@ final class AnswersSummaryTest extends QueryHandlerTestCase
         $previousLocale = 'sq_AL';
 
         $irhpApplicationEntity = m::mock(IrhpApplicationEntity::class);
-        $irhpApplicationEntity->shouldReceive('isBilateral')
+        $irhpApplicationEntity->expects('isBilateral')
             ->withNoArgs()
             ->andReturnFalse();
 
@@ -52,7 +52,7 @@ final class AnswersSummaryTest extends QueryHandlerTestCase
         ];
 
         $answersSummary = m::mock(AnswersSummaryObj::class);
-        $answersSummary->shouldReceive('getRepresentation')
+        $answersSummary->expects('getRepresentation')
             ->withNoArgs()
             ->andReturn($answersSummaryRepresentation);
 
@@ -71,7 +71,7 @@ final class AnswersSummaryTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrhpApplication']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($irhpApplicationEntity);
 
@@ -89,15 +89,17 @@ final class AnswersSummaryTest extends QueryHandlerTestCase
             ->with($expectedLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->mockedSmServices['translator']->shouldReceive('setLocale')
             ->with($previousLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             $answersSummaryRepresentation,
             $this->sut->handleQuery($query)
         );
@@ -116,12 +118,12 @@ final class AnswersSummaryTest extends QueryHandlerTestCase
         $irhpPermitApplicationId = 100;
 
         $irhpApplicationEntity = m::mock(IrhpApplicationEntity::class);
-        $irhpApplicationEntity->shouldReceive('isBilateral')
+        $irhpApplicationEntity->expects('isBilateral')
             ->withNoArgs()
             ->andReturnTrue();
 
         $irhpPermitApplicationEntity = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitApplicationEntity->shouldReceive('getIrhpApplication')
+        $irhpPermitApplicationEntity->expects('getIrhpApplication')
             ->withNoArgs()
             ->andReturn($irhpApplicationEntity);
 
@@ -131,7 +133,7 @@ final class AnswersSummaryTest extends QueryHandlerTestCase
         ];
 
         $answersSummary = m::mock(AnswersSummaryObj::class);
-        $answersSummary->shouldReceive('getRepresentation')
+        $answersSummary->expects('getRepresentation')
             ->withNoArgs()
             ->andReturn($answersSummaryRepresentation);
 
@@ -151,11 +153,11 @@ final class AnswersSummaryTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrhpApplication']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($irhpApplicationEntity);
 
-        $this->repoMap['IrhpPermitApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermitApplication']->expects('fetchById')
             ->with($irhpPermitApplicationId)
             ->andReturn($irhpPermitApplicationEntity);
 
@@ -170,15 +172,17 @@ final class AnswersSummaryTest extends QueryHandlerTestCase
             ->with($expectedLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->mockedSmServices['translator']->shouldReceive('setLocale')
             ->with($previousLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             $answersSummaryRepresentation,
             $this->sut->handleQuery($query)
         );
@@ -192,12 +196,12 @@ final class AnswersSummaryTest extends QueryHandlerTestCase
         $irhpPermitApplicationId = 100;
 
         $irhpApplicationEntity = m::mock(IrhpApplicationEntity::class);
-        $irhpApplicationEntity->shouldReceive('isBilateral')
+        $irhpApplicationEntity->expects('isBilateral')
             ->withNoArgs()
             ->andReturnTrue();
 
         $irhpPermitApplicationEntity = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitApplicationEntity->shouldReceive('getIrhpApplication')
+        $irhpPermitApplicationEntity->expects('getIrhpApplication')
             ->withNoArgs()
             ->andReturnNull();
 
@@ -215,11 +219,11 @@ final class AnswersSummaryTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrhpApplication']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($irhpApplicationEntity);
 
-        $this->repoMap['IrhpPermitApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermitApplication']->expects('fetchById')
             ->with($irhpPermitApplicationId)
             ->andReturn($irhpPermitApplicationEntity);
 

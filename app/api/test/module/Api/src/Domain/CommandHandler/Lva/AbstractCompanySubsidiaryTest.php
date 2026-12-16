@@ -15,6 +15,7 @@ use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\CommandHandler\Lva\AbstractCompanySubsidiary::class)]
 final class AbstractCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
@@ -27,8 +28,7 @@ final class AbstractCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
 
     /** @var  AbstractCompanySubsidiaryStub */
     protected $sut;
-    /** @var  m\MockInterface */
-    private $mockLicenceEntity;
+    private Licence&m\MockInterface $mockLicenceEntity;
 
     public function setUp(): void
     {
@@ -94,8 +94,8 @@ final class AbstractCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
             ->andReturnUsing(
                 function (Entity\Organisation\CompanySubsidiary $entity) {
                     $this->assertSame($this->mockLicenceEntity, $entity->getLicence());
-                    $this->assertEquals('unit_OrgName', $entity->getName());
-                    $this->assertEquals('unit_123456798', $entity->getCompanyNo());
+                    $this->assertSame('unit_OrgName', $entity->getName());
+                    $this->assertSame('unit_123456798', $entity->getCompanyNo());
 
                     $entity->setId(self::ID);
                 }
@@ -105,7 +105,7 @@ final class AbstractCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
         $actual = $this->sut->create($command, self::LICENCE_ID);
 
         $this->assertInstanceOf(DomainCmd\Result::class, $actual);
-        $this->assertEquals([
+        $this->assertSame([
             'id' => [
                 'companySubsidiary' => self::ID,
             ],
@@ -137,7 +137,7 @@ final class AbstractCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
             ->with($command, Query::HYDRATE_OBJECT, self::VERSION)
             ->andReturn($mockSubsidiaryEntity)
             //
-            ->shouldReceive('save')->once()->with($mockSubsidiaryEntity);
+            ->shouldReceive('save')->once()->with($mockSubsidiaryEntity)->andReturnNull();
 
         //  call
         $actual = $this->sut->update($command);
@@ -171,13 +171,13 @@ final class AbstractCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
             ->with($expectIds)
             ->andReturn([$mockCsEntity, $mockCsEntity2])
             //
-            ->shouldReceive('delete')->twice()->with(m::anyOf($mockCsEntity, $mockCsEntity2));
+            ->shouldReceive('delete')->twice()->with(m::anyOf($mockCsEntity, $mockCsEntity2))->andReturnNull();
 
         //  call
         $actual = $this->sut->delete($command);
 
         $this->assertInstanceOf(DomainCmd\Result::class, $actual);
-        $this->assertEquals([
+        $this->assertSame([
             'id' => [],
             'messages' => [
                 '2 Company Subsidiaries removed',
@@ -205,7 +205,7 @@ final class AbstractCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
         $actual = $this->sut->createTask(self::LICENCE_ID, $expectDesc);
 
         $this->assertInstanceOf(DomainCmd\Result::class, $actual);
-        $this->assertEquals([
+        $this->assertSame([
             'id' => [
                 'task' => self::TASK_ID,
             ],
@@ -236,7 +236,7 @@ final class AbstractCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
         $actual = $this->sut->updateApplicationCompetition(self::APP_ID, $expectHasChanged);
 
         $this->assertInstanceOf(DomainCmd\Result::class, $actual);
-        $this->assertEquals([
+        $this->assertSame([
             'id' => [],
             'messages' => [
                 'Section updated',

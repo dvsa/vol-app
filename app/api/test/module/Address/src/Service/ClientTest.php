@@ -26,6 +26,6 @@ final class ClientTest extends MockeryTestCase
         $sut = new Client('/foo/bar/');
         $sut->setUri('/cake/');
 
-        $this->assertEquals('/foo/bar/cake/', $sut->getUri()->getPath());
+        $this->assertSame('/foo/bar/cake/', $sut->getUri()->getPath());
     }
 }

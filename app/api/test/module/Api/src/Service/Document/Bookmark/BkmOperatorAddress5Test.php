@@ -18,6 +18,6 @@ final class BkmOperatorAddress5Test extends \PHPUnit\Framework\TestCase
     public function testRender(): void
     {
         $bookmark = new Sut();
-        $this->assertEquals('', $bookmark->render());
+        $this->assertSame('', $bookmark->render());
     }
 }

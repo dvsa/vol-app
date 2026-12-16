@@ -50,10 +50,12 @@ final class UpdatePreviousConvictionsTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setPrevConviction')
             ->with('N')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setConvictionsConfirmation')
             ->with('Y')
             ->once()
-            ->shouldReceive('getId')
+            ->andReturnNull()
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(627)
             ->once()
             ->getMock();
@@ -71,6 +73,7 @@ final class UpdatePreviousConvictionsTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);
@@ -81,6 +84,6 @@ final class UpdatePreviousConvictionsTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

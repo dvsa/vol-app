@@ -12,10 +12,10 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\TransactionedInterface;
 use Dvsa\Olcs\Api\Domain\Exception\BadRequestException;
 use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 use Dvsa\Olcs\Api\Entity\User\Permission;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Exception\DeleteUserException;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\Olcs\Transfer\Result\Auth\DeleteUserResult;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 
 final class DeleteUserSelfserve extends AbstractCommandHandler implements
     TransactionedInterface,
@@ -31,7 +31,7 @@ final class DeleteUserSelfserve extends AbstractCommandHandler implements
 
     protected $extraRepos = ['OrganisationUser'];
 
-    public function __construct(private ValidatableAdapterInterface $adapter)
+    public function __construct(private IdentityProviderAdapterInterface $adapter)
     {
     }
 

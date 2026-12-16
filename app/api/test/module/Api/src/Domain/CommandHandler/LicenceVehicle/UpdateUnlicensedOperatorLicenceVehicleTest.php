@@ -52,37 +52,40 @@ final class UpdateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
         $licenceVehicle = m::mock(LicenceVehicleEntity::class);
 
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($licenceVehicle);
 
         $licenceVehicle
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn($id);
 
-        $licenceVehicle
-            ->shouldReceive('getVehicle->setVrm')
+        $vehicle = m::mock(VehicleEntity::class);
+        $licenceVehicle->shouldReceive('getVehicle')->withNoArgs()->twice()->andReturn($vehicle);
+        $vehicle->shouldReceive('setVrm')
             ->with('ABC1234')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $licenceVehicle
-            ->shouldReceive('getVehicle->setPlatedWeight')
+        $vehicle->shouldReceive('setPlatedWeight')
             ->with(895)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['LicenceVehicle']
             ->shouldReceive('save')
             ->with($licenceVehicle)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['licenceVehicle' => $id],
             $result->getIds()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             ['LicenceVehicle updated'],
             $result->getMessages()
         );
@@ -104,37 +107,40 @@ final class UpdateUnlicensedOperatorLicenceVehicleTest extends AbstractCommandHa
         $licenceVehicle = m::mock(LicenceVehicleEntity::class);
 
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($licenceVehicle);
 
         $licenceVehicle
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn($id);
 
-        $licenceVehicle
-            ->shouldReceive('getVehicle->setVrm')
+        $vehicle = m::mock(VehicleEntity::class);
+        $licenceVehicle->shouldReceive('getVehicle')->withNoArgs()->twice()->andReturn($vehicle);
+        $vehicle->shouldReceive('setVrm')
             ->with('ABC1234')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $licenceVehicle
-            ->shouldReceive('getVehicle->setPlatedWeight')
+        $vehicle->shouldReceive('setPlatedWeight')
             ->with(null)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['LicenceVehicle']
             ->shouldReceive('save')
             ->with($licenceVehicle)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['licenceVehicle' => $id],
             $result->getIds()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             ['LicenceVehicle updated'],
             $result->getMessages()
         );

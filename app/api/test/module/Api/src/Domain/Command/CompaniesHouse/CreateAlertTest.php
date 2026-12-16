@@ -31,9 +31,9 @@ final class CreateAlertTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals('01234567', $command->getCompanyNumber());
-        $this->assertEquals(['foo', 'bar'], $command->getReasons());
-        $this->assertEquals(
+        $this->assertSame('01234567', $command->getCompanyNumber());
+        $this->assertSame(['foo', 'bar'], $command->getReasons());
+        $this->assertSame(
             [
                 'companyNumber' => '01234567',
                 'reasons' => [

@@ -24,14 +24,11 @@ final class ApplicationGoodsVehiclesTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    /**
-     * @var ApplicationGoodsVehicles
-     */
-    protected $sut;
+    private ApplicationGoodsVehicles $sut;
 
-    protected $fh;
+    private FormHelperService&m\MockInterface $fh;
 
-    protected $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
     #[\Override]
     public function setUp(): void
@@ -60,9 +57,11 @@ final class ApplicationGoodsVehiclesTest extends MockeryTestCase
             ->shouldReceive('populateFormTable')
             ->with($mockFieldset, $mockTable)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('remove')
             ->with($mockForm, 'shareInfo')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->mockAlterButtons($mockForm, $this->fh);
@@ -72,9 +71,10 @@ final class ApplicationGoodsVehiclesTest extends MockeryTestCase
             ->once()
             ->andReturn(
                 m::mock(\Common\Form\Form::class)
-                ->shouldReceive('alterForm')
+                ->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
                 ->with($mockForm)
                 ->once()
+                ->andReturnNull()
                 ->getMock()
             )
             ->getMock();

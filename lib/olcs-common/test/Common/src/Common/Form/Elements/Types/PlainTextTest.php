@@ -36,9 +36,9 @@ final class PlainTextTest extends MockeryTestCase
 
         /** @var PhpRenderer|Mockery\MockInterface $mockRenderer */
         $mockRenderer = Mockery::mock(PhpRenderer::class);
-        $mockRenderer->shouldReceive('plugin')->with('form_plain_text')->andReturn($formPlainText);
-        $mockRenderer->shouldReceive('translate')->andReturnUsing(
-            static fn($arg) => $arg
+        $mockRenderer->expects('plugin')->with('form_plain_text')->andReturn($formPlainText);
+        $mockRenderer->shouldAllowMockingMethod('translate')->expects('translate')->andReturnUsing(
+            static fn(string $arg) => $arg
         );
         $formPlainText->setView($mockRenderer);
 

@@ -25,6 +25,7 @@ use Psr\Container\ContainerInterface;
 use Mockery as m;
 use Dvsa\Olcs\Transfer\Command\Application\Grant as Cmd;
 use PHPUnit\Framework\MockObject\MockObject;
+use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea;
 
 /**
  * Grant Test
@@ -80,11 +81,11 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $application = m::mock(ApplicationEntity::class)->makePartial();
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->mockedSmServices['ApplicationGrantValidationService']->shouldReceive('validate')->with($application)
+        $this->mockedSmServices['ApplicationGrantValidationService']->expects('validate')->with($application)
             ->andReturn(['MESSAGE1', 'MESSAGE2']);
 
         try {
@@ -110,23 +111,29 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
-        $application->shouldReceive('isGoods')
+        $application->shouldReceive('isGoods')->withNoArgs()->twice()
             ->andReturn(true);
-        $application->shouldReceive('getTrafficArea->getId')
+        $trafficArea = m::mock(TrafficArea::class);
+        $application->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
+        $trafficArea->expects('getId')->withNoArgs()
             ->andReturn('TA');
         $application->shouldReceive('setRequestInspection')
             ->with(false)
-            ->once();
-        $application->expects('getLicence->getId')->andReturn(222);
+            ->once()
+            ->andReturnNull();
+        $licence = m::mock(Licence::class);
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(222);
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->once()
             ->shouldReceive('save')
-            ->times(2);
+            ->times(2)
+            ->andReturnNull();
 
-        $this->mockedSmServices['ApplicationGrantValidationService']->shouldReceive('validate')->with($application)
+        $this->mockedSmServices['ApplicationGrantValidationService']->expects('validate')->with($application)
             ->andReturn([]);
 
         $result1 = new Result();
@@ -155,7 +162,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandPsv(): void
@@ -172,17 +179,21 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
-        $application->shouldReceive('isGoods')
+        $application->shouldReceive('isGoods')->withNoArgs()->twice()
             ->andReturn(false);
-        $application->shouldReceive('getTrafficArea->getId')
+        $trafficArea = m::mock(TrafficArea::class);
+        $application->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
+        $trafficArea->expects('getId')->withNoArgs()
             ->andReturn('TA');
-        $application->expects('getLicence->getId')->andReturn(222);
+        $licence = m::mock(Licence::class);
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(222);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->mockedSmServices['ApplicationGrantValidationService']->shouldReceive('validate')->with($application)
+        $this->mockedSmServices['ApplicationGrantValidationService']->expects('validate')->with($application)
             ->andReturn([]);
 
         $result1 = new Result();
@@ -202,7 +213,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
 
         $this->expectedLicenceCacheClearSideEffect(222);
 
-        $this->repoMap['Application']->shouldReceive('save')->times(1);
+        $this->repoMap['Application']->shouldReceive('save')->times(1)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -213,7 +224,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandPsvWithInspectionRequest(): void
@@ -230,17 +241,21 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
-        $application->shouldReceive('isGoods')
+        $application->shouldReceive('isGoods')->withNoArgs()->twice()
             ->andReturn(false);
-        $application->shouldReceive('getTrafficArea->getId')
+        $trafficArea = m::mock(TrafficArea::class);
+        $application->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
+        $trafficArea->expects('getId')->withNoArgs()
             ->andReturn('TA');
-        $application->expects('getLicence->getId')->andReturn(222);
+        $licence = m::mock(Licence::class);
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(222);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->mockedSmServices['ApplicationGrantValidationService']->shouldReceive('validate')->with($application)
+        $this->mockedSmServices['ApplicationGrantValidationService']->expects('validate')->with($application)
             ->andReturn([]);
 
         $result1 = new Result();
@@ -269,7 +284,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
 
         $this->expectedLicenceCacheClearSideEffect(222);
 
-        $this->repoMap['Application']->shouldReceive('save')->times(1);
+        $this->repoMap['Application']->shouldReceive('save')->times(1)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -281,7 +296,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandGoodsWithInspectionRequest(): void
@@ -299,30 +314,38 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
 
-        $application->shouldReceive('isGoods')
+        $application->shouldReceive('isGoods')->withNoArgs()->twice()
             ->andReturn(true);
-        $application->shouldReceive('getTrafficArea->getId')
+        $trafficArea = m::mock(TrafficArea::class);
+        $application->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
+        $trafficArea->expects('getId')->withNoArgs()
             ->andReturn('TA');
         $application->shouldReceive('setRequestInspection')
             ->with(true)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setRequestInspectionDelay')
             ->with(3)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setRequestInspectionComment')
             ->with('foo')
             ->once()
+            ->andReturnNull()
             ->getMock();
-        $application->expects('getLicence->getId')->andReturn(222);
+        $licence = m::mock(Licence::class);
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(222);
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->once()
             ->shouldReceive('save')
-            ->times(2);
+            ->times(2)
+            ->andReturnNull();
 
-        $this->mockedSmServices['ApplicationGrantValidationService']->shouldReceive('validate')->with($application)
+        $this->mockedSmServices['ApplicationGrantValidationService']->expects('validate')->with($application)
             ->andReturn([]);
 
         $result1 = new Result();
@@ -352,6 +375,6 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

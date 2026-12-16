@@ -40,7 +40,7 @@ final class HiddenTest extends \PHPUnit\Framework\TestCase
      */
     public function testGetInputSpecificationReturnsCorrectName(): void
     {
-        $this->assertEquals('test', $this->getSpecificationElement('name'));
+        $this->assertSame('test', $this->getSpecificationElement('name'));
     }
 
     /**
@@ -56,7 +56,7 @@ final class HiddenTest extends \PHPUnit\Framework\TestCase
      */
     public function testStringTrimFilterIsUsed(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             [['name' => \Laminas\Filter\StringTrim::class]],
             $this->getSpecificationElement('filters')
         );
@@ -69,6 +69,6 @@ final class HiddenTest extends \PHPUnit\Framework\TestCase
     {
         $this->filter->setMax(10);
 
-        $this->assertEquals(10, $this->getSpecificationElement('validators')[1]['options']['max']);
+        $this->assertSame(10, $this->getSpecificationElement('validators')[1]['options']['max']);
     }
 }

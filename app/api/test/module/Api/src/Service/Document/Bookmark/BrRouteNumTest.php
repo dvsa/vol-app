@@ -28,7 +28,7 @@ final class BrRouteNumTest extends \PHPUnit\Framework\TestCase
         $bookmark = new BrRouteNum();
         $bookmark->setData($data);
 
-        $this->assertEquals($expected, $bookmark->render());
+        $this->assertSame($expected, $bookmark->render());
     }
 
     public static function renderDataProvider(): \Iterator

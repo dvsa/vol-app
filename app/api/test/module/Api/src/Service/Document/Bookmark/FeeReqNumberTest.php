@@ -34,6 +34,6 @@ final class FeeReqNumberTest extends MockeryTestCase
             ]
         );
 
-        $this->assertEquals('123/2', $bookmark->render());
+        $this->assertSame('123/2', $bookmark->render());
     }
 }

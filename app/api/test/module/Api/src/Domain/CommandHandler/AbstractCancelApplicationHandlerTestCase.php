@@ -48,7 +48,8 @@ abstract class AbstractCancelApplicationHandlerTestCase extends AbstractCommandH
             ->with($this->mapRefData($this->cancelStatus))
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $application->shouldReceive('getId')
             ->once()
@@ -86,11 +87,12 @@ abstract class AbstractCancelApplicationHandlerTestCase extends AbstractCommandH
             ->with($application)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($applicationId, $result->getId($this->repoServiceName));
-        $this->assertEquals([$this->repoServiceName . ' cancelled'], $result->getMessages());
+        $this->assertSame($applicationId, $result->getId($this->repoServiceName));
+        $this->assertSame([$this->repoServiceName . ' cancelled'], $result->getMessages());
     }
 }

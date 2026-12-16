@@ -24,6 +24,8 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Controller\Messages\LicenceConversationMessagesController as Sut;
 use Olcs\Mvc\Controller\Plugin\Placeholder;
+use Laminas\Form\FieldsetInterface;
+use Laminas\Mvc\Controller\Plugin\Redirect;
 
 final class LicenceConversationMessagesControllerTest extends MockeryTestCase
 {
@@ -52,10 +54,10 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
         $params->allows('fromPost')->with('action')->andReturn($post['action'] ?? null);
         $params->allows('fromRoute')->with('conversation')->andReturn('55');
         $params->allows('fromRoute')->withNoArgs()->andReturn(['licence' => '7', 'conversation' => '55']);
-        $sut->allows('params')->andReturn($params);
+        $sut->shouldAllowMockingMethod('params')->allows('params')->andReturn($params);
 
         $this->placeholder = m::mock(Placeholder::class);
-        $sut->allows('placeholder')->andReturn($this->placeholder);
+        $sut->shouldAllowMockingMethod('placeholder')->allows('placeholder')->andReturn($this->placeholder);
 
         return $sut;
     }
@@ -72,7 +74,7 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
         $form->allows('get')->with('id')->andReturn(new Hidden('id'));
         $form->allows('get')->with('correlationId')->andReturn($this->correlationIdOnForm);
         $form->allows('get')->with('form-actions')->andReturn(
-            m::mock(ElementInterface::class)->allows('get')->with('reply')->andReturn($replyElement)->getMock()
+            m::mock(FieldsetInterface::class)->allows('get')->with('reply')->andReturn($replyElement)->getMock()
         );
         $form->allows('isValid')->andReturn($valid);
 
@@ -91,9 +93,9 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
 
     private function expectTheConversationToBeShownWithTheReplyOpen(Sut $sut): void
     {
-        $sut->expects('handleCommand')->never();
-        $this->placeholder->expects('setPlaceholder')->with('open-reply', true);
-        $sut->expects('renderConversation')->andReturn('VIEW');
+        $sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')->never();
+        $this->placeholder->expects('setPlaceholder')->with('open-reply', true)->andReturnNull();
+        $sut->expects('renderConversation')->withNoArgs()->andReturn('VIEW');
     }
 
     private function uploadCommandFor(string $fileName): Upload
@@ -101,10 +103,10 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
         $sut = $this->sut(['action' => 'reply', 'correlationId' => self::CORRELATION_ID]);
 
         $response = m::mock(Response::class);
-        $response->allows('isClientError')->andReturn(false);
-        $response->allows('isOk')->andReturn(true);
+        $response->expects('isClientError')->withNoArgs()->andReturn(false);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
         $sent = [];
-        $sut->allows('handleCommand')->andReturnUsing(function (Upload $command) use (&$sent, $response) {
+        $sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')->andReturnUsing(function (Upload $command) use (&$sent, $response) {
             $sent[] = $command;
 
             return $response;
@@ -185,8 +187,8 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
         $sut->expects('processFiles')->andReturn(false);
 
         $response = m::mock(Response::class);
-        $response->allows('isOk')->andReturn(true);
-        $sut->expects('handleCommand')
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')
             ->with(m::on(function (CreateMessageCommand $command): bool {
                 $this->assertSame(self::CORRELATION_ID, $command->getCorrelationId());
                 $this->assertSame('A valid reply', $command->getMessageContent());
@@ -196,9 +198,11 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
             }))
             ->andReturn($response);
 
-        $this->flashMessenger->expects('addSuccessMessage')->with('Reply submitted successfully');
+        $this->flashMessenger->expects('addSuccessMessage')->with('Reply submitted successfully')->andReturnNull();
         $redirect = new HttpResponse();
-        $sut->expects('redirect->toRoute')
+        $redirectMock = m::mock(Redirect::class);
+        $sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirectMock);
+        $redirectMock->expects('toRoute')
             ->with('licence/conversation/view', ['licence' => '7', 'conversation' => '55'])
             ->andReturn($redirect);
 
@@ -236,15 +240,18 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
         $sut->expects('processFiles')->never();
 
         $response = m::mock(Response::class);
-        $response->allows('isOk')->andReturn(true);
-        $sut->expects('handleCommand')
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')
             ->with(m::on(fn (CreateMessageCommand $command): bool => $command->getCorrelationId() === null
                 && $command->getMessageContent() === 'A valid reply'))
             ->andReturn($response);
 
-        $this->flashMessenger->expects('addSuccessMessage')->with('Reply submitted successfully');
+        $this->flashMessenger->expects('addSuccessMessage')->with('Reply submitted successfully')->andReturnNull();
         $redirect = new HttpResponse();
-        $sut->expects('redirect->toRoute')->andReturn($redirect);
+        $redirectMock = m::mock(Redirect::class);
+        $sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirectMock);
+        $redirectMock->expects('toRoute')
+            ->with('licence/conversation/view', ['licence' => '7', 'conversation' => '55'])->andReturn($redirect);
 
         $this->assertSame($redirect, $this->parseReply($sut, $form));
         $this->assertMatchesRegularExpression('/^[0-9a-f]{40}$/', $this->correlationIdOnForm->getValue());
@@ -276,7 +283,9 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
         $sut = $this->sut(['action' => 'End and Archive Conversation']);
 
         $redirect = new HttpResponse();
-        $sut->expects('redirect->toRoute')
+        $redirectMock = m::mock(Redirect::class);
+        $sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirectMock);
+        $redirectMock->expects('toRoute')
             ->with('licence/conversation/close', [], [], true)
             ->andReturn($redirect);
         $sut->expects('processFiles')->never();
@@ -322,9 +331,9 @@ final class LicenceConversationMessagesControllerTest extends MockeryTestCase
         $sut = $this->sut(['action' => 'reply', 'correlationId' => self::CORRELATION_ID]);
 
         $response = m::mock(Response::class);
-        $response->allows('isOk')->andReturn(true);
-        $response->allows('getResult')->andReturn([['id' => 9]]);
-        $sut->expects('handleQuery')
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getResult')->withNoArgs()->andReturn([['id' => 9]]);
+        $sut->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')
             ->with(m::on(fn (Documents $query): bool => $query->getCorrelationId() === self::CORRELATION_ID))
             ->andReturn($response);
 

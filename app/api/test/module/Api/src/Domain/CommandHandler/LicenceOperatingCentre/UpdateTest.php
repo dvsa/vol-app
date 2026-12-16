@@ -26,6 +26,7 @@ use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\Olcs\Api\Entity\User\Permission;
 use Dvsa\Olcs\Api\Service\EventHistory\Creator as EventHistoryCreator;
 use Dvsa\Olcs\Api\Entity\EventHistory\EventHistoryType as EventHistoryTypeEntity;
+use Dvsa\Olcs\Api\Entity\ContactDetails\Address;
 
 /**
  * Update Test
@@ -79,19 +80,22 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $loc->setLicence($licence);
         $loc->setOperatingCentre($oc);
 
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceOperatingCentre']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($loc);
 
         $this->mockedSmServices['OperatingCentreHelper']->shouldReceive('validate')
             ->once()
             ->with($licence, $command, false, $loc)
+            ->andReturnNull()
             ->shouldReceive('saveDocuments')
             ->once()
             ->with($licence, $oc, $this->repoMap['Document'])
+            ->andReturnNull()
             ->shouldReceive('updateOperatingCentreLink')
             ->once()
-            ->with($loc, $licence, $command, $this->repoMap['LicenceOperatingCentre']);
+            ->with($loc, $licence, $command, $this->repoMap['LicenceOperatingCentre'])
+            ->andReturnNull();
 
         $data = [
             'id' => null,
@@ -124,7 +128,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandCreatesEventHistoryWhenVersionChanges(): void
@@ -141,10 +145,10 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $addressEntity = m::mock(Address::class);
-        $addressEntity->shouldReceive('getVersion')->andReturn(2);
+        $addressEntity->expects('getVersion')->withNoArgs()->andReturn(2);
 
         $oc = m::mock(OperatingCentre::class)->makePartial();
-        $oc->shouldReceive('getAddress')->andReturn($addressEntity);
+        $oc->shouldReceive('getAddress')->withNoArgs()->times(3)->andReturn($addressEntity);
 
         $licence = m::mock(Licence::class)->makePartial();
 
@@ -153,22 +157,25 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $loc->setOperatingCentre($oc);
 
         $this->repoMap['LicenceOperatingCentre']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($loc);
 
         $this->mockedSmServices['OperatingCentreHelper']
             ->shouldReceive('validate')
             ->once()
-            ->with($licence, $command, false, $loc);
+            ->with($licence, $command, false, $loc)
+            ->andReturnNull();
 
         $this->mockedSmServices['OperatingCentreHelper']
             ->shouldReceive('saveDocuments')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices['OperatingCentreHelper']
             ->shouldReceive('updateOperatingCentreLink')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expectedSaveAddressData = [
             'id' => null,
@@ -194,7 +201,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($oc->getAddress(), EventHistoryTypeEntity::EVENT_CODE_EDIT_OPERATING_CENTRE, null, $licence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices[AuthorizationService::class]
                 ->shouldReceive('isGranted')
@@ -204,7 +212,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['SaveAddress'],
             $result->getMessages()
         );

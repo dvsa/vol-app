@@ -14,11 +14,9 @@ use Mockery as m;
  */
 final class ApplicationOperatingCentreTest extends AbstractDataServiceTestCase
 {
-    /** @var ApplicationOperatingCentre */
-    private $sut;
+    private ApplicationOperatingCentre $sut;
 
-    /** @var ApplicationDataService */
-    protected $applicationDataService;
+    private ApplicationDataService&m\MockInterface $applicationDataService;
 
     #[\Override]
     protected function setUp(): void
@@ -35,11 +33,11 @@ final class ApplicationOperatingCentreTest extends AbstractDataServiceTestCase
     {
         $id = 1;
 
-        $this->applicationDataService->shouldReceive('getId')
+        $this->applicationDataService->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn($id);
 
-        $this->assertEquals($id, $this->sut->getId());
+        $this->assertSame($id, $this->sut->getId());
     }
 
     public function testFetchListOptionsFullAddress(): void
@@ -67,15 +65,15 @@ final class ApplicationOperatingCentreTest extends AbstractDataServiceTestCase
 
         $id = 1;
 
-        $this->applicationDataService->shouldReceive('getId')
+        $this->applicationDataService->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($id)
             ->shouldReceive('fetchOperatingCentreData')
-            ->with($id)
+            ->with($id)->once()
             ->andReturn($mockData);
 
         $output = $this->sut->fetchListOptions($context, $useGroups);
 
-        $this->assertEquals([99 => 'a1, a2, a3, a4, anytown, pc'], $output);
+        $this->assertSame([99 => 'a1, a2, a3, a4, anytown, pc'], $output);
     }
 
     public function testFetchListOptionsPartialAddress(): void
@@ -103,16 +101,16 @@ final class ApplicationOperatingCentreTest extends AbstractDataServiceTestCase
 
         $id = 1;
 
-        $this->applicationDataService->shouldReceive('getId')
+        $this->applicationDataService->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($id)
             ->shouldReceive('fetchOperatingCentreData')
-            ->with($id)
+            ->with($id)->once()
             ->andReturn($mockData);
 
         $this->sut->setOutputType(ApplicationOperatingCentre::OUTPUT_TYPE_PARTIAL);
 
         $output = $this->sut->fetchListOptions($context, $useGroups);
 
-        $this->assertEquals([99 => 'a1, anytown'], $output);
+        $this->assertSame([99 => 'a1, anytown'], $output);
     }
 }

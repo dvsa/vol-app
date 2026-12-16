@@ -11,6 +11,8 @@ use Dvsa\Olcs\Api\Service\Permits\Availability\StockAvailabilityChecker;
 use Dvsa\Olcs\Api\Service\Permits\Availability\WindowAvailabilityChecker;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 /**
  * WindowAvailabilityCheckerTest
@@ -19,16 +21,16 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class WindowAvailabilityCheckerTest extends MockeryTestCase
 {
-    public $windowAvailabilityChecker;
-    private $now;
+    public WindowAvailabilityChecker $windowAvailabilityChecker;
+    private DateTime&m\MockInterface $now;
 
-    private $irhpPermitStock1Id;
+    private int $irhpPermitStock1Id;
 
-    private $irhpPermitStock2Id;
+    private int $irhpPermitStock2Id;
 
-    private $irhpPermitStock3Id;
+    private int $irhpPermitStock3Id;
 
-    private $stockAvailabilityChecker;
+    private StockAvailabilityChecker&m\MockInterface $stockAvailabilityChecker;
 
     #[\Override]
     public function setUp(): void
@@ -40,15 +42,25 @@ final class WindowAvailabilityCheckerTest extends MockeryTestCase
         $this->irhpPermitStock3Id = 60;
 
         $irhpPermitWindow1 = m::mock(IrhpPermitWindow::class);
-        $irhpPermitWindow1->shouldReceive('getIrhpPermitStock->getId')
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
+        $irhpPermitWindow1->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getId')->withNoArgs()
             ->andReturn($this->irhpPermitStock1Id);
 
         $irhpPermitWindow2 = m::mock(IrhpPermitWindow::class);
-        $irhpPermitWindow2->shouldReceive('getIrhpPermitStock->getId')
+        $irhpPermitStockMock = m::mock(IrhpPermitStock::class);
+        $irhpPermitWindow2->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock);
+        $irhpPermitStockMock->expects('getId')->withNoArgs()
             ->andReturn($this->irhpPermitStock2Id);
 
         $irhpPermitWindow3 = m::mock(IrhpPermitWindow::class);
-        $irhpPermitWindow3->shouldReceive('getIrhpPermitStock->getId')
+        $irhpPermitStockMock2 = m::mock(IrhpPermitStock::class);
+        $irhpPermitWindow3
+            ->shouldReceive('getIrhpPermitStock')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($irhpPermitStockMock2);
+        $irhpPermitStockMock2->shouldReceive('getId')->withNoArgs()
             ->andReturn($this->irhpPermitStock3Id);
 
         $this->stockAvailabilityChecker = m::mock(StockAvailabilityChecker::class);
@@ -60,7 +72,7 @@ final class WindowAvailabilityCheckerTest extends MockeryTestCase
         ];
 
         $irhpPermitWindowRepo = m::mock(IrhpPermitWindowRepository::class);
-        $irhpPermitWindowRepo->shouldReceive('fetchOpenWindowsByType')
+        $irhpPermitWindowRepo->expects('fetchOpenWindowsByType')
             ->with(IrhpPermitType::IRHP_PERMIT_TYPE_ID_ECMT_SHORT_TERM, $this->now)
             ->andReturn($irhpPermitWindows);
 
@@ -72,10 +84,10 @@ final class WindowAvailabilityCheckerTest extends MockeryTestCase
 
     public function testHasAvailabilityTrue(): void
     {
-        $this->stockAvailabilityChecker->shouldReceive('hasAvailability')
+        $this->stockAvailabilityChecker->expects('hasAvailability')
             ->with($this->irhpPermitStock1Id)
             ->andReturn(false);
-        $this->stockAvailabilityChecker->shouldReceive('hasAvailability')
+        $this->stockAvailabilityChecker->expects('hasAvailability')
             ->with($this->irhpPermitStock2Id)
             ->andReturn(true);
 
@@ -84,13 +96,13 @@ final class WindowAvailabilityCheckerTest extends MockeryTestCase
 
     public function testAvailabilityFalse(): void
     {
-        $this->stockAvailabilityChecker->shouldReceive('hasAvailability')
+        $this->stockAvailabilityChecker->expects('hasAvailability')
             ->with($this->irhpPermitStock1Id)
             ->andReturn(false);
-        $this->stockAvailabilityChecker->shouldReceive('hasAvailability')
+        $this->stockAvailabilityChecker->expects('hasAvailability')
             ->with($this->irhpPermitStock2Id)
             ->andReturn(false);
-        $this->stockAvailabilityChecker->shouldReceive('hasAvailability')
+        $this->stockAvailabilityChecker->expects('hasAvailability')
             ->with($this->irhpPermitStock3Id)
             ->andReturn(false);
 

@@ -16,17 +16,15 @@ use Laminas\Form\Fieldset;
 use Common\RefData;
 use Common\Form\Elements\InputFilters\Lva\BackToLicenceActionLink;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\FieldsetInterface;
 
 final class LicenceTypeOfLicenceTest extends MockeryTestCase
 {
-    /**
-     * @var LicenceTypeOfLicence
-     */
-    protected $sut;
+    private LicenceTypeOfLicence $sut;
 
-    protected $fh;
+    private FormHelperService&m\MockInterface $fh;
 
-    protected $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
     #[\Override]
     public function setUp(): void
@@ -47,7 +45,7 @@ final class LicenceTypeOfLicenceTest extends MockeryTestCase
             ->with('Lva\TypeOfLicence')
             ->andReturn($mockForm)
             ->shouldReceive('remove')
-            ->with($mockForm, $removeElement)
+            ->with($mockForm, $removeElement)->once()->andReturnNull()
             ->getMock();
 
         $this->fsm->shouldReceive('get')
@@ -55,9 +53,10 @@ final class LicenceTypeOfLicenceTest extends MockeryTestCase
             ->once()
             ->andReturn(
                 m::mock(ElementInterface::class)
-                ->shouldReceive('alterForm')
+                ->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
                 ->with($mockForm)
                 ->once()
+                ->andReturnNull()
                 ->getMock()
             )
             ->getMock();
@@ -94,12 +93,14 @@ final class LicenceTypeOfLicenceTest extends MockeryTestCase
             ->shouldReceive('setLabel')
             ->with('operator-location')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockOperatorType = m::mock(Element::class)
             ->shouldReceive('setLabel')
             ->with('operator-type')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockLicenceType = m::mock(Element::class);
@@ -110,9 +111,10 @@ final class LicenceTypeOfLicenceTest extends MockeryTestCase
             ->andReturn($mockLicenceType);
         $ltFieldset->shouldReceive('setLabel')
             ->with('licence-type')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $mockTolFieldset = m::mock(ElementInterface::class)
+        $mockTolFieldset = m::mock(FieldsetInterface::class)
             ->shouldReceive('get')
             ->with('operator-location')
             ->andReturn($mockOperatorLocation)
@@ -136,39 +138,48 @@ final class LicenceTypeOfLicenceTest extends MockeryTestCase
         $this->fh->shouldReceive('lockElement')
             ->with($mockOperatorLocation, 'operator-location-lock-message')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('lockElement')
             ->with($mockOperatorType, 'operator-type-lock-message')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->with($mockForm, 'type-of-licence->operator-location')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->with($mockForm, 'type-of-licence->operator-type')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         if (!$params['canBecomeSpecialRestricted']) {
             $this->fh->shouldReceive('removeOption')
                 ->with($mockLicenceType, RefData::LICENCE_TYPE_SPECIAL_RESTRICTED)
                 ->once()
+                ->andReturnNull()
                 ->getMock();
         }
 
         $this->fh->shouldReceive('disableElement')
             ->with($mockForm, 'type-of-licence->licence-type->licence-type')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->with($mockForm, 'type-of-licence->licence-type->ltyp_siContent->vehicle-type')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->with(
                 $mockForm,
                 'type-of-licence->licence-type->ltyp_siContent->lgv-declaration->lgv-declaration-confirmation'
             )
             ->once()
+            ->andReturnNull()
             ->shouldReceive('lockElement')
             ->with($ltFieldset, 'licence-type-lock-message')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockForm->shouldReceive('has')
@@ -178,7 +189,7 @@ final class LicenceTypeOfLicenceTest extends MockeryTestCase
             ->shouldReceive('get')
             ->with('form-actions')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                 ->shouldReceive('has')
                 ->with('save')
                 ->once()
@@ -194,12 +205,15 @@ final class LicenceTypeOfLicenceTest extends MockeryTestCase
                 ->shouldReceive('remove')
                 ->with('save')
                 ->once()
+                ->andReturnNull()
                 ->shouldReceive('remove')
                 ->with('saveAndContinue')
                 ->once()
+                ->andReturnNull()
                 ->shouldReceive('remove')
                 ->with('cancel')
                 ->once()
+                ->andReturnNull()
                 ->getMock()
             )
             ->times(3)
@@ -208,10 +222,11 @@ final class LicenceTypeOfLicenceTest extends MockeryTestCase
         $mockForm->shouldReceive('get')
             ->with('form-actions')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                 ->shouldReceive('add')
                 ->with(m::type(BackToLicenceActionLink::class))
                 ->once()
+                ->andReturnNull()
                 ->getMock()
             )
             ->once()

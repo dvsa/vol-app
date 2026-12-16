@@ -17,13 +17,12 @@ use Olcs\Listener\RouteParams;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
 use Laminas\View\Model\ViewModel;
+use Common\Service\Cqrs\Response;
+use Laminas\View\Helper\Placeholder;
 
 final class BusRegFurnitureTest extends MockeryTestCase
 {
-    /**
-     * @var BusRegFurniture
-     */
-    protected $sut;
+    private BusRegFurniture $sut;
 
     #[\Override]
     public function setUp(): void
@@ -33,7 +32,7 @@ final class BusRegFurnitureTest extends MockeryTestCase
 
     public function setupMockBusReg(mixed $data): void
     {
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
         $mockResult->shouldReceive('isOk')->with()->once()->andReturn(true);
         $mockResult->shouldReceive('getResult')->with()->once()->andReturn($data);
 
@@ -53,7 +52,8 @@ final class BusRegFurnitureTest extends MockeryTestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onBusRegFurniture';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -90,7 +90,7 @@ final class BusRegFurnitureTest extends MockeryTestCase
 
         $this->setupMockBusReg($busReg);
 
-        $mockPlaceholder = m::mock()
+        $mockPlaceholder = m::mock(Placeholder::class)
             ->shouldReceive('getContainer')
             ->once()
             ->with('status')
@@ -99,6 +99,7 @@ final class BusRegFurnitureTest extends MockeryTestCase
                 ->shouldReceive('set')
                 ->once()
                 ->with($status)
+                ->andReturnNull()
                 ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -106,8 +107,9 @@ final class BusRegFurnitureTest extends MockeryTestCase
             ->with('pageTitle')
             ->andReturn(
                 m::mock()
-                ->shouldReceive('set')
+                ->shouldReceive('set')->with('<a class="govuk-link" href="">111</a>/route no')
                 ->once()
+                ->andReturnNull()
                 ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -118,6 +120,7 @@ final class BusRegFurnitureTest extends MockeryTestCase
                 ->shouldReceive('set')
                 ->once()
                 ->with('org name, Variation 3')
+                ->andReturnNull()
                 ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -128,6 +131,7 @@ final class BusRegFurnitureTest extends MockeryTestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with('licence_bus')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')
@@ -140,7 +144,7 @@ final class BusRegFurnitureTest extends MockeryTestCase
                     ->with(m::type(ViewModel::class))
                     ->andReturnUsing(
                         function ($right) {
-                            $this->assertEquals('sections/bus/partials/right', $right->getTemplate());
+                            $this->assertSame('sections/bus/partials/right', $right->getTemplate());
                         }
                     )
                     ->getMock()
@@ -160,6 +164,7 @@ final class BusRegFurnitureTest extends MockeryTestCase
                 ->shouldReceive('__invoke')
                 ->once()
                 ->with('licence/bus', ['licence' => 101], [], true)
+                ->andReturnNull()
                 ->getMock()
             )
             ->getMock();
@@ -176,9 +181,9 @@ final class BusRegFurnitureTest extends MockeryTestCase
         $mockCommandSender = m::mock(CommandSender::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
-        $mockSl->shouldReceive('get')->with('QuerySender')->andReturn($mockQuerySender);
-        $mockSl->shouldReceive('get')->with('CommandSender')->andReturn($mockCommandSender);
+        $mockSl->expects('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
+        $mockSl->expects('get')->with('QuerySender')->andReturn($mockQuerySender);
+        $mockSl->expects('get')->with('CommandSender')->andReturn($mockCommandSender);
 
         $service = $this->sut->__invoke($mockSl, BusRegFurniture::class);
 

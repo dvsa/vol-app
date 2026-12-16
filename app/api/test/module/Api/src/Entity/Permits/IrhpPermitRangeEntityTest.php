@@ -62,16 +62,16 @@ final class IrhpPermitRangeEntityTest extends EntityTester
             $cabotage
         );
 
-        $this->assertEquals($irhpPermitStock, $entity->getIrhpPermitStock());
-        $this->assertEquals($prefix, $entity->getPrefix());
-        $this->assertEquals($fromNo, $entity->getFromNo());
-        $this->assertEquals($toNo, $entity->getToNo());
-        $this->assertEquals($isReserve, $entity->getSsReserve());
-        $this->assertEquals($isReplacement, $entity->getLostReplacement());
-        $this->assertEquals($countrys, $entity->getCountrys());
+        $this->assertSame($irhpPermitStock, $entity->getIrhpPermitStock());
+        $this->assertSame($prefix, $entity->getPrefix());
+        $this->assertSame($fromNo, $entity->getFromNo());
+        $this->assertSame($toNo, $entity->getToNo());
+        $this->assertSame($isReserve, $entity->getSsReserve());
+        $this->assertSame($isReplacement, $entity->getLostReplacement());
+        $this->assertSame($countrys, $entity->getCountrys());
         $this->assertSame($emissionsCategory, $entity->getEmissionsCategory());
         $this->assertSame($journey, $entity->getJourney());
-        $this->assertEquals($cabotage, $entity->getCabotage());
+        $this->assertSame($cabotage, $entity->getCabotage());
 
         $entity->update(
             $irhpPermitStock,
@@ -86,16 +86,16 @@ final class IrhpPermitRangeEntityTest extends EntityTester
             $updatedCabotage
         );
 
-        $this->assertEquals($irhpPermitStock, $entity->getIrhpPermitStock());
-        $this->assertEquals($updatedPrefix, $entity->getPrefix());
-        $this->assertEquals($updatedFromNo, $entity->getFromNo());
-        $this->assertEquals($updatedToNo, $entity->getToNo());
-        $this->assertEquals($updatedIsReserve, $entity->getSsReserve());
-        $this->assertEquals($isReplacement, $entity->getLostReplacement());
-        $this->assertEquals($updatedCountrys, $entity->getCountrys());
+        $this->assertSame($irhpPermitStock, $entity->getIrhpPermitStock());
+        $this->assertSame($updatedPrefix, $entity->getPrefix());
+        $this->assertSame($updatedFromNo, $entity->getFromNo());
+        $this->assertSame($updatedToNo, $entity->getToNo());
+        $this->assertSame($updatedIsReserve, $entity->getSsReserve());
+        $this->assertSame($isReplacement, $entity->getLostReplacement());
+        $this->assertSame($updatedCountrys, $entity->getCountrys());
         $this->assertSame($emissionsCategory, $entity->getEmissionsCategory());
         $this->assertSame($updatedJourney, $entity->getJourney());
-        $this->assertEquals($updatedCabotage, $entity->getCabotage());
+        $this->assertSame($updatedCabotage, $entity->getCabotage());
     }
 
     /**
@@ -129,7 +129,7 @@ final class IrhpPermitRangeEntityTest extends EntityTester
         );
         $entity->setIrhpPermits($data['irhpPermits']);
         $entity->setIrhpCandidatePermits($data['irhpCandidatePermits']);
-        $this->assertEquals($expected, $entity->canDelete());
+        $this->assertSame($expected, $entity->canDelete());
     }
 
     /**
@@ -231,7 +231,7 @@ final class IrhpPermitRangeEntityTest extends EntityTester
             $cabotage
         );
 
-        $this->assertEquals(76, $entity->getSize());
+        $this->assertSame(76, $entity->getSize());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpHasCountries')]
@@ -240,7 +240,7 @@ final class IrhpPermitRangeEntityTest extends EntityTester
         $entity = m::mock(Entity::class)->makePartial();
         $entity->setCountrys(new ArrayCollection($createCountries()));
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedHasCountries,
             $entity->hasCountries()
         );
@@ -268,7 +268,7 @@ final class IrhpPermitRangeEntityTest extends EntityTester
         $entity = m::mock(Entity::class)->makePartial();
         $entity->setCabotage($cabotage);
 
-        $this->assertEquals($expected, $entity->isCabotage());
+        $this->assertSame($expected, $entity->isCabotage());
     }
 
     public static function dpIsCabotage(): \Iterator
@@ -283,7 +283,7 @@ final class IrhpPermitRangeEntityTest extends EntityTester
         $entity = m::mock(Entity::class)->makePartial();
         $entity->setCabotage($cabotage);
 
-        $this->assertEquals($expected, $entity->isStandard());
+        $this->assertSame($expected, $entity->isStandard());
     }
 
     public static function dpIsStandard(): \Iterator

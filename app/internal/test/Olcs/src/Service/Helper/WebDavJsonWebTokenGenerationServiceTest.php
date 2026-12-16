@@ -25,7 +25,7 @@ final class WebDavJsonWebTokenGenerationServiceTest extends MockeryTestCase
     protected const string JWT_SUBJECT = 'user4574';
     protected const string JWT_DOCUMENT = '0000000000000_OC00000000X_CoverLetter.rtf';
 
-    protected WebDavJsonWebTokenGenerationService $sut;
+    private WebDavJsonWebTokenGenerationService $sut;
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dataProviderDefaultLifetimeSecondsNotGreaterThanZero')]
     #[\PHPUnit\Framework\Attributes\Test]
@@ -50,14 +50,10 @@ final class WebDavJsonWebTokenGenerationServiceTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dataProviderWithInvalidPrivateKeyInvalidVariants')]
+    #[\PHPUnit\Framework\Attributes\RequiresPhpExtension('openssl')]
     #[\PHPUnit\Framework\Attributes\Test]
     public function constructWithInvalidPrivateKeyThrowsException(string $privateKey): void
     {
-        if (!extension_loaded('openssl')) {
-            $this->markAsRisky();
-            $this->markTestSkipped('OpenSSL extension is not loaded. Test was skipped!');
-        }
-
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionCode(0x22);
         $this->expectExceptionMessage('private_key: the path/key is not a valid PEM encoded private key');
@@ -128,10 +124,10 @@ final class WebDavJsonWebTokenGenerationServiceTest extends MockeryTestCase
         $decodedJwt = JWT::decode($result, new Key(base64_decode((string) static::JWT_PUBLIC_KEY_BASE64, true), WebDavJsonWebTokenGenerationService::TOKEN_ALGORITHM));
 
         $this->assertObjectHasProperty(WebDavJsonWebTokenGenerationService::TOKEN_PAYLOAD_KEY_SUBJECT, $decodedJwt);
-        $this->assertEquals(static::JWT_SUBJECT, $decodedJwt->sub);
+        $this->assertSame(static::JWT_SUBJECT, $decodedJwt->sub);
 
         $this->assertObjectHasProperty(WebDavJsonWebTokenGenerationService::TOKEN_PAYLOAD_KEY_DOCUMENT, $decodedJwt);
-        $this->assertEquals(static::JWT_DOCUMENT, $decodedJwt->doc);
+        $this->assertSame(static::JWT_DOCUMENT, $decodedJwt->doc);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('generateTokenIsCallable')]
@@ -151,10 +147,10 @@ final class WebDavJsonWebTokenGenerationServiceTest extends MockeryTestCase
         $decodedJwt = JWT::decode($result, new Key(base64_decode((string) static::JWT_PUBLIC_KEY_BASE64, true), WebDavJsonWebTokenGenerationService::TOKEN_ALGORITHM));
 
         $this->assertObjectHasProperty(WebDavJsonWebTokenGenerationService::TOKEN_PAYLOAD_KEY_SUBJECT, $decodedJwt);
-        $this->assertEquals(static::JWT_SUBJECT, $decodedJwt->sub);
+        $this->assertSame(static::JWT_SUBJECT, $decodedJwt->sub);
 
         $this->assertObjectHasProperty(WebDavJsonWebTokenGenerationService::TOKEN_PAYLOAD_KEY_DOCUMENT, $decodedJwt);
-        $this->assertEquals(static::JWT_DOCUMENT, $decodedJwt->doc);
+        $this->assertSame(static::JWT_DOCUMENT, $decodedJwt->doc);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('generateTokenIsCallable')]
@@ -189,7 +185,7 @@ final class WebDavJsonWebTokenGenerationServiceTest extends MockeryTestCase
         $decodedJwt = JWT::decode($result, new Key(base64_decode((string) static::JWT_PUBLIC_KEY_BASE64, true), WebDavJsonWebTokenGenerationService::TOKEN_ALGORITHM));
 
         $this->assertObjectHasProperty(WebDavJsonWebTokenGenerationService::TOKEN_PAYLOAD_KEY_DOCUMENT_SIZE, $decodedJwt);
-        $this->assertEquals(98765, $decodedJwt->dsz);
+        $this->assertSame(98765, $decodedJwt->dsz);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]

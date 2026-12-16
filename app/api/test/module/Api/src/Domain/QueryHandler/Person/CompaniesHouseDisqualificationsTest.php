@@ -61,7 +61,8 @@ final class CompaniesHouseDisqualificationsTest extends QueryHandlerTestCase
         $query = $this->expectPerson(null);
 
         $this->mockedSmServices[DisqualificationLookup::class]
-            ->shouldReceive('find')->once()->andThrow(new RateLimitException('Rate limit exceeded'));
+            ->shouldReceive('find')
+            ->with('Jordan Lee', 'Smithson', null)->once()->andThrow(new RateLimitException('Rate limit exceeded'));
 
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage('Rate limit exceeded');
@@ -76,7 +77,7 @@ final class CompaniesHouseDisqualificationsTest extends QueryHandlerTestCase
         $person = new Person();
         $person->setForename('Jordan Lee')->setFamilyName('Smithson')->setBirthDate($birthDate);
 
-        $this->repoMap['Person']->shouldReceive('fetchUsingId')->with($query)->andReturn($person);
+        $this->repoMap['Person']->expects('fetchUsingId')->with($query)->andReturn($person);
 
         return $query;
     }

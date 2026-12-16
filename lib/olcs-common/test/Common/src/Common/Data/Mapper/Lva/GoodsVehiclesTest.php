@@ -35,7 +35,7 @@ final class GoodsVehiclesTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, $output);
+        $this->assertSame($expected, $output);
     }
 
     public function testMapFromResult2(): void
@@ -54,6 +54,6 @@ final class GoodsVehiclesTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, $output);
+        $this->assertSame($expected, $output);
     }
 }

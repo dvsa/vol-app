@@ -80,19 +80,17 @@ final class EmailAwareTraitTest extends m\Adapter\Phpunit\MockeryTestCase
     {
         $userWithoutEmail = static function () {
             $user = m::mock(User::class);
-            $user->shouldReceive('isInternal')->withNoArgs()->andReturn(false);
-            $user->shouldReceive('getContactDetails')->withNoArgs()->andReturnNull();
+            $user->expects('isInternal')->withNoArgs()->andReturn(false);
+            $user->expects('getContactDetails')->withNoArgs()->andReturnNull();
 
             return $user;
         };
 
         $userInternal = static function () {
             $contactDetails = m::mock(ContactDetails::class);
-            $contactDetails->shouldReceive('getEmailAddress')->withNoArgs()->andReturn('internal@test.com');
 
             $user = m::mock(User::class);
-            $user->shouldReceive('isInternal')->withNoArgs()->andReturn(true);
-            $user->shouldReceive('getContactDetails')->withNoArgs()->andReturn($contactDetails);
+            $user->expects('isInternal')->withNoArgs()->andReturn(true);
 
             return $user;
         };

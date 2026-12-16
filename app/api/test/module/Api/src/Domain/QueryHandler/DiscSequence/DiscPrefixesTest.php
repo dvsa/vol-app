@@ -16,6 +16,7 @@ use Dvsa\Olcs\Api\Domain\Repository\DiscSequence as DiscSequenceRepo;
 use Dvsa\Olcs\Transfer\Query\DiscSequence\DiscPrefixes as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\DiscSequence;
 
 /**
  * Disc Prefixes Test
@@ -36,7 +37,7 @@ final class DiscPrefixesTest extends QueryHandlerTestCase
     public function testHandleQueryEmpty(mixed $params): void
     {
         $query = Qry::create($params);
-        $this->assertEquals(['result' => [], 'count' => 0], $this->sut->handleQuery($query));
+        $this->assertSame(['result' => [], 'count' => 0], $this->sut->handleQuery($query));
     }
 
     public static function emptyParamsProvider(): \Iterator
@@ -55,12 +56,12 @@ final class DiscPrefixesTest extends QueryHandlerTestCase
             ['niFlag' => $niFlag, 'operatorType' => $operatorType, 'licenceType' => $licenceType]
         );
 
-        $mockDiscSequence = m::mock()
+        $mockDiscSequence = m::mock(DiscSequence::class)
             ->shouldReceive('getDiscPrefix')
             ->with($licenceType)
             ->andReturn('AB')
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->once()
             ->getMock();
@@ -71,6 +72,6 @@ final class DiscPrefixesTest extends QueryHandlerTestCase
             ->once()
             ->andReturn([$mockDiscSequence]);
 
-        $this->assertEquals(['result' => [1 => 'AB'], 'count' => 1], $this->sut->handleQuery($query));
+        $this->assertSame(['result' => [1 => 'AB'], 'count' => 1], $this->sut->handleQuery($query));
     }
 }

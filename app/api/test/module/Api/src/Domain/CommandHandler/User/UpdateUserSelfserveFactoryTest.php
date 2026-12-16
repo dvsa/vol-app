@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\User\UpdateUserSelfserveFactory;
 use Dvsa\Olcs\Api\Domain\Repository\User;
 use Dvsa\Olcs\Api\Domain\RepositoryServiceManager;
 use Dvsa\Olcs\Api\Service\EventHistory\Creator as EventHistoryCreator;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\MocksAbstractCommandHandlerServicesTrait;
 use Dvsa\OlcsTest\MocksRepositoriesTrait;
@@ -26,10 +27,7 @@ final class UpdateUserSelfserveFactoryTest extends MockeryTestCase
     use MocksRepositoriesTrait;
     use MocksAbstractCommandHandlerServicesTrait;
 
-    /**
-     * @var UpdateUserSelfserveFactory
-     */
-    protected $sut;
+    private UpdateUserSelfserveFactory $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void
@@ -65,7 +63,7 @@ final class UpdateUserSelfserveFactoryTest extends MockeryTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new UpdateUserSelfserveFactory();
     }
@@ -84,7 +82,7 @@ final class UpdateUserSelfserveFactoryTest extends MockeryTestCase
     /**
      * @return AuthorizationService|m\MockInterface
      */
-    protected function authorisationService(): m\MockInterface
+    private function authorisationService(): m\MockInterface
     {
         if (! $this->serviceManager->has(AuthorizationService::class)) {
             $this->serviceManager->setService(
@@ -99,7 +97,7 @@ final class UpdateUserSelfserveFactoryTest extends MockeryTestCase
     /**
      * @return EventHistoryCreator|m\MockInterface
      */
-    protected function eventHistoryCreator(): m\MockInterface
+    private function eventHistoryCreator(): m\MockInterface
     {
         if (! $this->serviceManager->has(EventHistoryCreator::class)) {
             $this->serviceManager->setService(
@@ -114,7 +112,7 @@ final class UpdateUserSelfserveFactoryTest extends MockeryTestCase
     /**
      * @return PasswordService|m\MockInterface
      */
-    protected function passwordService(): m\MockInterface
+    private function passwordService(): m\MockInterface
     {
         if (! $this->serviceManager->has(PasswordService::class)) {
             $this->serviceManager->setService(
@@ -127,14 +125,14 @@ final class UpdateUserSelfserveFactoryTest extends MockeryTestCase
     }
 
     /**
-     * @return ValidatableAdapterInterface|m\MockInterface
+     * @return IdentityProviderAdapterInterface|m\MockInterface
      */
-    protected function adapter(): m\MockInterface
+    private function adapter(): m\MockInterface
     {
         if (! $this->serviceManager->has(ValidatableAdapterInterface::class)) {
             $this->serviceManager->setService(
                 ValidatableAdapterInterface::class,
-                $this->setUpMockService(ValidatableAdapterInterface::class)
+                $this->setUpMockService(IdentityProviderAdapterInterface::class)
             );
         }
 

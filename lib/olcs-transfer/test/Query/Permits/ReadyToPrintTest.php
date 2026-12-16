@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\Permits\ReadyToPrint;
  */
 final class ReadyToPrintTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $irhpPermitRangeType = 'range.type';
 
@@ -25,7 +25,7 @@ final class ReadyToPrintTest extends \PHPUnit\Framework\TestCase
                 'order' => 'ASC',
             ]
         );
-        $this->assertEquals($irhpPermitRangeType, $sut->getIrhpPermitRangeType());
+        $this->assertSame($irhpPermitRangeType, $sut->getIrhpPermitRangeType());
         $this->assertEquals([
             'irhpPermitStock' => 100,
             'irhpPermitRangeType' => $irhpPermitRangeType,
@@ -37,7 +37,7 @@ final class ReadyToPrintTest extends \PHPUnit\Framework\TestCase
         ], $sut->getArrayCopy());
     }
 
-    public function testStructureWithoutOptionals()
+    public function testStructureWithoutOptionals(): void
     {
         $sut = ReadyToPrint::create(
             [

@@ -17,8 +17,7 @@ use Mockery as m;
  */
 final class ReportEmailTemplateTest extends AbstractDataServiceTestCase
 {
-    /** @var ReportEmailTemplate */
-    private $sut;
+    private ReportEmailTemplate $sut;
 
     protected function setUp(): void
     {
@@ -34,7 +33,7 @@ final class ReportEmailTemplateTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function (AvailableTemplates $dto) {
-                    $this->assertEquals(CategoryDataService::CATEGORY_REPORT, $dto->getEmailTemplateCategory());
+                    $this->assertSame(CategoryDataService::CATEGORY_REPORT, $dto->getEmailTemplateCategory());
                     return $this->query;
                 }
             );
@@ -52,7 +51,7 @@ final class ReportEmailTemplateTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions());
+        $this->assertSame($expected, $this->sut->fetchListOptions());
     }
 
     public static function dpTestFetchListOptions(): \Iterator

@@ -25,13 +25,16 @@ use Dvsa\Olcs\Api\Entity\Task\Task as TaskEntity;
 use Dvsa\Olcs\Api\Domain\Command\Task\CreateTask as CreateTaskCmd;
 use Dvsa\Olcs\Api\Domain\Command\Publication\PiHearing as PublishHearingCmd;
 use Dvsa\Olcs\Api\Domain\Command\System\GenerateSlaTargetDate as GenerateSlaTargetDateCmd;
+use Dvsa\Olcs\Api\Entity\User\Team;
+use Dvsa\Olcs\Api\Entity\Tm\TransportManager;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Create Hearing Test
  */
 final class CreateHearingTest extends AbstractCommandHandlerTestCase
 {
-    protected $cases;
+    private CasesEntity&m\MockInterface $cases;
 
     public function setUp(): void
     {
@@ -55,7 +58,7 @@ final class CreateHearingTest extends AbstractCommandHandlerTestCase
         $this->cases = m::mock(CasesEntity::class);
 
         $piEntity = m::mock(PiEntity::class);
-        $piEntity->shouldReceive('getCase')->andReturn($this->cases);
+        $piEntity->expects('getCase')->withNoArgs()->andReturn($this->cases);
 
         $this->references = [
             PresidingTcEntity::class => [
@@ -124,20 +127,36 @@ final class CreateHearingTest extends AbstractCommandHandlerTestCase
         );
 
         $user = m::mock(UserEntity::class);
-        $user->shouldReceive('getId')->once()->andReturn($userId);
-        $user->shouldReceive('getTeam->getId')->once()->andReturn($teamId);
+        $user->shouldReceive('getId')->withNoArgs()->once()->andReturn($userId);
+        $team = m::mock(Team::class);
+        $user->expects('getTeam')->withNoArgs()->andReturn($team);
+        $team->shouldReceive('getId')->withNoArgs()->once()->andReturn($teamId);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
-        $this->cases->shouldReceive('getId')->andReturn($case);
-        $this->cases->shouldReceive('getTransportManager->getId')->andReturn($extraTaskId);
-        $this->cases->shouldReceive('getLicence->getId')->andReturn($extraTaskId);
-        $this->cases->shouldReceive('isTm')->andReturn($isTm);
+        $this->cases->expects('getId')->withNoArgs()->andReturn($case);
+        $transportManager = m::mock(TransportManager::class);
+        $this->cases
+            ->shouldReceive('getTransportManager')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($transportManager);
+        $transportManager->shouldReceive('getId')->withNoArgs()->andReturn($extraTaskId);
+        $licence = m::mock(Licence::class);
+        $this->cases->shouldReceive('getLicence')->withNoArgs()->zeroOrMoreTimes()->andReturn($licence);
+        $licence->shouldReceive('getId')->withNoArgs()->andReturn($extraTaskId);
+        $this->cases->expects('isTm')->withNoArgs()->andReturn($isTm);
 
         $this->repoMap['PiHearing']->shouldReceive('save')
             ->with(m::type(PiHearingEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result1 = new Result();
         $publishData = [

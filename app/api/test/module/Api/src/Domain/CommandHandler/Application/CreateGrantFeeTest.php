@@ -56,10 +56,10 @@ final class CreateGrantFeeTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->setLicence($licence);
         $application
-            ->shouldReceive('hasOutstandingGrantFee')
+            ->expects('hasOutstandingGrantFee')->withNoArgs()
             ->andReturn(false);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -112,7 +112,7 @@ final class CreateGrantFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandExistingGrantFee(): void
@@ -127,11 +127,11 @@ final class CreateGrantFeeTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
         $application
-            ->shouldReceive('hasOutstandingGrantFee')
+            ->expects('hasOutstandingGrantFee')->withNoArgs()
             ->andReturn(true);
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -143,6 +143,6 @@ final class CreateGrantFeeTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

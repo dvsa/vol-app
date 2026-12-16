@@ -35,17 +35,19 @@ final class InterimEndDateEnforcementTest extends AbstractCommandHandlerTestCase
 
         $applications = array_fill(0, 3, $this->createMockApplication());
 
-        $applicationRepo->shouldReceive('fetchOpenApplicationsWhereInterimInForceAndInterimEndDateIsPast')->andReturn($applications);
+        $applicationRepo->expects('fetchOpenApplicationsWhereInterimInForceAndInterimEndDateIsPast')
+            ->withNoArgs()->andReturn($applications);
 
         foreach ($applications as $application) {
-            $applicationRepo->shouldReceive('save')->with($application)->once();
-            $this->mockedSmServices[Creator::class]->shouldReceive('create')->withSomeOfArgs($application)->once();
+            $applicationRepo->shouldReceive('save')->with($application)->once()->andReturnNull();
+            $this->mockedSmServices[Creator::class]->shouldReceive('create')->withSomeOfArgs($application)->once()
+                ->andReturnNull();
         }
 
         $response = $this->sut->handleCommand(\Dvsa\Olcs\Cli\Domain\Command\InterimEndDateEnforcement::create([]));
 
         $this->assertFalse($response->getFlag('dryrun'));
-        $this->assertEquals(count($applications), $response->getFlag('identified_count'));
+        $this->assertSame(count($applications), $response->getFlag('identified_count'));
         $this->assertContains('Complete', $response->getMessages());
     }
 
@@ -55,14 +57,15 @@ final class InterimEndDateEnforcementTest extends AbstractCommandHandlerTestCase
 
         $applications = [];
 
-        $applicationRepo->shouldReceive('fetchOpenApplicationsWhereInterimInForceAndInterimEndDateIsPast')->andReturn($applications);
+        $applicationRepo->expects('fetchOpenApplicationsWhereInterimInForceAndInterimEndDateIsPast')
+            ->withNoArgs()->andReturn($applications);
 
         $applicationRepo->shouldReceive('save')->never();
         $this->mockedSmServices[Creator::class]->shouldReceive('create')->never();
 
         $response = $this->sut->handleCommand(\Dvsa\Olcs\Cli\Domain\Command\InterimEndDateEnforcement::create([]));
 
-        $this->assertEquals(0, $response->getFlag('identified_count'));
+        $this->assertSame(0, $response->getFlag('identified_count'));
         $this->assertContains('Complete', $response->getMessages());
     }
 
@@ -72,7 +75,8 @@ final class InterimEndDateEnforcementTest extends AbstractCommandHandlerTestCase
 
         $applications = array_fill(0, 3, $this->createMockApplication());
 
-        $applicationRepo->shouldReceive('fetchOpenApplicationsWhereInterimInForceAndInterimEndDateIsPast')->andReturn($applications);
+        $applicationRepo->expects('fetchOpenApplicationsWhereInterimInForceAndInterimEndDateIsPast')
+            ->withNoArgs()->andReturn($applications);
 
         $applicationRepo->shouldReceive('save')->never();
         $this->mockedSmServices[Creator::class]->shouldReceive('create')->never();
@@ -82,7 +86,7 @@ final class InterimEndDateEnforcementTest extends AbstractCommandHandlerTestCase
         ]));
 
         $this->assertTrue($response->getFlag('dryrun'));
-        $this->assertEquals(count($applications), $response->getFlag('identified_count'));
+        $this->assertSame(count($applications), $response->getFlag('identified_count'));
         $this->assertContains('Complete', $response->getMessages());
     }
 
@@ -90,10 +94,10 @@ final class InterimEndDateEnforcementTest extends AbstractCommandHandlerTestCase
     {
         return
             m::mock(Application::class)
-                ->shouldReceive('setInterimStatus')
+                ->shouldReceive('setInterimStatus')->with(null)
                 ->andReturn(null)
                 ->getMock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()->times(3)
                 ->andReturn(1)
                 ->getMock();
     }

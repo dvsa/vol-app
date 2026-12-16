@@ -78,10 +78,10 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals('fname', $person->getForename());
-        $this->assertEquals('lname', $person->getFamilyName());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame('fname', $person->getForename());
+        $this->assertSame('lname', $person->getFamilyName());
         $this->assertEquals(new \DateTime('2015-01-01'), $person->getBirthDate());
-        $this->assertEquals('bplace', $person->getBirthPlace());
+        $this->assertSame('bplace', $person->getBirthPlace());
     }
 }

@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\ContinuationDetail\CreateSnapshot;
 use Dvsa\Olcs\Api\Domain\Command\ContinuationDetail\CreateSnapshot as CreateSnapshotCmd;
 use Dvsa\Olcs\Api\Entity\System\Category;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Queue letters test
@@ -37,10 +38,10 @@ final class CreateSnapshotTest extends AbstractCommandHandlerTestCase
         $command = CreateSnapshotCmd::create($data);
 
         $mockContinuationDetail = m::mock(ContinuationDetailEntity::class)
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getId')
+                m::mock(Licence::class)
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(2)
                     ->once()
                     ->getMock()
@@ -79,6 +80,6 @@ final class CreateSnapshotTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
         $messages = ['Snapshot generated', 'Document uploaded'];
-        $this->assertEquals($messages, $result->getMessages());
+        $this->assertSame($messages, $result->getMessages());
     }
 }

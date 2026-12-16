@@ -74,21 +74,20 @@ final class FormValidatorTest extends MockeryTestCase
     protected function form(): MockInterface
     {
         $instance = Mockery::mock(Form::class);
-        $instance->shouldIgnoreMissing();
         return $instance;
     }
 
     protected function formThatIsValid(): MockInterface
     {
         $instance = $this->form();
-        $instance->allows('isValid')->andReturn(true);
+        $instance->expects('isValid')->withNoArgs()->andReturn(true);
         return $instance;
     }
 
     protected function formThatIsInvalid(): MockInterface
     {
         $instance = $this->form();
-        $instance->allows('isValid')->andReturn(false);
+        $instance->expects('isValid')->withNoArgs()->andReturn(false);
         return $instance;
     }
 }

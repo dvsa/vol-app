@@ -15,7 +15,7 @@ final class DateCompareTest extends MockeryTestCase
     /**
      * test setOptions
      */
-    public function testSetOptions()
+    public function testSetOptions(): void
     {
         $sut = new DateCompare();
         $sut->setOptions(
@@ -27,10 +27,10 @@ final class DateCompareTest extends MockeryTestCase
             ]
         );
 
-        $this->assertEquals('test', $sut->getCompareTo());
-        $this->assertEquals([null], $sut->getCompareToLabel());
-        $this->assertEquals('lt', $sut->getOperator());
-        $this->assertEquals(false, $sut->getHasTime());
+        $this->assertSame('test', $sut->getCompareTo());
+        $this->assertSame([null], $sut->getCompareToLabel());
+        $this->assertSame('lt', $sut->getOperator());
+        $this->assertSame(false, $sut->getHasTime());
     }
 
     /**
@@ -41,16 +41,16 @@ final class DateCompareTest extends MockeryTestCase
      * @param array $errorMessages
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('provideIsValid')]
-    public function testIsValid($expected, $options, $value, $context, $errorMessages = [])
+    public function testIsValid($expected, $options, $value, $context, $errorMessages = []): void
     {
         $errorMessages = empty($errorMessages) ? ['error' => 'message'] : $errorMessages;
 
         $sut = new DateCompare();
         $sut->setOptions($options);
-        $this->assertEquals($expected, $sut->isValid($value, $context));
+        $this->assertSame($expected, $sut->isValid($value, $context));
 
         if (!$expected) {
-            $this->assertEquals($errorMessages, $sut->getMessages());
+            $this->assertSame($errorMessages, $sut->getMessages());
         }
     }
 

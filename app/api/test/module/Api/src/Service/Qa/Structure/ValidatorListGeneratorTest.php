@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\ValidatorListFactory;
 use Dvsa\Olcs\Api\Service\Qa\Structure\ValidatorListGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Generic\Question;
 
 /**
  * ValidatorListGeneratorTest
@@ -35,29 +36,33 @@ final class ValidatorListGeneratorTest extends MockeryTestCase
         $validator2 = m::mock(Validator::class);
 
         $validatorGenerator = m::mock(ValidatorGenerator::class);
-        $validatorGenerator->shouldReceive('generate')
+        $validatorGenerator->expects('generate')
             ->with($applicationValidation1)
             ->andReturn($validator1);
-        $validatorGenerator->shouldReceive('generate')
+        $validatorGenerator->expects('generate')
             ->with($applicationValidation2)
             ->andReturn($validator2);
 
         $applicationStepEntity = m::mock(ApplicationStepEntity::class);
-        $applicationStepEntity->shouldReceive('getQuestion->getApplicationValidations')
+        $question = m::mock(Question::class);
+        $applicationStepEntity->expects('getQuestion')->withNoArgs()->andReturn($question);
+        $question->expects('getApplicationValidations')->withNoArgs()
             ->andReturn($applicationValidations);
 
         $validatorList = m::mock(ValidatorList::class);
         $validatorList->shouldReceive('addValidator')
             ->with($validator1)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $validatorList->shouldReceive('addValidator')
             ->with($validator2)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $validatorListFactory = m::mock(ValidatorListFactory::class);
-        $validatorListFactory->shouldReceive('create')
+        $validatorListFactory->expects('create')->withNoArgs()
             ->andReturn($validatorList);
 
         $validatorListGenerator = new ValidatorListGenerator($validatorListFactory, $validatorGenerator);

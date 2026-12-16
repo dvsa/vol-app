@@ -15,6 +15,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Repository\LocalAuthority as LocalAuthorityRepo;
 use Dvsa\Olcs\Transfer\Query\LocalAuthority\LocalAuthorityList as Qry;
 use Mockery as m;
+use Doctrine\ORM\Query;
 
 /**
  * Local Authority List Test
@@ -37,18 +38,18 @@ final class LocalAuthorityListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')->with(['trafficArea'])->once()->andReturn('foo');
 
-        $this->repoMap['LocalAuthority']->shouldReceive('fetchList')
-            ->with($query, m::type('integer'))
+        $this->repoMap['LocalAuthority']->expects('fetchList')
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult]);
 
-        $this->repoMap['LocalAuthority']->shouldReceive('fetchCount')
+        $this->repoMap['LocalAuthority']->expects('fetchCount')
             ->with($query)
             ->andReturn($count);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals($result['count'], $count);
-        $this->assertEquals($result['result'], ['foo']);
+        $this->assertSame($result['count'], $count);
+        $this->assertSame($result['result'], ['foo']);
     }
 }

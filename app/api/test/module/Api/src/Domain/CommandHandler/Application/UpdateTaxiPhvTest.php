@@ -9,6 +9,8 @@ use Dvsa\Olcs\Transfer\Command\Application\UpdateTaxiPhv as Command;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use Dvsa\Olcs\Api\Entity\Application\Application as EntityApplication;
+use Dvsa\Olcs\Api\Domain\Service\TrafficAreaValidator;
+use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea;
 
 /**
  * UpdateTaxiPhvTest
@@ -23,7 +25,7 @@ final class UpdateTaxiPhvTest extends AbstractCommandHandlerTestCase
         $this->mockRepo('Application', \Dvsa\Olcs\Api\Domain\Repository\Application::class);
 
         $this->mockedSmServices = [
-            'TrafficAreaValidator' => m::mock(),
+            'TrafficAreaValidator' => m::mock(TrafficAreaValidator::class),
         ];
 
         parent::setUp();
@@ -118,7 +120,9 @@ final class UpdateTaxiPhvTest extends AbstractCommandHandlerTestCase
         $mockApplication = m::mock(EntityApplication::class)->makePartial();
         $mockApplication->setId(323);
         $mockApplication->setIsVariation(false);
-        $mockApplication->shouldReceive('getTrafficArea->getId')->with()->once()->andReturn('TA2');
+        $trafficArea = m::mock(TrafficArea::class);
+        $mockApplication->shouldReceive('getTrafficArea')->withNoArgs()->twice()->andReturn($trafficArea);
+        $trafficArea->shouldReceive('getId')->with()->once()->andReturn('TA2');
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($command)->once()
             ->andReturn($mockApplication);

@@ -29,10 +29,10 @@ final class ResetPasswordTest extends \PHPUnit\Framework\TestCase
 
         $command = ResetPassword::create($data);
 
-        $this->assertEquals($password, $command->getPassword());
-        $this->assertEquals($username, $command->getUsername());
-        $this->assertEquals($realm, $command->getRealm());
-        $this->assertEquals($confirmationId, $command->getConfirmationId());
-        $this->assertEquals($tokenId, $command->getTokenId());
+        $this->assertSame($password, $command->getPassword());
+        $this->assertSame($username, $command->getUsername());
+        $this->assertSame($realm, $command->getRealm());
+        $this->assertSame($confirmationId, $command->getConfirmationId());
+        $this->assertSame($tokenId, $command->getTokenId());
     }
 }

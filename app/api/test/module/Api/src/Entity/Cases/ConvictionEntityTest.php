@@ -41,7 +41,7 @@ final class ConvictionEntityTest extends EntityTester
         try {
             $sut->updateConvictionCategory(null, '');
         } catch (ValidationException $e) {
-            $this->assertEquals(
+            $this->assertSame(
                 ['convictionCategory' => [Entity::ERROR_CON_CAT => 'You must specify a conviction category']],
                 $e->getMessages()
             );

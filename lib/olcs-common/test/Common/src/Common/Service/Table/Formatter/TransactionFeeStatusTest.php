@@ -62,7 +62,7 @@ final class TransactionFeeStatusTest extends MockeryTestCase
     public function testFormat($data, $route, $expectedRouteParams, $expectedOutput): void
     {
         $this->mockRouteMatch
-            ->shouldReceive('getMatchedRouteName')
+            ->shouldReceive('getMatchedRouteName')->withNoArgs()
             ->andReturn($route);
 
         $this->urlHelper
@@ -70,7 +70,7 @@ final class TransactionFeeStatusTest extends MockeryTestCase
             ->with($route, $expectedRouteParams, [], true)
             ->andReturn('the_url');
 
-        $this->assertEquals($expectedOutput, $this->sut->format($data, []));
+        $this->assertSame($expectedOutput, $this->sut->format($data, []));
     }
 
     /**

@@ -17,7 +17,7 @@ final class LogErrorTest extends TestCase
         $mockLog = m::mock(LoggerInterface::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('Logger')->andReturn($mockLog);
+        $mockSl->expects('get')->with('Logger')->andReturn($mockLog);
 
         $sut = new LogError();
         $service = $sut->__invoke($mockSl, LogError::class);

@@ -40,12 +40,12 @@ final class SiPenaltyEntityTest extends EntityTester
 
         $entity = new Entity($si, $penaltyType, $erruRequested, $imposed, $startDate, $endDate, $reasonNotImposed);
 
-        $this->assertEquals($si, $entity->getSeriousInfringement());
-        $this->assertEquals($penaltyType, $entity->getSiPenaltyType());
-        $this->assertEquals($startDate, $entity->getStartDate());
-        $this->assertEquals($endDate, $entity->getEndDate());
-        $this->assertEquals($imposed, $entity->getImposed());
-        $this->assertEquals($reasonNotImposed, $entity->getReasonNotImposed());
-        $this->assertEquals($erruRequested, $entity->getSiPenaltyErruRequested());
+        $this->assertSame($si, $entity->getSeriousInfringement());
+        $this->assertSame($penaltyType, $entity->getSiPenaltyType());
+        $this->assertSame($startDate, $entity->getStartDate());
+        $this->assertSame($endDate, $entity->getEndDate());
+        $this->assertSame($imposed, $entity->getImposed());
+        $this->assertSame($reasonNotImposed, $entity->getReasonNotImposed());
+        $this->assertSame($erruRequested, $entity->getSiPenaltyErruRequested());
     }
 }

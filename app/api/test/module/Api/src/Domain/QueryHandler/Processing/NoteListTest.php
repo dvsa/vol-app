@@ -50,14 +50,15 @@ final class NoteListTest extends QueryHandlerTestCase
             ->andReturn(['foo' => 'bar'])
             ->getMock();
 
-        $this->repoMap['Note']->shouldReceive('disableSoftDeleteable')->once();
+        $this->repoMap['Note']->shouldReceive('disableSoftDeleteable')
+            ->with([\Dvsa\Olcs\Api\Entity\User\User::class])->once()->andReturnNull();
         $this->repoMap['Note']
             ->shouldReceive('fetchList')
             ->once()
             ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockNote]);
-        $this->repoMap['Note']->shouldReceive('fetchCount')->with($query)->andReturn(5);
-        $this->repoMap['Note']->shouldReceive('hasRows')->with(m::type(Qry::class))->andReturn(1);
+        $this->repoMap['Note']->expects('fetchCount')->with($query)->andReturn(5);
+        $this->repoMap['Note']->expects('hasRows')->with(m::type(Qry::class))->andReturn(1);
 
         $result = $this->sut->handleQuery($query);
 
@@ -67,6 +68,6 @@ final class NoteListTest extends QueryHandlerTestCase
             'count-unfiltered' => 1
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

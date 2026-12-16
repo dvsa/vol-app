@@ -28,6 +28,7 @@ use Dvsa\Olcs\Api\Domain\Command\Result;
 use Dvsa\Olcs\Api\Domain\Repository\Application as ApplicationRepo;
 use Dvsa\Olcs\Api\Domain\Repository\LicenceVehicle as LicenceVehicleRepo;
 use Dvsa\Olcs\Api\Domain\Command\Application\EndInterim as EndInterimCmd;
+use Doctrine\Common\Collections\ArrayCollection;
 
 /**
  * Class WithdrawApplicationTest
@@ -70,7 +71,7 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
         $trafficArea->setId('TA');
 
         $licence = m::mock(Licence::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()->times(3)
             ->andReturn(123)
             ->shouldReceive('getTrafficArea')->with()->once()->andReturn($trafficArea)
             ->getMock();
@@ -79,32 +80,36 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
         $application->setId(1);
         $application->setLicence($licence);
 
-        $application->shouldReceive('getTransportManagers->toArray')
+        $transportManagers = m::mock(ArrayCollection::class);
+        $application->expects('getTransportManagers')->withNoArgs()->andReturn($transportManagers);
+        $transportManagers->shouldReceive('toArray')->withNoArgs()
             ->once()
             ->andReturn(
                 [
                     m::mock(TransportManagerApplication::class)
-                        ->shouldReceive('getId')
+                        ->shouldReceive('getId')->withNoArgs()
                         ->once()
                         ->andReturn(1)
                         ->getMock(),
                     m::mock(TransportManagerApplication::class)
-                        ->shouldReceive('getId')
+                        ->shouldReceive('getId')->withNoArgs()
                         ->once()
                         ->andReturn(2)
                         ->getMock(),
                 ]
             );
 
-        $application->shouldReceive('getCurrentInterimStatus')
+        $application->shouldReceive('getCurrentInterimStatus')->withNoArgs()
             ->andReturn(Application::INTERIM_STATUS_INFORCE)
             ->once()
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->withNoArgs()->times(3)
             ->andReturn(true)
             ->getMock();
         $this->expectedSideEffect(EndInterimCmd::class, ['id' => 1], new Result());
 
-        $licence->shouldReceive('getCommunityLics->toArray')
+        $communityLics = m::mock(ArrayCollection::class);
+        $licence->expects('getCommunityLics')->withNoArgs()->andReturn($communityLics);
+        $communityLics->shouldReceive('toArray')->withNoArgs()
             ->once()
             ->andReturn(
                 [
@@ -113,17 +118,19 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
                 ]
             );
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(532)
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(Application::class));
+            ->with(m::type(Application::class))
+            ->andReturnNull();
 
         $this->repoMap['LicenceVehicle']
             ->shouldReceive('clearSpecifiedDateAndInterimApp')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result1 = new Result();
@@ -191,7 +198,7 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
         $trafficArea->setId('TA');
 
         $licence = m::mock(Licence::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()->times(3)
             ->andReturn(123)
             ->shouldReceive('getTrafficArea')->with()->once()->andReturn($trafficArea)
             ->getMock();
@@ -200,32 +207,36 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
         $application->setId(1);
         $application->setLicence($licence);
 
-        $application->shouldReceive('getTransportManagers->toArray')
+        $transportManagers = m::mock(ArrayCollection::class);
+        $application->expects('getTransportManagers')->withNoArgs()->andReturn($transportManagers);
+        $transportManagers->shouldReceive('toArray')->withNoArgs()
             ->once()
             ->andReturn(
                 [
                     m::mock(TransportManagerApplication::class)
-                        ->shouldReceive('getId')
+                        ->shouldReceive('getId')->withNoArgs()
                         ->once()
                         ->andReturn(1)
                         ->getMock(),
                     m::mock(TransportManagerApplication::class)
-                        ->shouldReceive('getId')
+                        ->shouldReceive('getId')->withNoArgs()
                         ->once()
                         ->andReturn(2)
                         ->getMock(),
                 ]
             );
 
-        $application->shouldReceive('getCurrentInterimStatus')
+        $application->shouldReceive('getCurrentInterimStatus')->withNoArgs()
             ->andReturn(Application::INTERIM_STATUS_INFORCE)
             ->once()
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->withNoArgs()->times(3)
             ->andReturn(true)
             ->getMock();
         $this->expectedSideEffect(EndInterimCmd::class, ['id' => 1], new Result());
 
-        $licence->shouldReceive('getCommunityLics->toArray')
+        $communityLics = m::mock(ArrayCollection::class);
+        $licence->expects('getCommunityLics')->withNoArgs()->andReturn($communityLics);
+        $communityLics->shouldReceive('toArray')->withNoArgs()
             ->once()
             ->andReturn(
                 [
@@ -234,17 +245,19 @@ final class NotTakenUpApplicationTest extends AbstractCommandHandlerTestCase
                 ]
             );
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(532)
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(Application::class));
+            ->with(m::type(Application::class))
+            ->andReturnNull();
 
         $this->repoMap['LicenceVehicle']
             ->shouldReceive('clearSpecifiedDateAndInterimApp')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result1 = new Result();

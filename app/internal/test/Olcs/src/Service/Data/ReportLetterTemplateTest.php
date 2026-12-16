@@ -17,8 +17,7 @@ use Mockery as m;
  */
 final class ReportLetterTemplateTest extends AbstractDataServiceTestCase
 {
-    /** @var ReportLetterTemplate */
-    private $sut;
+    private ReportLetterTemplate $sut;
 
     protected function setUp(): void
     {
@@ -34,9 +33,9 @@ final class ReportLetterTemplateTest extends AbstractDataServiceTestCase
             ->with(m::type(GetList::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) {
-                    $this->assertEquals(CategoryDataService::CATEGORY_REPORT, $dto->getCategory());
-                    $this->assertEquals(CategoryDataService::DOC_SUB_CATEGORY_LETTER, $dto->getSubCategory());
+                function (GetList $dto) {
+                    $this->assertSame(CategoryDataService::CATEGORY_REPORT, $dto->getCategory());
+                    $this->assertSame(CategoryDataService::DOC_SUB_CATEGORY_LETTER, $dto->getSubCategory());
                     return $this->query;
                 }
             );
@@ -54,7 +53,7 @@ final class ReportLetterTemplateTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions());
+        $this->assertSame($expected, $this->sut->fetchListOptions());
     }
 
     public static function dpTestFetchListOptions(): \Iterator

@@ -19,7 +19,7 @@ use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 
-class AbstractEmailHandlerTest extends AbstractCommandHandlerTestCase
+final class AbstractEmailHandlerTest extends AbstractCommandHandlerTestCase
 {
     public function setUp(): void
     {
@@ -71,7 +71,8 @@ class AbstractEmailHandlerTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices[TemplateRenderer::class]
             ->shouldReceive('renderBody')
             ->with(m::type(Message::class), 'some-template', $expectedVariables, 'default')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(SendEmail::class, ['to' => 'to@test.com', 'locale' => 'en_GB', 'subject' => 'some.subject'], new Result());
 
@@ -81,7 +82,9 @@ class AbstractEmailHandlerTest extends AbstractCommandHandlerTestCase
     public function testLicNoAddedForIrhpApplication(): void
     {
         $record = m::mock(IrhpApplication::class);
-        $record->shouldReceive('getLicence->getLicNo')->withNoArgs()->once()->andReturn('OB1234567');
+        $licence = m::mock(Licence::class);
+        $record->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getLicNo')->withNoArgs()->once()->andReturn('OB1234567');
 
         $this->runHandler($record, ['foo' => 'bar'], ['foo' => 'bar', 'licNo' => 'OB1234567']);
     }
@@ -89,7 +92,9 @@ class AbstractEmailHandlerTest extends AbstractCommandHandlerTestCase
     public function testLicNoAddedForBusReg(): void
     {
         $record = m::mock(BusReg::class);
-        $record->shouldReceive('getLicence->getLicNo')->withNoArgs()->once()->andReturn('OB1234567');
+        $licence = m::mock(Licence::class);
+        $record->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getLicNo')->withNoArgs()->once()->andReturn('OB1234567');
 
         $this->runHandler($record, [], ['licNo' => 'OB1234567']);
     }

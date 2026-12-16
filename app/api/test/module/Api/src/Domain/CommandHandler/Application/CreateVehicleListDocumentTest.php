@@ -66,7 +66,7 @@ final class CreateVehicleListDocumentTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->setLicence($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -84,7 +84,8 @@ final class CreateVehicleListDocumentTest extends AbstractCommandHandlerTestCase
             ->andReturn($document)
             ->shouldReceive('save')
             ->once()
-            ->with($document);
+            ->with($document)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -98,6 +99,6 @@ final class CreateVehicleListDocumentTest extends AbstractCommandHandlerTestCase
                 'Document Created'
             ]
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

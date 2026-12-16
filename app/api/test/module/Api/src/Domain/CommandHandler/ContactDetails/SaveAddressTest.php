@@ -58,8 +58,9 @@ final class SaveAddressTest extends AbstractCommandHandlerTestCase
         /** @var AddressEntity $address */
         $address = m::mock(AddressEntity::class)->makePartial();
         $address->setVersion(1);
-        $address->shouldReceive('updateAddress')
-            ->with('address 1', null, null, null, 'Town', 'PostCode', $this->references[Country::class]['GB']);
+        $address->expects('updateAddress')
+            ->with('address 1', null, null, null, 'Town', 'PostCode', $this->references[Country::class]['GB'])
+            ->andReturnNull();
 
         $data = [
             'id' => 111,
@@ -77,7 +78,8 @@ final class SaveAddressTest extends AbstractCommandHandlerTestCase
             ->andReturn($address)
             ->shouldReceive('save')
             ->once()
-            ->with($address);
+            ->with($address)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -105,8 +107,9 @@ final class SaveAddressTest extends AbstractCommandHandlerTestCase
         }
         /** @var AddressEntity $address */
         $address = m::mock(AddressEntity::class)->makePartial();
-        $address->shouldReceive('updateAddress')
-            ->with('address 1', null, null, null, 'Town', 'PostCode', $expectedCountryCode);
+        $address->expects('updateAddress')
+            ->with('address 1', null, null, null, 'Town', 'PostCode', $expectedCountryCode)
+            ->andReturnNull();
 
         $data = [
             'id' => 111,

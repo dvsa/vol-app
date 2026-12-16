@@ -20,9 +20,9 @@ final class GenerateAndStoreWithMultipleAddressesTest extends MockeryTestCase
             ]
         );
 
-        $this->assertEquals([], $command->getGenerateCommandData());
-        $this->assertEquals([], $command->getAddressBookmark());
-        $this->assertEquals([], $command->getSendToAddresses());
-        $this->assertEquals([], $command->getBookmarkBundle());
+        $this->assertSame([], $command->getGenerateCommandData());
+        $this->assertSame([], $command->getAddressBookmark());
+        $this->assertSame([], $command->getSendToAddresses());
+        $this->assertSame([], $command->getBookmarkBundle());
     }
 }

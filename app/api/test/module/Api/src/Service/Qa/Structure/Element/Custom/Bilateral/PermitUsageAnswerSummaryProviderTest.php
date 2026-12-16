@@ -5,18 +5,20 @@ declare(strict_types=1);
 namespace Dvsa\OlcsTest\Api\Service\Qa\Structure\Element\Custom\Bilateral;
 
 use Dvsa\Olcs\Api\Service\Qa\QaContext;
-use Dvsa\Olcs\Api\Service\Qa\QaEntityInterface;
 use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Custom\Bilateral\PermitUsageAnswerSummaryProvider;
 use Dvsa\Olcs\Api\Service\Qa\Structure\Element\ElementInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 /**
  * PermitUsageAnswerSummaryProviderTest
  */
 final class PermitUsageAnswerSummaryProviderTest extends MockeryTestCase
 {
-    private $sut;
+    private PermitUsageAnswerSummaryProvider $sut;
 
     #[\Override]
     public function setUp(): void
@@ -26,7 +28,7 @@ final class PermitUsageAnswerSummaryProviderTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'generic',
             $this->sut->getTemplateName()
         );
@@ -35,8 +37,12 @@ final class PermitUsageAnswerSummaryProviderTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpShouldIncludeSlug')]
     public function testShouldIncludeSlug(mixed $permitUsageList, mixed $expected): void
     {
-        $qaEntity = m::mock(QaEntityInterface::class);
-        $qaEntity->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getPermitUsageList')
+        $qaEntity = m::mock(IrhpPermitApplication::class);
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $qaEntity->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getPermitUsageList')
             ->withNoArgs()
             ->andReturn($permitUsageList);
 
@@ -62,7 +68,7 @@ final class PermitUsageAnswerSummaryProviderTest extends MockeryTestCase
         $answer = 'answer';
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getAnswerValue')
+        $qaContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($answer);
 
@@ -70,7 +76,7 @@ final class PermitUsageAnswerSummaryProviderTest extends MockeryTestCase
 
         $templateVariables = $this->sut->getTemplateVariables($qaContext, $element, $isSnapshot);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['answer' => $answer],
             $templateVariables
         );

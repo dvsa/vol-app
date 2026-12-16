@@ -94,7 +94,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('requireReset')]
@@ -131,12 +131,6 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         $application = self::getApplication(null, null, null);
 
         // Expectations
-        $application->shouldReceive('updateTypeOfLicence')
-            ->with(
-                'Y',
-                $this->mapRefData(Licence::LICENCE_CATEGORY_PSV),
-                $this->mapRefData(Licence::LICENCE_TYPE_STANDARD_NATIONAL)
-            );
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
             ->once()
@@ -144,7 +138,8 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addId('fee', 222);
@@ -182,7 +177,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithAllowedUpdate(): void
@@ -211,10 +206,11 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
                 $this->mapRefData(RefData::APP_VEHICLE_TYPE_HGV),
                 0
             )
-            ->shouldReceive('getLicence')
+            ->andReturnNull()
+            ->shouldReceive('getLicence')->withNoArgs()->once()
             ->andReturn(
                 m::mock(Licence::class)
-                    ->shouldReceive('getId')
+                    ->expects('getId')->withNoArgs()
                     ->andReturn(222)
                     ->getMock()
             );
@@ -225,7 +221,8 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('5 fee(s) cancelled');
@@ -263,7 +260,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithPartPaidApplicationFee(): void
@@ -287,13 +284,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
                 $this->mapRefData(RefData::APP_VEHICLE_TYPE_PSV),
                 0
             )
-            ->shouldReceive('getLicence')
-            ->andReturn(
-                m::mock(Licence::class)
-                ->shouldReceive('getId')
-                ->andReturn(222)
-                ->getMock()
-            );
+            ->andReturnNull();
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
             ->once()
@@ -301,18 +292,16 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $appFee = m::mock(FeeEntity::class);
         $appFee
-            ->shouldReceive('getFeeType->getFeeType->getId')
-            ->andReturn(FeeTypeEntity::FEE_TYPE_APP);
-        $appFee
-            ->shouldReceive('isNewApplicationFee')
+            ->expects('isNewApplicationFee')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('isPaid')
+            ->shouldReceive('isPaid')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('isPartPaid')
+            ->shouldReceive('isPartPaid')->withNoArgs()->once()
             ->andReturn(true);
         $application->setFees(new ArrayCollection([$appFee]));
 
@@ -337,7 +326,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function requireReset(): \Iterator
@@ -550,7 +539,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         ];
     }
 
-    protected static function getCommand(
+    private static function getCommand(
         mixed $niFlag,
         mixed $licenceType,
         mixed $operatorType = null,
@@ -572,7 +561,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         return Cmd::create($data);
     }
 
-    protected static function createRefDataMock(mixed $key): ?m\MockInterface
+    private static function createRefDataMock(mixed $key): ?m\MockInterface
     {
         if ($key === null) {
             return null;
@@ -581,7 +570,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
         return m::mock(RefData::class)->makePartial()->setId($key);
     }
 
-    protected static function getApplication(mixed $niFlag, mixed $licenceType, mixed $operatorType, mixed $vehicleType = null): mixed
+    private static function getApplication(mixed $niFlag, mixed $licenceType, mixed $operatorType, mixed $vehicleType = null): mixed
     {
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
@@ -638,10 +627,11 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
                 $this->mapRefData($expectedVehicleType),
                 $expectedLgvDeclarationConfirmation
             )
-            ->shouldReceive('getLicence')
+            ->andReturnNull()
+            ->shouldReceive('getLicence')->withNoArgs()->once()
             ->andReturn(
                 m::mock(Licence::class)
-                    ->shouldReceive('getId')
+                    ->expects('getId')->withNoArgs()
                     ->andReturn(222)
                     ->getMock()
             );
@@ -652,7 +642,8 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('5 fee(s) cancelled');
@@ -690,7 +681,7 @@ final class UpdateTypeOfLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function dpHandleCommandWithAllowedUpdateGb(): \Iterator

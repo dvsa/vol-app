@@ -41,7 +41,7 @@ use RuntimeException;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
 {
-    protected array $config = [
+    private array $config = [
         'message_queue' => [
             'TransXChangeConsumer_URL' => 'QUEUE_URI',
         ],
@@ -93,7 +93,7 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
     {
         $this->setupMocks();
 
-        $this->mockedSmServices[Queue::class]->shouldReceive('fetchMessages')->andReturn([]);
+        $this->mockedSmServices[Queue::class]->expects('fetchMessages')->with('QUEUE_URI', 10, 60)->andReturn([]);
 
         $command = TransXChangeConsumerCmd::create([]);
         $response = $this->sut->handleCommand($command);
@@ -102,7 +102,7 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
             'No messages to process'
         ];
 
-        $this->assertEquals($messages, $response->getMessages());
+        $this->assertSame($messages, $response->getMessages());
     }
 
     public function testMaxMessagesPerRun(): void
@@ -126,26 +126,26 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
             ->andReturn($messages);
 
         $this->mockedSmServices[Queue::class]
-            ->shouldReceive('deleteMessage')
-            ->times(20 /* Two batches of 10 messages*/);
+            ->shouldReceive('deleteMessage')->with('QUEUE_URI', '1234')
+            ->times(20 /* Two batches of 10 messages*/)
+            ->andReturn([]);
 
         $busRegistration = m::mock(BusRegEntity::class);
-        $busRegistration->shouldReceive('getId')->andReturn(1);
-        $busRegistration->shouldReceive('getRegNo')->andReturn(1);
+        $busRegistration->shouldReceive('getId')->withNoArgs()->times(24)->andReturn(1);
 
         $licence = m::mock(LicenceEntity::class);
-        $licence->shouldReceive('getId')->andReturn(1);
-        $busRegistration->shouldReceive('getLicence')->andReturn($licence);
+        $licence->shouldReceive('getId')->withNoArgs()->times(20)->andReturn(1);
+        $busRegistration->shouldReceive('getLicence')->withNoArgs()->times(20)->andReturn($licence);
 
         $createdBy = m::mock(UserEntity::class);
-        $createdBy->expects('getId')->times(20)->andReturn(1);
-        $busRegistration->expects('getCreatedBy')->times(20)->andReturn($createdBy);
+        $createdBy->expects('getId')->withNoArgs()->times(20)->andReturn(1);
+        $busRegistration->expects('getCreatedBy')->withNoArgs()->times(20)->andReturn($createdBy);
 
         $ebsrSubmission = m::mock(EbsrSubmissionEntity::class);
-        $ebsrSubmission->shouldReceive('getBusReg')->andReturn($busRegistration);
+        $ebsrSubmission->shouldReceive('getBusReg')->withNoArgs()->times(20)->andReturn($busRegistration);
 
         $this->repoMap['EbsrSubmission']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->times(20)
             ->andReturn($ebsrSubmission);
 
         $this->expectedSideEffect(
@@ -181,37 +181,37 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
         );
 
         $this->mockedSmServices[Queue::class]
-            ->shouldReceive('fetchMessages')
+            ->shouldReceive('fetchMessages')->with('QUEUE_URI', 10, 60)
             ->twice()
             ->andReturn($messages);
 
         // The loop should break when the `fetchMessages` call is empty or below the batch size (10).
         $this->mockedSmServices[Queue::class]
-            ->shouldReceive('fetchMessages')
+            ->shouldReceive('fetchMessages')->with('QUEUE_URI', 10, 60)
             ->once()
             ->andReturn([]);
 
         $this->mockedSmServices[Queue::class]
-            ->shouldReceive('deleteMessage')
-            ->times(20 /* Two batches of 10 messages*/);
+            ->shouldReceive('deleteMessage')->with('QUEUE_URI', '1234')
+            ->times(20 /* Two batches of 10 messages*/)
+            ->andReturn([]);
 
         $busRegistration = m::mock(BusRegEntity::class);
-        $busRegistration->shouldReceive('getId')->andReturn(1);
-        $busRegistration->shouldReceive('getRegNo')->andReturn(1);
+        $busRegistration->shouldReceive('getId')->withNoArgs()->times(24)->andReturn(1);
 
         $licence = m::mock(LicenceEntity::class);
-        $licence->shouldReceive('getId')->andReturn(1);
-        $busRegistration->shouldReceive('getLicence')->andReturn($licence);
+        $licence->shouldReceive('getId')->withNoArgs()->times(20)->andReturn(1);
+        $busRegistration->shouldReceive('getLicence')->withNoArgs()->times(20)->andReturn($licence);
 
         $createdBy = m::mock(UserEntity::class);
-        $createdBy->shouldReceive('getId')->andReturn(1);
-        $busRegistration->shouldReceive('getCreatedBy')->andReturn($createdBy);
+        $createdBy->shouldReceive('getId')->withNoArgs()->times(20)->andReturn(1);
+        $busRegistration->shouldReceive('getCreatedBy')->withNoArgs()->times(20)->andReturn($createdBy);
 
         $ebsrSubmission = m::mock(EbsrSubmissionEntity::class);
-        $ebsrSubmission->shouldReceive('getBusReg')->andReturn($busRegistration);
+        $ebsrSubmission->shouldReceive('getBusReg')->withNoArgs()->times(20)->andReturn($busRegistration);
 
         $this->repoMap['EbsrSubmission']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->times(20)
             ->andReturn($ebsrSubmission);
 
         $this->expectedSideEffect(
@@ -247,11 +247,12 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
             ->andReturn($messages);
 
         $this->mockedSmServices[Queue::class]
-            ->shouldReceive('changeMessageVisibility')
-            ->once();
+            ->shouldReceive('changeMessageVisibility')->with('QUEUE_URI', '1234', 0)
+            ->once()
+            ->andReturn([]);
 
         $this->repoMap['EbsrSubmission']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')->with('ExampleTimetable')
             ->andThrow(NotFoundException::class);
 
         $command = TransXChangeConsumerCmd::create([]);
@@ -273,13 +274,13 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
             ->andReturn($messages);
 
         $this->mockedSmServices[Queue::class]
-            ->expects('changeMessageVisibility');
+            ->expects('changeMessageVisibility')->with('QUEUE_URI', '1234', 0)->andReturn([]);
 
         $ebsrSubmission = m::mock(EbsrSubmissionEntity::class);
-        $ebsrSubmission->shouldReceive('getBusReg')->andReturn(null);
+        $ebsrSubmission->expects('getBusReg')->withNoArgs()->andReturn(null);
 
         $this->repoMap['EbsrSubmission']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')->with('ExampleTimetable')
             ->andReturn($ebsrSubmission);
 
         $command = TransXChangeConsumerCmd::create([]);
@@ -297,14 +298,16 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
             ->with('QUEUE_URI', 10, 60)
             ->andReturn($messages);
 
-        $this->repoMap['EbsrSubmission']->expects('fetchById')->andThrow(RuntimeException::class);
+        $this->repoMap['EbsrSubmission']->expects('fetchById')
+            ->with('ExampleTimetable')->andThrow(RuntimeException::class);
 
-        $this->mockedSmServices[Queue::class]->expects('changeMessageVisibility');
+        $this->mockedSmServices[Queue::class]->expects('changeMessageVisibility')->with('QUEUE_URI', '1234', 0)
+            ->andReturn([]);
 
         $command = TransXChangeConsumerCmd::create([]);
 
         // Exception will be caught, logged, and visibility reset, then rethrown.
-        $this->expectException(Exception::class);
+        $this->expectException(RuntimeException::class);
 
         $this->sut->handleCommand($command);
     }
@@ -313,15 +316,15 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
     {
         $this->setupMocks();
 
-        $this->xmlFilter->expects('filter')->andReturn([
+        $this->xmlFilter->expects('filter')->with([])->andReturn([
             'error' => 'Something went wrong.'
         ]);
 
         $messages = [$this->createQueueMessage('Timetable', 'ExampleTimetable.xml')];
 
         $busRegistration = m::mock(BusRegEntity::class);
-        $busRegistration->expects('getId')->andReturn(999);
-        $busRegistration->expects('getRegNo')->andReturn('123456789/999');
+        $busRegistration->expects('getId')->withNoArgs()->andReturn(999);
+        $busRegistration->expects('getRegNo')->withNoArgs()->andReturn('123456789/999');
 
         $licence = m::mock(LicenceEntity::class);
         $licence->expects('getId')->withNoArgs()->andReturn(888);
@@ -331,7 +334,7 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
         $ebsrSubmission->expects('getBusReg')->withNoArgs()->andReturn($busRegistration);
 
         $this->repoMap['EbsrSubmission']
-            ->expects('fetchById')
+            ->expects('fetchById')->with('ExampleTimetable')
             ->andReturn($ebsrSubmission);
 
         $this->mockedSmServices[Queue::class]
@@ -340,7 +343,7 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
             ->andReturn($messages);
 
         $this->mockedSmServices[Queue::class]
-            ->expects('deleteMessage');
+            ->expects('deleteMessage')->with('QUEUE_URI', '1234')->andReturn([]);
 
         $this->expectedSideEffect(
             CreateTaskCmd::class,
@@ -353,7 +356,7 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
         $this->sut->handleCommand($command);
     }
 
-    protected function createQueueMessage(string $type, string $inputDocumentName, ?string $scale = null): array
+    private function createQueueMessage(string $type, string $inputDocumentName, ?string $scale = null): array
     {
         $body = "<xml></xml>";
 
@@ -373,7 +376,7 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
         ];
     }
 
-    protected function setupMocks(int $maxMessages = 100): void
+    private function setupMocks(int $maxMessages = 100): void
     {
         $transXChangeXmlMapping = m::mock(SpecificationInterface::class);
         $this->xmlParser = m::mock(ParseXmlString::class);
@@ -382,21 +385,21 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
             ->with($transXChangeXmlMapping)
             ->andReturnSelf();
 
-        $this->xmlParser->shouldReceive('filter')->andReturn([]);
+        $this->xmlParser->shouldReceive('filter')->with('"<xml><\\/xml>"')->andReturn([]);
         $this->xmlFilter->shouldReceive('filter')->byDefault()->andReturn([
             'files' => ['ExampleTimetable.xml']
         ]);
 
         $this->xmlValidator = m::mock(Xsd::class);
-        $this->xmlValidator->shouldReceive('setXsd')->andReturnSelf();
-        $this->xmlValidator->shouldReceive('isValid')->andReturn(true);
+        $this->xmlValidator->expects('setXsd')->andReturnSelf();
+        $this->xmlValidator->shouldReceive('isValid')->with([])->andReturn(true);
 
         $filterPluginManager = m::mock(FilterPluginManager::class);
-        $filterPluginManager->shouldReceive('get')->with(ParseXmlString::class)->andReturn($this->xmlParser);
-        $filterPluginManager->shouldReceive('get')->with(MapXmlFile::class)->andReturn($this->xmlFilter);
+        $filterPluginManager->expects('get')->with(ParseXmlString::class)->andReturn($this->xmlParser);
+        $filterPluginManager->expects('get')->with(MapXmlFile::class)->andReturn($this->xmlFilter);
 
         $validatorManager = m::mock(ValidatorPluginManager::class);
-        $validatorManager->shouldReceive('get')->with(Xsd::class)->andReturn($this->xmlValidator);
+        $validatorManager->expects('get')->with(Xsd::class)->andReturn($this->xmlValidator);
 
         $this->config['ebsr']['max_messages_per_run'] = $maxMessages;
 
@@ -416,7 +419,7 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
 
         foreach ($this->repoMap as $alias => $service) {
             $this->repoManager
-                ->shouldReceive('get')
+                ->expects('get')
                 ->with($alias)
                 ->andReturn($service);
         }
@@ -440,10 +443,11 @@ final class TransXChangeConsumerTest extends AbstractCommandHandlerTestCase
             'SessionToken' => 'session_token',
         ];
 
-        m::mock('overload:\Aws\Sts\StsClient')->shouldReceive('AssumeRole')->andReturn($stsAssumeRoleResult);
+        m::mock('overload:\Aws\Sts\StsClient')->shouldAllowMockingMethod('AssumeRole')->expects('AssumeRole')->andReturn($stsAssumeRoleResult);
         m::mock('overload:\Aws\Sqs\SqsClient');
         $this->s3Client = m::mock('overload:\Aws\S3\S3Client');
-        $this->s3Client->shouldReceive('getObject')->andReturn(new \Aws\Result(['Body' => '']));
+        $this->s3Client->shouldAllowMockingMethod('getObject')->shouldReceive('getObject')
+            ->with(['Bucket' => 'txc-local-output', 'Key' => 'ExampleTimetable.xml'])->andReturn(new \Aws\Result(['Body' => '']));
 
         $this->sut->__invoke($sm, TransXChangeConsumer::class);
         $this->sut->setQueueService($this->mockedSmServices[Queue::class]);

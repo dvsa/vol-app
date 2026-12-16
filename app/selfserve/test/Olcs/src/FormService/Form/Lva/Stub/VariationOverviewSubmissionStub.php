@@ -9,7 +9,7 @@ use Olcs\FormService\Form\Lva\VariationOverviewSubmission;
 /**
  * Stub class for VariationOverviewSubmission
  */
-class VariationOverviewSubmissionStub extends VariationOverviewSubmission
+final class VariationOverviewSubmissionStub extends VariationOverviewSubmission
 {
     #[\Override]
     public function alterForm(\Laminas\Form\FormInterface $form, array $data, array $params): void
