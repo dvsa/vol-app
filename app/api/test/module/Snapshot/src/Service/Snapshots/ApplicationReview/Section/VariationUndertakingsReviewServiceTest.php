@@ -10,8 +10,7 @@ declare(strict_types=1);
 
 namespace Dvsa\OlcsTest\Snapshot\Service\Snapshots\ApplicationReview\Section;
 
-use Mockery as m;
-use Mockery\Adapter\Phpunit\MockeryTestCase;
+use PHPUnit\Framework\TestCase;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\ApplicationReview\Section\AbstractReviewServiceServices;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\ApplicationReview\Section\VariationUndertakingsReviewService;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
@@ -25,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  *
  * @author Rob Caiger <rob@clocal.co.uk>
  */
-final class VariationUndertakingsReviewServiceTest extends MockeryTestCase
+final class VariationUndertakingsReviewServiceTest extends TestCase
 {
     private const string SIGNATURE_GB = '[sign: [undertakings_directors_signature] [markup-application_undertakings_signature_address_gb]]';
     private const string SIGNATURE_NI = '[sign: [undertakings_directors_signature] [markup-application_undertakings_signature_address_ni]]';
@@ -35,16 +34,15 @@ final class VariationUndertakingsReviewServiceTest extends MockeryTestCase
     #[\Override]
     public function setUp(): void
     {
-        $translator = m::mock(TranslatorInterface::class);
-        $translator->shouldReceive('translate')
-            ->with('markup-application_undertakings_signature')
-            ->andReturn('[sign: %s %s]');
-        $translator->shouldReceive('translate')->andReturnUsing(static fn(string $key): string => '[' . $key . ']');
+        $translator = $this->createStub(TranslatorInterface::class);
+        $translator->method('translate')->willReturnCallback(
+            static fn(string $key): string => $key === 'markup-application_undertakings_signature'
+                ? '[sign: %s %s]'
+                : '[' . $key . ']'
+        );
 
-        $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
-            ->withNoArgs()
-            ->andReturn($translator);
+        $abstractReviewServiceServices = $this->createStub(AbstractReviewServiceServices::class);
+        $abstractReviewServiceServices->method('getTranslator')->willReturn($translator);
 
         $this->sut = new VariationUndertakingsReviewService($abstractReviewServiceServices);
     }
