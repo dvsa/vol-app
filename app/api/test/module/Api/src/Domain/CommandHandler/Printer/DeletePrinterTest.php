@@ -43,28 +43,29 @@ final class DeletePrinterTest extends AbstractCommandHandlerTestCase
         );
 
         $mockPrinter = m::mock(PrinterEntity::class)
-            ->shouldReceive('canDelete')
+            ->shouldReceive('canDelete')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(111)
             ->once()
             ->getMock();
 
         $this->repoMap['Printer']
-            ->shouldReceive('fetchWithTeams')
+            ->shouldReceive('fetchWithTeams')->with(111)
             ->once()
             ->andReturn($mockPrinter)
             ->shouldReceive('delete')
             ->with($mockPrinter)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);
 
         $res = $result->toArray();
-        $this->assertEquals(111, $res['id']['printer']);
-        $this->assertEquals('Printer deleted successfully', $res['messages'][0]);
+        $this->assertSame(111, $res['id']['printer']);
+        $this->assertSame('Printer deleted successfully', $res['messages'][0]);
     }
 
     public function testHandleCommandValidateOnly(): void
@@ -77,13 +78,13 @@ final class DeletePrinterTest extends AbstractCommandHandlerTestCase
         );
 
         $mockPrinter = m::mock(PrinterEntity::class)
-            ->shouldReceive('canDelete')
+            ->shouldReceive('canDelete')->withNoArgs()
             ->andReturn(true)
             ->once()
             ->getMock();
 
         $this->repoMap['Printer']
-            ->shouldReceive('fetchWithTeams')
+            ->shouldReceive('fetchWithTeams')->with(111)
             ->once()
             ->andReturn($mockPrinter)
             ->getMock();
@@ -91,7 +92,7 @@ final class DeletePrinterTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         $res = $result->toArray();
-        $this->assertEquals('Ready to remove', $res['messages'][0]);
+        $this->assertSame('Ready to remove', $res['messages'][0]);
     }
 
     public function testHandleCommandWithException(): void
@@ -106,13 +107,13 @@ final class DeletePrinterTest extends AbstractCommandHandlerTestCase
         );
 
         $mockPrinter = m::mock(PrinterEntity::class)
-            ->shouldReceive('canDelete')
+            ->shouldReceive('canDelete')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
 
         $this->repoMap['Printer']
-            ->shouldReceive('fetchWithTeams')
+            ->shouldReceive('fetchWithTeams')->with(111)
             ->once()
             ->andReturn($mockPrinter)
             ->getMock();

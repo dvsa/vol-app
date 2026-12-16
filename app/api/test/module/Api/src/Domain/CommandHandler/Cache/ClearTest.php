@@ -32,7 +32,9 @@ final class ClearTest extends AbstractCommandHandlerTestCase
         $this->currentUser = m::mock(User::class);
 
         $authService = m::mock(AuthorizationService::class);
-        $authService->shouldReceive('getIdentity->getUser')->andReturn($this->currentUser);
+        $identity = m::mock();
+        $authService->shouldReceive('getIdentity')->withNoArgs()->zeroOrMoreTimes()->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->andReturn($this->currentUser);
         $this->mockedSmServices[AuthorizationService::class] = $authService;
 
         $this->mockedSmServices['config'] = [
@@ -62,7 +64,7 @@ final class ClearTest extends AbstractCommandHandlerTestCase
 
     private function givenSystemUser(bool $isSystemUser = true): void
     {
-        $this->currentUser->shouldReceive('isSystemUser')->andReturn($isSystemUser);
+        $this->currentUser->shouldReceive('isSystemUser')->withNoArgs()->andReturn($isSystemUser);
     }
 
     /**
@@ -102,7 +104,7 @@ final class ClearTest extends AbstractCommandHandlerTestCase
         $this->givenSystemUser();
 
         $this->redis
-            ->expects('dbSize')
+            ->expects('dbSize')->withNoArgs()
             ->andReturn(75);
 
         $this->redis->shouldNotReceive('flushDB');
@@ -126,12 +128,12 @@ final class ClearTest extends AbstractCommandHandlerTestCase
         $this->givenSystemUser();
 
         $this->redis
-            ->expects('dbSize')
+            ->expects('dbSize')->withNoArgs()
             ->twice()
             ->andReturn(75, 5);
 
         $this->redis
-            ->expects('flushDB')
+            ->expects('flushDB')->withNoArgs()
             ->andReturnTrue();
 
         $command = Command::create([
@@ -212,7 +214,7 @@ final class ClearTest extends AbstractCommandHandlerTestCase
         $this->givenSystemUser();
 
         $this->redis
-            ->expects('dbSize')
+            ->expects('dbSize')->withNoArgs()
             ->andThrow(new \RuntimeException('Redis unavailable'));
 
         $this->expectException(\RuntimeException::class);
@@ -357,8 +359,8 @@ final class ClearTest extends AbstractCommandHandlerTestCase
             )
             ->andReturn(['key-a', 'key-b'], ['key-c']);
 
-        $this->redis->expects('del')->with(['key-a', 'key-b']);
-        $this->redis->expects('del')->with(['key-c']);
+        $this->redis->expects('del')->with(['key-a', 'key-b'])->andReturn(0);
+        $this->redis->expects('del')->with(['key-c'])->andReturn(0);
 
         $result = $this->sut->handleCommand(Command::create([
             'namespace' => 'translation_key, cqrs',
@@ -398,8 +400,8 @@ final class ClearTest extends AbstractCommandHandlerTestCase
                 return $pages[$call++][1];
             });
 
-        $this->redis->expects('del')->with(['key-a', 'key-b']);
-        $this->redis->expects('del')->with(['key-c']);
+        $this->redis->expects('del')->with(['key-a', 'key-b'])->andReturn(0);
+        $this->redis->expects('del')->with(['key-c'])->andReturn(0);
 
         $result = $this->sut->handleCommand(Command::create([
             'namespace' => 'sys_param',

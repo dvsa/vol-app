@@ -70,12 +70,12 @@ final class UploadEvidenceTest extends QueryHandlerTestCase
 
         foreach ($result['financialEvidence']['documents'] as $index => $document) {
             $this->assertArrayHasKey('identifier', $document);
-            $this->assertEquals('doc' . ($index + 1), $document['identifier']);
+            $this->assertSame('doc' . ($index + 1), $document['identifier']);
         }
 
         foreach ($result['supportingEvidence'] as $index => $document) {
             $this->assertArrayHasKey('identifier', $document);
-            $this->assertEquals('doc' . ($index + 1), $document['identifier']);
+            $this->assertSame('doc' . ($index + 1), $document['identifier']);
         }
     }
 }

@@ -38,7 +38,7 @@ final class TranslateableTextParameterHandlerTest extends MockeryTestCase
     {
         $parameter = ['value' => '87'];
 
-        $this->assertEquals(
+        $this->assertSame(
             '87',
             $this->sut->handle($parameter)
         );
@@ -49,7 +49,7 @@ final class TranslateableTextParameterHandlerTest extends MockeryTestCase
         $unformattedValue = '42.00';
         $formattedValue = '42';
 
-        $this->helper->shouldReceive('__invoke')
+        $this->helper->shouldAllowMockingMethod('__invoke')->expects('__invoke')
             ->with($unformattedValue)
             ->andReturn($formattedValue);
 
@@ -58,7 +58,7 @@ final class TranslateableTextParameterHandlerTest extends MockeryTestCase
             'formatter' => $this->helperName
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $formattedValue,
             $this->sut->handle($parameter)
         );

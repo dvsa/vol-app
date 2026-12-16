@@ -32,7 +32,7 @@ final class ConditionUndertakingEntityTest extends EntityTester
 
         $entity = new Entity($mockConditionType, true, true);
 
-        $this->assertEquals($mockConditionType, $entity->getConditionType());
+        $this->assertSame($mockConditionType, $entity->getConditionType());
         $this->assertTrue($entity->getIsFulfilled());
         $this->assertTrue($entity->getIsDraft());
     }

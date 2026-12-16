@@ -16,6 +16,7 @@ use Dvsa\Olcs\Utils\Translation\NiTextTranslation;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
+use OlcsTest\Controller\Lva\Traits\Stubs\VariationControllerTraitStub;
 
 /**
  * Variation Controller Trait Test
@@ -24,7 +25,7 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class VariationControllerTraitTest extends MockeryTestCase
 {
-    protected $sut;
+    private VariationControllerTraitStub $sut;
 
 
     #[\Override]
@@ -131,7 +132,7 @@ final class VariationControllerTraitTest extends MockeryTestCase
 
         $response = $this->sut->callGetSectionsForView();
 
-        $this->assertEquals($expected, $response);
+        $this->assertSame($expected, $response);
     }
 
     public static function dpGetSectionsForView(): \Iterator
@@ -195,7 +196,7 @@ final class VariationControllerTraitTest extends MockeryTestCase
 
         $response = $this->sut->callGetSectionsForView();
 
-        $this->assertEquals($expected, $response);
+        $this->assertSame($expected, $response);
     }
 
     /**
@@ -203,15 +204,14 @@ final class VariationControllerTraitTest extends MockeryTestCase
      *
      * @param array $applicationData
      */
-    protected function setupGetApplicationData(mixed $applicationData): void
+    private function setupGetApplicationData(mixed $applicationData): void
     {
         $mockResponse = m::mock();
-        $mockResponse->shouldReceive('isNotFound')->andReturn(false);
-        $mockResponse->shouldReceive('isOk')->andReturn(true);
-        $mockResponse->shouldReceive('getResult')->andReturn($applicationData);
+        $mockResponse->expects('isOk')->withNoArgs()->andReturn(true);
+        $mockResponse->expects('getResult')->withNoArgs()->andReturn($applicationData);
 
         $mockPluginManager = m::mock(\Laminas\Mvc\Controller\PluginManager::class)->makePartial();
         $this->sut->setPluginManager($mockPluginManager);
-        $mockPluginManager->shouldReceive('get')->with('handleQuery', null)->andReturn($mockResponse);
+        $mockPluginManager->expects('get')->with('handleQuery', null)->andReturn($mockResponse);
     }
 }

@@ -28,7 +28,7 @@ final class ApplicantNameTest extends \PHPUnit\Framework\TestCase
         $bookmark = new ApplicantName();
         $bookmark->setData($data);
 
-        $this->assertEquals($expected, $bookmark->render());
+        $this->assertSame($expected, $bookmark->render());
     }
 
     public static function renderDataProvider(): \Iterator

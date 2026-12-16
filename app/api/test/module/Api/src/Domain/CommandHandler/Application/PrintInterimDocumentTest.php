@@ -52,7 +52,7 @@ final class PrintInterimDocumentTest extends AbstractCommandHandlerTestCase
         $application->setIsVariation($isVariation);
         $application->setVehicleType(new RefData($vehicleType));
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -69,7 +69,7 @@ final class PrintInterimDocumentTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function dpHandleCommand(): \Iterator

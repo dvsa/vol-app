@@ -41,7 +41,7 @@ final class QuestionEntityTest extends EntityTester
 
         $this->entity->setQuestionType($questionType);
 
-        $this->assertEquals($expected, $this->entity->isCustom());
+        $this->assertSame($expected, $this->entity->isCustom());
     }
 
     public static function dpIsCustom(): \Iterator
@@ -57,7 +57,7 @@ final class QuestionEntityTest extends EntityTester
     {
         $this->entity->setQuestionTexts($questionTexts);
 
-        $this->assertEquals($expected, $this->entity->getActiveQuestionText($dateToCheck));
+        $this->assertSame($expected, $this->entity->getActiveQuestionText($dateToCheck));
     }
 
     public static function dpGetActiveQuestionText(): array
@@ -124,7 +124,7 @@ final class QuestionEntityTest extends EntityTester
         $entity = m::mock(Entity::class)->makePartial();
         $entity->setOptionSource($optionSourceAsJson);
 
-        $this->assertEquals(
+        $this->assertSame(
             $optionSourceAsArray,
             $entity->getDecodedOptionSource()
         );
@@ -137,43 +137,44 @@ final class QuestionEntityTest extends EntityTester
         $answerValue = 'foo';
 
         $answer1 = m::mock(Answer::class);
-        $answer1->shouldReceive('getQuestionText->getId')
+        $questionText = m::mock(QuestionTextEntity::class);
+        $answer1->expects('getQuestionText')->withNoArgs()->andReturn($questionText);
+        $questionText->expects('getId')
             ->withNoArgs()
             ->andReturn(70);
 
         $answer2 = m::mock(Answer::class);
-        $answer2->shouldReceive('getValue')
+        $answer2->expects('getValue')
             ->withNoArgs()
             ->andReturn($answerValue);
-        $answer2->shouldReceive('getQuestionText->getId')
+        $questionTextMock = m::mock(QuestionTextEntity::class);
+        $answer2->expects('getQuestionText')->withNoArgs()->andReturn($questionTextMock);
+        $questionTextMock->expects('getId')
             ->withNoArgs()
             ->andReturn($activeQuestionTextId);
 
         $answer3 = m::mock(Answer::class);
-        $answer3->shouldReceive('getQuestionText->getId')
-            ->withNoArgs()
-            ->andReturn(80);
 
         $answersArrayCollection = new ArrayCollection([$answer1, $answer2, $answer3]);
 
         $qaEntity = m::mock(QaEntityInterface::class);
-        $qaEntity->shouldReceive('getAnswers')
+        $qaEntity->shouldAllowMockingMethod('getAnswers')->expects('getAnswers')
             ->withNoArgs()
             ->andReturn($answersArrayCollection);
 
         $applicationPathLockedOn = m::mock(\DateTime::class);
 
         $activeQuestionText = m::mock(QuestionTextEntity::class);
-        $activeQuestionText->shouldReceive('getId')
+        $activeQuestionText->expects('getId')
             ->withNoArgs()
             ->andReturn($activeQuestionTextId);
 
         $entity = m::mock(Entity::class)->makePartial();
-        $entity->shouldReceive('getActiveQuestionText')
+        $entity->expects('getActiveQuestionText')
             ->with($applicationPathLockedOn)
             ->andReturn($activeQuestionText);
 
-        $this->assertEquals(
+        $this->assertSame(
             $answerValue,
             $entity->getStandardAnswer($qaEntity, $applicationPathLockedOn)
         );

@@ -24,13 +24,13 @@ final class GenericItemTest extends TestCase
 
         $mockParams = m::mock(Params::class);
 
-        $mockParams->shouldReceive('fromRoute')->with('case')->andReturn(21);
-        $mockParams->shouldReceive('fromRoute')->with('application')->andReturn(75);
+        $mockParams->expects('fromRoute')->with('case')->andReturn(21);
+        $mockParams->expects('fromRoute')->with('application')->andReturn(75);
 
         $sut = new GenericItem(['case', 'id' => 'application']);
         $sut->setParams($mockParams);
         $data = $sut->provideParameters();
 
-        $this->assertEquals($expected, $data);
+        $this->assertSame($expected, $data);
     }
 }

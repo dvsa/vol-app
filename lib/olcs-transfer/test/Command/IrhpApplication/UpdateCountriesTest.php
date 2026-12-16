@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpApplication\UpdateCountries;
  */
 final class UpdateCountriesTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 111,
@@ -20,9 +20,9 @@ final class UpdateCountriesTest extends \PHPUnit\Framework\TestCase
 
         $command = UpdateCountries::create($data);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals(['DE', 'NL'], $command->getCountries());
-        $this->assertEquals(
+        $this->assertSame(111, $command->getId());
+        $this->assertSame(['DE', 'NL'], $command->getCountries());
+        $this->assertSame(
             [
                 'id' => 111,
                 'countries' => ['DE', 'NL'],

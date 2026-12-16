@@ -13,6 +13,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Repository\Cases as CasesRepo;
 use Dvsa\Olcs\Transfer\Query\Cases\ByTransportManager as Qry;
 use Mockery as m;
+use Doctrine\ORM\Query;
 
 /**
  * ByTransportManager Test
@@ -32,18 +33,18 @@ final class ByTransportManagerTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')->with([])->once()->andReturn('foo');
 
-        $this->repoMap['Cases']->shouldReceive('fetchList')
-            ->with($query, m::type('integer'))
+        $this->repoMap['Cases']->expects('fetchList')
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult]);
 
-        $this->repoMap['Cases']->shouldReceive('fetchCount')
+        $this->repoMap['Cases']->expects('fetchCount')
             ->with($query)
             ->andReturn(2);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(2, $result['count']);
-        $this->assertEquals($result['result'], ['foo']);
+        $this->assertSame(2, $result['count']);
+        $this->assertSame($result['result'], ['foo']);
     }
 }

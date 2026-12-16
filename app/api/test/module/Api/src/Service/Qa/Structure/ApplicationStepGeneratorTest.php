@@ -17,6 +17,8 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\Element\ElementInterface;
 use Dvsa\Olcs\Api\Service\Qa\Structure\ValidatorList;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Generic\Question;
+use Dvsa\Olcs\Api\Entity\Generic\QuestionText;
 
 /**
  * ApplicationStepGeneratorTest
@@ -36,26 +38,26 @@ final class ApplicationStepGeneratorTest extends MockeryTestCase
         $elementContainer = 'element-container';
 
         $question = m::mock(Question::class);
-        $question->shouldReceive('getId')
-            ->andReturn($questionId);
-        $question->shouldReceive('getActiveQuestionText->getQuestionShortKey')
+        $activeQuestionText = m::mock(QuestionText::class);
+        $question->expects('getActiveQuestionText')->withNoArgs()->andReturn($activeQuestionText);
+        $activeQuestionText->expects('getQuestionShortKey')
             ->withNoArgs()
             ->andReturn($questionShortKey);
-        $question->shouldReceive('getSlug')
+        $question->expects('getSlug')
             ->withNoArgs()
             ->andReturn($questionSlug);
 
         $applicationStepEntity = m::mock(ApplicationStepEntity::class);
-        $applicationStepEntity->shouldReceive('getFieldsetName')
+        $applicationStepEntity->expects('getFieldsetName')->withNoArgs()
             ->andReturn($fieldsetName);
-        $applicationStepEntity->shouldReceive('getQuestion')
+        $applicationStepEntity->expects('getQuestion')->withNoArgs()
             ->andReturn($question);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getApplicationStepEntity')
+        $qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStepEntity);
-        $qaContext->shouldReceive('isApplicationStepEnabled')
+        $qaContext->expects('isApplicationStepEnabled')
             ->withNoArgs()
             ->andReturnTrue();
 
@@ -63,26 +65,26 @@ final class ApplicationStepGeneratorTest extends MockeryTestCase
         $validatorList = m::mock(ValidatorList::class);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->shouldReceive('getValidatorList')
+        $elementGeneratorContext->expects('getValidatorList')
             ->withNoArgs()
             ->andReturn($validatorList);
 
         $formControlStrategy = m::mock(FormControlStrategyInterface::class);
-        $formControlStrategy->shouldReceive('getFrontendType')
+        $formControlStrategy->expects('getFrontendType')->withNoArgs()
             ->andReturn($frontendType);
-        $formControlStrategy->shouldReceive('getElement')
+        $formControlStrategy->expects('getElement')
             ->with($elementGeneratorContext)
             ->andReturn($element);
 
         $formControlServiceManager = m::mock(FormControlServiceManager::class);
-        $formControlServiceManager->shouldReceive('getByApplicationStep')
+        $formControlServiceManager->expects('getByApplicationStep')
             ->with($applicationStepEntity)
             ->andReturn($formControlStrategy);
 
         $applicationStep = m::mock(ApplicationStep::class);
 
         $applicationStepFactory = m::mock(ApplicationStepFactory::class);
-        $applicationStepFactory->shouldReceive('create')
+        $applicationStepFactory->expects('create')
             ->with(
                 $frontendType,
                 $fieldsetName,
@@ -95,7 +97,7 @@ final class ApplicationStepGeneratorTest extends MockeryTestCase
             ->andReturn($applicationStep);
 
         $elementGeneratorContextGenerator = m::mock(ElementGeneratorContextGenerator::class);
-        $elementGeneratorContextGenerator->shouldReceive('generate')
+        $elementGeneratorContextGenerator->expects('generate')
             ->with($qaContext, $elementContainer)
             ->andReturn($elementGeneratorContext);
 

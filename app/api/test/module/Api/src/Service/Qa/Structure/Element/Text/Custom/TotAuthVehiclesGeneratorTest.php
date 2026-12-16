@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\TranslateableTextParameter;
 use Dvsa\Olcs\Api\Service\Qa\Structure\ValidatorList;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Service\Qa\Structure\Validator;
 
 /**
  * TotAuthVehiclesGeneratorTest
@@ -28,35 +29,41 @@ final class TotAuthVehiclesGeneratorTest extends MockeryTestCase
         $validator = m::mock(Validator::class);
         $validator->shouldReceive('setParameter')
             ->with('max', $totAuthVehicles)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $validatorList = m::mock(ValidatorList::class);
-        $validatorList->shouldReceive('getValidatorByRule')
+        $validatorList->expects('getValidatorByRule')
             ->with('LessThan')
             ->andReturn($validator);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->shouldReceive('getQaEntity->getLicence->getTotAuthVehicles')
+        $qaEntity = m::mock();
+        $elementGeneratorContext->expects('getQaEntity')->withNoArgs()->andReturn($qaEntity);
+        $licence = m::mock();
+        $qaEntity->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getTotAuthVehicles')->withNoArgs()
             ->andReturn($totAuthVehicles);
-        $elementGeneratorContext->shouldReceive('getValidatorList')
+        $elementGeneratorContext->expects('getValidatorList')->withNoArgs()
             ->andReturn($validatorList);
 
         $hintTranslateableTextParameter = m::mock(TranslateableTextParameter::class);
         $hintTranslateableTextParameter->shouldReceive('setValue')
             ->with($totAuthVehicles)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $hintTranslateableText = m::mock(TranslateableText::class);
-        $hintTranslateableText->shouldReceive('getParameter')
+        $hintTranslateableText->expects('getParameter')
             ->with(0)
             ->andReturn($hintTranslateableTextParameter);
 
         $text = m::mock(Text::class);
-        $text->shouldReceive('getHint')
+        $text->expects('getHint')->withNoArgs()
             ->andReturn($hintTranslateableText);
 
         $textGenerator = m::mock(TextGenerator::class);
-        $textGenerator->shouldReceive('generate')
+        $textGenerator->expects('generate')
             ->with($elementGeneratorContext)
             ->andReturn($text);
 

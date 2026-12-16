@@ -77,10 +77,10 @@ final class FilesystemTest extends m\Adapter\Phpunit\MockeryTestCase
             protected function getLock($path): LockInterface
             {
                 $mock =  m::mock(FlockStore::class, LockInterface::class)
-                    ->shouldReceive('isAcquired')
+                    ->shouldReceive('isAcquired')->withNoArgs()
                     ->times(3)
                     ->andReturnFalse()
-                    ->shouldReceive('acquire')
+                    ->shouldReceive('acquire')->with(true)
                     ->andThrow(LockConflictedException::class)
                     ->times(4)
                     ->getMock();

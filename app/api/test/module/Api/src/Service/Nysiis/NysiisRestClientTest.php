@@ -51,10 +51,10 @@ final class NysiisRestClientTest extends MockeryTestCase
         $restResponse->setContent($outputJson);
 
         $restClient = $this->basicRestClient($inputJson);
-        $restClient->shouldReceive('send')->once()->andReturn($restResponse);
+        $restClient->shouldReceive('send')->withNoArgs()->once()->andReturn($restResponse);
 
         $sut = new NysiisRestClient($restClient);
-        $this->assertEquals($returnedArray, $sut->makeRequest($volFirstName, $volFamilyName));
+        $this->assertSame($returnedArray, $sut->makeRequest($volFirstName, $volFamilyName));
     }
 
     /**
@@ -80,7 +80,7 @@ final class NysiisRestClientTest extends MockeryTestCase
         $inputJson = '{"volFirstName":"' . $volFirstName . '","volFamilyName":"' . $volFamilyName . '"}';
 
         $restClient = $this->basicRestClient($inputJson);
-        $restClient->shouldReceive('send')->once()->andReturn($response);
+        $restClient->shouldReceive('send')->withNoArgs()->once()->andReturn($response);
 
         $this->expectException(NysiisException::class);
 
@@ -115,9 +115,11 @@ final class NysiisRestClientTest extends MockeryTestCase
     public function basicRestClient(mixed $inputJson): mixed
     {
         $restClient = m::mock(RestClient::class);
-        $restClient->shouldReceive('setEncType')->with('application/json; charset=UTF-8')->once();
-        $restClient->shouldReceive('getRequest->setMethod')->with(HttpRequest::METHOD_POST)->once();
-        $restClient->shouldReceive('getRequest->setContent')->with($inputJson)->once();
+        $restClient->shouldReceive('setEncType')->with('application/json; charset=UTF-8')->once()->andReturnNull();
+        $request = m::mock(HttpRequest::class);
+        $restClient->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($request);
+        $request->shouldReceive('setMethod')->with(HttpRequest::METHOD_POST)->once()->andReturnNull();
+        $request->shouldReceive('setContent')->with($inputJson)->once()->andReturnNull();
 
         return $restClient;
     }

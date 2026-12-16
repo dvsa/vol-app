@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Replacement\Update;
  */
 final class UpdateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 22,
@@ -21,8 +21,8 @@ final class UpdateTest extends \PHPUnit\Framework\TestCase
 
         $command = Update::create($data);
 
-        $this->assertEquals($data['id'], $command->getId());
-        $this->assertEquals($data['placeholder'], $command->getPlaceholder());
-        $this->assertEquals($data['replacementText'], $command->getReplacementText());
+        $this->assertSame($data['id'], $command->getId());
+        $this->assertSame($data['placeholder'], $command->getPlaceholder());
+        $this->assertSame($data['replacementText'], $command->getReplacementText());
     }
 }

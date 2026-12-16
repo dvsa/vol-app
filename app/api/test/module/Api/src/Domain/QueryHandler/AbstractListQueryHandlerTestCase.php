@@ -65,12 +65,12 @@ abstract class AbstractListQueryHandlerTestCase extends QueryHandlerTestCase
         $mockResult->shouldReceive('serialize')->once()->andReturn('EXPECT');
 
         $this->repoMap[$this->sutRepo]
-            ->shouldReceive('fetchList')->with($query, Query::HYDRATE_OBJECT)->andReturn([$mockResult])
-            ->shouldReceive('fetchCount')->with($query)->andReturn(2);
+            ->expects('fetchList')->with($query, Query::HYDRATE_OBJECT)->andReturn([$mockResult])
+            ->shouldReceive('fetchCount')->with($query)->once()->andReturn(2);
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals(2, $result['count']);
-        $this->assertEquals(['EXPECT'], $result['result']);
+        $this->assertSame(2, $result['count']);
+        $this->assertSame(['EXPECT'], $result['result']);
     }
 }

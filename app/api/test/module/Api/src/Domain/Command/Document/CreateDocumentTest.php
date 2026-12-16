@@ -37,16 +37,16 @@ final class CreateDocumentTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(1, $command->getIdentifier());
-        $this->assertEquals('desc', $command->getDescription());
-        $this->assertEquals('filename', $command->getFilename());
-        $this->assertEquals(2, $command->getLicence());
-        $this->assertEquals(3, $command->getCategory());
-        $this->assertEquals(4, $command->getSubCategory());
-        $this->assertEquals(1, $command->getIsExternal());
-        $this->assertEquals('2015-01-01', $command->getIssuedDate());
-        $this->assertEquals(100, $command->getSize());
-        $this->assertEquals(1, $command->getUser());
-        $this->assertEquals(0, $command->getIsPostSubmissionUpload());
+        $this->assertSame(1, $command->getIdentifier());
+        $this->assertSame('desc', $command->getDescription());
+        $this->assertSame('filename', $command->getFilename());
+        $this->assertSame(2, $command->getLicence());
+        $this->assertSame(3, $command->getCategory());
+        $this->assertSame(4, $command->getSubCategory());
+        $this->assertSame(1, $command->getIsExternal());
+        $this->assertSame('2015-01-01', $command->getIssuedDate());
+        $this->assertSame(100, $command->getSize());
+        $this->assertSame(1, $command->getUser());
+        $this->assertSame(0, $command->getIsPostSubmissionUpload());
     }
 }

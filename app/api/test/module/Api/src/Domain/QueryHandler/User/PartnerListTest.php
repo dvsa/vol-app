@@ -33,27 +33,27 @@ final class PartnerListTest extends QueryHandlerTestCase
     {
         $query = Qry::create([]);
 
-        $this->repoMap['Partner']->shouldReceive('fetchList')
+        $this->repoMap['Partner']->expects('fetchList')
             ->with($query, DoctrineQuery::HYDRATE_OBJECT)
             ->andReturn(
                 [
                     m::mock(BundleSerializableInterface::class)
-                        ->shouldReceive('serialize')
+                        ->expects('serialize')->with(['address'])
                         ->andReturn(['foo'])
                         ->getMock(),
                     m::mock(BundleSerializableInterface::class)
-                        ->shouldReceive('serialize')
+                        ->expects('serialize')->with(['address'])
                         ->andReturn(['bar'])
                         ->getMock()
                 ]
             );
 
-        $this->repoMap['Partner']->shouldReceive('fetchCount')
+        $this->repoMap['Partner']->expects('fetchCount')
             ->with($query)
             ->andReturn(2);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(2, $result['count']);
-        $this->assertEquals([['foo'], ['bar']], $result['result']);
+        $this->assertSame(2, $result['count']);
+        $this->assertSame([['foo'], ['bar']], $result['result']);
     }
 }

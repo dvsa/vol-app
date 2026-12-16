@@ -41,7 +41,8 @@ final class BailOutListenerTest extends MockeryTestCase
 
         $events->shouldReceive('attach')
             ->once()
-            ->with(MvcEvent::EVENT_DISPATCH_ERROR, [$this->sut, 'onDispatchError'], 1);
+            ->with(MvcEvent::EVENT_DISPATCH_ERROR, [$this->sut, 'onDispatchError'], 1)
+            ->andReturnNull();
 
         $this->sut->attach($events);
     }
@@ -52,7 +53,7 @@ final class BailOutListenerTest extends MockeryTestCase
 
         $e = m::mock(MvcEvent::class);
 
-        $e->shouldReceive('getParam')
+        $e->expects('getParam')
             ->with('exception')
             ->andReturn($ex);
 
@@ -62,18 +63,18 @@ final class BailOutListenerTest extends MockeryTestCase
     public function testOnDispatchError(): void
     {
         $ex = m::mock(BailOutException::class);
-        $ex->shouldReceive('getResponse')
+        $ex->expects('getResponse')->withNoArgs()
             ->andReturn('foo');
 
         $e = m::mock(MvcEvent::class);
-        $e->shouldReceive('setResult')
+        $e->expects('setResult')
             ->with('foo')
             ->andReturn('Result');
 
-        $e->shouldReceive('getParam')
+        $e->expects('getParam')
             ->with('exception')
             ->andReturn($ex);
 
-        $this->assertEquals('Result', $this->sut->onDispatchError($e));
+        $this->assertSame('Result', $this->sut->onDispatchError($e));
     }
 }

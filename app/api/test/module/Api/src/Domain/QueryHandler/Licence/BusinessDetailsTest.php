@@ -59,27 +59,27 @@ final class BusinessDetailsTest extends QueryHandlerTestCase
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setOrganisation($organisation);
 
-        $licence->shouldReceive('getTradingNames')
+        $licence->expects('getTradingNames')->withNoArgs()
             ->andReturn(
                 [
-                    m::mock()->shouldReceive('serialize')->andReturn(['foo' => 'bar'])->getMock()
+                    m::mock()->expects('serialize')->with([])->andReturn(['foo' => 'bar'])->getMock()
                 ]
             );
 
-        $licence->shouldReceive('getCompanySubsidiaries')
+        $licence->expects('getCompanySubsidiaries')->withNoArgs()
             ->andReturn(
                 [
-                    m::mock()->shouldReceive('serialize')->andReturn(['bar' => 'foo'])->getMock()
+                    m::mock()->expects('serialize')->with([])->andReturn(['bar' => 'foo'])->getMock()
                 ]
             );
 
         $query = Qry::create(['id' => 111]);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($licence);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchBusinessDetailsById')
+        $this->repoMap['Organisation']->expects('fetchBusinessDetailsById')
             ->with(222)
             ->andReturn($organisation);
 
@@ -97,6 +97,6 @@ final class BusinessDetailsTest extends QueryHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

@@ -54,12 +54,12 @@ final class TmCaseDecisionEntityTest extends EntityTester
 
         $this->assertSame($case, $entity->getCase());
         $this->assertSame($decision, $entity->getDecision());
-        $this->assertEquals($data['isMsi'], $entity->getIsMsi());
+        $this->assertSame($data['isMsi'], $entity->getIsMsi());
         $this->assertInstanceOf(\DateTime::class, $entity->getDecisionDate());
         $this->assertSame($data['decisionDate'], $entity->getDecisionDate()->format('Y-m-d'));
         $this->assertInstanceOf(\DateTime::class, $entity->getNotifiedDate());
         $this->assertSame($data['notifiedDate'], $entity->getNotifiedDate()->format('Y-m-d'));
-        $this->assertEquals($data['reputeNotLostReason'], $entity->getReputeNotLostReason());
+        $this->assertSame($data['reputeNotLostReason'], $entity->getReputeNotLostReason());
     }
 
     public function testUpdateForReputeNotLost(): void
@@ -86,12 +86,12 @@ final class TmCaseDecisionEntityTest extends EntityTester
 
         $this->assertSame($case, $entity->getCase());
         $this->assertSame($decision, $entity->getDecision());
-        $this->assertEquals($data['isMsi'], $entity->getIsMsi());
+        $this->assertSame($data['isMsi'], $entity->getIsMsi());
         $this->assertInstanceOf(\DateTime::class, $entity->getDecisionDate());
         $this->assertSame($data['decisionDate'], $entity->getDecisionDate()->format('Y-m-d'));
         $this->assertInstanceOf(\DateTime::class, $entity->getNotifiedDate());
         $this->assertSame($data['notifiedDate'], $entity->getNotifiedDate()->format('Y-m-d'));
-        $this->assertEquals($data['reputeNotLostReason'], $entity->getReputeNotLostReason());
+        $this->assertSame($data['reputeNotLostReason'], $entity->getReputeNotLostReason());
     }
 
     public function testCreateForNoFurtherAction(): void
@@ -113,12 +113,12 @@ final class TmCaseDecisionEntityTest extends EntityTester
 
         $this->assertSame($case, $entity->getCase());
         $this->assertSame($decision, $entity->getDecision());
-        $this->assertEquals($data['isMsi'], $entity->getIsMsi());
+        $this->assertSame($data['isMsi'], $entity->getIsMsi());
         $this->assertInstanceOf(\DateTime::class, $entity->getDecisionDate());
         $this->assertSame($data['decisionDate'], $entity->getDecisionDate()->format('Y-m-d'));
         $this->assertInstanceOf(\DateTime::class, $entity->getNotifiedDate());
         $this->assertSame($data['notifiedDate'], $entity->getNotifiedDate()->format('Y-m-d'));
-        $this->assertEquals($data['noFurtherActionReason'], $entity->getNoFurtherActionReason());
+        $this->assertSame($data['noFurtherActionReason'], $entity->getNoFurtherActionReason());
     }
 
     public function testUpdateForNoFurtherAction(): void
@@ -145,12 +145,12 @@ final class TmCaseDecisionEntityTest extends EntityTester
 
         $this->assertSame($case, $entity->getCase());
         $this->assertSame($decision, $entity->getDecision());
-        $this->assertEquals($data['isMsi'], $entity->getIsMsi());
+        $this->assertSame($data['isMsi'], $entity->getIsMsi());
         $this->assertInstanceOf(\DateTime::class, $entity->getDecisionDate());
         $this->assertSame($data['decisionDate'], $entity->getDecisionDate()->format('Y-m-d'));
         $this->assertInstanceOf(\DateTime::class, $entity->getNotifiedDate());
         $this->assertSame($data['notifiedDate'], $entity->getNotifiedDate()->format('Y-m-d'));
-        $this->assertEquals($data['noFurtherActionReason'], $entity->getNoFurtherActionReason());
+        $this->assertSame($data['noFurtherActionReason'], $entity->getNoFurtherActionReason());
     }
 
     public function testCreateForDeclareUnfit(): void
@@ -181,7 +181,7 @@ final class TmCaseDecisionEntityTest extends EntityTester
 
         $this->assertSame($case, $entity->getCase());
         $this->assertSame($decision, $entity->getDecision());
-        $this->assertEquals($data['isMsi'], $entity->getIsMsi());
+        $this->assertSame($data['isMsi'], $entity->getIsMsi());
         $this->assertInstanceOf(\DateTime::class, $entity->getDecisionDate());
         $this->assertSame($data['decisionDate'], $entity->getDecisionDate()->format('Y-m-d'));
         $this->assertInstanceOf(\DateTime::class, $entity->getNotifiedDate());
@@ -190,8 +190,8 @@ final class TmCaseDecisionEntityTest extends EntityTester
         $this->assertSame($data['unfitnessStartDate'], $entity->getUnfitnessStartDate()->format('Y-m-d'));
         $this->assertInstanceOf(\DateTime::class, $entity->getUnfitnessEndDate());
         $this->assertSame($data['unfitnessEndDate'], $entity->getUnfitnessEndDate()->format('Y-m-d'));
-        $this->assertEquals($data['unfitnessReasons'], $entity->getUnfitnessReasons());
-        $this->assertEquals($data['rehabMeasures'], $entity->getRehabMeasures());
+        $this->assertSame($data['unfitnessReasons'], $entity->getUnfitnessReasons());
+        $this->assertSame($data['rehabMeasures'], $entity->getRehabMeasures());
     }
 
     public function testUpdateForDeclareUnfit(): void
@@ -227,7 +227,7 @@ final class TmCaseDecisionEntityTest extends EntityTester
 
         $this->assertSame($case, $entity->getCase());
         $this->assertSame($decision, $entity->getDecision());
-        $this->assertEquals($data['isMsi'], $entity->getIsMsi());
+        $this->assertSame($data['isMsi'], $entity->getIsMsi());
         $this->assertInstanceOf(\DateTime::class, $entity->getDecisionDate());
         $this->assertSame($data['decisionDate'], $entity->getDecisionDate()->format('Y-m-d'));
         $this->assertInstanceOf(\DateTime::class, $entity->getNotifiedDate());
@@ -236,8 +236,8 @@ final class TmCaseDecisionEntityTest extends EntityTester
         $this->assertSame($data['unfitnessStartDate'], $entity->getUnfitnessStartDate()->format('Y-m-d'));
         $this->assertInstanceOf(\DateTime::class, $entity->getUnfitnessEndDate());
         $this->assertSame($data['unfitnessEndDate'], $entity->getUnfitnessEndDate()->format('Y-m-d'));
-        $this->assertEquals($data['unfitnessReasons'], $entity->getUnfitnessReasons());
-        $this->assertEquals($data['rehabMeasures'], $entity->getRehabMeasures());
+        $this->assertSame($data['unfitnessReasons'], $entity->getUnfitnessReasons());
+        $this->assertSame($data['rehabMeasures'], $entity->getRehabMeasures());
     }
 
     public function testUpdateForDeclareUnfitThrowsIncorrectNotifiedDateException(): void

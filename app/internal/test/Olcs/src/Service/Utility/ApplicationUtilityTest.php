@@ -20,7 +20,7 @@ use Olcs\Service\Utility\ApplicationUtility;
  */
 final class ApplicationUtilityTest extends \PHPUnit\Framework\TestCase
 {
-    protected $sut;
+    private ApplicationUtility $sut;
 
     public function setUp(): void
     {
@@ -39,6 +39,6 @@ final class ApplicationUtilityTest extends \PHPUnit\Framework\TestCase
             'status' => RefData::APPLICATION_STATUS_UNDER_CONSIDERATION
         ];
 
-        $this->assertEquals($expectedData, $this->sut->alterCreateApplicationData($data));
+        $this->assertSame($expectedData, $this->sut->alterCreateApplicationData($data));
     }
 }

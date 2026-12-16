@@ -10,9 +10,9 @@ use Doctrine\Persistence\PropertyChangedListener;
 /**
  * Stub for emulation Entity object with LastModified fields in test @see OlcsEntityListenerTest
  */
-class EntityStub implements NotifyPropertyChanged
+final class EntityStub implements NotifyPropertyChanged
 {
-    protected $lastModifiedBy;
+    private $lastModifiedBy;
 
     public function setLastModifiedBy(mixed $lastModifiedBy): void
     {

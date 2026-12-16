@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Dvsa\OlcsTest\Controller;
 
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 /**
  * Helper functions for testing controllers
@@ -36,7 +37,7 @@ trait ControllerTestTrait
         }
 
         $this->sut
-            ->shouldReceive('getRequest')
+            ->shouldReceive('getRequest')->withNoArgs()
             ->andReturn($this->request);
     }
 
@@ -67,9 +68,9 @@ trait ControllerTestTrait
     protected function setPost(array $data = []): void
     {
         $this->request
-            ->shouldReceive('isPost')
+            ->expects('isPost')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('getPost')
+            ->shouldReceive('getPost')->withNoArgs()->once()
             ->andReturn($data);
     }
 
@@ -146,17 +147,15 @@ trait ControllerTestTrait
         bool $ok = true,
         int $times = 1
     ): void {
-        $response = m::mock()
-            ->shouldReceive('isOk')
+        $response = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn($ok)
-            ->shouldReceive('isForbidden')
-            ->andReturn(false)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($result)
             ->getMock();
 
         $this->sut
-            ->shouldReceive($method)
+            ->shouldAllowMockingMethod($method)->shouldReceive($method)
             ->with(
                 m::on(
                     function ($cmd) use ($expectedDtoData, $class) {

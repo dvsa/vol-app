@@ -11,7 +11,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\Document\Download::class)]
 final class DownloadTest extends MockeryTestCase
 {
-    public function testGetSet()
+    public function testGetSet(): void
     {
         $data = [
             'identifier' => 123456,
@@ -19,6 +19,6 @@ final class DownloadTest extends MockeryTestCase
 
         $sut = Download::create($data);
 
-        $this->assertEquals(123456, $sut->getIdentifier());
+        $this->assertSame(123456, $sut->getIdentifier());
     }
 }

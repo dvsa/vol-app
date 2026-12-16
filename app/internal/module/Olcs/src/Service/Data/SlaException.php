@@ -6,7 +6,6 @@ namespace Olcs\Service\Data;
 
 use Common\Exception\DataServiceException;
 use Common\Service\Data\AbstractListDataService;
-use Dvsa\Olcs\Api\Entity\Pi\SlaException as SlaExceptionEntity;
 use Dvsa\Olcs\Transfer\Query as TransferQry;
 
 /**
@@ -57,7 +56,7 @@ class SlaException extends AbstractListDataService
     /**
      * Format data for optgroups - groups by SLA Description
      *
-     * @param SlaExceptionEntity[]|array $data Raw data
+     * @param array $data Raw data
      * @return array<string, array{label: string, options: array<int, string>}>
      */
     #[\Override]
@@ -66,16 +65,9 @@ class SlaException extends AbstractListDataService
         $optGroups = [];
 
         foreach ($data as $item) {
-            // Handle both entity objects and arrays from query results
-            if ($item instanceof SlaExceptionEntity) {
-                $id = $item->getId();
-                $slaDescription = $item->getSlaDescription();
-                $exceptionDescription = $item->getSlaExceptionDescription();
-            } else {
-                $id = $item['id'];
-                $slaDescription = $item['slaDescription'];
-                $exceptionDescription = $item['slaExceptionDescription'];
-            }
+            $id = $item['id'];
+            $slaDescription = $item['slaDescription'];
+            $exceptionDescription = $item['slaExceptionDescription'];
 
             if (!isset($optGroups[$slaDescription])) {
                 $optGroups[$slaDescription] = [
@@ -126,15 +118,7 @@ class SlaException extends AbstractListDataService
         $optionData = [];
 
         foreach ($data as $item) {
-            if ($item instanceof SlaExceptionEntity) {
-                $id = $item->getId();
-                $label = $item->getSlaDescription() . ' - ' . $item->getSlaExceptionDescription();
-            } else {
-                $id = $item['id'];
-                $label = $item['slaDescription'] . ' - ' . $item['slaExceptionDescription'];
-            }
-
-            $optionData[$id] = $label;
+            $optionData[$item['id']] = $item['slaDescription'] . ' - ' . $item['slaExceptionDescription'];
         }
 
         return $optionData;

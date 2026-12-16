@@ -7,6 +7,7 @@ namespace OlcsTest\FormService\Form\Lva;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\VehiclesVehicle;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Vehicles Vehicle Test
@@ -15,9 +16,9 @@ use Olcs\FormService\Form\Lva\VehiclesVehicle;
  */
 final class VehiclesVehicleTest extends MockeryTestCase
 {
-    protected $sut;
+    private VehiclesVehicle $sut;
 
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void
@@ -34,12 +35,15 @@ final class VehiclesVehicleTest extends MockeryTestCase
         $this->formHelper->shouldReceive('remove')
             ->once()
             ->with($mockForm, 'licence-vehicle->specifiedDate')
+            ->andReturnNull()
             ->shouldReceive('remove')
             ->once()
             ->with($mockForm, 'licence-vehicle->removalDate')
+            ->andReturnNull()
             ->shouldReceive('remove')
             ->once()
-            ->with($mockForm, 'licence-vehicle->discNo');
+            ->with($mockForm, 'licence-vehicle->discNo')
+            ->andReturnNull();
 
         $this->sut->alterForm($mockForm);
     }

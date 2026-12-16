@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\TranslationKeyText\Delete;
  */
 final class DeleteTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 'STRID'
@@ -19,6 +19,6 @@ final class DeleteTest extends \PHPUnit\Framework\TestCase
 
         $command = Delete::create($data);
 
-        $this->assertEquals($data['id'], $command->getId());
+        $this->assertSame($data['id'], $command->getId());
     }
 }

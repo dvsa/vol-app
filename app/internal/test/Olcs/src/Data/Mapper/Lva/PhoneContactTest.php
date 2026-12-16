@@ -15,8 +15,7 @@ use Laminas\Form\FormInterface;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Data\Mapper\Lva\PhoneContact::class)]
 final class PhoneContactTest extends MockeryTestCase
 {
-    /** @var  array */
-    private $formData;
+    private array $formData;
 
     #[\Override]
     public function setUp(): void
@@ -49,7 +48,7 @@ final class PhoneContactTest extends MockeryTestCase
 
     public function testMapFromForm(): void
     {
-        $this->assertEquals([
+        $this->assertSame([
             'id' => 'unit_Id',
             'phoneNumber' => 'unit_PhoneNr',
             'version' => 'unit_Ver',
@@ -63,7 +62,7 @@ final class PhoneContactTest extends MockeryTestCase
         /** @var \Laminas\Form\FormInterface $mockForm */
         $mockForm = m::mock(FormInterface::class);
 
-        $this->assertEquals([], PhoneContact::mapFromErrors($mockForm, ['messages' => []]));
+        $this->assertSame([], PhoneContact::mapFromErrors($mockForm, ['messages' => []]));
     }
 
     public function testMapFromErrors(): void
@@ -80,19 +79,19 @@ final class PhoneContactTest extends MockeryTestCase
         ];
 
         $mockField = m::mock(\Laminas\Form\ElementInterface::class)
-            ->shouldReceive('getName')->once()->andReturn('unit_Field')
-            ->shouldReceive('setMessages')->once()->with(['unit_Field_ErrMsg'])
+            ->shouldReceive('getName')->withNoArgs()->once()->andReturn('unit_Field')
+            ->shouldReceive('setMessages')->once()->with(['unit_Field_ErrMsg'])->andReturnNull()
             ->getMock();
 
         $mockField2 = m::mock(\Laminas\Form\ElementInterface::class)
-            ->shouldReceive('getName')->once()->andReturn('unit_Field2')
+            ->shouldReceive('getName')->withNoArgs()->once()->andReturn('unit_Field2')
             ->getMock();
 
         $fieldset = m::mock(Fieldset::class);
         $elements = new PriorityList();
         $elements->insert(1, $mockField);
         $elements->insert(2, $mockField2);
-        $fieldset->shouldReceive('getIterator')->andReturn($elements);
+        $fieldset->expects('getIterator')->withNoArgs()->andReturn($elements);
 
         /** @var \Laminas\Form\Form $mockForm */
         $mockForm = m::mock(FormInterface::class)
@@ -101,7 +100,7 @@ final class PhoneContactTest extends MockeryTestCase
 
         $actual = PhoneContact::mapFromErrors($mockForm, $errors);
 
-        $this->assertEquals([
+        $this->assertSame([
             ['unit_CommonErr'],
         ], $actual);
     }

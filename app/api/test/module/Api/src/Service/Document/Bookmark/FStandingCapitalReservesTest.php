@@ -16,7 +16,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class FStandingCapitalReservesTest extends MockeryTestCase
 {
-    protected $sut;
+    private FStandingCapitalReserves $sut;
 
     #[\Override]
     public function setUp(): void
@@ -39,6 +39,6 @@ final class FStandingCapitalReservesTest extends MockeryTestCase
     public function testRender(): void
     {
         $this->sut->setData('12345');
-        $this->assertEquals('12,345', $this->sut->render());
+        $this->assertSame('12,345', $this->sut->render());
     }
 }

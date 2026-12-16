@@ -57,7 +57,7 @@ final class PiHearingTest extends RepositoryTestCase
 
     public function testFetchPreviousHearingReturnsNullWhenThereIsNone(): void
     {
-        $this->createRealQb()->stubbedQuery()->expects('getResult')->andReturn([]);
+        $this->createRealQb()->stubbedQuery()->expects('getResult')->with(1)->andReturn([]);
 
         $this->assertNull($this->sut->fetchPreviousHearing(123, '2016-02-10'));
     }

@@ -4,9 +4,9 @@ namespace Dvsa\Olcs\DvsaAddressService\Service;
 
 use Dvsa\Olcs\DvsaAddressService\Client\DvsaAddressServiceClient;
 
-class DvsaAddressServiceTest extends \PHPUnit\Framework\TestCase
+final class DvsaAddressServiceTest extends \PHPUnit\Framework\TestCase
 {
-    public function testLookupAddress()
+    public function testLookupAddress(): void
     {
         $logger = $this->createStub(\Psr\Log\LoggerInterface::class);
         $dvsaAddressServiceClient = $this->createMock(DvsaAddressServiceClient::class);
@@ -19,10 +19,10 @@ class DvsaAddressServiceTest extends \PHPUnit\Framework\TestCase
             ->with($query)
             ->willReturn([]);
 
-        $this->assertEquals([], $dvsaAddressService->lookupAddress($query));
+        $this->assertSame([], $dvsaAddressService->lookupAddress($query));
     }
 
-    public function testLookupAddressReturnsEmptyArrayWhenValidationExceptionIsThrown()
+    public function testLookupAddressReturnsEmptyArrayWhenValidationExceptionIsThrown(): void
     {
         $logger = $this->createMock(\Psr\Log\LoggerInterface::class);
         $dvsaAddressServiceClient = $this->createMock(DvsaAddressServiceClient::class);
@@ -42,10 +42,10 @@ class DvsaAddressServiceTest extends \PHPUnit\Framework\TestCase
                 'exception' => new \Dvsa\Olcs\DvsaAddressService\Exception\ValidationException('Validation exception')
             ]);
 
-        $this->assertEquals([], $dvsaAddressService->lookupAddress($query));
+        $this->assertSame([], $dvsaAddressService->lookupAddress($query));
     }
 
-    public function testLookupAddressThrowsServiceExceptionWhenServiceExceptionIsThrown()
+    public function testLookupAddressThrowsServiceExceptionWhenServiceExceptionIsThrown(): void
     {
         $logger = $this->createMock(\Psr\Log\LoggerInterface::class);
         $dvsaAddressServiceClient = $this->createMock(DvsaAddressServiceClient::class);

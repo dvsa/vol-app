@@ -38,7 +38,7 @@ final class TextTest extends \PHPUnit\Framework\TestCase
      */
     public function testGetInputSpecificationReturnsCorrectName(): void
     {
-        $this->assertEquals('test', $this->getSpecificationElement('name'));
+        $this->assertSame('test', $this->getSpecificationElement('name'));
     }
 
     /**
@@ -54,7 +54,7 @@ final class TextTest extends \PHPUnit\Framework\TestCase
      */
     public function testStringTrimFilterIsUsed(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             [['name' => \Laminas\Filter\StringTrim::class]],
             $this->getSpecificationElement('filters')
         );
@@ -72,8 +72,8 @@ final class TextTest extends \PHPUnit\Framework\TestCase
         $validators = $this->getSpecificationElement('validators');
         $options = current($validators)['options'];
 
-        $this->assertEquals(99, $options['min']);
-        $this->assertEquals(888, $options['max']);
+        $this->assertSame(99, $options['min']);
+        $this->assertSame(888, $options['max']);
     }
 
     /**
@@ -88,7 +88,7 @@ final class TextTest extends \PHPUnit\Framework\TestCase
 
         $validators = $this->getSpecificationElement('validators');
 
-        $this->assertEquals([
+        $this->assertSame([
             'name' => \Laminas\Validator\NotEmpty::class,
             'options' => [
                 'type' => \Laminas\Validator\NotEmpty::PHP,

@@ -91,7 +91,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         $res = $result->toArray();
-        $this->assertEquals(111, $res['id']['team']);
+        $this->assertSame(111, $res['id']['team']);
     }
 
     public function testHandleCommandWithVaidationException(): void

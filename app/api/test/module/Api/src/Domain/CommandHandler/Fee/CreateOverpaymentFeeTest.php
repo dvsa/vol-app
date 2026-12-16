@@ -23,6 +23,7 @@ use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Service\FeesHelperService;
 
 /**
  * Create Overpayment Fee Test
@@ -31,11 +32,11 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class CreateOverpaymentFeeTest extends AbstractCommandHandlerTestCase
 {
-    protected $mockFeesHelperService;
+    private FeesHelperService&m\MockInterface $mockFeesHelperService;
 
     public function setUp(): void
     {
-        $this->mockFeesHelperService = m::mock(FeesHelper::class);
+        $this->mockFeesHelperService = m::mock(FeesHelperService::class);
         $this->mockedSmServices = [
             'FeesHelperService' => $this->mockFeesHelperService,
             AuthorizationService::class => m::mock(AuthorizationService::class)->makePartial(),
@@ -45,14 +46,7 @@ final class CreateOverpaymentFeeTest extends AbstractCommandHandlerTestCase
         $this->mockRepo('FeeType', Repository\FeeType::class);
 
         /** @var UserEntity $mockUser */
-        $mockUser = m::mock(UserEntity::class)
-            ->shouldReceive('getLoginId')
-            ->andReturn('bob')
-            ->getMock();
-
-        $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
-            ->andReturn($mockUser);
+        $mockUser = m::mock(UserEntity::class);
 
         parent::setUp();
     }
@@ -105,7 +99,7 @@ final class CreateOverpaymentFeeTest extends AbstractCommandHandlerTestCase
             ->andReturn(['application' => '9', 'licence' => '7']);
 
         $this->repoMap['FeeType']
-            ->shouldReceive('fetchLatestForOverpayment')
+            ->expects('fetchLatestForOverpayment')->withNoArgs()
             ->andReturn($this->mapReference(FeeTypeEntity::class, 99));
 
         $expectedDtoData = [
@@ -134,6 +128,6 @@ final class CreateOverpaymentFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

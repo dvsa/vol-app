@@ -72,7 +72,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->andReturn([])
             ->once()
             ->getMock();
-        $this->repoMap['Continuation']->shouldReceive('save')
+        $this->repoMap['Continuation']->expects('save')
             ->with(m::type(ContinuationEntity::class))
             ->andReturnUsing(
                 function (ContinuationEntity $continuation) {
@@ -107,7 +107,8 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ContinuationDetail']
             ->shouldReceive('createContinuationDetails')
             ->with([2 => 333], false, ContinuationDetailEntity::STATUS_PREPARED, 11)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expected = [
             'id' => [
@@ -117,7 +118,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($result->toArray(), $expected);
+        $this->assertSame($result->toArray(), $expected);
     }
 
     public function testContinuationExists(): void
@@ -163,7 +164,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($result->toArray(), $expected);
+        $this->assertSame($result->toArray(), $expected);
     }
 
     public function testNoLicencesFound(): void
@@ -200,6 +201,6 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($result->toArray(), $expected);
+        $this->assertSame($result->toArray(), $expected);
     }
 }

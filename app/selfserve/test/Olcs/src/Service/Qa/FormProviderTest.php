@@ -32,15 +32,15 @@ final class FormProviderTest extends MockeryTestCase
         self::SUBMIT_OPTIONS_NAME => self::SUBMIT_OPTIONS_FQCN
     ];
 
-    private $formFactory;
+    private FormFactory&m\MockInterface $formFactory;
 
-    private $fieldsetPopulator;
+    private FieldsetPopulator&m\MockInterface $fieldsetPopulator;
 
-    private $laminasFormFactory;
+    private LaminasFormFactory&m\MockInterface $laminasFormFactory;
 
     private $annotationBuilder;
 
-    private $formProvider;
+    private FormProvider $formProvider;
 
     #[\Override]
     public function setUp(): void
@@ -74,14 +74,16 @@ final class FormProviderTest extends MockeryTestCase
         $fieldset = m::mock(Fieldset::class);
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('setApplicationStep')
+        $form->shouldAllowMockingMethod('setApplicationStep')->shouldReceive('setApplicationStep')
             ->with(self::OPTIONS)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $form->shouldReceive('add')
             ->with($fieldset, ['name' => 'Submit'])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->formFactory->shouldReceive('create')
             ->with('QaForm')
@@ -92,10 +94,11 @@ final class FormProviderTest extends MockeryTestCase
             ->with($form, [self::OPTIONS], UsageContext::CONTEXT_SELFSERVE)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->laminasFormFactory->shouldReceive('create')
-            ->with(m::on(fn($arg) => $arg instanceof ArrayObject &&
+            ->with(m::on(fn(ArrayObject $arg) => $arg instanceof ArrayObject &&
                 isset($arg['attribute1']) &&
                 isset($arg['attribute2']) &&
                 $arg['attribute1'] === 'value1' &&

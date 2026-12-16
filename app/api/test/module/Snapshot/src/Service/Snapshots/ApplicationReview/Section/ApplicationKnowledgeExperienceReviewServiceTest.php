@@ -15,13 +15,11 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 
 final class ApplicationKnowledgeExperienceReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private ApplicationKnowledgeExperienceReviewService $sut;
 
-    /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
-    /** @var QueryHandlerManager */
-    protected $qhManager;
+    private QueryHandlerManager&m\MockInterface $qhManager;
 
     #[\Override]
     public function setUp(): void
@@ -72,7 +70,7 @@ final class ApplicationKnowledgeExperienceReviewServiceTest extends MockeryTestC
             ],
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->getConfigFromData($data)
         );
@@ -111,7 +109,7 @@ final class ApplicationKnowledgeExperienceReviewServiceTest extends MockeryTestC
             ],
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->getConfigFromData($data)
         );
@@ -156,7 +154,7 @@ final class ApplicationKnowledgeExperienceReviewServiceTest extends MockeryTestC
             ],
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->getConfigFromData($data)
         );
@@ -185,7 +183,7 @@ final class ApplicationKnowledgeExperienceReviewServiceTest extends MockeryTestC
             ],
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->getConfigFromData($data)
         );
@@ -201,7 +199,7 @@ final class ApplicationKnowledgeExperienceReviewServiceTest extends MockeryTestC
         $this->qhManager
             ->expects('handleQuery')
             ->with(m::on(
-                fn($query): bool => $query instanceof KnowledgeExperience && $query->getId() === 123
+                fn(KnowledgeExperience $query): bool => $query instanceof KnowledgeExperience && $query->getId() === 123
             ))
             ->andReturn($result);
     }

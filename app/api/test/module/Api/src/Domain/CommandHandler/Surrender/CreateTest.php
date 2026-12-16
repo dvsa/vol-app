@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Surrender as SurrenderRepo;
 use Dvsa\Olcs\Api\Entity\Surrender as SurrenderEntity;
 use Dvsa\Olcs\Transfer\Command\Surrender\Create as Cmd;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 final class CreateTest extends AbstractCommandHandlerTestCase
 {
@@ -47,14 +48,15 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->andReturn($licence);
 
         $this->repoMap['Surrender']
-            ->shouldReceive('fetchOneByLicenceId')
+            ->shouldReceive('fetchOneByLicenceId')->with(111, 1)
             ->once()
             ->andThrow(NotFoundException::class);
 
         $this->repoMap['Surrender']
             ->shouldReceive('save')
             ->with(m::type(SurrenderEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -68,19 +70,22 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $command = $this->createCommand();
 
         $surrenderEntity = m::mock(SurrenderEntity::class);
-        $surrenderEntity->shouldReceive('getStatus->getId')->andReturn('surr_sts_withdrawn');
-        $surrenderEntity->shouldReceive('getID')->andReturn('1');
-        $surrenderEntity->shouldReceive('setStatus')->once();
+        $status = m::mock(RefData::class);
+        $surrenderEntity->expects('getStatus')->withNoArgs()->andReturn($status);
+        $status->expects('getId')->withNoArgs()->andReturn('surr_sts_withdrawn');
+        $surrenderEntity->expects('getId')->withNoArgs()->andReturn('1');
+        $surrenderEntity->shouldReceive('setStatus')->with(null)->once()->andReturnNull();
 
         $this->repoMap['Surrender']
-            ->shouldReceive('fetchOneByLicenceId')
+            ->shouldReceive('fetchOneByLicenceId')->with(111, 1)
             ->once()
             ->andReturn($surrenderEntity);
 
         $this->repoMap['Surrender']
             ->shouldReceive('save')
             ->with($surrenderEntity)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -94,10 +99,12 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $command = $this->createCommand();
 
         $surrenderEntity = m::mock(SurrenderEntity::class);
-        $surrenderEntity->shouldReceive('getStatus->getId')->andReturn('surr_sts_start');
+        $status = m::mock(RefData::class);
+        $surrenderEntity->expects('getStatus')->withNoArgs()->andReturn($status);
+        $status->expects('getId')->withNoArgs()->andReturn('surr_sts_start');
 
         $this->repoMap['Surrender']
-            ->shouldReceive('fetchOneByLicenceId')
+            ->shouldReceive('fetchOneByLicenceId')->with(111, 1)
             ->once()
             ->andReturn($surrenderEntity);
 
@@ -105,7 +112,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $this->sut->handleCommand($command);
     }
 
-    protected function createCommand(): mixed
+    private function createCommand(): mixed
     {
         $data = [
             'id' => self::LIC_ID,

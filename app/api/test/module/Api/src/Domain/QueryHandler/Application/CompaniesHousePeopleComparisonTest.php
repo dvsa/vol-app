@@ -109,7 +109,7 @@ final class CompaniesHousePeopleComparisonTest extends QueryHandlerTestCase
     {
         $query = $this->expectApplication(Organisation::ORG_TYPE_LLP, 'OC123456');
 
-        $this->mockedSmServices[PeopleLookup::class]->shouldReceive('getPeople')->andReturn(
+        $this->mockedSmServices[PeopleLookup::class]->expects('getPeople')->with('OC123456')->andReturn(
             [
                 $this->officer('id-1', 'JONES, Sian', 'Sian', 'JONES', 1, 1980),
                 $this->officer('id-2', 'JONES, Sian', 'Sian', 'JONES', 1, 1980),
@@ -130,7 +130,7 @@ final class CompaniesHousePeopleComparisonTest extends QueryHandlerTestCase
     {
         $query = $this->expectApplication(Organisation::ORG_TYPE_REGISTERED_COMPANY, '12345678');
 
-        $this->mockedSmServices[PeopleLookup::class]->shouldReceive('getPeople')->andReturn(
+        $this->mockedSmServices[PeopleLookup::class]->expects('getPeople')->with('12345678')->andReturn(
             [
                 $this->officer('id-1', 'SMITH, John', 'John', 'SMITH', 3, 1950),
                 $this->officer('id-2', 'SMITH, John', 'John', 'SMITH', 6, 1980),
@@ -156,7 +156,7 @@ final class CompaniesHousePeopleComparisonTest extends QueryHandlerTestCase
     {
         $query = $this->expectApplication(Organisation::ORG_TYPE_REGISTERED_COMPANY, '12345678');
 
-        $this->mockedSmServices[PeopleLookup::class]->shouldReceive('getPeople')->andReturn(
+        $this->mockedSmServices[PeopleLookup::class]->expects('getPeople')->with('12345678')->andReturn(
             [$this->officer('id-imported', 'SMITHSON, Jordan Lee', 'Jordan Lee', 'SMITHSON', 4, 1985)]
         );
 
@@ -184,7 +184,7 @@ final class CompaniesHousePeopleComparisonTest extends QueryHandlerTestCase
         $query = $this->expectApplication(Organisation::ORG_TYPE_LLP, 'OC123456');
 
         $this->mockedSmServices[PeopleLookup::class]
-            ->shouldReceive('getPeople')->andThrow(new RateLimitException('Rate limit exceeded'));
+            ->expects('getPeople')->with('OC123456')->andThrow(new RateLimitException('Rate limit exceeded'));
 
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage('Rate limit exceeded');
@@ -203,7 +203,7 @@ final class CompaniesHousePeopleComparisonTest extends QueryHandlerTestCase
         $application = new Entity\Application\Application($licence, new Entity\System\RefData(), 1);
         $application->setId(self::APP_ID);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($query)->andReturn($application);
+        $this->repoMap['Application']->expects('fetchUsingId')->with($query)->andReturn($application);
 
         return $query;
     }

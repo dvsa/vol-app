@@ -37,20 +37,20 @@ final class CloseAlertsTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['ids' => [123, 321]]);
 
         $alert1 = m::mock(AlertEntity::class);
-        $alert1->shouldReceive('setIsClosed')->once()->with('Y');
+        $alert1->shouldReceive('setIsClosed')->once()->with('Y')->andReturnNull();
         $alert2 = m::mock(AlertEntity::class);
-        $alert2->shouldReceive('setIsClosed')->once()->with('Y');
+        $alert2->shouldReceive('setIsClosed')->once()->with('Y')->andReturnNull();
 
-        $this->repoMap['CompaniesHouseAlert']->shouldReceive('fetchById')
+        $this->repoMap['CompaniesHouseAlert']->expects('fetchById')
             ->with(123)
             ->andReturn($alert1)
             ->shouldReceive('fetchById')
-            ->with(321)
+            ->with(321)->once()
             ->andReturn($alert2)
             ->shouldReceive('save')
-            ->with($alert1)
+            ->with($alert1)->once()->andReturnNull()
             ->shouldReceive('save')
-            ->with($alert2);
+            ->with($alert2)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -61,6 +61,6 @@ final class CloseAlertsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

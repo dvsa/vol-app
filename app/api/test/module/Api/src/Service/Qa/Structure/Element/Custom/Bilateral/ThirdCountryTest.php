@@ -21,7 +21,7 @@ final class ThirdCountryTest extends MockeryTestCase
 
         $expectedRepresentation = ['yesNo' => $yesNo];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $thirdCountry->getRepresentation()
         );

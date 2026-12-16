@@ -55,7 +55,7 @@ final class InspectionRequestTest extends RepositoryTestCase
     public function testFetchForInspectionRequestReturnsEmptyWhenNothingMatches(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleResult')->andThrow(new NoResultException());
+        $qb->stubbedQuery()->expects('getSingleResult')->with(2)->andThrow(new NoResultException());
 
         $this->assertSame([], $this->sut->fetchForInspectionRequest(1));
     }
@@ -82,7 +82,7 @@ final class InspectionRequestTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getLicence')->andReturn(1);
+        $query->shouldAllowMockingMethod('getLicence')->expects('getLicence')->withNoArgs()->andReturn(1);
 
         $this->sut->applyListFilters($qb, $query);
 
@@ -108,8 +108,6 @@ final class InspectionRequestTest extends RepositoryTestCase
     public function testFetchPage(): void
     {
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getId')->andReturn(1);
-        $query->shouldReceive('getLicence')->andReturn(1);
 
         $qb = $this->createRealQb();
 

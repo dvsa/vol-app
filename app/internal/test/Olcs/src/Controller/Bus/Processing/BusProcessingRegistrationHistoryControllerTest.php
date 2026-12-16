@@ -17,6 +17,7 @@ use Laminas\Navigation\Navigation;
 use Dvsa\OlcsTest\Controller\ControllerPluginManagerHelper;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Olcs\Controller\Bus\Processing\BusProcessingRegistrationHistoryController;
 
 /**
  * Bus Processing Controller Test
@@ -25,8 +26,8 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class BusProcessingRegistrationHistoryControllerTest extends MockeryTestCase
 {
-    protected $sut;
-    protected $pluginManagerHelper;
+    private BusProcessingRegistrationHistoryController $sut;
+    private ControllerPluginManagerHelper $pluginManagerHelper;
 
     public function setUp(): void
     {
@@ -52,11 +53,11 @@ final class BusProcessingRegistrationHistoryControllerTest extends MockeryTestCa
         );
 
         $mockParams = $mockPluginManager->get('params');
-        $mockParams->shouldReceive('fromRoute')->with('action', null)->andReturn('delete');
+        $mockParams->expects('fromRoute')->with('action', null)->andReturn('delete');
 
         $this->sut->setPluginManager($mockPluginManager);
 
-        $this->assertEquals($output, $this->sut->redirectConfig($restResponse));
+        $this->assertSame($output, $this->sut->redirectConfig($restResponse));
     }
 
     /**

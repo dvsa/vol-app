@@ -38,7 +38,7 @@ final class BilateralNoOfPermitsElementTest extends TestCase
 
         $bilateralNoOfPermitsElement = new BilateralNoOfPermitsElement($elementName);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedInputSpecification,
             $bilateralNoOfPermitsElement->getInputSpecification()
         );

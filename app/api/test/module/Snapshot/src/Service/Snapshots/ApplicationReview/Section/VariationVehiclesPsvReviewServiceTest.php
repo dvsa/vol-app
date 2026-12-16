@@ -25,13 +25,11 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class VariationVehiclesPsvReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private VariationVehiclesPsvReviewService $sut;
 
-    /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
-    /** @var VehiclesPsvReviewService */
-    protected $mockVehiclesPsv;
+    private VehiclesPsvReviewService&m\MockInterface $mockVehiclesPsv;
 
     #[\Override]
     public function setUp(): void
@@ -39,7 +37,7 @@ final class VariationVehiclesPsvReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -54,16 +52,11 @@ final class VariationVehiclesPsvReviewServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('providerGetConfigFromData')]
     public function testGetConfigFromData(mixed $data, mixed $expected): void
     {
-        $this->mockTranslator->shouldReceive('translate')
-            ->andReturnUsing(
-                fn($string) => $string . '-translated'
-            );
-
-        $this->mockVehiclesPsv->shouldReceive('getConfigFromData')
+        $this->mockVehiclesPsv->expects('getConfigFromData')
             ->with($data, [])
             ->andReturn('MAINITEMS');
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function providerGetConfigFromData(): \Iterator

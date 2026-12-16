@@ -55,7 +55,8 @@ final class ResetS4Test extends AbstractCommandHandlerTestCase
             ->once()
             ->with(
                 $this->references[S4Entity::class][1]
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

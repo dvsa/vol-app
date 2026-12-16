@@ -40,10 +40,11 @@ final class EmissionsStandardsFieldsetPopulatorTest extends MockeryTestCase
             ->with($fieldset, 'qanda.bilaterals.emissions-standards.euro2-warning')
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $translator = m::mock(TranslationHelperService::class);
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->with('qanda.bilaterals.emissions-standards.no-blurb')
             ->andReturn($emissionsStandardsNoBlurb);
 
@@ -53,7 +54,7 @@ final class EmissionsStandardsFieldsetPopulatorTest extends MockeryTestCase
         ];
 
         $yesNoValueOptionsGenerator = m::mock(YesNoValueOptionsGenerator::class);
-        $yesNoValueOptionsGenerator->shouldReceive('generate')
+        $yesNoValueOptionsGenerator->expects('generate')
             ->with(
                 'qanda.bilaterals.emissions-standards.euro3-or-euro4',
                 'qanda.bilaterals.emissions-standards.euro5-euro6-or-higher'
@@ -71,7 +72,8 @@ final class EmissionsStandardsFieldsetPopulatorTest extends MockeryTestCase
             )
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $emissionsStandardsFieldsetPopulator = new EmissionsStandardsFieldsetPopulator(
             $warningAdder,

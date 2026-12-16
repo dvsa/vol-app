@@ -29,14 +29,10 @@ use Laminas\ServiceManager\ServiceManager;
  */
 final class LicencePeopleAdapterTest extends MockeryTestCase
 {
-    /** @var  LicencePeopleAdapter|m\Mock */
-    protected $sut;
-    /** @var  Form|m\Mock */
-    protected $mockForm;
-    /** @var  TableBuilder|m\Mock */
-    protected $mockTbl;
-    /** @var  ContainerInterface|m\Mock */
-    protected $mockPplSrv;
+    private LicencePeopleAdapter&m\MockInterface $sut;
+    private Form&m\MockInterface $mockForm;
+    private TableBuilder&m\MockInterface $mockTbl;
+    private PeopleLvaService&m\MockInterface $mockPplSrv;
 
     #[\Override]
     public function setUp(): void
@@ -47,7 +43,6 @@ final class LicencePeopleAdapterTest extends MockeryTestCase
         $this->mockPplSrv = m::mock(PeopleLvaService::class);
 
         $mockContainer = m::mock(ContainerInterface::class);
-        $mockContainer->allows('get')->with('Table')->andReturn($this->mockTbl);
 
         $this->sut = m::mock(LicencePeopleAdapter::class, [$mockContainer, $this->mockPplSrv])
             ->makePartial()
@@ -56,9 +51,10 @@ final class LicencePeopleAdapterTest extends MockeryTestCase
 
     public function testAlterFormForOrganisationCantModify(): void
     {
-        $this->sut->shouldReceive('canModify')->andReturn(false);
+        $this->sut->expects('canModify')->withNoArgs()->andReturn(false);
 
-        $this->mockPplSrv->shouldReceive('lockOrganisationForm')->once()->with($this->mockForm, $this->mockTbl);
+        $this->mockPplSrv->shouldReceive('lockOrganisationForm')->once()->with($this->mockForm, $this->mockTbl)
+            ->andReturnNull();
 
         $this->mockTbl->shouldReceive('getAction')->never();
 
@@ -67,14 +63,15 @@ final class LicencePeopleAdapterTest extends MockeryTestCase
 
     public function testAlterFormForOrganisationCanModify(): void
     {
-        $this->sut->shouldReceive('canModify')->once()->andReturn(true);
-        $this->sut->shouldReceive('getOrganisationType')->andReturn(RefData::ORG_TYPE_REGISTERED_COMPANY);
+        $this->sut->shouldReceive('canModify')->withNoArgs()->once()->andReturn(true);
+        $this->sut->expects('getOrganisationType')->withNoArgs()->andReturn(RefData::ORG_TYPE_REGISTERED_COMPANY);
 
         $this->mockPplSrv->shouldReceive('lockOrganisationForm')->never();
 
-        $this->mockTbl->shouldReceive('getAction')->once()->with('add');
-        $this->mockTbl->shouldReceive('removeAction')->once()->with('add');
-        $this->mockTbl->shouldReceive('addAction')->once();
+        $this->mockTbl->shouldReceive('getAction')->once()->with('add')->andReturnNull();
+        $this->mockTbl->shouldReceive('removeAction')->once()->with('add')->andReturnNull();
+        $this->mockTbl->shouldReceive('addAction')->with('add', ['label' => 'lva.section.title.add_director'])->once()
+            ->andReturnNull();
 
         $this->sut->alterFormForOrganisation($this->mockForm, $this->mockTbl);
     }
@@ -87,9 +84,9 @@ final class LicencePeopleAdapterTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestCanModify')]
     public function testCanModify(bool $isExceptionalOrg, bool $expect): void
     {
-        $this->sut->shouldReceive('isExceptionalOrganisation')->andReturn($isExceptionalOrg);
+        $this->sut->expects('isExceptionalOrganisation')->withNoArgs()->andReturn($isExceptionalOrg);
 
-        $this->assertEquals($expect, $this->sut->canModify());
+        $this->assertSame($expect, $this->sut->canModify());
     }
 
     /**
@@ -111,15 +108,15 @@ final class LicencePeopleAdapterTest extends MockeryTestCase
 
     public function testGetDeleteCommand(): void
     {
-        $this->sut->shouldReceive('getLicenceId')->andReturn(999);
+        $this->sut->expects('getLicenceId')->withNoArgs()->andReturn(999);
         $this->sut->shouldReceive('handleCommand')
             ->once()
             ->andReturnUsing(
                 function (DeletePeopleViaVariation $cmd) {
-                    $this->assertEquals(['TEST_PERSON_ID_1', 'TEST_PERSON_ID_2'], $cmd->getPersonIds());
-                    $this->assertEquals(999, $cmd->getId());
+                    $this->assertSame(['TEST_PERSON_ID_1', 'TEST_PERSON_ID_2'], $cmd->getPersonIds());
+                    $this->assertSame(999, $cmd->getId());
                     $result = m::mock(Response::class);
-                    $result->shouldReceive('isOk')->andReturn(true);
+                    $result->expects('isOk')->withNoArgs()->andReturn(true);
                     return $result;
                 }
             );

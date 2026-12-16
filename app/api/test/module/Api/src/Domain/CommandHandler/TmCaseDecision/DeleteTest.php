@@ -48,12 +48,13 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $tmCaseDecisionEntity = m::mock(TmCaseDecisionEntity::class)->makePartial();
         $tmCaseDecisionEntity->setId($command->getId());
 
-        $this->repoMap['TmCaseDecision']->shouldReceive('fetchById')
+        $this->repoMap['TmCaseDecision']->expects('fetchById')
             ->with($id)
             ->andReturn($tmCaseDecisionEntity)
             ->shouldReceive('delete')
             ->with(m::type(TmCaseDecisionEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

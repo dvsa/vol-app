@@ -18,48 +18,25 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\View\Model\ViewModel;
 use Laminas\View\Renderer\PhpRenderer;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 final class GeneratorTest extends MockeryTestCase
 {
-    /**
-     * @var \Mockery\MockInterface|PhpRenderer
-     */
-    private $viewRenderer;
+    private PhpRenderer&m\MockInterface $viewRenderer;
 
-    /**
-     * @var \Mockery\MockInterface|LicenceDetailsService
-     */
-    private $licenceDetailsService;
+    private LicenceDetailsService&m\MockInterface $licenceDetailsService;
 
-    /**
-     * @var \Mockery\MockInterface|CurrentDiscsReviewService
-     */
-    protected $currentDiscsReviewService;
+    private CurrentDiscsReviewService&m\MockInterface $currentDiscsReviewService;
 
-    /**
-     * @var \Mockery\MockInterface|OperatorLicenceReviewService
-     */
-    protected $operatorLicenceReviewService;
+    private OperatorLicenceReviewService&m\MockInterface $operatorLicenceReviewService;
 
-    /**
-     * @var \Mockery\MockInterface|CommunityLicenceReviewService
-     */
-    protected $communityLicenceReviewService;
+    private CommunityLicenceReviewService&m\MockInterface $communityLicenceReviewService;
 
-    /**
-     * @var \Mockery\MockInterface|DeclarationReviewService
-     */
-    protected $declarationReviewService;
+    private DeclarationReviewService&m\MockInterface $declarationReviewService;
 
-    /**
-     * @var \Mockery\MockInterface|SignatureReviewService
-     */
-    protected $signatureReviewService;
+    private SignatureReviewService&m\MockInterface $signatureReviewService;
 
-    /**
-     * @var Generator
-     */
-    protected $sut;
+    private Generator $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -67,7 +44,7 @@ final class GeneratorTest extends MockeryTestCase
         $this->viewRenderer = m::mock(PhpRenderer::class);
 
         $abstractGeneratorServices = m::mock(AbstractGeneratorServices::class);
-        $abstractGeneratorServices->shouldReceive('getRenderer')
+        $abstractGeneratorServices->expects('getRenderer')
             ->withNoArgs()
             ->andReturn($this->viewRenderer);
 
@@ -93,11 +70,13 @@ final class GeneratorTest extends MockeryTestCase
     public function testGenerate(mixed $licenceType, mixed $expected): void
     {
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getLicNo')->andReturn('AB1234567');
-        $licence->shouldReceive('getLicenceType->getId')->andReturn($licenceType);
+        $licence->expects('getLicNo')->withNoArgs()->andReturn('AB1234567');
+        $licenceTypeMock = m::mock(RefData::class);
+        $licence->expects('getLicenceType')->withNoArgs()->andReturn($licenceTypeMock);
+        $licenceTypeMock->expects('getId')->withNoArgs()->andReturn($licenceType);
 
         $surrender = m::mock(Surrender::class);
-        $surrender->shouldReceive('getLicence')->andReturn($licence);
+        $surrender->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licence);
 
         $this->setServices($surrender);
 
@@ -105,21 +84,21 @@ final class GeneratorTest extends MockeryTestCase
             ->once()
             ->with(m::type(ViewModel::class))
             ->andReturnUsing(
-                fn($view) => $view
+                fn(ViewModel $view) => $view
             );
 
         /** @var ViewModel $result */
         $result = $this->sut->generate($surrender);
 
         $this->assertInstanceOf(ViewModel::class, $result);
-        $this->assertEquals('layout/review', $result->getTemplate());
+        $this->assertSame('layout/review', $result->getTemplate());
 
         $variables = $result->getVariables();
 
         $this->assertSame($expected, $variables);
     }
 
-    protected function setServices(mixed $surrender): void
+    private function setServices(mixed $surrender): void
     {
         $this->licenceDetailsService->shouldReceive('getConfigFromData')
             ->once()->with($surrender)->andReturn('licenceDetails');

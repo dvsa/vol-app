@@ -55,17 +55,12 @@ final class UpdateSubmissionSectionCommentTest extends AbstractCommandHandlerTes
 
         $command = Cmd::create($data);
 
-        $this->mockedSmServices[\Dvsa\Olcs\Api\Service\EditorJs\ConverterService::class]
-            ->shouldReceive('convertJsonToHtml')
-            ->with('testing EDITED')
-            ->andReturn('testing EDITED');
-
         /** @var SubmissionSectionCommentEntity $savedSubmissionSectionComment */
         $submissionSectionComment = m::mock(SubmissionSectionCommentEntity::class)->makePartial();
         $submissionSectionComment->setId(1);
 
         $submissionSection = $this->refData['case-summary'];
-        $submissionSectionComment->shouldReceive('getSubmissionSection')->andReturn($submissionSection);
+        $submissionSectionComment->expects('getSubmissionSection')->withNoArgs()->andReturn($submissionSection);
 
         $this->repoMap['SubmissionSectionComment']->shouldReceive('fetchUsingId')
             ->once()
@@ -98,9 +93,9 @@ final class UpdateSubmissionSectionCommentTest extends AbstractCommandHandlerTes
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals($data['comment'], $savedSubmissionSectionComment->getComment());
+        $this->assertSame($data['comment'], $savedSubmissionSectionComment->getComment());
     }
 
     /**
@@ -117,11 +112,6 @@ final class UpdateSubmissionSectionCommentTest extends AbstractCommandHandlerTes
         ];
 
         $command = Cmd::create($commandData);
-
-        $this->mockedSmServices[\Dvsa\Olcs\Api\Service\EditorJs\ConverterService::class]
-            ->shouldReceive('convertJsonToHtml')
-            ->with($comment)
-            ->andReturn($comment ?? '');
 
         $this->expectedSideEffect(DeleteSubmissionSectionComment::class, ['id' => 1], new Result());
 

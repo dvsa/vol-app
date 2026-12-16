@@ -40,7 +40,7 @@ final class SystemParameterTest extends QueryHandlerTestCase
             ->andReturnFalse();
 
         $mockSystemParameter = m::mock(SysParamEntity::class)
-            ->expects('serialize')
+            ->expects('serialize')->with([])
             ->andReturn($result)
             ->getMock();
 
@@ -51,7 +51,8 @@ final class SystemParameterTest extends QueryHandlerTestCase
             ->getMock();
 
         $this->mockedSmServices[CacheEncryption::class]->expects('setCustomItem')
-            ->with(CacheEncryption::SYS_PARAM_IDENTIFIER, m::type(Result::class), $id);
+            ->with(CacheEncryption::SYS_PARAM_IDENTIFIER, m::type(Result::class), $id)
+            ->andReturn(false);
 
         $this->assertSame(
             $result,
@@ -74,7 +75,7 @@ final class SystemParameterTest extends QueryHandlerTestCase
 
         $query = Query::create(['id' => $id]);
 
-        $this->assertEquals(
+        $this->assertSame(
             $cacheResult,
             $this->sut->handleQuery($query)
         );

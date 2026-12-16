@@ -28,14 +28,7 @@ final class UpdateFeeStatusTest extends AbstractCommandHandlerTestCase
         $this->mockRepo('Fee', Repository\FeeType::class);
 
         /** @var UserEntity $mockUser */
-        $mockUser = m::mock(UserEntity::class)
-            ->shouldReceive('getLoginId')
-            ->andReturn('bob')
-            ->getMock();
-
-        $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
-            ->andReturn($mockUser);
+        $mockUser = m::mock(UserEntity::class);
 
         parent::setUp();
     }
@@ -48,8 +41,8 @@ final class UpdateFeeStatusTest extends AbstractCommandHandlerTestCase
         ]);
 
         $mockFee = m::mock(Fee::class);
-        $mockFee->shouldReceive('setFeeStatus')->once();
-        $mockFee->shouldReceive('getId')->once()->andReturn(1);
+        $mockFee->shouldReceive('setFeeStatus')->with(null)->once()->andReturnNull();
+        $mockFee->shouldReceive('getId')->withNoArgs()->once()->andReturn(1);
 
         $this->repoMap['Fee']
             ->shouldReceive('fetchById')
@@ -57,7 +50,7 @@ final class UpdateFeeStatusTest extends AbstractCommandHandlerTestCase
             ->with($command->getId())
             ->andReturn($mockFee);
 
-        $this->repoMap['Fee']->shouldReceive('save')->with($mockFee);
+        $this->repoMap['Fee']->expects('save')->with($mockFee)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -70,6 +63,6 @@ final class UpdateFeeStatusTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

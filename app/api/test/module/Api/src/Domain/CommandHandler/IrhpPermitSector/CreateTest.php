@@ -60,7 +60,8 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpPermitSectorQuota']
             ->shouldReceive('save')
             ->times(count($sectorResults))
-            ->with(m::type(IrhpPermitSectorQuota::class));
+            ->with(m::type(IrhpPermitSectorQuota::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -73,6 +74,6 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

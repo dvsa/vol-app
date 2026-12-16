@@ -45,9 +45,10 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             )
             ->globally()
             ->ordered()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $entity->shouldReceive('getId')
+        $entity->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn($cmdData['id']);
 
@@ -62,7 +63,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->once()
             ->globally()
             ->ordered()
-            ->with($entity);
+            ->with($entity)
+            ->andReturnNull();
 
         $this->expectedCacheSideEffect(CacheEncryption::TRANSLATION_REPLACEMENT_IDENTIFIER);
 
@@ -76,6 +78,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

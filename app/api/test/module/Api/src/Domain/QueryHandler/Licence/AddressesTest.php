@@ -50,7 +50,7 @@ final class AddressesTest extends QueryHandlerTestCase
 
         $query = TransferQry\Licence\Addresses::create([]);
 
-        $this->repoMap['Licence']->shouldReceive('fetchWithAddressesUsingId')
+        $this->repoMap['Licence']->expects('fetchWithAddressesUsingId')
             ->with($query)
             ->andReturn($mockLicenceEntity);
 
@@ -66,6 +66,6 @@ final class AddressesTest extends QueryHandlerTestCase
             'LicenceData' => 'EXPECTED',
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

@@ -40,7 +40,7 @@ final class SystemInfoMessageLinkTest extends TestCase
         $data['id'] = self::ID;
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with(
                 'admin-dashboard/admin-system-info-message',
                 [
@@ -50,7 +50,7 @@ final class SystemInfoMessageLinkTest extends TestCase
             )
             ->andReturn(self::EXPECT_URL);
 
-        $this->assertEquals($expect, $this->sut->format($data, []));
+        $this->assertSame($expect, $this->sut->format($data, []));
     }
 
     /**

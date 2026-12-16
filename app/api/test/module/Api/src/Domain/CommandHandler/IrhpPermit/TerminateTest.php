@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Domain\Command\Result;
 use Dvsa\Olcs\Api\Domain\Exception\ForbiddenException;
 use Mockery as m;
 use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
 
 /**
  * Terminate IRHP Permit Test
@@ -89,14 +90,20 @@ final class TerminateTest extends AbstractCommandHandlerTestCase
 
         $permit->shouldReceive('proceedToStatus')
             ->with($this->refData[IrhpPermit::STATUS_TERMINATED])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermit']
             ->shouldReceive('save')
             ->with($permit)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $permit->shouldReceive('getIrhpPermitApplication->getIrhpApplication->canBeExpired')
+        $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
+        $permit->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication);
+        $irhpApplication = m::mock(IrhpApplication::class);
+        $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $irhpApplication->expects('canBeExpired')->withNoArgs()
             ->andReturn(false);
 
         $command = Terminate::create(['id' => $permitId]);
@@ -127,21 +134,25 @@ final class TerminateTest extends AbstractCommandHandlerTestCase
 
         $permit->shouldReceive('proceedToStatus')
             ->with($this->refData[IrhpPermit::STATUS_TERMINATED])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermit']
             ->shouldReceive('save')
             ->with($permit)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $appId = 1;
         $application = m::mock(IrhpApplication::class);
-        $application->shouldReceive('getId')
+        $application->expects('getId')->withNoArgs()
             ->andReturn($appId);
-        $application->shouldReceive('canBeExpired')
+        $application->expects('canBeExpired')->withNoArgs()
             ->andReturn(true);
 
-        $permit->shouldReceive('getIrhpPermitApplication->getIrhpApplication')
+        $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
+        $permit->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication);
+        $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()
             ->andReturn($application);
 
         $this->expectedSideEffect(

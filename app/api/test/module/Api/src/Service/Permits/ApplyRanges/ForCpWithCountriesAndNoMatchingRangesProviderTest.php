@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Service\Permits\ApplyRanges\UnrestrictedWithLowestStartNumberP
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use RuntimeException;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitRange;
 
 /**
  * ForCpWithCountriesAndNoMatchingRangesProviderTest
@@ -20,23 +21,23 @@ use RuntimeException;
  */
 final class ForCpWithCountriesAndNoMatchingRangesProviderTest extends MockeryTestCase
 {
-    private $result;
+    private Result $result;
 
-    private $range1;
+    private array $range1;
 
-    private $range2;
+    private array $range2;
 
-    private $range3;
+    private array $range3;
 
-    private $ranges;
+    private array $ranges;
 
-    private $unrestrictedWithLowestStartNumberProvider;
+    private UnrestrictedWithLowestStartNumberProvider&m\MockInterface $unrestrictedWithLowestStartNumberProvider;
 
-    private $restrictedWithFewestCountriesProvider;
+    private RestrictedWithFewestCountriesProvider&m\MockInterface $restrictedWithFewestCountriesProvider;
 
-    private $highestAvailabilityRangeSelector;
+    private HighestAvailabilityRangeSelector&m\MockInterface $highestAvailabilityRangeSelector;
 
-    private $forCpWithCountriesAndNoMatchingRangesProvider;
+    private ForCpWithCountriesAndNoMatchingRangesProvider $forCpWithCountriesAndNoMatchingRangesProvider;
 
     #[\Override]
     public function setUp(): void
@@ -46,13 +47,13 @@ final class ForCpWithCountriesAndNoMatchingRangesProviderTest extends MockeryTes
         $rangeEntity1 = m::mock(IrhpPermitRange::class);
 
         $rangeEntity2 = m::mock(IrhpPermitRange::class);
-        $rangeEntity2->shouldReceive('getId')
+        $rangeEntity2->shouldReceive('getId')->withNoArgs()
             ->andReturn(49);
 
         $rangeEntity3 = m::mock(IrhpPermitRange::class);
-        $rangeEntity3->shouldReceive('getId')
+        $rangeEntity3->shouldReceive('getId')->withNoArgs()
             ->andReturn(55);
-        $rangeEntity3->shouldReceive('getFromNo')
+        $rangeEntity3->shouldReceive('getFromNo')->withNoArgs()
             ->andReturn(400);
 
         $this->range1 = [
@@ -86,20 +87,20 @@ final class ForCpWithCountriesAndNoMatchingRangesProviderTest extends MockeryTes
     {
         $matchingRanges = [$this->range2];
 
-        $this->unrestrictedWithLowestStartNumberProvider->shouldReceive('getRange')
+        $this->unrestrictedWithLowestStartNumberProvider->expects('getRange')
             ->with($this->ranges)
             ->andReturn(null);
 
-        $this->restrictedWithFewestCountriesProvider->shouldReceive('getRanges')
+        $this->restrictedWithFewestCountriesProvider->expects('getRanges')
             ->with($this->ranges)
             ->andReturn($matchingRanges);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->range2,
             $this->forCpWithCountriesAndNoMatchingRangesProvider->selectRange($this->result, $this->ranges)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 '    - no restricted ranges found with matching countries',
                 '    - no unrestricted ranges found with lowest start number',
@@ -121,11 +122,11 @@ final class ForCpWithCountriesAndNoMatchingRangesProviderTest extends MockeryTes
 
         $matchingRanges = [];
 
-        $this->unrestrictedWithLowestStartNumberProvider->shouldReceive('getRange')
+        $this->unrestrictedWithLowestStartNumberProvider->expects('getRange')
             ->with($this->ranges)
             ->andReturn(null);
 
-        $this->restrictedWithFewestCountriesProvider->shouldReceive('getRanges')
+        $this->restrictedWithFewestCountriesProvider->expects('getRanges')
             ->with($this->ranges)
             ->andReturn($matchingRanges);
 
@@ -136,24 +137,24 @@ final class ForCpWithCountriesAndNoMatchingRangesProviderTest extends MockeryTes
     {
         $matchingRanges = [$this->range1, $this->range2];
 
-        $this->unrestrictedWithLowestStartNumberProvider->shouldReceive('getRange')
+        $this->unrestrictedWithLowestStartNumberProvider->expects('getRange')
             ->with($this->ranges)
             ->andReturn(null);
 
-        $this->restrictedWithFewestCountriesProvider->shouldReceive('getRanges')
+        $this->restrictedWithFewestCountriesProvider->expects('getRanges')
             ->with($this->ranges)
             ->andReturn($matchingRanges);
 
-        $this->highestAvailabilityRangeSelector->shouldReceive('getRange')
+        $this->highestAvailabilityRangeSelector->expects('getRange')
             ->with($this->result, $matchingRanges)
             ->andReturn($this->range1);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->range1,
             $this->forCpWithCountriesAndNoMatchingRangesProvider->selectRange($this->result, $this->ranges)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 '    - no restricted ranges found with matching countries',
                 '    - no unrestricted ranges found with lowest start number',
@@ -165,16 +166,16 @@ final class ForCpWithCountriesAndNoMatchingRangesProviderTest extends MockeryTes
 
     public function testUseUnrestrictedWithLowestStartNumber(): void
     {
-        $this->unrestrictedWithLowestStartNumberProvider->shouldReceive('getRange')
+        $this->unrestrictedWithLowestStartNumberProvider->expects('getRange')
             ->with($this->ranges)
             ->andReturn($this->range3);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->range3,
             $this->forCpWithCountriesAndNoMatchingRangesProvider->selectRange($this->result, $this->ranges)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 '    - no restricted ranges found with matching countries',
                 '    - using unrestricted range with lowest start number: id 55 starts at 400',

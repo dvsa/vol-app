@@ -22,6 +22,6 @@ final class TrailersTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(1234, $bookmark->render());
+        $this->assertSame(1234, $bookmark->render());
     }
 }

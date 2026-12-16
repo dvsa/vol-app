@@ -11,6 +11,7 @@ use Common\FormService\Form\Continuation\Payment;
 use Common\Form\Model\Form\Continuation\Payment as PaymentForm;
 use Common\Service\Helper\FormHelperService;
 use Common\FormService\FormServiceManager;
+use Laminas\Form\ElementInterface;
 
 /**
  * Licence payment form service test
@@ -37,21 +38,23 @@ final class PaymentTest extends MockeryTestCase
     public function testGetForm(): void
     {
         $form = m::mock(PaymentForm::class)
-            ->shouldReceive('get')
+            ->shouldAllowMockingMethod('get')->shouldReceive('get')
             ->with('form-actions')
             ->andReturn(
                 m::mock()
                     ->shouldReceive('remove')
                     ->with('pay')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('get')
                     ->with('cancel')
                     ->andReturn(
-                        m::mock()
+                        m::mock(ElementInterface::class)
                         ->shouldReceive('setLabel')
                         ->with('back-to-fees')
                         ->once()
-                        ->shouldReceive('setAttribute')
+                        ->andReturnNull()
+                        ->shouldReceive('setAttribute')->with('class', 'govuk-button govuk-button--secondary')
                         ->andReturn('class', 'govuk-button govuk-button--secondary')
                         ->once()
                         ->getMock()
@@ -73,12 +76,13 @@ final class PaymentTest extends MockeryTestCase
             ->shouldReceive('append')
             ->with('selfserve-card-payments-disabled')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $data = [
             'disableCardPayments' => true
         ];
 
-        $this->assertEquals($form, $this->sut->getForm($data));
+        $this->assertSame($form, $this->sut->getForm($data));
     }
 }

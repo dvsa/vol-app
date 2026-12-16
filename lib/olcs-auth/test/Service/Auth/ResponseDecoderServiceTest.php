@@ -37,6 +37,6 @@ final class ResponseDecoderServiceTest extends MockeryTestCase
         $sut = new ResponseDecoderService();
         $result = $sut->decode($response);
 
-        $this->assertEquals(['foo' => 'bar', 'status' => 200], $result);
+        $this->assertSame(['foo' => 'bar', 'status' => 200], $result);
     }
 }

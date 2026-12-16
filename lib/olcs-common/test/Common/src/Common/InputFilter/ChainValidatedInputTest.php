@@ -505,7 +505,7 @@ final class ChainValidatedInputTest extends MockeryTestCase
         $this->setUpSut();
 
         // Assert
-        $this->assertEquals(static::DONT_BREAK_ON_FAILURE, $this->sut->breakOnFailure());
+        $this->assertSame(static::DONT_BREAK_ON_FAILURE, $this->sut->breakOnFailure());
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -849,13 +849,13 @@ final class ChainValidatedInputTest extends MockeryTestCase
     {
         // Setup
         $this->setUpSut();
-        $mockValidatorChain = m::mock(ValidatorChain::class)->shouldIgnoreMissing();
+        $mockValidatorChain = m::mock(ValidatorChain::class);
         $this->sut->setValidatorChain($mockValidatorChain);
         $this->sut->setValue(static::A_RAW_INPUT_VALUE);
         $this->sut->setFilterChain($this->filterChainThatConvertsAllValuesTo(static::A_FILTERED_INPUT_VALUE));
 
         // Expect
-        $mockValidatorChain->expects('isValid')->withArgs(function ($value, $context) {
+        $mockValidatorChain->expects('isValid')->withArgs(function ($value, array $context) {
             $this->assertSame(static::A_FILTERED_INPUT_VALUE, $value);
             $this->assertSame(static::EMPTY_VALIDATION_CONTEXT, $context);
             return true;
@@ -913,8 +913,8 @@ final class ChainValidatedInputTest extends MockeryTestCase
     {
         // Setup
         $this->setUpSut();
-        $mockValidatorChain = m::mock(ValidatorChain::class)->shouldIgnoreMissing();
-        $mockValidatorChain->allows('getMessages')->andReturn(static::MESSAGES_FOR_AN_INVALID_INPUT);
+        $mockValidatorChain = m::mock(ValidatorChain::class);
+        $mockValidatorChain->expects('getMessages')->withNoArgs()->andReturn(static::MESSAGES_FOR_AN_INVALID_INPUT);
         $this->sut->setValidatorChain($mockValidatorChain);
 
         // Execute
@@ -1134,7 +1134,7 @@ final class ChainValidatedInputTest extends MockeryTestCase
         $result = $this->sut->getFilterChain()->filter(static::AN_EMPTY_RAW_INPUT_VALUE);
 
         // Assert
-        $this->assertEquals(static::A_STRING_SUFFIX . static::A_SECOND_STRING_SUFFIX, $result);
+        $this->assertSame(static::A_STRING_SUFFIX . static::A_SECOND_STRING_SUFFIX, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('setValidatorChainSetsTheValidatorChain')]
@@ -1154,7 +1154,7 @@ final class ChainValidatedInputTest extends MockeryTestCase
         $result = $this->sut->getValidatorChain()->count();
 
         // Assert
-        $this->assertEquals(2, $result);
+        $this->assertSame(2, $result);
     }
 
     protected function setUpSut(mixed $name = null): void

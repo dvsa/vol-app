@@ -22,14 +22,14 @@ final class EmissionsStandardsGeneratorTest extends MockeryTestCase
     public function testGenerate(mixed $answerValue, mixed $expectedYesNo): void
     {
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->shouldReceive('getAnswerValue')
+        $elementGeneratorContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($answerValue);
 
         $emissionsStandards = m::mock(EmissionsStandards::class);
 
         $emissionsStandardsFactory = m::mock(EmissionsStandardsFactory::class);
-        $emissionsStandardsFactory->shouldReceive('create')
+        $emissionsStandardsFactory->expects('create')
             ->with($expectedYesNo)
             ->andReturn($emissionsStandards);
 

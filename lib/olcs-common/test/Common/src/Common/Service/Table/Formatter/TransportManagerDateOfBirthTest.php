@@ -198,6 +198,6 @@ final class TransportManagerDateOfBirthTest extends MockeryTestCase
             $this->mockGetStatusHtml($testData['data']['status']['id'], $testData['data']['status']['description']);
         }
 
-        $this->assertEquals($expected, $this->sut->format($testData['data'], $testData['column']));
+        $this->assertSame($expected, $this->sut->format($testData['data'], $testData['column']));
     }
 }

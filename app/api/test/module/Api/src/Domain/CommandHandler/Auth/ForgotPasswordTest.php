@@ -9,13 +9,13 @@ use Dvsa\Olcs\Api\Domain\Command\Result;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\ForgotPassword;
 use Dvsa\Olcs\Api\Domain\Repository\User as UserRepo;
 use Dvsa\Olcs\Api\Domain\Repository\UserPasswordReset as UserPasswordResetRepo;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\Olcs\Transfer\Command\Auth\ForgotPassword as ForgotPasswordCmd;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails as ContactDetailsEntity;
 use Dvsa\Olcs\Api\Entity\User\UserPasswordReset as UserPasswordResetEntity;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use Mockery as m;
 
 /**
@@ -26,6 +26,8 @@ final class ForgotPasswordTest extends AbstractCommandHandlerTestCase
     private string $username = 'username';
     private string $realm = 'realm';
     private ForgotPasswordCmd $command;
+    private IdentityProviderAdapterInterface&m\MockInterface $adapter;
+    private PasswordService&m\MockInterface $passwordService;
 
     public function setUp(): void
     {
@@ -37,7 +39,9 @@ final class ForgotPasswordTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->command = $this->getCommand();
-        $this->sut = new ForgotPassword(m::mock(ValidatableAdapterInterface::class)->shouldIgnoreMissing(), m::mock(PasswordService::class)->shouldIgnoreMissing());
+        $this->adapter = m::mock(IdentityProviderAdapterInterface::class);
+        $this->passwordService = m::mock(PasswordService::class);
+        $this->sut = new ForgotPassword($this->adapter, $this->passwordService);
 
         parent::setUp();
     }
@@ -47,7 +51,7 @@ final class ForgotPasswordTest extends AbstractCommandHandlerTestCase
         $this->repoMap['User']->expects('fetchEnabledIdentityByLoginId')->with($this->username)->andReturnNull();
 
         $result = $this->sut->handleCommand($this->command);
-        $this->assertEquals(ForgotPassword::MSG_USER_NOT_FOUND, $result->getMessages()[0]);
+        $this->assertSame(ForgotPassword::MSG_USER_NOT_FOUND, $result->getMessages()[0]);
         $this->assertFalse($result->getFlag('success'));
     }
 
@@ -59,7 +63,7 @@ final class ForgotPasswordTest extends AbstractCommandHandlerTestCase
         $this->repoMap['User']->expects('fetchEnabledIdentityByLoginId')->with($this->username)->andReturn($user);
 
         $result = $this->sut->handleCommand($this->command);
-        $this->assertEquals(ForgotPassword::MSG_USER_NOT_ALLOWED_RESET, $result->getMessages()[0]);
+        $this->assertSame(ForgotPassword::MSG_USER_NOT_ALLOWED_RESET, $result->getMessages()[0]);
         $this->assertFalse($result->getFlag('success'));
     }
 
@@ -72,10 +76,15 @@ final class ForgotPasswordTest extends AbstractCommandHandlerTestCase
 
         $user = m::mock(UserEntity::class);
         $user->expects('canResetPassword')->withNoArgs()->andReturnTrue();
-        $user->expects('getLoginId')->withNoArgs()->andReturn($id);
+        $user->expects('getLoginId')->withNoArgs()->andReturn($this->username);
         $user->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails);
 
         $this->repoMap['User']->expects('fetchEnabledIdentityByLoginId')->with($this->username)->andReturn($user);
+
+        $this->passwordService->expects('generatePassword')->withNoArgs()->andReturn('GENERATED_PASSWORD');
+        $this->adapter->expects('registerIfNotPresent')
+            ->with($this->username, 'GENERATED_PASSWORD', 'test@example.com')
+            ->andReturnTrue();
 
         $this->repoMap['UserPasswordReset']->expects('save')
             ->with(m::type(UserPasswordResetEntity::class))

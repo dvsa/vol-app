@@ -37,7 +37,7 @@ final class IrfoDetailsTest extends QueryHandlerTestCase
 
         $mockResult = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface::class);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchIrfoDetailsUsingId')
+        $this->repoMap['Organisation']->expects('fetchIrfoDetailsUsingId')
             ->with($query)
             ->andReturn($mockResult);
 
@@ -67,7 +67,7 @@ final class IrfoDetailsTest extends QueryHandlerTestCase
                 }
             );
 
-        $this->repoMap['Organisation']->shouldReceive('fetchIrfoDetailsUsingId')
+        $this->repoMap['Organisation']->expects('fetchIrfoDetailsUsingId')
             ->with($query)
             ->andReturn($organisation);
 

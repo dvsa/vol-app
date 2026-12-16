@@ -17,6 +17,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Transfer\Query\Fee\Fee as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Fee Test
@@ -40,53 +41,54 @@ final class FeeTest extends QueryHandlerTestCase
         $mockFee = m::mock(FeeEntity::class);
 
         $this->repoMap['Fee']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchUsingId')
             ->with($query)
             ->once()
             ->andReturn($mockFee);
 
         $mockFee
-            ->shouldReceive('allowEdit')
+            ->shouldReceive('allowEdit')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getLatestPaymentRef')
+            ->shouldReceive('getLatestPaymentRef')->withNoArgs()
             ->once()
             ->andReturn('TestReceiptNo')
-            ->shouldReceive('getPaymentMethod')
+            ->shouldReceive('getPaymentMethod')->withNoArgs()
             ->once()
             ->andReturn('TestPaymentMethod')
-            ->shouldReceive('getProcessedBy')
+            ->shouldReceive('getProcessedBy')->withNoArgs()
             ->once()
             ->andReturn('TestProcessedBy')
-            ->shouldReceive('getPayer')
+            ->shouldReceive('getPayer')->withNoArgs()
             ->once()
             ->andReturn('TestPayer')
-            ->shouldReceive('getSlipNo')
+            ->shouldReceive('getSlipNo')->withNoArgs()
             ->once()
             ->andReturn('TestSlipNo')
-            ->shouldReceive('getChequePoNumber')
+            ->shouldReceive('getChequePoNumber')->withNoArgs()
             ->once()
             ->andReturn('TestChequePoNumber')
-            ->shouldReceive('getWaiveReason')
+            ->shouldReceive('getWaiveReason')->withNoArgs()
             ->once()
             ->andReturn('TestWaiveReason')
-            ->shouldReceive('getOutstandingAmount')
+            ->shouldReceive('getOutstandingAmount')->withNoArgs()
             ->once()
             ->andReturn('TestOutstanding')
-            ->shouldReceive('getCustomerReference')
+            ->shouldReceive('getCustomerReference')->withNoArgs()
             ->once()
             ->andReturn(111)
-            ->shouldReceive('getOutstandingWaiveTransaction')
+            ->shouldReceive('getOutstandingWaiveTransaction')->withNoArgs()->once()
             ->andReturn(null)
-            ->shouldReceive('canRefund')
+            ->shouldReceive('canRefund')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getExpiryDate')
+                m::mock(Licence::class)
+                    ->shouldReceive('getExpiryDate')->withNoArgs()
                     ->andReturn('2017-01-01')
                     ->once()
                     ->getMock()
@@ -111,32 +113,30 @@ final class FeeTest extends QueryHandlerTestCase
             $ft3->getTransaction()
         );
         $ft5 = m::mock(FeeTransactionEntity::class)
-            ->shouldReceive('getTransaction')
+            ->expects('getTransaction')->withNoArgs()
             ->andReturn(
                 m::mock(TransactionEntity::class)
-                    ->shouldReceive('getId')
+                    ->expects('getId')->withNoArgs()
                     ->andReturn(9)
-                    ->shouldReceive('isOutstanding')
+                    ->shouldReceive('isOutstanding')->withNoArgs()->once()
                     ->andReturn(true)
-                    ->shouldReceive('isWaive')
-                    ->andReturn(true)
-                    ->shouldReceive('isMigrated')
+                    ->shouldReceive('isWaive')->withNoArgs()->once()
                     ->andReturn(true)
                     ->getMock()
             )
             ->getMock();
 
         $mockFee
-            ->shouldReceive('getFeeTransactions')
+            ->expects('getFeeTransactions')->withNoArgs()
             ->andReturn(new ArrayCollection([$ft1, $ft2, $ft3, $ft4, $ft5]));
 
         $mockFee
-            ->shouldReceive('getFeeType')
+            ->expects('getFeeType')->withNoArgs()
             ->andReturn(
                 m::mock(FeeTypeEntity::class)
-                    ->shouldReceive('getVatRate')
+                    ->shouldReceive('getVatRate')->withNoArgs()->twice()
                     ->andReturn('20.00')
-                    ->shouldReceive('getVatCode')
+                    ->shouldReceive('getVatCode')->withNoArgs()->once()
                     ->andReturn('S')
                     ->getMock()
             );
@@ -234,41 +234,38 @@ final class FeeTest extends QueryHandlerTestCase
         if (is_null($transaction)) {
             $transaction = m::mock(TransactionEntity::class);
             $transaction
-                ->shouldReceive('isMigrated')
+                ->expects('isMigrated')->withNoArgs()
                 ->andReturn(false)
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn($id)
-                ->shouldReceive('isOutstanding')
+                ->shouldReceive('isOutstanding')->withNoArgs()
                 ->andReturn(false)
-                ->shouldReceive('isWaive')
-                ->andReturn(false)
-                ->shouldReceive('getCreatedOn')
+                ->shouldReceive('getCreatedOn')->withNoArgs()->once()
                 ->andReturn($created)
-                ->shouldReceive('getCompletedDate')
+                ->shouldReceive('getCompletedDate')->withNoArgs()->once()
                 ->andReturn($completed)
-                ->shouldReceive('getStatus')
+                ->shouldReceive('getStatus')->withNoArgs()->once()
                 ->andReturn($status);
-            $transaction
-                ->shouldReceive('getType->getDescription')
+            $typeMock = m::mock(RefData::class);
+            $transaction->expects('getType')->withNoArgs()->andReturn($typeMock);
+            $typeMock->expects('getDescription')->withNoArgs()
                 ->andReturn($type);
-            $transaction
-                ->shouldReceive('getPaymentMethod->getDescription')
+            $paymentMethod = m::mock(RefData::class);
+            $transaction->shouldReceive('getPaymentMethod')->withNoArgs()->twice()->andReturn($paymentMethod);
+            $paymentMethod->expects('getDescription')->withNoArgs()
                 ->andReturn($method);
             $transaction
-                ->shouldReceive('getProcessedByFullName')
+                ->expects('getProcessedByFullName')->withNoArgs()
                 ->andReturn('someuser');
             $transaction
-                ->shouldReceive('getDisplayAmount')
+                ->expects('getDisplayAmount')->withNoArgs()
                 ->andReturn('DISPLAY_AMOUNT');
-            $transaction
-                ->shouldReceive('isAdjustment')
-                ->andReturn(false);
         }
 
         $feeTransaction = m::mock(FeeTransactionEntity::class)
-            ->shouldReceive('getTransaction')
+            ->shouldReceive('getTransaction')->withNoArgs()
             ->andReturn($transaction)
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->withNoArgs()->once()
             ->andReturn($amount)
             ->getMock();
 

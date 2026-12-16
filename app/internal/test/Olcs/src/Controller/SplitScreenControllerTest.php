@@ -23,8 +23,8 @@ use Olcs\Controller\SplitScreenController;
  */
 final class SplitScreenControllerTest extends MockeryTestCase
 {
-    protected $sut;
-    protected $mockScriptFactory;
+    private SplitScreenController $sut;
+    private ScriptFactory&m\MockInterface $mockScriptFactory;
 
     #[\Override]
     public function setUp(): void
@@ -37,12 +37,13 @@ final class SplitScreenControllerTest extends MockeryTestCase
     {
 
         // Expectations
-        $this->mockScriptFactory->shouldReceive('loadFile')
-            ->with('split-screen');
+        $this->mockScriptFactory->expects('loadFile')
+            ->with('split-screen')
+            ->andReturnNull();
 
         $view = $this->sut->indexAction();
 
-        $this->assertEquals('layout/split-screen', $view->getTemplate());
-        $this->assertEquals(true, $view->terminate());
+        $this->assertSame('layout/split-screen', $view->getTemplate());
+        $this->assertSame(true, $view->terminate());
     }
 }

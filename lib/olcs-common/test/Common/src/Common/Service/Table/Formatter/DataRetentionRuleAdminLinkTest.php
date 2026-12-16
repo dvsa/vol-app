@@ -39,14 +39,14 @@ final class DataRetentionRuleAdminLinkTest extends TestCase
         ];
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with(
                 'admin-dashboard/admin-data-retention/rule-admin',
                 ['action' => 'edit', 'id' => 1]
             )
             ->andReturn('DATA_RETENTION_RULE_EDIT_URL');
 
-        $this->assertEquals(
+        $this->assertSame(
             '<a href="DATA_RETENTION_RULE_EDIT_URL" class="govuk-link js-modal-ajax">Test</a>',
             $this->sut->format($data, [])
         );

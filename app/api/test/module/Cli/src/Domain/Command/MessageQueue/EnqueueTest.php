@@ -18,8 +18,8 @@ final class EnqueueTest extends TestCase
             'queueType' => 'SomeQueue'
         ]);
 
-        $this->assertEquals([[123], [345]], $dto->getMessageData());
-        $this->assertEquals('SomeMessage', $dto->getMessageType());
-        $this->assertEquals('SomeQueue', $dto->getQueueType());
+        $this->assertSame([[123], [345]], $dto->getMessageData());
+        $this->assertSame('SomeMessage', $dto->getMessageType());
+        $this->assertSame('SomeQueue', $dto->getQueueType());
     }
 }

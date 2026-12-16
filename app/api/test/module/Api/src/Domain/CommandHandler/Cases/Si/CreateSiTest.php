@@ -97,7 +97,7 @@ final class CreateSiTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame($this->references[CaseEntity::class][$caseId], $savedSi->getCase());
         $this->assertInstanceOf(\DateTime::class, $savedSi->getCheckDate());
@@ -116,8 +116,8 @@ final class CreateSiTest extends AbstractCommandHandlerTestCase
             $this->references[CountryEntity::class][$memberStateCode],
             $savedSi->getMemberStateCode()
         );
-        $this->assertEquals($notificationNumber, $savedSi->getNotificationNumber());
-        $this->assertEquals($reason, $savedSi->getReason());
+        $this->assertSame($notificationNumber, $savedSi->getNotificationNumber());
+        $this->assertSame($reason, $savedSi->getReason());
     }
 
     public function testHandleCommandThrowsErruException(): void
@@ -130,7 +130,7 @@ final class CreateSiTest extends AbstractCommandHandlerTestCase
             'case' => $caseId,
         ];
 
-        $this->references[CaseEntity::class][$caseId]->shouldReceive('isErru')->once()->andReturn(true);
+        $this->references[CaseEntity::class][$caseId]->shouldReceive('isErru')->withNoArgs()->once()->andReturn(true);
 
         $command = Cmd::create($data);
 

@@ -44,16 +44,16 @@ final class SendPsvOperatorListReportTest extends AbstractCommandHandlerTestCase
 
         // expectations
         $this->repoMap['SystemParameter']
-            ->shouldReceive('fetchValue')
+            ->expects('fetchValue')
             ->with(SystemParameter::PSV_REPORT_EMAIL_LIST)
             ->andReturn('testdummy@dummyemail.com');
 
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(Message::class),
             SendPsvOperatorListReport::EMAIL_TEMPLATE,
             [],
             'default'
-        );
+        )->andReturnNull();
 
         $this->expectedSideEffect(
             SendEmail::class,
@@ -80,7 +80,7 @@ final class SendPsvOperatorListReportTest extends AbstractCommandHandlerTestCase
 
         // expectations
         $this->repoMap['SystemParameter']
-            ->shouldReceive('fetchValue')
+            ->expects('fetchValue')
             ->with(SystemParameter::PSV_REPORT_EMAIL_LIST)
             ->andReturnNull();
 

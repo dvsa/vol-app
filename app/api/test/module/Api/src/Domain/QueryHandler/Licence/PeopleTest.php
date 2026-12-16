@@ -28,15 +28,10 @@ final class PeopleTest extends QueryHandlerTestCase
 
         /** @var UserEntity $currentUser */
         $currentUser = m::mock(UserEntity::class)->makePartial();
-        $currentUser->shouldReceive('isAnonymous')->andReturn(false);
 
         $this->mockedSmServices = [
-            AuthorizationService::class => m::mock(AuthorizationService::class)
-                ->shouldReceive('isGranted')->andReturn(false)->getMock(),
+            AuthorizationService::class => m::mock(AuthorizationService::class),
         ];
-
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
-            ->andReturn($currentUser);
 
         parent::setUp();
     }
@@ -57,17 +52,17 @@ final class PeopleTest extends QueryHandlerTestCase
             ->shouldReceive('serialize')->with(['person' => ['title']])->once()->andReturn(['OP'])
             ->getMock();
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')->with($query)->andReturn($licence);
-        $this->repoMap['OrganisationPerson']->shouldReceive('fetchListForOrganisation')->with(923)
+        $this->repoMap['Licence']->expects('fetchUsingId')->with($query)->andReturn($licence);
+        $this->repoMap['OrganisationPerson']->expects('fetchListForOrganisation')->with(923)
             ->andReturn([$mockOp]);
 
         $response = $this->sut->handleQuery($query);
         $responseArray = $response->serialize();
 
-        $this->assertEquals(432, $responseArray['id']);
+        $this->assertSame(432, $responseArray['id']);
         $this->assertFalse($responseArray['hasInforceLicences']);
         $this->assertArrayHasKey('people', $responseArray);
         $this->assertCount(1, $responseArray['people']);
-        $this->assertEquals(['OP'], $responseArray['people'][0]);
+        $this->assertSame(['OP'], $responseArray['people'][0]);
     }
 }

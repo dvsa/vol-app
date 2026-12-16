@@ -42,7 +42,7 @@ final class SerialNumTest extends \PHPUnit\Framework\TestCase
 
         // The date function is used here because there is no easy way to get
         // a reference to the service container.
-        $this->assertEquals(
+        $this->assertSame(
             '123 01/02/15 12:34:56',
             $bookmark->render()
         );

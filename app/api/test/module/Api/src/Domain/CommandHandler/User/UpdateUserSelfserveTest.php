@@ -18,12 +18,12 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 use Dvsa\Olcs\Api\Rbac\JWTIdentityProvider;
 use Dvsa\Olcs\Api\Service\EventHistory\Creator as EventHistoryCreator;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\Olcs\Transfer\Command\User\UpdateUserSelfserve as Cmd;
 use Dvsa\Olcs\Transfer\Service\CacheEncryption;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\CommandHandler\User\UpdateUserSelfserve as Sut;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
 use ReflectionClass;
@@ -33,12 +33,9 @@ use ReflectionClass;
  */
 final class UpdateUserSelfserveTest extends AbstractCommandHandlerTestCase
 {
-    /**
-     * @var m\LegacyMockInterface|m\MockInterface|null
-     */
-    private $mockAuthAdapter;
+    private IdentityProviderAdapterInterface&m\MockInterface $mockAuthAdapter;
 
-    public $config = [
+    public array $config = [
         'auth' => [
             'identity_provider' => JWTIdentityProvider::class
         ]
@@ -55,12 +52,9 @@ final class UpdateUserSelfserveTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $mockPasswordService = m::mock(PasswordService::class)
-            ->shouldReceive('generatePassword')
-            ->andReturn('GENERATED_PASSWORD')
-            ->getMock();
+        $mockPasswordService = m::mock(PasswordService::class);
 
-        $this->mockAuthAdapter = m::mock(ValidatableAdapterInterface::class);
+        $this->mockAuthAdapter = m::mock(IdentityProviderAdapterInterface::class);
 
         $this->mockedSmServices = [
             CacheEncryption::class => m::mock(CacheEncryption::class),
@@ -144,19 +138,19 @@ final class UpdateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $contactType = m::mock(RefData::class);
-        $contactType->shouldReceive('getId')->andReturn('ct_user');
+        $contactType->expects('getId')->withNoArgs()->andReturn('ct_user');
 
         /** @var ContactDetailsEntity $contactDetails */
         $contactDetails = m::mock(ContactDetailsEntity::class);
         $contactDetails->shouldReceive('getEmailAddress')
-            ->withNoArgs()
+            ->withNoArgs()->times(3)
             ->andReturn('test1@test.me');
 
         $contactDetails->shouldReceive('update')
             ->once()
             ->andReturnSelf();
 
-        $contactDetails->shouldReceive('getContactType')
+        $contactDetails->shouldReceive('getContactType')->withNoArgs()
             ->once()
             ->andReturn($contactType);
 
@@ -209,7 +203,8 @@ final class UpdateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $this->mockAuthAdapter
             ->shouldReceive('changeAttribute')
             ->with('login_id', 'email', 'test1@test.me')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -222,14 +217,14 @@ final class UpdateUserSelfserveTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(ContactDetailsEntity::class, $savedUser->getContactDetails());
-        $this->assertEquals(
+        $this->assertSame(
             ContactDetailsEntity::CONTACT_TYPE_USER,
             $savedUser->getContactDetails()->getContactType()->getId()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $data['contactDetails']['emailAddress'],
             $savedUser->getContactDetails()->getEmailAddress()
         );
@@ -255,7 +250,6 @@ final class UpdateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $contactType = m::mock(RefData::class);
-        $contactType->shouldReceive('getId')->andReturn('ct_user');
 
         /** @var ContactDetailsEntity $contactDetails */
         $contactDetails = m::mock(ContactDetailsEntity::class)->makePartial();
@@ -293,7 +287,8 @@ final class UpdateUserSelfserveTest extends AbstractCommandHandlerTestCase
             ->andReturn($data['contactDetails']);
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
-            ->times($eventHistoryTimes);
+            ->times($eventHistoryTimes)
+            ->andReturnNull();
 
         /** @var UserEntity $savedUser */
         $savedUser = null;
@@ -315,7 +310,8 @@ final class UpdateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $this->mockAuthAdapter
             ->shouldReceive('changeAttribute')
             ->with('login_id', 'email', $existingEmail)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedUserCacheClear([$userId]);
         $result = $this->sut->handleCommand($command);
@@ -329,7 +325,7 @@ final class UpdateUserSelfserveTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $contactDetails,

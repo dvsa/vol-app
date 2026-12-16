@@ -14,6 +14,8 @@ use Dvsa\Olcs\Transfer\Command\Licence\CreateVariation;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Service\Processing\CreateVariationProcessingService;
+use Common\Service\Cqrs\Response;
+use Laminas\Form\FormInterface;
 
 /**
  * Create Variation Processing Service Test
@@ -22,19 +24,15 @@ use Olcs\Service\Processing\CreateVariationProcessingService;
  */
 final class CreateVariationProcessingServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private CreateVariationProcessingService $sut;
 
-    /** @var  m\MockInterface */
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
-    /** @var  m\MockInterface */
-    protected $annotationBuilder;
+    private AnnotationBuilder&m\MockInterface $annotationBuilder;
 
-    /** @var  m\MockInterface */
-    protected $commandService;
+    private CommandService&m\MockInterface $commandService;
 
-    /** @var  m\MockInterface */
-    protected $dateHelper;
+    private DateHelperService&m\MockInterface $dateHelper;
 
     #[\Override]
     public function setUp(): void
@@ -56,10 +54,10 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
     {
         $form = m::mock(\Laminas\Form\Form::class);
 
-        $form->shouldReceive('getData')
+        $form->expects('getData')->withNoArgs()
             ->andReturn(['data' => ['foo' => 'bar']]);
 
-        $this->assertEquals(['foo' => 'bar'], $this->sut->getDataFromForm($form));
+        $this->assertSame(['foo' => 'bar'], $this->sut->getDataFromForm($form));
     }
 
     public function testCreateVariation(): void
@@ -69,10 +67,10 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
 
         $result = ['id' => ['application' => 111]];
 
-        $response = m::mock();
-        $response->shouldReceive('isOk')
+        $response = m::mock(Response::class);
+        $response->expects('isOk')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()->once()
             ->andReturn($result);
 
         $commandContainer = m::mock(CommandContainerInterface::class);
@@ -84,8 +82,8 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
                 function (CommandInterface $command) use ($commandContainer) {
                     $data = $command->getArrayCopy();
 
-                    $this->assertEquals(123, $data['id']);
-                    $this->assertEquals('bar', $data['licenceType']);
+                    $this->assertSame(123, $data['id']);
+                    $this->assertSame('bar', $data['licenceType']);
 
                     return $commandContainer;
                 }
@@ -96,7 +94,7 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
             ->once()
             ->andReturn($response);
 
-        $this->assertEquals(111, $this->sut->createVariation($licenceId, $data));
+        $this->assertSame(111, $this->sut->createVariation($licenceId, $data));
     }
 
     public function testGetForm(): void
@@ -105,22 +103,23 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
         $mockRequest = m::mock(\Laminas\Http\Request::class);
 
         // Mocks
-        $mockForm = m::mock();
+        $mockForm = m::mock(FormInterface::class);
 
         // Expectations
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('CreateVariation', $mockRequest)
             ->andReturn($mockForm);
 
-        $mockRequest->shouldReceive('isPost')
+        $mockRequest->expects('isPost')->withNoArgs()
             ->andReturn(false);
 
-        $this->dateHelper->shouldReceive('getDate')
+        $this->dateHelper->expects('getDate')->withNoArgs()
             ->andReturn('2014-01-02');
 
         $mockForm->shouldReceive('setData')
             ->with(['data' => ['receivedDate' => '2014-01-02']])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertSame($mockForm, $this->sut->getForm($mockRequest));
     }
@@ -132,21 +131,22 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
         $postData = ['foo' => 'bar'];
 
         // Mocks
-        $mockForm = m::mock();
+        $mockForm = m::mock(FormInterface::class);
 
         // Expectations
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('CreateVariation', $mockRequest)
             ->andReturn($mockForm);
 
-        $mockRequest->shouldReceive('isPost')
+        $mockRequest->expects('isPost')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('getPost')
+            ->shouldReceive('getPost')->withNoArgs()->once()
             ->andReturn($postData);
 
         $mockForm->shouldReceive('setData')
             ->with($postData)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertSame($mockForm, $this->sut->getForm($mockRequest));
     }

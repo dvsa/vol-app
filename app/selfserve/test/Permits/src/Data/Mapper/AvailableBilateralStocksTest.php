@@ -19,9 +19,9 @@ use Laminas\Form\Fieldset;
 
 final class AvailableBilateralStocksTest extends \Mockery\Adapter\Phpunit\MockeryTestCase
 {
-    public $translationHelperService;
+    public TranslationHelperService&m\MockInterface $translationHelperService;
 
-    public $sut;
+    public AvailableBilateralStocks $sut;
 
     #[\Override]
     public function setUp(): void
@@ -75,7 +75,7 @@ final class AvailableBilateralStocksTest extends \Mockery\Adapter\Phpunit\Mocker
             'attributes' => [
                 'value' => '<p class="govuk-body-l">single stock text im no longer a key, im translated!</p>',
             ]
-        ]);
+        ])->andReturnNull();
 
         $mockFieldSet->shouldReceive('add')->once()->with([
             'name' => 'irhpPermitStock',
@@ -83,9 +83,9 @@ final class AvailableBilateralStocksTest extends \Mockery\Adapter\Phpunit\Mocker
             'attributes' => [
                 'value' => 12,
             ]
-        ]);
+        ])->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             $inputData,
             $this->sut->mapForFormOptions($inputData, $mockForm)
         );
@@ -140,14 +140,15 @@ final class AvailableBilateralStocksTest extends \Mockery\Adapter\Phpunit\Mocker
         $mockSubmitButtonField = m::mock(Submit::class);
         $mockSubmitButtonField->shouldReceive('setValue')
             ->with('Save and continue')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $mockSubmitFieldset = m::mock(Fieldset::class);
-        $mockSubmitFieldset->shouldReceive('get')
+        $mockSubmitFieldset->expects('get')
             ->with('SubmitButton')
             ->andReturn($mockSubmitButtonField);
 
-        $mockForm->shouldReceive('get')
+        $mockForm->expects('get')
             ->with('Submit')
             ->andReturn($mockSubmitFieldset);
 
@@ -167,8 +168,8 @@ final class AvailableBilateralStocksTest extends \Mockery\Adapter\Phpunit\Mocker
 
         $mockForm->expects('get')->with('fields')->andReturn($mockFieldSet);
         $mockFieldSet->shouldReceive('get')->once()->with('irhpPermitStock')->andReturn($mockField);
-        $mockField->shouldReceive('setValueOptions')->with($valueOptions)->once();
-        $mockField->shouldReceive('setValue')->with(12)->once();
+        $mockField->shouldReceive('setValueOptions')->with($valueOptions)->once()->andReturnNull();
+        $mockField->shouldReceive('setValue')->with(12)->once()->andReturnSelf();
 
         $outputData = $inputData;
         $outputData[IrhpApplicationDataSource::DATA_KEY]['countryName'] = 'Norway';
@@ -231,14 +232,15 @@ final class AvailableBilateralStocksTest extends \Mockery\Adapter\Phpunit\Mocker
         $mockSubmitButtonField = m::mock(Submit::class);
         $mockSubmitButtonField->shouldReceive('setValue')
             ->with('Save and continue')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $mockSubmitFieldset = m::mock(Fieldset::class);
-        $mockSubmitFieldset->shouldReceive('get')
+        $mockSubmitFieldset->expects('get')
             ->with('SubmitButton')
             ->andReturn($mockSubmitButtonField);
 
-        $mockForm->shouldReceive('get')
+        $mockForm->expects('get')
             ->with('Submit')
             ->andReturn($mockSubmitFieldset);
 
@@ -258,13 +260,14 @@ final class AvailableBilateralStocksTest extends \Mockery\Adapter\Phpunit\Mocker
             ]
         ];
 
-        $mockForm->shouldReceive('get')->with('fields')->andReturn($mockFieldSet);
-        $mockFieldSet->shouldReceive('get')->with('irhpPermitStock')->andReturn($mockField);
-        $mockField->shouldReceive('setValueOptions')->with($valueOptions)->once();
-        $mockField->shouldReceive('setValue')->with(12)->once();
+        $mockForm->shouldReceive('get')->with('fields')->twice()->andReturn($mockFieldSet);
+        $mockFieldSet->shouldReceive('get')->with('irhpPermitStock')->twice()->andReturn($mockField);
+        $mockField->shouldReceive('setValueOptions')->with($valueOptions)->once()->andReturnNull();
+        $mockField->shouldReceive('setValue')->with(12)->once()->andReturnSelf();
         $mockField->shouldReceive('setOption')
             ->with('input_class', StockInputMorocco::class)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $outputData = $inputData;
         $outputData[IrhpApplicationDataSource::DATA_KEY]['countryName'] = 'Morocco';
@@ -315,7 +318,7 @@ final class AvailableBilateralStocksTest extends \Mockery\Adapter\Phpunit\Mocker
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => $routeParams['id'],
                 'irhpPermitApplication' => $response['id']['irhpPermitApplication'],

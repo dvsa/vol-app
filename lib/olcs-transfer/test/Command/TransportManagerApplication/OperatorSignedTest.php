@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Command\TransportManagerApplication\OperatorSigned;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Command\TransportManagerApplication\OperatorSigned::class)]
 final class OperatorSignedTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 999,
@@ -18,7 +18,7 @@ final class OperatorSignedTest extends \PHPUnit\Framework\TestCase
 
         $command = OperatorSigned::create($data);
 
-        $this->assertEquals(999, $command->getId());
-        $this->assertEquals(888, $command->getVersion());
+        $this->assertSame(999, $command->getId());
+        $this->assertSame(888, $command->getVersion());
     }
 }

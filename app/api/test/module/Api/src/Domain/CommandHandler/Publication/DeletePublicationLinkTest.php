@@ -39,12 +39,14 @@ final class DeletePublicationLinkTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $publication = m::mock(PublicationEntity::class);
-        $publication->shouldReceive('isNew')->once()->andReturn(true);
+        $publication->shouldReceive('isNew')->withNoArgs()->once()->andReturn(true);
 
         $publicationLink = m::mock(PublicationLinkEntity::class)->makePartial();
         $publicationLink->setPublication($publication);
         $publicationLink->setId($id);
-        $publicationLink->shouldReceive('getPoliceDatas->clear')->once()->andReturnSelf();
+        $policeDatas = m::mock();
+        $publicationLink->expects('getPoliceDatas')->withNoArgs()->andReturn($policeDatas);
+        $policeDatas->shouldReceive('clear')->withNoArgs()->once()->andReturnSelf();
 
         $this->repoMap['PublicationLink']
             ->shouldReceive('fetchUsingId')
@@ -69,7 +71,7 @@ final class DeletePublicationLinkTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandThrowsException(): void
@@ -79,7 +81,7 @@ final class DeletePublicationLinkTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['id' => 34]);
 
         $publication = m::mock(PublicationEntity::class);
-        $publication->shouldReceive('isNew')->once()->andReturn(false);
+        $publication->shouldReceive('isNew')->withNoArgs()->once()->andReturn(false);
 
         $publicationLink = m::mock(PublicationLinkEntity::class)->makePartial();
         $publicationLink->setPublication($publication);

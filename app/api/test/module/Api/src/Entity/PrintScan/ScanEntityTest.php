@@ -29,7 +29,7 @@ final class ScanEntityTest extends EntityTester
         $entity = m::mock(Entity::class)->makePartial();
         $entity->setDateReceived($dateReceived);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $entity->isBackScan()
         );

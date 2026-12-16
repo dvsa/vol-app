@@ -46,9 +46,14 @@ final class MyAccountTest extends QueryHandlerTestCase
 
         /** @var User $mockUser */
         $mockUser = m::mock(User::class);
-        $mockUser->expects('getId')->andReturn($userId);
+        $mockUser->expects('getId')->withNoArgs()->andReturn($userId);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         $this->mockedSmServices[CacheEncryption::class]->expects('hasCustomItem')
@@ -61,7 +66,7 @@ final class MyAccountTest extends QueryHandlerTestCase
 
         $query = Qry::create([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             $cacheResult,
             $this->sut->handleQuery($query)
         );
@@ -82,15 +87,20 @@ final class MyAccountTest extends QueryHandlerTestCase
         $mockUser = m::mock(User::class);
         $mockUser->expects('getId')->withNoArgs()->andReturn($userId);
         $mockUser->expects('isInternal')->withNoArgs()->andReturnFalse();
-        $mockUser->shouldReceive('serialize')->andReturn(['foo']);
-        $mockUser->shouldReceive('hasActivePsvLicence')->andReturn(false);
-        $mockUser->shouldReceive('getNumberOfVehicles')->andReturn(2);
-        $mockUser->shouldReceive('hasOrganisationSubmittedLicenceApplication')->andReturn(true);
+        $mockUser->shouldReceive('serialize')->twice()->andReturn(['foo']);
+        $mockUser->expects('hasActivePsvLicence')->withNoArgs()->andReturn(false);
+        $mockUser->expects('getNumberOfVehicles')->withNoArgs()->andReturn(2);
+        $mockUser->expects('hasOrganisationSubmittedLicenceApplication')->withNoArgs()->andReturn(true);
         $mockUser->expects('isEligibleForPermits')->withNoArgs()->andReturn($isEligibleForPermits);
         $mockUser->expects('getTeam')->never();
         $mockUser->expects('organisationCanDeleteOperatorAdmin')->withNoArgs()->andReturn($canDeleteAdmin);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         $this->mockedSmServices[CacheEncryption::class]->expects('hasCustomItem')
@@ -118,10 +128,11 @@ final class MyAccountTest extends QueryHandlerTestCase
         ];
 
         $this->mockedSmServices[CacheEncryption::class]->expects('setCustomItem')
-            ->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, $expectedResult, $userId);
+            ->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, $expectedResult, $userId)
+            ->andReturn(false);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(
+        $this->assertSame(
             $expectedResult,
             $result->serialize()
         );
@@ -150,7 +161,7 @@ final class MyAccountTest extends QueryHandlerTestCase
         $excludedTeamsArray = [1, 2, 3];
 
         $mockSystemParam = m::mock(SysParamEntity::class);
-        $mockSystemParam->expects('getParamValue')->andReturn($excludedTeamsString);
+        $mockSystemParam->expects('getParamValue')->withNoArgs()->andReturn($excludedTeamsString);
 
         $sysParamResult = new Result($mockSystemParam);
 
@@ -172,15 +183,20 @@ final class MyAccountTest extends QueryHandlerTestCase
         $mockUser = m::mock(User::class);
         $mockUser->expects('getId')->withNoArgs()->andReturn($userId);
         $mockUser->expects('isInternal')->withNoArgs()->andReturnTrue();
-        $mockUser->shouldReceive('serialize')->andReturn(['foo']);
+        $mockUser->shouldReceive('serialize')->twice()->andReturn(['foo']);
         $mockUser->shouldReceive('hasActivePsvLicence')->never();
         $mockUser->shouldReceive('getNumberOfVehicles')->never();
         $mockUser->shouldReceive('hasOrganisationSubmittedLicenceApplication')->never();
         $mockUser->expects('isEligibleForPermits')->never();
-        $mockUser->expects('getTeam')->andReturn($mockTeam);
+        $mockUser->expects('getTeam')->withNoArgs()->andReturn($mockTeam);
         $mockUser->expects('organisationCanDeleteOperatorAdmin')->never();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         $this->mockedSmServices[CacheEncryption::class]->expects('hasCustomItem')
@@ -202,10 +218,11 @@ final class MyAccountTest extends QueryHandlerTestCase
         ];
 
         $this->mockedSmServices[CacheEncryption::class]->expects('setCustomItem')
-            ->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, $expectedResult, $userId);
+            ->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, $expectedResult, $userId)
+            ->andReturn(false);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(
+        $this->assertSame(
             $expectedResult,
             $result->serialize()
         );
@@ -241,7 +258,7 @@ final class MyAccountTest extends QueryHandlerTestCase
         $mockUser = m::mock(User::class);
         $mockUser->expects('getId')->withNoArgs()->andReturnNull();
         $mockUser->expects('isInternal')->withNoArgs()->andReturnFalse();
-        $mockUser->shouldReceive('serialize')->andReturn(['foo']);
+        $mockUser->shouldReceive('serialize')->twice()->andReturn(['foo']);
         $mockUser->shouldReceive('hasActivePsvLicence')->never();
         $mockUser->shouldReceive('getNumberOfVehicles')->never();
         $mockUser->shouldReceive('hasOrganisationSubmittedLicenceApplication')->never();
@@ -249,7 +266,12 @@ final class MyAccountTest extends QueryHandlerTestCase
         $mockUser->expects('getTeam')->never();
         $mockUser->expects('organisationCanDeleteOperatorAdmin')->never();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         $this->mockedSmServices[CacheEncryption::class]->expects('hasCustomItem')
@@ -271,10 +293,11 @@ final class MyAccountTest extends QueryHandlerTestCase
         ];
 
         $this->mockedSmServices[CacheEncryption::class]->expects('setCustomItem')
-            ->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, $expectedResult, $userId);
+            ->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, $expectedResult, $userId)
+            ->andReturn(false);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(
+        $this->assertSame(
             $expectedResult,
             $result->serialize()
         );
@@ -284,7 +307,12 @@ final class MyAccountTest extends QueryHandlerTestCase
     {
         $this->expectException(NotFoundException::class);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn(null);
 
         $query = Qry::create([]);

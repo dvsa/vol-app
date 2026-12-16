@@ -148,10 +148,10 @@ final class DocumentTest extends RepositoryTestCase
         $category = m::mock(Category::class)->makePartial();
         $subCategory = m::mock(SubCategory::class)->makePartial();
 
-        $this->em->shouldReceive('getReference')
+        $this->em->expects('getReference')
             ->with(Category::class, Category::CATEGORY_APPLICATION)
             ->andReturn($category);
-        $this->em->shouldReceive('getReference')
+        $this->em->expects('getReference')
             ->with(SubCategory::class, Category::DOC_SUB_CATEGORY_APPLICATION_ADVERT_DIGITAL)
             ->andReturn($subCategory);
 

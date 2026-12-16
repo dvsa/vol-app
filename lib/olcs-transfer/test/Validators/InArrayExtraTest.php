@@ -11,8 +11,7 @@ use Mockery as m;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Validators\InArrayExtra::class)]
 final class InArrayExtraTest extends MockeryTestCase
 {
-    /** @var  InArrayExtra */
-    protected $sut;
+    private InArrayExtra&m\MockInterface $sut;
 
     #[\Override]
     public function setUp(): void
@@ -27,7 +26,7 @@ final class InArrayExtraTest extends MockeryTestCase
         $this->assertSame($extHaystack, $this->sut->getExtraHaystack());
     }
 
-    public function testGetHaystack()
+    public function testGetHaystack(): void
     {
         $this->sut->setHaystack(['opt_1', 'opt_2']);
 

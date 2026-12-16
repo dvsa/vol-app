@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Query\TranslationKey\GetList;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\TranslationKey\GetList::class)]
 final class GetListTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = GetList::create(
             [

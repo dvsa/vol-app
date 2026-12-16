@@ -29,8 +29,8 @@ final class BatchVehicleListGeneratorForPsvDiscsTest extends \PHPUnit\Framework\
             ]
         );
 
-        $this->assertEquals(['b1', 'b2'], $command->getBookmarks());
-        $this->assertEquals(['q1', 'q2'], $command->getQueries());
-        $this->assertEquals(1, $command->getUser());
+        $this->assertSame(['b1', 'b2'], $command->getBookmarks());
+        $this->assertSame(['q1', 'q2'], $command->getQueries());
+        $this->assertSame(1, $command->getUser());
     }
 }

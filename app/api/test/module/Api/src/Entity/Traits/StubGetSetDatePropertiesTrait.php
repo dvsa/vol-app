@@ -9,7 +9,7 @@ use Dvsa\Olcs\Api\Entity\Traits\ModifiedOnTrait;
 use Dvsa\Olcs\Api\Entity\Traits\ProcessDateTrait;
 use Dvsa\Olcs\Api\Entity\Traits\SoftDeletableTrait;
 
-class StubGetSetDatePropertiesTrait
+final class StubGetSetDatePropertiesTrait
 {
     use CreatedOnTrait;
     use ModifiedOnTrait;

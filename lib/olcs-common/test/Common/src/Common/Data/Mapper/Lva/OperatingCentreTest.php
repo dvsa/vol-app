@@ -13,6 +13,7 @@ use Common\Service\Helper\TranslationHelperService;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\RefData;
+use Laminas\Form\FieldsetInterface;
 
 /**
  * Operating Centre Test
@@ -88,7 +89,7 @@ final class OperatingCentreTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('mapFromFormProvider')]
     public function testMapFromForm($data, $expected): void
     {
-        $this->assertEquals($expected, OperatingCentre::mapFromForm($data));
+        $this->assertSame($expected, OperatingCentre::mapFromForm($data));
     }
 
     /**
@@ -170,10 +171,10 @@ final class OperatingCentreTest extends MockeryTestCase
         $form = m::mock(\Laminas\Form\Form::class);
         $fm = m::mock(FlashMessengerHelperService::class);
         $th = m::mock(TranslationHelperService::class);
-        $th->shouldReceive('translateReplace')
+        $th->expects('translateReplace')
             ->with('ERR_OC_PC_TA_GB', ['url'])
             ->andReturn('translated');
-        $th->shouldReceive('translateReplace')
+        $th->expects('translateReplace')
             ->with('ERR_TA_PSV_SR_EXTERNAL', ['Foo'])
             ->andReturn('translated 2');
 
@@ -235,16 +236,18 @@ final class OperatingCentreTest extends MockeryTestCase
         ];
 
         $formActions = m::mock(\Laminas\Form\ElementInterface::class);
-        $formActions->shouldReceive('setOption')->once()->with('shouldEscapeMessages', false);
+        $formActions->shouldReceive('setOption')->once()->with('shouldEscapeMessages', false)->andReturnNull();
         $form->shouldReceive('get')->once()->with('form-actions')->andReturn($formActions);
 
         $form->shouldReceive('setMessages')
             ->once()
-            ->with($expectedMessages);
+            ->with($expectedMessages)
+            ->andReturnNull();
 
         $fm->shouldReceive('addCurrentErrorMessage')
             ->once()
-            ->with('bar');
+            ->with('bar')
+            ->andReturnNull();
 
         OperatingCentre::mapFormErrors($form, $errors, $fm, $th, $location, 'url');
     }
@@ -252,7 +255,7 @@ final class OperatingCentreTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('mapFromPostProvider')]
     public function testMapFromPost($data, $expected): void
     {
-        $this->assertEquals($expected, OperatingCentre::mapFromPost($data));
+        $this->assertSame($expected, OperatingCentre::mapFromPost($data));
     }
 
     /**
@@ -312,28 +315,26 @@ final class OperatingCentreTest extends MockeryTestCase
         $mockTranslatorService = m::mock(TranslationHelperService::class);
         $taGuidesUrl = "__TEST__";
 
-        $mockTranslatorService->shouldReceive('translateReplace')
+        $mockTranslatorService->expects('translateReplace')
             ->with('ERR_OC_PC_TA_GB', ['__TEST__'])
             ->andReturn('translated');
 
-        $mockTranslatorService->shouldReceive('translateReplace')
-            ->with('ERR_TA_PSV_SR_EXTERNAL', ['Foo'])
-            ->andReturn('translated 2');
-
         if ($location === OperatingCentre::LOC_INTERNAL) {
-            $mockTranslatorService->shouldReceive('translate')->with('ERR_OC_PC_TA_GB-confirm')->once();
-            $mockTranslatorService->shouldReceive('translate')->with('ERR_OC_PC_TA_GB-internalwarning')->once();
-            $mockFormActions = m::mock(\Laminas\Form\ElementInterface::class);
-            $mockFormActions->shouldReceive('setOption')->once()->with('shouldEscapeMessages', false);
-            $mockFormActions->shouldReceive('add')->once();
+            $mockTranslatorService->shouldReceive('translate')->with('ERR_OC_PC_TA_GB-confirm')->once()
+                ->andReturnNull();
+            $mockTranslatorService->shouldReceive('translate')->with('ERR_OC_PC_TA_GB-internalwarning')->once()
+                ->andReturnNull();
+            $mockFormActions = m::mock(FieldsetInterface::class);
+            $mockFormActions->shouldReceive('setOption')->once()->with('shouldEscapeMessages', false)->andReturnNull();
+            $mockFormActions->shouldReceive('add')->once()->andReturnNull();
             $form->shouldReceive('get')->with('form-actions')->twice()->andReturn($mockFormActions);
         } else {
             $mockFormActions = m::mock(\Laminas\Form\ElementInterface::class);
-            $mockFormActions->shouldReceive('setOption')->once()->with('shouldEscapeMessages', false);
+            $mockFormActions->shouldReceive('setOption')->once()->with('shouldEscapeMessages', false)->andReturnNull();
             $form->shouldReceive('get')->once()->with('form-actions')->andReturn($mockFormActions);
         }
 
-        $form->shouldReceive('setMessages')->once()->with($expected);
+        $form->shouldReceive('setMessages')->once()->with($expected)->andReturnNull();
 
         OperatingCentre::mapFormErrors($form, $errors, $mockFm, $mockTranslatorService, $location, $taGuidesUrl);
     }

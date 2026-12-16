@@ -66,7 +66,7 @@ final class EqualSumTest extends \PHPUnit\Framework\TestCase
 
         $this->assertCount(1, $messages);
 
-        $this->assertEquals('prefix-foo-bar', current($messages));
+        $this->assertSame('prefix-foo-bar', current($messages));
     }
 
     public function testIsValidWhenInValidWithMissingContext(): void
@@ -91,6 +91,6 @@ final class EqualSumTest extends \PHPUnit\Framework\TestCase
 
         $this->assertCount(1, $messages);
 
-        $this->assertEquals('prefix-foo', current($messages));
+        $this->assertSame('prefix-foo', current($messages));
     }
 }

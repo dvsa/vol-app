@@ -8,6 +8,8 @@ use Common\RefData;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\Service\Helper\FormHelperService;
+use Laminas\Form\ElementInterface;
+use Common\FormService\Form\Lva\BusinessDetails\AbstractBusinessDetails;
 
 /**
  * Abstract Business Details Test
@@ -16,9 +18,9 @@ use Common\Service\Helper\FormHelperService;
  */
 final class AbstractBusinessDetailsTest extends MockeryTestCase
 {
-    protected $sut;
+    private AbstractBusinessDetails&m\MockInterface $sut;
 
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void
@@ -40,7 +42,7 @@ final class AbstractBusinessDetailsTest extends MockeryTestCase
         $mockForm = m::mock(\Common\Form\Form::class);
 
         // Expectations
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with('Lva\BusinessDetails')
             ->andReturn($mockForm);
 
@@ -60,7 +62,7 @@ final class AbstractBusinessDetailsTest extends MockeryTestCase
         $mockForm = m::mock(\Common\Form\Form::class);
 
         // Expectations
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with('Lva\BusinessDetails')
             ->andReturn($mockForm);
 
@@ -80,20 +82,20 @@ final class AbstractBusinessDetailsTest extends MockeryTestCase
         $mockForm = m::mock(\Common\Form\Form::class);
 
         // Expectations
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with('Lva\BusinessDetails')
             ->andReturn($mockForm)
             ->shouldReceive('remove')
-            ->with($mockForm, 'table')
+            ->with($mockForm, 'table')->once()
             ->andReturnSelf()
             ->shouldReceive('remove')
-            ->with($mockForm, 'data->companyNumber')
+            ->with($mockForm, 'data->companyNumber')->once()
             ->andReturnSelf()
             ->shouldReceive('remove')
-            ->with($mockForm, 'registeredAddress')
+            ->with($mockForm, 'registeredAddress')->once()
             ->andReturnSelf()
             ->shouldReceive('remove')
-            ->with($mockForm, 'data->name')
+            ->with($mockForm, 'data->name')->once()
             ->andReturnSelf();
 
         $form = $this->sut->getForm($orgType, $hasInforceLicences, $hasOrganisationSubmittedLicenceApplication);
@@ -113,24 +115,26 @@ final class AbstractBusinessDetailsTest extends MockeryTestCase
         $mockName = m::mock();
 
         // Expectations
-        $mockForm->shouldReceive('get->get')
+        $get = m::mock(ElementInterface::class);
+        $mockForm->expects('get')->with('data')->andReturn($get);
+        $get->shouldAllowMockingMethod('get')->expects('get')
             ->with('name')
             ->andReturn($mockName);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with('Lva\BusinessDetails')
             ->andReturn($mockForm)
             ->shouldReceive('remove')
-            ->with($mockForm, 'table')
+            ->with($mockForm, 'table')->once()
             ->andReturnSelf()
             ->shouldReceive('remove')
-            ->with($mockForm, 'data->companyNumber')
+            ->with($mockForm, 'data->companyNumber')->once()
             ->andReturnSelf()
             ->shouldReceive('remove')
-            ->with($mockForm, 'registeredAddress')
+            ->with($mockForm, 'registeredAddress')->once()
             ->andReturnSelf()
             ->shouldReceive('alterElementLabel')
-            ->with($mockName, '.partnership', FormHelperService::ALTER_LABEL_APPEND);
+            ->with($mockName, '.partnership', FormHelperService::ALTER_LABEL_APPEND)->once()->andReturnNull();
 
         $form = $this->sut->getForm($orgType, $hasInforceLicences, $hasOrganisationSubmittedLicenceApplication);
 
@@ -149,27 +153,29 @@ final class AbstractBusinessDetailsTest extends MockeryTestCase
         $mockName = m::mock();
 
         // Expectations
-        $mockForm->shouldReceive('get->get')
+        $get = m::mock(ElementInterface::class);
+        $mockForm->expects('get')->with('data')->andReturn($get);
+        $get->shouldAllowMockingMethod('get')->expects('get')
             ->with('name')
             ->andReturn($mockName);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with('Lva\BusinessDetails')
             ->andReturn($mockForm)
             ->shouldReceive('remove')
-            ->with($mockForm, 'table')
+            ->with($mockForm, 'table')->once()
             ->andReturnSelf()
             ->shouldReceive('remove')
-            ->with($mockForm, 'data->companyNumber')
+            ->with($mockForm, 'data->companyNumber')->once()
             ->andReturnSelf()
             ->shouldReceive('remove')
-            ->with($mockForm, 'registeredAddress')
+            ->with($mockForm, 'registeredAddress')->once()
             ->andReturnSelf()
             ->shouldReceive('remove')
-            ->with($mockForm, 'data->tradingNames')
+            ->with($mockForm, 'data->tradingNames')->once()
             ->andReturnSelf()
             ->shouldReceive('alterElementLabel')
-            ->with($mockName, '.other', FormHelperService::ALTER_LABEL_APPEND);
+            ->with($mockName, '.other', FormHelperService::ALTER_LABEL_APPEND)->once()->andReturnNull();
 
         $form = $this->sut->getForm($orgType, $hasInforceLicences, $hasOrganisationSubmittedLicenceApplication);
 

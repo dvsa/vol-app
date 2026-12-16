@@ -12,6 +12,7 @@ use Common\Service\Helper\FormHelperService;
 use Common\FormService\FormServiceManager;
 use Laminas\Form\ElementInterface;
 use LmcRbacMvc\Service\AuthorizationService;
+use Common\Form\Form;
 
 /**
  * Application TransportManager Test
@@ -23,9 +24,9 @@ final class ApplicationTransportManagerTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    protected $sut;
+    private Sut $sut;
 
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void
@@ -38,7 +39,7 @@ final class ApplicationTransportManagerTest extends MockeryTestCase
 
     public function testGetForm(): void
     {
-        $form = m::mock();
+        $form = m::mock(Form::class);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\TransportManagers')
@@ -52,6 +53,7 @@ final class ApplicationTransportManagerTest extends MockeryTestCase
                     ->shouldReceive('setValue')
                     ->with('markup-lva-tm-video-guidance')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             );
 

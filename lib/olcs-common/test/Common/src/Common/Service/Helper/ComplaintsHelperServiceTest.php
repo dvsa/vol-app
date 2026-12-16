@@ -61,6 +61,6 @@ final class ComplaintsHelperServiceTest extends \PHPUnit\Framework\TestCase
         ];
 
         $result = $this->helper->sortCasesOpenClosed($cases);
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

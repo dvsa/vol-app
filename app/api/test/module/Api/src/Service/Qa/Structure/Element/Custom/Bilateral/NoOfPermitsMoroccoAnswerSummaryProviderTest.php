@@ -16,7 +16,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class NoOfPermitsMoroccoAnswerSummaryProviderTest extends MockeryTestCase
 {
-    private $sut;
+    private NoOfPermitsMoroccoAnswerSummaryProvider $sut;
 
     #[\Override]
     public function setUp(): void
@@ -26,7 +26,7 @@ final class NoOfPermitsMoroccoAnswerSummaryProviderTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'generic',
             $this->sut->getTemplateName()
         );
@@ -42,12 +42,12 @@ final class NoOfPermitsMoroccoAnswerSummaryProviderTest extends MockeryTestCase
         ];
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getFilteredBilateralRequired')
+        $irhpPermitApplication->expects('getFilteredBilateralRequired')
             ->withNoArgs()
             ->andReturn($bilateralRequired);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
 
@@ -55,7 +55,7 @@ final class NoOfPermitsMoroccoAnswerSummaryProviderTest extends MockeryTestCase
 
         $templateVariables = $this->sut->getTemplateVariables($qaContext, $element, $isSnapshot);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['answer' => $permitsRequired],
             $templateVariables
         );

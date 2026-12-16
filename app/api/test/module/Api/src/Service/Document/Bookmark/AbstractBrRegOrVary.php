@@ -10,7 +10,7 @@ use Dvsa\Olcs\Api\Service\Document\Bookmark\Base\DynamicBookmark;
 /**
  * AbstractBrRegOrVary test
  */
-class AbstractBrRegOrVary extends \PHPUnit\Framework\TestCase
+abstract class AbstractBrRegOrVary extends \PHPUnit\Framework\TestCase
 {
     protected const RENDER_REG = '';
     protected const RENDER_VARY = '';
@@ -26,7 +26,7 @@ class AbstractBrRegOrVary extends \PHPUnit\Framework\TestCase
     public function testRender(mixed $data, mixed $expected): void
     {
         $bookmark = $this->getBookmark($data);
-        $this->assertEquals($expected, $bookmark->render());
+        $this->assertSame($expected, $bookmark->render());
     }
 
     /**

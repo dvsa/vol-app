@@ -34,7 +34,7 @@ final class EuropeanLicenceNumberTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'PD4345/00002',
             $bookmark->render()
         );

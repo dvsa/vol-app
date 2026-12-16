@@ -21,7 +21,7 @@ final class EmissionsStandardsTest extends MockeryTestCase
 
         $expectedRepresentation = ['yesNo' => $yesNo];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $emissionsStandards->getRepresentation()
         );

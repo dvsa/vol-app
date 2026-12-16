@@ -20,15 +20,15 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class BaseAnswerSaverTest extends MockeryTestCase
 {
-    private $qaElementValue = 'qaElementValue';
+    private string $qaElementValue = 'qaElementValue';
 
-    private $postData;
+    private array $postData;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $genericAnswerWriter;
+    private GenericAnswerWriter&m\MockInterface $genericAnswerWriter;
 
-    private $baseAnswerSaver;
+    private BaseAnswerSaver $baseAnswerSaver;
 
     #[\Override]
     public function setUp(): void
@@ -44,14 +44,14 @@ final class BaseAnswerSaverTest extends MockeryTestCase
         $applicationStep = m::mock(ApplicationStep::class);
 
         $this->qaContext = m::mock(QaContext::class);
-        $this->qaContext->shouldReceive('getApplicationStepEntity')
+        $this->qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStep);
 
         $this->genericAnswerWriter = m::mock(GenericAnswerWriter::class);
 
         $genericAnswerFetcher = m::mock(GenericAnswerFetcher::class);
-        $genericAnswerFetcher->shouldReceive('fetch')
+        $genericAnswerFetcher->expects('fetch')
             ->with($applicationStep, $this->postData)
             ->andReturn($this->qaElementValue);
 
@@ -62,7 +62,8 @@ final class BaseAnswerSaverTest extends MockeryTestCase
     {
         $this->genericAnswerWriter->shouldReceive('write')
             ->with($this->qaContext, $this->qaElementValue, null)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->baseAnswerSaver->save($this->qaContext, $this->postData);
     }
@@ -72,7 +73,8 @@ final class BaseAnswerSaverTest extends MockeryTestCase
     {
         $this->genericAnswerWriter->shouldReceive('write')
             ->with($this->qaContext, $this->qaElementValue, $questionType)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->baseAnswerSaver->save($this->qaContext, $this->postData, $questionType);
     }

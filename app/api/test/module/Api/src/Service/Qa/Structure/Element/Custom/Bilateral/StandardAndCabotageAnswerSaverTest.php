@@ -21,17 +21,17 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class StandardAndCabotageAnswerSaverTest extends MockeryTestCase
 {
-    private $postData;
+    private array $postData;
 
-    private $applicationStep;
+    private ApplicationStep&m\MockInterface $applicationStep;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $namedAnswerFetcher;
+    private NamedAnswerFetcher&m\MockInterface $namedAnswerFetcher;
 
-    private $standardAndCabotageUpdater;
+    private StandardAndCabotageUpdater&m\MockInterface $standardAndCabotageUpdater;
 
-    private $standardAndCabotageAnswerSaver;
+    private StandardAndCabotageAnswerSaver $standardAndCabotageAnswerSaver;
 
     #[\Override]
     public function setUp(): void
@@ -46,12 +46,9 @@ final class StandardAndCabotageAnswerSaverTest extends MockeryTestCase
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
 
         $this->qaContext = m::mock(QaContext::class);
-        $this->qaContext->shouldReceive('getApplicationStepEntity')
+        $this->qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($this->applicationStep);
-        $this->qaContext->shouldReceive('getQaEntity')
-            ->withNoArgs()
-            ->andReturn($irhpPermitApplication);
 
         $this->namedAnswerFetcher = m::mock(NamedAnswerFetcher::class);
 
@@ -65,7 +62,7 @@ final class StandardAndCabotageAnswerSaverTest extends MockeryTestCase
 
     public function testSaveNoCabotageRequired(): void
     {
-        $this->namedAnswerFetcher->shouldReceive('fetch')
+        $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $this->postData, 'qaElement')
             ->andReturn('N');
 
@@ -73,7 +70,8 @@ final class StandardAndCabotageAnswerSaverTest extends MockeryTestCase
             ->with($this->qaContext, Answer::BILATERAL_STANDARD_ONLY)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->standardAndCabotageAnswerSaver->save($this->qaContext, $this->postData);
     }
@@ -81,11 +79,11 @@ final class StandardAndCabotageAnswerSaverTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpSaveCabotageRequired')]
     public function testSaveCabotageRequired(mixed $answerValue): void
     {
-        $this->namedAnswerFetcher->shouldReceive('fetch')
+        $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $this->postData, 'qaElement')
             ->andReturn('Y');
 
-        $this->namedAnswerFetcher->shouldReceive('fetch')
+        $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $this->postData, 'yesContent')
             ->andReturn($answerValue);
 
@@ -93,7 +91,8 @@ final class StandardAndCabotageAnswerSaverTest extends MockeryTestCase
             ->with($this->qaContext, $answerValue)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->standardAndCabotageAnswerSaver->save($this->qaContext, $this->postData);
     }

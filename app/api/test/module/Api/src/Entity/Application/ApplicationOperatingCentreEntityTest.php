@@ -29,7 +29,7 @@ final class ApplicationOperatingCentreEntityTest extends EntityTester
      *
      * @return S4
      */
-    protected function setupS4(mixed $outcomeId = null): mixed
+    private function setupS4(mixed $outcomeId = null): mixed
     {
         $s4 = $this->instantiate(S4::class);
         if ($outcomeId !== null) {
@@ -90,7 +90,7 @@ final class ApplicationOperatingCentreEntityTest extends EntityTester
         $org = m::mock();
 
         $application = m::mock(Application::class);
-        $application->shouldReceive('getRelatedOrganisation')->andReturn($org);
+        $application->expects('getRelatedOrganisation')->withNoArgs()->andReturn($org);
 
         $entity = $this->instantiate(Entity::class);
         $entity->setApplication($application);

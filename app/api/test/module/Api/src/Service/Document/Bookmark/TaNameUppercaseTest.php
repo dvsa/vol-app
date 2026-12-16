@@ -32,7 +32,7 @@ final class TaNameUppercaseTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'TA NAME 1',
             $bookmark->render()
         );

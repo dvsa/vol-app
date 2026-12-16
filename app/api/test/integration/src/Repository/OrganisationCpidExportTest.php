@@ -13,7 +13,7 @@ use Dvsa\OlcsTest\Integration\IntegrationTestCase;
  * iterate() was swapped for toIterable() (VOL-7445): the DQL executed fine in
  * unit tests because the query builder was mocked.
  */
-class OrganisationCpidExportTest extends IntegrationTestCase
+final class OrganisationCpidExportTest extends IntegrationTestCase
 {
     public function testFetchAllByStatusForCpidExportForAllOperators(): void
     {

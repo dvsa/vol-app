@@ -11,11 +11,11 @@ use Dvsa\Olcs\Transfer\Query\Application\Application;
  */
 final class ApplicationTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $command = Application::create(['id' => 111, 'foo' => 'bar', 'validateAppCompletion' => true]);
 
-        $this->assertEquals(111, $command->getId());
+        $this->assertSame(111, $command->getId());
         $this->assertTrue($command->getValidateAppCompletion());
     }
 }

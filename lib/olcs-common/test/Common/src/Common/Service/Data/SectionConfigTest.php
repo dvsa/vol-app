@@ -26,11 +26,11 @@ final class SectionConfigTest extends MockeryTestCase
 
         /** @var SectionConfig | m\MockInterface $sut */
         $sut = m::mock(SectionConfig::class)->makePartial();
-        $sut->shouldReceive('getAllReferences')->once()->andReturn(array_keys($sections));
+        $sut->shouldReceive('getAllReferences')->withNoArgs()->once()->andReturn(array_keys($sections));
 
         $actual = $sut->getAllRoutes();
 
-        $this->assertEquals([
+        $this->assertSame([
             'lva-application' => [
                 'type' => 'segment',
                 'options' => [

@@ -72,7 +72,7 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application->setLicence($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($application);
 
@@ -85,7 +85,7 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('gvOrPsvProvider')]
@@ -105,7 +105,7 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application->setLicence($licence);
 
-        $this->repoMap['LicenceNoGen']->shouldReceive('save')
+        $this->repoMap['LicenceNoGen']->expects('save')
             ->with(m::type(LicenceNoGenEntity::class))
             ->andReturnUsing(
                 function (LicenceNoGenEntity $licNoGen) {
@@ -113,12 +113,13 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -131,7 +132,7 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithLicenceNo(): void
@@ -151,20 +152,13 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
         $application->setGoodsOrPsv($this->refData[LicenceEntity::LICENCE_CATEGORY_GOODS_VEHICLE]);
         $application->setLicence($licence);
 
-        $this->repoMap['LicenceNoGen']->shouldReceive('save')
-            ->with(m::type(LicenceNoGenEntity::class))
-            ->andReturnUsing(
-                function (LicenceNoGenEntity $licNoGen) {
-                    $licNoGen->setId(12345678);
-                }
-            );
-
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -177,7 +171,7 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithoutChange(): void
@@ -197,15 +191,7 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
         $application->setGoodsOrPsv($this->refData[LicenceEntity::LICENCE_CATEGORY_GOODS_VEHICLE]);
         $application->setLicence($licence);
 
-        $this->repoMap['LicenceNoGen']->shouldReceive('save')
-            ->with(m::type(LicenceNoGenEntity::class))
-            ->andReturnUsing(
-                function (LicenceNoGenEntity $licNoGen) {
-                    $licNoGen->setId(12345678);
-                }
-            );
-
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($application);
 
@@ -218,7 +204,7 @@ final class GenerateLicenceNumberTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function cantGenerateProvider(): array

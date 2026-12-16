@@ -18,19 +18,13 @@ use Psr\Container\ContainerInterface;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class DocumentGeneratorTest extends MockeryTestCase
 {
-    /** @var  DocumentGenerator */
-    protected $sut;
+    private DocumentGenerator $sut;
 
-    /** @var  m\MockInterface */
-    protected $contentStore;
-    /** @var  m\MockInterface */
-    protected $document;
-    /** @var  m\MockInterface */
-    protected $queryHandlerManager;
-    /** @var  m\MockInterface */
-    protected $fileUploader;
-    /** @var  m\MockInterface */
-    protected $documentRepo;
+    private m\MockInterface $contentStore;
+    private m\MockInterface $document;
+    private m\MockInterface $queryHandlerManager;
+    private m\MockInterface $fileUploader;
+    private m\MockInterface $documentRepo;
 
     #[\Override]
     public function setUp(): void
@@ -46,13 +40,12 @@ final class DocumentGeneratorTest extends MockeryTestCase
 
         /** @var \Laminas\ServiceManager\ServiceLocatorInterface $sm */
         $sm = m::mock(ContainerInterface::class)
-            ->shouldReceive('get')->with('ContentStore')->andReturn($this->contentStore)
-            ->shouldReceive('get')->with('Document')->andReturn($this->document)
-            ->shouldReceive('get')->with('QueryHandlerManager')->andReturn($this->queryHandlerManager)
-            ->shouldReceive('get')->with('FileUploader')->andReturn($this->fileUploader)
-            ->shouldReceive('get')->with('DocumentNamingService')->andReturn($namingService)
-            ->shouldReceive('get')->with('RepositoryServiceManager')->andReturn(
-                m::mock()->shouldReceive('get')->with('Document')->andReturn($this->documentRepo)->getMock()
+            ->expects('get')->with('ContentStore')->andReturn($this->contentStore)
+            ->shouldReceive('get')->with('Document')->once()->andReturn($this->document)
+            ->shouldReceive('get')->with('QueryHandlerManager')->once()->andReturn($this->queryHandlerManager)
+            ->shouldReceive('get')->with('FileUploader')->once()->andReturn($this->fileUploader)
+            ->shouldReceive('get')->with('RepositoryServiceManager')->once()->andReturn(
+                m::mock()->expects('get')->with('Document')->andReturn($this->documentRepo)->getMock()
             )
             ->getMock();
 
@@ -69,44 +62,43 @@ final class DocumentGeneratorTest extends MockeryTestCase
         );
         $this->assertNotFalse($expectedContent);
 
-        $this->contentStore->shouldReceive('read')
+        $this->contentStore->expects('read')
             ->with('GVDiscTemplateGotenberg')
             ->andReturn(null);
         $this->contentStore->shouldNotReceive('read')
             ->with('/templates/GVDiscTemplateGotenberg.rtf');
 
         $isRepoTemplate = m::on(
-            static fn ($file) => $file instanceof \Dvsa\Olcs\DocumentShare\Data\Object\File
+            static fn (DsFile $file) => $file instanceof \Dvsa\Olcs\DocumentShare\Data\Object\File
                 && $file->getContent() === $expectedContent
         );
 
         $this->document
-            ->shouldReceive('getBookmarkQueries')
+            ->expects('getBookmarkQueries')
             ->with($isRepoTemplate, [])
             ->andReturn([])
             ->shouldReceive('populateBookmarks')
-            ->with($isRepoTemplate, [])
+            ->with($isRepoTemplate, [])->once()
             ->andReturn('populated');
 
         $this->assertSame('populated', $this->sut->generateFromTemplate('GVDiscTemplateGotenberg'));
     }
 
-    #[\PHPUnit\Framework\Attributes\DoesNotPerformAssertions]
     public function testGenerateFromTemplateWithEmptyQuery(): void
     {
-        $this->contentStore->shouldReceive('read')
+        $this->contentStore->expects('read')
             ->with('x')
             ->andReturn(null)
             ->shouldReceive('read')
-            ->with('/templates/x.rtf')
+            ->with('/templates/x.rtf')->once()
             ->andReturn('file');
 
         $this->document
-            ->shouldReceive('getBookmarkQueries')
+            ->expects('getBookmarkQueries')
             ->with('file', [])
             ->andReturn([])
             ->shouldReceive('populateBookmarks')
-            ->with('file', []);
+            ->with('file', [])->once()->andReturnNull();
 
         $this->sut->generateFromTemplate('x');
     }
@@ -121,18 +113,18 @@ final class DocumentGeneratorTest extends MockeryTestCase
             ]
         ];
 
-        $this->contentStore->shouldReceive('read')
+        $this->contentStore->expects('read')
             ->with('x')
             ->andReturn(null)
             ->shouldReceive('read')
-            ->with('/templates/x.rtf')
+            ->with('/templates/x.rtf')->once()
             ->andReturn('file');
 
-        $this->document->shouldReceive('getBookmarkQueries')
+        $this->document->expects('getBookmarkQueries')
             ->with('file', ['y' => 1])
             ->andReturn($query)
             ->shouldReceive('populateBookmarks')
-            ->with('file', ['a' => ['a' => 1], 'b' => [['b' => 1], ['b' => 2]], 'z' => 2]);
+            ->with('file', ['a' => ['a' => 1], 'b' => [['b' => 1], ['b' => 2]], 'z' => 2])->once()->andReturnNull();
 
         $this->queryHandlerManager->shouldReceive('handleQuery')
             ->once()
@@ -154,11 +146,11 @@ final class DocumentGeneratorTest extends MockeryTestCase
     {
         $this->expectException(\Exception::class);
 
-        $this->contentStore->shouldReceive('read')
+        $this->contentStore->expects('read')
             ->with('x')
             ->andReturn(null)
             ->shouldReceive('read')
-            ->with('/templates/x.rtf')
+            ->with('/templates/x.rtf')->once()
             ->andReturn('file');
 
         $this->document->shouldReceive('getBookmarkQueries')
@@ -181,18 +173,16 @@ final class DocumentGeneratorTest extends MockeryTestCase
             ]
         ];
 
-        $this->contentStore->shouldReceive('read')
+        $this->contentStore->expects('read')
             ->with('x')
             ->andReturn(null)
             ->shouldReceive('read')
-            ->with('/templates/x.rtf')
+            ->with('/templates/x.rtf')->once()
             ->andReturn('file');
 
-        $this->document->shouldReceive('getBookmarkQueries')
+        $this->document->expects('getBookmarkQueries')
             ->with('file', ['y' => 1])
-            ->andReturn($query)
-            ->shouldReceive('populateBookmarks')
-            ->with('file', ['a' => ['a' => 1], 'b' => [['b' => 1], ['b' => 2]], 'z' => 2]);
+            ->andReturn($query);
 
         $this->queryHandlerManager->shouldReceive('handleQuery')
             ->once()
@@ -212,21 +202,18 @@ final class DocumentGeneratorTest extends MockeryTestCase
             ]
         ];
 
-        $this->contentStore->shouldReceive('read')
+        $this->contentStore->expects('read')
             ->with('x')
             ->andReturn(null)
             ->shouldReceive('read')
-            ->with('/templates/x.rtf')
-            ->andReturn(null)
-            ->shouldReceive('read')
-            ->with('/templates/GB/x.rtf')
+            ->with('/templates/GB/x.rtf')->once()
             ->andReturn('file');
 
-        $this->document->shouldReceive('getBookmarkQueries')
+        $this->document->expects('getBookmarkQueries')
             ->with('file', ['y' => 1, 'licence' => 111])
             ->andReturn($query)
             ->shouldReceive('populateBookmarks')
-            ->with('file', ['a' => ['a' => 1], 'b' => [['b' => 1], ['b' => 2]], 'z' => 2]);
+            ->with('file', ['a' => ['a' => 1], 'b' => [['b' => 1], ['b' => 2]], 'z' => 2])->once()->andReturnNull();
 
         $this->queryHandlerManager->shouldReceive('handleQuery')
             ->once()
@@ -241,7 +228,7 @@ final class DocumentGeneratorTest extends MockeryTestCase
             ->with($query['b'][1])
             ->andReturn(['b' => 2])
             ->shouldReceive('handleQuery')
-            ->with(m::type(LicenceBundle::class))
+            ->with(m::type(LicenceBundle::class))->once()
             ->andReturn(['niFlag' => 'N']);
 
         $this->sut->generateFromTemplate('x', ['y' => 1, 'licence' => 111], ['z' => 2]);
@@ -257,21 +244,18 @@ final class DocumentGeneratorTest extends MockeryTestCase
             ]
         ];
 
-        $this->contentStore->shouldReceive('read')
+        $this->contentStore->expects('read')
             ->with('x')
             ->andReturn(null)
             ->shouldReceive('read')
-            ->with('/templates/x.rtf')
-            ->andReturn(null)
-            ->shouldReceive('read')
-            ->with('/templates/NI/x.rtf')
+            ->with('/templates/NI/x.rtf')->once()
             ->andReturn('file');
 
-        $this->document->shouldReceive('getBookmarkQueries')
+        $this->document->expects('getBookmarkQueries')
             ->with('file', ['y' => 1, 'application' => 111])
             ->andReturn($query)
             ->shouldReceive('populateBookmarks')
-            ->with('file', ['a' => ['a' => 1], 'b' => [['b' => 1], ['b' => 2]], 'z' => 2]);
+            ->with('file', ['a' => ['a' => 1], 'b' => [['b' => 1], ['b' => 2]], 'z' => 2])->once()->andReturnNull();
 
         $this->queryHandlerManager->shouldReceive('handleQuery')
             ->once()
@@ -286,7 +270,7 @@ final class DocumentGeneratorTest extends MockeryTestCase
             ->with($query['b'][1])
             ->andReturn(['b' => 2])
             ->shouldReceive('handleQuery')
-            ->with(m::type(ApplicationBundle::class))
+            ->with(m::type(ApplicationBundle::class))->once()
             ->andReturn(['niFlag' => 'Y']);
 
         $this->sut->generateFromTemplate('x', ['y' => 1, 'application' => 111], ['z' => 2]);
@@ -297,11 +281,11 @@ final class DocumentGeneratorTest extends MockeryTestCase
         $this->expectException('\Exception');
 
         $this->contentStore
-            ->shouldReceive('read')->with('x')->andReturn(null)
-            ->shouldReceive('read')->with('/templates/x.rtf')->andReturn(null)
-            ->shouldReceive('read')->with('/templates/NI/x.rtf')->andReturn(null);
+            ->expects('read')->with('x')->andReturn(null)
+            ->shouldReceive('read')->with('/templates/x.rtf')->once()->andReturn(null)
+            ->shouldReceive('read')->with('/templates/NI/x.rtf')->once()->andReturn(null);
 
-        $this->queryHandlerManager->shouldReceive('handleQuery')
+        $this->queryHandlerManager->expects('handleQuery')
             ->with(m::type(ApplicationBundle::class))
             ->andReturn(['niFlag' => 'Y']);
 
@@ -314,17 +298,17 @@ final class DocumentGeneratorTest extends MockeryTestCase
         $expectBody = 'expect_Body';
 
         $this->fileUploader
-            ->shouldReceive('upload')
+            ->expects('upload')
             ->andReturnUsing(
-                function ($fileName, DsFile $file) use ($expectFileName, $expectBody) {
+                function (string $fileName, DsFile $file) use ($expectFileName, $expectBody) {
                     $this->assertSame($expectFileName, $fileName);
-                    $this->assertEquals($expectBody, $file->getContent());
+                    $this->assertSame($expectBody, $file->getContent());
 
                     return 'EXPECT';
                 }
             );
 
-        $this->assertEquals('EXPECT', $this->sut->uploadGeneratedContent($expectBody, $expectFileName));
+        $this->assertSame('EXPECT', $this->sut->uploadGeneratedContent($expectBody, $expectFileName));
     }
 
     public function testUploadGeneratedContentError(): void
@@ -332,7 +316,7 @@ final class DocumentGeneratorTest extends MockeryTestCase
         $this->expectException(\Exception::class);
 
         $this->fileUploader
-            ->shouldReceive('upload')
+            ->expects('upload')
             ->andThrow(new \Exception('any error'));
 
         $this->sut->uploadGeneratedContent('fileName', 'body');
@@ -345,14 +329,14 @@ final class DocumentGeneratorTest extends MockeryTestCase
 
         $this->documentRepo->shouldReceive('fetchById')->with(412)->once()->andReturn($document);
 
-        $this->contentStore->shouldReceive('read')
+        $this->contentStore->expects('read')
             ->with('IDENTIFIER')
             ->andReturn('TEMPLATE');
 
-        $this->document->shouldReceive('getBookmarkQueries')
+        $this->document->expects('getBookmarkQueries')
             ->with('TEMPLATE', [])
             ->andReturn([]);
-        $this->document->shouldReceive('populateBookmarks')
+        $this->document->expects('populateBookmarks')
             ->with('TEMPLATE', [])
             ->andReturn([]);
 
@@ -371,19 +355,20 @@ final class DocumentGeneratorTest extends MockeryTestCase
 
     public function testDisableBookmarksFlagWithY(): void
     {
-        $this->contentStore->shouldReceive('read')
+        $this->contentStore->expects('read')
             ->with('myTemplate')
             ->andReturn(null)
             ->shouldReceive('read')
-            ->with('/templates/myTemplate.rtf')
+            ->with('/templates/myTemplate.rtf')->once()
             ->andReturn('file');
 
         $this->document->shouldNotReceive('getBookmarkQueries');
 
         $this->queryHandlerManager->shouldNotReceive('handleQuery');
 
-        $this->document->shouldReceive('populateBookmarks')
-            ->with('file', ['knownValues' => 2]);
+        $this->document->expects('populateBookmarks')
+            ->with('file', ['knownValues' => 2])
+            ->andReturnNull();
 
         $this->sut->generateFromTemplate(
             'myTemplate',
@@ -396,17 +381,17 @@ final class DocumentGeneratorTest extends MockeryTestCase
         $expectBody = 'expect_Body';
 
         $this->fileUploader
-            ->shouldReceive('upload')
+            ->expects('upload')
             ->andReturnUsing(
-                function ($fileName, DsFile $file) use ($expectFileName, $expectBody) {
+                function (string $fileName, DsFile $file) use ($expectFileName, $expectBody) {
                     $this->assertSame($expectFileName, $fileName);
-                    $this->assertEquals($expectBody, $file->getContent());
+                    $this->assertSame($expectBody, $file->getContent());
 
                     return 'EXPECT';
                 }
             );
 
-        $this->assertEquals('EXPECT', $this->sut->uploadGeneratedContent($expectBody, $expectFileName));
+        $this->assertSame('EXPECT', $this->sut->uploadGeneratedContent($expectBody, $expectFileName));
     }
 
     public function testDisableBookmarksFlagWithN(): void
@@ -419,18 +404,18 @@ final class DocumentGeneratorTest extends MockeryTestCase
             ]
         ];
 
-        $this->contentStore->shouldReceive('read')
+        $this->contentStore->expects('read')
             ->with('x')
             ->andReturn(null)
             ->shouldReceive('read')
-            ->with('/templates/x.rtf')
+            ->with('/templates/x.rtf')->once()
             ->andReturn('file');
 
-        $this->document->shouldReceive('getBookmarkQueries')
+        $this->document->expects('getBookmarkQueries')
             ->with('file', ['y' => 1])
             ->andReturn($query)
             ->shouldReceive('populateBookmarks')
-            ->with('file', ['a' => ['a' => 1], 'b' => [['b' => 1], ['b' => 2]], 'z' => 2]);
+            ->with('file', ['a' => ['a' => 1], 'b' => [['b' => 1], ['b' => 2]], 'z' => 2])->once()->andReturnNull();
 
         $this->queryHandlerManager->shouldReceive('handleQuery')
             ->once()
@@ -451,16 +436,16 @@ final class DocumentGeneratorTest extends MockeryTestCase
         $expectBody = 'expect_Body';
 
         $this->fileUploader
-            ->shouldReceive('upload')
+            ->expects('upload')
             ->andReturnUsing(
-                function ($fileName, DsFile $file) use ($expectFileName, $expectBody) {
+                function (string $fileName, DsFile $file) use ($expectFileName, $expectBody) {
                     $this->assertSame($expectFileName, $fileName);
-                    $this->assertEquals($expectBody, $file->getContent());
+                    $this->assertSame($expectBody, $file->getContent());
 
                     return 'EXPECT';
                 }
             );
 
-        $this->assertEquals('EXPECT', $this->sut->uploadGeneratedContent($expectBody, $expectFileName));
+        $this->assertSame('EXPECT', $this->sut->uploadGeneratedContent($expectBody, $expectFileName));
     }
 }

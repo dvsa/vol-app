@@ -14,7 +14,7 @@ use Laminas\Mvc\MvcEvent;
 
 final class IrhpApplicationViewGeneratorTest extends MockeryTestCase
 {
-    private $irhpApplicationViewGenerator;
+    private IrhpApplicationViewGenerator $irhpApplicationViewGenerator;
 
     #[\Override]
     public function setUp(): void
@@ -24,7 +24,7 @@ final class IrhpApplicationViewGeneratorTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'permits/single-question',
             $this->irhpApplicationViewGenerator->getTemplateName()
         );
@@ -50,7 +50,7 @@ final class IrhpApplicationViewGeneratorTest extends MockeryTestCase
 
         $mvcEvent = m::mock(MvcEvent::class);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->irhpApplicationViewGenerator->getAdditionalViewVariables($mvcEvent, $result)
         );

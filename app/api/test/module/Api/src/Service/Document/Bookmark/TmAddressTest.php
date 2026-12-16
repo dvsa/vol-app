@@ -39,7 +39,7 @@ final class TmAddressTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             "al1\nal2\nal3\nal4\ntown\npostcode",
             $bookmark->render()
         );

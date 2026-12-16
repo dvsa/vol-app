@@ -9,10 +9,12 @@ use Dvsa\Olcs\Api\Domain\Query\DataRetention\Postcheck as Query;
 use Dvsa\Olcs\Api\Domain\QueryHandler\DataRetention\Postcheck;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Doctrine\DBAL\Connection;
+use PDO;
 
 final class PostcheckTest extends QueryHandlerTestCase
 {
-    private $mockedConnection;
+    private PDO&m\MockInterface $mockedConnection;
 
     public function setUp(): void
     {
@@ -20,8 +22,12 @@ final class PostcheckTest extends QueryHandlerTestCase
         $this->mockedConnection = m::mock(\PDO::class);
 
         $this->mockedSmServices['doctrine.entitymanager.orm_default'] = m::mock(EntityManager::class);
+        $connection = m::mock(Connection::class);
         $this->mockedSmServices['doctrine.entitymanager.orm_default']
-            ->expects('getConnection->getNativeConnection')
+            ->expects('getConnection')
+            ->withNoArgs()
+            ->andReturn($connection);
+        $connection->expects('getNativeConnection')
             ->withNoArgs()
             ->andReturn($this->mockedConnection);
         parent::setUp();
@@ -52,13 +58,13 @@ final class PostcheckTest extends QueryHandlerTestCase
         $mockStatement->expects('fetchAll')
             ->with(\PDO::FETCH_ASSOC)
             ->andReturn($expected);
-        $mockStatement->expects('closeCursor')->withNoArgs();
+        $mockStatement->expects('closeCursor')->withNoArgs()->andReturn(false);
 
         $this->mockedConnection->expects('prepare')->with("CALL sp_dr_postcheck();")->andReturn($mockStatement);
         $query = Query::create([]);
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

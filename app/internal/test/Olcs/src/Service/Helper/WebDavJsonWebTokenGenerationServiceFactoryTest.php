@@ -67,7 +67,7 @@ final class WebDavJsonWebTokenGenerationServiceFactoryTest extends MockeryTestCa
         ]
     ];
 
-    protected WebDavJsonWebTokenGenerationServiceFactory $sut;
+    private WebDavJsonWebTokenGenerationServiceFactory $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -215,7 +215,7 @@ final class WebDavJsonWebTokenGenerationServiceFactoryTest extends MockeryTestCa
         $result = $this->sut->__invoke($sm, null);
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new WebDavJsonWebTokenGenerationServiceFactory();
     }

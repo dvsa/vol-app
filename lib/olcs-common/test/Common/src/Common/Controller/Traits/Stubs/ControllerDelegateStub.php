@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace CommonTest\Common\Controller\Traits\Stubs;
 
-class ControllerDelegateStub
+final class ControllerDelegateStub
 {
     public function indexAction(): string
     {

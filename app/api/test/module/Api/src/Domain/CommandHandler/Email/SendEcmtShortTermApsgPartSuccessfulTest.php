@@ -16,6 +16,8 @@ use Dvsa\Olcs\Email\Data\Message;
 use Dvsa\Olcs\Email\Domain\Command\SendEmail;
 use Dvsa\Olcs\Email\Service\TemplateRenderer;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 /**
  * Test the short term permit app part successful email
@@ -54,11 +56,11 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
         $paymentDeadlineNumDays = 10;
 
         $issueFee = m::mock(Fee::class);
-        $issueFee->shouldReceive('getFeeTypeAmount')
+        $issueFee->expects('getFeeTypeAmount')->withNoArgs()
             ->andReturn($issueFeeAmount);
-        $issueFee->shouldReceive('getOutstandingAmount')
+        $issueFee->expects('getOutstandingAmount')->withNoArgs()
             ->andReturn($issueFeeTotal);
-        $issueFee->shouldReceive('getInvoicedDateTime')
+        $issueFee->expects('getInvoicedDateTime')->withNoArgs()
             ->andReturn(new DateTime('8 March 2019'));
 
         $templateVars = [
@@ -85,19 +87,21 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
             $this->template,
             $templateVars + ['licNo' => $this->licNo], // licNo added by AbstractEmailHandler
             'default'
-        );
+        )->andReturnNull();
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getPeriodNameKey')
+        $irhpPermitStock->expects('getPeriodNameKey')->withNoArgs()
             ->andReturn($periodNameKey);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()
             ->andReturn($irhpPermitStock);
-        $irhpPermitApplication->shouldReceive('countPermitsAwarded')
+        $irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($euro5PermitsGranted);
-        $irhpPermitApplication->shouldReceive('countPermitsAwarded')
+        $irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)
             ->andReturn($euro6PermitsGranted);
 
@@ -105,10 +109,11 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
             ->with($this->applicationEntity)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
-        $this->applicationEntity->shouldReceive('getFirstIrhpPermitApplication')
+        $this->applicationEntity->expects('getFirstIrhpPermitApplication')->withNoArgs()
             ->andReturn($irhpPermitApplication);
         $this->applicationEntity->shouldReceive('getLatestIssueFee')
             ->withNoArgs()
@@ -117,15 +122,15 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
             ->ordered()
             ->andReturn($issueFee);
 
-        $this->organisation->shouldReceive('getAdminEmailAddresses')->once()->andReturn($this->orgEmails);
+        $this->organisation->shouldReceive('getAdminEmailAddresses')->withNoArgs()->once()->andReturn($this->orgEmails);
 
         $this->contactDetails->shouldReceive('getEmailAddress')->once()->withNoArgs()->andReturn($this->userEmail);
         $this->userEntity->shouldReceive('isInternal')->once()->withNoArgs()->andReturn(false);
         $this->userEntity->shouldReceive('getContactDetails')->once()->withNoArgs()->andReturn($this->contactDetails);
 
-        $irhpPermitApplication->shouldReceive('getRequiredEuro5')
+        $irhpPermitApplication->expects('getRequiredEuro5')->withNoArgs()
             ->andReturn($euro5PermitsRequired);
-        $irhpPermitApplication->shouldReceive('getRequiredEuro6')
+        $irhpPermitApplication->expects('getRequiredEuro6')->withNoArgs()
             ->andReturn($euro6PermitsRequired);
 
         $this->mockedSmServices['translator']->shouldReceive('getLocale')
@@ -138,7 +143,8 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
             ->with($expectedLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->mockedSmServices['translator']->shouldReceive('translate')
             ->with($periodNameKey)
             ->once()
@@ -149,10 +155,11 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
             ->with($previousLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
-            ->withNoArgs()
+        $this->licence->shouldReceive('getTranslateToWelsh')
+            ->withNoArgs()->twice()
             ->andReturn($translateToWelsh);
 
         $expectedData = [
@@ -195,11 +202,11 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
         $paymentDeadlineNumDays = 10;
 
         $issueFee = m::mock(Fee::class);
-        $issueFee->shouldReceive('getFeeTypeAmount')
+        $issueFee->expects('getFeeTypeAmount')->withNoArgs()
             ->andReturn($issueFeeAmount);
-        $issueFee->shouldReceive('getOutstandingAmount')
+        $issueFee->expects('getOutstandingAmount')->withNoArgs()
             ->andReturn($issueFeeTotal);
-        $issueFee->shouldReceive('getInvoicedDateTime')
+        $issueFee->expects('getInvoicedDateTime')->withNoArgs()
             ->andReturn(new DateTime('8 March 2019'));
 
         $templateVars = [
@@ -226,19 +233,21 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
             $this->template,
             $templateVars + ['licNo' => $this->licNo], // licNo added by AbstractEmailHandler
             'default'
-        );
+        )->andReturnNull();
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getPeriodNameKey')
+        $irhpPermitStock->expects('getPeriodNameKey')->withNoArgs()
             ->andReturn($periodNameKey);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()
             ->andReturn($irhpPermitStock);
-        $irhpPermitApplication->shouldReceive('countPermitsAwarded')
+        $irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($euro5PermitsGranted);
-        $irhpPermitApplication->shouldReceive('countPermitsAwarded')
+        $irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)
             ->andReturn($euro6PermitsGranted);
 
@@ -246,10 +255,11 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
             ->with($this->applicationEntity)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
-        $this->applicationEntity->shouldReceive('getFirstIrhpPermitApplication')
+        $this->applicationEntity->expects('getFirstIrhpPermitApplication')->withNoArgs()
             ->andReturn($irhpPermitApplication);
         $this->applicationEntity->shouldReceive('getLatestIssueFee')
             ->withNoArgs()
@@ -258,14 +268,14 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
             ->ordered()
             ->andReturn($issueFee);
 
-        $this->organisation->shouldReceive('getAdminEmailAddresses')->once()->andReturn($this->orgEmails);
+        $this->organisation->shouldReceive('getAdminEmailAddresses')->withNoArgs()->once()->andReturn($this->orgEmails);
 
         $this->userEntity->shouldReceive('isInternal')->once()->withNoArgs()->andReturn(true);
         $this->userEntity->shouldReceive('getContactDetails')->never();
 
-        $irhpPermitApplication->shouldReceive('getRequiredEuro5')
+        $irhpPermitApplication->expects('getRequiredEuro5')->withNoArgs()
             ->andReturn($euro5PermitsRequired);
-        $irhpPermitApplication->shouldReceive('getRequiredEuro6')
+        $irhpPermitApplication->expects('getRequiredEuro6')->withNoArgs()
             ->andReturn($euro6PermitsRequired);
 
         $this->mockedSmServices['translator']->shouldReceive('getLocale')
@@ -278,7 +288,8 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
             ->with($expectedLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->mockedSmServices['translator']->shouldReceive('translate')
             ->with($periodNameKey)
             ->once()
@@ -289,10 +300,11 @@ final class SendEcmtShortTermApsgPartSuccessfulTest extends AbstractPermitTestCa
             ->with($previousLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
-            ->withNoArgs()
+        $this->licence->shouldReceive('getTranslateToWelsh')
+            ->withNoArgs()->twice()
             ->andReturn($translateToWelsh);
 
         $expectedData = [

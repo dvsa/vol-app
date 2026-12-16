@@ -23,6 +23,8 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Entity\User\User;
 use Dvsa\OlcsTest\Api\Entity\Abstracts\EntityTester;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
+use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea;
 
 /**
  * Fee Entity Unit Tests
@@ -39,7 +41,7 @@ final class FeeEntityTest extends EntityTester
     protected $entityClass = Entity::class;
 
     /** @var  Entity */
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {
@@ -70,7 +72,7 @@ final class FeeEntityTest extends EntityTester
     {
         $this->sut->setFeeTransactions($createFeeTransactions());
 
-        $this->assertEquals($expected, $this->sut->hasOutstandingPayment());
+        $this->assertSame($expected, $this->sut->hasOutstandingPayment());
     }
 
     public static function outstandingPaymentProvider(): \Iterator
@@ -81,11 +83,11 @@ final class FeeEntityTest extends EntityTester
         ];
         yield 'one outstanding' => [
             static fn () => [
-                m::mock()
-                    ->shouldReceive('getTransaction')
+                m::mock(FeeTransaction::class)
+                    ->expects('getTransaction')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('isOutstanding')
+                            ->expects('isOutstanding')->withNoArgs()
                             ->andReturn(true)
                             ->getMock()
                     )
@@ -108,20 +110,20 @@ final class FeeEntityTest extends EntityTester
     {
         $pendingPaymentsTimeout = 3600;
 
-        $feeTransaction = m::mock()
-            ->shouldReceive('getTransaction')
+        $feeTransaction = m::mock(FeeTransaction::class)
+            ->expects('getTransaction')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('isOutstanding')
+                m::mock(Transaction::class)
+                    ->expects('isOutstanding')->withNoArgs()
                     ->andReturn(true)
-                    ->shouldReceive('getType')
+                    ->shouldReceive('getType')->withNoArgs()->once()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getId')
+                            ->expects('getId')->withNoArgs()
                             ->andReturn(Transaction::TYPE_PAYMENT)
                             ->getMock()
                     )
-                    ->shouldReceive('getCreatedOn')
+                    ->shouldReceive('getCreatedOn')->withNoArgs()
                     ->andReturn(new DateTime('now'))
                     ->once()
                     ->getMock()
@@ -137,20 +139,20 @@ final class FeeEntityTest extends EntityTester
     {
         $pendingPaymentsTimeout = 3600;
 
-        $feeTransaction = m::mock()
-            ->shouldReceive('getTransaction')
+        $feeTransaction = m::mock(FeeTransaction::class)
+            ->expects('getTransaction')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('isOutstanding')
+                m::mock(Transaction::class)
+                    ->expects('isOutstanding')->withNoArgs()
                     ->andReturn(true)
-                    ->shouldReceive('getType')
+                    ->shouldReceive('getType')->withNoArgs()->once()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getId')
+                            ->expects('getId')->withNoArgs()
                             ->andReturn(Transaction::TYPE_WAIVE)
                             ->getMock()
                     )
-                    ->shouldReceive('getCreatedOn')
+                    ->shouldReceive('getCreatedOn')->withNoArgs()
                     ->andReturn(new DateTime('now'))
                     ->once()
                     ->getMock()
@@ -166,20 +168,20 @@ final class FeeEntityTest extends EntityTester
     {
         $pendingPaymentsTimeout = 3600;
 
-        $feeTransaction = m::mock()
-            ->shouldReceive('getTransaction')
+        $feeTransaction = m::mock(FeeTransaction::class)
+            ->expects('getTransaction')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('isOutstanding')
+                m::mock(Transaction::class)
+                    ->expects('isOutstanding')->withNoArgs()
                     ->andReturn(true)
-                    ->shouldReceive('getType')
+                    ->shouldReceive('getType')->withNoArgs()->once()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getId')
+                            ->expects('getId')->withNoArgs()
                             ->andReturn(Transaction::TYPE_PAYMENT)
                             ->getMock()
                     )
-                    ->shouldReceive('getCreatedOn')
+                    ->shouldReceive('getCreatedOn')->withNoArgs()
                     ->andReturn(new DateTime('2017-01-01'))
                     ->once()
                     ->getMock()
@@ -207,8 +209,8 @@ final class FeeEntityTest extends EntityTester
         $licence = $createLicence();
         $irhpApplication = $createIrhpApplication();
 
-        $feeType = m::mock()
-            ->shouldReceive('getAccrualRule')
+        $feeType = m::mock(FeeType::class)
+            ->expects('getAccrualRule')->withNoArgs()
             ->andReturn(new RefData()->setId($accrualRuleId))
             ->getMock();
 
@@ -234,20 +236,30 @@ final class FeeEntityTest extends EntityTester
         $none = static fn () => null;
 
         $licenceInForceFrom = static fn (?string $inForceDate) => static fn () => m::mock()
-            ->shouldReceive('getInForceDate')
+            ->expects('getInForceDate')->withNoArgs()
             ->andReturn($inForceDate)
             ->getMock();
 
         $licenceExpiring = static fn (?string $expiryDate) => static fn () => m::mock()
-            ->shouldReceive('getExpiryDate')
+            ->expects('getExpiryDate')->withNoArgs()
             ->andReturn($expiryDate)
             ->getMock();
 
         // getMock() on a demeter-chain expectation returns the last mock in the chain, so return the root explicitly
         $irhpApplication = static function () use ($irhpPermitStartDate) {
             $irhpApplication = m::mock(IrhpApplication::class);
+            $irhpPermitApplicationsMock = m::mock(ArrayCollection::class);
             $irhpApplication
-                ->shouldReceive('getIrhpPermitApplications->first->getIrhpPermitWindow->getIrhpPermitStock->getValidFrom')
+                ->expects('getIrhpPermitApplications')
+                ->withNoArgs()
+                ->andReturn($irhpPermitApplicationsMock);
+            $first = m::mock(IrhpPermitApplication::class);
+            $irhpPermitApplicationsMock->expects('first')->withNoArgs()->andReturn($first);
+            $irhpPermitWindow = m::mock();
+            $first->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+            $irhpPermitStock = m::mock(IrhpPermitStock::class);
+            $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+            $irhpPermitStock->expects('getValidFrom')
                 ->with(true)
                 ->andReturn($irhpPermitStartDate);
 
@@ -256,8 +268,9 @@ final class FeeEntityTest extends EntityTester
 
         $irhpApplicationWithoutIrhpPermitApp = static function () {
             $irhpApplication = m::mock(IrhpApplication::class);
-            $irhpApplication
-                ->shouldReceive('getIrhpPermitApplications->first')
+            $irhpPermitApplications = m::mock(ArrayCollection::class);
+            $irhpApplication->expects('getIrhpPermitApplications')->withNoArgs()->andReturn($irhpPermitApplications);
+            $irhpPermitApplications->expects('first')->withNoArgs()
                 ->andReturn(null);
 
             return $irhpApplication;
@@ -364,14 +377,14 @@ final class FeeEntityTest extends EntityTester
     #[\PHPUnit\Framework\Attributes\DataProvider('defermentPeriodProvider')]
     public function testGetDefermentPeriod(mixed $accrualRuleId, mixed $expected): void
     {
-        $feeType = m::mock()
-            ->shouldReceive('getAccrualRule')
+        $feeType = m::mock(FeeType::class)
+            ->expects('getAccrualRule')->withNoArgs()
             ->andReturn(new RefData()->setId($accrualRuleId))
             ->getMock();
 
         $this->sut->setFeeType($feeType);
 
-        $this->assertEquals($expected, $this->sut->getDefermentPeriod());
+        $this->assertSame($expected, $this->sut->getDefermentPeriod());
     }
 
     public static function defermentPeriodProvider(): \Iterator
@@ -421,7 +434,7 @@ final class FeeEntityTest extends EntityTester
         $feeStatus->setId($status);
         $this->sut->setFeeStatus($feeStatus);
 
-        $this->assertEquals($expected, $this->sut->allowEdit());
+        $this->assertSame($expected, $this->sut->allowEdit());
     }
 
     public static function allowEditProvider(): \Iterator
@@ -463,7 +476,7 @@ final class FeeEntityTest extends EntityTester
         $transaction->setPaymentMethod($paymentMethod);
 
         $user = m::mock(User::class)
-            ->shouldReceive('getLoginId')
+            ->expects('getLoginId')->withNoArgs()
             ->andReturn('bob')
             ->getMock();
         $transaction->setProcessedByUser($user);
@@ -481,13 +494,13 @@ final class FeeEntityTest extends EntityTester
         $this->sut->getFeeTransactions()->add($ft3);
         $this->sut->getFeeTransactions()->add($ft4);
 
-        $this->assertEquals($paymentMethod, $this->sut->getPaymentMethod());
-        $this->assertEquals('bob', $this->sut->getProcessedBy());
-        $this->assertEquals('payer', $this->sut->getPayer());
-        $this->assertEquals('12345', $this->sut->getSlipNo());
-        $this->assertEquals('23456', $this->sut->getChequePoNumber());
-        $this->assertEquals('waive reason', $this->sut->getWaiveReason());
-        $this->assertEquals('OLCS-1234', $this->sut->getLatestPaymentRef());
+        $this->assertSame($paymentMethod, $this->sut->getPaymentMethod());
+        $this->assertSame('bob', $this->sut->getProcessedBy());
+        $this->assertSame('payer', $this->sut->getPayer());
+        $this->assertSame('12345', $this->sut->getSlipNo());
+        $this->assertSame('23456', $this->sut->getChequePoNumber());
+        $this->assertSame('waive reason', $this->sut->getWaiveReason());
+        $this->assertSame('OLCS-1234', $this->sut->getLatestPaymentRef());
     }
 
     public function testGetProcessedByNullNoTransaction(): void
@@ -540,7 +553,7 @@ final class FeeEntityTest extends EntityTester
 
         $this->sut->setFeeTransactions(new ArrayCollection($feeTransactions));
 
-        $this->assertEquals($expected, $this->sut->getOutstandingWaiveTransaction());
+        $this->assertSame($expected, $this->sut->getOutstandingWaiveTransaction());
     }
 
     public static function outstandingWaiveTransactionProvider(): array
@@ -552,23 +565,27 @@ final class FeeEntityTest extends EntityTester
             'valid' => [
                 static function () {
                     $transaction1 = m::mock(Transaction::class);
-                    $transaction1->shouldReceive('isOutstanding')
+                    $transaction1->expects('isOutstanding')->withNoArgs()
                         ->andReturn(false);
-                    $transaction1->shouldReceive('getType->getId')
+                    $type = m::mock(RefData::class);
+                    $transaction1->expects('getType')->withNoArgs()->andReturn($type);
+                    $type->expects('getId')->withNoArgs()
                         ->andReturn(Transaction::TYPE_WAIVE);
 
                     $transaction2 = m::mock(Transaction::class);
-                    $transaction2->shouldReceive('isOutstanding')
+                    $transaction2->expects('isOutstanding')->withNoArgs()
                         ->andReturn(true);
-                    $transaction2->shouldReceive('getType->getId')
+                    $typeMock = m::mock(RefData::class);
+                    $transaction2->expects('getType')->withNoArgs()->andReturn($typeMock);
+                    $typeMock->expects('getId')->withNoArgs()
                         ->andReturn(Transaction::TYPE_WAIVE);
 
                     $feeTransaction1 = m::mock(FeeTransaction::class)
-                        ->shouldReceive('getTransaction')
+                        ->expects('getTransaction')->withNoArgs()
                         ->andReturn($transaction1)
                         ->getMock();
                     $feeTransaction2 = m::mock(FeeTransaction::class)
-                        ->shouldReceive('getTransaction')
+                        ->shouldReceive('getTransaction')->withNoArgs()->twice()
                         ->andReturn($transaction2)
                         ->getMock();
 
@@ -583,7 +600,7 @@ final class FeeEntityTest extends EntityTester
     {
         $this->sut->setGrossAmount($feeAmount);
         $this->sut->setFeeTransactions($feeTransactions);
-        $this->assertEquals($expected, $this->sut->getOutstandingAmount());
+        $this->assertSame($expected, $this->sut->getOutstandingAmount());
     }
 
     public static function outstandingAmountProvider(): \Iterator
@@ -654,7 +671,7 @@ final class FeeEntityTest extends EntityTester
     {
         $this->sut->setGrossAmount($feeAmount);
         $this->sut->setFeeTransactions($feeTransactions);
-        $this->assertEquals($expected, $this->sut->isPartPaid());
+        $this->assertSame($expected, $this->sut->isPartPaid());
     }
 
     public static function partPaidProvider(): \Iterator
@@ -721,7 +738,7 @@ final class FeeEntityTest extends EntityTester
         $sut = m::mock(Entity::class)
             ->makePartial()
             ->shouldAllowMockingProtectedMethods()
-            ->shouldReceive('getTransaction')->never()
+            ->shouldAllowMockingMethod('getTransaction')->shouldReceive('getTransaction')->never()
             ->getMock();
 
         $feeTr1 = self::getStubFeeTransaction(5, '2017-06-05', '2015-09-02', null, null, '', 9001);
@@ -736,18 +753,19 @@ final class FeeEntityTest extends EntityTester
         /** @var Entity $sut */
         $sut = m::mock(Entity::class)
             ->makePartial()
-            ->shouldReceive('getOutstandingAmount')->once()->andReturn('unit_Outstanding')
-            ->shouldReceive('getLatestPaymentRef')->once()->andReturn('unit_receiptNo')
-            ->shouldReceive('getGrossAmount')->once()->andReturn('unit_Amount')
-            ->shouldReceive('getDueDate')->once()->andReturn('unit_dueDate')
-            ->shouldReceive('isRuleBeforeInvoiceDate')->once()->andReturn('unit_RuleDateBeforeInvoice')
-            ->shouldReceive('isExpiredForLicence')->once()->andReturn('unit_ExpiredForLicence')
-            ->shouldReceive('isOutstanding')->once()->andReturn('unit_isOutstanding')
-            ->shouldReceive('isEcmtIssuingFee')->once()->andReturn('unit_isEcmtIssuing')
-            ->shouldReceive('isAccrualBeforeInvoiceDatePermitted')->once()->andReturn('unit_isAccrualBeforeInvoiceDatePermitted')
+            ->shouldReceive('getOutstandingAmount')->withNoArgs()->once()->andReturn('unit_Outstanding')
+            ->shouldReceive('getLatestPaymentRef')->withNoArgs()->once()->andReturn('unit_receiptNo')
+            ->shouldReceive('getGrossAmount')->withNoArgs()->once()->andReturn('unit_Amount')
+            ->shouldReceive('getDueDate')->withNoArgs()->once()->andReturn('unit_dueDate')
+            ->shouldReceive('isRuleBeforeInvoiceDate')->withNoArgs()->once()->andReturn('unit_RuleDateBeforeInvoice')
+            ->shouldReceive('isExpiredForLicence')->withNoArgs()->once()->andReturn('unit_ExpiredForLicence')
+            ->shouldReceive('isOutstanding')->withNoArgs()->once()->andReturn('unit_isOutstanding')
+            ->shouldReceive('isEcmtIssuingFee')->withNoArgs()->once()->andReturn('unit_isEcmtIssuing')
+            ->shouldReceive('isAccrualBeforeInvoiceDatePermitted')
+            ->withNoArgs()->once()->andReturn('unit_isAccrualBeforeInvoiceDatePermitted')
             ->getMock();
 
-        $this->assertEquals([
+        $this->assertSame([
             'outstanding' => 'unit_Outstanding',
             'receiptNo' => 'unit_receiptNo',
             'amount' => 'unit_Amount',
@@ -763,11 +781,11 @@ final class FeeEntityTest extends EntityTester
     #[\PHPUnit\Framework\Attributes\DataProvider('providerExpiredForLicence')]
     public function testIsExpiredForLicence(mixed $expiryDate, mixed $expected): void
     {
-        $mockLicence = m::mock()
-            ->shouldReceive('getExpiryDate')
+        $mockLicence = m::mock(Licence::class)
+            ->shouldReceive('getExpiryDate')->withNoArgs()
             ->andReturn('foo')
             ->once()
-            ->shouldReceive('getExpiryDateAsDate')
+            ->shouldReceive('getExpiryDateAsDate')->withNoArgs()
             ->andReturn($expiryDate)
             ->once()
             ->getMock();
@@ -775,12 +793,12 @@ final class FeeEntityTest extends EntityTester
         /** @var Entity $sut */
         $sut = m::mock(Entity::class)
             ->makePartial()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn($mockLicence)
             ->once()
             ->getMock();
 
-        $this->assertEquals($sut->isExpiredForLicence(), $expected);
+        $this->assertSame($sut->isExpiredForLicence(), $expected);
     }
 
     public static function providerExpiredForLicence(): \Iterator
@@ -857,14 +875,14 @@ final class FeeEntityTest extends EntityTester
     {
         $this->sut->setLicence($createLicence());
         $this->sut->setIrfoGvPermit($createIrfoGvPermit());
-        $this->assertEquals($expected, $this->sut->getCustomerNameForInvoice());
+        $this->assertSame($expected, $this->sut->getCustomerNameForInvoice());
     }
 
     public static function getCustomerNameProvider(): \Iterator
     {
         $none = static fn () => null;
         $createOrganisation = static fn () => m::mock(Organisation::class)
-            ->shouldReceive('getName')
+            ->expects('getName')->withNoArgs()
             ->andReturn('Foo')
             ->getMock();
 
@@ -897,7 +915,7 @@ final class FeeEntityTest extends EntityTester
         $this->sut->setIrfoPsvAuth($createIrfoPsvAuth());
 
         $actual = $this->sut->getCustomerAddressForInvoice();
-        $this->assertEquals($expected, ($actual ? $actual->toArray() : $actual));
+        $this->assertSame($expected, ($actual ? $actual->toArray() : $actual));
     }
 
     public function testGetCustomerAddressForInvoiceEmpty(): void
@@ -911,7 +929,7 @@ final class FeeEntityTest extends EntityTester
 
         $createContactDetails = static function () {
             $address = m::mock(Address::class)
-                ->shouldReceive('toArray')
+                ->expects('toArray')->withNoArgs()
                 ->andReturn(
                     [
                         'addressLine1' => 'Foo1',
@@ -926,13 +944,13 @@ final class FeeEntityTest extends EntityTester
                 ->getMock();
 
             return m::mock(ContactDetails::class)
-                ->shouldReceive('getAddress')
+                ->expects('getAddress')->withNoArgs()
                 ->andReturn($address)
                 ->getMock();
         };
 
         $createOrganisation = static fn () => m::mock(Organisation::class)
-            ->shouldReceive('getIrfoContactDetails')
+            ->expects('getIrfoContactDetails')->withNoArgs()
             ->andReturn($createContactDetails())
             ->getMock();
 
@@ -1000,7 +1018,7 @@ final class FeeEntityTest extends EntityTester
     {
         $this->sut->setFeeStatus(new RefData($status));
 
-        $this->assertEquals($expected, $this->sut->isPaid());
+        $this->assertSame($expected, $this->sut->isPaid());
     }
 
     public static function isPaidProvider(): \Iterator
@@ -1020,7 +1038,7 @@ final class FeeEntityTest extends EntityTester
     {
         $this->sut->setFeeStatus(new RefData($status));
 
-        $this->assertEquals($expected, $this->sut->isOutstanding());
+        $this->assertSame($expected, $this->sut->isOutstanding());
     }
 
     public static function isOutstandingProvider(): \Iterator
@@ -1040,7 +1058,7 @@ final class FeeEntityTest extends EntityTester
     {
         $this->sut->setFeeStatus(new RefData($status));
 
-        $this->assertEquals($expected, $this->sut->isCancelled());
+        $this->assertSame($expected, $this->sut->isCancelled());
     }
 
     public static function isCancelledProvider(): \Iterator
@@ -1068,16 +1086,18 @@ final class FeeEntityTest extends EntityTester
         $this->sut->setFeeTransactions(new ArrayCollection($createFeeTransactions()));
         $this->sut->setGrossAmount($feeAmount);
 
-        $this->assertEquals($expected, $this->sut->isFullyOutstanding());
+        $this->assertSame($expected, $this->sut->isFullyOutstanding());
     }
 
     public static function isFullyOutstandingProvider(): array
     {
         $createFeeTransaction = static function (bool $isComplete) {
             $feeTransaction = m::mock(FeeTransaction::class);
-            $feeTransaction->shouldReceive('getTransaction->isComplete')
+            $transaction = m::mock(Transaction::class);
+            $feeTransaction->shouldReceive('getTransaction')->withNoArgs()->zeroOrMoreTimes()->andReturn($transaction);
+            $transaction->shouldReceive('isComplete')->withNoArgs()
                 ->andReturn($isComplete);
-            $feeTransaction->shouldReceive('getAmount')
+            $feeTransaction->shouldReceive('getAmount')->withNoArgs()
                 ->andReturn('10.00');
 
             return $feeTransaction;
@@ -1110,7 +1130,7 @@ final class FeeEntityTest extends EntityTester
 
         $this->sut->setFeeType($feeType);
 
-        $this->assertEquals($expected, $this->sut->isBalancingFee());
+        $this->assertSame($expected, $this->sut->isBalancingFee());
     }
 
     public static function isBalancingFeeProvider(): \Iterator
@@ -1150,7 +1170,7 @@ final class FeeEntityTest extends EntityTester
 
         $this->sut->setFeeType($feeType);
 
-        $this->assertEquals($expected, $this->sut->isNewApplicationFee());
+        $this->assertSame($expected, $this->sut->isNewApplicationFee());
     }
 
     public static function isNewApplicationFeeProvider(): \Iterator
@@ -1190,7 +1210,7 @@ final class FeeEntityTest extends EntityTester
 
         $this->sut->setFeeType($feeType);
 
-        $this->assertEquals($expected, $this->sut->isVariationFee());
+        $this->assertSame($expected, $this->sut->isVariationFee());
     }
 
     public static function isVariationFeeProvider(): \Iterator
@@ -1230,7 +1250,7 @@ final class FeeEntityTest extends EntityTester
 
         $this->sut->setFeeType($feeType);
 
-        $this->assertEquals($expected, $this->sut->isGrantFee());
+        $this->assertSame($expected, $this->sut->isGrantFee());
     }
 
     public static function isGrantFeeProvider(): \Iterator
@@ -1268,17 +1288,19 @@ final class FeeEntityTest extends EntityTester
         $licence = m::mock(Licence::class);
         $feeType = m::mock(FeeType::class);
 
-        $licence->shouldReceive('getTrafficArea->getSalesPersonReference')
+        $trafficArea = m::mock(TrafficArea::class);
+        $licence->shouldReceive('getTrafficArea')->withNoArgs()->zeroOrMoreTimes()->andReturn($trafficArea);
+        $trafficArea->shouldReceive('getSalesPersonReference')->withNoArgs()
             ->andReturn($trafficAreaRef);
 
-        $feeType->shouldReceive('getCostCentreRef')
+        $feeType->shouldReceive('getCostCentreRef')->withNoArgs()
             ->once()
             ->andReturn($costCentreReference);
 
         $this->sut->setLicence($licence);
         $this->sut->setFeeType($feeType);
 
-        $this->assertEquals($expected, $this->sut->getSalesPersonReference());
+        $this->assertSame($expected, $this->sut->getSalesPersonReference());
     }
 
     public static function salesPersonRefProvider(): \Iterator
@@ -1317,14 +1339,8 @@ final class FeeEntityTest extends EntityTester
      */
     public static function canRefundProvider(): array
     {
-        $nonMiscFeeType = static fn () => m::mock(FeeType::class)
-            ->shouldReceive('isMiscellaneous')
-            ->andReturn(false)
-            ->getMock();
-        $miscFeeType = static fn () => m::mock(FeeType::class)
-            ->shouldReceive('isMiscellaneous')
-            ->andReturn(true)
-            ->getMock();
+        $nonMiscFeeType = static fn () => m::mock(FeeType::class);
+        $miscFeeType = static fn () => m::mock(FeeType::class);
 
         $outstanding = new RefData(Entity::STATUS_OUTSTANDING);
         $paid        = new RefData(Entity::STATUS_PAID);
@@ -1332,15 +1348,15 @@ final class FeeEntityTest extends EntityTester
 
         $createFeeTransaction = static function (bool $isMigrated, bool $isRefundedOrReversed) {
             $transaction = m::mock(Transaction::class);
-            $transaction->shouldReceive('isCompletePaymentOrAdjustment')
+            $transaction->shouldReceive('isCompletePaymentOrAdjustment')->withNoArgs()
                 ->andReturn(true)
-                ->shouldReceive('isMigrated')
+                ->shouldReceive('isMigrated')->withNoArgs()->once()
                 ->andReturn($isMigrated);
 
             $feeTransaction = m::mock(FeeTransaction::class);
-            $feeTransaction->shouldReceive('getTransaction')->andReturn($transaction);
+            $feeTransaction->shouldReceive('getTransaction')->withNoArgs()->andReturn($transaction);
             $feeTransaction
-                ->shouldReceive('isRefundedOrReversed')
+                ->shouldReceive('isRefundedOrReversed')->withNoArgs()
                 ->andReturn($isRefundedOrReversed);
 
             return $feeTransaction;
@@ -1367,38 +1383,36 @@ final class FeeEntityTest extends EntityTester
     public function testGetFeeTransactionsForRefund(): void
     {
         $txn1 = m::mock(Transaction::class)
-            ->shouldReceive('isCompletePaymentOrAdjustment')
+            ->expects('isCompletePaymentOrAdjustment')->withNoArgs()
             ->andReturn(true)
             ->getMock();
         $nonRefundedFeeTransaction = m::mock(FeeTransaction::class);
         $nonRefundedFeeTransaction
-            ->shouldReceive('getTransaction')
+            ->expects('getTransaction')->withNoArgs()
             ->andReturn($txn1)
-            ->shouldReceive('isRefundedOrReversed')
+            ->shouldReceive('isRefundedOrReversed')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getReversedFeeTransaction')
+            ->shouldReceive('getReversedFeeTransaction')->withNoArgs()->once()
             ->andReturn(null);
 
         $txn2 = m::mock(Transaction::class)
-            ->shouldReceive('isCompletePaymentOrAdjustment')
+            ->shouldReceive('isCompletePaymentOrAdjustment')->withNoArgs()->twice()
             ->andReturn(true)
             ->getMock();
         $refundedFeeTransaction = m::mock(FeeTransaction::class);
         $refundedFeeTransaction
-            ->shouldReceive('getTransaction')
+            ->expects('getTransaction')->withNoArgs()
             ->andReturn($txn2)
-            ->shouldReceive('isRefundedOrReversed')
-            ->andReturn(true)
-            ->shouldReceive('getReversedFeeTransaction')
-            ->andReturn(null);
+            ->shouldReceive('isRefundedOrReversed')->withNoArgs()->once()
+            ->andReturn(true);
 
         $reversingFeeTransaction = m::mock(FeeTransaction::class);
         $reversingFeeTransaction
-            ->shouldReceive('getTransaction')
+            ->expects('getTransaction')->withNoArgs()
             ->andReturn($txn2)
-            ->shouldReceive('isRefundedOrReversed')
+            ->shouldReceive('isRefundedOrReversed')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getReversedFeeTransaction')
+            ->shouldReceive('getReversedFeeTransaction')->withNoArgs()->once()
             ->andReturn(m::mock(FeeTransaction::class));
 
         $this->sut->setFeeTransactions(
@@ -1409,7 +1423,7 @@ final class FeeEntityTest extends EntityTester
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [$nonRefundedFeeTransaction],
             $this->sut->getFeeTransactionsForRefund()
         );
@@ -1516,7 +1530,7 @@ final class FeeEntityTest extends EntityTester
     public function testGetAmountAllocatedByTransactionId(mixed $feeTransactions, mixed $transactionId, mixed $expected): void
     {
         $this->sut->setFeeTransactions($feeTransactions);
-        $this->assertEquals($expected, $this->sut->getAmountAllocatedByTransactionId($transactionId));
+        $this->assertSame($expected, $this->sut->getAmountAllocatedByTransactionId($transactionId));
     }
 
     public static function amountByTransactionProvider(): \Iterator
@@ -1566,8 +1580,8 @@ final class FeeEntityTest extends EntityTester
     public function testIsRuleBeforeInvoiceDate(mixed $expected, mixed $invoicedDate): void
     {
         // force the rule date to be now
-        $feeType = m::mock()
-            ->shouldReceive('getAccrualRule')
+        $feeType = m::mock(FeeType::class)
+            ->expects('getAccrualRule')->withNoArgs()
             ->andReturn(new RefData()->setId(Entity::ACCRUAL_RULE_IMMEDIATE))
             ->getMock();
         $this->sut->setFeeType($feeType);

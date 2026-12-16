@@ -16,6 +16,7 @@ use Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication\Section\Tra
 use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * TransportManagerSignatureReviewServiceTest
@@ -24,11 +25,9 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class TransportManagerSignatureReviewServiceTest extends MockeryTestCase
 {
-    /** @var TransportManagerSignatureReviewService */
-    protected $sut;
+    private TransportManagerSignatureReviewService $sut;
 
-    /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void
@@ -36,7 +35,7 @@ final class TransportManagerSignatureReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -66,12 +65,20 @@ final class TransportManagerSignatureReviewServiceTest extends MockeryTestCase
         }
 
         $tma = m::mock(TransportManagerApplication::class);
-        $tma->shouldReceive('getTmDigitalSignature')->andReturn($tmDigitalSignature);
+        $tma->shouldReceive('getTmDigitalSignature')->withNoArgs()->twice()->andReturn($tmDigitalSignature);
 
-        $tma->shouldReceive('getOpDigitalSignature')->twice()->andReturn($opDigitalSignature);
-        $tma->shouldReceive('getIsOwner')->once()->andReturn('N');
+        $tma->shouldReceive('getOpDigitalSignature')->withNoArgs()->twice()->andReturn($opDigitalSignature);
+        $tma->shouldReceive('getIsOwner')->withNoArgs()->once()->andReturn('N');
 
-        $tma->shouldReceive('getApplication->getLicence->getOrganisation->getType->getId')->with()->once()
+        $application = m::mock(Application::class);
+        $tma->expects('getApplication')->withNoArgs()->andReturn($application);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $organisation = m::mock();
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $type = m::mock();
+        $organisation->expects('getType')->withNoArgs()->andReturn($type);
+        $type->shouldReceive('getId')->with()->once()
             ->andReturn($data['organisationType']);
 
         $expectedMarkup = $expected['label'] . 'translated_ADDRESS';
@@ -96,7 +103,7 @@ final class TransportManagerSignatureReviewServiceTest extends MockeryTestCase
                 '_' . $digitalSignatureDate->format('d M Y');
         }
 
-        $this->assertEquals(['markup' => $expectedMarkup], $this->sut->getConfig($tma));
+        $this->assertSame(['markup' => $expectedMarkup], $this->sut->getConfig($tma));
     }
 
     public static function getConfigProvider(): array
@@ -198,13 +205,21 @@ final class TransportManagerSignatureReviewServiceTest extends MockeryTestCase
             ->andReturn($replacements);
 
         $tma = m::mock(TransportManagerApplication::class);
-        $tma->shouldReceive('getOpDigitalSignature')->twice()->andReturn($opSignature);
-        $tma->shouldReceive('getIsOwner')->once()->andReturn($isOwner);
-        $tma->shouldReceive('getTmDigitalSignature')->twice()->andReturn($tmSignature);
-        $tma->shouldReceive('getApplication->getLicence->getOrganisation->getType->getId')->with()->once()
+        $tma->shouldReceive('getOpDigitalSignature')->withNoArgs()->twice()->andReturn($opSignature);
+        $tma->shouldReceive('getIsOwner')->withNoArgs()->once()->andReturn($isOwner);
+        $tma->shouldReceive('getTmDigitalSignature')->withNoArgs()->twice()->andReturn($tmSignature);
+        $application = m::mock(Application::class);
+        $tma->expects('getApplication')->withNoArgs()->andReturn($application);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $organisation = m::mock();
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $type = m::mock();
+        $organisation->expects('getType')->withNoArgs()->andReturn($type);
+        $type->shouldReceive('getId')->with()->once()
             ->andReturn(Organisation::ORG_TYPE_SOLE_TRADER);
 
-        $this->assertEquals(['markup' => $expectedMarkup], $this->sut->getConfig($tma));
+        $this->assertSame(['markup' => $expectedMarkup], $this->sut->getConfig($tma));
     }
 
     private function createDigitalSignature(
@@ -213,8 +228,8 @@ final class TransportManagerSignatureReviewServiceTest extends MockeryTestCase
         string $createdOn = '2018-01-01'
     ): DigitalSignature {
         $digitalSignature = m::mock(DigitalSignature::class);
-        $digitalSignature->shouldReceive('getSignatureName')->andReturn($name);
-        $digitalSignature->shouldReceive('getDateOfBirth')->andReturn($dateOfBirth);
+        $digitalSignature->shouldReceive('getSignatureName')->withNoArgs()->andReturn($name);
+        $digitalSignature->shouldReceive('getDateOfBirth')->withNoArgs()->andReturn($dateOfBirth);
         $digitalSignature->shouldReceive('getCreatedOn')->with(true)->andReturn(new DateTime($createdOn));
 
         return $digitalSignature;

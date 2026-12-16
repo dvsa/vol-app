@@ -19,11 +19,9 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class ApplicationUndertakingsReviewServiceTest extends MockeryTestCase
 {
-    /** @var ApplicationUndertakingsReviewService */
-    protected $sut;
+    private ApplicationUndertakingsReviewService $sut;
 
-    /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void
@@ -31,7 +29,7 @@ final class ApplicationUndertakingsReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -54,10 +52,6 @@ final class ApplicationUndertakingsReviewServiceTest extends MockeryTestCase
             ->andReturn('PSV421-restricted-translated [%s]');
 
         $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_PSV421-Standard')
-            ->andReturn('PSV421-standard-translated');
-
-        $this->mockTranslator->shouldReceive('translate')
             ->with('markup-application_undertakings_PSV421-declare')
             ->andReturn('PSV421-declare-translated');
 
@@ -66,20 +60,12 @@ final class ApplicationUndertakingsReviewServiceTest extends MockeryTestCase
             ->andReturn('GV79-auth-lgv-translated [%s]');
 
         $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_GV79-auth-other')
-            ->andReturn('GV79-auth-other-translated');
-
-        $this->mockTranslator->shouldReceive('translate')
             ->with('markup-application_undertakings_GV79-NI-auth-other')
             ->andReturn('GV79-NI-auth-other-translated');
 
         $this->mockTranslator->shouldReceive('translate')
             ->with('markup-application_undertakings_GV79')
             ->andReturn('GV79-translated [%s]');
-
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_GV79-Standard')
-            ->andReturn('GV79-standard-translated [%s]');
 
         $this->mockTranslator->shouldReceive('translate')
             ->with('markup-application_undertakings_GV79-declare')
@@ -109,7 +95,7 @@ final class ApplicationUndertakingsReviewServiceTest extends MockeryTestCase
             ->with('markup-application_undertakings_GV79-auth-lgv-NI')
             ->andReturn('GV79-auth-lgv-NI-translated');
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function providerGetConfigFromData(): \Iterator

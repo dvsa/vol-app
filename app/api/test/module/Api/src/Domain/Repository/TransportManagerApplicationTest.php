@@ -204,7 +204,7 @@ final class TransportManagerApplicationTest extends RepositoryTestCase
     public function testFetchForResponsibilities(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleResult')->andReturn('RESULT');
+        $qb->stubbedQuery()->expects('getSingleResult')->withNoArgs()->andReturn('RESULT');
 
         $this->assertSame('RESULT', $this->sut->fetchForResponsibilities(1));
 
@@ -247,7 +247,7 @@ final class TransportManagerApplicationTest extends RepositoryTestCase
     public function testFetchStatByAppIdWithNoRows(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getOneOrNullResult')->andReturnNull();
+        $qb->stubbedQuery()->expects('getOneOrNullResult')->with(2)->andReturnNull();
 
         $this->assertSame(
             ['action' => ['A' => 0, 'U' => 0, 'D' => 0]],

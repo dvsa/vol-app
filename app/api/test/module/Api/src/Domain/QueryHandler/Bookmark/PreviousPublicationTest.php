@@ -48,16 +48,16 @@ final class PreviousPublicationTest extends QueryHandlerTestCase
 
         /** @var Entity $entity */
         $entity = m::mock(Entity::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with(['publication'])
             ->once()
             ->andReturn(['foo' => 'bar'])
             ->getMock();
 
-        $this->repoMap['PublicationLink']->shouldReceive('fetchPreviousPublicationNo')
+        $this->repoMap['PublicationLink']->expects('fetchPreviousPublicationNo')
             ->with($query)
             ->andReturn($entity);
 
-        $this->assertEquals(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
+        $this->assertSame(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
     }
 
     public function testHandleQueryNull(): void
@@ -78,7 +78,7 @@ final class PreviousPublicationTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->repoMap['PublicationLink']->shouldReceive('fetchPreviousPublicationNo')
+        $this->repoMap['PublicationLink']->expects('fetchPreviousPublicationNo')
             ->with($query)
             ->andReturn(null);
 

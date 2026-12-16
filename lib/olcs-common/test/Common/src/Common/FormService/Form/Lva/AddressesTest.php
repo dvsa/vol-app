@@ -11,15 +11,14 @@ use Laminas\Form\FieldsetInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\Addresses;
+use Common\Service\Helper\FormHelperService;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\FormService\Form\Lva\Addresses::class)]
 final class AddressesTest extends MockeryTestCase
 {
-    /** @var  Addresses */
-    protected $sut;
+    private Addresses $sut;
 
-    /** @var  m\MockInterface */
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void
@@ -36,12 +35,12 @@ final class AddressesTest extends MockeryTestCase
         $this->formHelper
             ->shouldReceive('createForm')->once()->with('Lva\Addresses')->andReturn($form)
             ->shouldReceive('remove')->once()->with($form, 'establishment')->andReturnSelf()
-            ->shouldReceive('remove')->once()->with($form, 'establishment_address');
+            ->shouldReceive('remove')->once()->with($form, 'establishment_address')->andReturnNull();
 
         $form->expects('has')->with('establishment_address')->andReturn(false);
         $this->expectConsultantAddressUsesNamesAsIds($form);
 
-        $this->assertEquals(
+        $this->assertSame(
             $form,
             $this->sut->getForm(
                 [

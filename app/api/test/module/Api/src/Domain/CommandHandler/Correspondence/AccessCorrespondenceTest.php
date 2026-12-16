@@ -46,20 +46,23 @@ final class AccessCorrespondenceTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $this->repoMap['Correspondence']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->with(1, 1)
             ->once()
             ->andReturn(
                 m::mock(CorrespondenceInbox::class)
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('setAccessed')
                     ->with('Y')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(CorrespondenceInbox::class));
+            ->with(m::type(CorrespondenceInbox::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -72,6 +75,6 @@ final class AccessCorrespondenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

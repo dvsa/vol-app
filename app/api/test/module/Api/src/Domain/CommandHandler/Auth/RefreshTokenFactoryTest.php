@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Dvsa\OlcsTest\Api\Domain\CommandHandler\Auth;
 
-use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\LoginFactory;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\RefreshTokens;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\RefreshTokensFactory;
 use Dvsa\Olcs\Api\Domain\Repository\User;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\MocksAbstractCommandHandlerServicesTrait;
 use Dvsa\OlcsTest\MocksRepositoriesTrait;
 use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
@@ -27,10 +27,7 @@ final class RefreshTokenFactoryTest extends MockeryTestCase
     use MocksRepositoriesTrait;
     use MocksAbstractCommandHandlerServicesTrait;
 
-    /**
-     * @var LoginFactory
-     */
-    protected $sut;
+    private RefreshTokensFactory $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void
@@ -62,7 +59,7 @@ final class RefreshTokenFactoryTest extends MockeryTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new RefreshTokensFactory();
     }
@@ -76,21 +73,21 @@ final class RefreshTokenFactoryTest extends MockeryTestCase
     }
 
     /**
-     * @return ValidatableAdapterInterface|m\MockInterface
+     * @return IdentityProviderAdapterInterface|m\MockInterface
      */
-    protected function adapter(): m\MockInterface
+    private function adapter(): m\MockInterface
     {
         if (! $this->serviceManager->has(ValidatableAdapterInterface::class)) {
             $this->serviceManager->setService(
                 ValidatableAdapterInterface::class,
-                $this->setUpMockService(ValidatableAdapterInterface::class)
+                $this->setUpMockService(IdentityProviderAdapterInterface::class)
             );
         }
 
         return $this->serviceManager->get(ValidatableAdapterInterface::class);
     }
 
-    protected function authorizationService(): m\MockInterface
+    private function authorizationService(): m\MockInterface
     {
         if (! $this->serviceManager->has(AuthorizationService::class)) {
             $this->serviceManager->setService(
@@ -105,7 +102,7 @@ final class RefreshTokenFactoryTest extends MockeryTestCase
     /**
      * @return MockInterface|User
      */
-    protected function userRepository(): mixed
+    private function userRepository(): mixed
     {
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('User')) {

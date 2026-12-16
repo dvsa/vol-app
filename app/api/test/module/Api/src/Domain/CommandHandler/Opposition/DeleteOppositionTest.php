@@ -52,7 +52,7 @@ final class DeleteOppositionTest extends AbstractCommandHandlerTestCase
         /** @var OppositionEntity $opposition */
         $opposition = null;
 
-        $this->repoMap['Opposition']->shouldReceive('fetchById')
+        $this->repoMap['Opposition']->expects('fetchById')
             ->with($id)
             ->andReturn($oppositionEntity)
             ->shouldReceive('delete')

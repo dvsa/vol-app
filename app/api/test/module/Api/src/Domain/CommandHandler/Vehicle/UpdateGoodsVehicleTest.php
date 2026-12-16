@@ -54,7 +54,7 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(false);
 
@@ -74,11 +74,11 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         /** @var LicenceVehicle $licenceVehicle */
         $licenceVehicle = m::mock(LicenceVehicle::class)->makePartial();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceVehicle']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licenceVehicle);
 
@@ -99,11 +99,7 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         $licenceVehicle = m::mock(LicenceVehicle::class)->makePartial();
         $licenceVehicle->setRemovalDate(new \DateTime());
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::INTERNAL_USER, null)
-            ->andReturn(true);
-
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceVehicle']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licenceVehicle);
 
@@ -129,15 +125,15 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         $licenceVehicle->setVehicle($vehicle);
         $licenceVehicle->setWarningLetterSeedDate(new DateTime());
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceVehicle']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licenceVehicle)
             ->shouldReceive('save')
-            ->with($licenceVehicle);
+            ->with($licenceVehicle)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -148,14 +144,14 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             '2015-01-01 12:00:00',
             $licenceVehicle->getSpecifiedDate()->format('Y-m-d H:i:s')
         );
         $this->assertSame('2015-02-02', $licenceVehicle->getReceivedDate()->format('Y-m-d'));
-        $this->assertEquals(100, $vehicle->getPlatedWeight());
+        $this->assertSame(100, $vehicle->getPlatedWeight());
         $this->assertNull($licenceVehicle->getWarningLetterSeedDate());
     }
 
@@ -179,15 +175,15 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         $licenceVehicle->setVehicle($vehicle);
         $licenceVehicle->setWarningLetterSeedDate(new DateTime());
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceVehicle']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licenceVehicle)
             ->shouldReceive('save')
-            ->with($licenceVehicle);
+            ->with($licenceVehicle)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -198,14 +194,14 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             '2015-01-01 12:00:00',
             $licenceVehicle->getSpecifiedDate()->format('Y-m-d H:i:s')
         );
         $this->assertSame('2015-02-02', $licenceVehicle->getReceivedDate()->format('Y-m-d'));
-        $this->assertEquals(100, $vehicle->getPlatedWeight());
+        $this->assertSame(100, $vehicle->getPlatedWeight());
         $this->assertSame('2015-01-01', $licenceVehicle->getWarningLetterSeedDate()->format('Y-m-d'));
         $this->assertSame('2016-01-01', $licenceVehicle->getWarningLetterSentDate()->format('Y-m-d'));
     }
@@ -227,14 +223,14 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         $licenceVehicle->setRemovalDate(new \DateTime());
 
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::INTERNAL_USER, null)
+            ->with(Permission::INTERNAL_USER, null)->twice()
             ->andReturn(true);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceVehicle']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($licenceVehicle)
             ->shouldReceive('save')
-            ->with($licenceVehicle);
+            ->with($licenceVehicle)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -245,7 +241,7 @@ final class UpdateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame('2015-01-01', $licenceVehicle->getRemovalDate()->format('Y-m-d'));
     }

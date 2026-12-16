@@ -28,7 +28,7 @@ use Mockery as m;
 /**
  * Change the issues on a letter that has already been generated (VOL-7734)
  */
-class UpdateIssuesTest extends AbstractCommandHandlerTestCase
+final class UpdateIssuesTest extends AbstractCommandHandlerTestCase
 {
     use LetterChangeTestTrait;
 
@@ -70,12 +70,12 @@ class UpdateIssuesTest extends AbstractCommandHandlerTestCase
 
         $issueTodos = array_map(function (LetterTodoVersion $todoVersion) {
             $issueTodo = m::mock(LetterIssueTodo::class)->makePartial();
-            $issueTodo->shouldReceive('getLetterTodoVersion')->andReturn($todoVersion);
+            $issueTodo->shouldReceive('getLetterTodoVersion')->withNoArgs()->andReturn($todoVersion);
             return $issueTodo;
         }, $todoVersions);
 
         $version = m::mock(LetterIssueVersionEntity::class)->makePartial();
-        $version->shouldReceive('getLetterIssueTodos')->andReturn($issueTodos);
+        $version->shouldReceive('getLetterIssueTodos')->withNoArgs()->andReturn($issueTodos);
         $version->setLetterIssue($issue);
         $version->setHeading('Issue ' . $id);
         if ($goodsOrPsv !== null) {
@@ -95,11 +95,11 @@ class UpdateIssuesTest extends AbstractCommandHandlerTestCase
         if ($goodsOrPsv !== null) {
             $licence = m::mock(LicenceEntity::class)->makePartial();
             $licence->setGoodsOrPsv(new RefData($goodsOrPsv));
-            $licence->shouldReceive('isNi')->andReturn(false);
+            $licence->expects('isNi')->withNoArgs()->andReturn(false);
             $letterInstance->setLicence($licence);
         }
 
-        $this->repoMap['LetterInstance']->shouldReceive('fetchUsingId')->andReturn($letterInstance);
+        $this->repoMap['LetterInstance']->expects('fetchUsingId')->andReturn($letterInstance);
 
         return $letterInstance;
     }
@@ -156,7 +156,7 @@ class UpdateIssuesTest extends AbstractCommandHandlerTestCase
             $letterInstance,
             m::on(fn(array $rows) => count($rows) === 1 && $rows[0]->getLetterIssueVersion() === $two->getCurrentVersion()),
             []
-        );
+        )->andReturnNull();
         $this->expectSaveAssigningIds();
 
         $result = $this->sut->handleCommand(Cmd::create(['id' => self::LETTER_ID, 'selectedIssues' => [2]]));
@@ -186,7 +186,7 @@ class UpdateIssuesTest extends AbstractCommandHandlerTestCase
         $letterInstance = $this->letter();
         $this->onLetter($letterInstance, $this->issue(1), 0)->setEditedContent(['blocks' => []]);
 
-        $this->mockSnapshotter->shouldReceive('snapshotRows')->once();
+        $this->mockSnapshotter->shouldReceive('snapshotRows')->once()->andReturnNull();
         $this->expectSaveAssigningIds();
 
         $result = $this->sut->handleCommand(
@@ -215,7 +215,7 @@ class UpdateIssuesTest extends AbstractCommandHandlerTestCase
         $letterInstance = $this->letter();
         $this->issue(3);
 
-        $this->mockSnapshotter->shouldReceive('snapshotRows')->once();
+        $this->mockSnapshotter->shouldReceive('snapshotRows')->once()->andReturnNull();
         $this->expectSaveAssigningIds();
 
         $this->sut->handleCommand(Cmd::create(['id' => self::LETTER_ID, 'selectedIssues' => [3, '3', 3]]));
@@ -229,7 +229,7 @@ class UpdateIssuesTest extends AbstractCommandHandlerTestCase
         $this->onLetter($letterInstance, $this->issue(1, 'lcat_gv'), 0);
         $this->issue(2);
 
-        $this->mockSnapshotter->shouldReceive('snapshotRows')->once();
+        $this->mockSnapshotter->shouldReceive('snapshotRows')->once()->andReturnNull();
         $this->expectSaveAssigningIds();
 
         $this->sut->handleCommand(Cmd::create(['id' => self::LETTER_ID, 'selectedIssues' => [1, 2]]));
@@ -243,7 +243,7 @@ class UpdateIssuesTest extends AbstractCommandHandlerTestCase
         $this->issue(1, 'lcat_gv');
         $this->issue(2, 'lcat_psv');
 
-        $this->mockSnapshotter->shouldReceive('snapshotRows')->once();
+        $this->mockSnapshotter->shouldReceive('snapshotRows')->once()->andReturnNull();
         $this->expectSaveAssigningIds();
 
         $this->sut->handleCommand(Cmd::create(['id' => self::LETTER_ID, 'selectedIssues' => [1, 2]]));
@@ -256,7 +256,7 @@ class UpdateIssuesTest extends AbstractCommandHandlerTestCase
         $letterInstance = $this->letter(LetterInstanceEntity::STATUS_READY);
         $this->issue(2);
 
-        $this->mockSnapshotter->shouldReceive('snapshotRows')->once();
+        $this->mockSnapshotter->shouldReceive('snapshotRows')->once()->andReturnNull();
         $this->expectSaveAssigningIds();
 
         $this->sut->handleCommand(Cmd::create(['id' => self::LETTER_ID, 'selectedIssues' => [2]]));
@@ -270,7 +270,7 @@ class UpdateIssuesTest extends AbstractCommandHandlerTestCase
     {
         $letterInstance = $this->letter();
         $this->issue(2);
-        $this->mockSnapshotter->shouldReceive('snapshotRows')->once();
+        $this->mockSnapshotter->shouldReceive('snapshotRows')->once()->andReturnNull();
         $this->expectSaveAssigningIds();
 
         $this->sut->handleCommand(Cmd::create(['id' => self::LETTER_ID, 'selectedIssues' => [2]]));
@@ -282,7 +282,7 @@ class UpdateIssuesTest extends AbstractCommandHandlerTestCase
     {
         $this->letter();
         $this->issue(2);
-        $this->mockSnapshotter->shouldReceive('snapshotRows')->once();
+        $this->mockSnapshotter->shouldReceive('snapshotRows')->once()->andReturnNull();
         $this->repoMap['LetterInstance']->shouldReceive('save')->once()->andThrow(self::clash());
 
         $this->expectClashMessage();
@@ -330,7 +330,8 @@ class UpdateIssuesTest extends AbstractCommandHandlerTestCase
         $letterInstance->addLetterInstanceTodo($existing);
         $this->deletedTodo = $existing;
 
-        $this->mockSnapshotter->shouldReceive('snapshotRows')->once()->with($letterInstance, m::type('array'), []);
+        $this->mockSnapshotter->shouldReceive('snapshotRows')->once()->with($letterInstance, m::type('array'), [])
+            ->andReturnNull();
         $this->expectSaveAssigningIds();
 
         $result = $this->sut->handleCommand(Cmd::create(['id' => self::LETTER_ID, 'selectedIssues' => [2]]));

@@ -34,13 +34,13 @@ final class ShortNoticeByBusRegTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')->with(['busReg' => ['status']])->once()->andReturn('foo');
 
-        $this->repoMap['BusShortNotice']->shouldReceive('fetchByBusReg')
+        $this->repoMap['BusShortNotice']->expects('fetchByBusReg')
             ->with($query)
             ->andReturn([$mockResult]);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals($result['result'], ['foo']);
+        $this->assertSame($result['result'], ['foo']);
     }
 }

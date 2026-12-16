@@ -88,29 +88,32 @@ final class NoOfPermitsSingleFieldsetPopulatorTest extends MockeryTestCase
             ->with($fieldset, 'insetAndBlurb', $expectedInsetAndBlurbMarkup)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $fieldset->shouldReceive('add')
             ->with($expectedSingleElementParams)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $fieldset->shouldReceive('add')
             ->with($expectedHiddenElementParams)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $translator = m::mock(TranslationHelperService::class);
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->with('qanda.ecmt.number-of-permits.hint')
             ->andReturn($translatedHint);
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->with($expectedInsetSupplementKey)
             ->andReturn($translatedInsetSupplement);
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->with('qanda.ecmt.number-of-permits.caption')
             ->andReturn($translatedCaption);
 
         $noOfPermitsBaseInsetTextGenerator = m::mock(NoOfPermitsBaseInsetTextGenerator::class);
-        $noOfPermitsBaseInsetTextGenerator->shouldReceive('generate')
+        $noOfPermitsBaseInsetTextGenerator->expects('generate')
             ->with($options, '%s<br><br>')
             ->andReturn($baseInsetText);
 

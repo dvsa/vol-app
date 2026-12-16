@@ -65,7 +65,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
-        $application->shouldReceive('getVehicleType')
+        $application->expects('getVehicleType')
             ->withNoArgs()
             ->andReturn(new RefData($vehicleType))
             ->shouldReceive('getTotAuthHgvVehicles')
@@ -78,7 +78,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn($totAuthTrailers);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application);
 
@@ -440,15 +440,15 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
         $application->updateTotAuthLgvVehicles(15);
         $application->setTotAuthTrailers(15);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application);
+            ->with($application)->once()->andReturnNull();
 
         $fees = [];
 
-        $this->repoMap['Fee']->shouldReceive('fetchInterimFeesByApplicationId')
+        $this->repoMap['Fee']->expects('fetchInterimFeesByApplicationId')
             ->with(111, true)
             ->andReturn($fees)
             ->shouldReceive('fetchFeeByTypeAndApplicationId')
@@ -471,19 +471,19 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('N', $oc1->getIsInterim());
-        $this->assertEquals('Y', $oc2->getIsInterim());
+        $this->assertSame('N', $oc1->getIsInterim());
+        $this->assertSame('Y', $oc2->getIsInterim());
         $this->assertNull($lv1->getInterimApplication());
         $this->assertSame($application, $lv2->getInterimApplication());
 
-        $this->assertEquals('Foo', $application->getInterimReason());
+        $this->assertSame('Foo', $application->getInterimReason());
         $this->assertSame('2015-01-01', $application->getInterimStart()->format('Y-m-d'));
         $this->assertSame('2015-01-01', $application->getInterimEnd()->format('Y-m-d'));
-        $this->assertEquals(10, $application->getInterimAuthHgvVehicles());
-        $this->assertEquals(11, $application->getInterimAuthLgvVehicles());
-        $this->assertEquals(12, $application->getInterimAuthTrailers());
+        $this->assertSame(10, $application->getInterimAuthHgvVehicles());
+        $this->assertSame(11, $application->getInterimAuthLgvVehicles());
+        $this->assertSame(12, $application->getInterimAuthTrailers());
     }
 
     public function testHandleCommandRequestedNo(): void
@@ -550,24 +550,24 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
         $application->setLicenceVehicles($lvs);
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application);
+            ->with($application)->once()->andReturnNull();
 
         /** @var Fee $fee */
         $fee = m::mock(Fee::class)
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(222)
-            ->shouldReceive('isFullyOutstanding')
+            ->shouldReceive('isFullyOutstanding')->withNoArgs()->once()
             ->andReturn(true)
             ->getMock();
 
         $fees = [$fee];
 
         $this->repoMap['Fee']
-            ->shouldReceive('fetchInterimFeesByApplicationId')
+            ->expects('fetchInterimFeesByApplicationId')
             ->with(111, true)
             ->andReturn($fees);
 
@@ -587,10 +587,10 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('N', $oc1->getIsInterim());
-        $this->assertEquals('N', $oc2->getIsInterim());
+        $this->assertSame('N', $oc1->getIsInterim());
+        $this->assertSame('N', $oc2->getIsInterim());
         $this->assertNull($lv1->getInterimApplication());
         $this->assertNull($lv2->getInterimApplication());
 
@@ -618,11 +618,11 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->setInterimStatus($this->refData[ApplicationEntity::INTERIM_STATUS_REFUSED]);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application);
+            ->with($application)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -633,7 +633,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $this->refData[ApplicationEntity::INTERIM_STATUS_REQUESTED],
@@ -724,13 +724,13 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
         $application->updateTotAuthHgvVehicles(15);
         $application->setTotAuthTrailers(15);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application);
+            ->with($application)->once()->andReturnNull();
 
-        $this->repoMap['GoodsDisc']->shouldReceive('save')
+        $this->repoMap['GoodsDisc']->shouldReceive('save')->twice()
             ->andReturnUsing(
                 function (GoodsDisc $gd1) use ($lv2) {
                     if ($gd1->getId() === 96) {
@@ -740,7 +740,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('save')->once();
+        $this->repoMap['LicenceVehicle']->shouldReceive('save')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -751,10 +751,10 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('N', $oc1->getIsInterim());
-        $this->assertEquals('Y', $oc2->getIsInterim());
+        $this->assertSame('N', $oc1->getIsInterim());
+        $this->assertSame('Y', $oc2->getIsInterim());
         $this->assertNull($lv1->getInterimApplication());
         $this->assertSame($application, $lv2->getInterimApplication());
 
@@ -819,24 +819,24 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
         $application->setInterimStatus($this->refData[ApplicationEntity::INTERIM_STATUS_GRANTED]);
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application);
+            ->with($application)->once()->andReturnNull();
 
         /** @var Fee $fee */
         $fee = m::mock(Fee::class)
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(222)
-            ->shouldReceive('isFullyOutstanding')
+            ->shouldReceive('isFullyOutstanding')->withNoArgs()->once()
             ->andReturn(true)
             ->getMock();
 
         $fees = [$fee];
 
         $this->repoMap['Fee']
-            ->shouldReceive('fetchInterimFeesByApplicationId')
+            ->expects('fetchInterimFeesByApplicationId')
             ->with(111, true)
             ->andReturn($fees);
 
@@ -856,10 +856,10 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('N', $oc1->getIsInterim());
-        $this->assertEquals('N', $oc2->getIsInterim());
+        $this->assertSame('N', $oc1->getIsInterim());
+        $this->assertSame('N', $oc2->getIsInterim());
         $this->assertNull($lv1->getInterimApplication());
         $this->assertNull($lv2->getInterimApplication());
 
@@ -925,24 +925,24 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
         $application->setInterimStatus($this->refData[ApplicationEntity::INTERIM_STATUS_GRANTED]);
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application);
+            ->with($application)->once()->andReturnNull();
 
         /** @var Fee $fee */
         $fee = m::mock(Fee::class)
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(222)
-            ->shouldReceive('isFullyOutstanding')
+            ->shouldReceive('isFullyOutstanding')->withNoArgs()->once()
             ->andReturn(true)
             ->getMock();
 
         $fees = [$fee];
 
         $this->repoMap['Fee']
-            ->shouldReceive('fetchInterimFeesByApplicationId')
+            ->expects('fetchInterimFeesByApplicationId')
             ->with(111, true)
             ->andReturn($fees);
 
@@ -962,10 +962,10 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('N', $oc1->getIsInterim());
-        $this->assertEquals('N', $oc2->getIsInterim());
+        $this->assertSame('N', $oc1->getIsInterim());
+        $this->assertSame('N', $oc2->getIsInterim());
         $this->assertNull($lv1->getInterimApplication());
         $this->assertNull($lv2->getInterimApplication());
 
@@ -1042,16 +1042,16 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
         $application->updateTotAuthHgvVehicles(15);
         $application->setTotAuthTrailers(15);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application);
+            ->with($application)->once()->andReturnNull();
 
-        $this->repoMap['GoodsDisc']->shouldReceive('save')
+        $this->repoMap['GoodsDisc']->expects('save')
             ->andReturnUsing(
                 function (GoodsDisc $gd1) use ($lv2) {
-                    $this->assertEquals('Y', $gd1->getIsInterim());
+                    $this->assertSame('Y', $gd1->getIsInterim());
                     $this->assertSame($lv2, $gd1->getLicenceVehicle());
                 }
             );
@@ -1065,10 +1065,10 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('N', $oc1->getIsInterim());
-        $this->assertEquals('Y', $oc2->getIsInterim());
+        $this->assertSame('N', $oc1->getIsInterim());
+        $this->assertSame('Y', $oc2->getIsInterim());
         $this->assertNull($lv1->getInterimApplication());
         $this->assertSame($application, $lv2->getInterimApplication());
 
@@ -1106,18 +1106,19 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
         $licenceVehicles = new ArrayCollection();
 
         $licenceVehicle1 = m::mock(\Dvsa\Olcs\Api\Entity\Licence\LicenceVehicle::class)
-            ->shouldReceive('getRemovalDate')
+            ->shouldReceive('getRemovalDate')->withNoArgs()
             ->andReturn(new DateTime())
             ->once()
             ->getMock();
 
         $licenceVehicle2 = m::mock(\Dvsa\Olcs\Api\Entity\Licence\LicenceVehicle::class)
-            ->shouldReceive('getRemovalDate')
+            ->shouldReceive('getRemovalDate')->withNoArgs()
             ->andReturnNull()
             ->once()
             ->shouldReceive('setSpecifiedDate')
             ->with(m::type(DateTime::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $licenceVehicles->add($licenceVehicle1);
@@ -1129,19 +1130,21 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($licenceVehicle2)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['GoodsDisc']
             ->shouldReceive('save')
             ->with(m::type(GoodsDisc::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application);
+            ->with($application)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -1152,7 +1155,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $this->refData[ApplicationEntity::INTERIM_STATUS_INFORCE],
@@ -1176,11 +1179,11 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
 
         $application->setInterimLicenceVehicles(new ArrayCollection());
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application);
+            ->with($application)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -1191,7 +1194,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $this->refData[ApplicationEntity::INTERIM_STATUS_INFORCE],
@@ -1286,18 +1289,19 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
         $licenceVehicles = new ArrayCollection();
 
         $licenceVehicle1 = m::mock(\Dvsa\Olcs\Api\Entity\Licence\LicenceVehicle::class)
-            ->shouldReceive('getRemovalDate')
+            ->shouldReceive('getRemovalDate')->withNoArgs()
             ->andReturn(new DateTime())
             ->once()
             ->getMock();
 
         $licenceVehicle2 = m::mock(\Dvsa\Olcs\Api\Entity\Licence\LicenceVehicle::class)
-            ->shouldReceive('getRemovalDate')
+            ->shouldReceive('getRemovalDate')->withNoArgs()
             ->andReturnNull()
             ->once()
             ->shouldReceive('setSpecifiedDate')
             ->with(m::type(DateTime::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $licenceVehicles->add($licenceVehicle1);
@@ -1309,19 +1313,21 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($licenceVehicle2)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['GoodsDisc']
             ->shouldReceive('save')
             ->with(m::type(GoodsDisc::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application);
+            ->with($application)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -1332,7 +1338,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $expected = [
             'reason' => $commandData['reason'],
@@ -1387,11 +1393,9 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
         $application->setInterimStart($currentData['startDate']);
         $application->setInterimEnd($currentData['endDate']);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
-            ->andReturn($application)
-            ->shouldReceive('save')
-            ->with($application);
+            ->andReturn($application);
 
         $result = $this->sut->handleCommand($command);
 
@@ -1400,7 +1404,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $expected = [
             'reason' => $currentData['reason'],
@@ -1416,7 +1420,7 @@ final class UpdateInterimTest extends AbstractCommandHandlerTestCase
             'status' => $application->getInterimStatus()
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $actual
         );

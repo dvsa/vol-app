@@ -23,6 +23,9 @@ use Laminas\View\Model\ViewModel;
 use Laminas\Navigation\Page\Mvc as NavigationPage;
 use CommonTest\Common\Controller\Plugin\ControllerStub;
 use Psr\Container\ContainerInterface;
+use Common\Service\Data\Search\SearchType;
+use Laminas\Navigation\Navigation;
+use Laminas\View\Helper\Placeholder\Container\AbstractContainer;
 
 final class ElasticSearchTest extends MockeryTestCase
 {
@@ -56,8 +59,8 @@ final class ElasticSearchTest extends MockeryTestCase
 
         $mockFlashMessengerHelperService = m::mock(FlashMessengerHelperService::class);
         $container = m::mock(ContainerInterface::class);
-        $container->shouldReceive('get')->with(FlashMessengerHelperService::class)->andReturn($mockFlashMessengerHelperService);
-        $container->shouldReceive('get')->andReturnSelf();
+        $container->expects('get')->with(FlashMessengerHelperService::class)->andReturn($mockFlashMessengerHelperService);
+        $container->shouldReceive('get')->times(5)->andReturnSelf();
 
         $pm = new PluginManager($container);
         $pm->setFactory(
@@ -80,36 +83,30 @@ final class ElasticSearchTest extends MockeryTestCase
 
         $result = $this->sut->pluginInvoke($options);
 
-        $this->assertEquals($result->getContainerName(), $options['container_name']);
-        $this->assertEquals($result->getPageRoute(), $options['page_route']);
+        $this->assertSame($result->getContainerName(), $options['container_name']);
+        $this->assertSame($result->getPageRoute(), $options['page_route']);
     }
 
     public function testInvokeDefaultOptions(): void
     {
         $result = $this->sut->pluginInvoke([]);
 
-        $this->assertEquals('global_search', $result->getContainerName());
-        $this->assertEquals('testindex', $result->getPageRoute());
+        $this->assertSame('global_search', $result->getContainerName());
+        $this->assertSame('testindex', $result->getPageRoute());
     }
 
     public function testProcessSearchData(): void
     {
-        self::expectNotToPerformAssertions();
-
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setAttribute')->with(
-            'action',
-            m::type('string')
-        );
-        $mockForm->shouldReceive('setData')->with(m::type('array'));
-        $mockForm->shouldReceive('getObject')->andReturn($this->getMockSearchObjectArray());
-        $mockForm->shouldReceive('isValid')->andReturn(true);
-        $mockForm->shouldReceive('getData')->andReturn(['index' => 'SEARCHINDEX']);
+        $mockForm->shouldReceive('setData')->with(m::type('array'))->twice()->andReturnNull();
+        $mockForm->expects('getObject')->withNoArgs()->andReturn($this->getMockSearchObjectArray());
+        $mockForm->expects('isValid')->withNoArgs()->andReturn(true);
+        $mockForm->expects('getData')->withNoArgs()->andReturn(['index' => 'SEARCHINDEX']);
 
         $mockContainer = m::mock(Container::class);
-        $mockContainer->shouldReceive('getValue')->andReturn($mockForm);
+        $mockContainer->shouldReceive('getValue')->withNoArgs()->times(3)->andReturn($mockForm);
 
-        $this->mockPlaceholder->shouldReceive('getContainer')->with('headerSearch')->andReturn($mockContainer);
+        $this->mockPlaceholder->shouldReceive('getContainer')->with('headerSearch')->times(3)->andReturn($mockContainer);
 
         $plugin = $this->sut->getPlugin();
 
@@ -119,16 +116,11 @@ final class ElasticSearchTest extends MockeryTestCase
     public function testGetSearchForm(): void
     {
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setAttribute')->with(
-            'action',
-            m::type('string')
-        );
-        $mockForm->shouldReceive('setData');
 
         $mockContainer = m::mock(Container::class);
-        $mockContainer->shouldReceive('getValue')->andReturn($mockForm);
+        $mockContainer->expects('getValue')->withNoArgs()->andReturn($mockForm);
 
-        $this->mockPlaceholder->shouldReceive('getContainer')->with('headerSearch')->andReturn($mockContainer);
+        $this->mockPlaceholder->expects('getContainer')->with('headerSearch')->andReturn($mockContainer);
 
         $plugin = $this->sut->getPlugin();
         $plugin->setSearchData(['index' => 'SEARCHINDEX', 'search' => 'foo']);
@@ -140,16 +132,16 @@ final class ElasticSearchTest extends MockeryTestCase
     public function testGetFiltersForm(): void
     {
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setAttribute')->with(
+        $mockForm->expects('setAttribute')->with(
             'action',
-            m::type('string')
-        );
-        $mockForm->shouldReceive('setData');
+            '/testindex/'
+        )->andReturnNull();
+        $mockForm->expects('setData')->with(['index' => 'SEARCHINDEX', 'search' => 'foo'])->andReturnNull();
 
         $mockContainer = m::mock(Container::class);
-        $mockContainer->shouldReceive('getValue')->andReturn($mockForm);
+        $mockContainer->expects('getValue')->withNoArgs()->andReturn($mockForm);
 
-        $this->mockPlaceholder->shouldReceive('getContainer')->with('searchFilter')->andReturn($mockContainer);
+        $this->mockPlaceholder->expects('getContainer')->with('searchFilter')->andReturn($mockContainer);
 
         $plugin = $this->sut->getPlugin();
         $plugin->setSearchData(['index' => 'SEARCHINDEX', 'search' => 'foo']);
@@ -161,41 +153,41 @@ final class ElasticSearchTest extends MockeryTestCase
     public function testSearchAction(): void
     {
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('getObject')->andReturn($this->getMockSearchObjectArray());
-        $mockForm->shouldReceive('setAttribute')->with(
+        $mockForm->shouldReceive('getObject')->withNoArgs()->twice()->andReturn($this->getMockSearchObjectArray());
+        $mockForm->expects('setAttribute')->with(
             'action',
-            m::type('string')
-        );
-        $mockForm->shouldReceive('setData');
-        $mockForm->shouldReceive('isValid')->andReturn(true);
-        $mockForm->shouldReceive('getData')->andReturn(['index' => 'SEARCHINDEX']);
+            '/testindex/'
+        )->andReturnNull();
+        $mockForm->shouldReceive('setData')->times(4)->andReturnNull();
+        $mockForm->expects('isValid')->withNoArgs()->andReturn(true);
+        $mockForm->expects('getData')->withNoArgs()->andReturn(['index' => 'SEARCHINDEX']);
 
-        $indexes = ['searchindex1', 'searchindex2'];
+        $indexes = new Navigation();
         $results = ['search-results'];
 
-        $mockSearchTypeService = m::mock('Olcs\Service\Data\Search\SearchType');
-        $mockSearchTypeService->shouldReceive('getNavigation')->with(
-            m::type('string'),
-            m::type('array')
+        $mockSearchTypeService = m::mock(SearchType::class);
+        $mockSearchTypeService->expects('getNavigation')->with(
+            'internal-search',
+            ['search' => 'foo']
         )->andReturn($indexes);
 
         $mockQuery = m::mock();
-        $mockRequest = m::mock();
-        $mockIndex = m::mock();
+        $mockRequest = m::mock(Search::class);
+        $mockIndex = m::mock(Search::class);
 
-        $mockQuery->shouldReceive('setRequest')->with(m::type('object'))->andReturn($mockRequest);
-        $mockRequest->shouldReceive('setIndex')->with('SEARCHINDEX')->andReturn($mockIndex);
-        $mockIndex->shouldReceive('setSearch')->with('SEARCH')->andReturnSelf();
+        $mockQuery->expects('setRequest')->with(m::type('object'))->andReturn($mockRequest);
+        $mockRequest->expects('setIndex')->with('SEARCHINDEX')->andReturn($mockIndex);
+        $mockIndex->expects('setSearch')->with('SEARCH')->andReturnSelf();
 
         $mockSearchService = m::mock(Search::class);
-        $mockSearchService->shouldReceive('setQuery')->with(m::type('object'))->andReturn($mockQuery);
-        $mockSearchService->shouldReceive('fetchResultsTable')->andReturn($results);
+        $mockSearchService->expects('setQuery')->with(m::type('object'))->andReturn($mockQuery);
+        $mockSearchService->expects('fetchResultsTable')->withNoArgs()->andReturn($results);
 
         $mockContainer = m::mock(Container::class);
-        $mockContainer->shouldReceive('getValue')->andReturn($mockForm);
+        $mockContainer->shouldReceive('getValue')->withNoArgs()->times(6)->andReturn($mockForm);
 
-        $this->mockPlaceholder->shouldReceive('getContainer')->with('searchFilter')->andReturn($mockContainer);
-        $this->mockPlaceholder->shouldReceive('getContainer')->with('headerSearch')->andReturn($mockContainer);
+        $this->mockPlaceholder->expects('getContainer')->with('searchFilter')->andReturn($mockContainer);
+        $this->mockPlaceholder->shouldReceive('getContainer')->with('headerSearch')->times(5)->andReturn($mockContainer);
 
         $plugin = $this->sut->getPlugin();
         $plugin->setSearchData(['index' => 'SEARCHINDEX', 'search' => 'foo']);
@@ -204,8 +196,8 @@ final class ElasticSearchTest extends MockeryTestCase
 
         $resultView = $plugin->searchAction();
 
-        $this->assertEquals($resultView->indexes, $indexes);
-        $this->assertEquals($resultView->results, $results);
+        $this->assertSame($resultView->indexes, $indexes);
+        $this->assertSame($resultView->results, $results);
     }
 
     public function testSetNavigationCurrentLocation(): void
@@ -214,8 +206,8 @@ final class ElasticSearchTest extends MockeryTestCase
         $plugin->navigationId = 'home';
 
         $mockNavigationService = m::mock(Search::class);
-        $mockNavigationService->shouldReceive('findOneBy')->with('id', 'home')->andReturnSelf();
-        $mockNavigationService->shouldReceive('setActive');
+        $mockNavigationService->shouldAllowMockingMethod('findOneBy')->expects('findOneBy')->with('id', 'home')->andReturnSelf();
+        $mockNavigationService->shouldAllowMockingMethod('setActive')->expects('setActive')->withNoArgs()->andReturnNull();
         $plugin->setNavigationService($mockNavigationService);
 
         $this->assertTrue($plugin->setNavigationCurrentLocation());
@@ -228,19 +220,19 @@ final class ElasticSearchTest extends MockeryTestCase
         $result = $plugin->extractSearchData();
 
         $this->assertArrayHasKey('index', $result);
-        $this->assertEquals('SEARCHINDEX', $result['index']);
+        $this->assertSame('SEARCHINDEX', $result['index']);
     }
 
     public function testConfigureNavigation(): void
     {
-        $mockSearchTypeService = m::mock('Olcs\Service\Data\Search\SearchType');
+        $mockSearchTypeService = m::mock(SearchType::class);
         $mockSearchService = m::mock(Search::class);
 
         $mi = m::mock(\Laminas\Navigation\Navigation::class);
-        $mi->shouldReceive('findOneBy')->with('id', 'search-da')->andReturnSelf();
-        $mi->shouldReceive('setActive')->with(true)->andReturnNull();
+        $mi->expects('findOneBy')->with('id', 'search-da')->andReturnSelf();
+        $mi->shouldAllowMockingMethod('setActive')->expects('setActive')->with(true)->andReturnNull();
 
-        $mockSearchTypeService->shouldReceive('getNavigation')->with(
+        $mockSearchTypeService->expects('getNavigation')->with(
             'internal-search',
             ['search' => 'foo']
         )->andReturn($mi);
@@ -250,7 +242,7 @@ final class ElasticSearchTest extends MockeryTestCase
         $mi->shouldReceive('findOneBy')->with('id', 'remove-id')->once()->andReturn($page);
         $mi->shouldReceive('removePage')->with($page, true)->once()->andReturnTrue();
 
-        $this->mockPlaceholder->shouldReceive('getContainer')->with('horizontalNavigationContainer')->andReturn(m::mock()->shouldReceive('set')->once()->with($mi)->getMock());
+        $this->mockPlaceholder->shouldReceive('getContainer')->with('horizontalNavigationContainer')->andReturn(m::mock(AbstractContainer::class)->shouldReceive('set')->once()->with($mi)->getMock());
 
         $plugin = $this->sut->getPlugin();
         $plugin->setSearchTypeService($mockSearchTypeService);
@@ -277,26 +269,26 @@ final class ElasticSearchTest extends MockeryTestCase
     public function testGenerateResults(): void
     {
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('getObject')->andReturn($this->getMockSearchObjectArray());
+        $mockForm->expects('getObject')->withNoArgs()->andReturn($this->getMockSearchObjectArray());
 
         $mockContainer = m::mock(Container::class);
-        $mockContainer->shouldReceive('getValue')->andReturn($mockForm);
+        $mockContainer->expects('getValue')->withNoArgs()->andReturn($mockForm);
 
-        $this->mockPlaceholder->shouldReceive('getContainer')->with('headerSearch')->andReturn($mockContainer);
+        $this->mockPlaceholder->expects('getContainer')->with('headerSearch')->andReturn($mockContainer);
 
-        $mockSearchTypeService = m::mock('Olcs\Service\Data\Search\SearchType');
+        $mockSearchTypeService = m::mock(SearchType::class);
         $mockSearchService = m::mock(Search::class);
 
         $mockQuery = m::mock();
-        $mockRequest = m::mock();
-        $mockIndex = m::mock();
+        $mockRequest = m::mock(Search::class);
+        $mockIndex = m::mock(Search::class);
 
-        $mockQuery->shouldReceive('setRequest')->with(m::type('object'))->andReturn($mockRequest);
-        $mockRequest->shouldReceive('setIndex')->with('SEARCHINDEX')->andReturn($mockIndex);
-        $mockIndex->shouldReceive('setSearch')->with('SEARCH')->andReturnSelf();
+        $mockQuery->expects('setRequest')->with(m::type('object'))->andReturn($mockRequest);
+        $mockRequest->expects('setIndex')->with('SEARCHINDEX')->andReturn($mockIndex);
+        $mockIndex->expects('setSearch')->with('SEARCH')->andReturnSelf();
 
-        $mockSearchService->shouldReceive('setQuery')->with(m::type('object'))->andReturn($mockQuery);
-        $mockSearchService->shouldReceive('fetchResultsTable')->andReturn('RESULTS');
+        $mockSearchService->expects('setQuery')->with(m::type('object'))->andReturn($mockQuery);
+        $mockSearchService->expects('fetchResultsTable')->withNoArgs()->andReturn('RESULTS');
 
         $plugin = $this->sut->getPlugin();
         $plugin->setSearchTypeService($mockSearchTypeService);
@@ -305,7 +297,7 @@ final class ElasticSearchTest extends MockeryTestCase
         $view = new ViewModel();
         $result = $plugin->generateResults($view);
 
-        $this->assertEquals('RESULTS', $result->results);
+        $this->assertSame('RESULTS', $result->results);
     }
 
     public function testGetSetContainerName(): void
@@ -313,7 +305,7 @@ final class ElasticSearchTest extends MockeryTestCase
         $plugin = $this->sut->pluginInvoke([]);
 
         $plugin->setContainerName('testContainerName');
-        $this->assertEquals('testContainerName', $plugin->getContainerName());
+        $this->assertSame('testContainerName', $plugin->getContainerName());
     }
 
     public function testGetSetSearchData(): void
@@ -321,7 +313,7 @@ final class ElasticSearchTest extends MockeryTestCase
         $plugin = $this->sut->pluginInvoke([]);
 
         $plugin->setSearchData('testsearchdata');
-        $this->assertEquals('testsearchdata', $plugin->getSearchData());
+        $this->assertSame('testsearchdata', $plugin->getSearchData());
     }
 
     public function testGetSetPageRoute(): void
@@ -329,6 +321,6 @@ final class ElasticSearchTest extends MockeryTestCase
         $plugin = $this->sut->pluginInvoke([]);
 
         $plugin->setPageRoute('testpageroute');
-        $this->assertEquals('testpageroute', $plugin->getPageRoute());
+        $this->assertSame('testpageroute', $plugin->getPageRoute());
     }
 }

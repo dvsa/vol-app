@@ -75,7 +75,7 @@ final class SubmitFormTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($surrenderEntity);
 
-        $surrenderEntity->shouldReceive('getId')
+        $surrenderEntity->expects('getId')->withNoArgs()
             ->andReturn(5);
 
         $this->expectedSideEffect(
@@ -109,25 +109,31 @@ final class SubmitFormTest extends AbstractCommandHandlerTestCase
         $loggedInUserId = 1000;
         $loggedInUser->setId($loggedInUserId);
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()
             ->once()
             ->andReturn($loggedInUser);
 
         $eventHistoryType = new EventHistoryType();
         $this->repoMap['EventHistoryType']
-            ->shouldReceive('fetchOneByEventCode')
+            ->shouldAllowMockingMethod('fetchOneByEventCode')->expects('fetchOneByEventCode')
             ->with(EventHistoryType::EVENT_CODE_SURRENDER_UNDER_CONSIDERATION)
             ->andReturn($eventHistoryType);
 
         $this->repoMap['EventHistory']
             ->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $licence = m::mock(Licence::class)
-            ->shouldReceive('setStatus')
+            ->shouldReceive('setStatus')->with(null)
             ->once()
-            ->shouldReceive('getId')
+            ->andReturnNull()
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(1)
             ->getMock();
 
@@ -140,7 +146,8 @@ final class SubmitFormTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Licence']
             ->shouldReceive('save')
             ->with($licence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

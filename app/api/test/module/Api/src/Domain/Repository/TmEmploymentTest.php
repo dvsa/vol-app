@@ -74,7 +74,7 @@ final class TmEmploymentTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = m::mock(QueryInterface::class);
-        $query->expects('getTransportManager')->withNoArgs()->andReturn(12);
+        $query->shouldAllowMockingMethod('getTransportManager')->expects('getTransportManager')->withNoArgs()->andReturn(12);
 
         $this->sut->applyListFilters($qb, $query);
 

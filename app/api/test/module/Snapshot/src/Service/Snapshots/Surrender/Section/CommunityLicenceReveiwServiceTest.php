@@ -15,8 +15,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
 
 final class CommunityLicenceReveiwServiceTest extends MockeryTestCase
 {
-    /** @var CommunityLicenceReviewService review service */
-    protected $sut;
+    private CommunityLicenceReviewService $sut;
 
     #[\Override]
     public function setUp(): void
@@ -24,7 +23,7 @@ final class CommunityLicenceReveiwServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -40,12 +39,21 @@ final class CommunityLicenceReveiwServiceTest extends MockeryTestCase
         mixed $expected
     ): void {
         $mockEntity = m::mock(Surrender::class);
-        $mockEntity->shouldReceive('getCommunityLicenceDocumentStatus->getDescription')->once()->andReturn($args['commLicDescription']);
-        $mockEntity->shouldReceive('getCommunityLicenceDocumentStatus->getId')->once()->andReturn($args['commLicStatus']);
+        $communityLicenceDocumentStatus = m::mock(RefData::class);
+        $mockEntity
+            ->shouldReceive('getCommunityLicenceDocumentStatus')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($communityLicenceDocumentStatus);
+        $communityLicenceDocumentStatus->shouldReceive('getDescription')
+            ->withNoArgs()->once()->andReturn($args['commLicDescription']);
+        $communityLicenceDocumentStatus->shouldReceive('getId')
+            ->withNoArgs()->once()->andReturn($args['commLicStatus']);
         if ($this->dataName() !== 'community_licence_destroyed') {
-            $mockEntity->shouldReceive('getCommunityLicenceDocumentInfo')->once()->andReturn($args['commLicInfo']);
+            $mockEntity->shouldReceive('getCommunityLicenceDocumentInfo')
+                ->withNoArgs()->once()->andReturn($args['commLicInfo']);
         }
-        $this->assertEquals($expected, $this->sut->getConfigFromData($mockEntity));
+        $this->assertSame($expected, $this->sut->getConfigFromData($mockEntity));
     }
 
     public static function dpTestGetConfigFromData(): \Iterator

@@ -11,11 +11,11 @@ use Dvsa\Olcs\Transfer\Query\IrhpPermitStock\AvailableCountries;
  */
 final class AvailableCountriesTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = AvailableCountries::create([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             [],
             $sut->getArrayCopy()
         );

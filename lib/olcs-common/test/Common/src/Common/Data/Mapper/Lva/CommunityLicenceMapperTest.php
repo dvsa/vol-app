@@ -31,7 +31,7 @@ final class CommunityLicenceMapperTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**
@@ -107,6 +107,6 @@ final class CommunityLicenceMapperTest extends \PHPUnit\Framework\TestCase
         ];
 
         $result = CommunityLicence::mapFromForm($data, 3);
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

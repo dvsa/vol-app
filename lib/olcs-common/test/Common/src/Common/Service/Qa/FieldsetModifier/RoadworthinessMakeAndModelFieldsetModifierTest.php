@@ -33,11 +33,11 @@ final class RoadworthinessMakeAndModelFieldsetModifierTest extends MockeryTestCa
     #[\PHPUnit\Framework\Attributes\DataProvider('dpShouldModify')]
     public function testShouldModify($fieldsetName, $expectedShouldModify): void
     {
-        $this->fieldset->shouldReceive('getName')
+        $this->fieldset->expects('getName')
             ->withNoArgs()
             ->andReturn($fieldsetName);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedShouldModify,
             $this->roadworthinessMakeAndModelFieldsetModifier->shouldModify($this->fieldset)
         );
@@ -60,13 +60,14 @@ final class RoadworthinessMakeAndModelFieldsetModifierTest extends MockeryTestCa
     {
         $text = m::mock(Text::class);
 
-        $this->fieldset->shouldReceive('get')
+        $this->fieldset->expects('get')
             ->with('qaElement')
             ->andReturn($text);
 
         $text->shouldReceive('setAttribute')
             ->with('class', 'govuk-input govuk-input--width-50')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->roadworthinessMakeAndModelFieldsetModifier->modify($this->fieldset);
     }

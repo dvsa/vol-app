@@ -21,22 +21,22 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
 {
-    private $postData = [
+    private array $postData = [
         'key1' => 'value1',
         'key2' => 'value2',
     ];
 
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $applicationStep;
+    private ApplicationStep&m\MockInterface $applicationStep;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $namedAnswerFetcher;
+    private NamedAnswerFetcher&m\MockInterface $namedAnswerFetcher;
 
-    private $noOfPermitsConditionalUpdater;
+    private NoOfPermitsConditionalUpdater&m\MockInterface $noOfPermitsConditionalUpdater;
 
-    private $noOfPermitsAnswerSaver;
+    private NoOfPermitsAnswerSaver $noOfPermitsAnswerSaver;
 
     #[\Override]
     public function setUp(): void
@@ -46,10 +46,10 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
         $this->applicationStep = m::mock(ApplicationStep::class);
 
         $this->qaContext = m::mock(QaContext::class);
-        $this->qaContext->shouldReceive('getQaEntity')
+        $this->qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($this->irhpPermitApplication);
-        $this->qaContext->shouldReceive('getApplicationStepEntity')
+        $this->qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($this->applicationStep);
 
@@ -67,11 +67,11 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
     {
         $standardPermitsRequired = 14;
 
-        $this->irhpPermitApplication->shouldReceive('getBilateralCabotageSelection')
+        $this->irhpPermitApplication->expects('getBilateralCabotageSelection')
             ->withNoArgs()
             ->andReturn(Answer::BILATERAL_STANDARD_ONLY);
 
-        $this->namedAnswerFetcher->shouldReceive('fetch')
+        $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $this->postData, IrhpPermitApplication::BILATERAL_STANDARD_REQUIRED)
             ->andReturn($standardPermitsRequired);
 
@@ -83,7 +83,8 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
 
         $this->noOfPermitsConditionalUpdater->shouldReceive('update')
             ->with($this->irhpPermitApplication, $expectedUpdatedAnswers)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->noOfPermitsAnswerSaver->save($this->qaContext, $this->postData);
     }
@@ -92,11 +93,11 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
     {
         $cabotagePermitsRequired = 14;
 
-        $this->irhpPermitApplication->shouldReceive('getBilateralCabotageSelection')
+        $this->irhpPermitApplication->expects('getBilateralCabotageSelection')
             ->withNoArgs()
             ->andReturn(Answer::BILATERAL_CABOTAGE_ONLY);
 
-        $this->namedAnswerFetcher->shouldReceive('fetch')
+        $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $this->postData, IrhpPermitApplication::BILATERAL_CABOTAGE_REQUIRED)
             ->andReturn($cabotagePermitsRequired);
 
@@ -108,7 +109,8 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
 
         $this->noOfPermitsConditionalUpdater->shouldReceive('update')
             ->with($this->irhpPermitApplication, $expectedUpdatedAnswers)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->noOfPermitsAnswerSaver->save($this->qaContext, $this->postData);
     }
@@ -118,14 +120,14 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
         $standardPermitsRequired = 17;
         $cabotagePermitsRequired = 12;
 
-        $this->irhpPermitApplication->shouldReceive('getBilateralCabotageSelection')
+        $this->irhpPermitApplication->expects('getBilateralCabotageSelection')
             ->withNoArgs()
             ->andReturn(Answer::BILATERAL_STANDARD_AND_CABOTAGE);
 
-        $this->namedAnswerFetcher->shouldReceive('fetch')
+        $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $this->postData, IrhpPermitApplication::BILATERAL_STANDARD_REQUIRED)
             ->andReturn($standardPermitsRequired);
-        $this->namedAnswerFetcher->shouldReceive('fetch')
+        $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $this->postData, IrhpPermitApplication::BILATERAL_CABOTAGE_REQUIRED)
             ->andReturn($cabotagePermitsRequired);
 
@@ -137,7 +139,8 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
 
         $this->noOfPermitsConditionalUpdater->shouldReceive('update')
             ->with($this->irhpPermitApplication, $expectedUpdatedAnswers)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->noOfPermitsAnswerSaver->save($this->qaContext, $this->postData);
     }

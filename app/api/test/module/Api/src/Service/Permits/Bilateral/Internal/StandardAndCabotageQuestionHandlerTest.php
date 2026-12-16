@@ -35,19 +35,20 @@ final class StandardAndCabotageQuestionHandlerTest extends MockeryTestCase
         $qaContext = m::mock(QaContext::class);
 
         $permitUsageSelectionGenerator = m::mock(PermitUsageSelectionGenerator::class);
-        $permitUsageSelectionGenerator->shouldReceive('generate')
+        $permitUsageSelectionGenerator->expects('generate')
             ->with($requiredPermits)
             ->andReturn($permitUsageSelection);
 
         $bilateralRequiredGenerator = m::mock(BilateralRequiredGenerator::class);
-        $bilateralRequiredGenerator->shouldReceive('generate')
+        $bilateralRequiredGenerator->expects('generate')
             ->with($requiredPermits, $permitUsageSelection)
             ->andReturn($bilateralRequired);
 
         $standardAndCabotageUpdater = m::mock(StandardAndCabotageUpdater::class);
         $standardAndCabotageUpdater->shouldReceive('update')
             ->with($qaContext, $expectedAnswer)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $standardAndCabotageQuestionHandler = new StandardAndCabotageQuestionHandler(
             $permitUsageSelectionGenerator,

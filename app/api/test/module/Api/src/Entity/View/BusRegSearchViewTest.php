@@ -11,10 +11,8 @@ use Mockery as m;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Entity\View\BusRegSearchView::class)]
 final class BusRegSearchViewTest extends MockeryTestCase
 {
-    /** @var  BusRegSearchView */
-    private $sut;
-    /** @var array */
-    protected $testData;
+    private BusRegSearchView $sut;
+    private array $testData;
 
     #[\Override]
     public function setUp(): void
@@ -49,7 +47,7 @@ final class BusRegSearchViewTest extends MockeryTestCase
 
             $this->sut->{'set' . $methodName}($value);
 
-            $this->assertEquals($value, $this->sut->{'get' . $methodName}());
+            $this->assertSame($value, $this->sut->{'get' . $methodName}());
         }
     }
 }

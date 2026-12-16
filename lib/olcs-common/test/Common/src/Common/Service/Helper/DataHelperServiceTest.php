@@ -48,7 +48,7 @@ final class DataHelperServiceTest extends \PHPUnit\Framework\TestCase
 
         $expected = [$input, $input, $input];
 
-        $this->assertEquals($expected, $this->sut->arrayRepeat($input, 3));
+        $this->assertSame($expected, $this->sut->arrayRepeat($input, 3));
     }
 
     #[\PHPUnit\Framework\Attributes\Group('helper_service')]
@@ -61,7 +61,7 @@ final class DataHelperServiceTest extends \PHPUnit\Framework\TestCase
 
         $output = $this->sut->processDataMap($input);
 
-        $this->assertEquals($input, $output);
+        $this->assertSame($input, $output);
     }
 
     #[\PHPUnit\Framework\Attributes\Group('helper_service')]
@@ -156,7 +156,7 @@ final class DataHelperServiceTest extends \PHPUnit\Framework\TestCase
 
         $output = $this->sut->processDataMap($input, $map);
 
-        $this->assertEquals($expected, $output);
+        $this->assertSame($expected, $output);
     }
 
     public function testReplaceIds(): void
@@ -179,7 +179,7 @@ final class DataHelperServiceTest extends \PHPUnit\Framework\TestCase
             'cake' => 124
         ];
 
-        $this->assertEquals($expectedData, $this->sut->replaceIds($data));
+        $this->assertSame($expectedData, $this->sut->replaceIds($data));
     }
 
     public function testFetchNestedData(): void
@@ -192,7 +192,7 @@ final class DataHelperServiceTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             'hi!',
             $this->sut->fetchNestedData($data, 'foo->bar->baz')
         );

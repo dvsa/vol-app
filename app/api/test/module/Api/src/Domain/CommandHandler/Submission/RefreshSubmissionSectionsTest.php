@@ -17,7 +17,6 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Service\Submission\SubmissionGenerator;
 use Dvsa\Olcs\Api\Domain\CommandHandlerManager;
 use Dvsa\Olcs\Api\Domain\QueryHandlerManager;
-use Dvsa\Olcs\Api\Domain\Repository\TransactionManagerInterface;
 use Dvsa\Olcs\Api\Domain\RepositoryServiceManager;
 use Doctrine\ORM\Query;
 use Dvsa\Olcs\Api\Rbac\IdentityProviderInterface;
@@ -60,20 +59,19 @@ final class RefreshSubmissionSectionsTest extends AbstractCommandHandlerTestCase
 
         foreach ($this->repoMap as $alias => $service) {
             $this->repoManager
-                ->shouldReceive('get')
+                ->expects('get')
                 ->with($alias)
                 ->andReturn($service);
         }
 
         $sm = m::mock(ContainerInterface::class);
-        $sm->shouldReceive('get')->with('RepositoryServiceManager')->andReturn($this->repoManager);
-        $sm->shouldReceive('get')->with('TransactionManager')->andReturn(m::mock(TransactionManagerInterface::class));
+        $sm->expects('get')->with('RepositoryServiceManager')->andReturn($this->repoManager);
         $sm->expects('get')->with('CommandHandlerManager')->andReturn($this->commandHandler);
-        $sm->shouldReceive('get')->with('QueryHandlerManager')->andReturn($this->queryHandler);
-        $sm->shouldReceive('get')->with('config')->andReturn($this->submissionConfig);
+        $sm->expects('get')->with('QueryHandlerManager')->andReturn($this->queryHandler);
+        $sm->expects('get')->with('config')->andReturn($this->submissionConfig);
 
         foreach ($this->mockedSmServices as $serviceName => $service) {
-            $sm->shouldReceive('get')->with($serviceName)->andReturn($service);
+            $sm->expects('get')->with($serviceName)->andReturn($service);
         }
 
         $this->sut->__invoke($sm, RefreshSubmissionSections::class);
@@ -129,11 +127,11 @@ final class RefreshSubmissionSectionsTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->repoMap['Submission']->shouldReceive('fetchUsingId')
+        $this->repoMap['Submission']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 3)
             ->andReturn($submissionMock)
             ->shouldReceive('save')
-            ->with($submissionMock);
+            ->with($submissionMock)->once()->andReturnNull();
 
         $this->mockedSmServices[SubmissionGenerator::class]->shouldReceive('generateSubmissionSectionData')->once()
             ->andReturn($refreshData);
@@ -149,11 +147,11 @@ final class RefreshSubmissionSectionsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         // assert data has been refreshed
         $newDataSnapshot = json_decode($submissionMock->getDataSnapshot(), true);
-        $this->assertEquals($refreshData, $newDataSnapshot['operating-centres']);
+        $this->assertSame($refreshData, $newDataSnapshot['operating-centres']);
     }
 
     public function testHandleCommandSubSection(): void
@@ -185,11 +183,11 @@ final class RefreshSubmissionSectionsTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->repoMap['Submission']->shouldReceive('fetchUsingId')
+        $this->repoMap['Submission']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 3)
             ->andReturn($submissionMock)
             ->shouldReceive('save')
-            ->with($submissionMock);
+            ->with($submissionMock)->once()->andReturnNull();
 
         $this->mockedSmServices[SubmissionGenerator::class]->shouldReceive('generateSubmissionSectionData')->once()
             ->andReturn($refreshData);
@@ -205,13 +203,13 @@ final class RefreshSubmissionSectionsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         // assert data has been refreshed
         $newDataSnapshot = json_decode($submissionMock->getDataSnapshot(), true);
 
         // check that conditions have been updated
-        $this->assertEquals(
+        $this->assertSame(
             $newDataSnapshot['conditions-and-undertakings']['data']['tables']['conditions'],
             $refreshData['data']['tables']['conditions']
         );

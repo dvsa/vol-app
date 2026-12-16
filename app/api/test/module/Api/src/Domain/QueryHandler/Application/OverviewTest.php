@@ -16,6 +16,8 @@ use Dvsa\Olcs\Transfer\Query\Licence\Overview as LicenceOverviewQry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion as UpdateApplicationCompletionCmd;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Dvsa\Olcs\Api\Domain\QueryHandlerManager;
 
 /**
  * Overview Test
@@ -51,29 +53,30 @@ final class OverviewTest extends QueryHandlerTestCase
         $mockApplication = m::mock(ApplicationEntity::class)->makePartial();
         $mockApplication
             ->setId($applicationId)
-            ->shouldReceive('serialize')
+            ->expects('serialize')
             ->andReturn(['id' => $applicationId]);
-        $mockApplication
-            ->shouldReceive('getLicence->getId')
+        $licence = m::mock(Licence::class);
+        $mockApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()
             ->andReturn($licenceId);
         $mockApplication->shouldReceive('getOutOfOppositionDate')->with()->once()->andReturn('OOOD');
         $mockApplication->shouldReceive('getOutOfRepresentationDate')->with()->once()
             ->andReturn(new \DateTime('2015-07-27'));
-        $mockApplication->shouldReceive('getOperatingCentresNetDelta')->once()->andReturn(9);
+        $mockApplication->shouldReceive('getOperatingCentresNetDelta')->withNoArgs()->once()->andReturn(9);
         $mockApplication
-            ->shouldReceive('getActiveVehicles')
+            ->shouldReceive('getActiveVehicles')->withNoArgs()
             ->once()
             ->andReturn(
                 [
                     m::mock()
-                        ->shouldReceive('serialize')
+                        ->expects('serialize')->with([])
                         ->andReturn(['vehicle1'])
                         ->getMock()
                 ]
             );
 
         $mockApplication
-            ->shouldReceive('isVariation')
+            ->shouldReceive('isVariation')->withNoArgs()
             ->andReturn(true)
             ->once();
         $mockApplication
@@ -88,10 +91,12 @@ final class OverviewTest extends QueryHandlerTestCase
             ->andReturn($mockApplication);
 
         $licenceResult = m::mock(Result::class)
-            ->shouldReceive('serialize')
+            ->expects('serialize')->withNoArgs()
             ->andReturn(['id' => $licenceId])
             ->getMock();
-        $this->sut->shouldReceive('getQueryHandler->handleQuery')
+        $queryHandler = m::mock(QueryHandlerManager::class);
+        $this->sut->expects('getQueryHandler')->withNoArgs()->andReturn($queryHandler);
+        $queryHandler->expects('handleQuery')
             ->with(m::type(LicenceOverviewQry::class), false)
             ->andReturn($licenceResult);
 
@@ -111,9 +116,10 @@ final class OverviewTest extends QueryHandlerTestCase
             ->shouldReceive('handleCommand')
             ->with(UpdateApplicationCompletionCmd::class)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->sut->shouldReceive('getCommandHandler')
+        $this->sut->shouldReceive('getCommandHandler')->withNoArgs()
             ->andReturn($this->commandHandler)
             ->once()
             ->getMock();
@@ -122,7 +128,7 @@ final class OverviewTest extends QueryHandlerTestCase
 
         $this->assertInstanceOf(Result::class, $result);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => 111,
                 'licence' => [

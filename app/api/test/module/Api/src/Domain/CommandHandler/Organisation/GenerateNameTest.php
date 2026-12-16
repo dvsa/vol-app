@@ -14,6 +14,8 @@ use Dvsa\Olcs\Api\Entity;
 use Dvsa\Olcs\Transfer\Command as TransferCmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\CommandHandler\Organisation\GenerateName::class)]
 final class GenerateNameTest extends AbstractCommandHandlerTestCase
@@ -27,10 +29,8 @@ final class GenerateNameTest extends AbstractCommandHandlerTestCase
     /** @var  Repository\Organisation | m\MockInterface */
     private $mockOrgRepo;
 
-    /** @var  Entity\Organisation\Organisation | m\MockInterface */
-    private $mockOrg;
-    /** @var  Entity\Application\Application | m\MockInterface */
-    private $mockApp;
+    private Organisation&m\MockInterface $mockOrg;
+    private Application&m\MockInterface $mockApp;
 
     public function setUp(): void
     {
@@ -79,7 +79,7 @@ final class GenerateNameTest extends AbstractCommandHandlerTestCase
 
         $actual = $this->sut->handleCommand($cmd);
 
-        $this->assertEquals(['Unable to generate name'], $actual->getMessages());
+        $this->assertSame(['Unable to generate name'], $actual->getMessages());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestGenerateName')]
@@ -92,10 +92,10 @@ final class GenerateNameTest extends AbstractCommandHandlerTestCase
             ->setOrganisationPersons(new ArrayCollection($orgPersons));
 
         $this->mockOrgRepo
-            ->shouldReceive('save')
+            ->expects('save')
             ->andReturnUsing(
                 function (Entity\Organisation\Organisation $org) use ($expect) {
-                    $this->assertEquals($expect, $org->getName());
+                    $this->assertSame($expect, $org->getName());
                 }
             );
 
@@ -166,17 +166,17 @@ final class GenerateNameTest extends AbstractCommandHandlerTestCase
             ->setOrganisationPersons($orgPersons);
 
         $this->mockOrgRepo
-            ->shouldReceive('save')
+            ->expects('save')
             ->andReturnUsing(
                 function (Entity\Organisation\Organisation $org) {
-                    $this->assertEquals('unit_First unit_Last', $org->getName());
+                    $this->assertSame('unit_First unit_Last', $org->getName());
                 }
             );
 
         $this->expectedSideEffect(ClearForOrganisation::class, ['id' => self::ORG_ID], new Result());
         $actual = $this->sut->handleCommand($cmd);
 
-        $this->assertEquals(['Name succesfully generated'], $actual->getMessages());
+        $this->assertSame(['Name succesfully generated'], $actual->getMessages());
     }
 
     public static function dpTestHandleOk(): \Iterator

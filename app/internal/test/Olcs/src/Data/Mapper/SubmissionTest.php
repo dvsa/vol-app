@@ -18,7 +18,7 @@ final class SubmissionTest extends MockeryTestCase
     public function testReadOnlyFields(mixed $expected, mixed $inData): void
     {
         $actual = Sut::mapFromResult($inData);
-        $this->assertEquals($expected, $actual['readOnlyFields']);
+        $this->assertSame($expected, $actual['readOnlyFields']);
     }
 
     public function testDefaultDateSet(): void
@@ -29,7 +29,7 @@ final class SubmissionTest extends MockeryTestCase
             ['assignedDate' => null, 'informationCompleteDate' => null]
         ];
         $actual = Sut::mapFromResult($inData);
-        $this->assertEquals(new \DateTime('now')->format('Y-m-d'), $actual['fields']['assignedDate']);
+        $this->assertSame(new \DateTime('now')->format('Y-m-d'), $actual['fields']['assignedDate']);
     }
 
     public static function assignedDateDataProvider(): \Iterator

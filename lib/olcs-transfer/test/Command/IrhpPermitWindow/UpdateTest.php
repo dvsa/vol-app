@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpPermitWindow\Update;
  */
 final class UpdateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'startDate' => '2020-01-01',
@@ -22,8 +22,8 @@ final class UpdateTest extends \PHPUnit\Framework\TestCase
 
         $command = Update::create($data);
 
-        $this->assertEquals('2020-01-01', $command->getStartDate());
-        $this->assertEquals('2020-02-02', $command->getEndDate());
+        $this->assertSame('2020-01-01', $command->getStartDate());
+        $this->assertSame('2020-02-02', $command->getEndDate());
         $this->assertEquals('2', $command->getIrhpPermitStock());
         $this->assertEquals('14', $command->getDaysForPayment());
     }

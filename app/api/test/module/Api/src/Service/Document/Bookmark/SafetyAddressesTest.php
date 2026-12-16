@@ -28,7 +28,7 @@ final class SafetyAddressesTest extends MockeryTestCase
         $bookmark = new SafetyAddresses();
         $bookmark->setData([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $bookmark->render()
         );
@@ -152,7 +152,7 @@ final class SafetyAddressesTest extends MockeryTestCase
         $bookmark->setParser($mockParser);
 
         $rendered = 'row1|row2|row3|row4|';
-        $this->assertEquals(
+        $this->assertSame(
             $rendered,
             $bookmark->render()
         );

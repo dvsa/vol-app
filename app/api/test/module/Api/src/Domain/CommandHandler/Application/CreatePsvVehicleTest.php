@@ -63,7 +63,7 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Entity\Licence\Licence $licence */
         $licence = m::mock(Entity\Licence\Licence::class)->makePartial();
-        $licence->shouldReceive('getActiveVehicles')
+        $licence->expects('getActiveVehicles')
             ->with(false)
             ->andReturn($activeVehicles);
 
@@ -71,7 +71,7 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
         $application = m::mock(Entity\Application\Application::class)->makePartial();
         $application->setLicence($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(111)
             ->andReturn($application);
 
@@ -104,7 +104,7 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Entity\Licence\Licence $licence */
         $licence = m::mock(Entity\Licence\Licence::class)->makePartial();
-        $licence->shouldReceive('getActiveVehicles')
+        $licence->expects('getActiveVehicles')
             ->with(false)
             ->andReturn($activeVehicles);
 
@@ -113,7 +113,7 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setId(111);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(111)
             ->andReturn($application);
 
@@ -131,8 +131,8 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
                 function (Entity\Vehicle\Vehicle $vehicle) use (&$savedVehicle) {
                     $savedVehicle = $vehicle;
                     $vehicle->setId(123);
-                    $this->assertEquals('AA11AAA', $vehicle->getVrm());
-                    $this->assertEquals('Foo', $vehicle->getMakeModel());
+                    $this->assertSame('AA11AAA', $vehicle->getVrm());
+                    $this->assertSame('Foo', $vehicle->getMakeModel());
                 }
             );
 
@@ -149,7 +149,7 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Entity\User\Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
@@ -175,7 +175,7 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandNoOtherVehicles(): void
@@ -193,7 +193,7 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Entity\Licence\Licence $licence */
         $licence = m::mock(Entity\Licence\Licence::class)->makePartial();
-        $licence->shouldReceive('getActiveVehicles')
+        $licence->expects('getActiveVehicles')
             ->with(false)
             ->andReturn($activeVehicles);
 
@@ -202,7 +202,7 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setId(111);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(111)
             ->andReturn($application);
 
@@ -220,8 +220,8 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
                 function (Entity\Vehicle\Vehicle $vehicle) use (&$savedVehicle) {
                     $savedVehicle = $vehicle;
                     $vehicle->setId(123);
-                    $this->assertEquals('AA11AAA', $vehicle->getVrm());
-                    $this->assertEquals('Foo', $vehicle->getMakeModel());
+                    $this->assertSame('AA11AAA', $vehicle->getVrm());
+                    $this->assertSame('Foo', $vehicle->getMakeModel());
                 }
             );
 
@@ -238,7 +238,7 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Entity\User\Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
@@ -264,7 +264,7 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandVehicleExistsOnOtherLicence(): void
@@ -282,7 +282,7 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Entity\Licence\Licence $licence */
         $licence = m::mock(Entity\Licence\Licence::class)->makePartial();
-        $licence->shouldReceive('getActiveVehicles')
+        $licence->expects('getActiveVehicles')
             ->with(false)
             ->andReturn($activeVehicles);
 
@@ -291,15 +291,15 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setId(111);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(111)
             ->andReturn($application);
 
         $mockVehicle = m::mock(Entity\Vehicle\Vehicle::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(123)
             ->once()
-            ->shouldReceive('setMakeModel')->with('Foo')->once()
+            ->shouldReceive('setMakeModel')->with('Foo')->once()->andReturnNull()
             ->getMock();
 
         $this->repoMap['Vehicle']
@@ -310,7 +310,8 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Vehicle']
             ->shouldReceive('save')
             ->with($mockVehicle)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['LicenceVehicle']->shouldReceive('save')
             ->once()
@@ -325,7 +326,7 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Entity\User\Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
@@ -351,6 +352,6 @@ final class CreatePsvVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

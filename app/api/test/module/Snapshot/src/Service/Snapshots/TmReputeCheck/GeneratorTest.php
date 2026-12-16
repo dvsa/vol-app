@@ -41,8 +41,8 @@ final class GeneratorTest extends MockeryTestCase
             ->with(m::type(ViewModel::class))
             ->andReturnUsing(
                 function (ViewModel $viewModel) use ($expectedConfig, $expectedOutput) {
-                    $this->assertEquals($expectedConfig, $viewModel->getVariables());
-                    $this->assertEquals('layout/check-repute-response', $viewModel->getTemplate());
+                    $this->assertSame($expectedConfig, $viewModel->getVariables());
+                    $this->assertSame('layout/check-repute-response', $viewModel->getTemplate());
                     $this->assertTrue($viewModel->terminate());
 
                     return $expectedOutput;
@@ -50,7 +50,7 @@ final class GeneratorTest extends MockeryTestCase
             );
 
         ;
-        $this->assertEquals($expectedOutput, $this->sut->generate($input));
+        $this->assertSame($expectedOutput, $this->sut->generate($input));
     }
 
     public static function dpGenerate(): \Iterator
