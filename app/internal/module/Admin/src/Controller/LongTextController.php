@@ -10,6 +10,7 @@ final class LongTextController extends EditableTranslationsController
 {
     protected $navigationId = 'admin-dashboard/content-management/long-text';
     protected $tableName = 'admin-long-text';
+    protected $translationsTableName = 'long-text-texts';
     protected $resultsTableTitle = 'Long Text';
     protected $translationRoute = 'admin-dashboard/admin-long-text';
     protected $detailsContentTitle = 'Long Text';
