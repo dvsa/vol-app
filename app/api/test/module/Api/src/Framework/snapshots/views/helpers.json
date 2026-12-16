@@ -7,7 +7,6 @@
   "headMeta": "Laminas\\View\\Helper\\HeadMeta",
   "headScript": "Laminas\\View\\Helper\\HeadScript",
   "headTitle": "Laminas\\View\\Helper\\HeadTitle",
-  "htmlPurifier": "Soflomo\\Purifier\\PurifierViewHelper",
   "partial": "Laminas\\View\\Helper\\Partial",
   "translate": "Laminas\\I18n\\View\\Helper\\Translate"
 }

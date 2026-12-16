@@ -38,114 +38,68 @@ final class TransportManagerDeclarationReviewServiceTest extends MockeryTestCase
         $this->sut = new TransportManagerDeclarationReviewService($abstractReviewServiceServices);
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
-    public function testGetConfig(
-        mixed $isTypeInternal,
-        mixed $niFlag,
-        mixed $goodsOrPsvId,
-        mixed $expectedMarkupTranslationKey,
-        mixed $expectedResidencyClauseKey,
-        mixed $expectedRoleClauseKey
+    #[\PHPUnit\Framework\Attributes\DataProvider('dpNi')]
+    public function testNiUsesThePartialForTheTypeWithItsClauses(
+        bool $isTypeInternal,
+        string $goodsOrPsvId,
+        string $expectedMarkupTranslationKey
     ): void {
-        $translatedResidencyClauseKey = 'translated residency clause key';
-        $translatedRoleClauseKey = 'translated role clause key';
-
         $this->mockTranslator->shouldReceive('translate')
-            ->with($expectedResidencyClauseKey)
-            ->andReturn($translatedResidencyClauseKey);
+            ->with('tma-declaration.residency-clause.' . $goodsOrPsvId)
+            ->andReturn('residency');
         $this->mockTranslator->shouldReceive('translate')
-            ->with($expectedRoleClauseKey)
-            ->andReturn($translatedRoleClauseKey);
+            ->with('tma-declaration.role-clause.' . $goodsOrPsvId)
+            ->andReturn('role');
         $this->mockTranslator->shouldReceive('translate')
             ->with($expectedMarkupTranslationKey)
             ->andReturn('translated and replaced [%s] [%s]');
 
-        $application = m::mock(Application::class);
-        $application->shouldReceive('getNiFlag')
-            ->withNoArgs()
-            ->andReturn($niFlag);
-        $application->shouldReceive('getGoodsOrPsv->getId')
-            ->withNoArgs()
-            ->andReturn($goodsOrPsvId);
-
-        $tma = m::mock(TransportManagerApplication::class);
-        $tma->shouldReceive('getApplication')
-            ->withNoArgs()
-            ->andReturn($application);
-        $tma->shouldReceive('isTypeInternal')
-            ->withNoArgs()
-            ->andReturn($isTypeInternal);
-
-        $expectedMarkup = 'translated and replaced [translated residency clause key] [translated role clause key]';
-
-        $this->assertEquals(['markup' => $expectedMarkup], $this->sut->getConfig($tma));
+        $this->assertEquals(
+            ['markup' => 'translated and replaced [residency] [role]'],
+            $this->sut->getConfig($this->tma($isTypeInternal, 'Y', $goodsOrPsvId))
+        );
     }
 
-    public static function provider(): \Iterator
+    public static function dpNi(): \Iterator
     {
-        yield [
-            true,
-            'Y',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            'markup-tma-declaration-internal-ni',
-            'tma-declaration.residency-clause.lcat_gv',
-            'tma-declaration.role-clause.lcat_gv'
-        ];
-        yield [
-            true,
-            'N',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            'markup-tma-declaration-internal-gb',
-            'tma-declaration.residency-clause.lcat_gv',
-            'tma-declaration.role-clause.lcat_gv'
-        ];
-        yield [
-            false,
-            'Y',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            'markup-tma-declaration-external-ni',
-            'tma-declaration.residency-clause.lcat_gv',
-            'tma-declaration.role-clause.lcat_gv'
-        ];
-        yield [
-            false,
-            'N',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            'markup-tma-declaration-external-gb',
-            'tma-declaration.residency-clause.lcat_gv',
-            'tma-declaration.role-clause.lcat_gv'
-        ];
-        yield [
-            true,
-            'Y',
-            Licence::LICENCE_CATEGORY_PSV,
-            'markup-tma-declaration-internal-ni',
-            'tma-declaration.residency-clause.lcat_psv',
-            'tma-declaration.role-clause.lcat_psv'
-        ];
-        yield [
-            true,
-            'N',
-            Licence::LICENCE_CATEGORY_PSV,
-            'markup-tma-declaration-internal-gb',
-            'tma-declaration.residency-clause.lcat_psv',
-            'tma-declaration.role-clause.lcat_psv'
-        ];
-        yield [
-            false,
-            'Y',
-            Licence::LICENCE_CATEGORY_PSV,
-            'markup-tma-declaration-external-ni',
-            'tma-declaration.residency-clause.lcat_psv',
-            'tma-declaration.role-clause.lcat_psv'
-        ];
-        yield [
-            false,
-            'N',
-            Licence::LICENCE_CATEGORY_PSV,
-            'markup-tma-declaration-external-gb',
-            'tma-declaration.residency-clause.lcat_psv',
-            'tma-declaration.role-clause.lcat_psv'
-        ];
+        yield 'internal goods' => [true, Licence::LICENCE_CATEGORY_GOODS_VEHICLE, 'markup-tma-declaration-internal-ni'];
+        yield 'external goods' => [false, Licence::LICENCE_CATEGORY_GOODS_VEHICLE, 'markup-tma-declaration-external-ni'];
+        yield 'internal psv' => [true, Licence::LICENCE_CATEGORY_PSV, 'markup-tma-declaration-internal-ni'];
+        yield 'external psv' => [false, Licence::LICENCE_CATEGORY_PSV, 'markup-tma-declaration-external-ni'];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('dpGb')]
+    public function testGbUsesTheLongTextRecordAsItIs(bool $isTypeInternal, string $goodsOrPsvId): void
+    {
+        $this->mockTranslator->shouldReceive('translate')
+            ->once()
+            ->with('markup-tma-tm_declaration')
+            ->andReturn('<p class="govuk-body">Keep records for 100% of journeys</p>');
+
+        $this->assertEquals(
+            ['markup' => '<p class="govuk-body">Keep records for 100% of journeys</p>'],
+            $this->sut->getConfig($this->tma($isTypeInternal, 'N', $goodsOrPsvId))
+        );
+    }
+
+    public static function dpGb(): \Iterator
+    {
+        yield 'internal goods' => [true, Licence::LICENCE_CATEGORY_GOODS_VEHICLE];
+        yield 'external goods' => [false, Licence::LICENCE_CATEGORY_GOODS_VEHICLE];
+        yield 'internal psv' => [true, Licence::LICENCE_CATEGORY_PSV];
+        yield 'external psv' => [false, Licence::LICENCE_CATEGORY_PSV];
+    }
+
+    private function tma(bool $isTypeInternal, string $niFlag, string $goodsOrPsvId): TransportManagerApplication
+    {
+        $application = m::mock(Application::class);
+        $application->shouldReceive('getNiFlag')->withNoArgs()->andReturn($niFlag);
+        $application->shouldReceive('getGoodsOrPsv->getId')->withNoArgs()->andReturn($goodsOrPsvId);
+
+        $tma = m::mock(TransportManagerApplication::class);
+        $tma->shouldReceive('getApplication')->withNoArgs()->andReturn($application);
+        $tma->shouldReceive('isTypeInternal')->withNoArgs()->andReturn($isTypeInternal);
+
+        return $tma;
     }
 }

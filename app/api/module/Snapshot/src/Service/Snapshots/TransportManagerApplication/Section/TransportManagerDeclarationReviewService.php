@@ -11,6 +11,8 @@ use Dvsa\Olcs\Api\Entity\Tm\TransportManagerApplication;
  */
 class TransportManagerDeclarationReviewService extends AbstractReviewService
 {
+    public const string GB_DECLARATION = 'markup-tma-tm_declaration';
+
     /**
      * Format the readonly config from the given data
      *
@@ -21,28 +23,17 @@ class TransportManagerDeclarationReviewService extends AbstractReviewService
     #[\Override]
     public function getConfig(TransportManagerApplication $tma)
     {
-        $markup = 'markup-tma-declaration';
-
-        // append flag for external/internal TM
-        if ($tma->isTypeInternal()) {
-            $markup .= '-internal';
-        } else {
-            $markup .= '-external';
-        }
-
         $application = $tma->getApplication();
 
-        // append flag for ni/gb
-        if ($application->getNiFlag() === 'Y') {
-            $markup .= '-ni';
-        } else {
-            $markup .= '-gb';
+        if ($application->getNiFlag() !== 'Y') {
+            // No vsprintf here: this is admin-edited Long Text, and a % in it would break the snapshot
+            return ['markup' => $this->translate(self::GB_DECLARATION)];
         }
 
         $goodsOrPsvId = $application->getGoodsOrPsv()->getId();
 
         $markup = $this->translateReplace(
-            $markup,
+            'markup-tma-declaration-' . ($tma->isTypeInternal() ? 'internal' : 'external') . '-ni',
             [
                 $this->translate('tma-declaration.residency-clause.' . $goodsOrPsvId),
                 $this->translate('tma-declaration.role-clause.' . $goodsOrPsvId)

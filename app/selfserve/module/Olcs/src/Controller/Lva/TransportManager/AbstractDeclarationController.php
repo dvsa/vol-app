@@ -74,12 +74,13 @@ abstract class AbstractDeclarationController extends AbstractController
     private function renderDeclarationPage(): LaminasViewModel
     {
         $translationHelper = $this->translationHelper;
+        $markupParams = $this->getTranslatedDeclarationMarkupParams($translationHelper);
 
         $params = [
-            'content' => $translationHelper->translateReplace(
-                $this->declarationMarkup,
-                $this->getTranslatedDeclarationMarkupParams($translationHelper)
-            ),
+            // No vsprintf without params: the wording can be admin-edited Long Text, and a % in it would break the page
+            'content' => $markupParams === []
+                ? $translationHelper->translate($this->declarationMarkup)
+                : $translationHelper->translateReplace($this->declarationMarkup, $markupParams),
             'tmFullName' => $this->getTmName(),
             'backText' => 'common.link.back.label',
             'backLink' => $this->getBackLink()

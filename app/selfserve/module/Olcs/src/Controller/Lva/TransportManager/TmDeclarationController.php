@@ -118,6 +118,10 @@ class TmDeclarationController extends AbstractDeclarationController
     #[\Override]
     protected function getTranslatedDeclarationMarkupParams(TranslationHelperService $translationHelper)
     {
+        if ($this->tma['application']['niFlag'] !== 'Y') {
+            return [];
+        }
+
         $translated = $translationHelper->translate(
             'tma-tm_declaration.residency-clause.' . $this->tma['application']['goodsOrPsv']['id']
         );

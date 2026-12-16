@@ -30,7 +30,21 @@ Each record ships as an ordinary partial in `app/api/module/Snapshot/config/lang
 
 The short "check your answers" guidance above each declaration (`markup-review-text` and similar) is not Long Text. It uses the warning style, and the Long Text editor only offers headings, paragraphs and lists.
 
+## Transport manager declaration
+
+The GB declaration a transport manager signs is one record, `markup-tma-tm_declaration`. The selfserve declaration page and the GB transport manager snapshot both read it, whether the transport manager is internal or external.
+
+Northern Ireland is not Long Text. Its wording has slots for the residency and role clauses, filled with `vsprintf`, so it stays as the `en_NI/markup-tma-tm_declaration` and `markup-tma-declaration-*-ni` partials. The GB record is never passed through `vsprintf`, so an admin can use a `%` in it.
+
+The same partial ships in two places because selfserve and the API each render it when no database row exists: `lib/olcs-common/Common/config/language/partials/en_GB/` and the API's snapshot partials. `DeclarationPartialsTest` fails if the two differ.
+
+The older `tma-tm-declaration-*` Editable Translations entries are no longer read.
+
+## Heading sizes
+
+The editor is set to the standard GOV.UK scale used on selfserve: a new heading 1 is large, heading 2 medium and heading 3 small. An admin can pick another size for one heading from its block settings. The GOV.UK guidance is to keep to the scale.
+
 ## Adding a record
 
 1. Write the partial as the library renders it. `DeclarationPartialsTest` fails if a declaration partial holds markup the editor would not save.
-2. Seed a `translation_key` row with `format = 'editorjs'` and a `translation_key_text` row per language in olcs-etl, so the record shows in the Long Text list. The declarations seed is `patches/9.9.0/VOL-7358-long-text-seed.sql`. Its HTML and source come from the library's `fromHtml()` and `renderToHtml()`, so they match the partials exactly.
+2. Seed a `translation_key` row with `format = 'editorjs'` and a `translation_key_text` row per language in olcs-etl, so the record shows in the Long Text list. The declarations seeds are `patches/9.9.0/VOL-7358-long-text-seed.sql` and `VOL-7358-tm-declaration-long-text-seed.sql`. Their HTML and source come from the library's `fromHtml()` and `renderToHtml()`, so they match the partials exactly.
