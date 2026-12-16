@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Domain\Command\TranslationKeyText\Update;
 use Dvsa\Olcs\Api\Domain\Command\TranslationKeyText\Create;
 use Dvsa\Olcs\Api\Domain\Exception\RuntimeException;
 use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
+use Dvsa\Olcs\Api\Service\EditorJs\ConverterService;
 use Dvsa\Olcs\Transfer\Command\TranslationKey\GenerateCache;
 use Mockery as m;
 use Dvsa\Olcs\Api\Domain\CommandHandler\TranslationKey\Update as UpdateHandler;
@@ -29,14 +30,32 @@ use Doctrine\Common\Collections\ArrayCollection;
  */
 final class UpdateTest extends AbstractCommandHandlerTestCase
 {
+    private const array RICH_SOURCE = ['time' => 1, 'version' => '2.31.7', 'pluginVersion' => '1.1.0'];
+
     public function setUp(): void
     {
         $this->sut = new UpdateHandler();
         $this->mockRepo('TranslationKey', TranslationKeyRepo::class);
         $this->mockRepo('TranslationKeyText', TranslationKeyTextRepo::class);
         $this->mockRepo('Language', LanguageRepo::class);
+        $this->mockedSmServices[ConverterService::class] = new ConverterService();
 
         parent::setUp();
+    }
+
+    private function richPayload(string $text): string
+    {
+        return base64_encode(json_encode(self::RICH_SOURCE + [
+            'blocks' => [['type' => 'paragraph', 'data' => ['text' => $text, 'size' => 'body']]],
+            'renderedHtml' => '<p class="govuk-body">' . $text . '</p>',
+        ], JSON_THROW_ON_ERROR));
+    }
+
+    private function richSource(string $text): array
+    {
+        return self::RICH_SOURCE + [
+            'blocks' => [['type' => 'paragraph', 'data' => ['text' => $text, 'size' => 'body']]],
+        ];
     }
 
     public function testHandleCommand(): void
@@ -195,11 +214,13 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->sut->handleCommand($command);
     }
 
-    public function testRichTranslationStoresSourceAndRenderedHtmlThroughExistingSideEffect(): void
+    public function testRichTranslationStoresPurifiedHtmlAndItsSource(): void
     {
-        $json = json_encode(['blocks' => [['type' => 'paragraph', 'data' => ['text' => 'Hello']]]], JSON_THROW_ON_ERROR);
-        $command = UpdateCmd::create(['id' => 12, 'format' => 'editorjs', 'translationsArray' => ['en_GB' => base64_encode($json)]]);
-        $this->assertTrue(method_exists($command, 'getFormat'));
+        $payload = base64_encode(json_encode(self::RICH_SOURCE + [
+            'blocks' => [['type' => 'paragraph', 'data' => ['text' => 'Hello', 'size' => 'body']]],
+            'renderedHtml' => '<p class="govuk-body" onclick="x()">Hello</p><script>bad()</script>',
+        ], JSON_THROW_ON_ERROR));
+        $command = UpdateCmd::create(['id' => 12, 'format' => 'editorjs', 'translationsArray' => ['en_GB' => $payload]]);
 
         $entity = m::mock(TranslationKeyEntity::class);
         $entity->shouldReceive('getId')->andReturn(12);
@@ -210,7 +231,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'translationKey' => 12,
             'language' => 1,
             'translatedText' => '<p class="govuk-body">Hello</p>',
-            'contentJson' => ['blocks' => [['type' => 'paragraph', 'data' => ['text' => 'Hello']]]],
+            'contentJson' => $this->richSource('Hello'),
         ], new Result());
         $this->expectedSideEffect(GenerateCache::class, [], new Result());
 
@@ -219,11 +240,9 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
     public function testBlankRichLanguageIsSkippedAndRealOneSaved(): void
     {
-        $json = json_encode(['blocks' => [['type' => 'paragraph', 'data' => ['text' => 'Hello']]]], JSON_THROW_ON_ERROR);
-        $blank = json_encode(['blocks' => [['type' => 'paragraph', 'data' => ['text' => '']]]], JSON_THROW_ON_ERROR);
         $command = UpdateCmd::create(['id' => 12, 'format' => 'editorjs', 'translationsArray' => [
-            'en_GB' => base64_encode($json),
-            'en_NI' => base64_encode($blank),
+            'en_GB' => $this->richPayload('Hello'),
+            'en_NI' => $this->richPayload(''),
         ]]);
 
         $entity = m::mock(TranslationKeyEntity::class);
@@ -235,21 +254,21 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'translationKey' => 12,
             'language' => 1,
             'translatedText' => '<p class="govuk-body">Hello</p>',
-            'contentJson' => ['blocks' => [['type' => 'paragraph', 'data' => ['text' => 'Hello']]]],
+            'contentJson' => $this->richSource('Hello'),
         ], new Result());
         $this->expectedSideEffect(GenerateCache::class, [], new Result());
 
         $this->sut->handleCommand($command);
     }
 
-    public function testAllBlankRichSaveChangesNothingLikePlainText(): void
+    public function testAllBlankRichSaveLeavesExistingTextAlone(): void
     {
-        $blank = json_encode(['blocks' => [['type' => 'paragraph', 'data' => ['text' => '']]]], JSON_THROW_ON_ERROR);
-        $command = UpdateCmd::create(['id' => 12, 'format' => 'editorjs', 'translationsArray' => ['en_GB' => base64_encode($blank)]]);
+        $command = UpdateCmd::create(['id' => 12, 'format' => 'editorjs', 'translationsArray' => ['en_GB' => $this->richPayload(' ')]]);
 
         $entity = m::mock(TranslationKeyEntity::class);
         $entity->shouldReceive('getId')->andReturn(12);
         $entity->shouldReceive('getFormat')->andReturn('editorjs');
+        $entity->shouldReceive('getTranslationKeyTexts')->andReturn(new ArrayCollection([m::mock(TranslationKeyTextEntity::class)]));
         $this->repoMap['TranslationKey']->shouldReceive('fetchById')->with(12)->andReturn($entity);
         $this->repoMap['TranslationKeyText']->shouldNotReceive('fetchByParentLanguage');
         $this->expectedSideEffect(GenerateCache::class, [], new Result());
@@ -257,16 +276,29 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->sut->handleCommand($command);
     }
 
-    public function testPromotionStillRejectsBlankExistingLocale(): void
+    public function testRichKeyNeedsAtLeastOneLanguage(): void
     {
-        $blank = json_encode(['blocks' => [['type' => 'paragraph', 'data' => ['text' => '']]]], JSON_THROW_ON_ERROR);
-        $json = json_encode(['blocks' => [['type' => 'paragraph', 'data' => ['text' => 'Hello']]]], JSON_THROW_ON_ERROR);
+        $command = UpdateCmd::create(['id' => 12, 'format' => 'editorjs', 'translationsArray' => ['en_GB' => $this->richPayload('')]]);
+
+        $entity = m::mock(TranslationKeyEntity::class);
+        $entity->shouldReceive('getFormat')->andReturn('editorjs');
+        $entity->shouldReceive('getTranslationKeyTexts')->andReturn(new ArrayCollection());
+        $this->repoMap['TranslationKey']->shouldReceive('fetchById')->with(12)->andReturn($entity);
+        $this->repoMap['TranslationKeyText']->shouldNotReceive('fetchByParentLanguage');
+
+        $this->expectException(ValidationException::class);
+        $this->expectExceptionMessage('At least one language is required');
+        $this->sut->handleCommand($command);
+    }
+
+    public function testPromotionNeedsEveryExistingLanguage(): void
+    {
         $command = UpdateCmd::create(['id' => 12, 'format' => 'editorjs', 'translationsArray' => [
-            'en_GB' => base64_encode($json),
-            'cy_GB' => base64_encode($blank),
+            'en_GB' => $this->richPayload('Hello'),
+            'cy_GB' => $this->richPayload(''),
         ]]);
         $language = m::mock(LanguageEntity::class);
-        $language->shouldReceive('getIsoCode')->andReturn('cy_GB');
+        $language->shouldReceive('getId')->andReturn(2);
         $existing = m::mock(TranslationKeyTextEntity::class);
         $existing->shouldReceive('getLanguage')->andReturn($language);
         $entity = m::mock(TranslationKeyEntity::class);
@@ -277,6 +309,32 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $this->expectException(ValidationException::class);
         $this->expectExceptionMessage('Every existing language must be converted before promotion');
+        $this->sut->handleCommand($command);
+    }
+
+    public function testPromotionSavesFormatAndConvertedLanguages(): void
+    {
+        $command = UpdateCmd::create(['id' => 12, 'format' => 'editorjs', 'translationsArray' => ['en_GB' => $this->richPayload('Hello')]]);
+        $language = m::mock(LanguageEntity::class);
+        $language->shouldReceive('getId')->andReturn(1);
+        $existing = m::mock(TranslationKeyTextEntity::class);
+        $existing->shouldReceive('getLanguage')->andReturn($language);
+        $existing->shouldReceive('getId')->andReturn(77);
+        $entity = m::mock(TranslationKeyEntity::class);
+        $entity->shouldReceive('getId')->andReturn(12);
+        $entity->shouldReceive('getFormat')->andReturn('text');
+        $entity->shouldReceive('getTranslationKeyTexts')->andReturn(new ArrayCollection([$existing]));
+        $entity->shouldReceive('setFormat')->with('editorjs')->once();
+        $this->repoMap['TranslationKey']->shouldReceive('fetchById')->with(12)->andReturn($entity);
+        $this->repoMap['TranslationKey']->shouldReceive('save')->with($entity)->once();
+        $this->repoMap['TranslationKeyText']->shouldReceive('fetchByParentLanguage')->with(12, 1)->andReturn($existing);
+        $this->expectedSideEffect(Update::class, [
+            'id' => 77,
+            'translatedText' => '<p class="govuk-body">Hello</p>',
+            'contentJson' => $this->richSource('Hello'),
+        ], new Result());
+        $this->expectedSideEffect(GenerateCache::class, [], new Result());
+
         $this->sut->handleCommand($command);
     }
 
@@ -293,52 +351,32 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->sut->handleCommand($command);
     }
 
-    public function testInvalidPromotionDoesNotSaveFormatOrTranslations(): void
+    #[\PHPUnit\Framework\Attributes\DataProvider('dpInvalidRichDocuments')]
+    public function testRichKeyRejectsAnythingButTheEditorsDocument(string $payload): void
     {
-        $command = UpdateCmd::create([
-            'id' => 12,
-            'format' => 'editorjs',
-            'translationsArray' => ['en_GB' => base64_encode('{invalid')],
-        ]);
+        $command = UpdateCmd::create(['id' => 12, 'translationsArray' => ['en_GB' => base64_encode($payload)]]);
         $entity = m::mock(TranslationKeyEntity::class);
-        $entity->shouldReceive('getFormat')->andReturn('text');
+        $entity->shouldReceive('getFormat')->andReturn('editorjs');
         $this->repoMap['TranslationKey']->shouldReceive('fetchById')->with(12)->andReturn($entity);
         $this->repoMap['TranslationKey']->shouldNotReceive('save');
         $this->repoMap['TranslationKeyText']->shouldNotReceive('fetchByParentLanguage');
 
         $this->expectException(ValidationException::class);
+        $this->expectExceptionMessage('Invalid EditorJS document');
         $this->sut->handleCommand($command);
     }
 
-    public function testUnsupportedRichBlockIsValidationErrorBeforeSave(): void
+    public static function dpInvalidRichDocuments(): array
     {
-        $json = json_encode(['blocks' => [['type' => 'raw', 'data' => ['html' => '<script>bad()</script>']]]], JSON_THROW_ON_ERROR);
-        $command = UpdateCmd::create(['id' => 12, 'format' => 'editorjs', 'translationsArray' => ['en_GB' => base64_encode($json)]]);
-        $entity = m::mock(TranslationKeyEntity::class);
-        $entity->shouldReceive('getFormat')->andReturn('text');
-        $this->repoMap['TranslationKey']->shouldReceive('fetchById')->with(12)->andReturn($entity);
-        $this->repoMap['TranslationKey']->shouldNotReceive('save');
+        $blocks = [['type' => 'paragraph', 'data' => ['text' => 'Hello']]];
 
-        $this->expectException(ValidationException::class);
-        $this->sut->handleCommand($command);
-    }
-
-    public function testPromotionRequiresSourceForEveryExistingLocale(): void
-    {
-        $json = json_encode(['blocks' => [['type' => 'paragraph', 'data' => ['text' => 'Hello']]]], JSON_THROW_ON_ERROR);
-        $command = UpdateCmd::create(['id' => 12, 'format' => 'editorjs', 'translationsArray' => ['en_GB' => base64_encode($json)]]);
-        $language = m::mock(LanguageEntity::class);
-        $language->shouldReceive('getIsoCode')->andReturn('cy_GB');
-        $existing = m::mock(TranslationKeyTextEntity::class);
-        $existing->shouldReceive('getLanguage')->andReturn($language);
-        $entity = m::mock(TranslationKeyEntity::class);
-        $entity->shouldReceive('getFormat')->andReturn('text');
-        $entity->shouldReceive('getTranslationKeyTexts')->andReturn(new ArrayCollection([$existing]));
-        $this->repoMap['TranslationKey']->shouldReceive('fetchById')->with(12)->andReturn($entity);
-        $this->repoMap['TranslationKey']->shouldNotReceive('save');
-
-        $this->expectException(ValidationException::class);
-        $this->sut->handleCommand($command);
+        return [
+            'raw html' => ['<p>Hello</p>'],
+            'broken json' => ['{invalid'],
+            'no rendered html' => [json_encode(['blocks' => $blocks, 'pluginVersion' => '1.1.0'])],
+            'no library version' => [json_encode(['blocks' => $blocks, 'renderedHtml' => '<p>Hello</p>'])],
+            'block without data' => [json_encode(['blocks' => [['type' => 'paragraph']], 'renderedHtml' => '', 'pluginVersion' => '1.1.0'])],
+        ];
     }
 
     public function testDescriptionCanChangeAlongsideLanguageEdits(): void
@@ -407,8 +445,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
     public function testRichDescriptionCanChangeAlongsideLanguageEdits(): void
     {
-        $json = json_encode(['blocks' => [['type' => 'paragraph', 'data' => ['text' => 'Hello']]]], JSON_THROW_ON_ERROR);
-        $command = UpdateCmd::create(['id' => 12, 'description' => 'New page name', 'translationsArray' => ['en_GB' => base64_encode($json)]]);
+        $command = UpdateCmd::create(['id' => 12, 'description' => 'New page name', 'translationsArray' => ['en_GB' => $this->richPayload('Hello')]]);
         $entity = m::mock(TranslationKeyEntity::class);
         $entity->shouldReceive('getFormat')->andReturn('editorjs');
         $entity->shouldReceive('getDescription')->andReturn('Old page name');
@@ -421,7 +458,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'translationKey' => 12,
             'language' => 1,
             'translatedText' => '<p class="govuk-body">Hello</p>',
-            'contentJson' => ['blocks' => [['type' => 'paragraph', 'data' => ['text' => 'Hello']]]],
+            'contentJson' => $this->richSource('Hello'),
         ], new Result());
         $this->expectedSideEffect(GenerateCache::class, [], new Result());
 

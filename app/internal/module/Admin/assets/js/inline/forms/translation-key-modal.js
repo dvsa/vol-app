@@ -1,29 +1,4 @@
-var OLCS = OLCS || {};
-
-OLCS.translationKeyModalData = {
-  value: function (row, format) {
-    if (format === "editorjs") {
-      return typeof row.contentJson === "string"
-        ? row.contentJson
-        : JSON.stringify(row.contentJson);
-    }
-    return row.translatedText || "";
-  },
-  canPromote: function (rows, preview) {
-    return rows.every(function (row) {
-      var value = preview && preview[row.language.isoCode];
-      if (typeof value === "string") {
-        try {
-          value = JSON.parse(value);
-        } catch (e) {
-          return false;
-        }
-      }
-      return value && Array.isArray(value.blocks);
-    });
-  },
-};
-
+/* global EditorJsGovukFrontend */
 $(function () {
   "use strict";
 
@@ -31,89 +6,72 @@ $(function () {
   var addedit = $("#addedit").val();
   var jsonBaseUrl = $("#jsonUrl").val();
   var resultsKey = $("#resultsKey").val();
+  var translationVar = $("#translationVar").val();
   var longTextMode = $("#longTextMode").val() === "1";
   var rows = [];
-  var format = $("#format").val() || "text";
 
-  function showError(message) {
-    $("#translationEditorError").text(message).removeClass("js-hidden");
+  function showNotes(notes) {
+    var list = $("#translationNotes")
+      .empty()
+      .toggleClass("js-hidden", notes.length === 0);
+    notes.forEach(function (note) {
+      list.append($("<li>").text(note));
+    });
   }
 
-  if (
-    typeof jsonBaseUrl !== "string" ||
-    !/^\/(?!\/)[^\\\s\u0000-\u001f\u007f?#]*\/(?![\s\S])/.test(jsonBaseUrl)
-  ) {
-    showError(
-      "The translation URL is invalid. The editor could not be loaded.",
+  function inputName(language) {
+    return "fields[translationsArray][" + language + "]";
+  }
+
+  function textArea(language, text) {
+    return $("<textarea>", {
+      id: "input-" + language,
+      name: inputName(language),
+      class: "extra-long",
+    }).val(text || "");
+  }
+
+  function editor(language, source) {
+    return $("<div>", {
+      class: "editorjs-container",
+      "data-element-name": inputName(language),
+      "data-tools": "govuk",
+      "data-placeholder": "Enter the wording for this page...",
+    }).append(
+      $("<div>", { id: "editor-" + language, class: "editorjs-editor" }),
+      $("<input>", {
+        type: "hidden",
+        id: "input-" + language,
+        name: inputName(language),
+      }).val(source ? JSON.stringify(source) : ""),
     );
-    return;
   }
 
-  function field(language) {
-    return document.getElementById("input-" + language);
-  }
-
-  function renderLanguage(language, value, enabled) {
-    var area = $("#language-" + language).empty();
-    var name = "fields[translationsArray][" + language + "]";
+  function showLanguages(format, contents) {
+    $("#format").val(format);
+    $(".langFields").each(function () {
+      var language = $(this).data("language");
+      var content = contents[language];
+      $(this)
+        .empty()
+        .append(
+          format === "editorjs"
+            ? editor(language, content)
+            : textArea(language, content),
+        );
+    });
     if (format === "editorjs") {
-      var container = $("<div>", {
-        class: "editorjs-container",
-        "data-element-name": name,
-        "data-tools-profile": "govuk-long-text",
-        "data-placeholder": "Enter the wording for this page...",
-      });
-      container.append(
-        $("<div>", { id: "editor-" + language, class: "editorjs-editor" }),
-      );
-      container.append(
-        $("<input>", {
-          type: "hidden",
-          id: "input-" + language,
-          name: name,
-          value: value || JSON.stringify({ blocks: [] }),
-          disabled: !enabled,
-          "data-enable-on-editor-change": "",
-        }),
-      );
-      area.append(container);
-      container.on("input change", function () {
-        $(field(language)).prop("disabled", false);
-      });
       OLCS.eventEmitter.emit("render");
-    } else {
-      area.append(
-        $("<textarea>", {
-          id: "input-" + language,
-          name: name,
-          class: "extra-long",
-        }).val(value || ""),
-      );
     }
   }
 
-  function setFormat(nextFormat, values, enabledLanguages) {
-    format = nextFormat;
-    $("#format").val(nextFormat);
-    $(".langFields").each(function () {
-      var language = $(this).data("language");
-      renderLanguage(
-        language,
-        values[language] || "",
-        enabledLanguages.indexOf(language) !== -1,
-      );
+  function fromHtml(row, notes) {
+    var imported = EditorJsGovukFrontend.fromHtml(row[translationVar] || "");
+    imported.warnings.forEach(function (warning) {
+      notes.push(row.language.isoCode + ": " + warning);
     });
+    return { blocks: imported.blocks };
   }
-
-  $(".modal__wrapper")
-    .off("click.translationKeyModal", ".transKeyTab")
-    .on("click.translationKeyModal", ".transKeyTab", function (event) {
-      event.preventDefault();
-      $(".transKeyTab").removeClass("current");
-      $(this).addClass("current");
-      $(".langFields").addClass("js-hidden");
-      $("#language-" + $(this).data("lang")).removeClass("js-hidden");
-    });
 
   function showForm() {
     $("#mainForm").removeClass("js-hidden");
@@ -122,96 +80,68 @@ $(function () {
     if (addedit === "add") {
       $(".newTranslationKeyContainer").removeClass("js-hidden");
     }
-    if (longTextMode) {
-      $(".translationDescriptionContainer label").text(
-        "Page name / description",
-      );
-      $(".newTranslationKeyContainer label").text("UID / Content key");
-    }
   }
 
   function getTranslatedText() {
     $.get(jsonBaseUrl + "gettext/" + $("#id").val(), function (response) {
+      var format = response.format || "text";
+      var contents = {};
+      var notes = [];
       rows = response[resultsKey] || [];
-      format = response.format || (rows[0] && rows[0].format) || "text";
-      $("#description").val(response.description || "");
-      var values = {};
       rows.forEach(function (row) {
-        var language = row.language.isoCode;
-        if (format === "editorjs" && !row.contentJson) {
-          showError(
-            "Editor source is missing for " +
-              language +
-              ". Save is unavailable until it is repaired.",
-          );
-          $("#mainForm :submit").prop("disabled", true);
-          return;
-        }
-        values[language] = OLCS.translationKeyModalData.value(row, format);
+        contents[row.language.isoCode] =
+          format === "editorjs"
+            ? row.contentJson || fromHtml(row, notes)
+            : row[translationVar];
       });
-      setFormat(format, values, Object.keys(values));
-      if (longTextMode && format === "text") {
-        $("#promoteTranslation").removeClass("js-hidden");
-      }
+      $("#description").val(response.description || "");
+      showLanguages(format, contents);
+      showNotes(notes);
+      $("#convertTranslation").toggleClass(
+        "js-hidden",
+        !longTextMode || format !== "text",
+      );
       showForm();
     }).fail(function () {
-      showError("The translation could not be loaded.");
+      showNotes(["The translation could not be loaded."]);
     });
   }
 
-  $("#promoteTranslation").on("click", function (event) {
-    event.preventDefault();
-    $.get(
-      jsonBaseUrl + "gettext/" + $("#id").val(),
-      { previewEditorJs: true },
-      function (response) {
-        var preview = response.editorJsPreview;
-        if (!OLCS.translationKeyModalData.canPromote(rows, preview)) {
-          showError(
-            "Every existing language needs a valid EditorJS preview before conversion.",
-          );
-          return;
-        }
-        var values = {};
-        rows.forEach(function (row) {
-          var language = row.language.isoCode;
-          values[language] =
-            typeof preview[language] === "string"
-              ? preview[language]
-              : JSON.stringify(preview[language]);
-        });
-        setFormat("editorjs", values, Object.keys(values));
-        $("#promoteTranslation").addClass("js-hidden");
-      },
-    ).fail(function () {
-      showError(
-        "This content cannot be converted safely. It has not been changed.",
-      );
+  $("#convertTranslation").on("click", function () {
+    var contents = {};
+    var notes = [];
+    rows.forEach(function (row) {
+      contents[row.language.isoCode] = fromHtml(row, notes);
     });
+    showLanguages("editorjs", contents);
+    showNotes(
+      notes.length
+        ? ["Check the converted wording before you save it."].concat(notes)
+        : [],
+    );
+    $(this).addClass("js-hidden");
   });
 
   function setupExistingKeyPicker() {
-    if (!longTextMode || addedit !== "add") {
-      return;
-    }
     $("#existingMarkupPicker").removeClass("js-hidden");
     $("#existingMarkupSearch").on("input", function () {
       var term = $(this).val();
-      var results = $("#existingMarkupResults").empty();
       if (term.length < 3) {
+        $("#existingMarkupResults").empty();
         return;
       }
       $.get(
         jsonBaseUrl + "xhrsearch",
         { translationSearch: term, includeText: 1 },
         function (response) {
-          (response.results || []).forEach(function (item) {
+          var results = $("#existingMarkupResults").empty();
+          (response.results || []).forEach(function (result) {
             results.append(
               $("<li>").append(
-                $("<a>")
-                  .addClass("govuk-link js-modal-ajax")
-                  .attr("href", jsonBaseUrl + "editkey/" + item.id)
-                  .text(item.translationKey + " — " + (item.description || "")),
+                $("<a>", { class: "govuk-link", href: result.detailsUrl }).text(
+                  result.translationKey +
+                    (result.description ? ": " + result.description : ""),
+                ),
               ),
             );
           });
@@ -220,36 +150,44 @@ $(function () {
     });
   }
 
+  $(".modal__wrapper")
+    .off("click.translationKeyModal")
+    .on("click.translationKeyModal", ".transKeyTab", function (event) {
+      event.preventDefault();
+      $(".transKeyTab").removeClass("current");
+      $(this).addClass("current");
+      $(".langFields").addClass("js-hidden");
+      $("#language-" + $(this).data("lang")).removeClass("js-hidden");
+    });
+
   $.get(jsonBaseUrl + "languages", function (result) {
-    Object.keys(result.languages).forEach(function (language) {
-      var tab = $("<li>", { class: "horizontal-navigation__item transKeyTab" })
-        .attr("data-lang", language)
-        .append(
-          $("<a>", { class: "govuk-link", href: "#" }).text(
-            result.languages[language].label,
+    $.each(result.languages, function (language, details) {
+      var first = $("#languageTabs").children().length === 0;
+      $("#languageTabs").append(
+        $("<li>", { class: "horizontal-navigation__item transKeyTab" })
+          .toggleClass("current", first)
+          .attr("data-lang", language)
+          .append(
+            $("<a>", { class: "govuk-link", href: "#" }).text(details.label),
           ),
-        );
-      $("#languageTabs").append(tab);
+      );
       fieldset.prepend(
-        $("<div>", {
-          id: "language-" + language,
-          class: "langFields field js-hidden",
-        }).attr("data-language", language),
+        $("<div>", { id: "language-" + language, class: "langFields field" })
+          .toggleClass("js-hidden", !first)
+          .attr("data-language", language),
       );
     });
-    $("#languageTabs .transKeyTab").first().addClass("current");
-    $(
-      "#language-" + $("#languageTabs .transKeyTab").first().data("lang"),
-    ).removeClass("js-hidden");
     fieldset.removeClass("hidden");
     if (addedit === "edit") {
       getTranslatedText();
     } else {
-      setFormat(format, {}, []);
-      setupExistingKeyPicker();
+      showLanguages($("#format").val(), {});
+      if (longTextMode) {
+        setupExistingKeyPicker();
+      }
       showForm();
     }
   }).fail(function () {
-    showError("Languages could not be loaded.");
+    showNotes(["Languages could not be loaded."]);
   });
 });

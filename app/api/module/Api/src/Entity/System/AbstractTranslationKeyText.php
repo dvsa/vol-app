@@ -94,20 +94,6 @@ abstract class AbstractTranslationKeyText implements BundleSerializableInterface
     #[ORM\Column(type: 'text', name: 'translated_text', length: 65535, nullable: true)]
     protected $translatedText;
 
-    #[ORM\Column(type: 'json', name: 'content_json', nullable: true)]
-    protected ?array $contentJson = null;
-
-    public function getContentJson(): ?array
-    {
-        return $this->contentJson;
-    }
-
-    public function setContentJson(?array $contentJson): static
-    {
-        $this->contentJson = $contentJson;
-        return $this;
-    }
-
     /**
      * Version
      *
@@ -116,6 +102,14 @@ abstract class AbstractTranslationKeyText implements BundleSerializableInterface
     #[ORM\Column(type: 'smallint', name: 'version', nullable: true, options: ['default' => 1, 'unsigned' => true])]
     #[ORM\Version]
     protected $version = 1;
+
+    /**
+     * Content json
+     *
+     * @var array|null
+     */
+    #[ORM\Column(type: 'json', name: 'content_json', nullable: true)]
+    protected $contentJson;
 
     /**
      * Initialise the collections
@@ -299,6 +293,30 @@ abstract class AbstractTranslationKeyText implements BundleSerializableInterface
     public function getVersion()
     {
         return $this->version;
+    }
+
+    /**
+     * Set the content json
+     *
+     * @param array $contentJson new value being set
+     *
+     * @return static
+     */
+    public function setContentJson($contentJson)
+    {
+        $this->contentJson = $contentJson;
+
+        return $this;
+    }
+
+    /**
+     * Get the content json
+     *
+     * @return array
+     */
+    public function getContentJson()
+    {
+        return $this->contentJson;
     }
 
     /**

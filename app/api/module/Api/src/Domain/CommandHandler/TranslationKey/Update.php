@@ -7,8 +7,10 @@ use Dvsa\Olcs\Api\Domain\Command\TranslationKeyText\Create as CreateTranslationK
 use Dvsa\Olcs\Api\Domain\Command\TranslationKeyText\Update as UpdateTranslationKeyTextCmd;
 use Dvsa\Olcs\Api\Domain\Exception\RuntimeException;
 use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
-use Dvsa\Olcs\Api\Service\EditorJs\LongTextConverterService;
 use Dvsa\Olcs\Api\Domain\CommandHandler\TransactionedInterface;
+use Dvsa\Olcs\Api\Domain\EditorJsConverterAwareInterface;
+use Dvsa\Olcs\Api\Domain\EditorJsConverterAwareTrait;
+use Dvsa\Olcs\Api\Service\EditorJs\EditorJsData;
 use Dvsa\Olcs\Api\Entity\System\Language;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\Olcs\Transfer\Command\TranslationKey\GenerateCache;
@@ -22,8 +24,10 @@ use Dvsa\Olcs\Api\Domain\Repository\TranslationKey as TranslationKeyRepo;
  *
  * @author Andy Newton <andy@vitri.ltd>
  */
-final class Update extends AbstractCommandHandler implements TransactionedInterface
+final class Update extends AbstractCommandHandler implements TransactionedInterface, EditorJsConverterAwareInterface
 {
+    use EditorJsConverterAwareTrait;
+
     protected $repoServiceName = 'TranslationKey';
     protected $extraRepos = ['TranslationKeyText'];
 
@@ -42,24 +46,23 @@ final class Update extends AbstractCommandHandler implements TransactionedInterf
         $translationKey = $repo->fetchById($command->getId());
 
         $format = $command->getFormat() ?? $translationKey->getFormat();
-        if (!in_array($format, ['text', 'editorjs'], true)) {
-            throw new ValidationException(['format' => 'Invalid translation format']);
-        }
+        $isRich = $format === TranslationKeyEntity::FORMAT_EDITORJS;
+        $wasRich = $translationKey->getFormat() === TranslationKeyEntity::FORMAT_EDITORJS;
 
-        if ($translationKey->getFormat() === 'editorjs' && $format !== 'editorjs') {
+        if ($wasRich && !$isRich) {
             throw new ValidationException(['format' => 'Rich translations cannot be changed to plain text']);
         }
 
-        $translations = self::prepareTranslations($command->getTranslationsArray(), $format);
+        $translations = $this->prepareTranslations($command->getTranslationsArray(), $isRich);
+        $languageIds = array_column($translations, 0);
 
-        if ($format === 'editorjs' && $translationKey->getFormat() !== 'editorjs') {
-            if ($translations === []) {
-                throw new ValidationException(['translationsArray' => 'At least one language is required']);
-            }
+        if ($isRich && $translations === [] && $translationKey->getTranslationKeyTexts()->isEmpty()) {
+            throw new ValidationException(['translationsArray' => 'At least one language is required']);
+        }
 
+        if ($isRich && !$wasRich) {
             foreach ($translationKey->getTranslationKeyTexts() as $existingText) {
-                $locale = $existingText->getLanguage()->getIsoCode();
-                if (!in_array(Language::SUPPORTED_LANGUAGES[$locale]['id'] ?? null, array_column($translations, 0), true)) {
+                if (!in_array($existingText->getLanguage()->getId(), $languageIds, true)) {
                     throw new ValidationException(['translationsArray' => 'Every existing language must be converted before promotion']);
                 }
             }
@@ -87,50 +90,62 @@ final class Update extends AbstractCommandHandler implements TransactionedInterf
     }
 
     /**
-     * @param array TranslationsArray
-     * @param $parentEntity
+     * @return list<array{int, string, ?array}> language id, translated text and EditorJS source
      */
-    public static function prepareTranslations(array $translationsArray, string $format): array
+    private function prepareTranslations(array $translationsArray, bool $isRich): array
     {
         $prepared = [];
-        foreach ($translationsArray as $isoCode => $translatedText) {
-            $translatedText = base64_decode((string) $translatedText, true);
+        foreach ($translationsArray as $isoCode => $encoded) {
+            $translatedText = base64_decode((string) $encoded, true);
             if ($translatedText === false) {
                 throw new ValidationException(['translationsArray' => 'Invalid encoded translation']);
             }
-            if (array_key_exists($isoCode, Language::SUPPORTED_LANGUAGES)) {
-                $contentJson = null;
-                if ($format === 'editorjs') {
-                    try {
-                        $contentJson = json_decode($translatedText, true, flags: JSON_THROW_ON_ERROR);
-                    } catch (\JsonException) {
-                        throw new ValidationException(['translationsArray' => 'Invalid EditorJS JSON']);
-                    }
-                    if (!is_array($contentJson) || !isset($contentJson['blocks']) || !is_array($contentJson['blocks'])) {
-                        throw new ValidationException(['translationsArray' => 'Invalid EditorJS document']);
-                    }
-                    foreach ($contentJson['blocks'] as $block) {
-                        if (!is_array($block) || !isset($block['type'], $block['data']) || !is_array($block['data']) || !in_array($block['type'], ['paragraph', 'heading', 'header', 'list'], true)) {
-                            throw new ValidationException(['translationsArray' => 'Invalid EditorJS block']);
-                        }
-                    }
-                    try {
-                        $translatedText = (new LongTextConverterService())->convertJsonToHtml($translatedText);
-                    } catch (\Throwable $exception) {
-                        throw new ValidationException(['translationsArray' => 'EditorJS content cannot be rendered: ' . $exception->getMessage()]);
-                    }
-                    $visible = html_entity_decode(strip_tags($translatedText), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-                    if (preg_replace('/[\s\x{00A0}]+/u', '', $visible) === '') {
-                        // blank language: nothing saved, existing text kept
-                        continue;
-                    }
-                }
-                $prepared[] = [Language::SUPPORTED_LANGUAGES[$isoCode]['id'], $translatedText, $contentJson];
-            } else {
+            if (!array_key_exists($isoCode, Language::SUPPORTED_LANGUAGES)) {
                 throw new RuntimeException('Error processing translation. Invalid or unsupported language code');
             }
+
+            $contentJson = null;
+            if ($isRich) {
+                [$translatedText, $contentJson] = $this->prepareRichTranslation($translatedText);
+                if ($translatedText === null) {
+                    continue;
+                }
+            }
+
+            $prepared[] = [Language::SUPPORTED_LANGUAGES[$isoCode]['id'], $translatedText, $contentJson];
         }
+
         return $prepared;
+    }
+
+    /**
+     * The editor sends its document with the HTML the GOV.UK library rendered from it.
+     * The HTML is purified and kept as the translation, the rest is kept as its source.
+     *
+     * @return array{?string, ?array} null text when the language was left blank
+     */
+    private function prepareRichTranslation(string $json): array
+    {
+        $document = json_decode($json, true);
+
+        if (
+            !is_array($document)
+            || !EditorJsData::isValidShape($document)
+            || !is_string($document['renderedHtml'] ?? null)
+            || !is_string($document['pluginVersion'] ?? null)
+        ) {
+            throw new ValidationException(['translationsArray' => 'Invalid EditorJS document']);
+        }
+
+        $html = $this->getConverterService()->purifyGovukHtml($document['renderedHtml']);
+        unset($document['renderedHtml']);
+
+        $visible = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        if (preg_replace('/[\s\x{00A0}]+/u', '', $visible) === '') {
+            return [null, null];
+        }
+
+        return [$html, $document];
     }
 
     protected function processTranslations(array $translations, $parentEntity): void

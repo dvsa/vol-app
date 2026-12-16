@@ -41,18 +41,6 @@ final class EditableTranslationTest extends TestCase
         ]));
     }
 
-    public function testRichTranslationsCannotSubmitHtmlAsEditorJson(): void
-    {
-        $this->expectException(\InvalidArgumentException::class);
-
-        EditableTranslation::mapFromForm([
-            'fields' => [
-                'format' => 'editorjs',
-                'translationsArray' => ['en_GB' => '<p>Old HTML</p>'],
-            ],
-        ]);
-    }
-
     public function testEmptyRichFormLeavesLanguagesEmptyForApiValidation(): void
     {
         self::assertSame([

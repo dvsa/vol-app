@@ -991,7 +991,9 @@ return [
                                                 'type' => 'segment',
                                                 'options' => [
                                                     'route' => 'fee-type-list/:date',
-                                                    // 'constraints' => [ 'date' => '([0-9]{4}\-[0-9]{2}\-[0-9]{2})', ]
+                                                    // 'constraints' => [
+                                                    //     'date' => '([0-9]{4}\-[0-9]{2}\-[0-9]{2})',
+                                                    // ],
                                                     'defaults' => [
                                                         'action' => 'feeTypeList',
                                                     ]
@@ -1152,7 +1154,7 @@ return [
          *   'edit' => ['requireRows' => true]
          * ]
          */
-        ],
+    ],
     'controllers' => [
         'factories' => [
             Admin\Controller\DataRetention\ExportController::class => Admin\Controller\DataRetention\ExportControllerFactory::class,

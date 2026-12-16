@@ -3,6 +3,7 @@
 namespace Dvsa\Olcs\Api\Entity\Person;
 
 use Doctrine\ORM\Mapping as ORM;
+use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
 use Dvsa\Olcs\Api\Entity\OrganisationProviderInterface;
 use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Entity\Organisation\Disqualification;
@@ -20,6 +21,8 @@ use Dvsa\Olcs\Api\Entity\Organisation\Disqualification;
 #[ORM\Entity]
 class Person extends AbstractPerson implements OrganisationProviderInterface
 {
+    public const ERROR_COMPANIES_HOUSE_LOCKED = 'person.companies-house.locked';
+
     /**
      * Update person details
      *
@@ -33,6 +36,10 @@ class Person extends AbstractPerson implements OrganisationProviderInterface
      */
     public function updatePerson($forename, $familyName, ?RefData $title = null, $birthDate = null, $birthPlace = null)
     {
+        if ($this->isFromCompaniesHouse()) {
+            return $this->updateDayOfBirth($birthDate);
+        }
+
         $this->setForename($forename);
         $this->setFamilyName($familyName);
 
@@ -49,6 +56,53 @@ class Person extends AbstractPerson implements OrganisationProviderInterface
         if ($birthPlace !== null) {
             $this->setBirthPlace($birthPlace);
         }
+
+        return $this;
+    }
+
+    public function isFromCompaniesHouse(): bool
+    {
+        return !empty($this->companiesHouseOfficerId);
+    }
+
+    /**
+     * A person imported from Companies House keeps the register's details: updatePerson() and setOtherName(),
+     * which the people screens save through, leave them alone and only let the day of birth change.
+     * Names and title are ignored rather than refused because forms post them back unchanged or not at all
+     */
+    #[\Override]
+    public function setOtherName($otherName)
+    {
+        if ($this->isFromCompaniesHouse()) {
+            return $this;
+        }
+
+        return parent::setOtherName($otherName);
+    }
+
+    private function updateDayOfBirth(?string $birthDate): static
+    {
+        if ($birthDate === null) {
+            return $this;
+        }
+
+        try {
+            $newBirthDate = $birthDate === '' ? null : new \DateTime($birthDate);
+        } catch (\Exception) {
+            $newBirthDate = null;
+        }
+
+        $current = $this->getBirthDate(true);
+
+        if (
+            $newBirthDate === null
+            || !$current instanceof \DateTimeInterface
+            || $newBirthDate->format('Y-m') !== $current->format('Y-m')
+        ) {
+            throw new ValidationException([self::ERROR_COMPANIES_HOUSE_LOCKED]);
+        }
+
+        $this->setBirthDate($newBirthDate);
 
         return $this;
     }
