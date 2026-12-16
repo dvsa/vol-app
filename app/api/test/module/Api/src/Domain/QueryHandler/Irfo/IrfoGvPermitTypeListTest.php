@@ -37,16 +37,12 @@ final class IrfoGvPermitTypeListTest extends QueryHandlerTestCase
             ->getMock();
 
         $this->repoMap['IrfoGvPermitType']
-            ->shouldReceive('fetchActiveRecords')
-            ->andReturn([$entity])
-            //
-            ->shouldReceive('fetchCount')
-            ->with($query)
-            ->andReturn(1);
+            ->expects('fetchActiveRecords')->withNoArgs()
+            ->andReturn([$entity]);
 
         $actual = $this->sut->handleQuery($query);
 
-        $this->assertEquals(1, $actual['count']);
-        $this->assertEquals(['SERIALIZED'], $actual['result']);
+        $this->assertSame(1, $actual['count']);
+        $this->assertSame(['SERIALIZED'], $actual['result']);
     }
 }

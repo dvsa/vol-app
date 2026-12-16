@@ -29,17 +29,17 @@ final class ActionTest extends TestCase
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'action',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onAction';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
 
-    #[\PHPUnit\Framework\Attributes\DoesNotPerformAssertions]
     public function testOnAction(): void
     {
         $action = 'add';
@@ -50,18 +50,15 @@ final class ActionTest extends TestCase
         $event = new Event(null, $routeParam);
 
         $mockRouter = m::mock(RouteStackInterface::class);
-        $mockRouter->shouldReceive('assemble')
-            ->with(['action' => $action])
-            ->andReturn('http://anything/');
 
         $mockContainer = m::mock(Container::class);
-        $mockContainer->shouldReceive('set')->with($action);
+        $mockContainer->expects('set')->with($action)->andReturnNull();
 
         $mockPlaceholder = m::mock(Placeholder::class);
-        $mockPlaceholder->shouldReceive('getContainer')->with('action')->andReturn($mockContainer);
+        $mockPlaceholder->expects('getContainer')->with('action')->andReturn($mockContainer);
 
         $mockViewHelperManager = m::mock(HelperPluginManager::class);
-        $mockViewHelperManager->shouldReceive('get')->with('placeholder')->andReturn($mockPlaceholder);
+        $mockViewHelperManager->expects('get')->with('placeholder')->andReturn($mockPlaceholder);
 
         $sut = new Action();
         $sut->setViewHelperManager($mockViewHelperManager);
@@ -74,7 +71,7 @@ final class ActionTest extends TestCase
         $mockViewHelperManager = m::mock(HelperPluginManager::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
+        $mockSl->expects('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
 
         $sut = new Action();
         $service = $sut->__invoke($mockSl, Action::class);

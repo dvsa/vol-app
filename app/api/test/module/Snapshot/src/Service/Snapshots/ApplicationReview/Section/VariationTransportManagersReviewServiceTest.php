@@ -24,10 +24,9 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class VariationTransportManagersReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private VariationTransportManagersReviewService $sut;
 
-    /** @var TransportManagersReviewService */
-    protected $mockTm;
+    private TransportManagersReviewService&m\MockInterface $mockTm;
 
     #[\Override]
     public function setUp(): void
@@ -35,7 +34,7 @@ final class VariationTransportManagersReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -104,7 +103,7 @@ final class VariationTransportManagersReviewServiceTest extends MockeryTestCase
             ->with([$tm3])
             ->andReturn(['foo' => 'bar']);
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public function testGetConfigFromDataMultipleAndNone(): void
@@ -156,6 +155,6 @@ final class VariationTransportManagersReviewServiceTest extends MockeryTestCase
             ->with([$tm3])
             ->andReturn(['foo' => 'bar']);
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 }

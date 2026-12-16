@@ -16,15 +16,9 @@ use Common\Service\Helper\FormHelperService;
  */
 final class LicenceTrailersTest extends MockeryTestCase
 {
-    /**
-     * @var LicenceTrailers
-     */
-    private $sut;
+    private LicenceTrailers $sut;
 
-    /**
-     * @var FormHelperService
-     */
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void
@@ -40,6 +34,7 @@ final class LicenceTrailersTest extends MockeryTestCase
             ->shouldReceive('setAttribute')
             ->with('class', 'govuk-button')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockForm = m::mock()
@@ -56,6 +51,7 @@ final class LicenceTrailersTest extends MockeryTestCase
                             ->shouldReceive('setTable')
                             ->with('table')
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->getMock()
@@ -80,9 +76,11 @@ final class LicenceTrailersTest extends MockeryTestCase
             ->shouldReceive('remove')
             ->with($mockForm, 'form-actions->saveAndContinue')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('alterElementLabel')
             ->with($mockSaveButton, 'internal.', FormHelperService::ALTER_LABEL_PREPEND)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->sut->getForm('request', 'table');

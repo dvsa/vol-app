@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace OlcsTest\FormService\Form\Lva\People;
 
-use Laminas\Form\ElementInterface;
 use Mockery as m;
 use Common\Form\Form;
 use Common\FormService\FormServiceManager;
@@ -14,6 +13,7 @@ use OlcsTest\FormService\Form\Lva\Traits\ButtonsAlterations;
 use Olcs\FormService\Form\Lva\People\ApplicationPeople as Sut;
 use Common\Form\Elements\Validators\TableRequiredValidator;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\Element;
 
 /**
  * Application People Test
@@ -24,15 +24,9 @@ final class ApplicationPeopleTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    /**
-     * @var Sut
-     */
-    protected $sut;
+    private Sut $sut;
 
-    /**
-     * @var FormHelperService|m\Mock
-     */
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void
@@ -46,12 +40,12 @@ final class ApplicationPeopleTest extends MockeryTestCase
     public function testGetFormAndCanModify(): void
     {
         $formActions = m::mock(Form::class);
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('cancel');
+        $formActions->expects('has')->with('cancel')->andReturn(true);
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->expects('has')->with('form-actions')->andReturn(true);
+        $form->shouldReceive('get')->with('form-actions')->times(5)->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\People')
@@ -65,32 +59,34 @@ final class ApplicationPeopleTest extends MockeryTestCase
     public function testGetFormAndCannotModify(): void
     {
         $formActions = m::mock(Form::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
+        $formActions->expects('has')->with('cancel')->andReturn(true);
 
-        $formActions->shouldReceive('remove')->once()->with('cancel');
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
 
         $formActions->shouldReceive('get')
             ->with('save')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(Element::class)
                     ->shouldReceive('setLabel')
                     ->with('lva.external.return.link')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('removeAttribute')
                     ->with('class')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('setAttribute')
                     ->with('class', 'govuk-button govuk-button--secondary')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->times(3)
             ->getMock();
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->expects('has')->with('form-actions')->andReturn(true);
+        $form->shouldReceive('get')->with('form-actions')->times(4)->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\People')
@@ -102,32 +98,34 @@ final class ApplicationPeopleTest extends MockeryTestCase
     public function testGetFormPartnership(): void
     {
         $formActions = m::mock(Form::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
+        $formActions->expects('has')->with('cancel')->andReturn(true);
 
-        $formActions->shouldReceive('remove')->once()->with('cancel');
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
 
         $formActions->shouldReceive('get')
             ->with('save')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(Element::class)
                     ->shouldReceive('setLabel')
                     ->with('lva.external.return.link')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('removeAttribute')
                     ->with('class')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('setAttribute')
                     ->with('class', 'govuk-button govuk-button--secondary')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->times(3)
             ->getMock();
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->expects('has')->with('form-actions')->andReturn(true);
+        $form->shouldReceive('get')->with('form-actions')->times(4)->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\People')
@@ -136,9 +134,11 @@ final class ApplicationPeopleTest extends MockeryTestCase
             ->shouldReceive('removeValidator')
             ->with($form, 'table->rows', TableRequiredValidator::class)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('attachValidator')
             ->with($form, 'table->rows', m::type(TableRequiredValidator::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->sut->getForm(['canModify' => false, 'isPartnership' => true]);

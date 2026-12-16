@@ -16,11 +16,11 @@ use Dvsa\Olcs\Api\Domain\Repository\Task as TaskRepository;
 use Dvsa\Olcs\Api\Domain\Repository\User as UserRepository;
 use Dvsa\Olcs\Api\Entity\User\Permission;
 use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Exception\DeleteUserException;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\Olcs\Transfer\Command\User\DeleteUser as DeleteUserCommand;
 use Dvsa\Olcs\Transfer\Result\Auth\DeleteUserResult;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 
 /**
  * Delete User
@@ -37,7 +37,7 @@ final class DeleteUser extends AbstractCommandHandler implements
 
     protected $extraRepos = ['Task', 'OrganisationUser'];
 
-    public function __construct(private ValidatableAdapterInterface $adapter)
+    public function __construct(private IdentityProviderAdapterInterface $adapter)
     {
     }
 

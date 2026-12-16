@@ -83,7 +83,7 @@ final class RestorePeopleTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ApplicationOrganisationPerson']->shouldReceive('fetchForApplicationAndPerson')
             ->with(52, 79)->once()->andReturn($appOrgPerson1);
         $this->repoMap['ApplicationOrganisationPerson']->shouldReceive('delete')
-            ->with($appOrgPerson1)->once();
+            ->with($appOrgPerson1)->once()->andReturnNull();
 
         $this->repoMap['ApplicationOrganisationPerson']->shouldReceive('fetchForApplicationAndPerson')
             ->with(52, 234)->once()->andThrow(\Dvsa\Olcs\Api\Domain\Exception\NotFoundException::class);
@@ -91,9 +91,9 @@ final class RestorePeopleTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ApplicationOrganisationPerson']->shouldReceive('fetchForApplicationAndOriginalPerson')
             ->with(52, 234)->once()->andReturn($appOrgPerson2);
         $this->repoMap['ApplicationOrganisationPerson']->shouldReceive('delete')
-            ->with($appOrgPerson2)->once();
+            ->with($appOrgPerson2)->once()->andReturnNull();
         $this->repoMap['Person']->shouldReceive('delete')
-            ->with($appOrgPerson2->getPerson())->once();
+            ->with($appOrgPerson2->getPerson())->once()->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion::class,

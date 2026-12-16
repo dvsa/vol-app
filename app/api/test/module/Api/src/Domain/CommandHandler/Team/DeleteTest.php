@@ -20,6 +20,7 @@ use Dvsa\Olcs\Transfer\Command\Team\DeleteTeam as Cmd;
 use Dvsa\Olcs\Api\Entity\User\Team as TeamEntity;
 use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea as TrafficAreaEntity;
 use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
+use Dvsa\Olcs\Api\Entity\Task\Task;
 
 /**
  * Delete Team Test
@@ -54,14 +55,14 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
     {
         $command = Cmd::create(['id' => 1]);
 
-        $mockTeam = m::mock()
-            ->shouldReceive('getId')
+        $mockTeam = m::mock(TeamEntity::class)
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->once()
-            ->shouldReceive('getTaskAllocationRules')
+            ->shouldReceive('getTaskAllocationRules')->withNoArgs()
             ->andReturn([])
             ->once()
-            ->shouldReceive('getTasks')
+            ->shouldReceive('getTasks')->withNoArgs()
             ->andReturn(['tasks'])
             ->times(3)
             ->getMock();
@@ -86,21 +87,21 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             'id' => ['tasks' => 1],
             'messages' => ['Need to reassign 1 task(s)']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithValidate(): void
     {
         $command = Cmd::create(['id' => 1, 'validate' => true]);
 
-        $mockTeam = m::mock()
-            ->shouldReceive('getId')
+        $mockTeam = m::mock(TeamEntity::class)
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->once()
-            ->shouldReceive('getTaskAllocationRules')
+            ->shouldReceive('getTaskAllocationRules')->withNoArgs()
             ->andReturn([])
             ->once()
-            ->shouldReceive('getTasks')
+            ->shouldReceive('getTasks')->withNoArgs()
             ->andReturn([])
             ->once()
             ->getMock();
@@ -135,25 +136,27 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $mockNewTeam = m::mock()
             ->shouldReceive('addTasks')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $mockTask = m::mock()
+        $mockTask = m::mock(Task::class)
             ->shouldReceive('setAssignedToTeam')
             ->with($mockNewTeam)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $tasks = new \Doctrine\Common\Collections\ArrayCollection();
         $tasks->add($mockTask);
 
-        $mockTeam = m::mock()
-            ->shouldReceive('getId')
+        $mockTeam = m::mock(TeamEntity::class)
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->twice()
-            ->shouldReceive('getTaskAllocationRules')
+            ->shouldReceive('getTaskAllocationRules')->withNoArgs()
             ->andReturn([])
             ->once()
-            ->shouldReceive('getTasks')
+            ->shouldReceive('getTasks')->withNoArgs()
             ->andReturn($tasks)
             ->times(4)
             ->getMock();
@@ -166,6 +169,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($mockTeam)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchById')
             ->with(2)
             ->andReturn($mockNewTeam)
@@ -173,9 +177,11 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockTeam)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
             ->with($mockNewTeam)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['User']
@@ -200,11 +206,11 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create(['id' => 1]);
 
-        $mockTeam = m::mock()
-            ->shouldReceive('getId')
+        $mockTeam = m::mock(TeamEntity::class)
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->once()
-            ->shouldReceive('getTaskAllocationRules')
+            ->shouldReceive('getTaskAllocationRules')->withNoArgs()
             ->andReturn(['taskAllocationRules'])
             ->once()
             ->getMock();

@@ -12,21 +12,18 @@ use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use OpenSearch\Client;
+use Dvsa\Olcs\Api\Entity\User\Team;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Db\Service\Search\Search::class)]
 final class SearchTest extends MockeryTestCase
 {
-    /** @var  SearchService */
-    private $sut;
+    private SearchService $sut;
 
-    /** @var  m\MockInterface | AuthorizationService */
-    private $mockAuthSrv;
-    /** @var  m\MockInterface | SystemParameter */
-    private $mockSPRepo;
-    /** @var  m\MockInterface | Client */
-    private $mockClient;
-    /** @var  m\MockInterface | \Dvsa\Olcs\Api\Entity\User\User */
-    private $mockUser;
+    private AuthorizationService&m\MockInterface $mockAuthSrv;
+    private SystemParameter&m\MockInterface $mockSPRepo;
+    private Client&m\MockInterface $mockClient;
+    private User&m\MockInterface $mockUser;
 
     public function setUp(): void
     {
@@ -37,8 +34,9 @@ final class SearchTest extends MockeryTestCase
 
         $this->sut = new SearchService($this->mockClient, $this->mockAuthSrv, $this->mockSPRepo);
 
-        $this->mockAuthSrv->shouldReceive('getIdentity->getUser')->andReturn($this->mockUser);
-        $this->mockUser->shouldReceive('getUser')->andReturnSelf();
+        $identity = m::mock();
+        $this->mockAuthSrv->shouldReceive('getIdentity')->withNoArgs()->zeroOrMoreTimes()->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->andReturn($this->mockUser);
 
         $mockedSmServices = [
             AuthorizationService::class => $this->mockAuthSrv,
@@ -54,11 +52,11 @@ final class SearchTest extends MockeryTestCase
     public function testFilterFunctionality(array $setFilters, array $getFilters, array $filterNames): void
     {
         // Uses fluent interface to test
-        $this->assertEquals($getFilters, $this->sut->setFilters($setFilters)->getFilters());
+        $this->assertSame($getFilters, $this->sut->setFilters($setFilters)->getFilters());
 
         //die(var_export($systemUnderTest->getFilterNames(), 1));
 
-        $this->assertEquals($filterNames, $this->sut->getFilterNames());
+        $this->assertSame($filterNames, $this->sut->getFilterNames());
     }
 
     /**
@@ -202,15 +200,19 @@ final class SearchTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('internalSearchDataProvider')]
     public function testSearchIndexInternal(mixed $excludedTeamIds, mixed $taCheckTimes, mixed $teamId, mixed $trafficAreaId): void
     {
-        $this->mockUser->shouldReceive('isAnonymous')->zeroOrMoreTimes()->andReturn(false);
+        $this->mockUser->shouldReceive('isAnonymous')->withNoArgs()->twice()->andReturn(false);
 
         $this->mockAuthSrv
-            ->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true)
-            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
+            ->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true)
+            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->once()->andReturn(false);
 
         $this->mockSPRepo->shouldReceive('fetchValue')->with(\Dvsa\Olcs\Api\Entity\System\SystemParameter::DATA_SEPARATION_TEAMS_EXEMPT)->once()->andReturn($excludedTeamIds);
-        $this->mockUser->shouldReceive('getTeam->getId')->once()->andReturn($teamId);
-        $this->mockUser->shouldReceive('getTeam->getTrafficArea->getId')->times($taCheckTimes)->andReturn($trafficAreaId);
+        $team = m::mock(Team::class);
+        $this->mockUser->shouldReceive('getTeam')->withNoArgs()->atLeast()->once()->andReturn($team);
+        $team->shouldReceive('getId')->withNoArgs()->once()->andReturn($teamId);
+        $trafficArea = m::mock();
+        $team->shouldReceive('getTrafficArea')->withNoArgs()->zeroOrMoreTimes()->andReturn($trafficArea);
+        $trafficArea->shouldReceive('getId')->withNoArgs()->times($taCheckTimes)->andReturn($trafficAreaId);
 
         $this->mockClient->expects('search')->andReturnUsing(
             function (array $params) use ($taCheckTimes, $trafficAreaId) {
@@ -245,15 +247,19 @@ final class SearchTest extends MockeryTestCase
 
     public function testSearchIndexInternalApplicationAddsNiFlagToPostFilter(): void
     {
-        $this->mockUser->shouldReceive('isAnonymous')->zeroOrMoreTimes()->andReturn(false);
+        $this->mockUser->shouldReceive('isAnonymous')->withNoArgs()->twice()->andReturn(false);
 
         $this->mockAuthSrv
-            ->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true)
-            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
+            ->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true)
+            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->once()->andReturn(false);
 
         $this->mockSPRepo->shouldReceive('fetchValue')->with(\Dvsa\Olcs\Api\Entity\System\SystemParameter::DATA_SEPARATION_TEAMS_EXEMPT)->once()->andReturn('1');
-        $this->mockUser->shouldReceive('getTeam->getId')->once()->andReturn(17);
-        $this->mockUser->shouldReceive('getTeam->getTrafficArea->getId')->once()->andReturn('N');
+        $team = m::mock(Team::class);
+        $this->mockUser->shouldReceive('getTeam')->withNoArgs()->twice()->andReturn($team);
+        $team->shouldReceive('getId')->withNoArgs()->once()->andReturn(17);
+        $trafficArea = m::mock();
+        $team->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
+        $trafficArea->shouldReceive('getId')->withNoArgs()->once()->andReturn('N');
 
         $this->mockClient->expects('search')->andReturnUsing(
             function (array $params) {
@@ -272,11 +278,11 @@ final class SearchTest extends MockeryTestCase
 
     public function testSearchIndexExternal(): void
     {
-        $this->mockUser->shouldReceive('isAnonymous')->zeroOrMoreTimes()->andReturn(false);
+        $this->mockUser->shouldReceive('isAnonymous')->withNoArgs()->twice()->andReturn(false);
 
         $this->mockAuthSrv
-            ->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)
-            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
+            ->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)
+            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->once()->andReturn(true);
 
         $this->mockClient->expects('search')->andReturnUsing(
             function (array $params) {
@@ -318,11 +324,7 @@ final class SearchTest extends MockeryTestCase
 
     public function testSearchIndexAnon(): void
     {
-        $this->mockUser->shouldReceive('isAnonymous')->zeroOrMoreTimes()->andReturn(true);
-
-        $this->mockAuthSrv
-            ->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)
-            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
+        $this->mockUser->shouldReceive('isAnonymous')->withNoArgs()->twice()->andReturn(true);
 
         $this->mockClient->expects('search')->andReturnUsing(
             function (array $params) {
@@ -348,11 +350,10 @@ final class SearchTest extends MockeryTestCase
 
     public function testSearchIndexQueryTemplateNotFound(): void
     {
-        $this->mockUser->shouldReceive('isAnonymous')->zeroOrMoreTimes()->andReturn(false);
+        $this->mockUser->shouldReceive('isAnonymous')->withNoArgs()->once()->andReturn(false);
 
         $this->mockAuthSrv
-            ->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true)
-            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
+            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->once()->andReturn(true);
 
         $this->expectException(
             \RuntimeException::class
@@ -448,11 +449,11 @@ final class SearchTest extends MockeryTestCase
 
     public function testSearchUnderMaxResults(): void
     {
-        $this->mockUser->shouldReceive('isAnonymous')->zeroOrMoreTimes()->andReturn(false);
+        $this->mockUser->shouldReceive('isAnonymous')->withNoArgs()->twice()->andReturn(false);
 
         $this->mockAuthSrv
-            ->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)
-            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
+            ->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)
+            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->once()->andReturn(true);
 
         $this->mockClient->expects('search')->andReturn(
             ['hits' => ['total' => ['value' => SearchService::MAX_NUMBER_OF_RESULTS - 1, 'relation' => 'eq'], 'hits' => []]]
@@ -465,11 +466,11 @@ final class SearchTest extends MockeryTestCase
 
     public function testSearchOverMaxResults(): void
     {
-        $this->mockUser->shouldReceive('isAnonymous')->zeroOrMoreTimes()->andReturn(false);
+        $this->mockUser->shouldReceive('isAnonymous')->withNoArgs()->twice()->andReturn(false);
 
         $this->mockAuthSrv
-            ->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)
-            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
+            ->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)
+            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->once()->andReturn(true);
 
         $this->mockClient->expects('search')->andReturn(
             ['hits' => ['total' => ['value' => SearchService::MAX_NUMBER_OF_RESULTS + 1, 'relation' => 'gte'], 'hits' => []]]
@@ -481,11 +482,11 @@ final class SearchTest extends MockeryTestCase
 
     public function testSearchShapesHitsAndAggregationsIntoTheResponse(): void
     {
-        $this->mockUser->shouldReceive('isAnonymous')->zeroOrMoreTimes()->andReturn(false);
+        $this->mockUser->shouldReceive('isAnonymous')->withNoArgs()->twice()->andReturn(false);
 
         $this->mockAuthSrv
-            ->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)
-            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
+            ->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)
+            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->once()->andReturn(true);
 
         $this->mockClient->expects('search')->andReturn(
             [
@@ -513,11 +514,7 @@ final class SearchTest extends MockeryTestCase
 
     public function testSearchWithAnEmptyResponseReturnsNoResults(): void
     {
-        $this->mockUser->shouldReceive('isAnonymous')->zeroOrMoreTimes()->andReturn(true);
-
-        $this->mockAuthSrv
-            ->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)
-            ->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
+        $this->mockUser->shouldReceive('isAnonymous')->withNoArgs()->twice()->andReturn(true);
 
         $this->mockClient->expects('search')->andReturn([]);
 

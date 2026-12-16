@@ -56,10 +56,10 @@ final class PrintLettersTest extends TestCase
         ];
     }
 
-    public function testGetMethod()
+    public function testGetMethod(): void
     {
         $command = PrintLetters::create(['ids' => [1], 'method' => 'printAndPost']);
 
-        $this->assertEquals('printAndPost', $command->getMethod());
+        $this->assertSame('printAndPost', $command->getMethod());
     }
 }

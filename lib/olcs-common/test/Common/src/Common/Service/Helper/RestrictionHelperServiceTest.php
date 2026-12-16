@@ -37,7 +37,7 @@ final class RestrictionHelperServiceTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('isRestrictionSatisfiedProvider')]
     public function testIsRestrictionSatisfied($restrictions, $accessKeys, $expected): void
     {
-        $this->assertEquals($expected, $this->helper->isRestrictionSatisfied($restrictions, $accessKeys));
+        $this->assertSame($expected, $this->helper->isRestrictionSatisfied($restrictions, $accessKeys));
     }
 
     /**

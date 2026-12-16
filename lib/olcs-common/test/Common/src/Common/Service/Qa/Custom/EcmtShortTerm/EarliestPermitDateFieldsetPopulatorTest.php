@@ -25,13 +25,13 @@ final class EarliestPermitDateFieldsetPopulatorTest extends MockeryTestCase
         $requestedDate = '2020-03-15';
 
         $translator = m::mock(TranslationHelperService::class);
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->with('qanda.ecmt-short-term.earliest-permit-date.inset')
             ->andReturn('Earliest permit date inset');
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->with('qanda.ecmt-short-term.earliest-permit-date.hint.line-1')
             ->andReturn('Earliest permit date hint line 1');
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->with('qanda.ecmt-short-term.earliest-permit-date.hint.line-2')
             ->andReturn('Earliest permit date hint line 2');
 
@@ -47,7 +47,8 @@ final class EarliestPermitDateFieldsetPopulatorTest extends MockeryTestCase
             ->with($fieldset, 'insetAndHint', $expectedMarkup)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $expectedElementSpecification = [
             'name' => 'qaElement',
@@ -65,7 +66,8 @@ final class EarliestPermitDateFieldsetPopulatorTest extends MockeryTestCase
             ->with($expectedElementSpecification)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $earliestPermitDateFieldsetPopulator = new EarliestPermitDateFieldsetPopulator($translator, $htmlAdder);
 

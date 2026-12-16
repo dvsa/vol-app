@@ -58,7 +58,7 @@ abstract class AbstractUpdateStatusTestCase extends AbstractCommandHandlerTestCa
         $this->application->setApplicationCompletion($this->applicationCompletion);
         $this->application->setLicence($this->licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($this->command, Query::HYDRATE_OBJECT)
             ->andReturn($this->application);
     }
@@ -67,18 +67,19 @@ abstract class AbstractUpdateStatusTestCase extends AbstractCommandHandlerTestCa
     {
         $this->commonExpectations($this->section . ' section status is unchanged');
 
-        $this->assertEquals($status, $this->applicationCompletion->{'get' . $this->section . 'Status'}());
+        $this->assertSame($status, $this->applicationCompletion->{'get' . $this->section . 'Status'}());
     }
 
     protected function expectStatusChange(mixed $status): void
     {
         $this->repoMap['Application']->shouldReceive('save')
             ->once()
-            ->with($this->application);
+            ->with($this->application)
+            ->andReturnNull();
 
         $this->commonExpectations($this->section . ' section status has been updated');
 
-        $this->assertEquals($status, $this->applicationCompletion->{'get' . $this->section . 'Status'}());
+        $this->assertSame($status, $this->applicationCompletion->{'get' . $this->section . 'Status'}());
     }
 
     protected function commonExpectations(mixed $message): void
@@ -90,6 +91,6 @@ abstract class AbstractUpdateStatusTestCase extends AbstractCommandHandlerTestCa
             'messages' => [$message]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

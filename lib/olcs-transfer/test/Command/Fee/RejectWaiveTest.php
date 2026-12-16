@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Fee\RejectWaive;
  */
 final class RejectWaiveTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 111,
@@ -20,7 +20,7 @@ final class RejectWaiveTest extends \PHPUnit\Framework\TestCase
 
         $command = RejectWaive::create($data);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals(1, $command->getVersion());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame(1, $command->getVersion());
     }
 }

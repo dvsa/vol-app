@@ -31,6 +31,7 @@ use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Letter\LetterInstance;
 
 /**
  * PreviewComposition
@@ -41,16 +42,16 @@ use Mockery as m;
  */
 final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
 {
-    private $mockPreviewService;
-    private $mockMasterTemplateResolver;
-    private $mockAuthService;
+    private LetterPreviewService&m\MockInterface $mockPreviewService;
+    private MasterTemplateResolver&m\MockInterface $mockMasterTemplateResolver;
+    private AuthorizationService&m\MockInterface $mockAuthService;
 
     public function setUp(): void
     {
         $this->mockPreviewService = m::mock(LetterPreviewService::class);
         $this->mockMasterTemplateResolver = m::mock(MasterTemplateResolver::class);
         $this->mockAuthService = m::mock(AuthorizationService::class);
-        $this->mockAuthService->shouldReceive('getIdentity')->andReturnNull()->byDefault();
+        $this->mockAuthService->expects('getIdentity')->andReturnNull()->byDefault();
 
         // The resolver, composer and diagnostics are pure and are the whole point of the shared
         // path -- mocking them here would let the preview drift from real generation, which is
@@ -119,20 +120,21 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
         $typeSections = [];
         foreach ($sections as $displayOrder => $section) {
             $typeSection = m::mock(LetterTypeSectionEntity::class)->makePartial();
-            $typeSection->shouldReceive('getLetterSection')->andReturn($section);
-            $typeSection->shouldReceive('getDisplayOrder')->andReturn($displayOrder);
-            $typeSection->shouldReceive('getIsRequired')->andReturn(false);
+            $typeSection->shouldReceive('getLetterSection')->withNoArgs()->andReturn($section);
+            $typeSection->shouldReceive('getDisplayOrder')->withNoArgs()->andReturn($displayOrder);
+            $typeSection->shouldReceive('getIsRequired')->withNoArgs()->andReturn(false);
             $typeSections[] = $typeSection;
         }
 
-        $letterType->shouldReceive('getLetterTypeSections')->andReturn(new ArrayCollection($typeSections));
+        $letterType->shouldReceive('getLetterTypeSections')
+            ->withNoArgs()->andReturn(new ArrayCollection($typeSections));
 
         return $letterType;
     }
 
     private function expectRender(string $html = '<p>rendered</p>'): void
     {
-        $this->mockMasterTemplateResolver->shouldReceive('resolve')->andReturn(null);
+        $this->mockMasterTemplateResolver->expects('resolve')->andReturn(null);
         $this->mockPreviewService->shouldReceive('renderPreview')->once()->andReturn($html);
     }
 
@@ -162,9 +164,9 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
         $this->repoMap['LetterSection']->shouldReceive('fetchById')->with(42)->once()->andReturn($proposed);
 
         $captured = null;
-        $this->mockMasterTemplateResolver->shouldReceive('resolve')->andReturn(null);
+        $this->mockMasterTemplateResolver->expects('resolve')->andReturn(null);
         $this->mockPreviewService->shouldReceive('renderPreview')->once()
-            ->andReturnUsing(function ($letterInstance) use (&$captured) {
+            ->andReturnUsing(function (LetterInstance $letterInstance) use (&$captured) {
                 $captured = $letterInstance;
                 return '<p>rendered</p>';
             });
@@ -187,14 +189,14 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
         $first = $this->sectionWithDefaultVariant('first');
         $second = $this->sectionWithDefaultVariant('second');
 
-        $this->repoMap['LetterType']->shouldReceive('fetchById')->andReturn($this->letterType(7));
-        $this->repoMap['LetterSection']->shouldReceive('fetchById')->with(1)->andReturn($first);
-        $this->repoMap['LetterSection']->shouldReceive('fetchById')->with(2)->andReturn($second);
+        $this->repoMap['LetterType']->expects('fetchById')->with(7)->andReturn($this->letterType(7));
+        $this->repoMap['LetterSection']->expects('fetchById')->with(1)->andReturn($first);
+        $this->repoMap['LetterSection']->expects('fetchById')->with(2)->andReturn($second);
 
         $captured = null;
-        $this->mockMasterTemplateResolver->shouldReceive('resolve')->andReturn(null);
+        $this->mockMasterTemplateResolver->expects('resolve')->andReturn(null);
         $this->mockPreviewService->shouldReceive('renderPreview')->once()
-            ->andReturnUsing(function ($letterInstance) use (&$captured) {
+            ->andReturnUsing(function (LetterInstance $letterInstance) use (&$captured) {
                 $captured = $letterInstance;
                 return '';
             });
@@ -214,14 +216,14 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
      */
     public function testAnUnresolvableSectionIsReportedRatherThanRendered(): void
     {
-        $this->repoMap['LetterType']->shouldReceive('fetchById')->andReturn($this->letterType(7));
-        $this->repoMap['LetterSection']->shouldReceive('fetchById')->with(9)
+        $this->repoMap['LetterType']->expects('fetchById')->with(7)->andReturn($this->letterType(7));
+        $this->repoMap['LetterSection']->expects('fetchById')->with(9)
             ->andReturn($this->sectionOnlyMatchingPsv('psv-only'));
 
         $captured = null;
-        $this->mockMasterTemplateResolver->shouldReceive('resolve')->andReturn(null);
+        $this->mockMasterTemplateResolver->expects('resolve')->andReturn(null);
         $this->mockPreviewService->shouldReceive('renderPreview')->once()
-            ->andReturnUsing(function ($letterInstance) use (&$captured) {
+            ->andReturnUsing(function (LetterInstance $letterInstance) use (&$captured) {
                 $captured = $letterInstance;
                 return '';
             });
@@ -254,11 +256,11 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId(7);
-        $licence->shouldReceive('getGoodsOrPsv')->andReturn($goodsOrPsv);
-        $licence->shouldReceive('isNi')->andReturn(false);
-        $licence->shouldReceive('getOrganisation')->andReturn($organisation);
+        $licence->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $licence->expects('isNi')->withNoArgs()->andReturn(false);
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
 
-        $this->repoMap['LetterType']->shouldReceive('fetchById')->andReturn($this->letterType(7));
+        $this->repoMap['LetterType']->expects('fetchById')->with(7)->andReturn($this->letterType(7));
         $this->repoMap['Licence']->shouldReceive('fetchById')->with(7)->once()->andReturn($licence);
         $this->expectRender();
 
@@ -286,7 +288,7 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
      */
     public function testStringBooleanOverridesAreNormalisedToRealBooleans(): void
     {
-        $this->repoMap['LetterType']->shouldReceive('fetchById')->andReturn($this->letterType(7));
+        $this->repoMap['LetterType']->expects('fetchById')->with(7)->andReturn($this->letterType(7));
         $this->expectRender();
 
         $result = $this->sut->handleCommand(Cmd::create([
@@ -310,10 +312,10 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
     {
         $masterTemplate = m::mock(MasterTemplateEntity::class)->makePartial();
 
-        $this->repoMap['LetterType']->shouldReceive('fetchById')->andReturn($this->letterType(7));
+        $this->repoMap['LetterType']->expects('fetchById')->with(7)->andReturn($this->letterType(7));
         $this->mockMasterTemplateResolver->shouldReceive('resolve')->once()->andReturn($masterTemplate);
         $this->mockPreviewService->shouldReceive('renderPreview')->once()
-            ->with(m::any(), $masterTemplate, m::any(), m::any(), m::any(), m::any())->andReturn('');
+            ->with(m::any(), $masterTemplate, false, m::any(), true, null)->andReturn('');
 
         $this->sut->handleCommand(Cmd::create(['letterType' => 7]));
     }
@@ -325,10 +327,10 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
      */
     public function testRegionOverrideReachesTheRenderer(): void
     {
-        $this->repoMap['LetterType']->shouldReceive('fetchById')->andReturn($this->letterType(7));
-        $this->mockMasterTemplateResolver->shouldReceive('resolve')->andReturn(null);
+        $this->repoMap['LetterType']->expects('fetchById')->with(7)->andReturn($this->letterType(7));
+        $this->mockMasterTemplateResolver->expects('resolve')->andReturn(null);
         $this->mockPreviewService->shouldReceive('renderPreview')->once()
-            ->with(m::any(), m::any(), m::any(), m::any(), m::any(), true)
+            ->with(m::any(), null, false, m::any(), true, true)
             ->andReturn('');
 
         $this->sut->handleCommand(Cmd::create(['letterType' => 7, 'isNi' => '1']));
@@ -343,15 +345,15 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
     {
         $user = m::mock(UserEntity::class);
         $identity = m::mock();
-        $identity->shouldReceive('getUser')->andReturn($user);
-        $this->mockAuthService->shouldReceive('getIdentity')->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()->andReturn($user);
+        $this->mockAuthService->expects('getIdentity')->withNoArgs()->andReturn($identity);
 
-        $this->repoMap['LetterType']->shouldReceive('fetchById')->andReturn($this->letterType(7));
+        $this->repoMap['LetterType']->expects('fetchById')->with(7)->andReturn($this->letterType(7));
 
         $captured = null;
-        $this->mockMasterTemplateResolver->shouldReceive('resolve')->andReturn(null);
+        $this->mockMasterTemplateResolver->expects('resolve')->andReturn(null);
         $this->mockPreviewService->shouldReceive('renderPreview')->once()
-            ->andReturnUsing(function ($letterInstance) use (&$captured) {
+            ->andReturnUsing(function (LetterInstance $letterInstance) use (&$captured) {
                 $captured = $letterInstance;
                 return '';
             });
@@ -367,7 +369,7 @@ final class PreviewCompositionTest extends AbstractCommandHandlerTestCase
      */
     public function testNothingIsPersisted(): void
     {
-        $this->repoMap['LetterType']->shouldReceive('fetchById')->andReturn($this->letterType(7));
+        $this->repoMap['LetterType']->expects('fetchById')->with(7)->andReturn($this->letterType(7));
         $this->repoMap['LetterType']->shouldReceive('save')->never();
         $this->expectRender();
 

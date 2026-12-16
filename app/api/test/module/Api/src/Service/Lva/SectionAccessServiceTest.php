@@ -29,14 +29,10 @@ final class SectionAccessServiceTest extends MockeryTestCase
      */
     private $sut;
 
-    /** @var m\MockInterface */
-    private $mockRestrictionHelper;
-    /** @var  m\MockInterface */
-    private $sectionConfig;
-    /** @var  m\MockInterface */
-    private $authService;
-    /** @var ToggleService|m\MockInterface */
-    private $toggleService;
+    private RestrictionService&m\MockInterface $mockRestrictionHelper;
+    private m\MockInterface $sectionConfig;
+    private AuthorizationService&m\MockInterface $authService;
+    private ToggleService&m\MockInterface $toggleService;
 
     #[\Override]
     public function setUp(): void
@@ -57,11 +53,10 @@ final class SectionAccessServiceTest extends MockeryTestCase
 
         $sm = m::mock(ServiceManager::class);
 
-        $sm->shouldReceive('setService')
+        $sm->shouldReceive('setService')->times(4)
             ->andReturnUsing(
-                function ($alias, $service) use ($sm) {
-                    $sm->shouldReceive('get')->with($alias)->andReturn($service);
-                    $sm->shouldReceive('has')->with($alias)->andReturn(true);
+                function (string $alias, $service) use ($sm) {
+                    $sm->expects('get')->with($alias)->andReturn($service);
                     return $sm;
                 }
             );
@@ -90,7 +85,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
             'financial_evidence_assessment' => [],
         ];
 
-        $this->sectionConfig->shouldReceive('getAll')
+        $this->sectionConfig->shouldReceive('getAll')->withNoArgs()
             ->andReturn($sections);
     }
 
@@ -117,7 +112,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
 
         /** @var Licence|m\MockInterface $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('hasApprovedUnfulfilledConditions')
+        $licence->expects('hasApprovedUnfulfilledConditions')->withNoArgs()
             ->andReturn(false);
 
         /** @var Application $application */
@@ -130,7 +125,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
         $application->setPsvWhichVehicleSizes($vehicleSizes);
         $application->setPsvOperateSmallVhl('Y');
 
-        $this->authService->shouldReceive('isGranted')
+        $this->authService->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
@@ -163,7 +158,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
             $expected['financial_evidence_assessment'] = [];
         }
 
-        $this->assertEquals($expected, $sections);
+        $this->assertSame($expected, $sections);
     }
 
     public static function idpToggleProvider(): array
@@ -197,7 +192,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
 
         /** @var Licence|m\MockInterface $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('hasApprovedUnfulfilledConditions')
+        $licence->expects('hasApprovedUnfulfilledConditions')->withNoArgs()
             ->andReturn(true);
 
         /** @var Application $application */
@@ -211,12 +206,13 @@ final class SectionAccessServiceTest extends MockeryTestCase
         $application->setPsvOperateSmallVhl('Y');
         $application->setApplicationCompletion($appCompletion);
 
-        $this->authService->shouldReceive('isGranted')
+        $this->authService->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(false);
 
-        $this->sectionConfig->shouldReceive('setVariationCompletion')
-            ->with($appCompletion);
+        $this->sectionConfig->expects('setVariationCompletion')
+            ->with($appCompletion)
+            ->andReturnNull();
 
         $expectedAccess = [
             'external',
@@ -243,7 +239,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $sections);
+        $this->assertSame($expected, $sections);
     }
 
     public function testGetAccessibleSectionsForLicence(): void
@@ -261,7 +257,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
             ->andReturn('EXPECTED')
             ->getMock();
 
-        $this->assertEquals('EXPECTED', $sut->getAccessibleSectionsForLicence($mockLic));
+        $this->assertSame('EXPECTED', $sut->getAccessibleSectionsForLicence($mockLic));
     }
 
     public function testGetAccessibleSectionsForLicenceContinuation(): void
@@ -279,7 +275,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
             ->andReturn('EXPECTED')
             ->getMock();
 
-        $this->assertEquals('EXPECTED', $sut->getAccessibleSectionsForLicenceContinuation($mockLic));
+        $this->assertSame('EXPECTED', $sut->getAccessibleSectionsForLicenceContinuation($mockLic));
     }
 
     /**
@@ -287,11 +283,11 @@ final class SectionAccessServiceTest extends MockeryTestCase
      */
     private function setSharedMockRestrictionHelperExpectations(mixed $access): void
     {
-        $this->mockRestrictionHelper->shouldReceive('isRestrictionSatisfied')
+        $this->mockRestrictionHelper->expects('isRestrictionSatisfied')
             ->with(['access'], $access, 'has_access')
             ->andReturn(true);
 
-        $this->mockRestrictionHelper->shouldReceive('isRestrictionSatisfied')
+        $this->mockRestrictionHelper->expects('isRestrictionSatisfied')
             ->with(['no-access'], $access, 'hasnt_got_access')
             ->andReturn(false);
     }
@@ -308,7 +304,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
 
         /** @var Licence|m\MockInterface $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('hasApprovedUnfulfilledConditions')
+        $licence->expects('hasApprovedUnfulfilledConditions')->withNoArgs()
             ->andReturn(false);
 
         /** @var Application $application */
@@ -322,7 +318,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
         $application->setPrevHasLicence('N');
         $application->setPrevHadLicence('N');
 
-        $this->authService->shouldReceive('isGranted')
+        $this->authService->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
@@ -351,7 +347,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $sections);
+        $this->assertSame($expected, $sections);
     }
 
     public function testGetAccessibleSectionsApplicationKnowledgeExperienceNotRequiredWhenToggleDisabled(): void
@@ -366,7 +362,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
 
         /** @var Licence|m\MockInterface $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('hasApprovedUnfulfilledConditions')
+        $licence->expects('hasApprovedUnfulfilledConditions')->withNoArgs()
             ->andReturn(false);
 
         /** @var Application $application */
@@ -387,7 +383,7 @@ final class SectionAccessServiceTest extends MockeryTestCase
             ->once()
             ->andReturn(false);
 
-        $this->authService->shouldReceive('isGranted')
+        $this->authService->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
@@ -416,6 +412,6 @@ final class SectionAccessServiceTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $sections);
+        $this->assertSame($expected, $sections);
     }
 }

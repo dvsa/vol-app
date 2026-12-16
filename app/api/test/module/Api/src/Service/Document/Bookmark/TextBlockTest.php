@@ -42,7 +42,7 @@ final class TextBlockTest extends \PHPUnit\Framework\TestCase
 
         /** @var DomainQry\Bookmark\DocParagraphBundle $query */
         $query = $actual[1];
-        $this->assertEquals(8888, $query->getId());
+        $this->assertSame(8888, $query->getId());
     }
 
     public function testRenderConcatenatesParagraphsWithNewlines(): void
@@ -58,7 +58,7 @@ final class TextBlockTest extends \PHPUnit\Framework\TestCase
 
         $result = $bookmark->render();
 
-        $this->assertEquals(
+        $this->assertSame(
             "Para 1\nPara 2\nPara 3",
             $result
         );
@@ -71,6 +71,6 @@ final class TextBlockTest extends \PHPUnit\Framework\TestCase
 
         $result = $bookmark->render();
 
-        $this->assertEquals('foo bar', $result);
+        $this->assertSame('foo bar', $result);
     }
 }

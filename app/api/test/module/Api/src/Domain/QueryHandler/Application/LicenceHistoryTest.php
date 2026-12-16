@@ -38,7 +38,7 @@ final class LicenceHistoryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockLicence = m::mock()
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])->times(7)
             ->andReturn('licence')
             ->getMock();
 
@@ -124,6 +124,6 @@ final class LicenceHistoryTest extends QueryHandlerTestCase
         ];
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals($result->serialize(), $expected);
+        $this->assertSame($result->serialize(), $expected);
     }
 }

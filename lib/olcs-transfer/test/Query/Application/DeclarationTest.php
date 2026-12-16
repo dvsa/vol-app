@@ -11,10 +11,10 @@ use Dvsa\Olcs\Transfer\Query\Application\Declaration;
  */
 final class DeclarationTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $command = Declaration::create(['id' => 111, 'foo' => 'bar']);
 
-        $this->assertEquals(111, $command->getId());
+        $this->assertSame(111, $command->getId());
     }
 }

@@ -7,6 +7,7 @@ namespace CommonTest\Common\FormService\Form\Lva;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\LicenceVariationVehicles;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Licence Variation Vehicles Test
@@ -15,9 +16,9 @@ use Common\FormService\Form\Lva\LicenceVariationVehicles;
  */
 final class LicenceVariationVehiclesTest extends MockeryTestCase
 {
-    protected $sut;
+    private LicenceVariationVehicles $sut;
 
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void
@@ -34,9 +35,11 @@ final class LicenceVariationVehiclesTest extends MockeryTestCase
         $this->formHelper->shouldReceive('remove')
             ->once()
             ->with($mockForm, 'data->hasEnteredReg')
+            ->andReturnNull()
             ->shouldReceive('remove')
             ->once()
-            ->with($mockForm, 'data->notice');
+            ->with($mockForm, 'data->notice')
+            ->andReturnNull();
 
         $this->sut->alterForm($mockForm);
     }

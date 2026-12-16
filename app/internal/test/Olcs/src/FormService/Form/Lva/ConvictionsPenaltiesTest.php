@@ -11,6 +11,7 @@ use Common\Service\Helper\UrlHelperService;
 use Laminas\Form\ElementInterface;
 use Olcs\FormService\Form\Lva\ConvictionsPenalties;
 use Mockery as m;
+use Laminas\Form\FieldsetInterface;
 
 /**
  * Convictions & Penalties Form Service Test
@@ -20,8 +21,8 @@ use Mockery as m;
 final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
 {
     protected $classToTest = ConvictionsPenalties::class;
-    protected $translator;
-    protected $urlHelper;
+    private TranslationHelperService&m\MockInterface $translator;
+    private UrlHelperService&m\MockInterface $urlHelper;
 
 
     public function setUp(): void
@@ -38,7 +39,7 @@ final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
         // Mocks
         $mockForm = m::mock(\Common\Form\Form::class);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')->with(\Lva\ConvictionsPenalties::class)
             ->andReturn($mockForm);
 
         $mockForm
@@ -46,7 +47,7 @@ final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
             ->with('form-actions')
             ->once()
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('save')
                     ->once()
@@ -55,26 +56,28 @@ final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
                             ->shouldReceive('setLabel')
                             ->with('internal.save.button')
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->getMock()
             )
             ->getMock();
 
-        $ConvictionsReadMoreLink = m::mock(ElementInterface::class);
+        $ConvictionsReadMoreLink = m::mock(FieldsetInterface::class);
         $ConvictionsReadMoreLink
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('readMoreLink')->andReturn(
-                m::mock(ActionLink::class)->shouldReceive('setValue')->once()->with('dummy-url')->getMock()
+                m::mock(ActionLink::class)->shouldReceive('setValue')->once()->with('dummy-url')
+                    ->andReturnNull()->getMock()
             )->getMock();
 
         $mockForm
-            ->shouldReceive('get')->with('convictionsReadMoreLink')->andReturn(
+            ->expects('get')->with('convictionsReadMoreLink')->andReturn(
                 $ConvictionsReadMoreLink
             )->getMock();
 
         $this->translator
-            ->shouldReceive('translate')
+            ->expects('translate')
             ->with('convictions-and-penalties-guidance-route-param')
             ->andReturn('dummy-translated-param');
 

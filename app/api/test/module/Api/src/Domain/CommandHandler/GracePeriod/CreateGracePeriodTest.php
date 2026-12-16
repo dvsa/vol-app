@@ -64,7 +64,7 @@ final class CreateGracePeriodTest extends AbstractCommandHandlerTestCase
                 function (GracePeriod $gracePeriod) use ($data, $type) {
                     $this->assertSame($gracePeriod->getStartDate()->format('Y-m-d'), $data['startDate']);
                     $this->assertSame($gracePeriod->getEndDate()->format('Y-m-d'), $data['endDate']);
-                    $this->assertEquals($gracePeriod->getDescription(), $data['description']);
+                    $this->assertSame($gracePeriod->getDescription(), $data['description']);
                     $this->assertSame($type, $gracePeriod->getGracePeriodType());
                 }
             );
@@ -80,6 +80,6 @@ final class CreateGracePeriodTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

@@ -27,7 +27,7 @@ final class SubmissionSectionDetailsTest extends TestCase
 
         $mockViewHelper = m::mock('Olcs\View\Helper\SubmissionSectionOverview[__invoke]');
 
-        $mockViewHelper->shouldReceive('__invoke');
+        $mockViewHelper->shouldReceive('__invoke')->andReturnNull();
         $mockView->shouldReceive('plugin')->andReturn($mockViewHelper);
 
         $sut->setView($mockView);
@@ -54,7 +54,7 @@ final class SubmissionSectionDetailsTest extends TestCase
 
         $sut->setView($mockView);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $sut(
                 $input['submissionSection'],

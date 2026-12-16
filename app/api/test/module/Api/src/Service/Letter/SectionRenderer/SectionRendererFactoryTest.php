@@ -21,10 +21,10 @@ final class SectionRendererFactoryTest extends MockeryTestCase
         $mockVolGrabService = m::mock(VolGrabReplacementService::class);
 
         $mockContainer = m::mock(ContainerInterface::class);
-        $mockContainer->shouldReceive('get')
+        $mockContainer->expects('get')
             ->with(ConverterService::class)
             ->andReturn($mockConverterService);
-        $mockContainer->shouldReceive('get')
+        $mockContainer->expects('get')
             ->with(VolGrabReplacementService::class)
             ->andReturn($mockVolGrabService);
 

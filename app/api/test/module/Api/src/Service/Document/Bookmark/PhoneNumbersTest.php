@@ -29,7 +29,7 @@ final class PhoneNumbersTest extends MockeryTestCase
         $bookmark = new PhoneNumbers();
         $bookmark->setData([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $bookmark->render()
         );
@@ -132,7 +132,7 @@ final class PhoneNumbersTest extends MockeryTestCase
         $bookmark->setParser($mockParser);
 
         $rendered = 'header1|header2|row1|row2|row3|row4|emptyrow|';
-        $this->assertEquals(
+        $this->assertSame(
             $rendered,
             $bookmark->render()
         );
@@ -143,7 +143,7 @@ final class PhoneNumbersTest extends MockeryTestCase
         $bookmark = m::mock(PhoneNumbers::class)
             ->makePartial()
             ->shouldAllowMockingProtectedMethods()
-            ->shouldReceive('getSnippet')->with('CHECKLIST_2CELL_TABLE')->andReturn('snippet')->getMock();
+            ->expects('getSnippet')->with('CHECKLIST_2CELL_TABLE')->andReturn('snippet')->getMock();
 
         $bookmark->setData([
             'correspondenceCd' => [
@@ -156,7 +156,7 @@ final class PhoneNumbersTest extends MockeryTestCase
 
         $seen = [];
         $parser = m::mock(\Dvsa\Olcs\Api\Service\Document\Parser\RtfParser::class);
-        $parser->shouldReceive('replace')->andReturnUsing(function ($snippet, $tokens) use (&$seen) {
+        $parser->shouldReceive('replace')->times(7)->andReturnUsing(function (string $snippet, array $tokens) use (&$seen) {
             $seen[] = $tokens;
             return '';
         });

@@ -37,23 +37,25 @@ final class UpdateCheckAnswersTest extends AbstractCommandHandlerTestCase
 
         $command = UpdateCheckAnswersCmd::create($cmdData);
 
-        $irhpApplicationEntity = m::mock(IrhpApplicationEntity::class);
-        $irhpApplicationEntity->shouldReceive('isBilateral')
+        $irhpApplicationEntity = m::mock(IrhpApplication::class);
+        $irhpApplicationEntity->expects('isBilateral')
             ->withNoArgs()
             ->andReturnFalse()
             ->shouldReceive('updateCheckAnswers')
             ->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getId')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($irhpApplicationId);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrhpApplication']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($irhpApplicationEntity)
             ->shouldReceive('save')
             ->with($irhpApplicationEntity)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitApplication']->shouldReceive('fetchById')
             ->never();
@@ -69,7 +71,7 @@ final class UpdateCheckAnswersTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleQueryForBilateral(): void
@@ -84,36 +86,38 @@ final class UpdateCheckAnswersTest extends AbstractCommandHandlerTestCase
 
         $command = UpdateCheckAnswersCmd::create($cmdData);
 
-        $irhpApplicationEntity = m::mock(IrhpApplicationEntity::class);
-        $irhpApplicationEntity->shouldReceive('isBilateral')
+        $irhpApplicationEntity = m::mock(IrhpApplication::class);
+        $irhpApplicationEntity->expects('isBilateral')
             ->withNoArgs()
             ->andReturnTrue()
             ->shouldReceive('updateCheckAnswers')
             ->never();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrhpApplication']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($irhpApplicationEntity)
             ->shouldReceive('save')
             ->never();
 
-        $irhpPermitApplicationEntity = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitApplicationEntity->shouldReceive('getIrhpApplication')
+        $irhpPermitApplicationEntity = m::mock(IrhpPermitApplication::class);
+        $irhpPermitApplicationEntity->expects('getIrhpApplication')
             ->withNoArgs()
             ->andReturn($irhpApplicationEntity)
             ->shouldReceive('updateCheckAnswers')
             ->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getId')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($irhpPermitApplicationId);
 
-        $this->repoMap['IrhpPermitApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermitApplication']->expects('fetchById')
             ->with($irhpPermitApplicationId)
             ->andReturn($irhpPermitApplicationEntity)
             ->shouldReceive('save')
             ->with($irhpPermitApplicationEntity)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -126,7 +130,7 @@ final class UpdateCheckAnswersTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleQueryForBilateralMismatchedIds(): void
@@ -144,27 +148,27 @@ final class UpdateCheckAnswersTest extends AbstractCommandHandlerTestCase
 
         $command = UpdateCheckAnswersCmd::create($cmdData);
 
-        $irhpApplicationEntity = m::mock(IrhpApplicationEntity::class);
-        $irhpApplicationEntity->shouldReceive('isBilateral')
+        $irhpApplicationEntity = m::mock(IrhpApplication::class);
+        $irhpApplicationEntity->expects('isBilateral')
             ->withNoArgs()
             ->andReturnTrue()
             ->shouldReceive('updateCheckAnswers')
             ->never();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrhpApplication']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($irhpApplicationEntity)
             ->shouldReceive('save')
             ->never();
 
-        $irhpPermitApplicationEntity = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitApplicationEntity->shouldReceive('getIrhpApplication')
+        $irhpPermitApplicationEntity = m::mock(IrhpPermitApplication::class);
+        $irhpPermitApplicationEntity->expects('getIrhpApplication')
             ->withNoArgs()
             ->andReturnNull()
             ->shouldReceive('updateCheckAnswers')
             ->never();
 
-        $this->repoMap['IrhpPermitApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermitApplication']->expects('fetchById')
             ->with($irhpPermitApplicationId)
             ->andReturn($irhpPermitApplicationEntity)
             ->shouldReceive('save')

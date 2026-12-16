@@ -23,11 +23,11 @@ final class PrintJobTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(200, $command->getId());
-        $this->assertEquals([101, 102], $command->getDocuments());
-        $this->assertEquals('TITLE', $command->getTitle());
-        $this->assertEquals(1, $command->getUser());
-        $this->assertEquals(10, $command->getCopies());
+        $this->assertSame(200, $command->getId());
+        $this->assertSame([101, 102], $command->getDocuments());
+        $this->assertSame('TITLE', $command->getTitle());
+        $this->assertSame(1, $command->getUser());
+        $this->assertSame(10, $command->getCopies());
         $this->assertEquals(
             [
                 'id' => 200,

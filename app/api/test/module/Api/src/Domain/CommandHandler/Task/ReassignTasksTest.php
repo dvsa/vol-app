@@ -26,12 +26,9 @@ final class ReassignTasksTest extends AbstractCommandHandlerTestCase
 
     /** @var ReassignTasks */
     protected $sut;
-    /** @var  m\MockInterface | Team */
-    private $mockTeam;
-    /** @var  m\MockInterface | Team */
-    private $mockTeam2;
-    /** @var  m\MockInterface | User */
-    private $mockUser;
+    private Team&m\MockInterface $mockTeam;
+    private Team&m\MockInterface $mockTeam2;
+    private User&m\MockInterface $mockUser;
 
     public function setUp(): void
     {
@@ -43,7 +40,7 @@ final class ReassignTasksTest extends AbstractCommandHandlerTestCase
         $this->mockTeam2 = m::mock(Team::class);
 
         $this->mockUser = m::mock(User::class);
-        $this->mockUser->shouldReceive('getTeam')->andReturn($this->mockTeam2);
+        $this->mockUser->shouldReceive('getTeam')->withNoArgs()->andReturn($this->mockTeam2);
 
         parent::setUp();
     }
@@ -77,18 +74,18 @@ final class ReassignTasksTest extends AbstractCommandHandlerTestCase
         );
 
         $task1 = m::mock(\Dvsa\Olcs\Api\Entity\Task\Task::class);
-        $task1->shouldReceive('setAssignedToUser')->once()->with($this->mockUser);
-        $task1->shouldReceive('setAssignedToTeam')->once()->with($this->mockTeam);
+        $task1->shouldReceive('setAssignedToUser')->once()->with($this->mockUser)->andReturnNull();
+        $task1->shouldReceive('setAssignedToTeam')->once()->with($this->mockTeam)->andReturnNull();
 
         $task2 = m::mock(\Dvsa\Olcs\Api\Entity\Task\Task::class);
-        $task2->shouldReceive('setAssignedToUser')->once()->with($this->mockUser);
-        $task2->shouldReceive('setAssignedToTeam')->once()->with($this->mockTeam);
+        $task2->shouldReceive('setAssignedToUser')->once()->with($this->mockUser)->andReturnNull();
+        $task2->shouldReceive('setAssignedToTeam')->once()->with($this->mockTeam)->andReturnNull();
 
         $this->repoMap['Task']
-            ->shouldReceive('fetchById')->with(self::TASK_ID_1)->andReturn($task1)
-            ->shouldReceive('fetchById')->with(self::TASK_ID_2)->andReturn($task2)
-            ->shouldReceive('save')->with($task1)
-            ->shouldReceive('save')->with($task2);
+            ->expects('fetchById')->with(self::TASK_ID_1)->andReturn($task1)
+            ->shouldReceive('fetchById')->with(self::TASK_ID_2)->once()->andReturn($task2)
+            ->shouldReceive('save')->with($task1)->once()->andReturnNull()
+            ->shouldReceive('save')->with($task2)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -99,7 +96,7 @@ final class ReassignTasksTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandUnassignedUser(): void
@@ -115,17 +112,17 @@ final class ReassignTasksTest extends AbstractCommandHandlerTestCase
         );
 
         $task1 = m::mock(\Dvsa\Olcs\Api\Entity\Task\Task::class);
-        $task1->shouldReceive('setAssignedToUser')->once()->with(null);
-        $task1->shouldReceive('setAssignedToTeam')->once()->with($this->mockTeam);
+        $task1->shouldReceive('setAssignedToUser')->once()->with(null)->andReturnNull();
+        $task1->shouldReceive('setAssignedToTeam')->once()->with($this->mockTeam)->andReturnNull();
         $task2 = m::mock(\Dvsa\Olcs\Api\Entity\Task\Task::class);
-        $task2->shouldReceive('setAssignedToUser')->once()->with(null);
-        $task2->shouldReceive('setAssignedToTeam')->once()->with($this->mockTeam);
+        $task2->shouldReceive('setAssignedToUser')->once()->with(null)->andReturnNull();
+        $task2->shouldReceive('setAssignedToTeam')->once()->with($this->mockTeam)->andReturnNull();
 
         $this->repoMap['Task']
-            ->shouldReceive('fetchById')->with(self::TASK_ID_1)->andReturn($task1)
-            ->shouldReceive('fetchById')->with(self::TASK_ID_2)->andReturn($task2)
-            ->shouldReceive('save')->with($task1)
-            ->shouldReceive('save')->with($task2);
+            ->expects('fetchById')->with(self::TASK_ID_1)->andReturn($task1)
+            ->shouldReceive('fetchById')->with(self::TASK_ID_2)->once()->andReturn($task2)
+            ->shouldReceive('save')->with($task1)->once()->andReturnNull()
+            ->shouldReceive('save')->with($task2)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -136,7 +133,7 @@ final class ReassignTasksTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandTeamFromUser(): void
@@ -149,12 +146,12 @@ final class ReassignTasksTest extends AbstractCommandHandlerTestCase
         );
 
         $task1 = m::mock(\Dvsa\Olcs\Api\Entity\Task\Task::class);
-        $task1->shouldReceive('setAssignedToUser')->once()->with($this->mockUser);
-        $task1->shouldReceive('setAssignedToTeam')->once()->with($this->mockTeam2);
+        $task1->shouldReceive('setAssignedToUser')->once()->with($this->mockUser)->andReturnNull();
+        $task1->shouldReceive('setAssignedToTeam')->once()->with($this->mockTeam2)->andReturnNull();
 
         $this->repoMap['Task']
-            ->shouldReceive('fetchById')->with(self::TASK_ID_1)->andReturn($task1)
-            ->shouldReceive('save')->with($task1);
+            ->expects('fetchById')->with(self::TASK_ID_1)->andReturn($task1)
+            ->shouldReceive('save')->with($task1)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -165,7 +162,7 @@ final class ReassignTasksTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandFailTeamInvalid(): void

@@ -52,15 +52,15 @@ final class CheckboxTest extends MockeryTestCase
         ];
 
         $this->table
-            ->shouldReceive('getFieldset')
+            ->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset)
             ->shouldReceive('isRowDisabled')
-            ->with($data)
+            ->with($data)->once()
             ->andReturn(true);
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="checkbox" name="table[id][]" value="7" disabled="disabled" id="table[id][7]" />',
             $response
         );
@@ -78,12 +78,12 @@ final class CheckboxTest extends MockeryTestCase
         ];
         $column = [];
 
-        $this->table->shouldReceive('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="checkbox" name="table[id][]" value="7" id="table[id][7]" />',
             $response
         );
@@ -106,12 +106,12 @@ final class CheckboxTest extends MockeryTestCase
             ]
         ];
 
-        $this->table->shouldReceive('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="checkbox" name="table[id][]" value="7" data-action="foo" id="table[id][7]" />',
             $response
         );

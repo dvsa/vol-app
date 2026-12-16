@@ -34,9 +34,9 @@ use Mockery as m;
 
 final class AcceptScoringTest extends AbstractCommandHandlerTestCase
 {
-    private $issueFeeProductReference = 'ISSUE_FEE_PRODUCT_REFERENCE';
+    private string $issueFeeProductReference = 'ISSUE_FEE_PRODUCT_REFERENCE';
 
-    private $emailCommandLookup;
+    private array $emailCommandLookup;
 
     public function setUp(): void
     {
@@ -78,7 +78,7 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
         $stockId = 47;
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($stockId);
 
         $feeTypeId = 4;
@@ -86,23 +86,23 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
         $feeTypeFixedValue = 4;
 
         $this->repoMap['SystemParameter']->shouldReceive('fetchValue')
-            ->with(SystemParameterEntity::DISABLE_ECMT_ALLOC_EMAIL_NONE)
+            ->with(SystemParameterEntity::DISABLE_ECMT_ALLOC_EMAIL_NONE)->twice()
             ->andReturn($disableEcmtAllocEmailNone);
 
         $feeType = m::mock(FeeTypeEntity::class);
-        $feeType->shouldReceive('getId')
+        $feeType->shouldReceive('getId')->withNoArgs()->times(3)
             ->andReturn($feeTypeId);
-        $feeType->shouldReceive('getDescription')
+        $feeType->shouldReceive('getDescription')->withNoArgs()->times(3)
             ->andReturn($feeTypeDescription);
-        $feeType->shouldReceive('getFixedValue')
+        $feeType->shouldReceive('getFixedValue')->withNoArgs()->times(3)
             ->andReturn($feeTypeFixedValue);
 
         $this->repoMap['FeeType']->shouldReceive('getLatestByProductReference')
-            ->with($this->issueFeeProductReference)
+            ->with($this->issueFeeProductReference)->times(3)
             ->andReturn($feeType);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
-        $irhpPermitStock->shouldReceive('statusAllowsAcceptScoring')
+        $irhpPermitStock->expects('statusAllowsAcceptScoring')->withNoArgs()
             ->andReturn(true);
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('fetchById')
@@ -116,19 +116,22 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
             ->with($irhpPermitStock)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermitStock->shouldReceive('proceedToAcceptInProgress')
             ->with($this->refData[IrhpPermitStockEntity::STATUS_ACCEPT_IN_PROGRESS])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('save')
             ->with($irhpPermitStock)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $manualNotificationApplicationId = 1;
         $manualNotificationApplicationLicenceId = 2;
@@ -146,12 +149,14 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[IrhpInterface::STATUS_AWAITING_FEE])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($manualNotificationApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $checkedSuccessfulApplicationId = 2;
         $checkedSuccessfulApplicationLicenceId = 30;
@@ -169,13 +174,15 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[IrhpInterface::STATUS_AWAITING_FEE])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($checkedSuccessfulApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $uncheckedSuccessfulApplicationId = 52;
         $uncheckedSuccessfulApplicationLicenceId = 80;
@@ -205,12 +212,14 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[IrhpInterface::STATUS_AWAITING_FEE])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($checkedPartSuccessfulApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $uncheckedPartSuccessfulApplicationId = 53;
         $uncheckedPartSuccessfulApplicationLicenceId = 81;
@@ -238,12 +247,14 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[IrhpInterface::STATUS_UNSUCCESSFUL])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($checkedUnsuccessfulApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $uncheckedUnsuccessfulApplicationId = 54;
         $uncheckedUnsuccessfulApplication = $this->getIrhpApplicationMock(
@@ -259,17 +270,19 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[IrhpInterface::STATUS_UNSUCCESSFUL])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($uncheckedUnsuccessfulApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->sut->shouldReceive('handleQuery')->once()
             ->with(m::type(CheckAcceptScoringAndPostScoringReportPrerequisites::class))
-            ->andReturnUsing(function ($query) use ($stockId) {
-                $this->assertEquals($stockId, $query->getId());
+            ->andReturnUsing(function (CheckAcceptScoringAndPostScoringReportPrerequisites $query) use ($stockId) {
+                $this->assertSame($stockId, $query->getId());
 
                 return [
                     'result' => true,
@@ -279,8 +292,8 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
 
         $this->sut->shouldReceive('handleQuery')->once()
             ->with(m::type(GetScoredPermitList::class))
-            ->andReturnUsing(function ($query) use ($stockId) {
-                $this->assertEquals($stockId, $query->getStockId());
+            ->andReturnUsing(function (GetScoredPermitList $query) use ($stockId) {
+                $this->assertSame($stockId, $query->getStockId());
 
                 return [
                     'result' => [],
@@ -291,33 +304,35 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[IrhpPermitStockEntity::STATUS_ACCEPT_SUCCESSFUL])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('save')
             ->with($irhpPermitStock)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($manualNotificationApplicationId)
             ->andReturn($manualNotificationApplication);
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($checkedSuccessfulApplicationId)
             ->andReturn($checkedSuccessfulApplication);
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($uncheckedSuccessfulApplicationId)
             ->andReturn($uncheckedSuccessfulApplication);
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($checkedPartSuccessfulApplicationId)
             ->andReturn($checkedPartSuccessfulApplication);
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($uncheckedPartSuccessfulApplicationId)
             ->andReturn($uncheckedPartSuccessfulApplication);
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($checkedUnsuccessfulApplicationId)
             ->andReturn($checkedUnsuccessfulApplication);
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($uncheckedUnsuccessfulApplicationId)
             ->andReturn($uncheckedUnsuccessfulApplication);
 
@@ -413,7 +428,7 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
             );
         }
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchInScopeUnderConsiderationApplicationIds')
+        $this->repoMap['IrhpApplication']->expects('fetchInScopeUnderConsiderationApplicationIds')
             ->with($stockId)
             ->andReturn(
                 [
@@ -429,7 +444,7 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function dpHandleCommand(): \Iterator
@@ -497,13 +512,13 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
         $stockId = 35;
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($stockId);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
-        $irhpPermitStock->shouldReceive('statusAllowsAcceptScoring')
+        $irhpPermitStock->expects('statusAllowsAcceptScoring')->withNoArgs()
             ->andReturn(false);
-        $irhpPermitStock->shouldReceive('getStatusDescription')
+        $irhpPermitStock->expects('getStatusDescription')->withNoArgs()
             ->andReturn('Stock scoring never run');
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('fetchById')
@@ -517,23 +532,26 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
             ->with($irhpPermitStock)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermitStock->shouldReceive('proceedToAcceptPrerequisiteFail')
             ->with($this->refData[IrhpPermitStockEntity::STATUS_ACCEPT_PREREQUISITE_FAIL])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('save')
             ->with($irhpPermitStock)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Prerequisite failed: Accept scoring is not permitted when stock status is \'Stock scoring never run\''],
             $result->getMessages()
         );
@@ -544,11 +562,11 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
         $stockId = 35;
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($stockId);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
-        $irhpPermitStock->shouldReceive('statusAllowsAcceptScoring')
+        $irhpPermitStock->expects('statusAllowsAcceptScoring')->withNoArgs()
             ->andReturn(true);
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('fetchById')
@@ -562,24 +580,27 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
             ->with($irhpPermitStock)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermitStock->shouldReceive('proceedToAcceptPrerequisiteFail')
             ->with($this->refData[IrhpPermitStockEntity::STATUS_ACCEPT_PREREQUISITE_FAIL])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('save')
             ->with($irhpPermitStock)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->sut->shouldReceive('handleQuery')
+        $this->sut->expects('handleQuery')
             ->with(m::type(CheckAcceptScoringAndPostScoringReportPrerequisites::class))
-            ->andReturnUsing(function ($query) use ($stockId) {
-                $this->assertEquals($stockId, $query->getId());
+            ->andReturnUsing(function (CheckAcceptScoringAndPostScoringReportPrerequisites $query) use ($stockId) {
+                $this->assertSame($stockId, $query->getId());
 
                 return [
                     'result' => false,
@@ -589,7 +610,7 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Prerequisite failed: Accept scoring not permitted'],
             $result->getMessages()
         );
@@ -604,25 +625,25 @@ final class AcceptScoringTest extends AbstractCommandHandlerTestCase
         mixed $checked
     ): m\MockInterface {
         $licence = m::mock(LicenceEntity::class);
-        $licence->shouldReceive('getId')
+        $licence->shouldReceive('getId')->withNoArgs()
             ->andReturn($licenceId);
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
-        $irhpApplication->shouldReceive('getId')
+        $irhpApplication->shouldReceive('getId')->withNoArgs()
             ->andReturn($id);
-        $irhpApplication->shouldReceive('getLicence')
+        $irhpApplication->shouldReceive('getLicence')->withNoArgs()
             ->andReturn($licence);
-        $irhpApplication->shouldReceive('getPermitsAwarded')
+        $irhpApplication->shouldReceive('getPermitsAwarded')->withNoArgs()
             ->andReturn($permitsAwarded);
-        $irhpApplication->shouldReceive('getSuccessLevel')
+        $irhpApplication->shouldReceive('getSuccessLevel')->withNoArgs()
             ->andReturn($successLevel);
-        $irhpApplication->shouldReceive('getOutcomeNotificationType')
+        $irhpApplication->shouldReceive('getOutcomeNotificationType')->withNoArgs()
             ->andReturn($outcomeNotificationType);
-        $irhpApplication->shouldReceive('getChecked')
+        $irhpApplication->expects('getChecked')->withNoArgs()
             ->andReturn($checked);
-        $irhpApplication->shouldReceive('getIssueFeeProductReference')
+        $irhpApplication->shouldReceive('getIssueFeeProductReference')->withNoArgs()
             ->andReturn($this->issueFeeProductReference);
-        $irhpApplication->shouldReceive('getEmailCommandLookup')
+        $irhpApplication->shouldReceive('getEmailCommandLookup')->withNoArgs()
             ->andReturn($this->emailCommandLookup);
 
         return $irhpApplication;

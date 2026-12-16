@@ -57,11 +57,13 @@ final class AnswersSummaryRowsAdderTest extends MockeryTestCase
         $answersSummary->shouldReceive('addRow')
             ->with($answersSummaryRow1)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $answersSummary->shouldReceive('addRow')
             ->with($answersSummaryRow2)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $answersSummaryRowsAdder = new AnswersSummaryRowsAdder(
             $supplementedApplicationStepsProvider,

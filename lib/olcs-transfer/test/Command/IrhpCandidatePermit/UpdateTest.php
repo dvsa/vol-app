@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpCandidatePermit\Update;
  */
 final class UpdateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'irhpPermitRange' => 21,
@@ -20,7 +20,7 @@ final class UpdateTest extends \PHPUnit\Framework\TestCase
 
         $command = Update::create($data);
 
-        $this->assertEquals($data['irhpPermitRange'], $command->getIrhpPermitRange());
-        $this->assertEquals($data['id'], $command->getId());
+        $this->assertSame($data['irhpPermitRange'], $command->getIrhpPermitRange());
+        $this->assertSame($data['id'], $command->getId());
     }
 }

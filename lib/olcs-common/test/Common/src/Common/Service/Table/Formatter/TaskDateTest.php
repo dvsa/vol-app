@@ -23,7 +23,7 @@ final class TaskDateTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testFormat($data, $column, $expected): void
     {
-        $this->assertEquals($expected, new TaskDate(new Date())->format($data, $column));
+        $this->assertSame($expected, new TaskDate(new Date())->format($data, $column));
     }
 
     /**

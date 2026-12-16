@@ -33,7 +33,7 @@ final class AbstractServiceFactoryTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestCanCreate')]
     public function testCanCreate($requestedName, $expect): void
     {
-        $this->assertEquals($expect, $this->sut->canCreate($this->mockSm, $requestedName));
+        $this->assertSame($expect, $this->sut->canCreate($this->mockSm, $requestedName));
     }
 
     /**
@@ -59,7 +59,7 @@ final class AbstractServiceFactoryTest extends MockeryTestCase
     {
         $className = 'unit_className';
 
-        $this->sut->shouldReceive('getClassName')->with($className)->andReturn(ServiceWithFactoryStub::class);
+        $this->sut->expects('getClassName')->with($className)->andReturn(ServiceWithFactoryStub::class);
 
         $actual = ($this->sut)($this->mockSm, $className);
 
@@ -71,7 +71,7 @@ final class AbstractServiceFactoryTest extends MockeryTestCase
     {
         $className = 'unit_className';
 
-        $this->sut->shouldReceive('getClassName')->with($className)->andReturn('\stdClass');
+        $this->sut->expects('getClassName')->with($className)->andReturn('\stdClass');
 
         $actual = ($this->sut)($this->mockSm, $className);
 

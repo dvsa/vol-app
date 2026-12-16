@@ -10,7 +10,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Command\CommunityLic\Annul::class)]
 final class AnnulTest extends MockeryTestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'application' => 'unit_App',
@@ -21,9 +21,9 @@ final class AnnulTest extends MockeryTestCase
 
         $command = Annul::create($data);
 
-        $this->assertEquals('unit_App', $command->getApplication());
-        $this->assertEquals('unit_Lic', $command->getLicence());
-        $this->assertEquals(['unit_1', 'unit_2'], $command->getCommunityLicenceIds());
-        $this->assertEquals('unit_Check', $command->getCheckOfficeCopy());
+        $this->assertSame('unit_App', $command->getApplication());
+        $this->assertSame('unit_Lic', $command->getLicence());
+        $this->assertSame(['unit_1', 'unit_2'], $command->getCommunityLicenceIds());
+        $this->assertSame('unit_Check', $command->getCheckOfficeCopy());
     }
 }

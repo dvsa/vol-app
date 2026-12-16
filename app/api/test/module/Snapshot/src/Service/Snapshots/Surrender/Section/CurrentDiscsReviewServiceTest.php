@@ -13,8 +13,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
 
 final class CurrentDiscsReviewServiceTest extends MockeryTestCase
 {
-    /** @var CurrentDiscsReviewService review service */
-    protected $sut;
+    private CurrentDiscsReviewService $sut;
 
     #[\Override]
     public function setUp(): void
@@ -22,7 +21,7 @@ final class CurrentDiscsReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -48,11 +47,11 @@ final class CurrentDiscsReviewServiceTest extends MockeryTestCase
     ): void {
         $mockEntity = m::mock(Surrender::class);
 
-        $mockEntity->shouldReceive('getDiscDestroyed')->andReturn($destroyedDiscs);
-        $mockEntity->shouldReceive('getDiscLost')->andReturn($discsLost);
-        $mockEntity->shouldReceive('getDiscLostInfo')->andReturn($discsLostInfo);
-        $mockEntity->shouldReceive('getDiscStolen')->andReturn($discsStolen);
-        $mockEntity->shouldReceive('getDiscStolenInfo')->andReturn($discsStolenInfo);
+        $mockEntity->expects('getDiscDestroyed')->withNoArgs()->andReturn($destroyedDiscs);
+        $mockEntity->shouldReceive('getDiscLost')->withNoArgs()->twice()->andReturn($discsLost);
+        $mockEntity->shouldReceive('getDiscLostInfo')->withNoArgs()->andReturn($discsLostInfo);
+        $mockEntity->shouldReceive('getDiscStolen')->withNoArgs()->twice()->andReturn($discsStolen);
+        $mockEntity->shouldReceive('getDiscStolenInfo')->withNoArgs()->andReturn($discsStolenInfo);
 
         $this->assertEquals($expected, $this->sut->getConfigFromData($mockEntity));
     }

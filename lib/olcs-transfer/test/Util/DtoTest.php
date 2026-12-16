@@ -25,7 +25,7 @@ final class DtoTest extends MockeryTestCase
     /**
      * @var AnnotationBuilder
      */
-    protected $annotationBuilder;
+    private $annotationBuilder;
 
     #[\Override]
     public function setUp(): void
@@ -40,7 +40,7 @@ final class DtoTest extends MockeryTestCase
         $this->annotationBuilder = $annotationBuilder;
     }
 
-    public function testCommand()
+    public function testCommand(): void
     {
         $data = [
             'structured' => [
@@ -59,8 +59,8 @@ final class DtoTest extends MockeryTestCase
         // Test the CommandContainer
         $this->assertInstanceOf(InputFilterInterface::class, $command->getInputFilter());
         $this->assertSame($dto, $command->getDto());
-        $this->assertEquals('test/route', $command->getRouteName());
-        $this->assertEquals('POST', $command->getMethod());
+        $this->assertSame('test/route', $command->getRouteName());
+        $this->assertSame('POST', $command->getMethod());
 
         try {
             $command->getMessages();
@@ -93,10 +93,10 @@ final class DtoTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expectedMessages, $messages);
+        $this->assertSame($expectedMessages, $messages);
     }
 
-    public function testCommandWithData()
+    public function testCommandWithData(): void
     {
         $data = [
             'id' => 'abc123',

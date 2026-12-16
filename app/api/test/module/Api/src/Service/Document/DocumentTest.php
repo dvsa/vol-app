@@ -15,8 +15,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Service\Document\Document::class)]
 final class DocumentTest extends TestCase
 {
-    /** @var Document */
-    private $sut;
+    private Document $sut;
 
     #[\Override]
     public function setUp(): void
@@ -40,7 +39,7 @@ final class DocumentTest extends TestCase
         $file->setContent('');
 
         $queryData = $this->sut->getBookmarkQueries($file, []);
-        $this->assertEquals([], $queryData);
+        $this->assertSame([], $queryData);
     }
 
     public function testGetBookmarkQueriesForStaticBookmarks(): void
@@ -53,7 +52,7 @@ TXT;
         $file->setContent($content);
 
         $queryData = $this->sut->getBookmarkQueries($file, []);
-        $this->assertEquals([], $queryData);
+        $this->assertSame([], $queryData);
     }
 
     public function testGetBookmarkQueriesForDynamicConcreteBookmarks(): void
@@ -121,7 +120,7 @@ TXT;
         // using a real (and especially a date sensitive) one...
         $date = date("d/m/Y");
 
-        $this->assertEquals(
+        $this->assertSame(
             "Bookmark 1: " . $date . ".",
             $replaced
         );
@@ -143,7 +142,7 @@ TXT;
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             "Bookmark 1: 1234.",
             $replaced
         );
@@ -161,7 +160,7 @@ TXT;
             []
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $content,
             $replaced
         );
@@ -178,7 +177,7 @@ TXT;
             $file,
             []
         );
-        $this->assertEquals(
+        $this->assertSame(
             $content,
             $replaced
         );
@@ -194,7 +193,7 @@ TXT;
             $file,
             []
         );
-        $this->assertEquals(
+        $this->assertSame(
             $content,
             $replaced
         );
@@ -211,7 +210,7 @@ TXT;
             $file,
             []
         );
-        $this->assertEquals(
+        $this->assertSame(
             $content,
             $replaced
         );

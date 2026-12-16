@@ -10,6 +10,8 @@ use Dvsa\Olcs\Transfer\Query as TransferQry;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
 use Laminas\Mvc\Controller\Plugin;
+use Dvsa\Olcs\Transfer\Query\Document\DownloadGuide;
+use Dvsa\Olcs\Transfer\Query\Document\Download;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\Controller\FileController::class)]
 final class FileControllerTest extends TestCase
@@ -26,7 +28,7 @@ final class FileControllerTest extends TestCase
         $this->mockParams = m::mock(Plugin\Params::class . '[fromRoute, fromQuery]');
 
         $this->sut = m::mock(FileController::class . '[handleQuery, params, notFoundAction]');
-        $this->sut->shouldReceive('params')->withNoArgs()->andReturn($this->mockParams);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->times(3)->andReturn($this->mockParams);
     }
 
     public function testDownloadOk(): void
@@ -50,13 +52,13 @@ final class FileControllerTest extends TestCase
         $mockResp->expects('getHttpResponse')->withNoArgs()->andReturn($origResponse);
 
         $this->sut
-            ->expects('handleQuery')
+            ->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')
             ->with(m::type(TransferQry\Document\Download::class))
             ->andReturnUsing(
-                static function ($arg) use ($id, $mockResp) {
+                static function (Download $arg) use ($id, $mockResp) {
                     static::assertInstanceOf(TransferQry\Document\Download ::class, $arg);
                     /** @var TransferQry\Document\Download $arg */
-                    static::assertEquals($id, $arg->getIdentifier());
+                    static::assertSame($id, $arg->getIdentifier());
                     static::assertTrue($arg->isInline());
                     return $mockResp;
                 }
@@ -93,13 +95,13 @@ final class FileControllerTest extends TestCase
         $mockResp->expects('getHttpResponse')->withNoArgs()->andReturn($origResponse);
 
         $this->sut
-            ->expects('handleQuery')
+            ->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')
             ->with(m::type(TransferQry\Document\DownloadGuide::class))
             ->andReturnUsing(
-                static function ($arg) use ($identifier, $mockResp) {
+                static function (DownloadGuide $arg) use ($identifier, $mockResp) {
                     static::assertInstanceOf(TransferQry\Document\DownloadGuide::class, $arg);
                     /** @var TransferQry\Document\DownloadGuide $arg */
-                    static::assertEquals($identifier, $arg->getIdentifier());
+                    static::assertSame($identifier, $arg->getIdentifier());
                     static::assertFalse($arg->isInline());
                     static::assertTrue($arg->getIsSlug());
                     return $mockResp;
@@ -137,7 +139,7 @@ final class FileControllerTest extends TestCase
         $mockResp->expects('isOk')->withNoArgs()->andReturn(true);
         $mockResp->expects('getHttpResponse')->withNoArgs()->andReturn($origResponse);
 
-        $this->sut->expects('handleQuery')
+        $this->sut->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')
             ->with(m::type(TransferQry\Document\Download::class))
             ->andReturn($mockResp);
 
@@ -153,12 +155,12 @@ final class FileControllerTest extends TestCase
         $identifier = '8999';
 
         $this->mockParams->expects('fromRoute')->with('identifier')->andReturn($identifier);
-        $this->mockParams->shouldReceive('fromQuery')->withAnyArgs()->andReturn(null);
+        $this->mockParams->shouldReceive('fromQuery')->withAnyArgs()->twice()->andReturn(null);
 
         $mockResp = m::mock(Response::class);
         $mockResp->expects('isOk')->withNoArgs()->andReturn(false);
 
-        $this->sut->expects('handleQuery')
+        $this->sut->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')
             ->with(m::type(TransferQry\Document\Download::class))
             ->andReturn($mockResp);
 

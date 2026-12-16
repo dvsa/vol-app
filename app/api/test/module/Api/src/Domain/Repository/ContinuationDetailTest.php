@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Entity\Fee\FeeType as FeeTypeEntity;
 use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail as Entity;
 use Dvsa\Olcs\Api\Entity\Licence\Licence as LicenceEntity;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 final class ContinuationDetailTest extends RepositoryTestCase
 {
@@ -69,7 +70,7 @@ final class ContinuationDetailTest extends RepositoryTestCase
     public function testFetchOngoingForLicence(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleResult')->andReturn('RESULT');
+        $qb->stubbedQuery()->expects('getSingleResult')->withNoArgs()->andReturn('RESULT');
 
         $this->assertSame('RESULT', $this->sut->fetchOngoingForLicence(7));
 
@@ -139,7 +140,7 @@ final class ContinuationDetailTest extends RepositoryTestCase
         $withoutFee = $this->continuationDetailWithFee('OTHER', FeeEntity::STATUS_OUTSTANDING);
 
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getResult')->andReturn([$withFee, $withoutFee]);
+        $qb->stubbedQuery()->expects('getResult')->with(1)->andReturn([$withFee, $withoutFee]);
 
         $result = $this->sut->fetchChecklistReminders(['B'], null, null);
 
@@ -182,7 +183,7 @@ final class ContinuationDetailTest extends RepositoryTestCase
     public function testFetchWithLicence(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleResult')->andReturn('RESULT');
+        $qb->stubbedQuery()->expects('getSingleResult')->withNoArgs()->andReturn('RESULT');
 
         $this->assertSame('RESULT', $this->sut->fetchWithLicence(1));
 
@@ -252,11 +253,19 @@ final class ContinuationDetailTest extends RepositoryTestCase
     private function continuationDetailWithFee(string $feeType, string $feeStatus): Entity|m\MockInterface
     {
         $fee = m::mock(FeeEntity::class);
-        $fee->shouldReceive('getFeeType->getFeeType->getId')->andReturn($feeType);
-        $fee->shouldReceive('getFeeStatus->getId')->andReturn($feeStatus);
+        $feeTypeMock = m::mock(FeeTypeEntity::class);
+        $fee->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock);
+        $feeTypeMock2 = m::mock();
+        $feeTypeMock->expects('getFeeType')->withNoArgs()->andReturn($feeTypeMock2);
+        $feeTypeMock2->expects('getId')->withNoArgs()->andReturn($feeType);
+        $feeStatusMock = m::mock(RefData::class);
+        $fee->shouldReceive('getFeeStatus')->withNoArgs()->zeroOrMoreTimes()->andReturn($feeStatusMock);
+        $feeStatusMock->shouldReceive('getId')->withNoArgs()->andReturn($feeStatus);
 
         $detail = m::mock(Entity::class);
-        $detail->shouldReceive('getLicence->getFees')->andReturn(new ArrayCollection([$fee]));
+        $licence = m::mock(LicenceEntity::class);
+        $detail->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getFees')->withNoArgs()->andReturn(new ArrayCollection([$fee]));
 
         return $detail;
     }

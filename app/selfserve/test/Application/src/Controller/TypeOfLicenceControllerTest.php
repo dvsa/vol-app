@@ -10,7 +10,7 @@ use Mockery as m;
 use Laminas\Form\Form;
 use Common\View\Model\Section;
 
-class TypeOfLicenceControllerTest extends AbstractLvaControllerTestCase
+final class TypeOfLicenceControllerTest extends AbstractLvaControllerTestCase
 {
     #[\Override]
     public function setUp(): void
@@ -31,6 +31,6 @@ class TypeOfLicenceControllerTest extends AbstractLvaControllerTestCase
 
         $vars = $view->getVariables();
 
-        $this->assertEquals('1', $vars['stepX']);
+        $this->assertSame('1', $vars['stepX']);
     }
 }

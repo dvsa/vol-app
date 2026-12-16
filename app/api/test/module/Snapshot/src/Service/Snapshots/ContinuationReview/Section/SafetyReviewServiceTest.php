@@ -12,6 +12,8 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Safety review service test
@@ -20,8 +22,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class SafetyReviewServiceTest extends MockeryTestCase
 {
-    /** @var SafetyReviewService review service */
-    protected $sut;
+    private SafetyReviewService $sut;
 
     #[\Override]
     public function setUp(): void
@@ -29,12 +30,12 @@ final class SafetyReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class)
             ->shouldReceive('translate')
             ->andReturnUsing(
-                fn($arg) => $arg . '_translated'
+                fn(string $arg) => $arg . '_translated'
             )
             ->getMock();
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -48,53 +49,53 @@ final class SafetyReviewServiceTest extends MockeryTestCase
         $workshops = new ArrayCollection();
 
         $workshop1 = m::mock()
-            ->shouldReceive('getContactDetails')
+            ->expects('getContactDetails')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getAddress')
+                m::mock(ContactDetails::class)
+                    ->shouldReceive('getAddress')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getAddressLine1')
+                            ->shouldReceive('getAddressLine1')->withNoArgs()
                             ->andReturn('Cake')
                             ->once()
-                            ->shouldReceive('getTown')
+                            ->shouldReceive('getTown')->withNoArgs()
                             ->andReturn('Baz')
                             ->once()
                             ->getMock()
                     )
                     ->once()
-                    ->shouldReceive('getFao')
+                    ->shouldReceive('getFao')->withNoArgs()
                     ->andReturn('Name 2')
                     ->once()
                     ->getMock()
             )
-            ->shouldReceive('getIsExternal')
+            ->shouldReceive('getIsExternal')->withNoArgs()
             ->andReturn('N')
             ->once()
             ->getMock();
 
         $workshop2 = m::mock()
-            ->shouldReceive('getContactDetails')
+            ->expects('getContactDetails')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getAddress')
+                m::mock(ContactDetails::class)
+                    ->shouldReceive('getAddress')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getAddressLine1')
+                            ->shouldReceive('getAddressLine1')->withNoArgs()
                             ->andReturn('Foo')
                             ->once()
-                            ->shouldReceive('getTown')
+                            ->shouldReceive('getTown')->withNoArgs()
                             ->andReturn('Bar')
                             ->once()
                             ->getMock()
                     )
                     ->once()
-                    ->shouldReceive('getFao')
+                    ->shouldReceive('getFao')->withNoArgs()
                     ->andReturn('Name 1')
                     ->once()
                     ->getMock()
             )
-            ->shouldReceive('getIsExternal')
+            ->shouldReceive('getIsExternal')->withNoArgs()
             ->andReturn('Y')
             ->once()
             ->getMock();
@@ -103,7 +104,7 @@ final class SafetyReviewServiceTest extends MockeryTestCase
         $workshops->add($workshop2);
 
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getWorkshops')
+            ->shouldReceive('getWorkshops')->withNoArgs()
             ->andReturn($workshops)
             ->once()
             ->getMock();
@@ -125,7 +126,7 @@ final class SafetyReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($continuationDetail));
     }
 
     public function testGetSummaryFromData(): void
@@ -133,28 +134,28 @@ final class SafetyReviewServiceTest extends MockeryTestCase
         $continuationDetail = new ContinuationDetail();
 
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getSafetyInsVehicles')
+            ->shouldReceive('getSafetyInsVehicles')->withNoArgs()
             ->andReturn(2)
             ->times(3)
-            ->shouldReceive('canHaveTrailer')
+            ->shouldReceive('canHaveTrailer')->withNoArgs()
             ->andReturn(true)
             ->twice()
-            ->shouldReceive('getSafetyInsTrailers')
+            ->shouldReceive('getSafetyInsTrailers')->withNoArgs()
             ->andReturn(3)
             ->times(3)
-            ->shouldReceive('getSafetyInsVaries')
+            ->shouldReceive('getSafetyInsVaries')->withNoArgs()
             ->andReturn('Y')
             ->times(2)
-            ->shouldReceive('getTachographIns')
+            ->shouldReceive('getTachographIns')->withNoArgs()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getId')
+                m::mock(RefData::class)
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(Licence::TACH_EXT)
                 ->once()
                 ->getMock()
             )
             ->twice()
-            ->shouldReceive('getTachographInsName')
+            ->shouldReceive('getTachographInsName')->withNoArgs()
             ->andReturn('foo')
             ->twice()
             ->getMock();
@@ -209,7 +210,7 @@ final class SafetyReviewServiceTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $this->sut->getSummaryFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getSummaryFromData($continuationDetail));
     }
 
     public function testGetSummaryFromDataNoTrailers(): void
@@ -218,21 +219,18 @@ final class SafetyReviewServiceTest extends MockeryTestCase
 
         $mockLicence = m::mock(Licence::class)
             ->shouldReceive('getSafetyInsVehicles')
-            ->withNoArgs()
+            ->withNoArgs()->times(3)
             ->andReturn(2)
             ->shouldReceive('canHaveTrailer')
-            ->withNoArgs()
+            ->withNoArgs()->twice()
             ->andReturn(false)
-            ->shouldReceive('getSafetyInsTrailers')
-            ->withNoArgs()
-            ->andReturn(3)
             ->shouldReceive('getSafetyInsVaries')
-            ->withNoArgs()
+            ->withNoArgs()->twice()
             ->andReturn('Y')
-            ->shouldReceive('getTachographIns')
+            ->shouldReceive('getTachographIns')->withNoArgs()->twice()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getId')
+                m::mock(RefData::class)
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(Licence::TACH_EXT)
                 ->once()
                 ->getMock()
@@ -284,12 +282,12 @@ final class SafetyReviewServiceTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $this->sut->getSummaryFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getSummaryFromData($continuationDetail));
     }
 
     public function testGetSummaryHeader(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'continuations.safety-details.label',
             $this->sut->getSummaryHeader()
         );

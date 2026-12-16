@@ -46,13 +46,13 @@ final class SystemInfoMessagesTest extends MockeryTestCase
             ->andReturn($mockQryCntr);
 
         $mockResp = m::mock(ResponseInterface::class);
-        $mockResp->shouldReceive('getResult')
+        $mockResp->shouldAllowMockingMethod('getResult')->shouldReceive('getResult')
             ->withNoArgs()
             ->times((int)$isOk)
             ->andReturn($data)
             //
-            ->shouldReceive('isOk')
-            ->withNoArgs()
+            ->getMock()->shouldAllowMockingMethod('isOk')->shouldReceive('isOk')
+            ->withNoArgs()->once()
             ->andReturn($isOk);
 
         $this->mockQuerySrv->shouldReceive('send')
@@ -69,7 +69,7 @@ final class SystemInfoMessagesTest extends MockeryTestCase
         $invoke = new SystemInfoMessages($this->mockAnnotationBuilder, $this->mockQuerySrv, $translator);
         $actual = $invoke(true); // __invoke
 
-        $this->assertEquals($expect, $actual);
+        $this->assertSame($expect, $actual);
     }
 
     /**

@@ -19,6 +19,7 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Transfer\Command\Bus\DeleteBus as Cmd;
 use Dvsa\Olcs\Api\Entity\Bus\BusReg as BusEntity;
 use Dvsa\Olcs\Api\Domain\Command\Result;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Delete Bus Test
@@ -54,33 +55,35 @@ final class DeleteBusTest extends AbstractCommandHandlerTestCase
 
         /** @var BusEntity $busReg */
         $busReg = m::mock(BusEntity::class);
-        $busReg->shouldReceive('getRouteNo')
+        $busReg->shouldReceive('getRouteNo')->withNoArgs()
             ->once()
             ->andReturn($routeNo)
-            ->shouldReceive('getVariationNo')
+            ->shouldReceive('getVariationNo')->withNoArgs()
             ->once()
             ->andReturn($variationNo)
-            ->shouldReceive('canDelete')
+            ->shouldReceive('canDelete')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getEbsrSubmissions')
+            ->shouldReceive('getEbsrSubmissions')->withNoArgs()
             ->once()
             ->andReturn($mockEbsrSubmissionList)
-            ->shouldReceive('getTxcInboxs')
+            ->shouldReceive('getTxcInboxs')->withNoArgs()
             ->once()
-            ->andReturn($mockTxcInboxList)
-            ->shouldReceive('getLicence->getId')
+            ->andReturn($mockTxcInboxList);
+        $licence = m::mock(Licence::class);
+        $busReg->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn($licenceId);
 
         $mockPreviousBusReg = m::mock(BusEntity::class);
-        $mockPreviousBusReg->shouldReceive('getId')-> andReturn($previousId);
+        $mockPreviousBusReg->expects('getId')->withNoArgs()-> andReturn($previousId);
 
         $mockFetchList = new \ArrayIterator([0 => $mockPreviousBusReg]);
 
-        $this->repoMap['TxcInbox']->shouldReceive('delete')->with('txcInbox1');
-        $this->repoMap['EbsrSubmission']->shouldReceive('delete')->with('ebsrSubmission1');
-        $this->repoMap['Bus']->shouldReceive('fetchUsingId')
+        $this->repoMap['TxcInbox']->expects('delete')->with('txcInbox1')->andReturnNull();
+        $this->repoMap['EbsrSubmission']->expects('delete')->with('ebsrSubmission1')->andReturnNull();
+        $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($busReg)
             ->shouldReceive('fetchList')
@@ -88,11 +91,12 @@ final class DeleteBusTest extends AbstractCommandHandlerTestCase
             ->andReturn($mockFetchList)
             ->shouldReceive('delete')
             ->with(m::type(BusEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($previousId, $result->getId('previousBusRegId'));
+        $this->assertSame($previousId, $result->getId('previousBusRegId'));
     }
 }

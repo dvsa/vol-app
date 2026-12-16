@@ -9,6 +9,7 @@ use Laminas\Form\Form;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\PsvVehiclesVehicle;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Psv Vehicles Vehicle Test
@@ -17,11 +18,11 @@ use Olcs\FormService\Form\Lva\PsvVehiclesVehicle;
  */
 final class PsvVehiclesVehicleTest extends MockeryTestCase
 {
-    protected $sut;
+    private PsvVehiclesVehicle $sut;
 
-    protected $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void
@@ -40,13 +41,15 @@ final class PsvVehiclesVehicleTest extends MockeryTestCase
         $mockVehiclesVehicle = m::mock(Form::class);
         $this->fsm->setService('lva-vehicles-vehicle', $mockVehiclesVehicle);
 
-        $mockVehiclesVehicle->shouldReceive('alterForm')
+        $mockVehiclesVehicle->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $this->formHelper->shouldReceive('remove')
             ->once()
-            ->with($mockForm, 'licence-vehicle->receivedDate');
+            ->with($mockForm, 'licence-vehicle->receivedDate')
+            ->andReturnNull();
 
         $this->sut->alterForm($mockForm, $params);
     }

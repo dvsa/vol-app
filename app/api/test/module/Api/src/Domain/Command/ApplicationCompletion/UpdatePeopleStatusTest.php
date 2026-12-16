@@ -23,7 +23,7 @@ final class UpdatePeopleStatusTest extends \PHPUnit\Framework\TestCase
     {
         $command = UpdatePeopleStatus::create(['id' => 111, 'foo' => 'bar']);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals(['id' => 111], $command->getArrayCopy());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame(['id' => 111], $command->getArrayCopy());
     }
 }

@@ -36,7 +36,7 @@ final class PolicePeopleTest extends MockeryTestCase
         $bookmark = new PolicePeople();
         $bookmark->setData([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             PolicePeople::HEADING_LINE . PolicePeople::NO_ENTRIES,
             $bookmark->render()
         );
@@ -139,7 +139,7 @@ final class PolicePeopleTest extends MockeryTestCase
         $bookmark->setParser($mockParser);
 
         $rendered = PolicePeople::HEADING_LINE . 'tableheader|row|row2|';
-        $this->assertEquals(
+        $this->assertSame(
             $rendered,
             $bookmark->render()
         );

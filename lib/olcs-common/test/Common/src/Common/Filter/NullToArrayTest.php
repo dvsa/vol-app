@@ -22,7 +22,7 @@ final class NullToArrayTest extends \PHPUnit\Framework\TestCase
     public function testFilter($input, $expected): void
     {
         $filter = new NullToArray();
-        $this->assertEquals($expected, $filter->filter($input));
+        $this->assertSame($expected, $filter->filter($input));
     }
 
     /**

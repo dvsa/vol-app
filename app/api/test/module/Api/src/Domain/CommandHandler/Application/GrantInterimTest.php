@@ -51,7 +51,7 @@ final class GrantInterimTest extends AbstractCommandHandlerTestCase
 
         $fees = [];
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -84,7 +84,7 @@ final class GrantInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithFees(): void
@@ -113,11 +113,11 @@ final class GrantInterimTest extends AbstractCommandHandlerTestCase
 
         $fees = [$fee];
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application);
+            ->with($application)->once()->andReturnNull();
 
         $this->repoMap['Fee']->shouldReceive('fetchInterimFeesByApplicationId')
             ->with(111, true)
@@ -171,7 +171,7 @@ final class GrantInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithFeesVariation(): void
@@ -200,13 +200,13 @@ final class GrantInterimTest extends AbstractCommandHandlerTestCase
 
         $fees = [$fee];
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application);
+            ->with($application)->once()->andReturnNull();
 
-        $this->repoMap['Fee']->shouldReceive('fetchInterimFeesByApplicationId')
+        $this->repoMap['Fee']->expects('fetchInterimFeesByApplicationId')
             ->with(111, true)
             ->andReturn($fees)
             ->shouldReceive('fetchInterimFeesByApplicationId')
@@ -257,7 +257,7 @@ final class GrantInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandNoFees(): void
@@ -290,7 +290,8 @@ final class GrantInterimTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($application)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Fee']->shouldReceive('fetchInterimFeesByApplicationId')
             ->with(111, true)
@@ -350,6 +351,6 @@ final class GrantInterimTest extends AbstractCommandHandlerTestCase
         ];
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

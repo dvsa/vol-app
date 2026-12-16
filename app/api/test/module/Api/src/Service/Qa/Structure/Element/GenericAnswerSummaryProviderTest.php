@@ -17,7 +17,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class GenericAnswerSummaryProviderTest extends MockeryTestCase
 {
-    private $genericAnswerSummaryProvider;
+    private GenericAnswerSummaryProvider $genericAnswerSummaryProvider;
 
     #[\Override]
     public function setUp(): void
@@ -27,7 +27,7 @@ final class GenericAnswerSummaryProviderTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'generic',
             $this->genericAnswerSummaryProvider->getTemplateName()
         );
@@ -39,7 +39,7 @@ final class GenericAnswerSummaryProviderTest extends MockeryTestCase
         $answerValue = 'foo';
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getAnswerValue')
+        $qaContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($answerValue);
 
@@ -51,7 +51,7 @@ final class GenericAnswerSummaryProviderTest extends MockeryTestCase
             $isSnapshot
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             ['answer' => $answerValue],
             $templateVariables
         );

@@ -8,16 +8,15 @@ use Dvsa\Olcs\Api\Domain\AuthAwareInterface;
 use Dvsa\Olcs\Api\Domain\AuthAwareTrait;
 use Dvsa\Olcs\Api\Domain\Command\Result;
 use Dvsa\Olcs\Api\Domain\CommandHandler\AbstractCommandHandler;
-use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Transfer\Command\Auth\RefreshTokens as RefreshTokensCommand;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 
 class RefreshTokens extends AbstractCommandHandler implements AuthAwareInterface
 {
     use AuthAwareTrait;
 
-    public function __construct(protected ValidatableAdapterInterface $adapter)
+    public function __construct(protected IdentityProviderAdapterInterface $adapter)
     {
     }
 

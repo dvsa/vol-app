@@ -16,6 +16,7 @@ use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Dvsa\Olcs\Transfer\Command\Licence\UpdateVehicles as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * Update Vehicles Test
@@ -42,16 +43,20 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getOrganisation->setConfirmShareVehicleInfo')
+        $organisation = m::mock(Organisation::class);
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->shouldReceive('setConfirmShareVehicleInfo')
             ->once()
-            ->with('Y');
+            ->with('Y')
+            ->andReturnNull();
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($licence)
             ->shouldReceive('save')
             ->once()
-            ->with($licence);
+            ->with($licence)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -62,6 +67,6 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

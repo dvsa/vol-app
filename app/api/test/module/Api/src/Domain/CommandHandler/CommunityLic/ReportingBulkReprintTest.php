@@ -15,7 +15,7 @@ use Mockery as m;
 
 final class ReportingBulkReprintTest extends AbstractCommandHandlerTestCase
 {
-    public $mockFileUploader;
+    public ContentStoreFileUploader&m\MockInterface $mockFileUploader;
     public function setUp(): void
     {
         $this->sut = new ReportingBulkReprint();
@@ -33,11 +33,11 @@ final class ReportingBulkReprintTest extends AbstractCommandHandlerTestCase
 
         $this->mockFileUploader->shouldReceive('upload')
             ->once()
-            ->andReturnUsing(function ($uploadPath, $file) {
+            ->andReturnUsing(function (string $uploadPath, ContentStoreFile $file) {
                 $expectedContent = "result line 1\r\nresult line 2\r\nresult line 3";
-                $this->assertEquals('documents/Report/csvFilename.log', $uploadPath);
+                $this->assertSame('documents/Report/csvFilename.log', $uploadPath);
                 $this->assertInstanceOf(ContentStoreFile::class, $file);
-                $this->assertEquals($expectedContent, $file->getContent());
+                $this->assertSame($expectedContent, $file->getContent());
             });
 
         $bulkReprintResult = new Result();
@@ -55,14 +55,14 @@ final class ReportingBulkReprintTest extends AbstractCommandHandlerTestCase
         );
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getDocumentIdentifier')
+        $command->shouldAllowMockingMethod('getDocumentIdentifier')->expects('getDocumentIdentifier')->withNoArgs()
             ->andReturn($documentIdentifier);
-        $command->shouldReceive('getUser')
+        $command->shouldAllowMockingMethod('getUser')->expects('getUser')->withNoArgs()
             ->andReturn($userId);
 
         $result = $this->sut->handleCommand($command);
 
         $expectedMessages = ['File successfully uploaded to path documents/Report/csvFilename.log'];
-        $this->assertEquals($expectedMessages, $result->getMessages());
+        $this->assertSame($expectedMessages, $result->getMessages());
     }
 }

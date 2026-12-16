@@ -32,11 +32,11 @@ final class UserSelfserveTest extends QueryHandlerTestCase
     {
         $mockUser = m::mock(UserEntity::class);
         $mockUser->shouldReceive('serialize')->once()->andReturn(['foo' => 'bar']);
-        $mockUser->shouldReceive('getPermission')->once()->andReturn(UserEntity::PERMISSION_USER);
+        $mockUser->shouldReceive('getPermission')->withNoArgs()->once()->andReturn(UserEntity::PERMISSION_USER);
 
         $query = Query::create(['QUERY']);
 
-        $this->repoMap['User']->shouldReceive('fetchUsingId')->with($query)->andReturn($mockUser);
+        $this->repoMap['User']->expects('fetchUsingId')->with($query)->andReturn($mockUser);
 
         $result = $this->sut->handleQuery($query)->serialize();
 

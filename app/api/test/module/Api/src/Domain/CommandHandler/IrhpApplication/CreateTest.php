@@ -24,6 +24,7 @@ use Dvsa\Olcs\Api\Service\EventHistory\Creator as EventHistoryCreator;
 use Dvsa\Olcs\Transfer\Command\IrhpApplication\Create as CreateCmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Create Irhp Application test
@@ -123,7 +124,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with(m::type(IrhpApplication::class))
             ->andReturnUsing(
-                function ($irhpApplication) use ($source, $permitType, $licence, $irhpAppId) {
+                function (IrhpApplication $irhpApplication) use ($source, $permitType, $licence, $irhpAppId) {
                     $this->assertSame(
                         $this->refData[$source],
                         $irhpApplication->getSource()
@@ -144,7 +145,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
                         $irhpApplication->getLicence()
                     );
 
-                    $this->assertEquals(
+                    $this->assertSame(
                         date('Y-m-d'),
                         $irhpApplication->getDateReceived(true)->format('Y-m-d')
                     );
@@ -157,7 +158,8 @@ final class CreateTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with(m::type(IrhpApplication::class), EventHistoryTypeEntity::IRHP_APPLICATION_CREATED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $sideEffectMessage = 'Message from CreateDefaultIrhpPermitApplications';
 
@@ -183,7 +185,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expectedResult, $this->sut->handleCommand($command)->toArray());
+        $this->assertSame($expectedResult, $this->sut->handleCommand($command)->toArray());
     }
 
     public static function dpTestHandleCommand(): \Iterator
@@ -210,7 +212,9 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         ];
 
         $permitType = m::mock(IrhpPermitType::class);
-        $permitType->shouldReceive('getName->getDescription')->once()->withNoArgs()->andReturn($permitDescription);
+        $name = m::mock(RefData::class);
+        $permitType->expects('getName')->withNoArgs()->andReturn($name);
+        $name->shouldReceive('getDescription')->once()->withNoArgs()->andReturn($permitDescription);
 
         $this->repoMap['IrhpPermitType']->shouldReceive('fetchById')
             ->once()

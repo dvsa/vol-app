@@ -24,10 +24,8 @@ final class LicenceTransportManagerAdapterTest extends MockeryTestCase
 {
     public const int LICENCE_ID = 612;
 
-    /** @var  LicenceTransportManagerAdapter|\Mockery\MockInterface */
-    protected $sut;
-    /** @var  VariationLvaService|\Mockery\MockInterface */
-    protected $mockLvaVariationSrv;
+    private LicenceTransportManagerAdapter $sut;
+    private VariationLvaService&m\MockInterface $mockLvaVariationSrv;
 
     #[\Override]
     public function setUp(): void
@@ -57,7 +55,8 @@ final class LicenceTransportManagerAdapterTest extends MockeryTestCase
         $this->mockLvaVariationSrv
             ->shouldReceive('addVariationMessage')
             ->with(self::LICENCE_ID, 'transport_managers', 'variation-message-add-tm')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->addMessages(self::LICENCE_ID);
     }

@@ -11,7 +11,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Command\Licence\UpdatePeople::class)]
 final class UpdatePeopleTest extends MockeryTestCase
 {
-    public function testGetSet()
+    public function testGetSet(): void
     {
         $data = [
             'version' => 9999,
@@ -20,7 +20,7 @@ final class UpdatePeopleTest extends MockeryTestCase
 
         $sut = UpdatePeople::create($data);
 
-        $this->assertEquals(9999, $sut->getVersion());
-        $this->assertEquals('unit_person', $sut->getPerson());
+        $this->assertSame(9999, $sut->getVersion());
+        $this->assertSame('unit_person', $sut->getPerson());
     }
 }

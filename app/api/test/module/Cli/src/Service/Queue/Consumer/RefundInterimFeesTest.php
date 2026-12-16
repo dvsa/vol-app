@@ -21,20 +21,11 @@ final class RefundInterimFeesTest extends AbstractConsumerTestCase
 {
     public const int QUEUE_ITEM_ENTITY_ID = 17;
 
-    /**
-     * @var QueueEntity
-     */
-    private $item;
+    private QueueEntity $item;
 
-    /**
-     * @var FeeEntity
-     */
-    private $fee;
+    private FeeEntity&m\MockInterface $fee;
 
-    /**
-     * @var FeeRepo
-     */
-    private $feeRepo;
+    private FeeRepo&m\MockInterface $feeRepo;
 
     public function setUp(): void
     {
@@ -106,7 +97,7 @@ final class RefundInterimFeesTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($this->item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Successfully processed message: ' . $this->item->getId() . ' ',
             $result
         );
@@ -138,7 +129,7 @@ final class RefundInterimFeesTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($this->item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Failed to process message: ' . $this->item->getId() . '  Fee cannot be refunded',
             $result
         );
@@ -220,7 +211,7 @@ final class RefundInterimFeesTest extends AbstractConsumerTestCase
         $this->sut->processMessage($this->item);
     }
 
-    protected function setupFee(bool $canRefund): void
+    private function setupFee(bool $canRefund): void
     {
         $this->fee->shouldReceive('canRefund')
             ->withNoArgs()

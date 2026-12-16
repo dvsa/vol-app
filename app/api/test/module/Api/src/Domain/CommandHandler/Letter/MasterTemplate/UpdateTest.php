@@ -45,12 +45,12 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $entity = m::mock(MasterTemplateEntity::class)->makePartial();
         $entity->setId(1);
-        $entity->shouldReceive('getName')->andReturn('Default Letter Template');
+        $entity->expects('getName')->withNoArgs()->andReturn('Default Letter Template');
 
         $captured = null;
         $entity->shouldReceive('setHeaderLeftContent')
             ->once()
-            ->andReturnUsing(function ($content) use (&$captured) {
+            ->andReturnUsing(function (array $content) use (&$captured) {
                 $captured = $content;
             });
 
@@ -60,7 +60,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->andReturn($entity);
         $this->repoMap['MasterTemplate']->shouldReceive('save')
             ->with($entity)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
 
@@ -81,7 +82,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $entity = m::mock(MasterTemplateEntity::class)->makePartial();
         $entity->setId(1);
 
-        $this->repoMap['MasterTemplate']->shouldReceive('fetchUsingId')
+        $this->repoMap['MasterTemplate']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($entity);
 

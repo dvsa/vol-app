@@ -10,6 +10,7 @@ use Mockery as m;
 use Olcs\Event\RouteParam;
 use Olcs\Listener\RouteParams;
 use Laminas\Mvc\MvcEvent;
+use Laminas\Router\RouteMatch;
 
 final class RouteParamsTest extends TestCase
 {
@@ -23,12 +24,13 @@ final class RouteParamsTest extends TestCase
         $mockEventManager->expects('attach')
             ->with(
                 MvcEvent::EVENT_DISPATCH,
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onDispatch';
                 }),
                 20
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -38,11 +40,13 @@ final class RouteParamsTest extends TestCase
         $params = ['test' => 'value'];
 
         $mockEvent = m::mock(MvcEvent::class);
-        $mockEvent->shouldReceive('getRouteMatch->getParams')->andReturn($params);
+        $routeMatch = m::mock(RouteMatch::class);
+        $mockEvent->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
+        $routeMatch->expects('getParams')->withNoArgs()->andReturn($params);
 
         $sut = new RouteParams();
 
-        $matcher = function ($item) use ($params, $sut) {
+        $matcher = function (RouteParam $item) use ($params, $sut) {
             if (!($item instanceof RouteParam)) {
                 return false;
             }
@@ -54,8 +58,9 @@ final class RouteParamsTest extends TestCase
         };
 
         $mockEventManager = m::mock(EventManagerInterface::class);
-        $mockEventManager->shouldIgnoreMissing();
-        $mockEventManager->shouldReceive('trigger')->with(RouteParams::EVENT_PARAM . 'test', m::on($matcher))->once();
+        $mockEventManager->shouldReceive('setIdentifiers')->once()->andReturnNull();
+        $mockEventManager->shouldReceive('trigger')->with(RouteParams::EVENT_PARAM . 'test', m::on($matcher))->once()
+            ->andReturnNull();
 
         $sut->setEventManager($mockEventManager);
 
@@ -73,6 +78,6 @@ final class RouteParamsTest extends TestCase
 
         $sut->setParams([$event => $value]);
 
-        $this->assertEquals(false, $sut->trigger($event, $value));
+        $this->assertSame(false, $sut->trigger($event, $value));
     }
 }

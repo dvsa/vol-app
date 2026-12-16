@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Util\Attribute as Transfer;
  *
  * @author Rob Caiger <rob@clocal.co.uk>
  */
-class PartialStub
+final class PartialStub
 {
     #[Transfer\Filter("Laminas\Filter\Digits")]
     #[Transfer\Validator("Laminas\Validator\Digits")]

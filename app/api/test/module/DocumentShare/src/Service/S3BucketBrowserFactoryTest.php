@@ -18,9 +18,9 @@ final class S3BucketBrowserFactoryTest extends MockeryTestCase
     private function container(array $documentShare): ContainerInterface
     {
         $container = m::mock(ContainerInterface::class);
-        $container->shouldReceive('get')->with('config')->andReturn(['document_share' => $documentShare]);
-        $container->shouldReceive('get')->with(S3Client::class)->andReturn(m::mock(S3Client::class));
-        $container->shouldReceive('get')->with('Logger')->andReturn(m::mock(LoggerInterface::class));
+        $container->expects('get')->with('config')->andReturn(['document_share' => $documentShare]);
+        $container->expects('get')->with(S3Client::class)->andReturn(m::mock(S3Client::class));
+        $container->expects('get')->with('Logger')->andReturn(m::mock(LoggerInterface::class));
 
         return $container;
     }

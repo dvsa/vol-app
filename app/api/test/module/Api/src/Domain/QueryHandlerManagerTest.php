@@ -18,12 +18,9 @@ use Psr\Container\ContainerInterface;
 
 final class QueryHandlerManagerTest extends MockeryTestCase
 {
-    /**
-     * @var QueryHandlerManager
-     */
-    private $sut;
+    private QueryHandlerManager $sut;
 
-    private $vhm;
+    private ValidationHandlerManager&m\MockInterface $vhm;
 
     #[\Override]
     public function setUp(): void
@@ -41,40 +38,40 @@ final class QueryHandlerManagerTest extends MockeryTestCase
     public function testHandleQuery(): void
     {
         $query = m::mock(QueryInterface::class)->makePartial();
-        $query->shouldReceive('getArrayCopy')->once()->andReturn(['foo' => 'bar']);
+        $query->shouldReceive('getArrayCopy')->withNoArgs()->once()->andReturn(['foo' => 'bar']);
 
         $mockService = m::mock(QueryHandlerInterface::class);
-        $mockService->shouldReceive('checkEnabled')->once()->andReturn(true);
-        $mockService->shouldReceive('handleQuery')->with($query)->andReturn(['response']);
+        $mockService->shouldReceive('checkEnabled')->withNoArgs()->once()->andReturn(true);
+        $mockService->expects('handleQuery')->with($query)->andReturn(['response']);
 
         $mockValidator = m::mock(HandlerInterface::class);
-        $mockValidator->shouldReceive('isValid')->with($query)->andReturn(true);
+        $mockValidator->expects('isValid')->with($query)->andReturn(true);
         $this->vhm->setService($mockService::class, $mockValidator);
 
         $this->sut->setService($query::class, $mockService);
 
-        $this->assertEquals(['response'], $this->sut->handleQuery($query, true));
+        $this->assertSame(['response'], $this->sut->handleQuery($query, true));
     }
 
     public function testHandleQueryReturningEntity(): void
     {
         $query = m::mock(QueryInterface::class)->makePartial();
-        $query->shouldReceive('getArrayCopy')->once()->andReturn(['foo' => 'bar']);
+        $query->shouldReceive('getArrayCopy')->withNoArgs()->once()->andReturn(['foo' => 'bar']);
 
         $response = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface::class);
         $response->shouldReceive('serialize')->with()->once()->andReturn(['response']);
 
         $mockService = m::mock(QueryHandlerInterface::class);
-        $mockService->shouldReceive('checkEnabled')->once()->andReturn(true);
-        $mockService->shouldReceive('handleQuery')->with($query)->andReturn($response);
+        $mockService->shouldReceive('checkEnabled')->withNoArgs()->once()->andReturn(true);
+        $mockService->expects('handleQuery')->with($query)->andReturn($response);
 
         $mockValidator = m::mock(HandlerInterface::class);
-        $mockValidator->shouldReceive('isValid')->with($query)->andReturn(true);
+        $mockValidator->expects('isValid')->with($query)->andReturn(true);
         $this->vhm->setService($mockService::class, $mockValidator);
 
         $this->sut->setService($query::class, $mockService);
 
-        $this->assertEquals($response, $this->sut->handleQuery($query, true));
+        $this->assertSame($response, $this->sut->handleQuery($query, true));
     }
 
     public function testHandleQueryFailingValidator(): void
@@ -82,14 +79,14 @@ final class QueryHandlerManagerTest extends MockeryTestCase
         $this->expectException(ForbiddenException::class);
 
         $query = m::mock(QueryInterface::class)->makePartial();
-        $query->shouldReceive('getArrayCopy')->twice()->andReturn(['foo' => 'bar']);
+        $query->shouldReceive('getArrayCopy')->withNoArgs()->twice()->andReturn(['foo' => 'bar']);
 
         $mockService = m::mock(QueryHandlerInterface::class);
-        $mockService->shouldReceive('checkEnabled')->once()->andReturn(true);
+        $mockService->shouldReceive('checkEnabled')->withNoArgs()->once()->andReturn(true);
         $mockService->shouldReceive('handleQuery')->never();
 
         $mockValidator = m::mock(HandlerInterface::class);
-        $mockValidator->shouldReceive('isValid')->with($query)->andReturn(false);
+        $mockValidator->expects('isValid')->with($query)->andReturn(false);
         $this->vhm->setService($mockService::class, $mockValidator);
 
         $this->sut->setService($query::class, $mockService);
@@ -104,7 +101,6 @@ final class QueryHandlerManagerTest extends MockeryTestCase
         $query = m::mock(QueryInterface::class)->makePartial();
 
         $mockService = m::mock();
-        $mockService->shouldReceive('handleQuery')->with($query)->andReturn(['response']);
 
         $this->sut->setService($query::class, $mockService);
 

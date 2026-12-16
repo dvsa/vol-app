@@ -9,6 +9,7 @@ use Common\Rbac\User;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use LmcRbacMvc\Service\AuthorizationServiceInterface;
+use LmcRbacMvc\Service\AuthorizationService;
 
 /**
  * Class CurrentUserTest
@@ -24,12 +25,12 @@ final class CurrentUserTest extends MockeryTestCase
         $userObj->setUserData($data);
 
         /** @var AuthorizationServiceInterface|\Mockery\MockInterface $mockAuth */
-        $mockAuth = m::mock(AuthorizationServiceInterface::class);
-        $mockAuth->shouldReceive('getIdentity')->andReturn($userObj);
+        $mockAuth = m::mock(AuthorizationService::class);
+        $mockAuth->expects('getIdentity')->withNoArgs()->andReturn($userObj);
 
         $sut = new CurrentUser($mockAuth);
 
-        $this->assertEquals($data, $sut->getUserData());
+        $this->assertSame($data, $sut->getUserData());
     }
 
     public function testHasPermission(): void
@@ -39,6 +40,6 @@ final class CurrentUserTest extends MockeryTestCase
         $mockAuth->shouldReceive('isGranted')->with('PERMISSION1')->once()->andReturn('RESULT');
 
         $sut = new CurrentUser($mockAuth);
-        $this->assertEquals('RESULT', $sut->hasPermission('PERMISSION1'));
+        $this->assertSame('RESULT', $sut->hasPermission('PERMISSION1'));
     }
 }

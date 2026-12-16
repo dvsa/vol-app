@@ -30,7 +30,7 @@ final class RegisteredNumberTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $bookmark->render()
         );
@@ -47,7 +47,7 @@ final class RegisteredNumberTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'regNumber',
             $bookmark->render()
         );

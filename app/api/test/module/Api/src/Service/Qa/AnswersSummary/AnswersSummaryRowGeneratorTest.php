@@ -24,6 +24,7 @@ use Laminas\View\Renderer\RendererInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use RuntimeException;
+use Dvsa\Olcs\Api\Service\Qa\Structure\FilteredTranslateableText;
 
 /**
  * AnswersSummaryRowGeneratorTest
@@ -32,23 +33,23 @@ use RuntimeException;
  */
 final class AnswersSummaryRowGeneratorTest extends MockeryTestCase
 {
-    private $formControlStrategy;
+    private FormControlStrategyInterface&m\MockInterface $formControlStrategy;
 
-    private $supplementedApplicationStep;
+    private SupplementedApplicationStep&m\MockInterface $supplementedApplicationStep;
 
-    private $qaEntity;
+    private QaEntityInterface&m\MockInterface $qaEntity;
 
-    private $answerSummaryProvider;
+    private AnswerSummaryProviderInterface&m\MockInterface $answerSummaryProvider;
 
-    private $answersSummaryRowFactory;
+    private AnswersSummaryRowFactory&m\MockInterface $answersSummaryRowFactory;
 
-    private $viewRenderer;
+    private RendererInterface&m\MockInterface $viewRenderer;
 
-    private $qaContextFactory;
+    private QaContextFactory&m\MockInterface $qaContextFactory;
 
-    private $elementGeneratorContextGenerator;
+    private ElementGeneratorContextGenerator&m\MockInterface $elementGeneratorContextGenerator;
 
-    private $answersSummaryRowGenerator;
+    private AnswersSummaryRowGenerator $answersSummaryRowGenerator;
 
     #[\Override]
     public function setUp(): void
@@ -56,7 +57,7 @@ final class AnswersSummaryRowGeneratorTest extends MockeryTestCase
         $this->formControlStrategy = m::mock(FormControlStrategyInterface::class);
 
         $this->supplementedApplicationStep = m::mock(SupplementedApplicationStep::class);
-        $this->supplementedApplicationStep->shouldReceive('getFormControlStrategy')
+        $this->supplementedApplicationStep->expects('getFormControlStrategy')
             ->withNoArgs()
             ->andReturn($this->formControlStrategy);
 
@@ -91,11 +92,11 @@ final class AnswersSummaryRowGeneratorTest extends MockeryTestCase
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('Answer summary provider does not support entity type entityType');
 
-        $this->qaEntity->shouldReceive('getCamelCaseEntityName')
+        $this->qaEntity->expects('getCamelCaseEntityName')
             ->withNoArgs()
             ->andReturn('entityType');
 
-        $this->answerSummaryProvider->shouldReceive('supports')
+        $this->answerSummaryProvider->expects('supports')
             ->with($this->qaEntity)
             ->andReturn(false);
 
@@ -132,7 +133,7 @@ final class AnswersSummaryRowGeneratorTest extends MockeryTestCase
             ->andReturn($questionSlug);
 
         $applicationStepEntity = m::mock(ApplicationStepEntity::class);
-        $applicationStepEntity->shouldReceive('getQuestion')
+        $applicationStepEntity->expects('getQuestion')
             ->withNoArgs()
             ->andReturn($questionEntity);
 
@@ -145,13 +146,13 @@ final class AnswersSummaryRowGeneratorTest extends MockeryTestCase
             ->once()
             ->andReturn($qaContext);
 
-        $this->answerSummaryProvider->shouldReceive('getTemplateName')
+        $this->answerSummaryProvider->expects('getTemplateName')
             ->withNoArgs()
             ->andReturn($templateName);
-        $this->answerSummaryProvider->shouldReceive('getTemplateVariables')
+        $this->answerSummaryProvider->expects('getTemplateVariables')
             ->with($qaContext, $element, $isSnapshot)
             ->andReturn($templateVariables);
-        $this->answerSummaryProvider->shouldReceive('supports')
+        $this->answerSummaryProvider->expects('supports')
             ->with($this->qaEntity)
             ->andReturn(true);
         $this->answerSummaryProvider->shouldReceive('shouldIncludeSlug')
@@ -159,24 +160,28 @@ final class AnswersSummaryRowGeneratorTest extends MockeryTestCase
             ->andReturn($shouldIncludeSlug);
 
         $questionText = m::mock(QuestionText::class);
-        $questionText->shouldReceive('getQuestionSummary->getTranslateableText->getKey')
+        $questionSummary = m::mock(FilteredTranslateableText::class);
+        $questionText->expects('getQuestionSummary')->withNoArgs()->andReturn($questionSummary);
+        $translateableText = m::mock();
+        $questionSummary->expects('getTranslateableText')->withNoArgs()->andReturn($translateableText);
+        $translateableText->expects('getKey')
             ->withNoArgs()
             ->andReturn($questionTranslationKey);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
 
-        $this->formControlStrategy->shouldReceive('getQuestionText')
+        $this->formControlStrategy->expects('getQuestionText')
             ->with($qaContext)
             ->andReturn($questionText);
-        $this->formControlStrategy->shouldReceive('getElement')
+        $this->formControlStrategy->expects('getElement')
             ->with($elementGeneratorContext)
             ->andReturn($element);
 
-        $this->elementGeneratorContextGenerator->shouldReceive('generate')
+        $this->elementGeneratorContextGenerator->expects('generate')
             ->with($qaContext, ElementContainer::ANSWERS_SUMMARY)
             ->andReturn($elementGeneratorContext);
 
-        $this->supplementedApplicationStep->shouldReceive('getApplicationStep')
+        $this->supplementedApplicationStep->expects('getApplicationStep')
             ->withNoArgs()
             ->andReturn($applicationStepEntity);
 

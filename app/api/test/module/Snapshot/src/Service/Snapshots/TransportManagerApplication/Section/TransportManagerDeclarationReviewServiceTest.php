@@ -6,6 +6,7 @@ namespace Dvsa\OlcsTest\Snapshot\Service\Snapshots\TransportManagerApplication\S
 
 use Dvsa\Olcs\Api\Entity\Application\Application;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Entity\Tm\TransportManagerApplication;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
@@ -94,7 +95,9 @@ final class TransportManagerDeclarationReviewServiceTest extends MockeryTestCase
     {
         $application = m::mock(Application::class);
         $application->shouldReceive('getNiFlag')->withNoArgs()->andReturn($niFlag);
-        $application->shouldReceive('getGoodsOrPsv->getId')->withNoArgs()->andReturn($goodsOrPsvId);
+        $goodsOrPsv = m::mock(RefData::class);
+        $goodsOrPsv->shouldReceive('getId')->withNoArgs()->andReturn($goodsOrPsvId);
+        $application->shouldReceive('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
 
         $tma = m::mock(TransportManagerApplication::class);
         $tma->shouldReceive('getApplication')->withNoArgs()->andReturn($application);

@@ -32,16 +32,16 @@ final class PartnerTest extends QueryHandlerTestCase
     {
         $query = Qry::create(['id' => 1]);
 
-        $this->repoMap['Partner']->shouldReceive('fetchUsingId')
+        $this->repoMap['Partner']->expects('fetchUsingId')
             ->with($query)
             ->andReturn(
                 m::mock(BundleSerializableInterface::class)
-                    ->shouldReceive('serialize')
+                    ->expects('serialize')->with(['address' => ['countryCode']])
                     ->andReturn(['foo'])
                     ->getMock()
             );
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(['foo'], $result->serialize());
+        $this->assertSame(['foo'], $result->serialize());
     }
 }

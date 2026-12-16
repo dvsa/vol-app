@@ -40,19 +40,19 @@ final class StandardAndCabotageYesNoRadioTest extends MockeryTestCase
             ]
         ];
 
-        $standardAndCabotageYesNoRadio->shouldReceive('callParentGetInputSpecification')
+        $standardAndCabotageYesNoRadio->expects('callParentGetInputSpecification')->withNoArgs()
             ->andReturn($parentInputSpecification);
 
         $inputSpecification = $standardAndCabotageYesNoRadio->getInputSpecification();
         $this->assertCount(2, $inputSpecification);
         $this->assertArrayHasKey('key1', $inputSpecification);
         $this->assertArrayHasKey('validators', $inputSpecification);
-        $this->assertEquals($parentInputSpecificationKey1, $inputSpecification['key1']);
+        $this->assertSame($parentInputSpecificationKey1, $inputSpecification['key1']);
 
         $inputSpecificationValidators = $inputSpecification['validators'];
         $this->assertCount(2, $inputSpecificationValidators);
         $this->assertArrayHasKey(0, $inputSpecificationValidators);
-        $this->assertEquals($parentInputSpecificationValidator1, $inputSpecificationValidators[0]);
+        $this->assertSame($parentInputSpecificationValidator1, $inputSpecificationValidators[0]);
         $this->assertArrayHasKey(1, $inputSpecificationValidators);
         $this->assertInstanceOf(StandardAndCabotageYesNoRadioValidator::class, $inputSpecificationValidators[1]);
     }

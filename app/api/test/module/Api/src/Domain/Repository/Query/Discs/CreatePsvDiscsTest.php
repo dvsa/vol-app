@@ -68,12 +68,12 @@ final class CreatePsvDiscsTest extends BaseAbstractDbQueryTestCase
             ->with($sql)
             ->andReturn(100);
 
-        $this->assertEquals(100, $this->sut->executeInsert(1102, 4, false));
+        $this->assertSame(100, $this->sut->executeInsert(1102, 4, false));
     }
 
     public function testExecuteZeroDiscs(): void
     {
-        $this->assertEquals(0, $this->sut->executeInsert(1102, 0, false));
+        $this->assertSame(0, $this->sut->executeInsert(1102, 0, false));
     }
 
     public function testExecuteInsertException(): void

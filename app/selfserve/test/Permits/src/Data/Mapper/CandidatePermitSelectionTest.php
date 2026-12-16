@@ -51,7 +51,7 @@ final class CandidatePermitSelectionTest extends TestCase
             '</table>';
 
         $tableBuilder = m::mock(TableBuilder::class);
-        $tableBuilder->shouldReceive('__toString')
+        $tableBuilder->expects('__toString')
             ->withNoArgs()
             ->andReturn($tableMarkup);
 
@@ -73,7 +73,8 @@ final class CandidatePermitSelectionTest extends TestCase
             ->with($ecmtCandidatePermitSelectionValidatingElementParams)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $htmlAdder->shouldReceive('add')
             ->with(
@@ -83,7 +84,8 @@ final class CandidatePermitSelectionTest extends TestCase
             )
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $checkboxParams = [
             'type' => SingleCheckbox::class,
@@ -111,13 +113,15 @@ final class CandidatePermitSelectionTest extends TestCase
             ->with($checkboxParams)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $htmlAdder->shouldReceive('add')
             ->with($fieldset, 'table2', '</td></tr><tr><td>ghi</td><td>jkl</td><td>')
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $checkboxParams = [
             'type' => SingleCheckbox::class,
@@ -145,13 +149,15 @@ final class CandidatePermitSelectionTest extends TestCase
             ->with($checkboxParams)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $htmlAdder->shouldReceive('add')
             ->with($fieldset, 'table3', '</td></tr><tr><td>mno</td><td>pqr</td><td>')
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $checkboxParams = [
             'type' => SingleCheckbox::class,
@@ -179,22 +185,24 @@ final class CandidatePermitSelectionTest extends TestCase
             ->with($checkboxParams)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $htmlAdder->shouldReceive('add')
             ->with($fieldset, 'table4', '</td></tr></table>')
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('fields')
             ->andReturn($fieldset);
 
         $candidatePermitSelection = new CandidatePermitSelection($htmlAdder, $tableFactory);
 
-        $this->assertEquals(
+        $this->assertSame(
             $data,
             $candidatePermitSelection->mapForFormOptions($data, $form)
         );

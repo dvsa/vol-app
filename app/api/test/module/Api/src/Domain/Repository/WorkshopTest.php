@@ -24,7 +24,7 @@ final class WorkshopTest extends RepositoryTestCase
     public function testFetchUsingIdThrowsWhenNothingFound(): void
     {
         $command = m::mock(QueryInterface::class);
-        $command->shouldReceive('getId')->andReturn(111);
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(111);
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn(null);
@@ -39,11 +39,11 @@ final class WorkshopTest extends RepositoryTestCase
         $result = m::mock(Entity::class);
 
         $command = m::mock(QueryInterface::class);
-        $command->shouldReceive('getId')->andReturn(111);
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(111);
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn([$result]);
-        $this->em->expects('lock')->with($result, LockMode::OPTIMISTIC, 1);
+        $this->em->expects('lock')->with($result, LockMode::OPTIMISTIC, 1)->andReturnNull();
 
         $this->assertSame($result, $this->sut->fetchUsingId($command, Query::HYDRATE_OBJECT, 1));
 
@@ -101,7 +101,9 @@ final class WorkshopTest extends RepositoryTestCase
         $query->expects('getId')->withNoArgs()->andReturn(134);
 
         $application = m::mock();
-        $application->expects('getLicence->getId')->withNoArgs()->andReturn(24);
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(24);
         $this->em->expects('getReference')->with(Application::class, 134)->andReturn($application);
 
         $this->sut->applyListFilters($qb, $query);

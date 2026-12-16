@@ -31,18 +31,18 @@ final class DecisionListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')->with([])->once()->andReturn('foo');
 
-        $this->repoMap['Decision']->shouldReceive('fetchList')
-            ->with($query, m::type('integer'))
+        $this->repoMap['Decision']->expects('fetchList')
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult]);
 
-        $this->repoMap['Decision']->shouldReceive('fetchCount')
+        $this->repoMap['Decision']->expects('fetchCount')
             ->with($query)
             ->andReturn(2);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(2, $result['count']);
-        $this->assertEquals($result['result'], ['foo']);
+        $this->assertSame(2, $result['count']);
+        $this->assertSame($result['result'], ['foo']);
     }
 }

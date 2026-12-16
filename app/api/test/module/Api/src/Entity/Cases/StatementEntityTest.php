@@ -33,12 +33,12 @@ final class StatementEntityTest extends EntityTester
 
         $mockOrganisation = m::mock(OrganisationEntity::class);
 
-        $mockCase->shouldReceive('getRelatedOrganisation')->andReturn($mockOrganisation);
+        $mockCase->expects('getRelatedOrganisation')->withNoArgs()->andReturn($mockOrganisation);
 
         $sut = new Entity($mockCase, $mockStatementType);
 
         $sut->setCase($mockCase);
 
-        $this->assertEquals($mockOrganisation, $sut->getRelatedOrganisation());
+        $this->assertSame($mockOrganisation, $sut->getRelatedOrganisation());
     }
 }

@@ -38,12 +38,12 @@ final class SendLiquidatedCompanyForUnregisteredUserTest extends AbstractCommand
             'translateToWelsh' => 'N'
         ]);
 
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(Message::class),
             'insolvent-company-notification_unregistered-user',
             [],
             'default'
-        );
+        )->andReturnNull();
 
         $this->expectedSideEffect(
             SendEmail::class,

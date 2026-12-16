@@ -24,8 +24,7 @@ use PHPUnit\Framework\Attributes\TestWith;
  */
 final class VehiclesReviewServiceTest extends MockeryTestCase
 {
-    /** @var VehiclesReviewService review service */
-    protected $sut;
+    private VehiclesReviewService $sut;
 
     #[\Override]
     public function setUp(): void
@@ -36,7 +35,7 @@ final class VehiclesReviewServiceTest extends MockeryTestCase
             ->andReturn('Translated empty vehicle message');
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -95,7 +94,7 @@ final class VehiclesReviewServiceTest extends MockeryTestCase
             unset($row);
         }
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($continuationDetail));
     }
 
     private function licenceVehicle(
@@ -126,7 +125,7 @@ final class VehiclesReviewServiceTest extends MockeryTestCase
         $continuationDetail = new ContinuationDetail();
         $continuationDetail->setLicence($licence);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['emptyTableMessage' => 'Translated empty vehicle message'],
             $this->sut->getConfigFromData($continuationDetail)
         );

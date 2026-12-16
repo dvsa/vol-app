@@ -20,6 +20,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Controller\Application\Docs\ApplicationDocsController;
 use Olcs\Service\Data\DocumentSubCategory;
+use Laminas\Navigation\Navigation;
 
 final class ApplicationDocsControllerTest extends MockeryTestCase
 {
@@ -37,7 +38,7 @@ final class ApplicationDocsControllerTest extends MockeryTestCase
         $flashMessengerHelper = m::mock(FlashMessengerHelperService::class);
         $docSubCategoryDataService = m::mock(DocumentSubCategory::class);
         $translationHelper = m::mock(TranslationHelperService::class);
-        $navigation = m::mock('navigation');
+        $navigation = m::mock(Navigation::class);
 
         $this->sut = m::mock(ApplicationDocsController::class, [
             $scriptFactory,
@@ -81,7 +82,7 @@ final class ApplicationDocsControllerTest extends MockeryTestCase
 
         $controller->shouldReceive('getDocumentsTable')->with($expectedFilters)->once()->andReturn($table);
         $controller->shouldReceive('getViewWithApplication')->with(['table' => $table])->once()->andReturn($view);
-        $controller->shouldReceive('loadScripts')->with(['documents', 'table-actions'])->once();
+        $controller->shouldReceive('loadScripts')->with(['documents', 'table-actions'])->once()->andReturnNull();
         $controller->shouldReceive('renderView')->with($view)->once()->andReturn('RENDERED');
 
         self::assertSame('RENDERED', $controller->documentsAction());

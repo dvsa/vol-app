@@ -60,7 +60,7 @@ final class LvaOverviewTest extends MockeryTestCase
     public function constructInitialisesSectionsVariableWhenProvidedSectionWhichIsAnArrayWithSectionWithRef(LvaOverviewSection $section): void
     {
         // Assert
-        $this->assertEquals(static::FIRST_SECTION_ARRAY_KEY, $section->ref);
+        $this->assertSame(static::FIRST_SECTION_ARRAY_KEY, $section->ref);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('constructInitialisesSectionsVariableWhenProvidedSectionWhichIsAnArrayWithSection')]
@@ -68,7 +68,7 @@ final class LvaOverviewTest extends MockeryTestCase
     public function constructInitialisesSectionsVariableWhenProvidedSectionWhichIsAnArrayWithSectionWithMode(LvaOverviewSection $section): void
     {
         // Assert
-        $this->assertEquals(static::COLLECTION_OF_ONE_SECTION_FORMATTED_AS_AN_ARRAY[static::FIRST_SECTION_ARRAY_KEY], $section->mode);
+        $this->assertSame(static::COLLECTION_OF_ONE_SECTION_FORMATTED_AS_AN_ARRAY[static::FIRST_SECTION_ARRAY_KEY], $section->mode);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('constructInitialisesSectionsVariableWhenProvidedSectionWhichIsAnArrayWithSection')]
@@ -76,7 +76,7 @@ final class LvaOverviewTest extends MockeryTestCase
     public function constructInitialisesSectionsVariableWhenProvidedSectionWhichIsAnArrayWithSectionWithData(LvaOverviewSection $section): void
     {
         // Assert
-        $this->assertEquals(array_merge(static::DATA, static::SECTION_NUMBER_DATA), $section->data);
+        $this->assertSame(array_merge(static::DATA, static::SECTION_NUMBER_DATA), $section->data);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('constructInitialisesEmptySectionsVariable')]
@@ -98,7 +98,7 @@ final class LvaOverviewTest extends MockeryTestCase
     public function constructInitialisesSectionsVariableWhenProvidedSectionReferenceWithSectionWithRef(LvaOverviewSection $overviewSection): void
     {
         // Assert
-        $this->assertEquals(static::SECTION_REFERENCE, $overviewSection->ref);
+        $this->assertSame(static::SECTION_REFERENCE, $overviewSection->ref);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('constructInitialisesSectionsVariableWhenProvidedSectionReferenceWithSection')]
@@ -106,7 +106,7 @@ final class LvaOverviewTest extends MockeryTestCase
     public function constructInitialisesSectionsVariableWhenProvidedSectionReferenceWithSectionWithData(LvaOverviewSection $overviewSection): void
     {
         // Assert
-        $this->assertEquals(static::DATA, $overviewSection->data);
+        $this->assertSame(static::DATA, $overviewSection->data);
     }
 
     protected function setUpSut(mixed ...$args): void

@@ -14,13 +14,11 @@ use Olcs\Listener\RouteParams;
 use Olcs\Listener\RouteParam\BusRegId;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Transfer\Query\Bus\BusReg;
 
 final class BusRegIdTest extends MockeryTestCase
 {
-    /**
-     * @var BusRegId
-     */
-    protected $sut;
+    private BusRegId $sut;
 
     public function setUp(): void
     {
@@ -35,7 +33,7 @@ final class BusRegIdTest extends MockeryTestCase
         $mockQueryService  = m::mock();
 
         $mockAnnotationBuilder->shouldReceive('createQuery')->once()->andReturnUsing(
-            function ($dto) use ($id) {
+            function (BusReg $dto) use ($id) {
                 $this->assertSame($id, $dto->getId());
                 return 'QUERY';
             }
@@ -57,12 +55,13 @@ final class BusRegIdTest extends MockeryTestCase
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'busRegId',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onBusRegId';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -96,6 +95,7 @@ final class BusRegIdTest extends MockeryTestCase
             ->shouldReceive('trigger')
             ->once()
             ->with('licence', 101)
+            ->andReturnNull()
             ->getMock()
         );
         $event = new Event(null, $routeParam);
@@ -111,6 +111,7 @@ final class BusRegIdTest extends MockeryTestCase
                 ->shouldReceive('set')
                 ->once()
                 ->with($busReg)
+                ->andReturnNull()
                 ->getMock()
             )
             ->getMock();
@@ -133,6 +134,7 @@ final class BusRegIdTest extends MockeryTestCase
                 ->shouldReceive('setVisible')
                 ->once()
                 ->with(false)
+                ->andReturnNull()
                 ->getMock()
             )
             ->getMock();
@@ -150,10 +152,10 @@ final class BusRegIdTest extends MockeryTestCase
         $mockQueryService = m::mock();
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
-        $mockSl->shouldReceive('get')->with('navigation')->andReturn($mockNavigation);
-        $mockSl->shouldReceive('get')->with('TransferAnnotationBuilder')->andReturn($mockTransferAnnotationBuilder);
-        $mockSl->shouldReceive('get')->with('QueryService')->andReturn($mockQueryService);
+        $mockSl->expects('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
+        $mockSl->expects('get')->with('navigation')->andReturn($mockNavigation);
+        $mockSl->expects('get')->with('TransferAnnotationBuilder')->andReturn($mockTransferAnnotationBuilder);
+        $mockSl->expects('get')->with('QueryService')->andReturn($mockQueryService);
 
         $service = $this->sut->__invoke($mockSl, BusRegId::class);
 
@@ -179,7 +181,7 @@ final class BusRegIdTest extends MockeryTestCase
         $mockQueryService  = m::mock();
 
         $mockAnnotationBuilder->shouldReceive('createQuery')->once()->andReturnUsing(
-            function ($dto) use ($id) {
+            function (BusReg $dto) use ($id) {
                 $this->assertSame($id, $dto->getId());
                 return 'QUERY';
             }

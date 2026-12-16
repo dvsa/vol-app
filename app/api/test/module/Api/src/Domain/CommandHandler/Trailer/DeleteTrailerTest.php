@@ -47,7 +47,8 @@ final class DeleteTrailerTest extends AbstractCommandHandlerTestCase
             ->times(3)
             ->andReturn(m::mock(Trailer::class))
             ->shouldReceive('delete')
-            ->times(3);
+            ->times(3)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -64,6 +65,6 @@ final class DeleteTrailerTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

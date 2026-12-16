@@ -10,6 +10,7 @@ use Olcs\Service\Data\IrfoPsvAuthType;
 use Mockery as m;
 use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Common\Service\Cqrs\Response;
 
 final class IrfoPsvAuthTypeTest extends AbstractDataServiceTestCase
 {
@@ -24,7 +25,7 @@ final class IrfoPsvAuthTypeTest extends AbstractDataServiceTestCase
 
     public function testFormatData(): void
     {
-        $this->assertEquals(self::SINGLE_EXPECTED, $this->sut->formatData(self::SINGLE_SOURCE));
+        $this->assertSame(self::SINGLE_EXPECTED, $this->sut->formatData(self::SINGLE_SOURCE));
     }
 
     #[DataProvider('provideFetchListOptions')]
@@ -32,7 +33,7 @@ final class IrfoPsvAuthTypeTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('IrfoPsvAuthType', $input);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(''));
+        $this->assertSame($expected, $this->sut->fetchListOptions(''));
     }
 
     public static function provideFetchListOptions(): \Iterator
@@ -50,19 +51,19 @@ final class IrfoPsvAuthTypeTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->twice()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
-        $this->assertEquals($results['results'], $this->sut->fetchListData()); //ensure data is cached
+        $this->assertSame($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData()); //ensure data is cached
     }
 
     /**
@@ -77,8 +78,8 @@ final class IrfoPsvAuthTypeTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();

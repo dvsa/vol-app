@@ -49,7 +49,7 @@ final class ProcessDuplicateVehicleWarningTest extends AbstractCommandHandlerTes
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(222);
-        $licence->shouldReceive('getNiFlag')->andReturn(false);
+        $licence->expects('getNiFlag')->withNoArgs()->andReturn(false);
 
         /** @var Vehicle $vehicle */
         $vehicle = m::mock(Vehicle::class)->makePartial();
@@ -63,20 +63,21 @@ final class ProcessDuplicateVehicleWarningTest extends AbstractCommandHandlerTes
 
         /** @var Organisation $organisation */
         $organisation = m::mock(Organisation::class)->makePartial();
-        $organisation->shouldReceive('getAllowEmail')->andReturn(true);
+        $organisation->expects('getAllowEmail')->withNoArgs()->andReturn(true);
         $licence->setOrganisation($organisation);
 
         /** @var ContactDetails $contactDetails */
         $contactDetails = m::mock(ContactDetails::class)->makePartial();
-        $contactDetails->shouldReceive('getEmailAddress')->andReturn(null);
+        $contactDetails->expects('getEmailAddress')->withNoArgs()->andReturn(null);
         $licence->setCorrespondenceCd($contactDetails);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceVehicle']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($licenceVehicle)
             ->shouldReceive('save')
             ->once()
-            ->with($licenceVehicle);
+            ->with($licenceVehicle)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('GenerateAndStore');
@@ -121,8 +122,8 @@ final class ProcessDuplicateVehicleWarningTest extends AbstractCommandHandlerTes
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
         $today = new DateTime();
-        $this->assertEquals($today->format('Y-m-d'), $licenceVehicle->getWarningLetterSentDate()->format('Y-m-d'));
+        $this->assertSame($today->format('Y-m-d'), $licenceVehicle->getWarningLetterSentDate()->format('Y-m-d'));
     }
 }

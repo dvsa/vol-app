@@ -139,10 +139,11 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setEmailAddress')
             ->with($data['emailAddress'])
             ->once()
-            ->shouldReceive('getVersion')
+            ->andReturnNull()
+            ->shouldReceive('getVersion')->withNoArgs()
             ->andReturn(5)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($data['homeCdId'])
             ->once()
             ->getMock();
@@ -155,6 +156,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockContactDetails)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockTransportManager = m::mock(TransportManagerEntity::class)
@@ -165,7 +167,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                 null
             )
             ->once()
-            ->shouldReceive('getId')
+            ->andReturnNull()
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($id)
             ->getMock();
 
@@ -179,16 +182,17 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockTransportManager)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);
 
         $res = $result->toArray();
-        $this->assertEquals($res['id']['transportManager'], $id);
-        $this->assertEquals($res['id']['homeAddress'], $data['homeAddressId']);
-        $this->assertEquals(10, $res['id']['workAddress']);
-        $this->assertEquals($res['id']['homeContactDetails'], $data['homeCdId']);
-        $this->assertEquals($res['id']['person'], $data['personId']);
+        $this->assertSame($res['id']['transportManager'], $id);
+        $this->assertSame($res['id']['homeAddress'], $data['homeAddressId']);
+        $this->assertSame(10, $res['id']['workAddress']);
+        $this->assertSame($res['id']['homeContactDetails'], $data['homeCdId']);
+        $this->assertSame($res['id']['person'], $data['personId']);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('handleCommandIsCallable')]
@@ -201,7 +205,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['homeAddressId' => $expectedAddressId = 1234,]);
 
         // Define Expectations
-        $this->commandHandlerManager()->shouldReceive('handleCommand')->withArgs(fn($command) => $command instanceof SaveAddress && $command->getId() === $expectedAddressId)->atLeast()->once()->andReturn(new Result());
+        $this->commandHandlerManager()->shouldReceive('handleCommand')->withArgs(fn($command) => $command instanceof SaveAddress && $command->getId() === $expectedAddressId)->once()->andReturn(new Result());
 
         // Execute
         $sut->handleCommand($command);
@@ -217,7 +221,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create([]);
 
         // Define Expectations
-        $this->commandHandlerManager()->shouldReceive('handleCommand')->withArgs(fn($command) => $command instanceof SaveAddress && null === $command->getId())->atLeast()->once()->andReturn(new Result());
+        $this->commandHandlerManager()->shouldReceive('handleCommand')->withArgs(fn($command) => $command instanceof SaveAddress && null === $command->getId())->twice()->andReturn(new Result());
 
         // Execute
         $sut->handleCommand($command);
@@ -232,7 +236,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $sut = $this->setUpSut();
         $command = Cmd::create(['id' => $transportManagerId = 1234, 'homeAddressId' => $homeAddressId = 4321]);
         $mockTransportManager = new TransportManagerEntity();
-        $this->transportManagerRepository()->shouldReceive('fetchById')->with($transportManagerId)->andReturn($mockTransportManager);
+        $this->transportManagerRepository()->expects('fetchById')->with($transportManagerId)->andReturn($mockTransportManager);
 
         // Define Expectations
         $this->commandHandlerManager()->shouldReceive('handleCommand')->withArgs(fn($command) => $command instanceof SaveAddress && $command->getId() === $homeAddressId)->once()->andReturn(new Result());
@@ -270,9 +274,9 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->commandHandlerManager()->shouldReceive('handleCommand')->withArgs(fn($command) => $command instanceof SaveAddress && null === $command->getId())->once()->andReturn($homeAddressSaveResult);
 
         // Define Expectation
-        $this->contactDetailsRepository()->shouldReceive('save')->withArgs(fn($entity) => $entity instanceof ContactDetailsEntity
+        $this->contactDetailsRepository()->shouldReceive('save')->withArgs(fn(ContactDetailsEntity $entity) => $entity instanceof ContactDetailsEntity
             && ($address = $entity->getAddress()) instanceof Address
-            && $address->getId() === $newHomeAddressId)->once();
+            && $address->getId() === $newHomeAddressId)->once()->andReturnNull();
 
         // Execute
         $sut->handleCommand($command);
@@ -306,7 +310,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $sut = $this->setUpSut();
         $contactDetailsVersion = 3;
         $command = Cmd::create(['homeCdId' => $homeContactDetailsId = 4321, 'homeCdVersion' => (string) $contactDetailsVersion]);
-        $this->contactDetailsRepository()->shouldReceive('fetchById')->with($homeContactDetailsId)->andReturnUsing(function () use ($homeContactDetailsId, $contactDetailsVersion) {
+        $this->contactDetailsRepository()->expects('fetchById')->with($homeContactDetailsId)->andReturnUsing(function () use ($homeContactDetailsId, $contactDetailsVersion) {
             $entity = new ContactDetailsEntity(new RefData(ContactDetailsEntity::CONTACT_TYPE_TRANSPORT_MANAGER));
             $entity->setId($homeContactDetailsId);
             $entity->setVersion($contactDetailsVersion);
@@ -333,7 +337,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         parent::setUp();
     }
 
-    protected function setUpSut(): mixed
+    private function setUpSut(): mixed
     {
         return $this->sut->__invoke($this->serviceManager, Update::class);
     }
@@ -349,17 +353,17 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
     /**
     * @return ContactDetails|MockInterface
     */
-    protected function contactDetailsRepository(): MockInterface
+    private function contactDetailsRepository(): MockInterface
     {
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('ContactDetails')) {
             $instance = $this->setUpMockService(ContactDetails::class);
-            $instance->allows('fetchById')->andReturnUsing(function ($id) {
+            $instance->expects('fetchById')->andReturnUsing(function ($id) {
                 $entity = new ContactDetailsEntity(new RefData(ContactDetailsEntity::CONTACT_TYPE_TRANSPORT_MANAGER));
                 $entity->setId($id);
                 return $entity;
             })->byDefault();
-            $instance->allows('getReference')->andReturnUsing(function ($class, $id) {
+            $instance->allows('getReference')->andReturnUsing(function (string $class, int $id) {
                 $entity = new $class();
                 $entity->setId($id);
                 return $entity;
@@ -372,12 +376,12 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
     /**
      * @return MockInterface
      */
-    protected function transportManagerRepository(): MockInterface
+    private function transportManagerRepository(): MockInterface
     {
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('TransportManager')) {
             $instance = $this->setUpMockService(TransportManager::class);
-            $instance->allows('fetchById')->andReturnUsing(function ($id) {
+            $instance->expects('fetchById')->andReturnUsing(function ($id) {
                 $entity = new TransportManagerEntity();
                 $entity->setId($id);
                 return $entity;

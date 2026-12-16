@@ -63,7 +63,7 @@ final class CreateOperatingCentreTest extends AbstractCommandHandlerTestCase
 
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial()
-            ->shouldReceive('isVariation')
+            ->shouldReceive('isVariation')->withNoArgs()
             ->andReturn(true)
             ->once()
             ->getMock();
@@ -72,7 +72,7 @@ final class CreateOperatingCentreTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setId($applicationId);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with($applicationId)
             ->andReturn($application);
 
@@ -83,12 +83,13 @@ final class CreateOperatingCentreTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['OperatingCentreHelper']->shouldReceive('validate')
             ->once()
             ->with($application, $command, false)
+            ->andReturnNull()
             ->shouldReceive('createOperatingCentre')
             ->once()
             ->with($command, $this->commandHandler, m::type(Result::class), $this->repoMap['OperatingCentre'])
             ->andReturn($oc)
             ->shouldReceive('saveDocuments')
-            ->with($application, $oc, $this->repoMap['Document'])
+            ->with($application, $oc, $this->repoMap['Document'])->once()->andReturnNull()
             ->shouldReceive('updateOperatingCentreLink')
             ->once()
             ->with(
@@ -96,7 +97,8 @@ final class CreateOperatingCentreTest extends AbstractCommandHandlerTestCase
                 $application,
                 $command,
                 $this->repoMap['ApplicationOperatingCentre']
-            );
+            )
+            ->andReturnNull();
 
         $data = [
             'id' => $applicationId,
@@ -117,7 +119,7 @@ final class CreateOperatingCentreTest extends AbstractCommandHandlerTestCase
         $this->expectedSideEffect(HandleOcVariationFeesCmd::class, ['id' => $applicationId], new Result());
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('isGranted')
+            ->expects('isGranted')
             ->with(Permission::SELFSERVE_USER, null)
             ->andReturn(false);
 
@@ -139,6 +141,6 @@ final class CreateOperatingCentreTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

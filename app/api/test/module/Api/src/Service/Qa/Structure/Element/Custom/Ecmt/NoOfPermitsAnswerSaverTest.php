@@ -39,7 +39,7 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
         $applicationStep = m::mock(ApplicationStepEntity::class);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitApplication->shouldReceive('getTotalEmissionsCategoryPermitsRequired')
+        $irhpPermitApplication->shouldReceive('getTotalEmissionsCategoryPermitsRequired')->withNoArgs()
             ->once()
             ->andReturn($oldTotal)
             ->globally()
@@ -48,37 +48,40 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
             ->with($euro5Answer, $euro6Answer)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
-        $irhpApplication->shouldReceive('getFirstIrhpPermitApplication')
+        $irhpApplication->expects('getFirstIrhpPermitApplication')->withNoArgs()
             ->andReturn($irhpPermitApplication);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getApplicationStepEntity')
+        $qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStep);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpApplication);
 
         $conditionalFeeUpdater = m::mock(ConditionalFeeUpdater::class);
         $conditionalFeeUpdater->shouldReceive('updateFees')
             ->with($irhpApplication, $oldTotal)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $irhpPermitApplicationRepo = m::mock(IrhpPermitApplicationRepository::class);
         $irhpPermitApplicationRepo->shouldReceive('save')
             ->with($irhpPermitApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $noOfPermitsAnswerFetcher = m::mock(NoOfPermitsAnswerFetcher::class);
-        $noOfPermitsAnswerFetcher->shouldReceive('fetch')
+        $noOfPermitsAnswerFetcher->expects('fetch')
             ->with($applicationStep, $postData, FieldNames::REQUIRED_EURO5)
             ->andReturn($euro5Answer);
-        $noOfPermitsAnswerFetcher->shouldReceive('fetch')
+        $noOfPermitsAnswerFetcher->expects('fetch')
             ->with($applicationStep, $postData, FieldNames::REQUIRED_EURO6)
             ->andReturn($euro6Answer);
 

@@ -24,11 +24,9 @@ final class WebDavClientTest extends MockeryTestCase
     public const string BASE_URI = 'http://testing';
     public const string WORKSPACE = 'unit_Workspace';
 
-    /** @var  Client */
-    protected $sut;
+    private Client $sut;
 
-    /** @var  m\MockInterface | FilesystemOperator */
-    private $mockFileSystem;
+    private FilesystemOperator&m\MockInterface $mockFileSystem;
 
     #[\Override]
     public function setUp(): void
@@ -39,7 +37,7 @@ final class WebDavClientTest extends MockeryTestCase
 
         $mockFile = m::mock(DsFile::class);
 
-        $logger = m::mock(\Psr\Log\LoggerInterface::class)->shouldIgnoreMissing();
+        $logger = m::mock(\Psr\Log\LoggerInterface::class);
 
         Logger::setLogger($logger);
     }
@@ -77,7 +75,7 @@ final class WebDavClientTest extends MockeryTestCase
 
         $actual = $this->sut->read($testPath);
 
-        $this->assertEquals(false, $actual);
+        $this->assertSame(false, $actual);
     }
 
     public function testReadFileNotFound(): void
@@ -87,7 +85,7 @@ final class WebDavClientTest extends MockeryTestCase
         $this->mockFileSystem->expects('readStream')->with($testPath)->andThrow(new UnableToReadFile($testPath));
 
         $actual = $this->sut->read($testPath);
-        $this->assertEquals(false, $actual);
+        $this->assertSame(false, $actual);
     }
 
     public function testWriteSuccess(): void
@@ -102,15 +100,15 @@ final class WebDavClientTest extends MockeryTestCase
 
         /** @var DsFile $mockFile */
         $mockFile = m::mock(DsFile::class)
-            ->shouldReceive('getResource')->andReturn($res)
+            ->expects('getResource')->withNoArgs()->andReturn($res)
             ->getMock();
 
         $this->mockFileSystem->expects('fileExists')->with($expectPath)->andReturn(false);
-        $this->mockFileSystem->expects('writeStream')->with($expectPath, new IsTypeOf('resource'));
+        $this->mockFileSystem->expects('writeStream')->with($expectPath, new IsTypeOf('resource'))->andReturnNull();
 
         $actual = $this->sut->write($expectPath, $mockFile);
 
-        $this->assertEquals(true, $actual->isSuccess());
+        $this->assertSame(true, $actual->isSuccess());
     }
 
     public function testWriteFail(): void
@@ -125,7 +123,7 @@ final class WebDavClientTest extends MockeryTestCase
 
         /** @var DsFile $mockFile */
         $mockFile = m::mock(DsFile::class)
-            ->shouldReceive('getResource')->andReturn($res)
+            ->expects('getResource')->withNoArgs()->andReturn($res)
             ->getMock();
 
         $this->mockFileSystem->expects('fileExists')->with($expectPath)->andReturn(false);
@@ -135,7 +133,7 @@ final class WebDavClientTest extends MockeryTestCase
 
         $actual = $this->sut->write($expectPath, $mockFile);
 
-        $this->assertEquals(false, $actual->isSuccess());
+        $this->assertSame(false, $actual->isSuccess());
     }
 
     public function testWriteFileAlreadyExists(): void
@@ -150,14 +148,14 @@ final class WebDavClientTest extends MockeryTestCase
 
         /** @var DsFile $mockFile */
         $mockFile = m::mock(DsFile::class)
-            ->shouldReceive('getResource')->andReturn($res)
+            ->expects('getResource')->withNoArgs()->andReturn($res)
             ->getMock();
 
         $this->mockFileSystem->expects('fileExists')->with($expectPath)->andReturn(true);
 
         $actual = $this->sut->write($expectPath, $mockFile);
 
-        $this->assertEquals(false, $actual->isSuccess());
+        $this->assertSame(false, $actual->isSuccess());
     }
 
     public function testUpdateSuccess(): void
@@ -171,11 +169,11 @@ final class WebDavClientTest extends MockeryTestCase
 
         /** @var DsFile $mockFile */
         $mockFile = m::mock(DsFile::class)
-            ->shouldReceive('getResource')->andReturn($res)
+            ->expects('getResource')->withNoArgs()->andReturn($res)
             ->getMock();
 
         $this->mockFileSystem->expects('fileExists')->with($expectPath)->andReturn(true);
-        $this->mockFileSystem->expects('writeStream')->with($expectPath, new IsTypeOf('resource'));
+        $this->mockFileSystem->expects('writeStream')->with($expectPath, new IsTypeOf('resource'))->andReturnNull();
 
         $actual = $this->sut->update($expectPath, $mockFile);
 
@@ -193,7 +191,7 @@ final class WebDavClientTest extends MockeryTestCase
 
         /** @var DsFile $mockFile */
         $mockFile = m::mock(DsFile::class)
-            ->shouldReceive('getResource')->andReturn($res)
+            ->expects('getResource')->withNoArgs()->andReturn($res)
             ->getMock();
 
         $this->mockFileSystem->expects('fileExists')->with($expectPath)->andReturn(true);
@@ -217,7 +215,7 @@ final class WebDavClientTest extends MockeryTestCase
 
         /** @var DsFile $mockFile */
         $mockFile = m::mock(DsFile::class)
-            ->shouldReceive('getResource')->andReturn($res)
+            ->expects('getResource')->withNoArgs()->andReturn($res)
             ->getMock();
 
         $this->mockFileSystem->expects('fileExists')->with($expectPath)->andReturn(false);
@@ -230,7 +228,7 @@ final class WebDavClientTest extends MockeryTestCase
     public function testRemoveSuccess(): void
     {
         $this->mockFileSystem->expects('fileExists')->with('testFileToUnlink')->andReturn(true);
-        $this->mockFileSystem->expects('delete')->with('testFileToUnlink');
+        $this->mockFileSystem->expects('delete')->with('testFileToUnlink')->andReturnNull();
 
         $result = $this->sut->remove('testFileToUnlink');
 

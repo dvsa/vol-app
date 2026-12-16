@@ -31,11 +31,11 @@ use Laminas\View\Model\JsonModel;
  */
 final class IndexControllerTest extends MockeryTestCase
 {
-    protected $sut;
+    private IndexController&m\MockInterface $sut;
 
-    protected $mockIrhpPermitPrintCountryDataService;
-    protected $mockIrhpPermitPrintStockDataService;
-    protected $mockIrhpPermitPrintRangeTypeDataService;
+    private IrhpPermitPrintCountry&m\MockInterface $mockIrhpPermitPrintCountryDataService;
+    private IrhpPermitPrintStock&m\MockInterface $mockIrhpPermitPrintStockDataService;
+    private IrhpPermitPrintRangeType&m\MockInterface $mockIrhpPermitPrintRangeTypeDataService;
 
 
     #[\Override]
@@ -85,22 +85,22 @@ final class IndexControllerTest extends MockeryTestCase
     {
         $list = [11 => 'ABC', 12 => 'DEF'];
 
-        $this->sut->shouldReceive('params')->with('type')->once()->andReturn($type);
-        $this->sut->shouldReceive('params')->with('value')->once()->andReturn($value);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->with('type')->once()->andReturn($type);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->with('value')->once()->andReturn($value);
 
         $mockDataService = $this->$mockDataService;
-        $mockDataService->shouldReceive('setIrhpPermitType')->with($value)->andReturnSelf();
-        $mockDataService->shouldReceive('setIrhpPermitType')
+        $mockDataService->shouldAllowMockingMethod('setIrhpPermitType')->shouldReceive('setIrhpPermitType')->with($value)->andReturnSelf();
+        $mockDataService->shouldAllowMockingMethod('setIrhpPermitType')->shouldReceive('setIrhpPermitType')
             ->with(RefData::IRHP_BILATERAL_PERMIT_TYPE_ID)
             ->andReturnSelf();
-        $mockDataService->shouldReceive('setCountry')->with($value)->andReturnSelf();
-        $mockDataService->shouldReceive('setIrhpPermitStock')->with($value)->andReturnSelf();
-        $mockDataService->shouldReceive('fetchListOptions')->withNoArgs()->andReturn($list);
+        $mockDataService->shouldAllowMockingMethod('setCountry')->shouldReceive('setCountry')->with($value)->andReturnSelf();
+        $mockDataService->shouldAllowMockingMethod('setIrhpPermitStock')->shouldReceive('setIrhpPermitStock')->with($value)->andReturnSelf();
+        $mockDataService->expects('fetchListOptions')->withNoArgs()->andReturn($list);
 
         $view = $this->sut->entityListAction();
 
         $this->assertInstanceOf(JsonModel::class, $view);
-        $this->assertEquals($expected, $view->serialize());
+        $this->assertSame($expected, $view->serialize());
     }
 
     public static function dpTestEntityListAction(): \Iterator

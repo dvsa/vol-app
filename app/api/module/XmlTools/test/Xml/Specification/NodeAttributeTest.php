@@ -10,7 +10,7 @@ use Olcs\XmlTools\Xml\Specification\NodeAttribute;
  * Class NodeAttributeTest
  * @package OlcsTest\XmlTools\Xml\Specification
  */
-class NodeAttributeTest extends \PHPUnit\Framework\TestCase
+final class NodeAttributeTest extends \PHPUnit\Framework\TestCase
 {
     public function testApply(): void
     {
@@ -22,6 +22,6 @@ class NodeAttributeTest extends \PHPUnit\Framework\TestCase
 
         $result = $nodeAttribute->apply($element);
 
-        $this->assertEquals(['testprop' => '74'], $result);
+        $this->assertSame(['testprop' => '74'], $result);
     }
 }

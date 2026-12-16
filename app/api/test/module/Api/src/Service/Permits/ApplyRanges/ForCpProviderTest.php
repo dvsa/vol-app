@@ -15,6 +15,8 @@ use Dvsa\Olcs\Api\Service\Permits\ApplyRanges\ForCpWithNoCountriesProvider;
 use Dvsa\Olcs\Api\Service\Permits\ApplyRanges\RangeSubsetGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\ContactDetails\Country;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
 
 /**
  * ForCpProviderTest
@@ -23,21 +25,21 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class ForCpProviderTest extends MockeryTestCase
 {
-    private $result;
+    private Result $result;
 
-    private $ranges;
+    private array $ranges;
 
-    private $rangeSubset;
+    private array $rangeSubset;
 
-    private $irhpCandidatePermit;
+    private IrhpCandidatePermit&m\MockInterface $irhpCandidatePermit;
 
-    private $forCpWithCountriesProvider;
+    private ForCpWithCountriesProvider&m\MockInterface $forCpWithCountriesProvider;
 
-    private $forCpWithNoCountriesProvider;
+    private ForCpWithNoCountriesProvider&m\MockInterface $forCpWithNoCountriesProvider;
 
-    private $entityIdsExtractor;
+    private EntityIdsExtractor&m\MockInterface $entityIdsExtractor;
 
-    private $forCpProvider;
+    private ForCpProvider $forCpProvider;
 
     #[\Override]
     public function setUp(): void
@@ -77,7 +79,7 @@ final class ForCpProviderTest extends MockeryTestCase
         $this->entityIdsExtractor = m::mock(EntityIdsExtractor::class);
 
         $rangeSubsetGenerator = m::mock(RangeSubsetGenerator::class);
-        $rangeSubsetGenerator->shouldReceive('generate')
+        $rangeSubsetGenerator->expects('generate')
             ->with($this->irhpCandidatePermit, $this->ranges)
             ->andReturn($this->rangeSubset);
 
@@ -100,11 +102,19 @@ final class ForCpProviderTest extends MockeryTestCase
             'permitsRemaining' => 20
         ];
 
+        $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $this->irhpCandidatePermit
-            ->shouldReceive('getIrhpPermitApplication->getIrhpApplication->getCountrys->getValues')
+            ->expects('getIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($irhpPermitApplication);
+        $irhpApplication = m::mock();
+        $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $countrys = m::mock();
+        $irhpApplication->expects('getCountrys')->withNoArgs()->andReturn($countrys);
+        $countrys->expects('getValues')->withNoArgs()
             ->andReturn([]);
 
-        $this->forCpWithNoCountriesProvider->shouldReceive('selectRange')
+        $this->forCpWithNoCountriesProvider->expects('selectRange')
             ->with($this->result, $this->rangeSubset)
             ->andReturn($selectedRange);
 
@@ -113,7 +123,7 @@ final class ForCpProviderTest extends MockeryTestCase
             $this->forCpProvider->selectRange($this->result, $this->irhpCandidatePermit, $this->ranges)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             ['    - has no countries'],
             $this->result->getMessages()
         );
@@ -128,7 +138,7 @@ final class ForCpProviderTest extends MockeryTestCase
 
         $applicationCountryIds = ['AT', 'GR'];
 
-        $this->entityIdsExtractor->shouldReceive('getExtracted')
+        $this->entityIdsExtractor->expects('getExtracted')
             ->with($applicationCountries)
             ->andReturn($applicationCountryIds);
 
@@ -141,11 +151,19 @@ final class ForCpProviderTest extends MockeryTestCase
             'permitsRemaining' => 20
         ];
 
+        $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
         $this->irhpCandidatePermit
-            ->shouldReceive('getIrhpPermitApplication->getIrhpApplication->getCountrys->getValues')
+            ->expects('getIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($irhpPermitApplication);
+        $irhpApplication = m::mock();
+        $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $countrys = m::mock();
+        $irhpApplication->expects('getCountrys')->withNoArgs()->andReturn($countrys);
+        $countrys->expects('getValues')->withNoArgs()
             ->andReturn($applicationCountries);
 
-        $this->forCpWithCountriesProvider->shouldReceive('selectRange')
+        $this->forCpWithCountriesProvider->expects('selectRange')
             ->with($this->result, $this->rangeSubset, $applicationCountryIds)
             ->andReturn($selectedRange);
 
@@ -154,7 +172,7 @@ final class ForCpProviderTest extends MockeryTestCase
             $this->forCpProvider->selectRange($this->result, $this->irhpCandidatePermit, $this->ranges)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             ['    - has one or more countries: AT, GR'],
             $this->result->getMessages()
         );

@@ -42,6 +42,6 @@ final class GetTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals(['id' => 123, 'name' => 'Test Issue Type'], $result->serialize());
+        $this->assertSame(['id' => 123, 'name' => 'Test Issue Type'], $result->serialize());
     }
 }

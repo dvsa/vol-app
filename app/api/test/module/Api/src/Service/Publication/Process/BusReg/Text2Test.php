@@ -36,24 +36,24 @@ Test the bus reg text 2 filter')]
         ];
 
         $tradingName = m::mock(TradingNameEntity::class);
-        $tradingName->shouldReceive('getName')->andReturn($organisationTradingName1);
         $tradingName2 = m::mock(TradingNameEntity::class);
-        $tradingName2->shouldReceive('getName')->andReturn($organisationTradingName2);
+        $tradingName2->expects('getName')->withNoArgs()->andReturn($organisationTradingName2);
         $tradingNames = new ArrayCollection([$tradingName, $tradingName2]);
 
         $organisationMock = m::mock(OrganisationEntity::class);
-        $organisationMock->shouldReceive('getName')->andReturn($organisationName);
-        $organisationMock->shouldReceive('getTradingNames')->andReturn($tradingNames);
+        $organisationMock->expects('getName')->withNoArgs()->andReturn($organisationName);
+        $organisationMock->expects('getTradingNames')->withNoArgs()->andReturn($tradingNames);
 
         $licenceMock = m::mock(LicenceEntity::class);
-        $licenceMock->shouldReceive('getOrganisation')->andReturn($organisationMock);
 
         $publicationLink = m::mock(PublicationLink::class)->makePartial();
-        $publicationLink->shouldReceive('getLicence->getOrganisation')->andReturn($organisationMock);
+        $licence = m::mock(LicenceEntity::class);
+        $publicationLink->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisationMock);
 
         $expectedString = strtoupper($organisationName . ' T/A ' . $organisationTradingName2 . ', ' . $licenceAddress);
 
         $output = $sut->process($publicationLink, new ImmutableArrayObject($input));
-        $this->assertEquals($expectedString, $output->getText2());
+        $this->assertSame($expectedString, $output->getText2());
     }
 }

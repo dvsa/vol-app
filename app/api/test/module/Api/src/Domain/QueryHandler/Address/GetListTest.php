@@ -67,6 +67,6 @@ final class GetListTest extends QueryHandlerTestCase
         ];
 
         $this->assertCount(2, $expected['result']);
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
     }
 }

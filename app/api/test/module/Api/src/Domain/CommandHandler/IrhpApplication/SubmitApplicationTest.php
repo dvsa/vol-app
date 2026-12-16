@@ -18,6 +18,7 @@ use Dvsa\Olcs\Api\Service\EventHistory\Creator as EventHistoryCreator;
 use Dvsa\Olcs\Api\Service\Permits\Checkable\CreateTaskCommandGenerator;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitType;
 
 final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
 {
@@ -28,13 +29,13 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
     public const int LICENCE_ID = 7;
     public const int IRHP_PERMIT_TYPE_ID = 11;
 
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
-    private $command;
+    private CommandInterface&m\MockInterface $command;
 
-    private $expectedTaskParams;
+    private array $expectedTaskParams;
 
-    private $expectedMessages;
+    private array $expectedMessages;
 
     public function setUp(): void
     {
@@ -47,25 +48,18 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->irhpApplication = m::mock(IrhpApplication::class);
-        $this->irhpApplication->shouldReceive('getId')
-            ->withNoArgs()
-            ->andReturn(self::IRHP_APPLICATION_ID);
-        $this->irhpApplication->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock(IrhpPermitType::class);
+        $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')
             ->withNoArgs()
             ->andReturn(self::IRHP_PERMIT_TYPE_ID);
-        $this->irhpApplication->shouldReceive('getSubmissionTaskDescription')
-            ->withNoArgs()
-            ->andReturn(self::SUBMISSION_TASK_DESCRIPTION);
-        $this->irhpApplication->shouldReceive('getLicence->getId')
-            ->withNoArgs()
-            ->andReturn(self::LICENCE_ID);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with(self::IRHP_APPLICATION_ID)
             ->andReturn($this->irhpApplication);
 
         $this->command = m::mock(CommandInterface::class);
-        $this->command->shouldReceive('getId')
+        $this->command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn(self::IRHP_APPLICATION_ID);
 
         $this->expectedTaskParams = [
@@ -78,7 +72,7 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
 
         $expectedTask = CreateTask::create($this->expectedTaskParams);
 
-        $this->mockedSmServices['PermitsCheckableCreateTaskCommandGenerator']->shouldReceive('generate')
+        $this->mockedSmServices['PermitsCheckableCreateTaskCommandGenerator']->expects('generate')
             ->with($this->irhpApplication)
             ->andReturn($expectedTask);
 
@@ -104,26 +98,29 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpSubmissionStatuses')]
     public function testHandleCommandWithAllocation(mixed $submissionStatus): void
     {
-        $this->irhpApplication->shouldReceive('shouldAllocatePermitsOnSubmission')
+        $this->irhpApplication->expects('shouldAllocatePermitsOnSubmission')
             ->withNoArgs()
             ->andReturn(true);
-        $this->irhpApplication->shouldReceive('getSubmissionStatus')
+        $this->irhpApplication->expects('getSubmissionStatus')
             ->withNoArgs()
             ->andReturn($submissionStatus);
         $this->irhpApplication->shouldReceive('submit')
             ->with($this->refData[$submissionStatus])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($this->irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($this->irhpApplication, EventHistoryTypeEntity::IRHP_APPLICATION_SUBMITTED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedQueueSideEffect(
             self::IRHP_APPLICATION_ID,
@@ -145,37 +142,40 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->expectedMessages,
             $result->getMessages()
         );
 
-        $this->assertEquals(self::IRHP_APPLICATION_ID, $result->getId('irhpApplication'));
+        $this->assertSame(self::IRHP_APPLICATION_ID, $result->getId('irhpApplication'));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpSubmissionStatuses')]
     public function testHandleCommandWithoutAllocation(mixed $submissionStatus): void
     {
-        $this->irhpApplication->shouldReceive('shouldAllocatePermitsOnSubmission')
+        $this->irhpApplication->expects('shouldAllocatePermitsOnSubmission')
             ->withNoArgs()
             ->andReturn(false);
-        $this->irhpApplication->shouldReceive('getSubmissionStatus')
+        $this->irhpApplication->expects('getSubmissionStatus')
             ->withNoArgs()
             ->andReturn($submissionStatus);
         $this->irhpApplication->shouldReceive('submit')
             ->with($this->refData[$submissionStatus])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($this->irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($this->irhpApplication, EventHistoryTypeEntity::IRHP_APPLICATION_SUBMITTED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedQueueSideEffect(
             self::IRHP_APPLICATION_ID,
@@ -191,12 +191,12 @@ final class SubmitApplicationTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->expectedMessages,
             $result->getMessages()
         );
 
-        $this->assertEquals(self::IRHP_APPLICATION_ID, $result->getId('irhpApplication'));
+        $this->assertSame(self::IRHP_APPLICATION_ID, $result->getId('irhpApplication'));
     }
 
     public static function dpSubmissionStatuses(): \Iterator

@@ -9,10 +9,10 @@ use Dvsa\Olcs\Transfer\Query\System\InfoMessage\GetListActive;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\System\InfoMessage\GetListActive::class)]
 final class GetListActiveTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $query = GetListActive::create(['isInternal' => true]);
 
-        $this->assertEquals(true, $query->isInternal());
+        $this->assertSame(true, $query->isInternal());
     }
 }

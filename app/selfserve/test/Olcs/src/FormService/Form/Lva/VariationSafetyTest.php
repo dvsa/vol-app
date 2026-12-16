@@ -20,12 +20,9 @@ final class VariationSafetyTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    /**
-     * @var VariationSafety
-     */
-    protected $sut;
+    private VariationSafety $sut;
 
-    protected $fh;
+    private FormHelperService&m\MockInterface $fh;
 
     #[\Override]
     public function setUp(): void
@@ -45,6 +42,7 @@ final class VariationSafetyTest extends MockeryTestCase
             ->shouldReceive('remove')
             ->with($mockForm, 'form-actions->cancel')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $form = $this->sut->getForm();

@@ -59,13 +59,13 @@ final class ModifyTest extends AbstractHandlerTestCase
         ];
 
         $licence = $this->$provider();
-        $licence->shouldReceive('getId')->andReturn(123);
+        $licence->expects('getId')->withNoArgs()->andReturn(123);
 
         $dto = Qry::create($data);
 
         $this->setIsValid('canAccessLicence', [123], false);
 
-        $this->assertEquals(false, $this->sut->isValid($dto));
+        $this->assertSame(false, $this->sut->isValid($dto));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('licenceProviderProvider')]
@@ -78,14 +78,14 @@ final class ModifyTest extends AbstractHandlerTestCase
         ];
 
         $licence = $this->$provider();
-        $licence->shouldReceive('getId')->andReturn(123);
+        $licence->expects('getId')->withNoArgs()->andReturn(123);
 
         $dto = Qry::create($data);
 
         $this->setIsValid('canAccessCompanySubsidiary', [111], false);
         $this->setIsValid('canAccessLicence', [123], true);
 
-        $this->assertEquals(false, $this->sut->isValid($dto));
+        $this->assertSame(false, $this->sut->isValid($dto));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('licenceProviderProvider')]
@@ -100,18 +100,18 @@ final class ModifyTest extends AbstractHandlerTestCase
         $dto = Qry::create($data);
 
         $licence = $this->$provider();
-        $licence->shouldReceive('getId')->andReturn(123);
+        $licence->expects('getId')->withNoArgs()->andReturn(123);
 
         $companySubsidiary = m::mock(\Dvsa\Olcs\Api\Entity\Organisation\CompanySubsidiary::class);
-        $companySubsidiary->shouldReceive('getLicence')->andReturn($licence);
+        $companySubsidiary->expects('getLicence')->withNoArgs()->andReturn($licence);
 
         $mockCsRepo = $this->mockRepo('CompanySubsidiary');
-        $mockCsRepo->shouldReceive('fetchByIds')->with([111])->andReturn([$companySubsidiary]);
+        $mockCsRepo->expects('fetchByIds')->with([111])->andReturn([$companySubsidiary]);
 
         $this->setIsValid('canAccessCompanySubsidiary', [111], true);
         $this->setIsValid('canAccessLicence', [123], true);
 
-        $this->assertEquals(true, $this->sut->isValid($dto));
+        $this->assertSame(true, $this->sut->isValid($dto));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('licenceProviderProvider')]
@@ -126,20 +126,20 @@ final class ModifyTest extends AbstractHandlerTestCase
         $dto = Qry::create($data);
 
         $lic = $this->$provider();
-        $lic->shouldReceive('getId')->andReturn(123);
+        $lic->expects('getId')->withNoArgs()->andReturn(123);
 
         $licence = m::mock(Licence::class);
 
         $companySubsidiary = m::mock(\Dvsa\Olcs\Api\Entity\Organisation\CompanySubsidiary::class);
-        $companySubsidiary->shouldReceive('getLicence')->andReturn($licence);
+        $companySubsidiary->expects('getLicence')->withNoArgs()->andReturn($licence);
 
         $mockCsRepo = $this->mockRepo('CompanySubsidiary');
-        $mockCsRepo->shouldReceive('fetchByIds')->with([111])->andReturn([$companySubsidiary]);
+        $mockCsRepo->expects('fetchByIds')->with([111])->andReturn([$companySubsidiary]);
 
         $this->setIsValid('canAccessCompanySubsidiary', [111], true);
         $this->setIsValid('canAccessLicence', [123], true);
 
-        $this->assertEquals(false, $this->sut->isValid($dto));
+        $this->assertSame(false, $this->sut->isValid($dto));
     }
 
     public static function licenceProviderProvider(): array
@@ -155,7 +155,7 @@ final class ModifyTest extends AbstractHandlerTestCase
         $licence = m::mock(Licence::class);
 
         $application = m::mock(Application::class);
-        $application->shouldReceive('getLicence')->andReturn($licence);
+        $application->shouldReceive('getLicence')->withNoArgs()->andReturn($licence);
 
         $mockApplicationRepo = $this->mockRepo('Application');
         $mockApplicationRepo->shouldReceive('fetchById')->with(222)->andReturn($application);

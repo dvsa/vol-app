@@ -12,11 +12,11 @@ use Mockery as m;
 use PDO;
 use PDOStatement;
 use RuntimeException;
+use Doctrine\DBAL\Connection;
 
 final class GenerateCheckFkIntegritySqlTest extends QueryHandlerTestCase
 {
-    /** @var PDO|m\MockInterface */
-    private $mockPdo;
+    private PDO&m\MockInterface $mockPdo;
 
     public function setUp(): void
     {
@@ -24,17 +24,17 @@ final class GenerateCheckFkIntegritySqlTest extends QueryHandlerTestCase
         $mockDoctrineEntityManager = m::mock(EntityManager::class);
         $this->mockedSmServices['doctrine.entitymanager.orm_default'] = $mockDoctrineEntityManager;
 
-        $mockDoctrineEntityManager
-            ->shouldReceive('getConnection->getParams')
+        $connection = m::mock(Connection::class);
+        $mockDoctrineEntityManager->shouldReceive('getConnection')->withNoArgs()->twice()->andReturn($connection);
+        $connection->expects('getParams')->withNoArgs()
             ->andReturn(['dbname' => 'DUMMY-DB-NAME']);
 
         $this->mockPdo = m::mock(PDO::class);
-        $mockDoctrineEntityManager
-            ->shouldReceive('getConnection->getNativeConnection')
+        $connection->expects('getNativeConnection')->withNoArgs()
             ->andReturn($this->mockPdo);
 
         $this->mockPdo->shouldReceive('quote')->andReturnUsing(
-            fn($str) => var_export("[[$str]]", true)
+            fn(string $str) => var_export("[[$str]]", true)
         );
 
         parent::setUp();
@@ -194,10 +194,10 @@ final class GenerateCheckFkIntegritySqlTest extends QueryHandlerTestCase
     /**
      * @param $constraints
      */
-    protected function expectConstraintsQuery(mixed $constraints): void
+    private function expectConstraintsQuery(mixed $constraints): void
     {
         $mockStatement = m::mock(PDOStatement::class);
-        $this->mockPdo->shouldReceive('prepare')
+        $this->mockPdo->expects('prepare')
             ->with(
                 "
             SELECT
@@ -221,12 +221,13 @@ final class GenerateCheckFkIntegritySqlTest extends QueryHandlerTestCase
             ->andReturn($mockStatement);
 
         $mockStatement
-            ->shouldReceive('execute')
+            ->expects('execute')
             ->with(['schema' => 'DUMMY-DB-NAME'])
-            ->ordered();
+            ->ordered()
+            ->andReturn(false);
 
         $mockStatement
-            ->shouldReceive('fetchAll')
+            ->expects('fetchAll')
             ->with(PDO::FETCH_ASSOC)
             ->andReturn(
                 $constraints
@@ -234,8 +235,9 @@ final class GenerateCheckFkIntegritySqlTest extends QueryHandlerTestCase
             ->ordered();
 
         $mockStatement
-            ->shouldReceive('closeCursor')
+            ->shouldReceive('closeCursor')->withNoArgs()
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturn(false);
     }
 }

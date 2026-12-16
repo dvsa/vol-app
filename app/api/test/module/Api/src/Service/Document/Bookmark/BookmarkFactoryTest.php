@@ -53,7 +53,7 @@ final class BookmarkFactoryTest extends \PHPUnit\Framework\TestCase
 
         $actual = $sut->getClassNameFromToken($token);
 
-        $this->assertEquals($expected, $actual);
+        $this->assertSame($expected, $actual);
     }
 
     /**

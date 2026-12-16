@@ -17,10 +17,10 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\TransactionedInterface;
 use Dvsa\Olcs\Api\Domain\Exception\BadRequestException;
 use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
 use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\Olcs\Transfer\Command\User\CreateUserSelfserve as CreateUserSelfserveCommand;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 
 /**
  * Create User Selfserve
@@ -36,7 +36,7 @@ final class CreateUserSelfserve extends AbstractUserCommandHandler implements
     protected $extraRepos = ['ContactDetails'];
 
 
-    public function __construct(private PasswordService $passwordService, private ?ValidatableAdapterInterface $adapter)
+    public function __construct(private PasswordService $passwordService, private ?IdentityProviderAdapterInterface $adapter)
     {
     }
 

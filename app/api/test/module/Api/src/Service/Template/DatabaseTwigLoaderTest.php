@@ -12,6 +12,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Twig\Error\LoaderError;
 use Twig\Source;
+use Dvsa\Olcs\Api\Entity\Template\Template;
 
 /**
  * DatabaseTwigLoaderTest
@@ -20,11 +21,9 @@ use Twig\Source;
  */
 final class DatabaseTwigLoaderTest extends MockeryTestCase
 {
-    /** @var DatabaseTwigLoader */
-    private $sut;
+    private DatabaseTwigLoader $sut;
 
-    /** @var DatabaseTemplateFetcher */
-    private $databaseTemplateFetcher;
+    private DatabaseTemplateFetcher&m\MockInterface $databaseTemplateFetcher;
 
     #[\Override]
     public function setUp(): void
@@ -39,10 +38,10 @@ final class DatabaseTwigLoaderTest extends MockeryTestCase
         $code = '{{var1}} test {{var2}}';
 
         $template = m::mock(Template::class);
-        $template->shouldReceive('getSource')
+        $template->expects('getSource')->withNoArgs()
             ->andReturn($code);
 
-        $this->databaseTemplateFetcher->shouldReceive('fetch')
+        $this->databaseTemplateFetcher->expects('fetch')
             ->with('en_GB/plain/send-ecmt-successful')
             ->andReturn($template);
 
@@ -59,7 +58,7 @@ final class DatabaseTwigLoaderTest extends MockeryTestCase
 
         $name = 'en_GB/plain/send-ecmt-successfulddd';
 
-        $this->databaseTemplateFetcher->shouldReceive('fetch')
+        $this->databaseTemplateFetcher->expects('fetch')
             ->with($name)
             ->andThrow(new NotFoundException());
 
@@ -70,7 +69,7 @@ final class DatabaseTwigLoaderTest extends MockeryTestCase
     {
         $name = 'en_GB/plain/send-ecmt-successful';
 
-        $this->databaseTemplateFetcher->shouldReceive('fetch')
+        $this->databaseTemplateFetcher->expects('fetch')
             ->with($name)
             ->andReturn(m::mock(Template::class));
 
@@ -83,7 +82,7 @@ final class DatabaseTwigLoaderTest extends MockeryTestCase
     {
         $name = 'en_GB/plain/send-ecmt-successfulddd';
 
-        $this->databaseTemplateFetcher->shouldReceive('fetch')
+        $this->databaseTemplateFetcher->expects('fetch')
             ->with($name)
             ->andThrow(new NotFoundException());
 
@@ -96,7 +95,7 @@ final class DatabaseTwigLoaderTest extends MockeryTestCase
     {
         $name = 'en_GB/plain/send-ecmt-successful';
 
-        $this->assertEquals(
+        $this->assertSame(
             $name,
             $this->sut->getCacheKey($name)
         );
@@ -107,15 +106,15 @@ final class DatabaseTwigLoaderTest extends MockeryTestCase
         $name = 'en_GB/plain/send-ecmt-successful';
 
         $lastModifiedOnDateTime = m::mock(DateTime::class);
-        $lastModifiedOnDateTime->shouldReceive('getTimestamp')
+        $lastModifiedOnDateTime->expects('getTimestamp')->withNoArgs()
             ->andReturn(12345600);
 
         $template = m::mock(Template::class);
-        $template->shouldReceive('getLastModifiedOn')
+        $template->expects('getLastModifiedOn')
             ->with(true)
             ->andReturn($lastModifiedOnDateTime);
 
-        $this->databaseTemplateFetcher->shouldReceive('fetch')
+        $this->databaseTemplateFetcher->expects('fetch')
             ->with($name)
             ->andReturn($template);
 
@@ -129,15 +128,15 @@ final class DatabaseTwigLoaderTest extends MockeryTestCase
         $name = 'en_GB/plain/send-ecmt-successful';
 
         $lastModifiedOnDateTime = m::mock(DateTime::class);
-        $lastModifiedOnDateTime->shouldReceive('getTimestamp')
+        $lastModifiedOnDateTime->expects('getTimestamp')->withNoArgs()
             ->andReturn(12345678);
 
         $template = m::mock(Template::class);
-        $template->shouldReceive('getLastModifiedOn')
+        $template->expects('getLastModifiedOn')
             ->with(true)
             ->andReturn($lastModifiedOnDateTime);
 
-        $this->databaseTemplateFetcher->shouldReceive('fetch')
+        $this->databaseTemplateFetcher->expects('fetch')
             ->with($name)
             ->andReturn($template);
 
@@ -151,11 +150,11 @@ final class DatabaseTwigLoaderTest extends MockeryTestCase
         $name = 'en_GB/plain/send-ecmt-successful';
 
         $template = m::mock(Template::class);
-        $template->shouldReceive('getLastModifiedOn')
+        $template->expects('getLastModifiedOn')
             ->with(true)
             ->andReturn(null);
 
-        $this->databaseTemplateFetcher->shouldReceive('fetch')
+        $this->databaseTemplateFetcher->expects('fetch')
             ->with($name)
             ->andReturn($template);
 

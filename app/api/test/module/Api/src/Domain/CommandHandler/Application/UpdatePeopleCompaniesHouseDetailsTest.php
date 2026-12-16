@@ -30,11 +30,11 @@ final class UpdatePeopleCompaniesHouseDetailsTest extends AbstractCommandHandler
         $command = Cmd::create(['id' => 111, 'details' => $details]);
 
         $application = m::mock(ApplicationEntity::class);
-        $application->expects('setPeopleCompaniesHouseDetails')->with($stored);
-        $application->shouldReceive('getId')->andReturn(111);
+        $application->expects('setPeopleCompaniesHouseDetails')->with($stored)->andReturnNull();
+        $application->shouldReceive('getId')->withNoArgs()->twice()->andReturn(111);
 
         $this->repoMap['Application']->expects('fetchUsingId')->with($command)->andReturn($application);
-        $this->repoMap['Application']->expects('save')->with($application);
+        $this->repoMap['Application']->expects('save')->with($application)->andReturnNull();
 
         $this->expectedSideEffect(
             UpdateApplicationCompletion::class,

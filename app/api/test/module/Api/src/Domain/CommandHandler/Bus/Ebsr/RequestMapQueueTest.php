@@ -13,8 +13,10 @@ use Dvsa\Olcs\Transfer\Command\Bus\Ebsr\RequestMap as RequestMapCmd;
 use Dvsa\Olcs\Api\Domain\Repository\Bus as BusRepo;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
-use LmcRbacMvc\Identity\IdentityInterface;
 use Mockery as m;
+use Dvsa\Olcs\Api\Rbac\Identity;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Doctrine\Common\Collections\ArrayCollection;
 
 final class RequestMapQueueTest extends AbstractCommandHandlerTestCase
 {
@@ -49,18 +51,22 @@ final class RequestMapQueueTest extends AbstractCommandHandlerTestCase
         );
 
         $busRegEntity = m::mock(BusRegEntity::class);
-        $busRegEntity->shouldReceive('getRegNo')->once()->andReturn($regNo);
-        $busRegEntity->shouldReceive('getLicence->getId')->once()->andReturn($licenceId);
-        $busRegEntity->shouldReceive('getEbsrSubmissions->isEmpty')->once()->andReturn(false);
+        $busRegEntity->shouldReceive('getRegNo')->withNoArgs()->once()->andReturn($regNo);
+        $licence = m::mock(Licence::class);
+        $busRegEntity->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getId')->withNoArgs()->once()->andReturn($licenceId);
+        $ebsrSubmissions = m::mock(ArrayCollection::class);
+        $busRegEntity->expects('getEbsrSubmissions')->withNoArgs()->andReturn($ebsrSubmissions);
+        $ebsrSubmissions->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(false);
 
         $user = m::mock(UserEntity::class);
-        $user->shouldReceive('getId')->andReturn($userId);
+        $user->expects('getId')->withNoArgs()->andReturn($userId);
 
-        $identity = m::mock(IdentityInterface::class);
-        $identity->shouldReceive('getUser')->once()->andReturn($user);
+        $identity = m::mock(Identity::class);
+        $identity->shouldReceive('getUser')->withNoArgs()->once()->andReturn($user);
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($identity);
 
@@ -83,7 +89,7 @@ final class RequestMapQueueTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($cmd);
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals(RequestMapQueue::CONFIRM_MESSAGE, $result->getMessages()[0]);
+        $this->assertSame(RequestMapQueue::CONFIRM_MESSAGE, $result->getMessages()[0]);
     }
 
     /**
@@ -104,7 +110,9 @@ final class RequestMapQueueTest extends AbstractCommandHandlerTestCase
         );
 
         $busRegEntity = m::mock(BusRegEntity::class);
-        $busRegEntity->shouldReceive('getEbsrSubmissions->isEmpty')->once()->andReturn(true);
+        $ebsrSubmissions = m::mock(ArrayCollection::class);
+        $busRegEntity->expects('getEbsrSubmissions')->withNoArgs()->andReturn($ebsrSubmissions);
+        $ebsrSubmissions->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(true);
 
         $this->repoMap['Bus']
             ->shouldReceive('fetchUsingId')

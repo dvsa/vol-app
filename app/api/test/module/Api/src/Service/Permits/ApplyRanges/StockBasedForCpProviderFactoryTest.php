@@ -27,7 +27,7 @@ final class StockBasedForCpProviderFactoryTest extends MockeryTestCase
         $forCpProvider = m::mock(ForCpProvider::class);
 
         $stockBasedRestrictedCountryIdsProvider = m::mock(StockBasedRestrictedCountryIdsProvider::class);
-        $stockBasedRestrictedCountryIdsProvider->shouldReceive('getIds')
+        $stockBasedRestrictedCountryIdsProvider->expects('getIds')
             ->with($irhpPermitStockId)
             ->andReturn($restrictedCountryIds);
 

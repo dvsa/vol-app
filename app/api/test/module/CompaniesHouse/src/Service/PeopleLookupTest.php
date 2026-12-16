@@ -26,8 +26,7 @@ final class PeopleLookupTest extends MockeryTestCase
 
     private PeopleLookup $sut;
 
-    /** @var Client|m\MockInterface */
-    private $client;
+    private Client&m\MockInterface $client;
 
     #[\Override]
     public function setUp(): void
@@ -124,8 +123,8 @@ final class PeopleLookupTest extends MockeryTestCase
 
     public function testGetPersonLeavesUnrecognisedTitleEmpty(): void
     {
-        $this->client->shouldReceive('getActiveOfficers')->once()->andReturn([self::DIRECTOR]);
-        $this->client->shouldReceive('getOfficerAppointments')->once()->andReturn(
+        $this->client->shouldReceive('getActiveOfficers')->with('12345678')->once()->andReturn([self::DIRECTOR]);
+        $this->client->shouldReceive('getOfficerAppointments')->with('aB1_cD2-e')->once()->andReturn(
             ['items' => [['name_elements' => ['title' => 'Lord', 'forename' => 'Jordan', 'surname' => 'SMITHSON']]]]
         );
 
@@ -138,8 +137,8 @@ final class PeopleLookupTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpAppointmentFailures')]
     public function testGetPersonFallsBackToTheListNameWhenAppointmentsFail(\Throwable $failure): void
     {
-        $this->client->shouldReceive('getActiveOfficers')->once()->andReturn([self::DIRECTOR]);
-        $this->client->shouldReceive('getOfficerAppointments')->once()->andThrow($failure);
+        $this->client->shouldReceive('getActiveOfficers')->with('12345678')->once()->andReturn([self::DIRECTOR]);
+        $this->client->shouldReceive('getOfficerAppointments')->with('aB1_cD2-e')->once()->andThrow($failure);
 
         $person = $this->sut->getPerson(self::COMPANY_NO, 'aB1_cD2-e');
 
@@ -159,8 +158,8 @@ final class PeopleLookupTest extends MockeryTestCase
 
     public function testGetPersonFallsBackWhenAppointmentsHaveNoNameElements(): void
     {
-        $this->client->shouldReceive('getActiveOfficers')->once()->andReturn([self::DIRECTOR]);
-        $this->client->shouldReceive('getOfficerAppointments')->once()->andReturn(['items' => [[]]]);
+        $this->client->shouldReceive('getActiveOfficers')->with('12345678')->once()->andReturn([self::DIRECTOR]);
+        $this->client->shouldReceive('getOfficerAppointments')->with('aB1_cD2-e')->once()->andReturn(['items' => [[]]]);
 
         $this->assertSame('SMITHSON', $this->sut->getPerson(self::COMPANY_NO, 'aB1_cD2-e')['familyName']);
     }
@@ -168,7 +167,7 @@ final class PeopleLookupTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpNotImportable')]
     public function testGetPersonReturnsNullForAnyoneNotImportable(array $officers): void
     {
-        $this->client->shouldReceive('getActiveOfficers')->once()->andReturn($officers);
+        $this->client->shouldReceive('getActiveOfficers')->with('12345678')->once()->andReturn($officers);
         $this->client->shouldReceive('getOfficerAppointments')->never();
 
         $this->assertNull($this->sut->getPerson(self::COMPANY_NO, 'aB1_cD2-e'));
@@ -191,7 +190,8 @@ final class PeopleLookupTest extends MockeryTestCase
 
     public function testListFailureIsNotSwallowed(): void
     {
-        $this->client->shouldReceive('getActiveOfficers')->once()->andThrow(new RateLimitException('limit'));
+        $this->client->shouldReceive('getActiveOfficers')
+            ->with('12345678')->once()->andThrow(new RateLimitException('limit'));
 
         $this->expectException(RateLimitException::class);
 
@@ -199,8 +199,8 @@ final class PeopleLookupTest extends MockeryTestCase
     }
     public function testGetPersonPrefersTheNameFiledForThisCompany(): void
     {
-        $this->client->shouldReceive('getActiveOfficers')->andReturn([self::DIRECTOR]);
-        $this->client->shouldReceive('getOfficerAppointments')->andReturn(
+        $this->client->expects('getActiveOfficers')->with('12345678')->andReturn([self::DIRECTOR]);
+        $this->client->expects('getOfficerAppointments')->with('aB1_cD2-e')->andReturn(
             [
                 'items' => [
                     [
@@ -223,8 +223,8 @@ final class PeopleLookupTest extends MockeryTestCase
 
     public function testGetPersonUsesAnotherAppointmentWhenThisCompanyIsNotListed(): void
     {
-        $this->client->shouldReceive('getActiveOfficers')->andReturn([self::DIRECTOR]);
-        $this->client->shouldReceive('getOfficerAppointments')->andReturn(
+        $this->client->expects('getActiveOfficers')->with('12345678')->andReturn([self::DIRECTOR]);
+        $this->client->expects('getOfficerAppointments')->with('aB1_cD2-e')->andReturn(
             [
                 'items' => [
                     [
@@ -239,7 +239,7 @@ final class PeopleLookupTest extends MockeryTestCase
     }
     public function testNamesAreCutToWhatAPersonRecordHolds(): void
     {
-        $this->client->shouldReceive('getActiveOfficers')->andReturn(
+        $this->client->expects('getActiveOfficers')->with('12345678')->andReturn(
             [
                 [
                     'name' => str_repeat('S', 34) . ' ' . str_repeat('S', 5) . ',  ' . str_repeat('F', 40),

@@ -48,11 +48,11 @@ final class SeriousInfringementLinkTest extends TestCase
         ];
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with($route, $routeParams, [], true)
             ->andReturn('URL');
 
-        $this->assertEquals(
+        $this->assertSame(
             '<a class="govuk-link" href="URL">' . $id . '</a>',
             $this->sut->format($inputData, [])
         );

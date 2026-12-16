@@ -613,7 +613,7 @@ final class FormElementTest extends m\Adapter\Phpunit\MockeryTestCase
         $plainTextService->setView($view);
 
         $urlHelper = m::mock(Url::class);
-        $urlHelper->shouldReceive('__invoke')->andReturn('url');
+        $urlHelper->shouldReceive('__invoke')->with('route', [], [], true)->andReturn('url');
 
         $docType = m::mock(Doctype::class);
 

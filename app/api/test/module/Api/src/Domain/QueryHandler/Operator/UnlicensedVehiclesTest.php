@@ -21,6 +21,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData as RefData;
 use Dvsa\Olcs\Transfer\Query\Operator\UnlicensedVehicles as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Doctrine\Common\Collections\ArrayCollection;
 
 /**
  * Unlicensed Operator Vehicles Test
@@ -54,36 +55,37 @@ final class UnlicensedVehiclesTest extends QueryHandlerTestCase
             ->once()
             ->andReturn($organisation);
 
-        $organisation
-            ->shouldReceive('getLicences->first')
+        $licences = m::mock(ArrayCollection::class);
+        $organisation->expects('getLicences')->withNoArgs()->andReturn($licences);
+        $licences->shouldReceive('first')->withNoArgs()
             ->once()
             ->andReturn($licence);
 
         $lvQuery = m::mock(QueryBuilder::class);
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('createPaginatedVehiclesDataForUnlicensedOperatorQuery')
+            ->expects('createPaginatedVehiclesDataForUnlicensedOperatorQuery')
             ->with($query, $licenceId)
             ->andReturn($lvQuery)
             ->shouldReceive('fetchPaginatedList')
-            ->with($lvQuery, Query::HYDRATE_OBJECT)
+            ->with($lvQuery, Query::HYDRATE_OBJECT)->once()
             ->andReturn(
                 [
-                    m::mock()->shouldReceive('serialize')->andReturn(['id' => 1])->getMock(),
-                    m::mock()->shouldReceive('serialize')->andReturn(['id' => 2])->getMock(),
+                    m::mock()->expects('serialize')->with(['vehicle'])->andReturn(['id' => 1])->getMock(),
+                    m::mock()->expects('serialize')->with(['vehicle'])->andReturn(['id' => 2])->getMock(),
                 ]
             )
             ->shouldReceive('fetchPaginatedCount')
-            ->with($lvQuery)
+            ->with($lvQuery)->once()
             ->andReturn(2);
 
         $goodsOrPsv = m::mock(RefData::class);
         $goodsOrPsv
-            ->shouldReceive('serialize')
+            ->expects('serialize')->withNoArgs()
             ->andReturn(['id' => 'lcat_psv']);
         $licence
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn($licenceId)
-            ->shouldReceive('getGoodsOrPsv')
+            ->shouldReceive('getGoodsOrPsv')->withNoArgs()->once()
             ->andReturn($goodsOrPsv);
 
         $result = $this->sut->handleQuery($query);
@@ -99,6 +101,6 @@ final class UnlicensedVehiclesTest extends QueryHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

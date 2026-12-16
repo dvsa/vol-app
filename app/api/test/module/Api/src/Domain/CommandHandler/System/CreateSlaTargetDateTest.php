@@ -65,12 +65,6 @@ final class CreateSlaTargetDateTest extends AbstractCommandHandlerTestCase
         $command = Command::create($params);
 
         $mockUser = m::mock(\Dvsa\Olcs\Api\Entity\User\User::class)->makePartial();
-        $mockUser->shouldReceive('getUser')
-            ->andReturnSelf();
-
-        $this->mockedSmServices[\LmcRbacMvc\Service\AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
-            ->andReturn($mockUser);
 
         /** @var Entity $savedSlaTargetDate */
         $savedSlaTargetDate = null;
@@ -88,13 +82,13 @@ final class CreateSlaTargetDateTest extends AbstractCommandHandlerTestCase
         $mockEntity = $this->getMockEntity($command->getEntityType(), $command->getEntityId());
 
         $this->repoMap['Document']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->with(100)
             ->once()
             ->andReturn($mockEntity);
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['SlaTargetDate created successfully'], $result->getMessages());
+        $this->assertSame(['SlaTargetDate created successfully'], $result->getMessages());
     }
 
     public function testHandleCommandInvalidEntityType(): void
@@ -127,15 +121,9 @@ final class CreateSlaTargetDateTest extends AbstractCommandHandlerTestCase
         $command = Command::create($params);
 
         $mockUser = m::mock(\Dvsa\Olcs\Api\Entity\User\User::class)->makePartial();
-        $mockUser->shouldReceive('getUser')
-            ->andReturnSelf();
-
-        $this->mockedSmServices[\LmcRbacMvc\Service\AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
-            ->andReturn($mockUser);
 
         $this->repoMap['Document']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->with(100)
             ->once()
             ->andReturnNull();
 

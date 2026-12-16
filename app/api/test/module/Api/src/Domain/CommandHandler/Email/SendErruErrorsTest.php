@@ -75,14 +75,14 @@ final class SendErruErrorsTest extends AbstractCommandHandlerTestCase
         $command = SendErruErrorsCmd::create(['id' => $requestFailureId]);
 
         $documentEntity = m::mock(Document::class);
-        $documentEntity->shouldReceive('getFilename')->once()->andReturn($documentFilename);
-        $documentEntity->shouldReceive('getId')->once()->andReturn($documentId);
+        $documentEntity->shouldReceive('getFilename')->withNoArgs()->once()->andReturn($documentFilename);
+        $documentEntity->shouldReceive('getId')->withNoArgs()->once()->andReturn($documentId);
 
         $requestFailureEntity = m::mock(ErruRequestFailure::class);
-        $requestFailureEntity->shouldReceive('getDocument')->once()->andReturn($documentEntity);
-        $requestFailureEntity->shouldReceive('getErrors')->once()->andReturn($errorJson);
-        $requestFailureEntity->shouldReceive('getInput')->once()->andReturn($inputJson);
-        $requestFailureEntity->shouldReceive('getId')->once()->andReturn($requestFailureId);
+        $requestFailureEntity->shouldReceive('getDocument')->withNoArgs()->once()->andReturn($documentEntity);
+        $requestFailureEntity->shouldReceive('getErrors')->withNoArgs()->once()->andReturn($errorJson);
+        $requestFailureEntity->shouldReceive('getInput')->withNoArgs()->once()->andReturn($inputJson);
+        $requestFailureEntity->shouldReceive('getId')->withNoArgs()->once()->andReturn($requestFailureId);
 
         $this->repoMap['ErruRequestFailure']
             ->shouldReceive('fetchUsingId')
@@ -90,7 +90,7 @@ final class SendErruErrorsTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($requestFailureEntity);
 
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(Message::class),
             SendErruErrors::EMAIL_TEMPLATE,
             [
@@ -102,7 +102,7 @@ final class SendErruErrorsTest extends AbstractCommandHandlerTestCase
                 'filename' => $filename
             ],
             'default'
-        );
+        )->andReturnNull();
 
         $result = new Result();
         $data = [
@@ -115,8 +115,8 @@ final class SendErruErrorsTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($this->sut->getMessage()->getSubjectVariables(), [$subjectSentAt, $notificationNumber]);
-        $this->assertEquals($this->sut->getMessage()->getDocs(), [$documentId]);
+        $this->assertSame($this->sut->getMessage()->getSubjectVariables(), [$subjectSentAt, $notificationNumber]);
+        $this->assertSame($this->sut->getMessage()->getDocs(), [$documentId]);
     }
 
     /**
@@ -136,14 +136,14 @@ final class SendErruErrorsTest extends AbstractCommandHandlerTestCase
         $command = SendErruErrorsCmd::create(['id' => $requestFailureId]);
 
         $documentEntity = m::mock(Document::class);
-        $documentEntity->shouldReceive('getFilename')->once()->andReturn($documentFilename);
-        $documentEntity->shouldReceive('getId')->once()->andReturn($documentId);
+        $documentEntity->shouldReceive('getFilename')->withNoArgs()->once()->andReturn($documentFilename);
+        $documentEntity->shouldReceive('getId')->withNoArgs()->once()->andReturn($documentId);
 
         $requestFailureEntity = m::mock(ErruRequestFailure::class);
-        $requestFailureEntity->shouldReceive('getDocument')->once()->andReturn($documentEntity);
-        $requestFailureEntity->shouldReceive('getErrors')->once()->andReturn($errorJson);
-        $requestFailureEntity->shouldReceive('getInput')->once()->andReturn([]);
-        $requestFailureEntity->shouldReceive('getId')->once()->andReturn($requestFailureId);
+        $requestFailureEntity->shouldReceive('getDocument')->withNoArgs()->once()->andReturn($documentEntity);
+        $requestFailureEntity->shouldReceive('getErrors')->withNoArgs()->once()->andReturn($errorJson);
+        $requestFailureEntity->shouldReceive('getInput')->withNoArgs()->once()->andReturn([]);
+        $requestFailureEntity->shouldReceive('getId')->withNoArgs()->once()->andReturn($requestFailureId);
 
         $this->repoMap['ErruRequestFailure']
             ->shouldReceive('fetchUsingId')
@@ -151,7 +151,7 @@ final class SendErruErrorsTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($requestFailureEntity);
 
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(Message::class),
             SendErruErrors::EMAIL_TEMPLATE,
             [
@@ -163,7 +163,7 @@ final class SendErruErrorsTest extends AbstractCommandHandlerTestCase
                 'filename' => $filename
             ],
             'default'
-        );
+        )->andReturnNull();
 
         $result = new Result();
         $data = [
@@ -177,7 +177,7 @@ final class SendErruErrorsTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
         $this->assertInstanceOf(Result::class, $result);
         $expectedSubjectVars = [SendErruErrors::UNKNOWN_DATE, SendErruErrors::UNKNOWN_BUSINESS_CASE];
-        $this->assertEquals($this->sut->getMessage()->getSubjectVariables(), $expectedSubjectVars);
-        $this->assertEquals($this->sut->getMessage()->getDocs(), [$documentId]);
+        $this->assertSame($this->sut->getMessage()->getSubjectVariables(), $expectedSubjectVars);
+        $this->assertSame($this->sut->getMessage()->getDocs(), [$documentId]);
     }
 }

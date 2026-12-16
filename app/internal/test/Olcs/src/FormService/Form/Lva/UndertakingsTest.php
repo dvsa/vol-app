@@ -13,6 +13,7 @@ namespace OlcsTest\FormService\Form\Lva;
 use Laminas\Form\ElementInterface;
 use Mockery as m;
 use Olcs\FormService\Form\Lva\Undertakings;
+use Laminas\Form\FieldsetInterface;
 
 /**
  * Undertakings (Declarations) Form Service Test
@@ -29,7 +30,7 @@ final class UndertakingsTest extends AbstractLvaFormServiceTestCase
         // Mocks
         $mockForm = m::mock(\Common\Form\Form::class);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')->with(\Lva\ApplicationUndertakings::class)
             ->andReturn($mockForm);
 
         $mockForm
@@ -37,7 +38,7 @@ final class UndertakingsTest extends AbstractLvaFormServiceTestCase
             ->with('form-actions')
             ->once()
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('save')
                     ->once()
@@ -46,6 +47,7 @@ final class UndertakingsTest extends AbstractLvaFormServiceTestCase
                             ->shouldReceive('setLabel')
                             ->with('internal.save.button')
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->getMock()
@@ -55,7 +57,8 @@ final class UndertakingsTest extends AbstractLvaFormServiceTestCase
         $this->formHelper
             ->shouldReceive('remove')
             ->with($mockForm, 'interim')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $form = $this->sut->getForm();
 

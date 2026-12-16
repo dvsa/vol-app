@@ -15,6 +15,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Repository\Complaint as ComplaintRepo;
 use Dvsa\Olcs\Transfer\Query\Complaint\ComplaintList as Qry;
 use Mockery as m;
+use Doctrine\ORM\Query;
 
 /**
  * ComplaintList Test
@@ -36,18 +37,19 @@ final class ComplaintListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')
+            ->with([0 => 'case', 'complainantContactDetails' => ['person'], 'operatingCentres' => ['address']])->once()->andReturn('foo');
 
-        $this->repoMap['Complaint']->shouldReceive('fetchList')
-            ->with($query, m::type('integer'))
+        $this->repoMap['Complaint']->expects('fetchList')
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult]);
 
-        $this->repoMap['Complaint']->shouldReceive('fetchCount')
+        $this->repoMap['Complaint']->expects('fetchCount')
             ->with($query)
             ->andReturn(2);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(2, $result['count']);
-        $this->assertEquals($result['result'], ['foo']);
+        $this->assertSame(2, $result['count']);
+        $this->assertSame($result['result'], ['foo']);
     }
 }

@@ -60,13 +60,15 @@ final class ResetVariationTest extends AbstractCommandHandlerTestCase
         $appliedVia = ApplicationEntity::APPLIED_VIA_POST;
 
         $application = m::mock(ApplicationEntity::class);
-        $application->shouldReceive('getLicence->getId')
+        $licence = m::mock(LicenceEntity::class);
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')
             ->withNoArgs()
             ->andReturn($licenceId);
-        $application->shouldReceive('getReceivedDate')
+        $application->expects('getReceivedDate')
             ->withNoArgs()
             ->andReturn($receivedDate);
-        $application->shouldReceive('getAppliedVia')
+        $application->expects('getAppliedVia')
             ->withNoArgs()
             ->andReturn($this->refData[$appliedVia]);
 
@@ -76,9 +78,10 @@ final class ResetVariationTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->repoMap['ApplicationOperatingCentre']->shouldReceive('delete')
-            ->times(count($associatedOperatingCentres));
+            ->times(count($associatedOperatingCentres))
+            ->andReturnNull();
 
-        $application->shouldReceive('getOperatingCentres')
+        $application->expects('getOperatingCentres')
             ->withNoArgs()
             ->andReturn($associatedOperatingCentres);
 
@@ -102,13 +105,14 @@ final class ResetVariationTest extends AbstractCommandHandlerTestCase
             ->with('Y')
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $task2 = m::mock(TaskEntity::class)->makePartial();
         $task2->setIsClosed('Y');
 
         $tasks = new ArrayCollection([$task1, $task2]);
-        $application->shouldReceive('getTasks')
+        $application->expects('getTasks')
             ->withNoArgs()
             ->andReturn($tasks);
 
@@ -116,12 +120,14 @@ final class ResetVariationTest extends AbstractCommandHandlerTestCase
             ->with($application)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['Application']->shouldReceive('delete')
             ->with($application)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = new Result();
 
@@ -143,7 +149,7 @@ final class ResetVariationTest extends AbstractCommandHandlerTestCase
             'Variation removed'
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $result->getMessages()
         );
@@ -163,7 +169,7 @@ final class ResetVariationTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 

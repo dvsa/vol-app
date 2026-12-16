@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace CommonTest\Data\Mapper\Lva;
 
-use Laminas\Form\ElementInterface;
 use Laminas\Form\Fieldset;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\Data\Mapper\Lva\UploadEvidence;
 use Common\Form\Form;
 use Mockery as m;
+use Laminas\Form\FieldsetInterface;
 
 final class UploadEvidenceTest extends MockeryTestCase
 {
@@ -45,12 +45,12 @@ final class UploadEvidenceTest extends MockeryTestCase
 
     public function testMapFromFormNoOperatingCentres(): void
     {
-        $this->assertEquals(['supportingEvidence' => false], UploadEvidence::mapFromForm([]));
+        $this->assertSame(['supportingEvidence' => false], UploadEvidence::mapFromForm([]));
     }
 
     public function testMapFromFormNoOperatingCentresAndNoSupportIngEvidence(): void
     {
-        $this->assertEquals(['supportingEvidence' => false], UploadEvidence::mapFromForm([]));
+        $this->assertSame(['supportingEvidence' => false], UploadEvidence::mapFromForm([]));
     }
 
     public function testMapFromForm(): void
@@ -118,6 +118,7 @@ final class UploadEvidenceTest extends MockeryTestCase
             ->shouldReceive('setLabel')
             ->with($label)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $fieldsets = [$fieldset];
@@ -126,8 +127,8 @@ final class UploadEvidenceTest extends MockeryTestCase
             ->shouldReceive('get')
             ->with('operatingCentres')
             ->andReturn(
-                m::mock(ElementInterface::class)
-                ->shouldReceive('getFieldsets')
+                m::mock(FieldsetInterface::class)
+                ->shouldReceive('getFieldsets')->withNoArgs()
                 ->andReturn($fieldsets)
                 ->once()
                 ->getMock()
@@ -136,6 +137,7 @@ final class UploadEvidenceTest extends MockeryTestCase
             ->shouldReceive('setData')
             ->with($mappedData)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         UploadEvidence::mapFromResultForm($data, $mockForm);
@@ -150,7 +152,7 @@ final class UploadEvidenceTest extends MockeryTestCase
         $expected = [
             'supportingEvidence' => $expectedData
         ];
-        $this->assertEquals($expected, UploadEvidence::mapFromForm($input));
+        $this->assertSame($expected, UploadEvidence::mapFromForm($input));
     }
 
     public static function dpSupportingEvidenceProvider(): \Iterator

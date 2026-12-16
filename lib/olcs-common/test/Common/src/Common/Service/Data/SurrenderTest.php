@@ -8,11 +8,11 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\Surrender;
 use Dvsa\Olcs\Transfer\Query\Surrender\ByLicence as Qry;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 final class SurrenderTest extends AbstractDataServiceTestCase
 {
-    /** @var Surrender */
-    private $sut;
+    private Surrender $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -31,24 +31,24 @@ final class SurrenderTest extends AbstractDataServiceTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
-                    $this->assertEquals($params['id'], $dto->getId());
+                function (Qry $dto) use ($params) {
+                    $this->assertSame($params['id'], $dto->getId());
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($expected)
             ->once()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($expected, $this->sut->fetchSurrenderData(7));
+        $this->assertSame($expected, $this->sut->fetchSurrenderData(7));
     }
 
     public function testThrowsExceptionIfNot200Response(): void
@@ -62,14 +62,14 @@ final class SurrenderTest extends AbstractDataServiceTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
-                    $this->assertEquals($params['id'], $dto->getId());
+                function (Qry $dto) use ($params) {
+                    $this->assertSame($params['id'], $dto->getId());
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();

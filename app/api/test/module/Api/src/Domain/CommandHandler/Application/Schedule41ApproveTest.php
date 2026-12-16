@@ -70,8 +70,8 @@ final class Schedule41ApproveTest extends AbstractCommandHandlerTestCase
         $trafficArea = new \Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea();
         $trafficArea->setIsNi($isNi);
         $trafficArea->setId('B');
-        $application->shouldReceive('getTrafficArea')->with()->andReturn($trafficArea);
-        $application->shouldReceive('isNew')->with()->andReturn($isNew);
+        $application->shouldReceive('getTrafficArea')->with()->twice()->andReturn($trafficArea);
+        $application->expects('isNew')->with()->andReturn($isNew);
         $application->shouldReceive('getId')->with()->andReturn(1);
 
         $this->repoMap['Application']->shouldReceive('fetchById')->with(1)->once()->andReturn($application);

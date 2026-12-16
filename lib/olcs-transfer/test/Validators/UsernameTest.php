@@ -16,7 +16,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class UsernameTest extends MockeryTestCase
 {
-    private $validator;
+    private Username $validator;
 
     #[\Override]
     public function setUp(): void
@@ -25,11 +25,11 @@ final class UsernameTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
-    public function testValidator($input, $isValid)
+    public function testValidator($input, $isValid): void
     {
         $outcome = $this->validator->isValid($input);
 
-        $this->assertEquals($isValid, $outcome);
+        $this->assertSame($isValid, $outcome);
     }
 
     public static function provider(): \Iterator

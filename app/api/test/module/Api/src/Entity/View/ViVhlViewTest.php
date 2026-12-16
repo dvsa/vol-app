@@ -13,15 +13,9 @@ use Dvsa\Olcs\Api\Entity\View\ViVhlView;
  */
 final class ViVhlViewTest extends \PHPUnit\Framework\TestCase
 {
-    /**
-     * @var ViVhlView
-     */
-    protected $entity;
+    private ViVhlView $entity;
 
-    /**
-     * @var array
-     */
-    protected $testData;
+    private array $testData;
 
     public function setUp(): void
     {
@@ -47,7 +41,7 @@ final class ViVhlViewTest extends \PHPUnit\Framework\TestCase
     {
         foreach ($this->testData as $property => $value) {
             $getter = 'get' . ucfirst((string) $property);
-            $this->assertEquals($value, $this->entity->$getter());
+            $this->assertSame($value, $this->entity->$getter());
         }
     }
 }

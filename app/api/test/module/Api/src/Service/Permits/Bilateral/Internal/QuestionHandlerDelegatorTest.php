@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Service\Qa\QaContextFactory;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use RuntimeException;
+use Dvsa\Olcs\Api\Entity\Generic\Question;
 
 /**
  * QuestionHandlerDelegatorTest
@@ -28,15 +29,15 @@ final class QuestionHandlerDelegatorTest extends MockeryTestCase
         'requiredPermitsKey2' => 'requiredPermitsValue2'
     ];
 
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $applicationStep;
+    private ApplicationStep&m\MockInterface $applicationStep;
 
-    private $qaContextFactory;
+    private QaContextFactory&m\MockInterface $qaContextFactory;
 
-    private $questionHandlerDelegator;
+    private QuestionHandlerDelegator $questionHandlerDelegator;
 
-    private $handler2;
+    private QuestionHandlerInterface&m\MockInterface $handler2;
 
     #[\Override]
     public function setUp(): void
@@ -63,17 +64,20 @@ final class QuestionHandlerDelegatorTest extends MockeryTestCase
     {
         $qaContext = m::mock(QaContext::class);
 
-        $this->applicationStep->shouldReceive('getQuestion->getId')
+        $question = m::mock(Question::class);
+        $this->applicationStep->expects('getQuestion')->withNoArgs()->andReturn($question);
+        $question->expects('getId')
             ->withNoArgs()
             ->andReturn(self::HANDLER_2_QUESTION_ID);
 
-        $this->qaContextFactory->shouldReceive('create')
+        $this->qaContextFactory->expects('create')
             ->with($this->applicationStep, $this->irhpPermitApplication)
             ->andReturn($qaContext);
 
         $this->handler2->shouldReceive('handle')
             ->with($qaContext, self::REQUIRED_PERMITS)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->questionHandlerDelegator->delegate(
             $this->irhpPermitApplication,
@@ -87,7 +91,9 @@ final class QuestionHandlerDelegatorTest extends MockeryTestCase
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('No question handler specified for question id 99');
 
-        $this->applicationStep->shouldReceive('getQuestion->getId')
+        $question = m::mock(Question::class);
+        $this->applicationStep->expects('getQuestion')->withNoArgs()->andReturn($question);
+        $question->expects('getId')
             ->withNoArgs()
             ->andReturn(99);
 

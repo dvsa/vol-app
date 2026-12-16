@@ -23,55 +23,55 @@ final class RedirectTest extends MockeryTestCase
 
     public function testToRoute(): void
     {
-        $this->redirectPlugin->shouldReceive('toRoute')
+        $this->redirectPlugin->expects('toRoute')
             ->with('foo', ['foo' => 'bar'], ['cake' => 'bar'], true)->andReturnSelf();
 
         $this->sut->toRoute('foo', ['foo' => 'bar'], ['cake' => 'bar'], true);
-        $this->assertEquals($this->redirectPlugin, $this->sut->process($this->redirectPlugin));
+        $this->assertSame($this->redirectPlugin, $this->sut->process($this->redirectPlugin));
     }
 
     public function testToRouteDefaults(): void
     {
-        $this->redirectPlugin->shouldReceive('toRoute')
+        $this->redirectPlugin->expects('toRoute')
             ->with(null, [], [], false)->andReturnSelf();
 
         $this->sut->toRoute();
-        $this->assertEquals($this->redirectPlugin, $this->sut->process($this->redirectPlugin));
+        $this->assertSame($this->redirectPlugin, $this->sut->process($this->redirectPlugin));
     }
 
     public function testToRouteAjax(): void
     {
-        $this->redirectPlugin->shouldReceive('toRouteAjax')
+        $this->redirectPlugin->expects('toRouteAjax')
             ->with('foo', ['foo' => 'bar'], ['cake' => 'bar'], true)->andReturnSelf();
 
         $this->sut->toRouteAjax('foo', ['foo' => 'bar'], ['cake' => 'bar'], true);
-        $this->assertEquals($this->redirectPlugin, $this->sut->process($this->redirectPlugin));
+        $this->assertSame($this->redirectPlugin, $this->sut->process($this->redirectPlugin));
     }
 
     public function testToRouteAjaxDefaults(): void
     {
-        $this->redirectPlugin->shouldReceive('toRouteAjax')
+        $this->redirectPlugin->expects('toRouteAjax')
             ->with(null, [], [], false)->andReturnSelf();
 
         $this->sut->toRouteAjax();
-        $this->assertEquals($this->redirectPlugin, $this->sut->process($this->redirectPlugin));
+        $this->assertSame($this->redirectPlugin, $this->sut->process($this->redirectPlugin));
     }
 
     public function testRefresh(): void
     {
-        $this->redirectPlugin->shouldReceive('toRoute')
+        $this->redirectPlugin->expects('toRoute')
             ->with(null, [], [], true)->andReturnSelf();
 
         $this->sut->refresh();
-        $this->assertEquals($this->redirectPlugin, $this->sut->process($this->redirectPlugin));
+        $this->assertSame($this->redirectPlugin, $this->sut->process($this->redirectPlugin));
     }
 
     public function testRefreshAjax(): void
     {
-        $this->redirectPlugin->shouldReceive('toRouteAjax')
+        $this->redirectPlugin->expects('toRouteAjax')
             ->with(null, [], [], true)->andReturnSelf();
 
         $this->sut->refreshAjax();
-        $this->assertEquals($this->redirectPlugin, $this->sut->process($this->redirectPlugin));
+        $this->assertSame($this->redirectPlugin, $this->sut->process($this->redirectPlugin));
     }
 }

@@ -46,7 +46,7 @@ final class OperatorAdminEmailTest extends TestCase
             ]
         ]);
 
-        $this->assertEquals('admin1@test.com, admin2@test.com', $bookmark->render());
+        $this->assertSame('admin1@test.com, admin2@test.com', $bookmark->render());
     }
 
     public function testRenderWithSingleAdmin(): void
@@ -67,7 +67,7 @@ final class OperatorAdminEmailTest extends TestCase
             ]
         ]);
 
-        $this->assertEquals('admin@test.com', $bookmark->render());
+        $this->assertSame('admin@test.com', $bookmark->render());
     }
 
     public function testRenderWithNoAdmins(): void
@@ -88,7 +88,7 @@ final class OperatorAdminEmailTest extends TestCase
             ]
         ]);
 
-        $this->assertEquals('', $bookmark->render());
+        $this->assertSame('', $bookmark->render());
     }
 
     public function testRenderWithNoOrganisationUsers(): void
@@ -100,7 +100,7 @@ final class OperatorAdminEmailTest extends TestCase
             ]
         ]);
 
-        $this->assertEquals('', $bookmark->render());
+        $this->assertSame('', $bookmark->render());
     }
 
     public function testRenderSkipsUsersWithoutEmail(): void
@@ -129,7 +129,7 @@ final class OperatorAdminEmailTest extends TestCase
             ]
         ]);
 
-        $this->assertEquals('admin@test.com', $bookmark->render());
+        $this->assertSame('admin@test.com', $bookmark->render());
     }
 
     public function testRenderSkipsNonAdminUsers(): void
@@ -158,7 +158,7 @@ final class OperatorAdminEmailTest extends TestCase
             ]
         ]);
 
-        $this->assertEquals('admin@test.com', $bookmark->render());
+        $this->assertSame('admin@test.com', $bookmark->render());
     }
 
     public function testRenderWithMissingIsAdministratorFlag(): void
@@ -179,6 +179,6 @@ final class OperatorAdminEmailTest extends TestCase
             ]
         ]);
 
-        $this->assertEquals('', $bookmark->render());
+        $this->assertSame('', $bookmark->render());
     }
 }

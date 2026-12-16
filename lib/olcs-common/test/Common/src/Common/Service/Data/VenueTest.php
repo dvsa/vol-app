@@ -10,6 +10,7 @@ use Common\Service\Data\Licence as LicenceDataService;
 use Mockery as m;
 use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
 use Dvsa\Olcs\Transfer\Query\Venue\VenueList as Qry;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class Venue Test
@@ -39,7 +40,7 @@ final class VenueTest extends AbstractDataServiceTestCase
         $source = self::getSingleSource();
         $expected = self::getSingleExpected();
 
-        $this->assertEquals($expected, $this->sut->formatData($source));
+        $this->assertSame($expected, $this->sut->formatData($source));
     }
 
     /**
@@ -49,7 +50,7 @@ final class VenueTest extends AbstractDataServiceTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provideFetchListOptions')]
     public function testFetchListOptions($input, $expected): void
     {
-        $this->licenceDataService->shouldReceive('fetchLicenceData')
+        $this->licenceDataService->shouldReceive('fetchLicenceData')->withNoArgs()
             ->once()
             ->andReturn(
                 [
@@ -62,7 +63,7 @@ final class VenueTest extends AbstractDataServiceTestCase
 
         $this->sut->setData('Venue', $input);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(''));
+        $this->assertSame($expected, $this->sut->fetchListOptions(''));
     }
 
     /**
@@ -89,24 +90,24 @@ final class VenueTest extends AbstractDataServiceTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($expectedTrafficArea) {
-                    $this->assertEquals($expectedTrafficArea, $dto->getTrafficArea());
+                function (Qry $dto) use ($expectedTrafficArea) {
+                    $this->assertSame($expectedTrafficArea, $dto->getTrafficArea());
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->twice()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData($input));
+        $this->assertSame($results['results'], $this->sut->fetchListData($input));
     }
 
     /**
@@ -129,8 +130,8 @@ final class VenueTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();

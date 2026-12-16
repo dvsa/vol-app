@@ -13,17 +13,15 @@ use Olcs\FormService\Form\Lva\LicenceTrailers;
 use Laminas\Form\Form;
 use Laminas\Http\Request;
 use OlcsTest\FormService\Form\Lva\Traits\ButtonsAlterations;
+use Laminas\Form\FieldsetInterface;
 
 final class LicenceTrailersTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    /**
-     * @var LicenceTrailers
-     */
-    protected $sut;
+    private LicenceTrailers $sut;
 
-    protected $fh;
+    private FormHelperService&m\MockInterface $fh;
 
     #[\Override]
     public function setUp(): void
@@ -41,14 +39,15 @@ final class LicenceTrailersTest extends MockeryTestCase
             ->shouldReceive('get')
             ->with('table')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                 ->shouldReceive('get')
                 ->with('table')
                 ->andReturn(
                     m::mock(ElementInterface::class)
-                    ->shouldReceive('setTable')
+                    ->shouldAllowMockingMethod('setTable')->shouldReceive('setTable')
                     ->with($mockTable)
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
                 )
                 ->once()
@@ -56,9 +55,9 @@ final class LicenceTrailersTest extends MockeryTestCase
             )
             ->once()
             ->shouldReceive('get')
-            ->with('form-actions')
+            ->with('form-actions')->once()
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                 ->shouldReceive('get')
                 ->with('save')
                 ->andReturn(
@@ -66,6 +65,7 @@ final class LicenceTrailersTest extends MockeryTestCase
                     ->shouldReceive('setAttribute')
                     ->with('class', 'govuk-button')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
                 )
                 ->once()
@@ -80,9 +80,11 @@ final class LicenceTrailersTest extends MockeryTestCase
             ->shouldReceive('remove')
             ->with($mockForm, 'form-actions->saveAndContinue')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('remove')
             ->with($mockForm, 'form-actions->cancel')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $form = $this->sut->getForm($mockRequest, $mockTable);

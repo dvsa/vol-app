@@ -26,7 +26,7 @@ final class NoOfPermitsMoroccoTest extends MockeryTestCase
             'value' => $value
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $noOfPermitsMorocco->getRepresentation()
         );

@@ -39,7 +39,7 @@ final class ComplaintEntityTest extends EntityTester
 
         $sut->setStatus($status);
 
-        $this->assertEquals($expected, $sut->isOpen());
+        $this->assertSame($expected, $sut->isOpen());
     }
 
     public function testIsOpenWithoutStatus(): void
@@ -66,7 +66,7 @@ final class ComplaintEntityTest extends EntityTester
 
         $sut->setIsCompliance($isCompliance);
 
-        $this->assertEquals($expected, $sut->isEnvironmentalComplaint());
+        $this->assertSame($expected, $sut->isEnvironmentalComplaint());
     }
 
     public static function isEnvironmentalComplaintProvider(): \Iterator
@@ -96,7 +96,7 @@ final class ComplaintEntityTest extends EntityTester
 
         $sut->populateClosedDate();
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected !== null ? $expected->format('Y-m-d') : null,
             $sut->getClosedDate() !== null ? $sut->getClosedDate()->format('Y-m-d') : null
         );
@@ -130,9 +130,9 @@ final class ComplaintEntityTest extends EntityTester
 
         $entity = new Entity($mockCase, true, $mockStatus, $complaintDate, $mockContactDetails);
 
-        $this->assertEquals($mockCase, $entity->getCase());
+        $this->assertSame($mockCase, $entity->getCase());
         $this->assertTrue($entity->getIsCompliance());
         $this->assertInstanceOf(\DateTime::class, $entity->getComplaintDate());
-        $this->assertEquals($mockContactDetails, $entity->getComplainantContactDetails());
+        $this->assertSame($mockContactDetails, $entity->getComplainantContactDetails());
     }
 }

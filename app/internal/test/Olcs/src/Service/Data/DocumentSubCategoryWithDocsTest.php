@@ -10,8 +10,7 @@ use Olcs\Service\Data\DocumentSubCategoryWithDocs;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Service\Data\DocumentSubCategoryWithDocs::class)]
 final class DocumentSubCategoryWithDocsTest extends AbstractListDataServiceTestCase
 {
-    /** @var DocumentSubCategoryWithDocs */
-    private $sut;
+    private DocumentSubCategoryWithDocs $sut;
 
     protected function setUp(): void
     {
@@ -22,7 +21,7 @@ final class DocumentSubCategoryWithDocsTest extends AbstractListDataServiceTestC
 
     public function testFetchListData(): void
     {
-        $this->assertEquals(DocumentSubCategoryWithDocs::TYPE_IS_DOC, $this->sut->getCategoryType());
+        $this->assertSame(DocumentSubCategoryWithDocs::TYPE_IS_DOC, $this->sut->getCategoryType());
         $this->assertTrue($this->sut->getIsOnlyWithItems());
     }
 }

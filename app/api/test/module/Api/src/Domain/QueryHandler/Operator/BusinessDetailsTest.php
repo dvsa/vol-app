@@ -53,6 +53,6 @@ final class BusinessDetailsTest extends QueryHandlerTestCase
             ->getMock();
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals('result', $result);
+        $this->assertSame('result', $result);
     }
 }

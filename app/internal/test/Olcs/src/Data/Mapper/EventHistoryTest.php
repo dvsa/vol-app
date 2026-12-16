@@ -77,6 +77,6 @@ final class EventHistoryTest extends MockeryTestCase
                 ],
             ],
         ];
-        $this->assertEquals($expected, EventHistory::mapFromResult($data));
+        $this->assertSame($expected, EventHistory::mapFromResult($data));
     }
 }

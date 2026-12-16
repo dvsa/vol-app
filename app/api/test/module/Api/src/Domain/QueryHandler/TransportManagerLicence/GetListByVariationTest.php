@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Application as ApplicationRepo;
 use Dvsa\Olcs\Transfer\Query\TransportManagerLicence\GetListByVariation as Query;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * GetListByVariation test
@@ -38,18 +39,20 @@ final class GetListByVariationTest extends QueryHandlerTestCase
         $query = Query::create(['variation' => 1]);
 
         $mockTml = m::mock();
-        $mockApplication = m::mock()
-            ->shouldReceive('getLicence')
+        $mockApplication = m::mock(Application::class)
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(2)
                 ->once()
                 ->getMock()
             )
             ->once()
             ->getMock();
-        $mockApplication->shouldReceive('getLicenceType->getId')->with()->once()->andReturn($licenceType);
+        $licenceTypeMock = m::mock();
+        $mockApplication->expects('getLicenceType')->withNoArgs()->andReturn($licenceTypeMock);
+        $licenceTypeMock->shouldReceive('getId')->with()->once()->andReturn($licenceType);
 
         $this->repoMap['Application']
             ->shouldReceive('fetchById')
@@ -78,7 +81,7 @@ final class GetListByVariationTest extends QueryHandlerTestCase
             ]
         )->once()->andReturn('RESULT');
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
     }
 
     public static function dpHandleQuery(): \Iterator

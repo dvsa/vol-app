@@ -24,7 +24,7 @@ use Olcs\Listener\RouteParams;
 
 final class ConversationTest extends TestCase
 {
-    protected Conversation $sut;
+    private Conversation $sut;
 
     #[\Override]
     public function setUp(): void
@@ -40,12 +40,13 @@ final class ConversationTest extends TestCase
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'licence',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onConversation';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -66,7 +67,7 @@ final class ConversationTest extends TestCase
                        ->with('navigation')
                        ->willReturn($mockNavigationPlugin);
 
-        $mockRouteParam->shouldReceive('getValue')
+        $mockRouteParam->shouldReceive('getValue')->withNoArgs()
                        ->twice()
                        ->andReturn('7');
 
@@ -74,9 +75,9 @@ final class ConversationTest extends TestCase
             ->shouldReceive('createQuery')
             ->twice()
             ->withArgs(
-                function ($licence) {
+                function (Licence $licence) {
                     $this->assertInstanceOf(Licence::class, $licence);
-                    $this->assertEquals(7, $licence->getId());
+                    $this->assertSame(7, $licence->getId());
                     return true;
                 },
             )->andReturn($mockQuery);
@@ -86,13 +87,14 @@ final class ConversationTest extends TestCase
                          ->with($mockQuery)
                          ->andReturn($mockResponse);
 
-        $mockResponse->shouldReceive('isOk')
+        $mockResponse->shouldReceive('isOk')->withNoArgs()
                      ->twice()
                      ->andReturnTrue();
 
         $mockAbstractPage->shouldReceive('setVisible')
                          ->twice()
-                         ->with(false);
+                         ->with(false)
+                         ->andReturnNull();
 
         $mockPage = $this->createStub(AbstractPage::class);
 
@@ -113,7 +115,7 @@ final class ConversationTest extends TestCase
         $sut->setSideNavigationPlugin($mockSideNavigation);
 
         $e = m::mock(EventInterface::class);
-        $e->shouldReceive('getTarget')
+        $e->shouldReceive('getTarget')->withNoArgs()
           ->twice()
           ->andReturn($mockRouteParam);
 
@@ -123,7 +125,7 @@ final class ConversationTest extends TestCase
                 'isMessagingFileUploadEnabled' => true,
             ],
         ];
-        $mockResponse->shouldReceive('getResult')
+        $mockResponse->shouldAllowMockingMethod('getResult')->shouldReceive('getResult')->withNoArgs()
                      ->once()
                      ->andReturn($result);
         $mockNavigationPlugin->shouldReceive('findBy')
@@ -137,7 +139,7 @@ final class ConversationTest extends TestCase
                 'isMessagingDisabled' => true,
             ],
         ];
-        $mockResponse->shouldReceive('getResult')
+        $mockResponse->shouldAllowMockingMethod('getResult')->shouldReceive('getResult')->withNoArgs()
                      ->once()
                      ->andReturn($result);
         $mockNavigationPlugin->shouldReceive('findBy')

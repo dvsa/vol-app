@@ -66,19 +66,19 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockLicence = m::mock()
-            ->shouldReceive('getIssueNo')
+            ->shouldReceive('getIssueNo')->withNoArgs()
             ->andReturn(2)
             ->once()
-            ->shouldReceive('getTotAuthVehicles')
+            ->shouldReceive('getTotAuthVehicles')->withNoArgs()
             ->andReturn(10)
             ->once()
-            ->shouldReceive('getSerialNoPrefixFromTrafficArea')
+            ->shouldReceive('getSerialNoPrefixFromTrafficArea')->withNoArgs()
             ->andReturn('A')
             ->once()
             ->getMock();
 
         $this->repoMap['Licence']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->with(1)
             ->andReturn($mockLicence)
             ->twice()
             ->getMock();
@@ -86,14 +86,14 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
         $communityLic = null;
 
         $this->repoMap['CommunityLic']
-            ->shouldReceive('fetchValidLicences')
+            ->shouldReceive('fetchValidLicences')->with(1)
             ->andReturn([$mockLicence])
             ->once()
-            ->shouldReceive('fetchOfficeCopy')
+            ->shouldReceive('fetchOfficeCopy')->with(1)
             ->andReturn(null)
             ->once()
             ->shouldReceive('save')
-            ->with(m::type(CommunityLicEntity::class))
+            ->with(m::type(CommunityLicEntity::class))->once()
             ->andReturnUsing(
                 function (CommunityLicEntity $lic) use (&$communityLic) {
                     $lic->setId(111);
@@ -139,11 +139,11 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals('A', $communityLic->getSerialNoPrefix());
-        $this->assertEquals($licenceId, $communityLic->getLicence()->getId());
-        $this->assertEquals(3, $communityLic->getIssueNo());
-        $this->assertEquals(CommunityLicEntity::STATUS_ACTIVE, $communityLic->getStatus()->getId());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame('A', $communityLic->getSerialNoPrefix());
+        $this->assertSame($licenceId, $communityLic->getLicence()->getId());
+        $this->assertSame(3, $communityLic->getIssueNo());
+        $this->assertSame(CommunityLicEntity::STATUS_ACTIVE, $communityLic->getStatus()->getId());
     }
 
     public function testHandleCommandNotValid(): void
@@ -157,20 +157,20 @@ final class CreateCommunityLicenceTest extends AbstractCommandHandlerTestCase
         ];
 
         $mockLicence = m::mock()
-            ->shouldReceive('getTotAuthVehicles')
+            ->shouldReceive('getTotAuthVehicles')->withNoArgs()
             ->andReturn(1)
             ->once()
             ->getMock();
 
         $command = Cmd::create($data);
         $this->repoMap['CommunityLic']
-            ->shouldReceive('fetchValidLicences')
+            ->shouldReceive('fetchValidLicences')->with(1)
             ->andReturn([$mockLicence])
             ->once()
             ->getMock();
 
         $this->repoMap['Licence']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->with(1)
             ->andReturn($mockLicence)
             ->once()
             ->getMock();

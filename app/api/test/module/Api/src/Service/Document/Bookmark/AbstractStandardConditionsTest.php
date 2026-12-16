@@ -37,7 +37,7 @@ final class AbstractStandardConditionsTest extends MockeryTestCase
             $this->assertNull($actual);
         } else {
             $this->assertInstanceOf($expectClass, $actual);
-            $this->assertEquals(9999, $actual->getId());
+            $this->assertSame(9999, $actual->getId());
         }
     }
 

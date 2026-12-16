@@ -38,7 +38,7 @@ final class CanAccessUserListTest extends AbstractHandlerTestCase
 
         $dto = \Dvsa\Olcs\Transfer\Query\User\UserList::create([]);
 
-        $this->assertEquals(true, $this->sut->isValid($dto));
+        $this->assertSame(true, $this->sut->isValid($dto));
     }
 
     public function testIsValidWithoutOrg(): void

@@ -26,10 +26,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class NamingServiceTest extends MockeryTestCase
 {
-    /**
-     * @var NamingService
-     */
-    protected $sut;
+    private NamingService $sut;
 
     #[\Override]
     public function setUp(): void
@@ -43,11 +40,10 @@ final class NamingServiceTest extends MockeryTestCase
 
         $sm = m::mock(ServiceManager::class);
 
-        $sm->shouldReceive('setService')
+        $sm->expects('setService')
             ->andReturnUsing(
-                function ($alias, $service) use ($sm) {
-                    $sm->shouldReceive('get')->with($alias)->andReturn($service);
-                    $sm->shouldReceive('has')->with($alias)->andReturn(true);
+                function (string $alias, array $service) use ($sm) {
+                    $sm->expects('get')->with($alias)->andReturn($service);
                     return $sm;
                 }
             );
@@ -66,11 +62,10 @@ final class NamingServiceTest extends MockeryTestCase
 
         $sm = m::mock(ServiceManager::class);
 
-        $sm->shouldReceive('setService')
+        $sm->expects('setService')->with('config', [])
             ->andReturnUsing(
-                function ($alias, $service) use ($sm) {
-                    $sm->shouldReceive('get')->with($alias)->andReturn($service);
-                    $sm->shouldReceive('has')->with($alias)->andReturn(true);
+                function (string $alias, array $service) use ($sm) {
+                    $sm->expects('get')->with($alias)->andReturn($service);
                     return $sm;
                 }
             );
@@ -102,7 +97,7 @@ final class NamingServiceTest extends MockeryTestCase
             $date->format('YmdHis')
         );
 
-        $this->assertEquals($expected, $name);
+        $this->assertSame($expected, $name);
     }
 
     public function testGenerateNameWithUnknown(): void
@@ -118,7 +113,7 @@ final class NamingServiceTest extends MockeryTestCase
             $date->format('YmdHis')
         );
 
-        $this->assertEquals($expected, $name);
+        $this->assertSame($expected, $name);
     }
 
     public function testGenerateNameWithEntity(): void
@@ -134,7 +129,7 @@ final class NamingServiceTest extends MockeryTestCase
         $subCategory->setSubCategoryName('Sub Cat');
 
         $entity = m::mock(ContextProviderInterface::class);
-        $entity->shouldReceive('getContextValue')
+        $entity->expects('getContextValue')->withNoArgs()
             ->andReturn('12345');
 
         $name = $this->sut->generateName('[Some :Desc\/]', 'rtf', $category, $subCategory, $entity);
@@ -146,6 +141,6 @@ final class NamingServiceTest extends MockeryTestCase
             $date->format('YmdHis')
         );
 
-        $this->assertEquals($expected, $name);
+        $this->assertSame($expected, $name);
     }
 }

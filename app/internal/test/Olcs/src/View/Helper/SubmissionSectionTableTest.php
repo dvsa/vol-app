@@ -26,20 +26,17 @@ final class SubmissionSectionTableTest extends TestCase
 
         $mockViewHelper = m::mock(SubmissionSectionTable::class);
 
-        $mockViewHelper->shouldReceive('__invoke');
-        $mockView->shouldReceive('plugin')->andReturn($mockViewHelper);
-        $mockView->shouldReceive('render');
-
         $sut->setView($mockView);
 
         $mockTableBuilder = m::mock(\Common\Service\Table\TableFactory::class);
         $mockTableBuilder->shouldReceive('buildTable')
             ->withAnyArgs()
             ->andReturnSelf();
-        $mockTableBuilder->shouldReceive('setDisabled')
+        $mockTableBuilder->shouldAllowMockingMethod('setDisabled')->shouldReceive('setDisabled')
             ->times($disabled ? 1 : 0)
-            ->with(true);
-        $mockTableBuilder->shouldReceive('render')
+            ->with(true)
+            ->andReturnNull();
+        $mockTableBuilder->shouldAllowMockingMethod('render')->shouldReceive('render')
             ->withAnyArgs()
             ->andReturn('<table></table>');
 
@@ -51,7 +48,7 @@ final class SubmissionSectionTableTest extends TestCase
             $disabled
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $result
         );

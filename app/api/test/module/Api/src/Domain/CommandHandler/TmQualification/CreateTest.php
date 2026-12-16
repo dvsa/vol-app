@@ -94,7 +94,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
 
         $res = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => [
                     'TmQualification' => 111
@@ -107,7 +107,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         );
     }
 
-    protected function mockAuthService(): void
+    private function mockAuthService(): void
     {
         /** @var Team $mockTeam */
         $mockTeam = m::mock(Team::class)->makePartial();
@@ -117,8 +117,5 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(User::class)->makePartial();
         $mockUser->setId(1);
         $mockUser->setTeam($mockTeam);
-
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
-            ->andReturn($mockUser);
     }
 }

@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 final class ChangeExpiredPasswordResultTest extends TestCase
 {
     #[\PHPUnit\Framework\Attributes\Test]
-    public function constructThrowsInvalidArgumentExceptionWhenCodeIsNotValid()
+    public function constructThrowsInvalidArgumentExceptionWhenCodeIsNotValid(): void
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('999 is not a valid code');
@@ -21,7 +21,7 @@ final class ChangeExpiredPasswordResultTest extends TestCase
 
     #[\PHPUnit\Framework\Attributes\DataProvider('codeDataProvider')]
     #[\PHPUnit\Framework\Attributes\Test]
-    public function constructCreatesInstanceWhenCodeIsValid(int $code)
+    public function constructCreatesInstanceWhenCodeIsValid(int $code): void
     {
         $this->assertInstanceOf(ChangeExpiredPasswordResult::class, new ChangeExpiredPasswordResult($code));
     }
@@ -45,7 +45,7 @@ final class ChangeExpiredPasswordResultTest extends TestCase
 
     #[\PHPUnit\Framework\Attributes\DataProvider('validCodeDataProvider')]
     #[\PHPUnit\Framework\Attributes\Test]
-    public function isValidReturnsExpectedResponse(int $code, bool $isValid)
+    public function isValidReturnsExpectedResponse(int $code, bool $isValid): void
     {
         $result = new ChangeExpiredPasswordResult($code);
 

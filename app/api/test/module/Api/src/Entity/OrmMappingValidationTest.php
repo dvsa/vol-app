@@ -22,7 +22,7 @@ use PHPUnit\Framework\TestCase;
  *   REGENERATE_ORM_MAPPING_BASELINE=1 vendor/bin/phpunit \
  *     test/module/Api/src/Entity/OrmMappingValidationTest.php
  */
-class OrmMappingValidationTest extends TestCase
+final class OrmMappingValidationTest extends TestCase
 {
     private const BASELINE_FILE = __DIR__ . '/orm-mapping-validation-baseline.txt';
 

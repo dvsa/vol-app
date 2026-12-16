@@ -13,6 +13,9 @@ namespace Dvsa\OlcsTest\Scanning\Controller;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Logging\Log\Logger;
+use Laminas\Http\Headers;
+use Dvsa\Olcs\Scanning\Controller\AbstractController;
+use Laminas\Http\Response;
 
 /**
  * Abstract controller test
@@ -21,8 +24,8 @@ use Olcs\Logging\Log\Logger;
  */
 final class AbstractControllerTest extends MockeryTestCase
 {
-    protected $sut;
-    protected $response;
+    private AbstractController&m\MockInterface $sut;
+    private Response&m\MockInterface $response;
 
     #[\Override]
     protected function setUp(): void
@@ -30,22 +33,23 @@ final class AbstractControllerTest extends MockeryTestCase
         $this->response = m::mock(\Laminas\Http\Response::class)->makePartial();
 
         $this->sut = m::mock(\Dvsa\Olcs\Scanning\Controller\AbstractController::class)->makePartial();
-        $this->sut->shouldReceive('getResponse')
+        $this->sut->expects('getResponse')->withNoArgs()
             ->andReturn($this->response);
 
         Logger::setLogger(new \Psr\Log\NullLogger());
     }
 
-    protected function shouldErrorWith(mixed $code): void
+    private function shouldErrorWith(mixed $code): void
     {
-        $this->response->shouldReceive('setStatusCode')
+        $this->response->expects('setStatusCode')
             ->with($code)
             ->andReturnSelf()
-            ->shouldReceive('getHeaders')
+            ->shouldReceive('getHeaders')->withNoArgs()->once()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('addHeaderLine')
+                m::mock(Headers::class)
+                ->expects('addHeaderLine')
                 ->with('Content-Type', 'application/problem+json')
+                ->andReturnNull()
                 ->getMock()
             );
     }
@@ -58,7 +62,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testDelete(): void
@@ -69,7 +73,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testDeleteList(): void
@@ -80,7 +84,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testGet(): void
@@ -91,7 +95,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testGetList(): void
@@ -102,7 +106,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testHead(): void
@@ -113,7 +117,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testOptions(): void
@@ -124,7 +128,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testPatch(): void
@@ -135,7 +139,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testReplaceList(): void
@@ -146,7 +150,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testPatchList(): void
@@ -157,7 +161,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testUpdate(): void
@@ -168,7 +172,7 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Method Not Allowed', $response->getVariable('title'));
+        $this->assertSame('Method Not Allowed', $response->getVariable('title'));
     }
 
     public function testNotFoundAction(): void
@@ -179,6 +183,6 @@ final class AbstractControllerTest extends MockeryTestCase
 
         $this->assertInstanceOf(\Laminas\View\Model\JsonModel::class, $response);
 
-        $this->assertEquals('Page Not Found', $response->getVariable('title'));
+        $this->assertSame('Page Not Found', $response->getVariable('title'));
     }
 }

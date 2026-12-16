@@ -11,10 +11,10 @@ use Dvsa\Olcs\Transfer\Query\Transaction\Transaction;
  */
 final class TransactionTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $query = Transaction::create(['id' => 111, 'foo' => 'bar']);
 
-        $this->assertEquals(111, $query->getId());
+        $this->assertSame(111, $query->getId());
     }
 }
