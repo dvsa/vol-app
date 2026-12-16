@@ -20,31 +20,25 @@ use Olcs\Service\Marker\MarkerService;
 use Laminas\EventManager\EventManagerInterface;
 use Laminas\Navigation\AbstractContainer;
 use Laminas\Navigation\Navigation;
+use Common\Service\Cqrs\Response;
 
 final class OrganisationTest extends MockeryTestCase
 {
-    /** @var  m\MockInterface */
-    private $mockAnnotationBldr;
-    /** @var  m\MockInterface */
-    private $mockQuerySrv;
-    /** @var  m\MockInterface */
-    private $mockMarkerSrv;
-    /** @var  m\MockInterface */
-    private $mockSideBar;
-    /** @var  m\MockInterface */
-    private $mocNavMenu;
-    /** @var  m\MockInterface */
-    private $mockResponse;
+    private AnnotationBuilder&m\MockInterface $mockAnnotationBldr;
+    private QueryService&m\MockInterface $mockQuerySrv;
+    private MarkerService&m\MockInterface $mockMarkerSrv;
+    private AbstractContainer&m\MockInterface $mockSideBar;
+    private AbstractContainer&m\MockInterface $mocNavMenu;
+    private Response&m\MockInterface $mockResponse;
 
-    /** @var  Organisation */
-    protected $sut;
+    private Organisation $sut;
 
     public function setUp(): void
     {
         $this->mockMarkerSrv = m::mock(MarkerService::class);
 
         //  mock api response
-        $this->mockResponse = m::mock();
+        $this->mockResponse = m::mock(Response::class);
         $query = m::mock(QueryContainerInterface::class);
 
         $this->mockAnnotationBldr = m::mock(AnnotationBuilder::class);
@@ -65,9 +59,9 @@ final class OrganisationTest extends MockeryTestCase
         $this->mocNavMenu = m::mock(AbstractContainer::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')
+        $mockSl->shouldReceive('get')->times(5)
             ->andReturnUsing(
-                function ($class) {
+                function (string $class) {
                     $map = [
                         'TransferAnnotationBuilder' => $this->mockAnnotationBldr,
                         'QueryService' => $this->mockQuerySrv,
@@ -94,8 +88,9 @@ final class OrganisationTest extends MockeryTestCase
             ->shouldReceive('getResult')->with()->once()->andReturn($orgData);
 
         $this->mockMarkerSrv
-            ->shouldReceive('addData')
-            ->with('organisation', $orgData);
+            ->expects('addData')
+            ->with('organisation', $orgData)
+            ->andReturnNull();
     }
 
     public function testAttach(): void
@@ -105,12 +100,13 @@ final class OrganisationTest extends MockeryTestCase
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'organisation',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onOrganisation';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -120,7 +116,7 @@ final class OrganisationTest extends MockeryTestCase
         $id = 1;
 
         $this->mockResponse
-            ->shouldReceive('isOk')
+            ->expects('isOk')->withNoArgs()
             ->andReturn(false);
 
         //  expect
@@ -149,17 +145,17 @@ final class OrganisationTest extends MockeryTestCase
 
         $mockMenuItem = m::mock()
             ->shouldReceive('setVisible')
-            ->with(false)
+            ->with(false)->times(6)->andReturnNull()
             ->getMock();
 
         $this->mocNavMenu
-            ->shouldReceive('findById')
+            ->shouldAllowMockingMethod('findById')->shouldReceive('findById')
             ->with(m::pattern('/^operator_/'))
             ->times(5)
             ->andReturn($mockMenuItem);
 
         $this->mockSideBar
-            ->shouldReceive('findById')
+            ->shouldAllowMockingMethod('findById')->shouldReceive('findById')
             ->with('operator-decisions-disqualify')
             ->once()
             ->andReturn($mockMenuItem);
@@ -186,21 +182,21 @@ final class OrganisationTest extends MockeryTestCase
 
         $mockMenuItem = m::mock()
             ->shouldReceive('setVisible')
-            ->with(false)
+            ->with(false)->times(5)->andReturnNull()
             ->getMock();
 
         $this->mocNavMenu
-            ->shouldReceive('findById')
+            ->shouldAllowMockingMethod('findById')->shouldReceive('findById')
             ->times(3)
             ->with(m::pattern('/^unlicensed_operator_/'))
             ->andReturn($mockMenuItem)
             //
-            ->shouldReceive('findById')
+            ->getMock()->shouldAllowMockingMethod('findById')->shouldReceive('findById')
             ->times(2)
             ->with(m::pattern('/^operator_/'))
             ->andReturn($mockMenuItem);
 
-        $this->mockSideBar->shouldReceive('findById')->never();
+        $this->mockSideBar->shouldAllowMockingMethod('findById')->shouldReceive('findById')->never();
 
         //  call
         $routeParam = new RouteParam();

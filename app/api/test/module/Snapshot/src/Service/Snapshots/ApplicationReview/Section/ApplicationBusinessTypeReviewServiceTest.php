@@ -23,7 +23,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class ApplicationBusinessTypeReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private ApplicationBusinessTypeReviewService $sut;
 
     #[\Override]
     public function setUp(): void
@@ -31,7 +31,7 @@ final class ApplicationBusinessTypeReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -61,6 +61,6 @@ final class ApplicationBusinessTypeReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 }

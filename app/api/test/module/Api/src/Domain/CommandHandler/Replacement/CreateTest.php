@@ -42,8 +42,8 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->andReturnUsing(
                 function (ReplacementEntity $replacement) use ($command) {
                     $replacement->setId(1);
-                    $this->assertEquals($command->getPlaceholder(), $replacement->getPlaceholder());
-                    $this->assertEquals($command->getReplacementText(), $replacement->getReplacementText());
+                    $this->assertSame($command->getPlaceholder(), $replacement->getPlaceholder());
+                    $this->assertSame($command->getReplacementText(), $replacement->getReplacementText());
                 }
             );
 
@@ -59,6 +59,6 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

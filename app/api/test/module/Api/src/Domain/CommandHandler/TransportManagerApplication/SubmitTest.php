@@ -22,6 +22,7 @@ use Dvsa\Olcs\Transfer\Command\TransportManagerApplication\Submit as Command;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use Dvsa\Olcs\Email\Service\TemplateRenderer;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * SubmitTest
@@ -30,7 +31,7 @@ use Dvsa\Olcs\Email\Service\TemplateRenderer;
  */
 final class SubmitTest extends AbstractCommandHandlerTestCase
 {
-    protected $applicationId = 234;
+    private int $applicationId = 234;
 
     public function setUp(): void
     {
@@ -74,13 +75,16 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $tma->setIsOwner('N');
 
         $application = m::mock(Application::class);
-        $application->shouldReceive('getLicence->getId')->andReturn(111);
-        $application->shouldReceive('getId')->andReturn(234);
-        $application->shouldReceive('getLicence->getOrganisation')->with()->once()
+        $licence = m::mock(Licence::class);
+        $application->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(111);
+        $application->expects('getId')->withNoArgs()->andReturn(234);
+        $licence->shouldReceive('getOrganisation')->with()->once()
             ->andReturn($organisation);
-        $application->shouldReceive('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
+        $application->expects('getStatus')
+            ->withNoArgs()->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
 
-        $tma->shouldReceive('getApplication')->times(3)
+        $tma->shouldReceive('getApplication')->withNoArgs()->times(3)
             ->andReturn($application);
 
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchUsingId')->once()
@@ -109,11 +113,13 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $tma->setIsOwner('N');
         $tma->setId(863);
 
-        $tma->shouldReceive('getTransportManager->getTmType')
+        $transportManager = m::mock(TransportManager::class);
+        $tma->shouldReceive('getTransportManager')->withNoArgs()->twice()->andReturn($transportManager);
+        $transportManager->shouldReceive('getTmType')
             ->with()
             ->once()
             ->andReturn($this->refData[TransportManagerApplication::TYPE_EXTERNAL]);
-        $tma->shouldReceive('getTransportManager->getId')
+        $transportManager->shouldReceive('getId')
             ->with()
             ->once()
             ->andReturn(111);
@@ -137,13 +143,16 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
             );
 
         $application = m::mock(Application::class);
-        $application->shouldReceive('getLicence->getId')->andReturn(111);
-        $application->shouldReceive('getId')->andReturn(234);
-        $application->shouldReceive('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
+        $licence = m::mock(Licence::class);
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(111);
+        $application->expects('getId')->withNoArgs()->andReturn(234);
+        $application->expects('getStatus')
+            ->withNoArgs()->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
 
         $this->mockTask();
 
-        $tma->shouldReceive('getApplication')->twice()
+        $tma->shouldReceive('getApplication')->withNoArgs()->twice()
             ->andReturn($application);
 
         $this->expectedSideEffect(
@@ -164,7 +173,8 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $tma->setId(1);
         $tma->setTmType(TransportManagerApplication::TYPE_EXTERNAL);
         $tma->setTransportManager(
-            m::mock(TransportManager::class)->makePartial()->shouldReceive('getId')->once()->andReturn(1)->getMock()
+            m::mock(TransportManager::class)->makePartial()->shouldReceive('getId')
+                ->withNoArgs()->once()->andReturn(1)->getMock()
         );
 
         $data = [
@@ -176,13 +186,16 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $this->expectedSideEffect(Snapshot::class, $data, $result);
 
         $application = m::mock(Application::class);
-        $application->shouldReceive('getLicence->getId')->andReturn(111);
-        $application->shouldReceive('getId')->andReturn(234);
-        $application->shouldReceive('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
+        $licence = m::mock(Licence::class);
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(111);
+        $application->expects('getId')->withNoArgs()->andReturn(234);
+        $application->expects('getStatus')
+            ->withNoArgs()->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
 
         $this->mockTask();
 
-        $tma->shouldReceive('getApplication')->twice()
+        $tma->shouldReceive('getApplication')->withNoArgs()->twice()
             ->andReturn($application);
 
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchUsingId')->once()
@@ -220,13 +233,17 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $creator = m::mock(User::class)->makePartial();
         $creator->setId(1);
         $creator->setTranslateToWelsh('N');
-        $creator->shouldReceive('getContactDetails->getEmailAddress')->with()->once()
+        $contactDetails = m::mock(ContactDetails::class);
+        $creator->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails);
+        $contactDetails->shouldReceive('getEmailAddress')->with()->once()
             ->andReturn('email1');
 
         $user = m::mock(User::class)->makePartial();
         $user->setId(2);
         $user->setTranslateToWelsh('Y');
-        $user->shouldReceive('getContactDetails->getEmailAddress')->with()->once()
+        $contactDetailsMock = m::mock(ContactDetails::class);
+        $user->expects('getContactDetails')->withNoArgs()->andReturn($contactDetailsMock);
+        $contactDetailsMock->shouldReceive('getEmailAddress')->with()->once()
             ->andReturn('foo@bar.com');
 
         $orgUser = new OrganisationUser();
@@ -243,31 +260,40 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $tma = m::mock(TransportManagerApplication::class)->makePartial();
         $tma->setId(12);
-        $tma->shouldReceive('getCreatedBy')->with()->andReturn($creator);
+        $tma->shouldReceive('getCreatedBy')->with()->times(3)->andReturn($creator);
 
-        $tma->shouldReceive('getTransportManager->getHomeCd->getPerson->getFullName')->with()->once()
+        $transportManager = m::mock(TransportManager::class);
+        $tma->expects('getTransportManager')->withNoArgs()->andReturn($transportManager);
+        $homeCd = m::mock();
+        $transportManager->expects('getHomeCd')->withNoArgs()->andReturn($homeCd);
+        $person = m::mock();
+        $homeCd->expects('getPerson')->withNoArgs()->andReturn($person);
+        $person->shouldReceive('getFullName')->with()->once()
             ->andReturn('Bob Smith');
 
         $this->applicationId = 76;
         $application = m::mock(Application::class);
-        $application->shouldReceive('getLicence->getLicNo')->andReturn('LIC01');
-        $application->shouldReceive('getId')->andReturn(76);
-        $application->shouldReceive('getLicence->getId')->andReturn(111);
+        $licence = m::mock(Licence::class);
+        $application->shouldReceive('getLicence')->withNoArgs()->times(3)->andReturn($licence);
+        $licence->expects('getLicNo')->withNoArgs()->andReturn('LIC01');
+        $application->shouldReceive('getId')->withNoArgs()->times(3)->andReturn(76);
+        $licence->expects('getId')->withNoArgs()->andReturn(111);
         $application->shouldReceive('getIsVariation')->with()->once()->andReturn($isVariation);
-        $application->shouldReceive('getLicence->getOrganisation')->with()->once()
+        $licence->shouldReceive('getOrganisation')->with()->once()
         ->andReturn($organisation);
-        $application->shouldReceive('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
+        $application->expects('getStatus')
+            ->withNoArgs()->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
         $this->mockTask();
 
-        $tma->shouldReceive('getApplication')->times(7)
+        $tma->shouldReceive('getApplication')->withNoArgs()->times(7)
             ->andReturn($application);
 
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchUsingId')->once()
             ->with($command)->andReturn($tma);
-        $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once();
+        $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once()->andReturnNull();
 
         $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->times(2)->andReturnUsing(
-            function (\Dvsa\Olcs\Email\Data\Message $message, $template, $vars, $layout) use ($uriSegment) {
+            function (\Dvsa\Olcs\Email\Data\Message $message, string $template, array $vars, string $layout) use ($uriSegment) {
 
                 $this->assertSame('email.transport-manager-submitted-form.subject', $message->getSubject());
                 $this->assertSame('foo@bar.com', $message->getTo());
@@ -284,7 +310,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
                 );
                 $this->assertSame('default', $layout);
             },
-            function (\Dvsa\Olcs\Email\Data\Message $message, $template, $vars, $layout) use ($uriSegment) {
+            function (\Dvsa\Olcs\Email\Data\Message $message, string $template, array $vars, string $layout) use ($uriSegment) {
 
                 $this->assertSame('email.transport-manager-submitted-form.subject', $message->getSubject());
                 $this->assertSame('email1', $message->getTo());
@@ -330,13 +356,17 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $creator = m::mock(User::class)->makePartial();
         $creator->setId(1);
         $creator->setTranslateToWelsh('N');
-        $creator->shouldReceive('getContactDetails->getEmailAddress')->with()->once()
+        $contactDetails = m::mock(ContactDetails::class);
+        $creator->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails);
+        $contactDetails->shouldReceive('getEmailAddress')->with()->once()
             ->andReturn('email1');
 
         $user = m::mock(User::class)->makePartial();
         $user->setId(2);
         $user->setTranslateToWelsh('Y');
-        $user->shouldReceive('getContactDetails->getEmailAddress')->with()->once()
+        $contactDetailsMock = m::mock(ContactDetails::class);
+        $user->expects('getContactDetails')->withNoArgs()->andReturn($contactDetailsMock);
+        $contactDetailsMock->shouldReceive('getEmailAddress')->with()->once()
             ->andReturn('foo@bar.com');
 
         $orgUser = new OrganisationUser();
@@ -348,31 +378,40 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $tma = m::mock(TransportManagerApplication::class)->makePartial();
         $tma->setId(12);
-        $tma->shouldReceive('getCreatedBy')->with()->andReturn($creator);
+        $tma->shouldReceive('getCreatedBy')->with()->times(3)->andReturn($creator);
 
         $this->applicationId = 76;
         $application = m::mock(Application::class);
-        $application->shouldReceive('getLicence->getLicNo')->andReturn('LIC01');
-        $application->shouldReceive('getId')->andReturn(76);
-        $application->shouldReceive('getLicence->getId')->andReturn(111);
+        $licence = m::mock(Licence::class);
+        $application->shouldReceive('getLicence')->withNoArgs()->times(3)->andReturn($licence);
+        $licence->expects('getLicNo')->withNoArgs()->andReturn('LIC01');
+        $application->shouldReceive('getId')->withNoArgs()->times(3)->andReturn(76);
+        $licence->expects('getId')->withNoArgs()->andReturn(111);
         $application->shouldReceive('getIsVariation')->with()->once()->andReturn($isVariation);
-        $application->shouldReceive('getLicence->getOrganisation')->with()->once()
+        $licence->shouldReceive('getOrganisation')->with()->once()
             ->andReturn($organisation);
-        $application->shouldReceive('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
+        $application->expects('getStatus')
+            ->withNoArgs()->andReturn(new RefData(Application::APPLICATION_STATUS_UNDER_CONSIDERATION));
         $this->mockTask();
 
-        $tma->shouldReceive('getApplication')->times(7)
+        $tma->shouldReceive('getApplication')->withNoArgs()->times(7)
             ->andReturn($application);
 
-        $tma->shouldReceive('getTransportManager->getHomeCd->getPerson->getFullName')->with()->once()
+        $transportManager = m::mock(TransportManager::class);
+        $tma->expects('getTransportManager')->withNoArgs()->andReturn($transportManager);
+        $homeCd = m::mock();
+        $transportManager->expects('getHomeCd')->withNoArgs()->andReturn($homeCd);
+        $person = m::mock();
+        $homeCd->expects('getPerson')->withNoArgs()->andReturn($person);
+        $person->shouldReceive('getFullName')->with()->once()
             ->andReturn('Bob Smith');
 
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchUsingId')->once()
             ->with($command)->andReturn($tma);
-        $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once();
+        $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once()->andReturnNull();
 
         $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->times(2)->andReturnUsing(
-            function (\Dvsa\Olcs\Email\Data\Message $message, $template, $vars, $layout) use ($uriSegment) {
+            function (\Dvsa\Olcs\Email\Data\Message $message, string $template, array $vars, string $layout) use ($uriSegment) {
 
                 $this->assertSame('email.transport-manager-submitted-form.subject', $message->getSubject());
                 $this->assertSame('foo@bar.com', $message->getTo());
@@ -389,7 +428,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
                 );
                 $this->assertSame('default', $layout);
             },
-            function (\Dvsa\Olcs\Email\Data\Message $message, $template, $vars, $layout) use ($uriSegment) {
+            function (\Dvsa\Olcs\Email\Data\Message $message, string $template, array $vars, string $layout) use ($uriSegment) {
 
                 $this->assertSame('email.transport-manager-submitted-form.subject', $message->getSubject());
                 $this->assertSame('email1', $message->getTo());
@@ -437,13 +476,14 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $tma->setIsOwner('N');
 
         $application = m::mock(Application::class);
-        $application->shouldReceive('getLicence->getId')->andReturn(111);
-        $application->shouldReceive('getId')->andReturn(234);
-        $application->shouldReceive('getLicence->getOrganisation')->with()->once()
+        $licence = m::mock(Licence::class);
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getOrganisation')->with()->once()
             ->andReturn($organisation);
-        $application->shouldReceive('getStatus')->andReturn(new RefData(Application::APPLICATION_STATUS_NOT_SUBMITTED));
+        $application->expects('getStatus')
+            ->withNoArgs()->andReturn(new RefData(Application::APPLICATION_STATUS_NOT_SUBMITTED));
 
-        $tma->shouldReceive('getApplication')->twice()
+        $tma->shouldReceive('getApplication')->withNoArgs()->twice()
             ->andReturn($application);
 
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchUsingId')->once()

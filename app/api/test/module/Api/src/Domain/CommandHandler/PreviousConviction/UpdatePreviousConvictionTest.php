@@ -64,39 +64,40 @@ final class UpdatePreviousConvictionTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $this->repoMap['PreviousConviction']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(123, \Doctrine\Orm\Query::HYDRATE_OBJECT, 2)
             ->andReturn(
                 m::mock(PrevConvictionEntity::class)
-                ->shouldReceive('setTitle')
+                ->expects('setTitle')->andReturnNull()
                 //->with('title_mr')
                 ->shouldReceive('setForename')
-                ->with('Test')
+                ->with('Test')->once()->andReturnNull()
                 ->shouldReceive('setFamilyName')
-                ->with('Person')
+                ->with('Person')->once()->andReturnNull()
                 ->shouldReceive('setConvictionDate')
-                ->with(m::type('DateTime'))
+                ->with(m::type('DateTime'))->once()->andReturnNull()
                 ->shouldReceive('setCategoryText')
-                ->with('text')
+                ->with('text')->once()->andReturnNull()
                 ->shouldReceive('setNotes')
-                ->with('notes')
+                ->with('notes')->once()->andReturnNull()
                 ->shouldReceive('setCourtFpn')
-                ->with('court')
+                ->with('court')->once()->andReturnNull()
                 ->shouldReceive('setPenalty')
-                ->with('penalty')
-                ->shouldReceive('getApplication')
+                ->with('penalty')->once()->andReturnNull()
+                ->shouldReceive('getApplication')->withNoArgs()->once()
                 ->andReturn(
                     m::mock(Application::class)
-                    ->shouldReceive('getId')
+                    ->expects('getId')->withNoArgs()
                     ->andReturn(50)
                     ->getMock()
                 )
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()->once()
                 ->andReturn(123)
                 ->getMock()
             )
             ->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             UpdateApplicationCompletionCommand::class,
@@ -115,6 +116,6 @@ final class UpdatePreviousConvictionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

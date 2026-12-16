@@ -47,19 +47,21 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = UpdateCommand::create($data);
 
         $this->repoMap['Note']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($id, \Doctrine\Orm\Query::HYDRATE_OBJECT, $version)
             ->andReturn(
                 m::mock(NoteEntity::class)
                     ->shouldReceive('setPriority')
                     ->once()
                     ->with('Y')
-                    ->shouldReceive('getId')
+                    ->andReturnNull()
+                    ->shouldReceive('getId')->withNoArgs()->once()
                     ->andReturn($id)
                     ->getMock()
             )
             ->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -72,6 +74,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expectedResult, $result->toArray());
+        $this->assertSame($expectedResult, $result->toArray());
     }
 }

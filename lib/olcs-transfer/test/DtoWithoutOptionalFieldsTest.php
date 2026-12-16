@@ -10,7 +10,7 @@ use PHPUnit\Framework\Assert as Assert;
 trait DtoWithoutOptionalFieldsTest
 {
     #[\PHPUnit\Framework\Attributes\DoesNotPerformAssertions]
-    public function testDefaultValues()
+    public function testDefaultValues(): void
     {
         // the test as defined by DtoTest is only relevant to Dto with optional fields
     }

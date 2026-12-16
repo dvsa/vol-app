@@ -28,6 +28,6 @@ final class PreviousLicenceStatusTest extends QueryHandlerTestCase
             ->once()->with(1)->andReturn(['status' => static::LICENCE_STATUS]);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(['status' => static::LICENCE_STATUS], $result);
+        $this->assertSame(['status' => static::LICENCE_STATUS], $result);
     }
 }

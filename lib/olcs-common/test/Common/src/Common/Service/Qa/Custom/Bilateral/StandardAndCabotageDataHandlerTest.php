@@ -53,9 +53,7 @@ final class StandardAndCabotageDataHandlerTest extends MockeryTestCase
 
     public function testSetDataIsValidDoNothing(): void
     {
-        self::expectNotToPerformAssertions();
-
-        $this->standardAndCabotageIsValidHandler->shouldReceive('isValid')
+        $this->standardAndCabotageIsValidHandler->expects('isValid')
             ->with($this->qaForm)
             ->andReturnTrue();
 
@@ -64,33 +62,35 @@ final class StandardAndCabotageDataHandlerTest extends MockeryTestCase
 
     public function testSetDataIsNotValidAddWarning(): void
     {
-        $this->standardAndCabotageIsValidHandler->shouldReceive('isValid')
+        $this->standardAndCabotageIsValidHandler->expects('isValid')
             ->with($this->qaForm)
             ->andReturnFalse();
 
         $submittedAnswer = 'submitted_answer';
 
-        $this->standardAndCabotageSubmittedAnswerGenerator->shouldReceive('generate')
+        $this->standardAndCabotageSubmittedAnswerGenerator->expects('generate')
             ->with($this->qaForm)
             ->andReturn($submittedAnswer);
 
         $warningVisibleElement = m::mock(Hidden::class);
         $warningVisibleElement->shouldReceive('setValue')
             ->with($submittedAnswer)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $questionFieldset = m::mock(Fieldset::class);
-        $questionFieldset->shouldReceive('get')
+        $questionFieldset->expects('get')
             ->with('warningVisible')
             ->andReturn($warningVisibleElement);
 
-        $this->qaForm->shouldReceive('getQuestionFieldset')
+        $this->qaForm->expects('getQuestionFieldset')
             ->withNoArgs()
             ->andReturn($questionFieldset);
 
         $this->warningAdder->shouldReceive('add')
             ->with($questionFieldset, 'qanda.bilaterals.standard-and-cabotage.warning')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->standardAndCabotageDataHandler->setData($this->qaForm);
     }

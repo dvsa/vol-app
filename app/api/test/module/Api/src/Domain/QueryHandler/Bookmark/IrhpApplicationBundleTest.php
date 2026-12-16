@@ -33,15 +33,15 @@ final class IrhpApplicationBundleTest extends QueryHandlerTestCase
 
         /** @var Entity $entity */
         $entity = m::mock(Entity::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn(['foo' => 'bar'])
             ->getMock();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrhpApplication']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($entity);
 
-        $this->assertEquals(['foo' => 'bar'], $this->sut->handleQuery($query));
+        $this->assertSame(['foo' => 'bar'], $this->sut->handleQuery($query));
     }
 }

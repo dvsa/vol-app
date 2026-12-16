@@ -18,7 +18,7 @@ use Mockery as m;
 
 final class CompanyProfileTest extends AbstractCompaniesHouseConsumerTestCase
 {
-    protected $config = [
+    private array $config = [
         'message_queue' => [
             'CompanyProfile_URL' => 'company_profile_queue_url',
             'ProcessInsolvency_URL' => 'process_insolvency_queue_url'
@@ -41,17 +41,18 @@ final class CompanyProfileTest extends AbstractCompaniesHouseConsumerTestCase
         $this->expectedSideEffect(Compare::class, ['companyNumber' => 1234], $compareResult);
 
         $mockCompany = m::mock(CHCompanyEntity::class);
-        $mockCompany->shouldReceive('getInsolvencyProcessed')
+        $mockCompany->expects('getInsolvencyProcessed')->withNoArgs()
             ->andReturn(0);
 
         $this->repoMap['CompaniesHouseCompany']
-            ->shouldReceive('getLatestByCompanyNumber')
+            ->shouldReceive('getLatestByCompanyNumber')->with('1234')
             ->once()
             ->andReturn($mockCompany);
 
         $this->mockedSmServices[Queue::class]
-            ->shouldReceive('deleteMessage')
-            ->with('company_profile_queue_url', 'ab123');
+            ->expects('deleteMessage')
+            ->with('company_profile_queue_url', 'ab123')
+            ->andReturn([]);
 
         $cmd = CompanyProfileCmd::create([]);
         $this->sut->handleCommand($cmd);
@@ -66,17 +67,18 @@ final class CompanyProfileTest extends AbstractCompaniesHouseConsumerTestCase
         $this->expectedSideEffect(Compare::class, ['companyNumber' => 1234], $compareResult);
 
         $mockCompany = m::mock(CHCompanyEntity::class);
-        $mockCompany->shouldReceive('getInsolvencyProcessed')
+        $mockCompany->expects('getInsolvencyProcessed')->withNoArgs()
             ->andReturn(1);
 
         $this->repoMap['CompaniesHouseCompany']
-            ->shouldReceive('getLatestByCompanyNumber')
+            ->shouldReceive('getLatestByCompanyNumber')->with('1234')
             ->once()
             ->andReturn($mockCompany);
 
         $this->mockedSmServices[Queue::class]
-            ->shouldReceive('deleteMessage')
-            ->with('company_profile_queue_url', 'ab123');
+            ->expects('deleteMessage')
+            ->with('company_profile_queue_url', 'ab123')
+            ->andReturn([]);
 
         $cmd = CompanyProfileCmd::create([]);
         $this->sut->handleCommand($cmd);
@@ -91,11 +93,11 @@ final class CompanyProfileTest extends AbstractCompaniesHouseConsumerTestCase
         $this->expectedSideEffect(Compare::class, ['companyNumber' => 1234], $compareResult);
 
         $mockCompany = m::mock(CHCompanyEntity::class);
-        $mockCompany->shouldReceive('getInsolvencyProcessed')
+        $mockCompany->expects('getInsolvencyProcessed')->withNoArgs()
             ->andReturn(0);
 
         $this->repoMap['CompaniesHouseCompany']
-            ->shouldReceive('getLatestByCompanyNumber')
+            ->shouldReceive('getLatestByCompanyNumber')->with('1234')
             ->once()
             ->andReturn($mockCompany);
 
@@ -105,7 +107,7 @@ final class CompanyProfileTest extends AbstractCompaniesHouseConsumerTestCase
         );
 
         $this->mockedSmServices[MessageBuilder::class]
-            ->shouldReceive('buildMessage')
+            ->expects('buildMessage')
             ->with(
                 ['companyOrLlpNo' => 1234],
                 ProcessInsolvency::class,
@@ -114,12 +116,14 @@ final class CompanyProfileTest extends AbstractCompaniesHouseConsumerTestCase
             ->andReturn($message);
 
         $this->mockedSmServices[Queue::class]
-            ->shouldReceive('sendMessage')
-            ->with($message->toArray());
+            ->expects('sendMessage')
+            ->with($message->toArray())
+            ->andReturnNull();
 
         $this->mockedSmServices[Queue::class]
-            ->shouldReceive('deleteMessage')
-            ->with('company_profile_queue_url', 'ab123');
+            ->expects('deleteMessage')
+            ->with('company_profile_queue_url', 'ab123')
+            ->andReturn([]);
 
         $cmd = CompanyProfileCmd::create([]);
         $this->sut->handleCommand($cmd);
@@ -129,7 +133,7 @@ final class CompanyProfileTest extends AbstractCompaniesHouseConsumerTestCase
     {
         $queueService = m::mock(Queue::class);
 
-        $queueService->shouldReceive('fetchMessages')
+        $queueService->expects('fetchMessages')
             ->with('company_profile_queue_url', 1, 1)
             ->andReturnNull();
 
@@ -147,10 +151,10 @@ final class CompanyProfileTest extends AbstractCompaniesHouseConsumerTestCase
             AbstractConsumer::NOTHING_TO_PROCESS_MESSAGE
         ];
 
-        $this->assertEquals($messages, $response->getMessages());
+        $this->assertSame($messages, $response->getMessages());
     }
 
-    protected function getMockQueueService(): mixed
+    private function getMockQueueService(): mixed
     {
         $queueService = m::mock(Queue::class);
 
@@ -167,7 +171,7 @@ final class CompanyProfileTest extends AbstractCompaniesHouseConsumerTestCase
         return $queueService;
     }
 
-    protected function setupStandardService(): void
+    private function setupStandardService(): void
     {
         $this->mockedSmServices = [
             Queue::class => $this->getMockQueueService(),

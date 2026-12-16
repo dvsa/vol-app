@@ -29,6 +29,8 @@ use Dvsa\Olcs\Api\Entity\User\Team;
 use Dvsa\Olcs\Api\Entity\User\User;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\CommandHandler\Task\CreateTask::class)]
 final class CreateTaskTest extends AbstractCommandHandlerTestCase
@@ -36,15 +38,13 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
     /** @var  CreateTask */
     protected $sut;
 
-    protected $mockLicence;
+    private Licence&m\MockInterface $mockLicence;
 
-    protected $mockApplication;
+    private Application&m\MockInterface $mockApplication;
 
-    protected $rules;
-    /** @var  array */
-    protected $rulesForAlphaSplit;
-    /** @var  m\MockInterface | TaskAllocationRuleEntity */
-    protected $ruleForAlphaSplit;
+    private array $rules;
+    private array $rulesForAlphaSplit;
+    private TaskAllocationRuleEntity&m\MockInterface $ruleForAlphaSplit;
 
     /**
      * Set up
@@ -187,12 +187,12 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
                     $this->assertSame($this->references[Surrender::class][765], $task->getSurrender());
 
                     $this->assertSame('2015-01-01', $task->getActionDate()->format('Y-m-d'));
-                    $this->assertEquals('Some task', $task->getDescription());
-                    $this->assertEquals(false, $task->getIsClosed());
-                    $this->assertEquals(false, $task->getUrgent());
+                    $this->assertSame('Some task', $task->getDescription());
+                    $this->assertSame(false, $task->getIsClosed());
+                    $this->assertSame(false, $task->getUrgent());
 
-                    $this->assertEquals(null, $task->getCreatedBy());
-                    $this->assertEquals(null, $task->getLastModifiedBy());
+                    $this->assertSame(null, $task->getCreatedBy());
+                    $this->assertSame(null, $task->getLastModifiedBy());
                     $this->assertEquals(new DateTime('now'), $task->getLastModifiedOn());
 
                     $this->assertSame($this->references[User::class][999], $task->getAssignedByUser());
@@ -204,7 +204,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 11],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -235,7 +235,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -276,7 +276,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -304,7 +304,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -327,7 +327,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -354,7 +354,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -385,7 +385,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -420,7 +420,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -440,7 +440,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $this->mockSaveTask();
         $result = $this->sut->handleCommand($command);
         $expected = ['id' => ['task' => 123], 'messages' => ['Task created successfully']];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -460,13 +460,13 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $taskAlphaSplits->add($mockTaskAlphaSplit);
 
         $this->mockLicence
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getType')
+                m::mock(Organisation::class)
+                ->shouldReceive('getType')->withNoArgs()
                 ->andReturn(Organisation::ORG_TYPE_REGISTERED_COMPANY)
                 ->once()
-                ->shouldReceive('getName')
+                ->shouldReceive('getName')->withNoArgs()
                 ->andReturn('the 1company')
                 ->once()
                 ->getMock()
@@ -475,7 +475,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $this->ruleForAlphaSplit
-            ->shouldReceive('getTaskAlphaSplits')
+            ->shouldReceive('getTaskAlphaSplits')->withNoArgs()
             ->andReturn($taskAlphaSplits)
             ->once()
             ->getMock();
@@ -491,7 +491,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -505,13 +505,13 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $taskAlphaSplits = new ArrayCollection();
 
         $this->mockLicence
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getType')
+                m::mock(Organisation::class)
+                    ->shouldReceive('getType')->withNoArgs()
                     ->andReturn(Organisation::ORG_TYPE_REGISTERED_COMPANY)
                     ->once()
-                    ->shouldReceive('getName')
+                    ->shouldReceive('getName')->withNoArgs()
                     ->andReturn('company')
                     ->once()
                     ->getMock()
@@ -520,7 +520,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $this->ruleForAlphaSplit
-            ->shouldReceive('getTaskAlphaSplits')
+            ->shouldReceive('getTaskAlphaSplits')->withNoArgs()
             ->andReturn($taskAlphaSplits)
             ->once()
             ->getMock();
@@ -533,7 +533,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $this->mockSaveTask();
         $result = $this->sut->handleCommand($command);
         $expected = ['id' => ['task' => 123], 'messages' => ['Task created successfully']];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -547,10 +547,10 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $taskAlphaSplits = new ArrayCollection();
 
         $this->mockLicence
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getType')
+                m::mock(Organisation::class)
+                    ->shouldReceive('getType')->withNoArgs()
                     ->andReturn('foo')
                     ->once()
                     ->getMock()
@@ -559,7 +559,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $this->ruleForAlphaSplit
-            ->shouldReceive('getTaskAlphaSplits')
+            ->shouldReceive('getTaskAlphaSplits')->withNoArgs()
             ->andReturn($taskAlphaSplits)
             ->once()
             ->getMock();
@@ -572,7 +572,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $this->mockSaveTask();
         $result = $this->sut->handleCommand($command);
         $expected = ['id' => ['task' => 123], 'messages' => ['Task created successfully']];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -597,10 +597,10 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $organisationPersons = new ArrayCollection();
         $organisationPersons->add(
             m::mock(Person::class)
-            ->shouldReceive('getPerson')
+            ->shouldAllowMockingMethod('getPerson')->shouldReceive('getPerson')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getFamilyName')
+                ->shouldReceive('getFamilyName')->withNoArgs()
                 ->andReturn('bar')
                 ->once()
                 ->getMock()
@@ -610,14 +610,14 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         );
 
         $this->mockLicence
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getType')
+                m::mock(Organisation::class)
+                ->shouldReceive('getType')->withNoArgs()
                 ->andReturn($orgType)
                 ->once()
                 ->getMock()
-                ->shouldReceive('getOrganisationPersons')
+                ->shouldReceive('getOrganisationPersons')->withNoArgs()
                 ->andReturn($organisationPersons)
                 ->once()
                 ->getMock()
@@ -626,7 +626,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $this->ruleForAlphaSplit
-            ->shouldReceive('getTaskAlphaSplits')
+            ->shouldReceive('getTaskAlphaSplits')->withNoArgs()
             ->andReturn($taskAlphaSplits)
             ->once()
             ->getMock();
@@ -642,7 +642,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithAutoAssignmentGoodsLicenceAlphaSplitIgnoresSplitWithoutTheLetter(): void
@@ -662,13 +662,13 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $taskAlphaSplits = new ArrayCollection([$otherTaskAlphaSplit, $mockTaskAlphaSplit]);
 
         $this->mockLicence
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getType')
+                m::mock(Organisation::class)
+                ->shouldReceive('getType')->withNoArgs()
                 ->andReturn(Organisation::ORG_TYPE_REGISTERED_COMPANY)
                 ->once()
-                ->shouldReceive('getName')
+                ->shouldReceive('getName')->withNoArgs()
                 ->andReturn('bar company')
                 ->once()
                 ->getMock()
@@ -677,7 +677,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $this->ruleForAlphaSplit
-            ->shouldReceive('getTaskAlphaSplits')
+            ->shouldReceive('getTaskAlphaSplits')->withNoArgs()
             ->andReturn($taskAlphaSplits)
             ->once()
             ->getMock();
@@ -693,7 +693,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithAutoAssignmentGoodsLicenceAlphaSplitPartnershipUsesLowestIdPerson(): void
@@ -723,14 +723,14 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $organisationPersons = new ArrayCollection([$laterOrganisationPerson, $earlierOrganisationPerson]);
 
         $this->mockLicence
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getType')
+                m::mock(Organisation::class)
+                ->shouldReceive('getType')->withNoArgs()
                 ->andReturn(Organisation::ORG_TYPE_PARTNERSHIP)
                 ->once()
                 ->getMock()
-                ->shouldReceive('getOrganisationPersons')
+                ->shouldReceive('getOrganisationPersons')->withNoArgs()
                 ->andReturn($organisationPersons)
                 ->once()
                 ->getMock()
@@ -739,7 +739,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $this->ruleForAlphaSplit
-            ->shouldReceive('getTaskAlphaSplits')
+            ->shouldReceive('getTaskAlphaSplits')->withNoArgs()
             ->andReturn($taskAlphaSplits)
             ->once()
             ->getMock();
@@ -755,7 +755,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -775,7 +775,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
      * @param int $licenceId
      * @return array
      */
-    protected function getData(?int $licenceId = 222): array
+    private function getData(?int $licenceId = 222): array
     {
         return [
             'category' => 1,
@@ -796,7 +796,7 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
      *
      * @param Mock|null $user
      */
-    protected function mockSaveTask(mixed $user = null): void
+    private function mockSaveTask(mixed $user = null): void
     {
         $this->repoMap[Repository\Task::class]->shouldReceive('save')
             ->once()
@@ -816,22 +816,22 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
      * @param sting $operatorType
      * @param bool $mockOrganisation
      */
-    protected function mockLicence(mixed $operatorType = Licence::LICENCE_CATEGORY_PSV, bool $mockOrganisation = false): void
+    private function mockLicence(mixed $operatorType = Licence::LICENCE_CATEGORY_PSV, bool $mockOrganisation = false): void
     {
         $this->mockLicence
-            ->shouldReceive('getGoodsOrPsv')
+            ->shouldReceive('getGoodsOrPsv')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getId')
+                m::mock(RefData::class)
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($operatorType)
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getTrafficAreaForTaskAllocation')
+            ->shouldReceive('getTrafficAreaForTaskAllocation')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getId')
+                m::mock(TrafficArea::class)
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn('B')
                     ->once()
                     ->getMock()
@@ -841,10 +841,10 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
 
         if ($mockOrganisation) {
             $this->mockLicence
-                ->shouldReceive('getOrganisation')
+                ->shouldReceive('getOrganisation')->withNoArgs()
                 ->andReturn(
-                    m::mock()
-                        ->shouldReceive('isMlh')
+                    m::mock(Organisation::class)
+                        ->shouldReceive('isMlh')->withNoArgs()
                         ->andReturn(false)
                         ->once()
                         ->getMock()
@@ -862,10 +862,10 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($this->getData());
 
         $mockApp = m::mock()
-            ->shouldReceive('getGoodsOrPsv')
+            ->shouldReceive('getGoodsOrPsv')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(Licence::LICENCE_CATEGORY_GOODS_VEHICLE)
                 ->once()
                 ->getMock()
@@ -877,28 +877,28 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
         $apps->add($mockApp);
 
         $this->mockLicence
-            ->shouldReceive('getGoodsOrPsv')
+            ->shouldReceive('getGoodsOrPsv')->withNoArgs()
             ->andReturn(null)
             ->once()
-            ->shouldReceive('getTrafficAreaForTaskAllocation')
+            ->shouldReceive('getTrafficAreaForTaskAllocation')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getId')
+                m::mock(TrafficArea::class)
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn('B')
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('isMlh')
+                m::mock(Organisation::class)
+                    ->shouldReceive('isMlh')->withNoArgs()
                     ->andReturn(false)
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getNewApplications')
+            ->shouldReceive('getNewApplications')->withNoArgs()
             ->andReturn($apps)
             ->once()
             ->getMock();
@@ -914,6 +914,6 @@ final class CreateTaskTest extends AbstractCommandHandlerTestCase
             'id' => ['task' => 123, 'assignedToUser' => 888],
             'messages' => ['Task created successfully']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

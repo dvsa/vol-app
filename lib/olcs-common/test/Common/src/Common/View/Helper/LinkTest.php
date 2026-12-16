@@ -27,19 +27,19 @@ final class LinkTest extends MockeryTestCase
         $output = '<a href="' . $urlEscaped . '" class="' . $linkClassEscaped . '">' . $translatedLinkTextEscaped . '</a>';
 
         $view = m::mock(RendererInterface::class);
-        $view->expects('translate')
+        $view->shouldAllowMockingMethod('translate')->expects('translate')
             ->with($linkText)
             ->andReturn($translatedLinkText);
 
-        $view->expects('escapeHtml')
+        $view->shouldAllowMockingMethod('escapeHtml')->expects('escapeHtml')
             ->with($translatedLinkText)
             ->andReturn($translatedLinkTextEscaped);
 
-        $view->expects('escapeHtmlAttr')
+        $view->shouldAllowMockingMethod('escapeHtmlAttr')->expects('escapeHtmlAttr')
             ->with($url)
             ->andReturn($urlEscaped);
 
-        $view->expects('escapeHtmlAttr')
+        $view->shouldAllowMockingMethod('escapeHtmlAttr')->expects('escapeHtmlAttr')
             ->with($linkClass)
             ->andReturn($linkClassEscaped);
 

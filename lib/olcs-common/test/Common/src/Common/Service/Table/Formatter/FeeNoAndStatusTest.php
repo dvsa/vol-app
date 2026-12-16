@@ -30,7 +30,7 @@ final class FeeNoAndStatusTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testFormat($data, $expected): void
     {
-        $this->assertEquals($expected, new FeeNoAndStatus(new FeeStatus())->format($data));
+        $this->assertSame($expected, new FeeNoAndStatus(new FeeStatus())->format($data));
     }
 
     /**

@@ -8,6 +8,7 @@ use Dvsa\Olcs\Api\Entity\Publication\PublicationLink;
 use Dvsa\Olcs\Api\Entity\System\RefData;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Service\Publication\Context\Licence\LicenceNo;
 
 /**
  * Class LicenceNoTest
@@ -16,10 +17,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class LicenceNoTest extends MockeryTestCase
 {
-    /**
-     * @var \Dvsa\Olcs\Api\Service\Publication\Context\Licence\LicenceNo
-     */
-    private $sut;
+    private LicenceNo $sut;
 
     public function setUp(): void
     {

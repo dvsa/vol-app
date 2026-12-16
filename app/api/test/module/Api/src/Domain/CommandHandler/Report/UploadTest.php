@@ -88,11 +88,11 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ->andReturn(self::IDENTIFIER);
 
         $this->mockedSmServices['FileUploader']
-            ->shouldReceive('upload')
+            ->expects('upload')
             ->andReturnUsing(
-                function ($identifier, DsFile $file) {
+                function (string $identifier, DsFile $file) {
                     $this->assertSame(self::IDENTIFIER, $identifier);
-                    $this->assertEquals(self::BODY, $file->getContent());
+                    $this->assertSame(self::BODY, $file->getContent());
 
                     $file->setIdentifier(self::IDENTIFIER);
 
@@ -102,11 +102,15 @@ final class UploadTest extends AbstractCommandHandlerTestCase
 
         /** @var UserEntity $user */
         $user = m::mock(UserEntity::class)->makePartial();
-        $user->shouldReceive('getId')
+        $user->expects('getId')->withNoArgs()
             ->andReturn(self::USER_ID);
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         $this->expectedSideEffect(
@@ -137,7 +141,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandForBulkEmail(): void
@@ -163,11 +167,11 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ->andReturn(self::IDENTIFIER);
 
         $this->mockedSmServices['FileUploader']
-            ->shouldReceive('upload')
+            ->expects('upload')
             ->andReturnUsing(
-                function ($identifier, DsFile $file) {
+                function (string $identifier, DsFile $file) {
                     $this->assertSame(self::IDENTIFIER, $identifier);
-                    $this->assertEquals(self::BODY, $file->getContent());
+                    $this->assertSame(self::BODY, $file->getContent());
 
                     $file->setIdentifier(self::IDENTIFIER);
 
@@ -177,11 +181,15 @@ final class UploadTest extends AbstractCommandHandlerTestCase
 
         /** @var UserEntity $user */
         $user = m::mock(UserEntity::class)->makePartial();
-        $user->shouldReceive('getId')
+        $user->expects('getId')->withNoArgs()
             ->andReturn(self::USER_ID);
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         $this->expectedSideEffect(
@@ -213,7 +221,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandForBulkLetter(): void
@@ -239,11 +247,11 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ->andReturn(self::IDENTIFIER);
 
         $this->mockedSmServices['FileUploader']
-            ->shouldReceive('upload')
+            ->expects('upload')
             ->andReturnUsing(
-                function ($identifier, DsFile $file) {
+                function (string $identifier, DsFile $file) {
                     $this->assertSame(self::IDENTIFIER, $identifier);
-                    $this->assertEquals(self::BODY, $file->getContent());
+                    $this->assertSame(self::BODY, $file->getContent());
 
                     $file->setIdentifier(self::IDENTIFIER);
 
@@ -253,11 +261,15 @@ final class UploadTest extends AbstractCommandHandlerTestCase
 
         /** @var UserEntity $user */
         $user = m::mock(UserEntity::class)->makePartial();
-        $user->shouldReceive('getId')
+        $user->expects('getId')->withNoArgs()
             ->andReturn(self::USER_ID);
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         $this->expectedSideEffect(
@@ -289,7 +301,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandForPostScoringEmail(): void
@@ -314,11 +326,11 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ->andReturn(self::IDENTIFIER);
 
         $this->mockedSmServices['FileUploader']
-            ->shouldReceive('upload')
+            ->expects('upload')
             ->andReturnUsing(
-                function ($identifier, DsFile $file) {
+                function (string $identifier, DsFile $file) {
                     $this->assertSame(self::IDENTIFIER, $identifier);
-                    $this->assertEquals(self::BODY, $file->getContent());
+                    $this->assertSame(self::BODY, $file->getContent());
 
                     $file->setIdentifier(self::IDENTIFIER);
 
@@ -352,7 +364,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
 
@@ -378,11 +390,11 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ->andReturn(self::IDENTIFIER);
 
         $this->mockedSmServices['FileUploader']
-            ->shouldReceive('upload')
+            ->expects('upload')
             ->andReturnUsing(
-                function ($identifier, DsFile $file) {
+                function (string $identifier, DsFile $file) {
                     $this->assertSame(self::IDENTIFIER, $identifier);
-                    $this->assertEquals(self::BODY, $file->getContent());
+                    $this->assertSame(self::BODY, $file->getContent());
 
                     $file->setIdentifier(self::IDENTIFIER);
 
@@ -402,7 +414,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandForContentFromStream(): void
@@ -437,13 +449,13 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ->andReturn(self::IDENTIFIER);
 
         $this->mockedSmServices['FileUploader']
-            ->shouldReceive('upload')
+            ->expects('upload')
             ->andReturnUsing(
-                function ($fileName, DsFile $file) use ($expectMimeType) {
+                function (string $fileName, DsFile $file) use ($expectMimeType) {
                     $this->assertSame(self::IDENTIFIER, $fileName);
 
                     $this->assertSame(self::BODY, gzuncompress($file->getContent()));
-                    $this->assertEquals($expectMimeType, $file->getMimeType());
+                    $this->assertSame($expectMimeType, $file->getMimeType());
 
                     $file->setIdentifier(self::IDENTIFIER);
                     return $file;
@@ -462,7 +474,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandInvalidMime(): void
@@ -489,7 +501,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ->andReturn(self::IDENTIFIER);
 
         $this->mockedSmServices['FileUploader']
-            ->shouldReceive('upload')
+            ->expects('upload')
             ->andThrow(MimeNotAllowedException::class);
 
         $this->sut->handleCommand($command);
@@ -519,7 +531,7 @@ final class UploadTest extends AbstractCommandHandlerTestCase
             ->andReturn(self::IDENTIFIER);
 
         $this->mockedSmServices['FileUploader']
-            ->shouldReceive('upload')
+            ->expects('upload')
             ->andThrow(new \Exception('any error'));
 
         $this->sut->handleCommand($command);

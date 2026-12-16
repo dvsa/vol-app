@@ -11,6 +11,8 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use OlcsTest\Bootstrap;
 use Olcs\FormService\Form\Lva\ApplicationBusinessDetails;
 use OlcsTest\FormService\Form\Lva\Traits\ButtonsAlterations;
+use Common\FormService\FormServiceManager;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Application Business Details Form Test
@@ -21,11 +23,11 @@ final class ApplicationBusinessDetailsTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    protected $sut;
+    private ApplicationBusinessDetails $sut;
 
-    protected $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
-    protected $fh;
+    private FormHelperService&m\MockInterface $fh;
 
     #[\Override]
     public function setUp(): void
@@ -53,13 +55,15 @@ final class ApplicationBusinessDetailsTest extends MockeryTestCase
         $this->fsm->setService('lva-application', $mockApplicationFormService);
 
         // Expectations
-        $mockApplicationFormService->shouldReceive('alterForm')
+        $mockApplicationFormService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->with($form)
+            ->andReturnNull();
 
         $this->fh->shouldReceive('remove')
             ->with($form, 'allow-email')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->alterForm($form, $params);
     }
@@ -83,17 +87,20 @@ final class ApplicationBusinessDetailsTest extends MockeryTestCase
         $this->fsm->setService('lva-lock-business_details', $mockLockBusinessDetailsFormService);
 
         // Expectations
-        $mockApplicationFormService->shouldReceive('alterForm')
+        $mockApplicationFormService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->with($form)
+            ->andReturnNull();
 
         $this->fh->shouldReceive('remove')
             ->with($form, 'allow-email')
-            ->once();
-
-        $mockLockBusinessDetailsFormService->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->andReturnNull();
+
+        $mockLockBusinessDetailsFormService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
+            ->once()
+            ->with($form)
+            ->andReturnNull();
 
         $this->sut->alterForm($form, $params);
     }
@@ -118,15 +125,17 @@ final class ApplicationBusinessDetailsTest extends MockeryTestCase
         $this->fsm->setService('lva-lock-business_details', $mockLockBusinessDetailsFormService);
 
         // Expectations
-        $mockApplicationFormService->shouldReceive('alterForm')
+        $mockApplicationFormService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->with($form)
+            ->andReturnNull();
 
         $this->fh->shouldReceive('remove')
             ->with($form, 'allow-email')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $mockLockBusinessDetailsFormService->shouldReceive('alterForm')
+        $mockLockBusinessDetailsFormService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->never()
             ->with($form);
 
@@ -153,17 +162,20 @@ final class ApplicationBusinessDetailsTest extends MockeryTestCase
         $this->fsm->setService('lva-lock-business_details', $mockLockBusinessDetailsFormService);
 
         // Expectations
-        $mockApplicationFormService->shouldReceive('alterForm')
+        $mockApplicationFormService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->with($form)
+            ->andReturnNull();
 
         $this->fh->shouldReceive('remove')
             ->with($form, 'allow-email')
-            ->once();
-
-        $mockLockBusinessDetailsFormService->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->andReturnNull();
+
+        $mockLockBusinessDetailsFormService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
+            ->once()
+            ->with($form)
+            ->andReturnNull();
 
         $this->sut->alterForm($form, $params);
     }

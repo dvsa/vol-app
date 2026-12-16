@@ -160,7 +160,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['EventHistory']->shouldReceive('fetchByTransportManager')->with($mockDonorTm)->once()
             ->andReturn([]);
 
-        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm);
+        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -172,7 +172,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
         );
         $this->assertSame($mockRecipientTm, $mockDonorTm->getMergeToTransportManager());
         $this->assertEquals(new DateTime(), $mockDonorTm->getRemovedDate());
-        $this->assertEquals(
+        $this->assertSame(
             $this->refData[TransportManagerEntity::TRANSPORT_MANAGER_STATUS_REMOVED],
             $mockDonorTm->getTmStatus()
         );
@@ -182,7 +182,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
             'messages' => ['Merged Transport Manager id 3 into TransportManager id 9.']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandCases(): void
@@ -235,7 +235,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['EventHistory']->shouldReceive('fetchByTransportManager')->with($mockDonorTm)->once()
             ->andReturn([]);
 
-        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm);
+        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -251,7 +251,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
             'messages' => ['Merged Transport Manager id 3 into TransportManager id 9.']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandDocuments(): void
@@ -284,7 +284,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['EventHistory']->shouldReceive('fetchByTransportManager')->with($mockDonorTm)->once()
             ->andReturn([]);
 
-        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm);
+        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -300,7 +300,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
             'messages' => ['Merged Transport Manager id 3 into TransportManager id 9.']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandTasks(): void
@@ -338,7 +338,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['EventHistory']->shouldReceive('fetchByTransportManager')->with($mockDonorTm)->once()
             ->andReturn([]);
 
-        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm);
+        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -354,7 +354,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
             'messages' => ['Merged Transport Manager id 3 into TransportManager id 9.']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandNotes(): void
@@ -387,7 +387,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['EventHistory']->shouldReceive('fetchByTransportManager')->with($mockDonorTm)->once()
             ->andReturn([]);
 
-        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm);
+        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -403,7 +403,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
             'messages' => ['Merged Transport Manager id 3 into TransportManager id 9.']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandEventHistory(): void
@@ -436,7 +436,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['EventHistory']->shouldReceive('fetchByTransportManager')->with($mockDonorTm)->once()
             ->andReturn([$ev1, $ev2]);
 
-        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm);
+        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -452,7 +452,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
             'messages' => ['Merged Transport Manager id 3 into TransportManager id 9.']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandUserAccount(): void
@@ -485,7 +485,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['EventHistory']->shouldReceive('fetchByTransportManager')->with($mockDonorTm)->once()
             ->andReturn([]);
 
-        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm);
+        $this->repoMap['TransportManager']->shouldReceive('save')->once()->with($mockDonorTm)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -501,7 +501,7 @@ final class MergeTest extends AbstractCommandHandlerTestCase
             'messages' => ['Merged Transport Manager id 3 into TransportManager id 9.']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandRecipientAlreadyRemoved(): void

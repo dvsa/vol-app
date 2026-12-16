@@ -12,6 +12,8 @@ namespace CommonTest\Controller\Plugin;
 
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
+use Laminas\Http\Request;
+use Laminas\Http\Headers;
 
 /**
  * Redirect Test
@@ -42,16 +44,18 @@ final class RedirectTest extends MockeryTestCase
         $options = ['option_1' => 'val 1'];
 
         $mockController = m::mock();
-        $mockController->shouldReceive('getRequest->isXmlHttpRequest')
+        $request = m::mock(Request::class);
+        $mockController->expects('getRequest')->withNoArgs()->andReturn($request);
+        $request->expects('isXmlHttpRequest')->withNoArgs()
             ->andReturn(false);
 
-        $this->sut->shouldReceive('getController')
+        $this->sut->expects('getController')->withNoArgs()
             ->andReturn($mockController)
             ->shouldReceive('toRoute')
-            ->with($route, $params, $options, false)
+            ->with($route, $params, $options, false)->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->toRouteAjax($route, $params, $options));
+        $this->assertSame('REDIRECT', $this->sut->toRouteAjax($route, $params, $options));
     }
 
     #[\PHPUnit\Framework\Attributes\Group('controller_plugin')]
@@ -62,47 +66,53 @@ final class RedirectTest extends MockeryTestCase
         $options = ['fragment' => 'frag'];
 
         $mockResponse = m::mock(\Laminas\Http\Response::class);
-        $mockResponse->shouldReceive('getHeaders->addHeaders')
-            ->with(['Content-Type' => 'application/json']);
+        $headers = m::mock(Headers::class);
+        $mockResponse->expects('getHeaders')->withNoArgs()->andReturn($headers);
+        $headers->expects('addHeaders')
+            ->with(['Content-Type' => 'application/json'])
+            ->andReturnNull();
 
-        $mockResponse->shouldReceive('setContent')
-            ->with('{"status":302,"location":"URI"}');
+        $mockResponse->expects('setContent')
+            ->with('{"status":302,"location":"URI"}')
+            ->andReturnNull();
 
         $mockController = m::mock(\Laminas\Mvc\Controller\AbstractActionController::class);
-        $mockController->shouldReceive('getRequest->isXmlHttpRequest')
+        $request = m::mock(Request::class);
+        $mockController->expects('getRequest')->withNoArgs()->andReturn($request);
+        $request->expects('isXmlHttpRequest')->withNoArgs()
             ->andReturn(true);
 
-        $mockController->shouldReceive('url->fromRoute')
+        $url = m::mock();
+        $mockController->shouldAllowMockingMethod('url')->expects('url')->withNoArgs()->andReturn($url);
+        $url->expects('fromRoute')
             ->with($route, $params, m::type('array'), false)
             ->andReturnUsing(
-                function ($route, $params, $options) {
+                function (string $route, array $params, array $options) {
                     $this->assertNotEmpty($options['query']['reload']);
                     return 'URI';
                 }
             );
 
         $mockEvent = m::mock(\Laminas\Mvc\MvcEvent::class);
-        $mockEvent->shouldReceive('getResponse')
+        $mockEvent->expects('getResponse')->withNoArgs()
             ->andReturn($mockResponse);
 
-        $mockController->shouldReceive('getEvent')
+        $mockController->expects('getEvent')->withNoArgs()
             ->andReturn($mockEvent);
 
-        $this->sut->shouldReceive('getController')
-            ->andReturn($mockController)
-            ->shouldReceive('toRoute')
-            ->with($route, $params, [], false);
+        $this->sut->shouldReceive('getController')->withNoArgs()->twice()
+            ->andReturn($mockController);
 
-        $this->assertEquals($mockResponse, $this->sut->toRouteAjax($route, $params, $options));
+        $this->assertSame($mockResponse, $this->sut->toRouteAjax($route, $params, $options));
     }
 
     #[\PHPUnit\Framework\Attributes\Group('controller_plugin')]
     public function testRefreshAjax(): void
     {
-        $this->sut->shouldReceive('toRouteAjax')
+        $this->sut->expects('toRouteAjax')
             ->with(null, [], [], true)
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->refreshAjax());
+        $this->assertSame('REDIRECT', $this->sut->refreshAjax());
     }
 }

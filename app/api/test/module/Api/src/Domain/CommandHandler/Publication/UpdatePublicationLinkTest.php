@@ -49,20 +49,21 @@ final class UpdatePublicationLinkTest extends AbstractCommandHandlerTestCase
         $command = UpdatePublicationLinkCmd::create($data);
 
         $publication = m::mock(PublicationEntity::class);
-        $publication->shouldReceive('canGenerate')->andReturn(true);
+        $publication->expects('canGenerate')->withNoArgs()->andReturn(true);
 
         /** @var PublicationLinkEntity $publicationLink */
         $publicationLink = new PublicationLinkEntity();
         $publicationLink->setId($id);
         $publicationLink->setPublication($publication);
 
-        $this->repoMap['PublicationLink']->shouldReceive('fetchUsingId')
+        $this->repoMap['PublicationLink']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($publicationLink);
 
         $this->repoMap['PublicationLink']->shouldReceive('save')
             ->once()
-            ->with(m::type(PublicationLinkEntity::class));
+            ->with(m::type(PublicationLinkEntity::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -75,6 +76,6 @@ final class UpdatePublicationLinkTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

@@ -27,7 +27,7 @@ final class OcVehicleTrailerTest extends MockeryTestCase
             ->withNoArgs()
             ->andReturn($noOfTrailersRequired);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             Formatter::format($applicationOperatingCentre, $useHgvCaption)
         );

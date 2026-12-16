@@ -63,11 +63,9 @@ final class ApplicationTest extends RepositoryTestCase
     {
         $entity = m::mock(Entity::class);
 
-        $this->em->expects('lock')->with($entity, LockMode::OPTIMISTIC, 1);
+        $this->em->expects('lock')->with($entity, LockMode::OPTIMISTIC, 1)->andReturnNull();
 
         $this->sut->lock($entity, 1);
-
-        $this->assertTrue(true);
     }
 
     public function testLockWithConflict(): void
@@ -88,12 +86,10 @@ final class ApplicationTest extends RepositoryTestCase
     {
         $entity = m::mock(Entity::class);
 
-        $this->em->expects($expectedEmCall)->with($entity);
-        $this->em->expects('flush');
+        $this->em->expects($expectedEmCall)->with($entity)->andReturnNull();
+        $this->em->expects('flush')->withNoArgs()->andReturnNull();
 
         $this->sut->{$method}($entity);
-
-        $this->assertTrue(true);
     }
 
     public static function persistenceProvider(): \Iterator
@@ -124,11 +120,11 @@ final class ApplicationTest extends RepositoryTestCase
         $result = m::mock(Entity::class);
 
         $query = m::mock(TransferQry\QueryInterface::class);
-        $query->shouldReceive('getId')->andReturn(1);
+        $query->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(1);
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn([$result]);
-        $this->em->expects('lock')->with($result, LockMode::OPTIMISTIC, 1);
+        $this->em->expects('lock')->with($result, LockMode::OPTIMISTIC, 1)->andReturnNull();
 
         $this->assertSame($result, $this->sut->fetchUsingId($query, Query::HYDRATE_OBJECT, 1));
 
@@ -147,7 +143,7 @@ final class ApplicationTest extends RepositoryTestCase
     public function testFetchWithLicenceAndOc(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleResult')->andReturn('RESULT');
+        $qb->stubbedQuery()->expects('getSingleResult')->withNoArgs()->andReturn('RESULT');
 
         $this->assertSame('RESULT', $this->sut->fetchWithLicenceAndOc(1));
 
@@ -197,7 +193,7 @@ final class ApplicationTest extends RepositoryTestCase
     public function testFetchWithTmLicences(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleResult')->andReturn('RESULT');
+        $qb->stubbedQuery()->expects('getSingleResult')->withNoArgs()->andReturn('RESULT');
 
         $this->assertSame('RESULT', $this->sut->fetchWithTmLicences(1));
 
@@ -212,7 +208,7 @@ final class ApplicationTest extends RepositoryTestCase
     public function testFetchActiveForOrganisation(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('execute')->andReturn(['RESULTS']);
+        $qb->stubbedQuery()->expects('execute')->with(null, 1)->andReturn(['RESULTS']);
 
         $this->assertSame(['RESULTS'], $this->sut->fetchActiveForOrganisation(7));
 
@@ -233,7 +229,7 @@ final class ApplicationTest extends RepositoryTestCase
     public function testFetchByOrgAndStatusForActiveLicences(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('execute')->andReturn(['RESULTS']);
+        $qb->stubbedQuery()->expects('execute')->withNoArgs()->andReturn(['RESULTS']);
 
         $this->assertSame(
             ['RESULTS'],

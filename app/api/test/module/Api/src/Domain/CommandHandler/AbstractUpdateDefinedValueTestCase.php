@@ -42,14 +42,11 @@ abstract class AbstractUpdateDefinedValueTestCase extends AbstractCommandHandler
         $entityId = 43;
 
         $entity = m::mock($this->entityClass);
-        $entity->shouldReceive('getId')
+        $entity->expects('getId')
             ->withNoArgs()
             ->andReturn($entityId);
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
-            ->withNoArgs()
-            ->andReturn($entityId);
 
         $this->repoMap[$this->repoServiceName]->shouldReceive('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
@@ -61,7 +58,8 @@ abstract class AbstractUpdateDefinedValueTestCase extends AbstractCommandHandler
                 ->with($this->refData[$this->definedValue])
                 ->once()
                 ->globally()
-                ->ordered();
+                ->ordered()
+                ->andReturnNull();
         } else {
             $entity->shouldReceive($this->entityMethodName)
                 ->with($this->definedValue)
@@ -74,16 +72,17 @@ abstract class AbstractUpdateDefinedValueTestCase extends AbstractCommandHandler
             ->with($entity)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [$this->repoServiceName . ' updated'],
             $result->getMessages()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $entityId,
             $result->getId($this->repoServiceName)
         );

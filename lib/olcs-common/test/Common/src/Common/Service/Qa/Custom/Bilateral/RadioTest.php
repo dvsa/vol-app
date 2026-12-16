@@ -28,7 +28,7 @@ final class RadioTest extends MockeryTestCase
             ],
         ];
 
-        $radio->shouldReceive('callParentGetInputSpecification')
+        $radio->expects('callParentGetInputSpecification')->withNoArgs()
             ->andReturn($parentInputSpecification);
 
         $expectedInputSpecification = [
@@ -39,7 +39,7 @@ final class RadioTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedInputSpecification,
             $radio->getInputSpecification()
         );

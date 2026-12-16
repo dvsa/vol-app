@@ -27,16 +27,18 @@ final class CreateTaskCommandGeneratorTest extends MockeryTestCase
         $licenceId = 47;
 
         $application = m::mock(CheckableApplicationInterface::class);
-        $application->shouldReceive('getSubmissionTaskDescription')
+        $application->expects('getSubmissionTaskDescription')
             ->withNoArgs()
             ->andReturn($submissionTaskDescription);
-        $application->shouldReceive('getCamelCaseEntityName')
+        $application->expects('getCamelCaseEntityName')
             ->withNoArgs()
             ->andReturn($camelCaseEntityName);
-        $application->shouldReceive('getId')
+        $application->expects('getId')
             ->withNoArgs()
             ->andReturn($applicationId);
-        $application->shouldReceive('getLicence->getId')
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')
             ->withNoArgs()
             ->andReturn($licenceId);
 

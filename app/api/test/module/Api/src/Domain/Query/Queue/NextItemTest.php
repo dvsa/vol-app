@@ -15,7 +15,7 @@ final class NextItemTest extends \PHPUnit\Framework\TestCase
     {
         $query = NextItem::create(['includeTypes' => 'foo', 'excludeTypes' => 'bar']);
 
-        $this->assertEquals('foo', $query->getIncludeTypes());
-        $this->assertEquals('bar', $query->getExcludeTypes());
+        $this->assertSame('foo', $query->getIncludeTypes());
+        $this->assertSame('bar', $query->getExcludeTypes());
     }
 }

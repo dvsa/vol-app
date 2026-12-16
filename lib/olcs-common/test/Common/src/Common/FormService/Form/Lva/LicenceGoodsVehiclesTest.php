@@ -8,6 +8,10 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\LicenceGoodsVehicles;
 use LmcRbacMvc\Service\AuthorizationService;
+use Common\FormService\Form\Lva\Licence;
+use Common\FormService\Form\Lva\LicenceVariationVehicles;
+use Common\Service\Helper\FormHelperService;
+use Common\FormService\FormServiceManager;
 
 /**
  * Licence Goods Vehicles Test
@@ -16,19 +20,17 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class LicenceGoodsVehiclesTest extends MockeryTestCase
 {
-    protected $sut;
+    private LicenceGoodsVehicles $sut;
 
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
-    protected $formService;
+    private FormServiceManager&m\MockInterface $formService;
 
     #[\Override]
     protected function setUp(): void
     {
         $sm = m::mock(\Laminas\ServiceManager\ServiceManager::class);
         $this->formHelper = m::mock(\Common\Service\Helper\FormHelperService::class);
-        $this->formHelper->shouldReceive('getServiceLocator')
-            ->andReturn($sm);
         $this->formService = m::mock(\Common\FormService\FormServiceManager::class)->makePartial();
         $authService = m::mock(AuthorizationService::class);
 
@@ -47,40 +49,31 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
         $mockValidator = m::mock();
 
         // Expectations
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with('Lva\GoodsVehicles')
             ->andReturn($mockForm)
             ->shouldReceive('populateFormTable')
-            ->with($mockTableElement, $mockTable);
+            ->with($mockTableElement, $mockTable)->once()->andReturnNull();
 
-        $mockForm->shouldReceive('get')
+        $mockForm->expects('get')
             ->with('table')
             ->andReturn($mockTableElement);
 
-        $mockForm->shouldReceive('getInputFilter->get->get->getValidatorChain->attach')
-            ->with($mockValidator);
-
         // <<--- START SUT::alterForm
-        $mockLicence = m::mock('\Common\FormService\FormServiceInterface');
+        $mockLicence = m::mock(Licence::class);
         $this->formService->setService('lva-licence', $mockLicence);
 
-        $mockLicenceVariationVehicles = m::mock('\Common\FormService\FormServiceInterface');
+        $mockLicenceVariationVehicles = m::mock(LicenceVariationVehicles::class);
         $this->formService->setService('lva-licence-variation-vehicles', $mockLicenceVariationVehicles);
 
-        $mockLicence->shouldReceive('alterForm')
-            ->with($mockForm);
+        $mockLicence->expects('alterForm')
+            ->with($mockForm)
+            ->andReturnNull();
 
-        $mockLicenceVariationVehicles->shouldReceive('alterForm')
-            ->with($mockForm);
+        $mockLicenceVariationVehicles->expects('alterForm')
+            ->with($mockForm)
+            ->andReturnNull();
         // <<--- END SUT::alterForm
-
-        $mockTableElement->shouldReceive('get->getValue')
-            ->andReturn(10);
-
-        $mockValidator->shouldReceive('setRows')
-            ->with([10])
-            ->shouldReceive('setCrud')
-            ->with(true);
 
         $form = $this->sut->getForm($mockTable, $isCrudPressed);
 

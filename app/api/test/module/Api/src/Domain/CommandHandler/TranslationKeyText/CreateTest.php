@@ -64,9 +64,6 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($languageEntity);
 
-        $entity->shouldReceive('getId')
-            ->andReturn(55);
-
         $this->repoMap['TranslationKeyText']
             ->shouldReceive('save')
             ->with(m::type(TranslationKeyTextEntity::class))
@@ -74,9 +71,9 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ->andReturnUsing(
                 function (TranslationKeyTextEntity $transKeyText) use ($languageEntity, $translationKeyEntity, $translatedText) {
                     $transKeyText->setId(555);
-                    $this->assertEquals($translatedText, $transKeyText->getTranslatedText());
-                    $this->assertEquals($languageEntity, $transKeyText->getLanguage());
-                    $this->assertEquals($translationKeyEntity, $transKeyText->getTranslationKey());
+                    $this->assertSame($translatedText, $transKeyText->getTranslatedText());
+                    $this->assertSame($languageEntity, $transKeyText->getLanguage());
+                    $this->assertSame($translationKeyEntity, $transKeyText->getTranslationKey());
                 }
             );
 
@@ -91,6 +88,6 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

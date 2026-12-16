@@ -33,7 +33,7 @@ final class TransportManagersTest extends QueryHandlerTestCase
         $query = Query::create(['id' => $licenceId]);
 
         $licence = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn($licenceId)
             ->getMock();
@@ -57,6 +57,6 @@ final class TransportManagersTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

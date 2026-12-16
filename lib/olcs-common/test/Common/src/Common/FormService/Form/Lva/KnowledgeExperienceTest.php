@@ -51,10 +51,10 @@ final class KnowledgeExperienceTest extends MockeryTestCase
         $request = m::mock(Request::class);
 
         $uploadNowRadioElement = m::mock(ElementInterface::class);
-        $uploadNowRadioElement->expects('setName')->with('uploadNow');
+        $uploadNowRadioElement->expects('setName')->with('uploadNow')->andReturnNull();
 
         $uploadLaterRadioElement = m::mock(ElementInterface::class);
-        $uploadLaterRadioElement->expects('setName')->with('uploadNow');
+        $uploadLaterRadioElement->expects('setName')->with('uploadNow')->andReturnNull();
 
         $evidenceFieldset = m::mock(FieldsetInterface::class);
         $evidenceFieldset->expects('get')->with('uploadNowRadio')->andReturn($uploadNowRadioElement);
@@ -73,7 +73,7 @@ final class KnowledgeExperienceTest extends MockeryTestCase
                     ],
                 ],
             ],
-        ]);
+        ])->andReturnNull();
 
         $this->validatorPluginManager->expects('get')->with(ValidateIf::class)->andReturn($validateIfValidator);
 
@@ -84,13 +84,13 @@ final class KnowledgeExperienceTest extends MockeryTestCase
 
                 return count($validators) === 1 && $validators[0]['instance'] === $validateIfValidator;
             }
-        ));
+        ))->andReturnNull();
 
         $uploadNowInput = m::mock(InputInterface::class);
-        $uploadNowInput->expects('setRequired')->with(false);
+        $uploadNowInput->expects('setRequired')->with(false)->andReturnNull();
 
         $uploadLaterInput = m::mock(InputInterface::class);
-        $uploadLaterInput->expects('setRequired')->with(false);
+        $uploadLaterInput->expects('setRequired')->with(false)->andReturnNull();
 
         $evidenceInputFilter = m::mock(InputFilterInterface::class);
         $evidenceInputFilter->expects('get')->with('uploadedFileCount')->andReturn($fileCountInput);
@@ -107,8 +107,8 @@ final class KnowledgeExperienceTest extends MockeryTestCase
         $this->formHelper->expects('createFormWithRequest')
             ->with('Lva\KnowledgeExperience', $request)
             ->andReturn($form);
-        $this->formHelper->expects('remove')->with($form, 'evidence->uploadNow');
-        $this->formHelper->expects('remove')->with($form, 'evidence->evidenceStatementGuidance');
+        $this->formHelper->expects('remove')->with($form, 'evidence->uploadNow')->andReturnNull();
+        $this->formHelper->expects('remove')->with($form, 'evidence->evidenceStatementGuidance')->andReturnNull();
 
         $this->assertSame($form, $this->sut->getForm($request));
     }

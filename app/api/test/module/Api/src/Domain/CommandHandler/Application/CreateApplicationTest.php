@@ -100,7 +100,7 @@ final class CreateApplicationTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $app */
         $app = null;
 
-        $this->repoMap['Application']->shouldReceive('save')
+        $this->repoMap['Application']->expects('save')
             ->with(m::type(ApplicationEntity::class))
             ->andReturnUsing(
                 function (ApplicationEntity $application) use (&$app) {
@@ -125,7 +125,7 @@ final class CreateApplicationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(ApplicationEntity::class, $app);
         $this->assertInstanceOf(ApplicationCompletion::class, $app->getApplicationCompletion());
@@ -181,7 +181,7 @@ final class CreateApplicationTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $app */
         $app = null;
 
-        $this->repoMap['Application']->shouldReceive('save')
+        $this->repoMap['Application']->expects('save')
             ->with(m::type(ApplicationEntity::class))
             ->andReturnUsing(
                 function (ApplicationEntity $application) use (&$app) {
@@ -232,7 +232,7 @@ final class CreateApplicationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(ApplicationEntity::class, $app);
         $this->assertInstanceOf(ApplicationCompletion::class, $app->getApplicationCompletion());
@@ -251,7 +251,7 @@ final class CreateApplicationTest extends AbstractCommandHandlerTestCase
         $this->assertInstanceOf('\DateTime', $app->getReceivedDate());
         $this->assertSame('2015-01-01', $app->getReceivedDate()->format('Y-m-d'));
         $this->assertSame('2015-02-26', $app->getTargetCompletionDate()->format('Y-m-d')); // +8 weeks
-        $this->assertEquals('Y', $app->getNiFlag());
+        $this->assertSame('Y', $app->getNiFlag());
         $this->assertSame($this->refData[Licence::LICENCE_TYPE_STANDARD_NATIONAL], $app->getLicenceType());
         $this->assertSame($this->refData[Licence::LICENCE_CATEGORY_GOODS_VEHICLE], $app->getGoodsOrPsv());
         $this->assertSame(
@@ -301,7 +301,7 @@ final class CreateApplicationTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $app */
         $app = null;
 
-        $this->repoMap['Application']->shouldReceive('save')
+        $this->repoMap['Application']->expects('save')
             ->with(m::type(ApplicationEntity::class))
             ->andReturnUsing(
                 function (ApplicationEntity $application) use (&$app) {
@@ -352,7 +352,7 @@ final class CreateApplicationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(ApplicationEntity::class, $app);
         $this->assertInstanceOf(ApplicationCompletion::class, $app->getApplicationCompletion());
@@ -371,7 +371,7 @@ final class CreateApplicationTest extends AbstractCommandHandlerTestCase
         $this->assertInstanceOf('\DateTime', $app->getReceivedDate());
         $this->assertSame('2015-01-01', $app->getReceivedDate()->format('Y-m-d'));
         $this->assertSame('2015-02-26', $app->getTargetCompletionDate()->format('Y-m-d')); // +8 weeks
-        $this->assertEquals('N', $app->getNiFlag());
+        $this->assertSame('N', $app->getNiFlag());
         $this->assertSame($this->refData[Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL], $app->getLicenceType());
         $this->assertSame($this->refData[Licence::LICENCE_CATEGORY_GOODS_VEHICLE], $app->getGoodsOrPsv());
         $this->assertSame(

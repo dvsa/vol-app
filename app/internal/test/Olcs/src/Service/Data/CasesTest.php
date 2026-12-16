@@ -9,6 +9,7 @@ use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
 use Dvsa\Olcs\Transfer\Query\Cases\Cases as Qry;
 use Mockery as m;
 use Olcs\Service\Data\Cases;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class CasesTest
@@ -16,8 +17,7 @@ use Olcs\Service\Data\Cases;
  */
 final class CasesTest extends AbstractDataServiceTestCase
 {
-    /** @var Cases */
-    private $sut;
+    private Cases $sut;
 
     protected function setUp(): void
     {
@@ -36,19 +36,19 @@ final class CasesTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($caseData)
             ->once()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($caseData, $this->sut->fetchData($id));
-        $this->assertEquals($caseData, $this->sut->fetchData($id)); //ensure data is cached
+        $this->assertSame($caseData, $this->sut->fetchData($id));
+        $this->assertSame($caseData, $this->sut->fetchData($id)); //ensure data is cached
     }
 
     /**
@@ -63,8 +63,8 @@ final class CasesTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();

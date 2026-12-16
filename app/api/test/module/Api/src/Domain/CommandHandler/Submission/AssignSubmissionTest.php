@@ -85,14 +85,14 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         }
 
         $sm = m::mock(ContainerInterface::class);
-        $sm->shouldReceive('get')->with('RepositoryServiceManager')->andReturn($this->repoManager);
-        $sm->shouldReceive('get')->with('TransactionManager')->andReturn(m::mock(TransactionManagerInterface::class));
+        $sm->shouldReceive('get')->with('RepositoryServiceManager')->twice()->andReturn($this->repoManager);
+        $sm->expects('get')->with('TransactionManager')->andReturn(m::mock(TransactionManagerInterface::class));
         $sm->expects('get')->with('CommandHandlerManager')->andReturn($this->commandHandler);
-        $sm->shouldReceive('get')->with('QueryHandlerManager')->andReturn($this->queryHandler);
-        $sm->shouldReceive('get')->with('config')->andReturn($this->submissionConfig);
+        $sm->expects('get')->with('QueryHandlerManager')->andReturn($this->queryHandler);
+        $sm->expects('get')->with('config')->andReturn($this->submissionConfig);
 
         foreach ($this->mockedSmServices as $serviceName => $service) {
-            $sm->shouldReceive('get')->with($serviceName)->andReturn($service);
+            $sm->expects('get')->with($serviceName)->andReturn($service);
         }
 
         $this->sut->__invoke($sm, AssignSubmission::class);
@@ -133,7 +133,13 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(UserEntity::class)->makePartial();
         $mockUser->setId(1);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($mockUser);
 
         $command = Cmd::create($data);
@@ -142,12 +148,16 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $submission = m::mock(SubmissionEntity::class)->makePartial();
         $submission->setId(1);
 
-        $submission->shouldReceive('getCase->getId')->andReturn(12)->getMock();
-        $submission->shouldReceive('getCase->getLicence->getId')->andReturn(121)->getMock();
-        $submission->shouldReceive('getCase->getLicence->getLicNo')->andReturn('AB123456')->getMock();
-        $submission->shouldReceive('getInformationCompleteDate')->andReturn('2015-01-01')->getMock();
-        $submission->shouldReceive('setAssignedDate')->once()->getMock();
-        $submission->shouldReceive('getCase->isTm')->andReturn(false)->getMock();
+        $case = m::mock(CasesEntity::class);
+        $submission->shouldReceive('getCase')->withNoArgs()->times(5)->andReturn($case);
+        $case->shouldReceive('getId')->withNoArgs()->twice()->andReturn(12)->getMock();
+        $licence = m::mock();
+        $case->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(121)->getMock();
+        $licence->expects('getLicNo')->withNoArgs()->andReturn('AB123456')->getMock();
+        $submission->expects('getInformationCompleteDate')->withNoArgs()->andReturn('2015-01-01')->getMock();
+        $submission->shouldReceive('setAssignedDate')->once()->andReturnNull()->getMock();
+        $case->expects('isTm')->withNoArgs()->andReturn(false)->getMock();
 
         $this->repoMap['Task']->shouldReceive('fetchAssignedToSubmission')
             ->once()
@@ -177,16 +187,16 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $team = new TeamEntity();
         $team->setId(5);
         $mockRecipientUser = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(4)
             ->once()
-            ->shouldReceive('getTeam')
+            ->shouldReceive('getTeam')->withNoArgs()->twice()
             ->andReturn(
                 $team
             )
             ->getMock();
 
-        $this->repoMap['User']->shouldReceive('fetchById')
+        $this->repoMap['User']->expects('fetchById')
             ->with(4)
             ->andReturn($mockRecipientUser);
 
@@ -227,7 +237,7 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandTeamDoesntExistCreateTask(): void
@@ -244,7 +254,13 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(UserEntity::class)->makePartial();
         $mockUser->setId(1);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($mockUser);
 
         $command = Cmd::create($data);
@@ -253,11 +269,15 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $submission = m::mock(SubmissionEntity::class)->makePartial();
         $submission->setId(1);
 
-        $submission->shouldReceive('getCase->getId')->andReturn(12)->getMock();
-        $submission->shouldReceive('getCase->getLicence->getId')->andReturn(121)->getMock();
-        $submission->shouldReceive('getCase->getLicence->getLicNo')->andReturn('AB123456')->getMock();
-        $submission->shouldReceive('getInformationCompleteDate')->andReturn('2015-01-01')->getMock();
-        $submission->shouldReceive('getCase->isTm')->andReturn(false)->getMock();
+        $case = m::mock(CasesEntity::class);
+        $submission->shouldReceive('getCase')->withNoArgs()->times(5)->andReturn($case);
+        $case->shouldReceive('getId')->withNoArgs()->twice()->andReturn(12)->getMock();
+        $licence = m::mock();
+        $case->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(121)->getMock();
+        $licence->expects('getLicNo')->withNoArgs()->andReturn('AB123456')->getMock();
+        $submission->expects('getInformationCompleteDate')->withNoArgs()->andReturn('2015-01-01')->getMock();
+        $case->expects('isTm')->withNoArgs()->andReturn(false)->getMock();
 
         $this->repoMap['Task']->shouldReceive('fetchAssignedToSubmission')
             ->once()
@@ -286,16 +306,16 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
             );
 
         $mockRecipientUser = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(4)
             ->once()
-            ->shouldReceive('getTeam')
+            ->shouldReceive('getTeam')->withNoArgs()->once()
             ->andReturn(
                 null
             )
             ->getMock();
 
-        $this->repoMap['User']->shouldReceive('fetchById')
+        $this->repoMap['User']->expects('fetchById')
             ->with(4)
             ->andReturn($mockRecipientUser);
 
@@ -336,7 +356,7 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandInformationIncomplete(): void
@@ -383,7 +403,13 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(UserEntity::class)->makePartial();
         $mockUser->setId(1);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($mockUser);
 
         $command = Cmd::create($data);
@@ -391,9 +417,9 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         /** @var SubmissionEntity $savedSubmission */
         $submission = m::mock(SubmissionEntity::class)->makePartial();
         $submission->setId($submissionId);
-        $submission->shouldReceive('getInformationCompleteDate')
+        $submission->expects('getInformationCompleteDate')->withNoArgs()
             ->andReturn('2015-01-01')
-            ->shouldReceive('getCase')
+            ->shouldReceive('getCase')->withNoArgs()->times(5)
             ->andReturn(
                 m::mock(CasesEntity::class)->makePartial()
                     ->setId($caseId)
@@ -412,7 +438,8 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
             ->andReturn($task)
             ->shouldReceive('save')
             ->once()
-            ->with($task);
+            ->with($task)
+            ->andReturnNull();
 
         /** @var SubmissionEntity $savedSubmission */
         $savedSubmission = null;
@@ -436,15 +463,15 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $team = new TeamEntity();
         $team->setId(5);
         $mockRecipientUser = m::mock()
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(4)
-            ->shouldReceive('getTeam')
+            ->shouldReceive('getTeam')->withNoArgs()->twice()
             ->andReturn(
                 $team
             )
             ->getMock();
 
-        $this->repoMap['User']->shouldReceive('fetchById')
+        $this->repoMap['User']->expects('fetchById')
             ->with(4)
             ->andReturn($mockRecipientUser);
 
@@ -484,7 +511,7 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     private function getMockTask(): mixed
@@ -521,7 +548,13 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(UserEntity::class)->makePartial();
         $mockUser->setId(1);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($mockUser);
 
         $command = Cmd::create($data);
@@ -530,10 +563,14 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $submission = m::mock(SubmissionEntity::class)->makePartial();
         $submission->setId(1);
 
-        $submission->shouldReceive('getCase->getId')->andReturn(12)->getMock();
-        $submission->shouldReceive('getCase->getTransportManager->getId')->andReturn(577)->getMock();
-        $submission->shouldReceive('getInformationCompleteDate')->andReturn('2015-01-01')->getMock();
-        $submission->shouldReceive('getCase->isTm')->andReturn(true)->getMock();
+        $case = m::mock(CasesEntity::class);
+        $submission->shouldReceive('getCase')->withNoArgs()->times(4)->andReturn($case);
+        $case->shouldReceive('getId')->withNoArgs()->twice()->andReturn(12)->getMock();
+        $transportManager = m::mock();
+        $case->expects('getTransportManager')->withNoArgs()->andReturn($transportManager);
+        $transportManager->expects('getId')->withNoArgs()->andReturn(577)->getMock();
+        $submission->expects('getInformationCompleteDate')->withNoArgs()->andReturn('2015-01-01')->getMock();
+        $case->expects('isTm')->withNoArgs()->andReturn(true)->getMock();
 
         $this->repoMap['Task']->shouldReceive('fetchAssignedToSubmission')
             ->once()
@@ -563,16 +600,16 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $team = new TeamEntity();
         $team->setId(5);
         $mockRecipientUser = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(4)
             ->once()
-            ->shouldReceive('getTeam')
+            ->shouldReceive('getTeam')->withNoArgs()->twice()
             ->andReturn(
                 $team
             )
             ->getMock();
 
-        $this->repoMap['User']->shouldReceive('fetchById')
+        $this->repoMap['User']->expects('fetchById')
             ->with(4)
             ->andReturn($mockRecipientUser);
 
@@ -612,7 +649,7 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function informationCompleteDateDataProvider(): \Iterator
@@ -637,17 +674,28 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(UserEntity::class)->makePartial();
         $mockUser->setId(1);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($mockUser);
 
         /** @var SubmissionEntity $savedSubmission */
         $submission = m::mock(SubmissionEntity::class)->makePartial();
         $submission->setId(1);
 
-        $submission->shouldReceive('getCase->getId')->andReturn(12)->getMock();
-        $submission->shouldReceive('getCase->getTransportManager->getId')->andReturn(577)->getMock();
-        $submission->shouldReceive('getInformationCompleteDate')->andReturn($informationCompleteDate)->getMock();
-        $submission->shouldReceive('getCase->isTm')->andReturn(true)->getMock();
+        $case = m::mock(CasesEntity::class);
+        $submission->shouldReceive('getCase')->withNoArgs()->times(4)->andReturn($case);
+        $case->shouldReceive('getId')->withNoArgs()->twice()->andReturn(12)->getMock();
+        $transportManager = m::mock();
+        $case->expects('getTransportManager')->withNoArgs()->andReturn($transportManager);
+        $transportManager->expects('getId')->withNoArgs()->andReturn(577)->getMock();
+        $submission->expects('getInformationCompleteDate')
+            ->withNoArgs()->andReturn($informationCompleteDate)->getMock();
+        $case->expects('isTm')->withNoArgs()->andReturn(true)->getMock();
 
         $this->repoMap['Task']->shouldReceive('fetchAssignedToSubmission')
             ->once()
@@ -677,16 +725,16 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $team = new TeamEntity();
         $team->setId(5);
         $mockRecipientUser = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(4)
             ->once()
-            ->shouldReceive('getTeam')
+            ->shouldReceive('getTeam')->withNoArgs()->twice()
             ->andReturn(
                 $team
             )
             ->getMock();
 
-        $this->repoMap['User']->shouldReceive('fetchById')
+        $this->repoMap['User']->expects('fetchById')
             ->with(4)
             ->andReturn($mockRecipientUser);
 
@@ -725,7 +773,7 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('assignToTcDataProvider')]
@@ -743,7 +791,13 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(UserEntity::class)->makePartial();
         $mockUser->setId(1);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($mockUser);
 
         $command = Cmd::create($data);
@@ -752,14 +806,18 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $submission = m::mock(SubmissionEntity::class)->makePartial();
         $submission->setId(1);
 
-        $submission->shouldReceive('getCase->getId')->andReturn(12)->getMock();
-        $submission->shouldReceive('getCase->getLicence->getId')->andReturn(121)->getMock();
-        $submission->shouldReceive('getCase->getLicence->getLicNo')->andReturn('AB123456')->getMock();
-        $submission->shouldReceive('getTcSlaStarted')->andReturn($tcSlaStarted)->getMock();
-        $submission->shouldReceive('setTcSlaStarted')->with(1)->getMock();
-        $submission->shouldReceive('getInformationCompleteDate')->andReturn('2015-01-01')->getMock();
-        $submission->shouldReceive('setAssignedDate')->times($assignDateTimes)->getMock();
-        $submission->shouldReceive('getCase->isTm')->andReturn(false)->getMock();
+        $case = m::mock(CasesEntity::class);
+        $submission->shouldReceive('getCase')->withNoArgs()->times(5)->andReturn($case);
+        $case->shouldReceive('getId')->withNoArgs()->twice()->andReturn(12)->getMock();
+        $licence = m::mock();
+        $case->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(121)->getMock();
+        $licence->expects('getLicNo')->withNoArgs()->andReturn('AB123456')->getMock();
+        $submission->expects('getTcSlaStarted')->withNoArgs()->andReturn($tcSlaStarted)->getMock();
+        $submission->expects('setTcSlaStarted')->with(1)->andReturnNull()->getMock();
+        $submission->expects('getInformationCompleteDate')->withNoArgs()->andReturn('2015-01-01')->getMock();
+        $submission->shouldReceive('setAssignedDate')->times($assignDateTimes)->andReturnNull()->getMock();
+        $case->expects('isTm')->withNoArgs()->andReturn(false)->getMock();
 
         $this->repoMap['Task']->shouldReceive('fetchAssignedToSubmission')
             ->once()
@@ -789,16 +847,16 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
         $team = new TeamEntity();
         $team->setId(5);
         $mockRecipientUser = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(6)
             ->once()
-            ->shouldReceive('getTeam')
+            ->shouldReceive('getTeam')->withNoArgs()->twice()
             ->andReturn(
                 $team
             )
             ->getMock();
 
-        $this->repoMap['User']->shouldReceive('fetchById')
+        $this->repoMap['User']->expects('fetchById')
             ->with(6)
             ->andReturn($mockRecipientUser);
 
@@ -839,7 +897,7 @@ final class AssignSubmissionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function assignToTcDataProvider(): \Iterator

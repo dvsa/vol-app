@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 final class VrmTest extends TestCase
 {
-    protected $sut;
+    private Vrm $sut;
 
     public function setUp(): void
     {
@@ -17,9 +17,9 @@ final class VrmTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('isValidProvider')]
-    public function testIsValid(string $value, bool $isValid)
+    public function testIsValid(string $value, bool $isValid): void
     {
-        $this->assertEquals($isValid, $this->sut->isValid($value));
+        $this->assertSame($isValid, $this->sut->isValid($value));
     }
 
     public static function isValidProvider(): \Iterator

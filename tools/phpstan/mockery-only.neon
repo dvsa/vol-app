@@ -1,0 +1,8 @@
+# A PHPStan run over a package's tests with only the Mockery rules, for a package whose main config doesn't
+# analyse its tests. Its own result cache, so the two runs don't each discard the other's.
+includes:
+    - mockery-rules.php
+
+parameters:
+    customRulesetUsed: true
+    resultCachePath: %tmpDir%/resultCache-mockery.php

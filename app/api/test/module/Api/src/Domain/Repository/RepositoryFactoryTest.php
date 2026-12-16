@@ -17,7 +17,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Category;
 
 final class RepositoryFactoryTest extends MockeryTestCase
 {
-    protected RepositoryFactory $sut;
+    private RepositoryFactory $sut;
 
     #[\Override]
     public function setUp(): void

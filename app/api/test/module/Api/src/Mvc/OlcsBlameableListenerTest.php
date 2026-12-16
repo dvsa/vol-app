@@ -12,8 +12,8 @@ use Gedmo\Mapping\Event\AdapterInterface;
 use Psr\Container\ContainerInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
-use Laminas\ServiceManager\ServiceLocatorInterface;
 use LmcRbacMvc\Service\AuthorizationService;
+use Doctrine\Persistence\Mapping\ClassMetadata;
 
 /**
  * OlcsBlameableListener Test
@@ -25,12 +25,9 @@ final class OlcsBlameableListenerTest extends MockeryTestCase
      *
      * @var OlcsBlameableListener
      */
-    private $sut;
+    private OlcsBlameableListener $sut;
 
-    /**
-     * @var ServiceLocatorInterface
-     */
-    private $serviceLocator;
+    private ContainerInterface&m\MockInterface $serviceLocator;
 
     /**
      * Setup the sut
@@ -47,7 +44,9 @@ final class OlcsBlameableListenerTest extends MockeryTestCase
     {
         /** @var AuthorizationService $mockAuth */
         $mockAuth = m::mock(AuthorizationService::class);
-        $mockAuth->shouldReceive('getIdentity->getUser')->andReturn($currentUser);
+        $identity = m::mock();
+        $mockAuth->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()->andReturn($currentUser);
 
         $mockUserRepo = m::mock(UserRepository::class);
 
@@ -71,7 +70,7 @@ final class OlcsBlameableListenerTest extends MockeryTestCase
             ->with(IdentityProviderInterface::class)
             ->andReturn(
                 m::mock(IdentityProviderInterface::class)
-                ->shouldReceive('getMasqueradedAsSystemUser')
+                ->shouldReceive('getMasqueradedAsSystemUser')->withNoArgs()
                 ->andReturn(false)
                 ->once()
                 ->getMock()
@@ -79,8 +78,8 @@ final class OlcsBlameableListenerTest extends MockeryTestCase
             ->once()
             ->getMock();
 
-        $meta = m::mock(\stdClass::class);
-        $meta->shouldReceive('hasAssociation')->once()->andReturn(true);
+        $meta = m::mock(ClassMetadata::class);
+        $meta->shouldReceive('hasAssociation')->with('field')->once()->andReturn(true);
         $field = 'field';
         $eventAdapter = m::mock(AdapterInterface::class);
 
@@ -128,7 +127,7 @@ final class OlcsBlameableListenerTest extends MockeryTestCase
             ->with(IdentityProviderInterface::class)
             ->andReturn(
                 m::mock(IdentityProviderInterface::class)
-                    ->shouldReceive('getMasqueradedAsSystemUser')
+                    ->shouldReceive('getMasqueradedAsSystemUser')->withNoArgs()
                     ->andReturn(true)
                     ->once()
                     ->getMock()
@@ -136,8 +135,8 @@ final class OlcsBlameableListenerTest extends MockeryTestCase
             ->once()
             ->getMock();
 
-        $meta = m::mock(\stdClass::class);
-        $meta->shouldReceive('hasAssociation')->once()->andReturn(true);
+        $meta = m::mock(ClassMetadata::class);
+        $meta->shouldReceive('hasAssociation')->with('field')->once()->andReturn(true);
         $field = 'field';
         $eventAdapter = m::mock(AdapterInterface::class);
 

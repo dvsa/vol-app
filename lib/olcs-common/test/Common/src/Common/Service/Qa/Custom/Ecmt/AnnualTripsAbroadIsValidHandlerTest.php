@@ -31,16 +31,16 @@ final class AnnualTripsAbroadIsValidHandlerTest extends MockeryTestCase
         ];
 
         $qaForm = m::mock(QaForm::class);
-        $qaForm->shouldReceive('getApplicationStep')
+        $qaForm->expects('getApplicationStep')
             ->withNoArgs()
             ->andReturn($applicationStep);
-        $qaForm->shouldReceive('getQuestionFieldsetData')
+        $qaForm->expects('getQuestionFieldsetData')
             ->withNoArgs()
             ->andReturn($questionFieldsetData);
 
         $annualTripsAbroadIsValidHandler = new AnnualTripsAbroadIsValidHandler();
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedIsValid,
             $annualTripsAbroadIsValidHandler->isValid($qaForm)
         );

@@ -37,10 +37,10 @@ final class PersonNameTest extends \PHPUnit\Framework\TestCase
     {
         if (!empty($input['fields'])) {
             // specified fields to return
-            $this->assertEquals($expected, $this->viewHelper->__invoke($input['person'], $input['fields']));
+            $this->assertSame($expected, $this->viewHelper->__invoke($input['person'], $input['fields']));
         } else {
             // use default
-            $this->assertEquals($expected, $this->viewHelper->__invoke($input['person']));
+            $this->assertSame($expected, $this->viewHelper->__invoke($input['person']));
         }
     }
 

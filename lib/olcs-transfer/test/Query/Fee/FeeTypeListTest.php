@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\Fee\FeeTypeList;
  */
 final class FeeTypeListTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $query = FeeTypeList::create(
             [
@@ -25,7 +25,7 @@ final class FeeTypeListTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(123, $query->getCurrentFeeType());
+        $this->assertSame(123, $query->getCurrentFeeType());
 
         $this->assertEquals(
             [

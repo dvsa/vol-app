@@ -16,6 +16,7 @@ use Olcs\Service\Data\LicenceDecisionLegislation;
 use Mockery as m;
 use Dvsa\Olcs\Transfer\Query\Decision\DecisionList as Qry;
 use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
+use Common\Service\Cqrs\Response;
 
 /**
  * LicenceDecisionLegislation data service test
@@ -24,12 +25,12 @@ use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
  */
 final class LicenceDecisionLegislationTest extends AbstractDataServiceTestCase
 {
-    private $context = [
+    private array $context = [
         'isNi' => 'Y',
         'goodsOrPsv' => 'goods'
     ];
 
-    private $listData = [
+    private array $listData = [
         [
             'id' => 5,
             'sectionCode' => 'Section 1',
@@ -47,8 +48,7 @@ final class LicenceDecisionLegislationTest extends AbstractDataServiceTestCase
         ]
     ];
 
-    /** @var LicenceDecisionLegislation */
-    private $sut;
+    private LicenceDecisionLegislation $sut;
 
     protected function setUp(): void
     {
@@ -75,28 +75,28 @@ final class LicenceDecisionLegislationTest extends AbstractDataServiceTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) {
-                    $this->assertEquals('sectionCode, description', $dto->getSort());
-                    $this->assertEquals('ASC, ASC', $dto->getOrder());
+                function (Qry $dto) {
+                    $this->assertSame('sectionCode, description', $dto->getSort());
+                    $this->assertSame('ASC, ASC', $dto->getOrder());
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->twice()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData($this->context));
+        $this->assertSame($results['results'], $this->sut->fetchListData($this->context));
 
         // test cached results
-        $this->assertEquals($results['results'], $this->sut->fetchListData($this->context));
+        $this->assertSame($results['results'], $this->sut->fetchListData($this->context));
     }
 
     /**
@@ -107,7 +107,7 @@ final class LicenceDecisionLegislationTest extends AbstractDataServiceTestCase
         $this->sut->setData('licenceDecisionLegislation', $this->listData);
 
         // tests formatGroups is called to give the array structure below
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Section 1' => [
                     'label' => 'Section 1',
@@ -135,7 +135,7 @@ final class LicenceDecisionLegislationTest extends AbstractDataServiceTestCase
         $this->sut->setData('licenceDecisionLegislation', $this->listData);
 
         // tests formatGroups is called to give the array structure below
-        $this->assertEquals(
+        $this->assertSame(
             [
                 5 => 'Section 1 - leg 1',
                 9 => 'Section 1 - leg 2',
@@ -153,7 +153,7 @@ final class LicenceDecisionLegislationTest extends AbstractDataServiceTestCase
         $this->sut->setData('licenceDecisionLegislation', []);
 
         // tests formatGroups is called to give the array structure below
-        $this->assertEquals(
+        $this->assertSame(
             [],
             $this->sut->fetchListOptions($this->context, false)
         );
@@ -171,8 +171,8 @@ final class LicenceDecisionLegislationTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();

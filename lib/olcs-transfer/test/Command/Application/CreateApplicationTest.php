@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class CreateApplicationTest extends TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $operatorType = 'lcat_gv';
         $licenceType = 'ltyp_si';
@@ -38,14 +38,14 @@ final class CreateApplicationTest extends TestCase
 
         $command = CreateApplication::create($data);
 
-        $this->assertEquals($operatorType, $command->getOperatorType());
-        $this->assertEquals($licenceType, $command->getLicenceType());
-        $this->assertEquals($vehicleType, $command->getVehicleType());
-        $this->assertEquals($lgvDeclarationConfirmation, $command->getLgvDeclarationConfirmation());
-        $this->assertEquals($niFlag, $command->getNiFlag());
-        $this->assertEquals($receivedDate, $command->getReceivedDate());
-        $this->assertEquals($trafficArea, $command->getTrafficArea());
-        $this->assertEquals($organisation, $command->getOrganisation());
-        $this->assertEquals($appliedVia, $command->getAppliedVia());
+        $this->assertSame($operatorType, $command->getOperatorType());
+        $this->assertSame($licenceType, $command->getLicenceType());
+        $this->assertSame($vehicleType, $command->getVehicleType());
+        $this->assertSame($lgvDeclarationConfirmation, $command->getLgvDeclarationConfirmation());
+        $this->assertSame($niFlag, $command->getNiFlag());
+        $this->assertSame($receivedDate, $command->getReceivedDate());
+        $this->assertSame($trafficArea, $command->getTrafficArea());
+        $this->assertSame($organisation, $command->getOrganisation());
+        $this->assertSame($appliedVia, $command->getAppliedVia());
     }
 }

@@ -68,11 +68,11 @@ final class PeopleTest extends QueryHandlerTestCase
             ->shouldReceive('serialize')->with(['person', 'originalPerson'])->once()->andReturn(['AOP'])
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($query)->andReturn($application);
+        $this->repoMap['Application']->expects('fetchUsingId')->with($query)->andReturn($application);
         $this->repoMap['OrganisationPerson']
-            ->shouldReceive('fetchListForOrganisation')->with($orgId)->andReturn([$mockOp]);
+            ->expects('fetchListForOrganisation')->with($orgId)->andReturn([$mockOp]);
         $this->repoMap['ApplicationOrganisationPerson']
-            ->shouldReceive('fetchListForApplication')->with($appId)->andReturn([$mockAop]);
+            ->expects('fetchListForApplication')->with($appId)->andReturn([$mockAop]);
 
         $this->repoMap['Licence']
             ->shouldReceive('fetchByOrganisationIdAndStatuses')
@@ -92,7 +92,7 @@ final class PeopleTest extends QueryHandlerTestCase
         $responseArray = $response->serialize();
 
         $this->assertIsArray($responseArray);
-        $this->assertEquals(111, $responseArray['id']);
+        $this->assertSame(111, $responseArray['id']);
         $this->assertFalse($responseArray['hasInforceLicences']);
         $this->assertFalse($responseArray['isExceptionalType']);
         $this->assertFalse($responseArray['isSoleTrader']);
@@ -102,11 +102,11 @@ final class PeopleTest extends QueryHandlerTestCase
 
         $this->assertIsArray($responseArray['people']);
         $this->assertCount(1, $responseArray['people']);
-        $this->assertEquals(['OP'], $responseArray['people'][0]);
+        $this->assertSame(['OP'], $responseArray['people'][0]);
 
         $this->assertIsArray($responseArray['application-people']);
         $this->assertCount(1, $responseArray['application-people']);
-        $this->assertEquals(['AOP'], $responseArray['application-people'][0]);
+        $this->assertSame(['AOP'], $responseArray['application-people'][0]);
     }
     #[\PHPUnit\Framework\Attributes\DataProvider('dpCompaniesHouse')]
     public function testCompaniesHouseFlags(
@@ -136,10 +136,11 @@ final class PeopleTest extends QueryHandlerTestCase
 
         $this->mockedSmServices[ToggleService::class]->shouldReceive('isEnabled')
             ->with(Entity\System\FeatureToggle::COMPANIES_HOUSE_PEOPLE_IMPORT)->andReturn($toggle);
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($query)->andReturn($application);
-        $this->repoMap['OrganisationPerson']->shouldReceive('fetchListForOrganisation')->andReturn([]);
-        $this->repoMap['ApplicationOrganisationPerson']->shouldReceive('fetchListForApplication')->andReturn([]);
-        $this->repoMap['Licence']->shouldReceive('fetchByOrganisationIdAndStatuses')->andReturn([]);
+        $this->repoMap['Application']->expects('fetchUsingId')->with($query)->andReturn($application);
+        $this->repoMap['OrganisationPerson']->expects('fetchListForOrganisation')->with(923)->andReturn([]);
+        $this->repoMap['ApplicationOrganisationPerson']->expects('fetchListForApplication')->with(111)->andReturn([]);
+        $this->repoMap['Licence']->expects('fetchByOrganisationIdAndStatuses')
+            ->with(923, [LicenceEntity::LICENCE_STATUS_VALID, LicenceEntity::LICENCE_STATUS_SURRENDERED, LicenceEntity::LICENCE_STATUS_CURTAILED])->andReturn([]);
 
         $response = $this->sut->handleQuery($query)->serialize();
 

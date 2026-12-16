@@ -16,8 +16,8 @@ use Laminas\Form\Element\Hidden;
 
 final class AvailableYearsTest extends TestCase
 {
-    private $availableYears;
-    private $translationHelperService;
+    private AvailableYears $availableYears;
+    private TranslationHelperService&m\MockInterface $translationHelperService;
 
     #[\Override]
     public function setUp(): void
@@ -92,7 +92,8 @@ final class AvailableYearsTest extends TestCase
                     ]
                 ]
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expectedData = [
             'type' => RefData::ECMT_SHORT_TERM_PERMIT_TYPE_ID,
@@ -115,7 +116,7 @@ final class AvailableYearsTest extends TestCase
 
         $returnedData = $this->availableYears->mapForFormOptions($data, $form);
 
-        $this->assertEquals($expectedData, $returnedData);
+        $this->assertSame($expectedData, $returnedData);
     }
 
     public function testEcmtShortTermMultipleOptions(): void
@@ -158,9 +159,10 @@ final class AvailableYearsTest extends TestCase
             ->with('year')
             ->once()
             ->andReturnSelf()
-            ->shouldReceive('setValueOptions')
+            ->getMock()->shouldAllowMockingMethod('setValueOptions')->shouldReceive('setValueOptions')
             ->with($expectedValueOptions)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expectedData = [
             'type' => RefData::ECMT_SHORT_TERM_PERMIT_TYPE_ID,
@@ -220,7 +222,8 @@ final class AvailableYearsTest extends TestCase
                     ]
                 ]
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expectedData = [
             'type' => RefData::ECMT_PERMIT_TYPE_ID,
@@ -239,7 +242,7 @@ final class AvailableYearsTest extends TestCase
 
         $returnedData = $this->availableYears->mapForFormOptions($data, $form);
 
-        $this->assertEquals($expectedData, $returnedData);
+        $this->assertSame($expectedData, $returnedData);
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestEcmtAnnualMultipleOptions')]
@@ -255,9 +258,10 @@ final class AvailableYearsTest extends TestCase
             ->with('year')
             ->once()
             ->andReturnSelf()
-            ->shouldReceive('setValueOptions')
+            ->getMock()->shouldAllowMockingMethod('setValueOptions')->shouldReceive('setValueOptions')
             ->with($expectedValueOptions)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertEquals(
             $expected,

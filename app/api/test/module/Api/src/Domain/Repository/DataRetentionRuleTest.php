@@ -9,6 +9,8 @@ use Dvsa\Olcs\Api\Entity\DataRetentionRule as Entity;
 use Dvsa\Olcs\Transfer\Query\DataRetention\RuleAdmin;
 use Dvsa\Olcs\Transfer\Query\DataRetention\RuleList;
 use Mockery as m;
+use Doctrine\DBAL\Connection;
+use Doctrine\ORM\Tools\Pagination\Paginator;
 
 final class DataRetentionRuleTest extends RepositoryTestCase
 {
@@ -25,9 +27,9 @@ final class DataRetentionRuleTest extends RepositoryTestCase
     {
         $qb = $this->createRealQb()->willReturn(['RESULT']);
 
-        $paginator = m::mock();
-        $paginator->shouldReceive('count')->withNoArgs()->andReturn(1);
-        $this->sut->shouldReceive('getPaginator')->andReturn($paginator);
+        $paginator = m::mock(Paginator::class);
+        $paginator->expects('count')->withNoArgs()->andReturn(1);
+        $this->sut->expects('getPaginator')->andReturn($paginator);
 
         $this->assertSame(
             ['results' => ['RESULT'], 'count' => 1],
@@ -66,9 +68,9 @@ final class DataRetentionRuleTest extends RepositoryTestCase
     {
         $qb = $this->createRealQb()->willReturn(['RESULT']);
 
-        $paginator = m::mock();
-        $paginator->shouldReceive('count')->withNoArgs()->andReturn(1);
-        $this->sut->shouldReceive('getPaginator')->andReturn($paginator);
+        $paginator = m::mock(Paginator::class);
+        $paginator->expects('count')->withNoArgs()->andReturn(1);
+        $this->sut->expects('getPaginator')->andReturn($paginator);
 
         $this->sut->fetchEnabledRules(RuleList::create(['sort' => 'id', 'order' => 'DESC']), true);
 
@@ -78,12 +80,16 @@ final class DataRetentionRuleTest extends RepositoryTestCase
     public function testRunProc(): void
     {
         $statement = m::mock(\PDOStatement::class);
-        $statement->shouldReceive('rowCount')->andReturn(12)
-            ->shouldReceive('nextRowset')
-            ->shouldReceive('execute')->andReturn(true)
-            ->shouldReceive('closeCursor')->andReturn(true);
+        $statement->expects('rowCount')->withNoArgs()->andReturn(12)
+            ->shouldReceive('nextRowset')->withNoArgs()->once()->andReturn(false)
+            ->shouldReceive('execute')->withNoArgs()->once()->andReturn(true)
+            ->shouldReceive('closeCursor')->withNoArgs()->once()->andReturn(true);
 
-        $this->em->expects('getConnection->getNativeConnection->prepare')
+        $connection = m::mock(Connection::class);
+        $this->em->expects('getConnection')->withNoArgs()->andReturn($connection);
+        $nativeConnection = m::mock();
+        $connection->expects('getNativeConnection')->withNoArgs()->andReturn($nativeConnection);
+        $nativeConnection->expects('prepare')
             ->with('CALL proc(99)')
             ->andReturn($statement);
 

@@ -30,8 +30,6 @@ final class ByApplicationToOrganisationTest extends QueryHandlerTestCase
 
         $this->mockedSmServices = ['SectionAccessService' => m::mock(), AuthorizationService::class => m::mock(AuthorizationService::class)->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true)->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)->getMock(),];
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser->getId')->andReturn(1);
-
         parent::setUp();
     }
 
@@ -45,22 +43,22 @@ final class ByApplicationToOrganisationTest extends QueryHandlerTestCase
         $mockLicence = m::mock(LicenceEntity::class);
 
         $mockOrganisation = m::mock(OrganisationEntity::class);
-        $mockOrganisation->shouldReceive('getId')->once()->andReturn(1);
+        $mockOrganisation->shouldReceive('getId')->withNoArgs()->once()->andReturn(1);
 
-        $this->repoMap[Repository\Application::class]->shouldReceive('fetchWithLicence')
+        $this->repoMap[Repository\Application::class]->expects('fetchWithLicence')
             ->with(1)
             ->andReturn($mockApplication);
-        $mockApplication->shouldReceive('getLicence')->andReturn($mockLicence);
-        $mockLicence->shouldReceive('getOrganisation')->andReturn($mockOrganisation);
+        $mockApplication->expects('getLicence')->withNoArgs()->andReturn($mockLicence);
+        $mockLicence->expects('getOrganisation')->withNoArgs()->andReturn($mockOrganisation);
 
         $this->queryHandler->shouldReceive('handleQuery')->with(m::on(
-            function ($argument) {
+            function (ByOrganisation $argument) {
                 $this->assertInstanceOf(ByOrganisation::class, $argument);
                 $this->assertInstanceOf(ByOrganisation::class, $argument);
-                $this->assertEquals(1, $argument->getOrganisation());
+                $this->assertSame(1, $argument->getOrganisation());
                 return true;
             }
-        ))->once();
+        ))->once()->andReturnNull();
 
         $this->sut->handleQuery($query);
     }

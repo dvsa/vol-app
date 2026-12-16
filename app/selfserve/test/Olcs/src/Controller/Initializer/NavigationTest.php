@@ -22,14 +22,15 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
     {
         $navListener = m::mock(NavigationListener::class);
         $mockEventManager = m::mock(LaminasEventManager::class);
-        $mockEventManager->expects('attach')->with(MvcEvent::EVENT_DISPATCH, [$navListener, 'onDispatch']);
+        $mockEventManager->expects('attach')->with(MvcEvent::EVENT_DISPATCH, [$navListener, 'onDispatch'])
+            ->andReturnNull();
 
         $container = m::mock(ContainerInterface::class);
         $container->expects('get')->with(NavigationListener::class)->andReturn($navListener);
 
         //this could be any controller or controller interface
         $instance = m::mock(AbstractOlcsController::class);
-        $instance->expects('getEventManager')->andReturn($mockEventManager);
+        $instance->expects('getEventManager')->withNoArgs()->andReturn($mockEventManager);
 
         $initializer = new NavigationInitializer();
         $initializer($container, $instance);
@@ -41,7 +42,7 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
     public function testInvokeFromLoginPage(): void
     {
         $instance = m::mock(LoginController::class);
-        $instance->shouldNotReceive('getEventManager->attach');
+        $instance->shouldAllowMockingMethod('getEventManager')->shouldNotReceive('getEventManager');
         $container = m::mock(ContainerInterface::class);
         $container->shouldNotReceive('get');
 

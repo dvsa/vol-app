@@ -51,9 +51,9 @@ final class FailedTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturnUsing(
                 function (QueueEntity $entity) use ($id, $expectedLastErr) {
-                    $this->assertEquals($id, $entity->getId());
-                    $this->assertEquals($expectedLastErr, $entity->getLastError());
-                    $this->assertEquals(QueueEntity::STATUS_FAILED, $entity->getStatus()->getId());
+                    $this->assertSame($id, $entity->getId());
+                    $this->assertSame($expectedLastErr, $entity->getLastError());
+                    $this->assertSame(QueueEntity::STATUS_FAILED, $entity->getStatus()->getId());
                 }
             );
 
@@ -61,9 +61,9 @@ final class FailedTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['Queue item marked failed'], $result->getMessages());
+        $this->assertSame(['Queue item marked failed'], $result->getMessages());
 
-        $this->assertEquals(QueueEntity::STATUS_FAILED, $mockQueueEntity->getStatus()->getId());
+        $this->assertSame(QueueEntity::STATUS_FAILED, $mockQueueEntity->getStatus()->getId());
     }
 
     public static function dpTestHandleCommand(): array

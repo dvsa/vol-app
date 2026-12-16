@@ -24,10 +24,10 @@ final class LinkBackTest extends MockeryTestCase
     protected function setUp(): void
     {
         $this->mockView = m::mock(\Laminas\View\Renderer\RendererInterface::class)
-            ->shouldReceive('translate')
+            ->shouldAllowMockingMethod('translate')->shouldReceive('translate')
             ->zeroOrMoreTimes()
             ->andReturnUsing(
-                static fn($arg) => '_TRLTD_' . $arg
+                static fn(string $arg) => '_TRLTD_' . $arg
             )
             ->getMock();
 
@@ -44,7 +44,7 @@ final class LinkBackTest extends MockeryTestCase
         $sut = new LinkBack($this->mockRequest)
             ->setView($this->mockView);
 
-        $this->assertEquals($expect, $sut->__invoke($params));
+        $this->assertSame($expect, $sut->__invoke($params));
     }
 
     /**
@@ -55,7 +55,9 @@ final class LinkBackTest extends MockeryTestCase
     public static function dpTestInvoke(): array
     {
         $mockHeader = m::mock(\Laminas\Http\Header\HeaderInterface::class);
-        $mockHeader->shouldReceive('uri->getPath')->atMost(1)->andReturn('unit_URL');
+        $uri = m::mock();
+        $mockHeader->shouldAllowMockingMethod('uri')->shouldReceive('uri')->andReturn($uri);
+        $uri->shouldReceive('getPath')->atMost(1)->andReturn('unit_URL');
 
         return [
             //  parameter not set, no referer page

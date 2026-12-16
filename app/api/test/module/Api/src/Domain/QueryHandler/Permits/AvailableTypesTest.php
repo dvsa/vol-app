@@ -15,13 +15,13 @@ use DateTime;
 
 final class AvailableTypesTest extends QueryHandlerTestCase
 {
-    private $irhpPermitType1;
+    private IrhpPermitType&m\MockInterface $irhpPermitType1;
 
-    private $irhpPermitType2;
+    private IrhpPermitType&m\MockInterface $irhpPermitType2;
 
-    private $irhpPermitType3;
+    private IrhpPermitType&m\MockInterface $irhpPermitType3;
 
-    private $irhpPermitTypes;
+    private array $irhpPermitTypes;
 
     public function setUp(): void
     {
@@ -33,15 +33,15 @@ final class AvailableTypesTest extends QueryHandlerTestCase
         ];
 
         $this->irhpPermitType1 = m::mock(IrhpPermitType::class);
-        $this->irhpPermitType1->shouldReceive('isEcmtShortTerm')
+        $this->irhpPermitType1->shouldReceive('isEcmtShortTerm')->withNoArgs()
             ->andReturn(false);
 
         $this->irhpPermitType2 = m::mock(IrhpPermitType::class);
-        $this->irhpPermitType2->shouldReceive('isEcmtShortTerm')
+        $this->irhpPermitType2->shouldReceive('isEcmtShortTerm')->withNoArgs()
             ->andReturn(true);
 
         $this->irhpPermitType3 = m::mock(IrhpPermitType::class);
-        $this->irhpPermitType3->shouldReceive('isEcmtShortTerm')
+        $this->irhpPermitType3->shouldReceive('isEcmtShortTerm')->withNoArgs()
             ->andReturn(false);
 
         $this->irhpPermitTypes = [
@@ -73,7 +73,7 @@ final class AvailableTypesTest extends QueryHandlerTestCase
             $this->irhpPermitType3
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'types' => $expectedIrhpPermitTypes,
                 'hasTypes' => true,
@@ -101,7 +101,7 @@ final class AvailableTypesTest extends QueryHandlerTestCase
             $this->irhpPermitType3
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'types' => $expectedIrhpPermitTypes,
                 'hasTypes' => true,
@@ -119,7 +119,7 @@ final class AvailableTypesTest extends QueryHandlerTestCase
             ->with(m::type(DateTime::class))
             ->andReturn([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'types' => [],
                 'hasTypes' => false,

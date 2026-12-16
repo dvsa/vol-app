@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace OlcsTest\Form;
 
+use Olcs\Form\Message;
+
 /**
  * MessageTest
  *
@@ -11,10 +13,7 @@ namespace OlcsTest\Form;
  */
 final class MessageTest extends \Mockery\Adapter\Phpunit\MockeryTestCase
 {
-    /**
-     * @var \Olcs\Form\Message
-     */
-    private $sut;
+    private Message $sut;
 
     public function setUp(): void
     {

@@ -18,6 +18,7 @@ use Dvsa\Olcs\Api\Entity\OtherLicence\OtherLicence as OtherLicenceEntity;
 use Dvsa\Olcs\Transfer\Command\OtherLicence\DeleteOtherLicence as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * Update Other Licence Test
@@ -38,10 +39,10 @@ final class DeleteOtherLicenceTest extends AbstractCommandHandlerTestCase
     {
         $command = $this->getCommand();
 
-        $otherLicence = m::mock(OtherLicenceEntity::class)->shouldReceive('getApplication')
+        $otherLicence = m::mock(OtherLicenceEntity::class)->shouldReceive('getApplication')->withNoArgs()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getId')
+                m::mock(Application::class)
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(1)
                 ->once()
                 ->getMock()
@@ -61,6 +62,7 @@ final class DeleteOtherLicenceTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($otherLicence)
             ->times(3)
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);
@@ -79,10 +81,10 @@ final class DeleteOtherLicenceTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
-    protected function getCommand(): mixed
+    private function getCommand(): mixed
     {
         $data = [
             'ids' => [1, 2, 3]

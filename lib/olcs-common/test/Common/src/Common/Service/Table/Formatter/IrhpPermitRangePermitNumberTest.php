@@ -39,7 +39,7 @@ final class IrhpPermitRangePermitNumberTest extends MockeryTestCase
     public function testFormat($data, $expected): void
     {
 
-        $this->urlHelper->shouldReceive('fromRoute')
+        $this->urlHelper->expects('fromRoute')
             ->with(
                 'admin-dashboard/admin-permits/ranges',
                 [
@@ -50,7 +50,7 @@ final class IrhpPermitRangePermitNumberTest extends MockeryTestCase
             )
             ->andReturn('WINDOW_EDIT_URL');
 
-        $this->assertEquals($expected, $this->sut->format($data, []));
+        $this->assertSame($expected, $this->sut->format($data, []));
     }
 
     /**

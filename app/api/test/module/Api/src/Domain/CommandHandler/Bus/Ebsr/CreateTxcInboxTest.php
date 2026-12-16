@@ -46,8 +46,8 @@ final class CreateTxcInboxTest extends AbstractCommandHandlerTestCase
 
         $zipDocument = m::mock(DocumentEntity::class);
         $ebsrSubmission = m::mock(EbsrSubmissionEntity::class);
-        $ebsrSubmission->shouldReceive('getOrganisation')->once()->andReturn($organisation);
-        $ebsrSubmission->shouldReceive('getDocument')->once()->andReturn($zipDocument);
+        $ebsrSubmission->shouldReceive('getOrganisation')->withNoArgs()->once()->andReturn($organisation);
+        $ebsrSubmission->shouldReceive('getDocument')->withNoArgs()->once()->andReturn($zipDocument);
         $ebsrSubmissions = new ArrayCollection([$ebsrSubmission]);
 
         $localAuthorityDescription = 'local authority description';
@@ -56,11 +56,11 @@ final class CreateTxcInboxTest extends AbstractCommandHandlerTestCase
         $localAuthorities = new ArrayCollection([$localAuthority]);
 
         $busReg = m::mock(BusRegEntity::class);
-        $busReg->shouldReceive('getEbsrSubmissions')->once()->andReturn($ebsrSubmissions);
-        $busReg->shouldReceive('getLocalAuthoritys')->once()->andReturn($localAuthorities);
-        $busReg->shouldReceive('isFromEbsr')->twice()->andReturn(true);
-        $busReg->shouldReceive('getVariationNo')->twice()->andReturn(123456);
-        $busReg->shouldReceive('setTxcInboxs')->once()->with(m::type(ArrayCollection::class));
+        $busReg->shouldReceive('getEbsrSubmissions')->withNoArgs()->once()->andReturn($ebsrSubmissions);
+        $busReg->shouldReceive('getLocalAuthoritys')->withNoArgs()->once()->andReturn($localAuthorities);
+        $busReg->shouldReceive('isFromEbsr')->withNoArgs()->twice()->andReturn(true);
+        $busReg->shouldReceive('getVariationNo')->withNoArgs()->twice()->andReturn(123456);
+        $busReg->shouldReceive('setTxcInboxs')->once()->with(m::type(ArrayCollection::class))->andReturnNull();
 
         $command = Cmd::create(['id' => $busRegId]);
 
@@ -70,7 +70,8 @@ final class CreateTxcInboxTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Bus']->shouldReceive('save')
             ->once()
-            ->with(m::type(BusRegEntity::class));
+            ->with(m::type(BusRegEntity::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -79,6 +80,6 @@ final class CreateTxcInboxTest extends AbstractCommandHandlerTestCase
             'Txc Inbox record created for ' . $organisationName
         ];
 
-        $this->assertEquals($expected, $result->getMessages());
+        $this->assertSame($expected, $result->getMessages());
     }
 }

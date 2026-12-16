@@ -49,10 +49,10 @@ final class OppositionEntityTest extends EntityTester
         $this->assertSame($mockOpposer, $sut->getOpposer());
         $this->assertSame($oppositionType, $sut->getOppositionType());
 
-        $this->assertEquals($isValid, $sut->getIsValid());
-        $this->assertEquals($isWithdraw, $sut->getIsWithdrawn());
-        $this->assertEquals($isCopied, $sut->getIsCopied());
-        $this->assertEquals($isInTime, $sut->getIsInTime());
-        $this->assertEquals($isWillingToAttendPi, $sut->getIsWillingToAttendPi());
+        $this->assertSame($isValid, $sut->getIsValid());
+        $this->assertSame($isWithdraw, $sut->getIsWithdrawn());
+        $this->assertSame($isCopied, $sut->getIsCopied());
+        $this->assertSame($isInTime, $sut->getIsInTime());
+        $this->assertSame($isWillingToAttendPi, $sut->getIsWillingToAttendPi());
     }
 }

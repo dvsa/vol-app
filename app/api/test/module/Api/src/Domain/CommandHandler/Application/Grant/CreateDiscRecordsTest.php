@@ -68,12 +68,12 @@ final class CreateDiscRecordsTest extends AbstractCommandHandlerTestCase
 
         $application->updateTotAuthHgvVehicles(10);
 
-        $application->shouldReceive('isPsv')
+        $application->expects('isPsv')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('getActiveVehicles')
+            ->shouldReceive('getActiveVehicles')->withNoArgs()->once()
             ->andReturn($activeVehicles);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -90,7 +90,7 @@ final class CreateDiscRecordsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithLicenceVehicles(): void
@@ -122,19 +122,20 @@ final class CreateDiscRecordsTest extends AbstractCommandHandlerTestCase
 
         $application->updateTotAuthHgvVehicles(10);
 
-        $application->shouldReceive('isPsv')
+        $application->expects('isPsv')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getActiveVehicles')
+            ->shouldReceive('getActiveVehicles')->withNoArgs()->once()
             ->andReturn($activeVehicles);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('CreatePsvDiscs');
@@ -149,12 +150,12 @@ final class CreateDiscRecordsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame('2015-01-01', $licenceVehicle1->getSpecifiedDate()->format('Y-m-d'));
         $this->assertSame(date('Y-m-d'), $licenceVehicle2->getSpecifiedDate()->format('Y-m-d'));
-        $this->assertEquals(null, $licenceVehicle1->getInterimApplication());
-        $this->assertEquals(null, $licenceVehicle2->getInterimApplication());
+        $this->assertSame(null, $licenceVehicle1->getInterimApplication());
+        $this->assertSame(null, $licenceVehicle2->getInterimApplication());
     }
 
     public function testHandleCommandWithLicenceVehiclesGoods(): void
@@ -188,19 +189,20 @@ final class CreateDiscRecordsTest extends AbstractCommandHandlerTestCase
 
         $application->updateTotAuthHgvVehicles(10);
 
-        $application->shouldReceive('isPsv')
+        $application->expects('isPsv')->withNoArgs()
             ->andReturn(false)
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('getActiveVehicles')
+            ->shouldReceive('getActiveVehicles')->withNoArgs()->once()
             ->andReturn($activeVehicles);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('CreateGoodsDiscs');
@@ -215,6 +217,6 @@ final class CreateDiscRecordsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

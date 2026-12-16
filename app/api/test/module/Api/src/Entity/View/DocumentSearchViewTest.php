@@ -9,11 +9,9 @@ use Dvsa\Olcs\Api\Entity\View\DocumentSearchView;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Entity\View\DocumentSearchView::class)]
 final class DocumentSearchViewTest extends \PHPUnit\Framework\TestCase
 {
-    /** @var DocumentSearchView */
-    protected $sut;
+    private DocumentSearchView $sut;
 
-    /**  @var array */
-    protected $testData;
+    private array $testData;
 
     public function setUp(): void
     {
@@ -64,7 +62,7 @@ final class DocumentSearchViewTest extends \PHPUnit\Framework\TestCase
                 $this->sut->{'set' . $methodName}($value);
             }
 
-            $this->assertEquals($value, $this->sut->{'get' . $methodName}());
+            $this->assertSame($value, $this->sut->{'get' . $methodName}());
         }
     }
 

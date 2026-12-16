@@ -16,11 +16,9 @@ final class ApplicationStatusTest extends AbstractListDataServiceTestCase
 {
     public const int ORG_ID = 9999;
 
-    /** @var ApplicationStatus */
-    private $sut;
+    private ApplicationStatus $sut;
 
-    /** @var  \Laminas\Http\Response | m\MockInterface */
-    private $mockResp;
+    private Response&m\MockInterface $mockResp;
 
     protected function setUp(): void
     {
@@ -35,7 +33,7 @@ final class ApplicationStatusTest extends AbstractListDataServiceTestCase
     {
         $this->sut->setOrgId('unit_Org');
 
-        $this->assertEquals('unit_Org', $this->sut->getOrgId());
+        $this->assertSame('unit_Org', $this->sut->getOrgId());
     }
 
     public function testFetchListData(): void
@@ -48,22 +46,22 @@ final class ApplicationStatusTest extends AbstractListDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function (Qry $qry) {
-                    $this->assertEquals(self::ORG_ID, $qry->getOrganisation());
+                    $this->assertSame(self::ORG_ID, $qry->getOrganisation());
 
                     return $this->query;
                 }
             );
 
         $this->mockResp
-            ->shouldReceive('isOk')->once()->andReturn(true)
-            ->shouldReceive('getResult')->once()->andReturn($results);
+            ->shouldReceive('isOk')->withNoArgs()->once()->andReturn(true)
+            ->getMock()->shouldAllowMockingMethod('getResult')->shouldReceive('getResult')->withNoArgs()->once()->andReturn($results);
 
         $this->mockHandleQuery($this->mockResp);
 
         $this->sut->setOrgId(self::ORG_ID);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
-        $this->assertEquals($results['results'], $this->sut->fetchListData()); //ensure data is cached
+        $this->assertSame($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData()); //ensure data is cached
     }
 
     public function testFetchListDataWithException(): void
@@ -75,7 +73,7 @@ final class ApplicationStatusTest extends AbstractListDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $this->mockResp->shouldReceive('isOk')->once()->andReturn(false);
+        $this->mockResp->shouldReceive('isOk')->withNoArgs()->once()->andReturn(false);
 
         $this->mockHandleQuery($this->mockResp);
 

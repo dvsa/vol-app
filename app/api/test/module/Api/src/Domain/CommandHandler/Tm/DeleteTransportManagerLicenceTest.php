@@ -64,7 +64,7 @@ final class DeleteTransportManagerLicenceTest extends AbstractCommandHandlerTest
                 ]
             )
             ->shouldReceive('delete')
-            ->with($tmLicence);
+            ->with($tmLicence)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -76,6 +76,6 @@ final class DeleteTransportManagerLicenceTest extends AbstractCommandHandlerTest
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

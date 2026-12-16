@@ -24,7 +24,7 @@ final class LinkTest extends MockeryTestCase
         $this->sm = new ServiceManager();
 
         $table = m::mock(TableBuilder::class);
-        $table->expects('getServiceLocator')
+        $table->expects('getServiceLocator')->withNoArgs()
             ->andReturn($this->sm);
 
         $this->sut = new Link($table);
@@ -58,6 +58,6 @@ final class LinkTest extends MockeryTestCase
             ->with('foo', ['id' => 123])
             ->andReturn('URL');
 
-        $this->assertEquals($expected, $this->sut->render($data, $column, $formattedContent));
+        $this->assertSame($expected, $this->sut->render($data, $column, $formattedContent));
     }
 }

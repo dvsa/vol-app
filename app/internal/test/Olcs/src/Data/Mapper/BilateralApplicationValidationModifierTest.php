@@ -17,11 +17,11 @@ use Laminas\InputFilter\InputFilter;
  */
 final class BilateralApplicationValidationModifierTest extends MockeryTestCase
 {
-    private $form;
+    private Form&m\MockInterface $form;
 
-    private $applicationFormPopulator;
+    private ApplicationFormPopulator&m\MockInterface $applicationFormPopulator;
 
-    private $bilateralApplicationValidationModifier;
+    private BilateralApplicationValidationModifier $bilateralApplicationValidationModifier;
 
     #[\Override]
     public function setUp(): void
@@ -44,9 +44,10 @@ final class BilateralApplicationValidationModifierTest extends MockeryTestCase
 
         $this->applicationFormPopulator->shouldReceive('populate')
             ->with($this->form, $data)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             $data,
             $this->bilateralApplicationValidationModifier->mapForFormOptions($data, $this->form)
         );
@@ -91,13 +92,15 @@ final class BilateralApplicationValidationModifierTest extends MockeryTestCase
         $chPeriodsInputFilter = m::mock(InputFilter::class);
         $chPeriodsInputFilter->shouldReceive('remove')
             ->with('period42')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $chPeriodsInputFilter->shouldReceive('remove')
             ->with('period44')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $chInput = m::mock(Input::class);
-        $chInput->shouldReceive('get')
+        $chInput->shouldAllowMockingMethod('get')->expects('get')
             ->with('periods')
             ->andReturn($chPeriodsInputFilter);
 
@@ -106,31 +109,33 @@ final class BilateralApplicationValidationModifierTest extends MockeryTestCase
         ];
 
         $countriesInputFilter = m::mock(InputFilter::class);
-        $countriesInputFilter->shouldReceive('getInputs')
+        $countriesInputFilter->expects('getInputs')
             ->withNoArgs()
             ->andReturn($countryInputs);
         $countriesInputFilter->shouldReceive('remove')
             ->with('NO')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $inputFilter = m::mock(InputFilter::class);
         $inputFilter
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('fields')
             ->andReturnSelf()
             ->shouldReceive('get')
-            ->with('countries')
+            ->with('countries')->once()
             ->andReturn($countriesInputFilter);
 
-        $this->form->shouldReceive('getInputFilter')
+        $this->form->expects('getInputFilter')
             ->withNoArgs()
             ->andReturn($inputFilter);
 
         $this->applicationFormPopulator->shouldReceive('populate')
             ->with($this->form, $data)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             $data,
             $this->bilateralApplicationValidationModifier->mapForFormOptions($data, $this->form)
         );

@@ -17,8 +17,8 @@ final class GeneratePermitDocumentTest extends \PHPUnit\Framework\TestCase
             'irhpPermit' => 2,
         ]);
 
-        $this->assertEquals(2, $command->getIrhpPermit());
-        $this->assertEquals(
+        $this->assertSame(2, $command->getIrhpPermit());
+        $this->assertSame(
             [
                 'irhpPermit' => 2,
             ],

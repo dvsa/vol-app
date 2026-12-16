@@ -24,16 +24,14 @@ use Mockery as m;
 
 final class PrintJobTest extends AbstractCommandHandlerTestCase
 {
-    public $mockFileUploader;
-    public $config;
+    public ContentStoreFileUploader&m\MockInterface $mockFileUploader;
+    public array $config;
     /** @var  CommandHandler | m\MockInterface */
     protected $sut;
 
-    /** @var m\MockInterface | \Dvsa\Olcs\Api\Service\ConvertToPdf\WebServiceClient  */
-    private $convertToPdfService;
-    /** @var m\MockInterface | \Dvsa\Olcs\Api\Entity\User\User */
-    private $mockUser;
-    private $mockDocument;
+    private WebServiceClient&m\MockInterface $convertToPdfService;
+    private User&m\MockInterface $mockUser;
+    private Document&m\MockInterface $mockDocument;
 
     public function setUp(): void
     {
@@ -118,7 +116,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
 
         $this->expectPrintFile(0, true, 0, 'PRINT_USER', 999);
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -146,11 +144,12 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn('TEMP_FILE.rtf');
 
-        $this->convertToPdfService->shouldReceive('convert')->with('TEMP_FILE.rtf', 'TEMP_FILE.pdf')->once();
+        $this->convertToPdfService->shouldReceive('convert')->with('TEMP_FILE.rtf', 'TEMP_FILE.pdf')->once()
+            ->andReturnNull();
 
         $this->expectLpr('Anonymous', 0, true, 1);
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -181,7 +180,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
         $this->convertToPdfService->shouldReceive('convert')->with('TEMP_FILE.rtf', 'TEMP_FILE.pdf')->once()
             ->andThrow(\Dvsa\Olcs\Api\Domain\Exception\RestResponseException::class, 'TEST MESSAGE');
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $this->expectException(NotReadyException::class);
         $this->expectExceptionMessage('Error generating the PDF TEMP_FILE.rtf : TEST MESSAGE');
@@ -215,7 +214,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
         $this->convertToPdfService->shouldReceive('convert')->with('TEMP_FILE.rtf', 'TEMP_FILE.pdf')->once()
             ->andThrow(\Laminas\Http\Client\Adapter\Exception\TimeoutException::class, 'Timeout');
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $this->expectException(NotReadyException::class);
         $this->expectExceptionMessage('Error generating the PDF TEMP_FILE.rtf : Timeout');
@@ -240,7 +239,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
 
         $this->expectPrintFile();
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -265,7 +264,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
 
         $this->expectPrintFile(1);
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $this->expectException(NotReadyException::class);
         $this->expectExceptionMessage('Error generating the PDF : OUTPUT PDF');
@@ -290,7 +289,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
 
         $this->expectPrintFile(0, false);
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $this->expectException(NotReadyException::class);
         $this->expectExceptionMessage('PDF file does not exist : TEMP_FILE.pdf');
@@ -315,7 +314,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
 
         $this->expectPrintFile(0, true, 1);
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $this->expectException(NotReadyException::class);
         $this->expectExceptionMessage('Error executing lpr command : OUTPUT LPR');
@@ -344,7 +343,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
 
         $this->expectPrintFile();
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -378,7 +377,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
             ->with("soffice --headless --convert-to pdf:writer_pdf_Export --outdir /tmp 'TEMP_FILE.rtf' 2>&1", [], 0)
             ->once()
             ->andReturnUsing(
-                function ($command, &$output, &$result) {
+                function (string $command, array &$output, int &$result) {
                     $result = 0;
                     $output = ['OUTPUT PDF'];
                 }
@@ -402,7 +401,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
             )
             ->once()
             ->andReturnUsing(
-                function ($command, &$output, &$result) {
+                function (string $command, array &$output, int &$result) {
                     $result = 0;
                     $output = ['OUTPUT PDF2'];
                 }
@@ -417,7 +416,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
             )
             ->once()
             ->andReturnUsing(
-                function ($command, &$output, &$result) {
+                function (string $command, array &$output, int &$result) {
                     $result = 0;
                     $output = ['PDF FILES MERGED'];
                 }
@@ -440,13 +439,13 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
                 0
             )->once()
             ->andReturnUsing(
-                function ($command, &$output, &$result) {
+                function (string $command, array &$output, int &$result) {
                     $result = 0;
                     $output = ['OUTPUT LPR'];
                 }
             );
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -480,7 +479,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
             ->with("soffice --headless --convert-to pdf:writer_pdf_Export --outdir /tmp 'TEMP_FILE.rtf' 2>&1", [], 0)
             ->once()
             ->andReturnUsing(
-                function ($command, &$output, &$result) {
+                function (string $command, array &$output, int &$result) {
                     $result = 0;
                     $output = ['OUTPUT PDF'];
                 }
@@ -504,7 +503,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
             )
             ->once()
             ->andReturnUsing(
-                function ($command, &$output, &$result) {
+                function (string $command, array &$output, int &$result) {
                     $result = 0;
                     $output = ['OUTPUT PDF2'];
                 }
@@ -519,7 +518,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
             )
             ->once()
             ->andReturnUsing(
-                function ($command, &$output, &$result) {
+                function (string $command, array &$output, int &$result) {
                     $result = 1;
                     $output = ['PDF MERGE ERROR'];
                 }
@@ -542,7 +541,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
                 0
             )->never();
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $this->expectException(NotReadyException::class);
         $this->expectExceptionMessage('Error executing pdfunite command : PDF MERGE ERROR');
@@ -615,7 +614,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
 
         $this->expectPrintFile();
 
-        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once();
+        $this->sut->shouldReceive('deleteTempFiles')->withNoArgs()->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -641,7 +640,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
             ->andReturn('TESTING-STUB-LICENCE:34');
 
         $this->repoMap['Document']->shouldReceive('save')->once()->andReturnUsing(
-            function ($document) {
+            function (Document $document) {
                 $this->assertSame('PRINT DESC', $document->getDescription());
                 $this->assertSame(34, $document->getLicence()->getId());
             }
@@ -665,13 +664,13 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
             ->andReturn('TESTING-STUB-LICENCE:34');
 
         $this->repoMap['Document']->shouldReceive('save')->once()->andReturnUsing(
-            function ($document) {
+            function (Document $document) {
                 $this->assertSame('PRINT DESC', $document->getDescription());
                 $this->assertSame(34, $document->getLicence()->getId());
             }
         );
         $this->repoMap['Document']->shouldReceive('save')->once()->andReturnUsing(
-            function ($document) {
+            function (Document $document) {
                 $this->assertSame('PRINT DESC2', $document->getDescription());
                 $this->assertSame(34, $document->getLicence()->getId());
             }
@@ -695,7 +694,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
             ->with("soffice --headless --convert-to pdf:writer_pdf_Export --outdir /tmp 'TEMP_FILE.rtf' 2>&1", [], 0)
             ->once()
             ->andReturnUsing(
-                function ($command, &$output, &$result) use ($commandPdfResult) {
+                function (string $command, array &$output, int &$result) use ($commandPdfResult) {
                     $result = $commandPdfResult;
                     $output = ['OUTPUT PDF'];
                 }
@@ -734,7 +733,7 @@ final class PrintJobTest extends AbstractCommandHandlerTestCase
                 0
             )->once()
             ->andReturnUsing(
-                function ($command, &$output, &$result) use ($commandLprResult) {
+                function (string $command, array &$output, int &$result) use ($commandLprResult) {
                     $result = $commandLprResult;
                     $output = ['OUTPUT LPR'];
                 }

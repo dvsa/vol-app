@@ -178,7 +178,7 @@ final class UpdateAddressesStatusTest extends AbstractUpdateStatusTestCase
 
     public function testExternalWithoutSmsIsCompleteWhenCaptureOff(): void
     {
-        $this->toggleService->shouldReceive('isEnabled')
+        $this->toggleService->expects('isEnabled')
             ->with(FeatureToggle::SMS_NUMBER_CAPTURE)
             ->andReturn(false);
         $this->setupIsExternalUser(true);

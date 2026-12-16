@@ -18,6 +18,7 @@ use Dvsa\Olcs\Api\Entity\Application\ApplicationOperatingCentre;
 use Dvsa\Olcs\Api\Entity\OperatingCentre\OperatingCentre;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * Delete Application Links Test
@@ -62,21 +63,24 @@ final class DeleteApplicationLinksTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $aoc1
-            ->shouldReceive('getApplication->isUnderConsideration')
+        $application = m::mock(Application::class);
+        $aoc1->expects('getApplication')->withNoArgs()->andReturn($application);
+        $application->expects('isUnderConsideration')->withNoArgs()
             ->andReturn(true);
 
-        $aoc2
-            ->shouldReceive('getApplication->isUnderConsideration')
+        $applicationMock = m::mock(Application::class);
+        $aoc2->expects('getApplication')->withNoArgs()->andReturn($applicationMock);
+        $applicationMock->expects('isUnderConsideration')->withNoArgs()
             ->andReturn(false);
 
-        $oc->shouldReceive('getApplications')
+        $oc->shouldReceive('getApplications')->withNoArgs()->twice()
             ->andReturn([$aoc1, $aoc2]);
 
         $this->repoMap['ApplicationOperatingCentre']
             ->shouldReceive('delete')
             ->with($aoc1)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -87,6 +91,6 @@ final class DeleteApplicationLinksTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

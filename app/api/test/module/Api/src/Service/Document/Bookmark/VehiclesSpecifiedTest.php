@@ -29,7 +29,7 @@ final class VehiclesSpecifiedTest extends MockeryTestCase
 
     public function testGetQueryCriteriaKeepsSpecifiedVehiclesNotRemovedWhenTheVehicleListIsLoaded(): void
     {
-        $licence = m::mock(Licence::class)->shouldIgnoreMissing();
+        $licence = m::mock(Licence::class);
 
         $specified = new LicenceVehicle($licence, new Vehicle());
         $specified->setSpecifiedDate('2026-01-02T03:04:05+0000');
@@ -54,7 +54,7 @@ final class VehiclesSpecifiedTest extends MockeryTestCase
         $bookmark = new VehiclesSpecified();
         $bookmark->setData([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $bookmark->render()
         );
@@ -166,7 +166,7 @@ final class VehiclesSpecifiedTest extends MockeryTestCase
         $bookmark->setParser($mockParser);
 
         $rendered = 'header|row1|row2|row3|row4|' . str_repeat('emptyrow|', 11);
-        $this->assertEquals(
+        $this->assertSame(
             $rendered,
             $bookmark->render()
         );
@@ -269,7 +269,7 @@ final class VehiclesSpecifiedTest extends MockeryTestCase
         $bookmark->setParser($mockParser);
 
         $rendered = 'header|row1|row2|row3|row4|' . str_repeat('emptyrow|', 11);
-        $this->assertEquals(
+        $this->assertSame(
             $rendered,
             $bookmark->render()
         );

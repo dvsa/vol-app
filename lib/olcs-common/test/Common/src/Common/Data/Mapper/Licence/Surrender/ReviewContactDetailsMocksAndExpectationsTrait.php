@@ -138,19 +138,19 @@ trait ReviewContactDetailsMocksAndExpectationsTrait
     protected function mockTranslatorForContactDetails($mockTranslator): void
     {
         $mockTranslator
-            ->shouldReceive('translate')
+            ->expects('translate')
             ->with('contact-details')
             ->andReturn('contact details');
         $mockTranslator
-            ->shouldReceive('translate')
+            ->expects('translate')
             ->with('contact-number')
             ->andReturn('contact number');
         $mockTranslator
-            ->shouldReceive('translate')
+            ->expects('translate')
             ->with('secondary-contact-number')
             ->andReturn('secondary contact number');
         $mockTranslator
-            ->shouldReceive('translate')
+            ->expects('translate')
             ->with('Email')
             ->andReturn('Email');
     }
@@ -167,19 +167,19 @@ trait ReviewContactDetailsMocksAndExpectationsTrait
     protected function mockTranslatorForLicenceDetails($mockTranslator): void
     {
         $mockTranslator
-            ->shouldReceive('translate')
+            ->expects('translate')
             ->with('licence-details')
             ->andReturn('licence details');
         $mockTranslator
-            ->shouldReceive('translate')
+            ->expects('translate')
             ->with('licence-number-full')
             ->andReturn('licence number');
         $mockTranslator
-            ->shouldReceive('translate')
+            ->expects('translate')
             ->with('name-of-licence-holder')
             ->andReturn('name of licence holder');
         $mockTranslator
-            ->shouldReceive('translate')
+            ->expects('translate')
             ->with('trading-name')
             ->andReturn('trading name');
     }
@@ -187,19 +187,19 @@ trait ReviewContactDetailsMocksAndExpectationsTrait
     protected function mockTranslatorForCorrespondenceAddress($mockTranslator): void
     {
         $mockTranslator
-            ->shouldReceive('translate')
+            ->expects('translate')
             ->with('correspondence-address')
             ->andReturn('correspondence address');
         $mockTranslator
-            ->shouldReceive('translate')
+            ->expects('translate')
             ->with('address')
             ->andReturn('address');
         $mockTranslator
-            ->shouldReceive('translate')
+            ->expects('translate')
             ->with('address_townCity')
             ->andReturn('town/city');
         $mockTranslator
-            ->shouldReceive('translate')
+            ->expects('translate')
             ->with('address_country')
             ->andReturn('country');
     }

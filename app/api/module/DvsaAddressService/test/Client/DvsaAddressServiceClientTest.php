@@ -14,7 +14,7 @@ use GuzzleHttp\Psr7\Response;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 
-class DvsaAddressServiceClientTest extends MockeryTestCase
+final class DvsaAddressServiceClientTest extends MockeryTestCase
 {
     protected DvsaAddressServiceClient $sut;
     protected Client | (m\MockInterface & m\LegacyMockInterface ) $httpClient;
@@ -29,7 +29,8 @@ class DvsaAddressServiceClientTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\Test]
     public function fetchByQueryReturnsArrayOfAddressModel(): void
     {
-        $this->httpClient->shouldReceive('get')->andReturn($this->generateResponse(200, [
+        $this->httpClient->expects('get')
+            ->with('/search', ['query' => ['query' => 'NG2 1AW']])->andReturn($this->generateResponse(200, [
             [
                 "address_line1" => "H M R C",
                 "address_line2" => "1 UNITY SQUARE",
@@ -53,7 +54,8 @@ class DvsaAddressServiceClientTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\Test]
     public function fetchByQueryReturnsArrayOfMultipleAddressModel(): void
     {
-        $this->httpClient->shouldReceive('get')->andReturn($this->generateResponse(200, [
+        $this->httpClient->expects('get')
+            ->with('/search', ['query' => ['query' => 'NG2 1AW']])->andReturn($this->generateResponse(200, [
             [
                 "address_line1" => "HMRC",
                 "address_line2" => "1 UNITY SQUARE",
@@ -96,7 +98,7 @@ class DvsaAddressServiceClientTest extends MockeryTestCase
             new Response($httpStatusCode)
         );
 
-        $this->httpClient->shouldReceive('get')->andThrow($exception);
+        $this->httpClient->expects('get')->with('/search', ['query' => ['query' => 'ABC123']])->andThrow($exception);
 
         $this->sut->lookupAddress('ABC123');
     }
@@ -110,7 +112,7 @@ class DvsaAddressServiceClientTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function fetchByQueryConnectExceptionReturnsServiceException()
+    public function fetchByQueryConnectExceptionReturnsServiceException(): void
     {
         $this->expectException(ServiceException::class);
 
@@ -119,13 +121,13 @@ class DvsaAddressServiceClientTest extends MockeryTestCase
             new Request('get', '')
         );
 
-        $this->httpClient->shouldReceive('get')->andThrow($exception);
+        $this->httpClient->expects('get')->with('/search', ['query' => ['query' => 'ABC1234']])->andThrow($exception);
 
         $this->sut->lookupAddress('ABC1234');
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function fetchByQueryRequestExceptionReturnsServiceException()
+    public function fetchByQueryRequestExceptionReturnsServiceException(): void
     {
         $this->expectException(ServiceException::class);
 
@@ -133,19 +135,19 @@ class DvsaAddressServiceClientTest extends MockeryTestCase
             new Request('get', '')
         );
 
-        $this->httpClient->shouldReceive('get')->andThrow($exception);
+        $this->httpClient->expects('get')->with('/search', ['query' => ['query' => 'ABC1234']])->andThrow($exception);
 
         $this->sut->lookupAddress('ABC1234');
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
-    public function fetchByQueryInvalidJsonReturnsServiceException()
+    public function fetchByQueryInvalidJsonReturnsServiceException(): void
     {
         $this->expectException(ServiceException::class);
 
         $exception = new \InvalidArgumentException();
 
-        $this->httpClient->shouldReceive('get')->andThrow($exception);
+        $this->httpClient->expects('get')->with('/search', ['query' => ['query' => 'ABC1234']])->andThrow($exception);
 
         $this->sut->lookupAddress('ABC1234');
     }

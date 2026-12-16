@@ -51,11 +51,11 @@ final class CompanySubsidiaryTest extends QueryHandlerTestCase
         $result = $this->sut->handleQuery($query);
 
         $mockResult
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn($expected);
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

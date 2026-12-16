@@ -32,7 +32,7 @@ final class TranslationKeyEntityTest extends EntityTester
             'description'
         );
         $entity->addTranslationKeyTexts($createTransKeyTexts());
-        $this->assertEquals($expected, $entity->canDelete());
+        $this->assertSame($expected, $entity->canDelete());
     }
 
     public static function canDeleteProvider(): \Iterator
@@ -49,7 +49,7 @@ final class TranslationKeyEntityTest extends EntityTester
         $entity = Entity::create('transKey', 'description');
 
         $this->assertInstanceOf(Entity::class, $entity);
-        $this->assertEquals('transKey', $entity->getTranslationKey());
-        $this->assertEquals('description', $entity->getDescription());
+        $this->assertSame('transKey', $entity->getTranslationKey());
+        $this->assertSame('description', $entity->getDescription());
     }
 }

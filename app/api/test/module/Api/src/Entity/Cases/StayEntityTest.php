@@ -64,7 +64,7 @@ final class StayEntityTest extends EntityTester
             $stayEntity->getOutcome()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedValuesFromEntity['notes'],
             $stayEntity->getNotes()
         );
@@ -74,7 +74,7 @@ final class StayEntityTest extends EntityTester
             $stayEntity->getWithdrawnDate()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedValuesFromEntity['isDvsaNotified'],
             $stayEntity->getDvsaNotified()
         );

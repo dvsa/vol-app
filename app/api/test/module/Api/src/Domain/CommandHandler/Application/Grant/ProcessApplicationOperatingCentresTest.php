@@ -68,25 +68,27 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('addOperatingCentres')->with(m::type(LicenceOperatingCentre::class))->once();
+        $licence->shouldReceive('addOperatingCentres')->with(m::type(LicenceOperatingCentre::class))->once()
+            ->andReturnNull();
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setLicence($licence);
         $application->setOperatingCentres($aocs);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('save')
-            ->with($aoc);
+        $this->repoMap['ApplicationOperatingCentre']->expects('save')
+            ->with($aoc)
+            ->andReturnNull();
 
         $this->repoMap['LicenceOperatingCentre']->shouldReceive('save')
             ->once()
             ->andReturnUsing(
                 function (LicenceOperatingCentre $loc) use ($oc) {
-                    $this->assertEquals(10, $loc->getNoOfVehiclesRequired());
+                    $this->assertSame(10, $loc->getNoOfVehiclesRequired());
                     $this->assertSame($oc, $loc->getOperatingCentre());
                     $this->assertNull($loc->getS4());
                 }
@@ -103,7 +105,7 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertFalse($aoc->getIsInterim());
     }
@@ -137,12 +139,13 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
         $application->setLicence($licence);
         $application->setOperatingCentres($aocs);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('save')
+        $this->repoMap['ApplicationOperatingCentre']->expects('save')
             ->with($aoc)
+            ->andReturnNull()
             ->shouldReceive('findCorrespondingLoc')
             ->once()
             ->with($aoc, $licence)
@@ -152,7 +155,7 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
             ->once()
             ->andReturnUsing(
                 function (LicenceOperatingCentre $loc) use ($oc) {
-                    $this->assertEquals(10, $loc->getNoOfVehiclesRequired());
+                    $this->assertSame(10, $loc->getNoOfVehiclesRequired());
                     $this->assertSame($oc, $loc->getOperatingCentre());
                     $this->assertNull($loc->getS4());
                 }
@@ -169,7 +172,7 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertFalse($aoc->getIsInterim());
     }
@@ -201,12 +204,13 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
         $application->setLicence($licence);
         $application->setOperatingCentres($aocs);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('save')
+        $this->repoMap['ApplicationOperatingCentre']->expects('save')
             ->with($aoc)
+            ->andReturnNull()
             ->shouldReceive('findCorrespondingLoc')
             ->once()
             ->with($aoc, $licence)
@@ -223,7 +227,7 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertFalse($aoc->getIsInterim());
     }
@@ -258,12 +262,13 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
         $application->setLicence($licence);
         $application->setOperatingCentres($aocs);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('save')
+        $this->repoMap['ApplicationOperatingCentre']->expects('save')
             ->with($aoc)
+            ->andReturnNull()
             ->shouldReceive('findCorrespondingLoc')
             ->once()
             ->with($aoc, $licence)
@@ -271,7 +276,8 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
 
         $this->repoMap['LicenceOperatingCentre']->shouldReceive('delete')
             ->once()
-            ->with($loc);
+            ->with($loc)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\OperatingCentre\DeleteConditionUndertakings::class,
@@ -295,7 +301,7 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertFalse($aoc->getIsInterim());
     }
@@ -328,12 +334,13 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
         $application->setLicence($licence);
         $application->setOperatingCentres($aocs);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('save')
+        $this->repoMap['ApplicationOperatingCentre']->expects('save')
             ->with($aoc)
+            ->andReturnNull()
             ->shouldReceive('findCorrespondingLoc')
             ->once()
             ->with($aoc, $licence)
@@ -350,7 +357,7 @@ final class ProcessApplicationOperatingCentresTest extends AbstractCommandHandle
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertFalse($aoc->getIsInterim());
     }

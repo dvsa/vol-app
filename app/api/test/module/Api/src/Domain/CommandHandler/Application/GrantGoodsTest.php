@@ -72,14 +72,16 @@ final class GrantGoodsTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
         $application->setLicence($licence);
-        $application->shouldReceive('getCurrentInterimStatus')->once()->andReturn(ApplicationEntity::INTERIM_STATUS_GRANTED);
+        $application->shouldReceive('getCurrentInterimStatus')
+            ->withNoArgs()->once()->andReturn(ApplicationEntity::INTERIM_STATUS_GRANTED);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('CreateGrantFee');
@@ -96,10 +98,10 @@ final class GrantGoodsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(Licence::LICENCE_STATUS_GRANTED, $licence->getStatus()->getId());
-        $this->assertEquals(ApplicationEntity::APPLICATION_STATUS_GRANTED, $application->getStatus()->getId());
+        $this->assertSame(Licence::LICENCE_STATUS_GRANTED, $licence->getStatus()->getId());
+        $this->assertSame(ApplicationEntity::APPLICATION_STATUS_GRANTED, $application->getStatus()->getId());
     }
 
     public function testHandleCommandCloseTasks(): void
@@ -121,7 +123,7 @@ final class GrantGoodsTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setIsVariation(true);
         $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($application)
-            ->shouldReceive('save')->with($application)->once();
+            ->shouldReceive('save')->with($application)->once()->andReturnNull();
 
         $this->expectedSideEffectAsSystemUser(
             \Dvsa\Olcs\Api\Domain\Command\Application\CloseTexTask::class,
@@ -156,7 +158,7 @@ final class GrantGoodsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandRefund(): void
@@ -176,26 +178,28 @@ final class GrantGoodsTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
         $application->setLicence($licence);
-        $application->shouldReceive('getCurrentInterimStatus')->once()->andReturn(ApplicationEntity::INTERIM_STATUS_REQUESTED);
+        $application->shouldReceive('getCurrentInterimStatus')
+            ->withNoArgs()->once()->andReturn(ApplicationEntity::INTERIM_STATUS_REQUESTED);
 
         $feeEntity = m::mock(Fee::class);
-        $feeEntity->shouldReceive('getFeeType')->andReturn(
-            m::mock(FeeType::class)->shouldReceive('isInterimGrantFee')
+        $feeEntity->expects('getFeeType')->withNoArgs()->andReturn(
+            m::mock(FeeType::class)->shouldReceive('isInterimGrantFee')->withNoArgs()
                 ->once()
                 ->andReturnTrue()
                 ->getMock()
         );
-        $feeEntity->shouldReceive('canRefund')->andReturnTrue();
-        $feeEntity->shouldReceive('getId')->andReturn(1);
+        $feeEntity->expects('canRefund')->withNoArgs()->andReturnTrue();
+        $feeEntity->shouldReceive('getId')->withNoArgs()->times(4)->andReturn(1);
 
         $application->setFees(new ArrayCollection([$feeEntity]));
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('CreateGrantFee');

@@ -17,7 +17,7 @@ final class StripSpacesTest extends \PHPUnit\Framework\TestCase
     public function testFilter($input, $expected): void
     {
         $sut = new StripSpaces();
-        $this->assertEquals($expected, $sut->filter($input));
+        $this->assertSame($expected, $sut->filter($input));
     }
 
     /**

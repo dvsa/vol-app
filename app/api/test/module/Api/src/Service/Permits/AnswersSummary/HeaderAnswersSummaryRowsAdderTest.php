@@ -13,6 +13,8 @@ use Dvsa\Olcs\Api\Service\Permits\AnswersSummary\HeaderAnswersSummaryRowsAdder;
 use Laminas\View\Renderer\RendererInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitType;
 
 /**
  * HeaderAnswersSummaryRowsAdderTest
@@ -25,27 +27,29 @@ final class HeaderAnswersSummaryRowsAdderTest extends MockeryTestCase
 
     public const string TRAFFIC_AREA_NAME = 'Wales';
 
-    private $irhpApplication;
+    private IrhpApplicationEntity&m\MockInterface $irhpApplication;
 
-    private $answersSummaryRowFactory;
+    private AnswersSummaryRowFactory&m\MockInterface $answersSummaryRowFactory;
 
-    private $viewRenderer;
+    private RendererInterface&m\MockInterface $viewRenderer;
 
-    private $headerAnswersSummaryRowsAdder;
+    private HeaderAnswersSummaryRowsAdder $headerAnswersSummaryRowsAdder;
 
     #[\Override]
     public function setUp(): void
     {
         $licence = m::mock(LicenceEntity::class);
-        $licence->shouldReceive('getLicNo')
+        $licence->expects('getLicNo')
             ->withNoArgs()
             ->andReturn(self::LIC_NO);
-        $licence->shouldReceive('getTrafficArea->getName')
+        $trafficArea = m::mock(TrafficArea::class);
+        $licence->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
+        $trafficArea->expects('getName')
             ->withNoArgs()
             ->andReturn(self::TRAFFIC_AREA_NAME);
 
         $this->irhpApplication = m::mock(IrhpApplicationEntity::class);
-        $this->irhpApplication->shouldReceive('getLicence')
+        $this->irhpApplication->expects('getLicence')->withNoArgs()
             ->andReturn($licence);
 
         $this->answersSummaryRowFactory = m::mock(AnswersSummaryRowFactory::class);
@@ -82,7 +86,8 @@ final class HeaderAnswersSummaryRowsAdderTest extends MockeryTestCase
         $answersSummary = m::mock(AnswersSummary::class);
         $answersSummary->shouldReceive('addRow')
             ->once()
-            ->with($answersSummaryRow);
+            ->with($answersSummaryRow)
+            ->andReturnNull();
 
         $this->headerAnswersSummaryRowsAdder->addRows($answersSummary, $this->irhpApplication, true);
     }
@@ -103,7 +108,11 @@ final class HeaderAnswersSummaryRowsAdderTest extends MockeryTestCase
             'trafficAreaName' => self::TRAFFIC_AREA_NAME
         ];
 
-        $this->irhpApplication->shouldReceive('getIrhpPermitType->getName->getDescription')
+        $irhpPermitType = m::mock(IrhpPermitType::class);
+        $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $name = m::mock();
+        $irhpPermitType->expects('getName')->withNoArgs()->andReturn($name);
+        $name->expects('getDescription')
             ->withNoArgs()
             ->andReturn($permitTypeDescription);
 
@@ -132,11 +141,13 @@ final class HeaderAnswersSummaryRowsAdderTest extends MockeryTestCase
         $answersSummary->shouldReceive('addRow')
             ->once()
             ->with($permitTypeAnswersSummaryRow)
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $answersSummary->shouldReceive('addRow')
             ->once()
             ->with($licenceAnswersSummaryRow)
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->headerAnswersSummaryRowsAdder->addRows($answersSummary, $this->irhpApplication, false);
     }

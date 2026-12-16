@@ -47,8 +47,9 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $entity = m::mock(FeatureToggleEntity::class);
         $entity->shouldReceive('update')
             ->once()
-            ->with($configName, $friendlyName, $this->refData[$status]);
-        $entity->shouldReceive('getId')
+            ->with($configName, $friendlyName, $this->refData[$status])
+            ->andReturnSelf();
+        $entity->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn($id);
 
@@ -61,7 +62,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['FeatureToggle']
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(FeatureToggleEntity::class));
+            ->with(m::type(FeatureToggleEntity::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -70,6 +72,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'messages' => ["Feature toggle '" . $id . "' updated"]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

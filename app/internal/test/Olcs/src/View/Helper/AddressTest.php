@@ -15,8 +15,8 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class AddressTest extends MockeryTestCase
 {
-    protected $addressFormatter;
-    protected $sut;
+    private Address&m\MockInterface $addressFormatter;
+    private AddressHelper $sut;
 
     protected function setUp(): void
     {
@@ -36,10 +36,10 @@ final class AddressTest extends MockeryTestCase
 
         $string = 'Unit 9, Shapely Industrial Estate, Harehills, Leeds, LS9 2FA';
 
-        $this->addressFormatter->shouldReceive('format')
+        $this->addressFormatter->expects('format')
             ->with($address, ['addressFields' => ['addressLine1', 'addressLine2', 'addressLine3', 'addressLine4', 'town', 'postcode', 'countryCode']])
             ->andReturn($string);
 
-        $this->assertEquals($string, $this->sut->__invoke($address));
+        $this->assertSame($string, $this->sut->__invoke($address));
     }
 }

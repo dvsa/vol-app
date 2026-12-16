@@ -20,6 +20,7 @@ use Dvsa\Olcs\Api\Entity\User\Team as TeamEntity;
 use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea as TrafficAreaEntity;
 use Dvsa\Olcs\Api\Entity\User\User;
 use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
+use Dvsa\Olcs\Api\Entity\PrintScan\TeamPrinter;
 
 /**
  * Update Team Test
@@ -62,11 +63,11 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ]
         );
 
-        $mockDefaultPrinter = m::mock()
-            ->shouldReceive('getPrinter')
+        $mockDefaultPrinter = m::mock(TeamPrinter::class)
+            ->shouldReceive('getPrinter')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(99)
                 ->once()
                 ->getMock()
@@ -75,22 +76,25 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $mockTeam = m::mock(TeamEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(1)
             ->shouldReceive('setName')
             ->with('foo')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setDescription')
             ->with('bar')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setTrafficArea')
-            ->with($this->references[TrafficAreaEntity::class][5])
-            ->shouldReceive('getDefaultTeamPrinter')
+            ->with($this->references[TrafficAreaEntity::class][5])->once()->andReturnNull()
+            ->shouldReceive('getDefaultTeamPrinter')->withNoArgs()
             ->andReturn($mockDefaultPrinter)
             ->once()
             ->shouldReceive('updateDefaultPrinter')
             ->with('bar')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['Team']
@@ -99,11 +103,12 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn([$mockTeam])
             ->shouldReceive('fetchWithPrinters')
-            ->with(1, \Doctrine\ORM\Query::HYDRATE_OBJECT)
+            ->with(1, \Doctrine\ORM\Query::HYDRATE_OBJECT)->once()
             ->andReturn($mockTeam)
             ->shouldReceive('save')
             ->with($mockTeam)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['Printer']
@@ -116,8 +121,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         $res = $result->toArray();
-        $this->assertEquals(1, $res['id']['team']);
-        $this->assertEquals(['Team updated successfully'], $res['messages']);
+        $this->assertSame(1, $res['id']['team']);
+        $this->assertSame(['Team updated successfully'], $res['messages']);
     }
 
     public function testHandleCommandWithVaidationException(): void
@@ -135,7 +140,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         );
 
         $mockTeam = m::mock()
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(2)
             ->getMock();
 

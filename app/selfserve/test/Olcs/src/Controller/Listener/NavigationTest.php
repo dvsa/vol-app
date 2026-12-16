@@ -65,21 +65,24 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
         $mockEventManager->expects('attach')
             ->with(
                 MvcEvent::EVENT_DISPATCH,
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onDispatch';
                 }),
                 20
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
 
     public function testOnDispatchWithNoReferalAnonymousUser(): void
     {
-        $this->mockAuthService->shouldReceive('getIdentity->isAnonymous')->once()->withNoArgs()->andReturn(true);
+        $identity = m::mock();
+        $this->mockAuthService->shouldReceive('getIdentity')->withNoArgs()->twice()->andReturn($identity);
+        $identity->shouldReceive('isAnonymous')->once()->withNoArgs()->andReturn(true);
 
-        $this->mockAuthService->expects('getIdentity->getUserData')
+        $identity->expects('getUserData')->withNoArgs()
             ->once()
             ->andReturn([
                 'hasOrganisationSubmittedLicenceApplication' => false,
@@ -93,7 +96,8 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
                 ]
             ]);
 
-        $this->mockQuerySender->shouldReceive('featuresEnabled')->with([$this->messagingToggle])->once();
+        $this->mockQuerySender->shouldReceive('featuresEnabled')->with([$this->messagingToggle])->once()
+            ->andReturnNull();
 
         $this->mockNavigation
             ->shouldReceive('findBy')
@@ -121,7 +125,7 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
 
         $this->sut->onDispatch($mockEvent);
 
-        $this->assertEquals(
+        $this->assertSame(
             false,
             $this->mockNavigation->findBy('id', $this->dashboardPermitsKey)->getVisible()
         );
@@ -130,9 +134,11 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpDispatchNoReferer')]
     public function testOnDispatchWithNoReferal(bool $eligibleForPermits): void
     {
-        $this->mockAuthService->shouldReceive('getIdentity->isAnonymous')->once()->withNoArgs()->andReturn(false);
+        $identity = m::mock();
+        $this->mockAuthService->shouldReceive('getIdentity')->withNoArgs()->times(3)->andReturn($identity);
+        $identity->shouldReceive('isAnonymous')->once()->withNoArgs()->andReturn(false);
 
-        $this->mockAuthService->expects('getIdentity->getUserData')
+        $identity->expects('getUserData')->withNoArgs()
             ->times(2)
             ->andReturn([
                 'eligibleForPermits' => $eligibleForPermits,
@@ -147,7 +153,8 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
                 ]
             ]);
 
-        $this->mockQuerySender->shouldReceive('featuresEnabled')->with([$this->messagingToggle])->once();
+        $this->mockQuerySender->shouldReceive('featuresEnabled')->with([$this->messagingToggle])->once()
+            ->andReturnNull();
 
         $this->navigationExpectations();
 
@@ -160,7 +167,7 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
 
         $this->sut->onDispatch($mockEvent);
 
-        $this->assertEquals(
+        $this->assertSame(
             $eligibleForPermits,
             $this->mockNavigation->findBy('id', $this->dashboardPermitsKey)->getVisible()
         );
@@ -188,7 +195,9 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
         $request = m::mock(HttpRequest::class);
         $request->shouldReceive('getHeader')->once()->with('referer')->andReturn($referer);
 
-        $this->mockAuthService->expects('getIdentity->getUserData')
+        $identity = m::mock();
+        $this->mockAuthService->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $identity->expects('getUserData')->withNoArgs()
             ->once()
             ->andReturn([
                 'hasOrganisationSubmittedLicenceApplication' => false,
@@ -202,7 +211,8 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
                 ]
             ]);
 
-        $this->mockQuerySender->shouldReceive('featuresEnabled')->once()->with([$this->messagingToggle]);
+        $this->mockQuerySender->shouldReceive('featuresEnabled')->once()->with([$this->messagingToggle])
+            ->andReturnNull();
 
         $this->navigationExpectations();
 
@@ -220,10 +230,12 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpDispatchWithoutMatchedReferer')]
     public function testOnDispatchWithNoGovUkReferal(bool $eligibleForPermits): void
     {
-        $this->mockAuthService->shouldReceive('getIdentity->isAnonymous')
+        $identity = m::mock();
+        $this->mockAuthService->shouldReceive('getIdentity')->withNoArgs()->times(3)->andReturn($identity);
+        $identity->expects('isAnonymous')->withNoArgs()
             ->andReturn(false);
 
-        $this->mockAuthService->expects('getIdentity->getUserData')
+        $identity->expects('getUserData')->withNoArgs()
             ->times(2)
             ->andReturn([
                 'eligibleForPermits' => $eligibleForPermits,
@@ -250,11 +262,12 @@ final class NavigationTest extends m\Adapter\Phpunit\MockeryTestCase
         $mockEvent = m::mock(\Laminas\Mvc\MvcEvent::class);
         $mockEvent->shouldReceive('getRequest')->once()->withNoArgs()->andReturn($request);
 
-        $this->mockQuerySender->shouldReceive('featuresEnabled')->once()->with([$this->messagingToggle]);
+        $this->mockQuerySender->shouldReceive('featuresEnabled')->once()->with([$this->messagingToggle])
+            ->andReturnNull();
 
         $this->sut->onDispatch($mockEvent);
 
-        $this->assertEquals(
+        $this->assertSame(
             $eligibleForPermits,
             $this->mockNavigation->findBy('id', $this->dashboardPermitsKey)->getVisible()
         );

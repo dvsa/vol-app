@@ -53,7 +53,7 @@ final class LicenceTest extends RepositoryTestCase
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn([$result]);
-        $this->em->expects('lock')->with($result, LockMode::OPTIMISTIC, 1);
+        $this->em->expects('lock')->with($result, LockMode::OPTIMISTIC, 1)->andReturnNull();
 
         $this->assertSame($result, $this->sut->fetchByCaseId(1, Query::HYDRATE_OBJECT, 1));
 
@@ -86,7 +86,7 @@ final class LicenceTest extends RepositoryTestCase
 
     public function testFetchSafetyDetailsByIdNotFound(): void
     {
-        $this->createRealQb()->stubbedQuery()->expects('getResult')->andReturn([]);
+        $this->createRealQb()->stubbedQuery()->expects('getResult')->with(1)->andReturn([]);
 
         $this->expectException(NotFoundException::class);
 
@@ -101,7 +101,7 @@ final class LicenceTest extends RepositoryTestCase
     public function testFetchWithAddressesUsingId(mixed $argument): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleResult')->andReturn('RESULT');
+        $qb->stubbedQuery()->expects('getSingleResult')->withNoArgs()->andReturn('RESULT');
 
         $this->assertSame('RESULT', $this->sut->fetchWithAddressesUsingId($argument));
 
@@ -120,7 +120,7 @@ final class LicenceTest extends RepositoryTestCase
         yield 'an int id' => [1];
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getId')->andReturn(1);
+        $query->shouldAllowMockingMethod('getId')->shouldReceive('getId')->andReturn(1);
         yield 'a query object' => [$query];
     }
 
@@ -173,7 +173,7 @@ final class LicenceTest extends RepositoryTestCase
     public function testFetchByLicNoWithoutAdditionalData(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getOneOrNullResult')->andReturn('RESULT');
+        $qb->stubbedQuery()->expects('getOneOrNullResult')->withNoArgs()->andReturn('RESULT');
 
         $this->assertSame('RESULT', $this->sut->fetchByLicNoWithoutAdditionalData('OB123'));
 
@@ -185,7 +185,7 @@ final class LicenceTest extends RepositoryTestCase
 
     public function testFetchByLicNoWithoutAdditionalDataNotFound(): void
     {
-        $this->createRealQb()->stubbedQuery()->expects('getOneOrNullResult')->andReturnNull();
+        $this->createRealQb()->stubbedQuery()->expects('getOneOrNullResult')->withNoArgs()->andReturnNull();
 
         $this->expectException(NotFoundException::class);
 
@@ -204,21 +204,21 @@ final class LicenceTest extends RepositoryTestCase
         ?string $expectedError,
     ): void {
         $address = m::mock(AddressEntity::class)->makePartial();
-        $address->shouldReceive('isEmpty')->andReturn(!$addressUsable);
+        $address->expects('isEmpty')->withNoArgs()->andReturn(!$addressUsable);
 
         $contactDetails = m::mock(ContactDetailsEntity::class)->makePartial();
-        $contactDetails->shouldReceive('getAddress')->andReturn($address);
+        $contactDetails->shouldReceive('getAddress')->withNoArgs()->twice()->andReturn($address);
 
         $adminUsers = m::mock();
-        $adminUsers->shouldReceive('isEmpty')->andReturn(!$hasAdminUsers);
+        $adminUsers->shouldReceive('isEmpty')->withNoArgs()->andReturn(!$hasAdminUsers);
 
         $organisation = m::mock(OrganisationEntity::class)->makePartial();
-        $organisation->shouldReceive('getIsUnlicensed')->andReturn($unlicensed);
-        $organisation->shouldReceive('getAdminOrganisationUsers')->andReturn($adminUsers);
+        $organisation->shouldReceive('getIsUnlicensed')->withNoArgs()->andReturn($unlicensed);
+        $organisation->shouldReceive('getAdminOrganisationUsers')->withNoArgs()->andReturn($adminUsers);
 
         $licence = m::mock(Entity::class)->makePartial();
-        $licence->shouldReceive('getCorrespondenceCd')->andReturn($contactDetails);
-        $licence->shouldReceive('getOrganisation')->andReturn($organisation);
+        $licence->shouldReceive('getCorrespondenceCd')->withNoArgs()->times(3)->andReturn($contactDetails);
+        $licence->shouldReceive('getOrganisation')->withNoArgs()->andReturn($organisation);
 
         $this->sut->expects('fetchByLicNo')->with('OB123')->andReturn($licence);
 
@@ -248,7 +248,7 @@ final class LicenceTest extends RepositoryTestCase
     public function testFetchByVrm(bool $checkByStatus, string $expectedExtraJoin, string $expectedExtra): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('execute')->withNoArgs();
+        $qb->stubbedQuery()->expects('execute')->withNoArgs()->andReturnNull();
         $qb->stubbedQuery()->expects('getResult')->withNoArgs()->andReturn(['RESULTS']);
 
         $this->assertSame(['RESULTS'], $this->sut->fetchByVrm('ABC123', $checkByStatus));
@@ -327,8 +327,8 @@ final class LicenceTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getOrganisation')->andReturn(723);
-        $query->shouldReceive('getExcludeStatuses')->andReturn(['status1', 'status2']);
+        $query->shouldAllowMockingMethod('getOrganisation')->shouldReceive('getOrganisation')->withNoArgs()->twice()->andReturn(723);
+        $query->shouldAllowMockingMethod('getExcludeStatuses')->shouldReceive('getExcludeStatuses')->withNoArgs()->twice()->andReturn(['status1', 'status2']);
 
         $this->sut->applyListFilters($qb, $query);
 
@@ -569,12 +569,12 @@ final class LicenceTest extends RepositoryTestCase
     private function expectSoftDeleteableDisabledFor(string $entityClass): void
     {
         $filter = m::mock(SoftDeleteableFilter::class);
-        $filter->shouldReceive('disableForEntity')->with($entityClass);
+        $filter->expects('disableForEntity')->with($entityClass)->andReturnNull();
 
         $filters = m::mock(FilterCollection::class);
-        $filters->shouldReceive('isEnabled')->with('soft-deleteable')->andReturnTrue();
-        $filters->shouldReceive('getFilter')->with('soft-deleteable')->andReturn($filter);
+        $filters->expects('isEnabled')->with('soft-deleteable')->andReturnTrue();
+        $filters->expects('getFilter')->with('soft-deleteable')->andReturn($filter);
 
-        $this->em->shouldReceive('getFilters')->withNoArgs()->andReturn($filters);
+        $this->em->shouldReceive('getFilters')->withNoArgs()->twice()->andReturn($filters);
     }
 }

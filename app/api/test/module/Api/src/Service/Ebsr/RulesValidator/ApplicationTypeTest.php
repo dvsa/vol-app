@@ -25,7 +25,7 @@ final class ApplicationTypeTest extends TestCase
     public function testIsValid(mixed $input, mixed $context, mixed $valid, string $error = ''): void
     {
         $sut = new ApplicationType();
-        $this->assertEquals($valid, $sut->isValid($input, $context));
+        $this->assertSame($valid, $sut->isValid($input, $context));
 
         if ($error != '') {
             $this->assertSame($error, key($sut->getMessages()));

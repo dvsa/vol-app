@@ -42,15 +42,15 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 44;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('isReadyForNoOfPermits')
+        $irhpApplication->expects('isReadyForNoOfPermits')->withNoArgs()
             ->andReturn(false);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $this->sut->handleCommand($command);
@@ -61,20 +61,19 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 44;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getId')
-            ->andReturn($irhpApplicationId);
-        $irhpApplication->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock(IrhpPermitType::class);
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_MULTILATERAL);
-        $irhpApplication->shouldReceive('getPermitsRequired')
-            ->andReturn(17);
-        $irhpApplication->shouldReceive('storeFeesRequired')
+        $irhpApplication->shouldReceive('storeFeesRequired')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
-        $irhpApplication->shouldReceive('isReadyForNoOfPermits')
+            ->ordered()
+            ->andReturnNull();
+        $irhpApplication->expects('isReadyForNoOfPermits')->withNoArgs()
             ->andReturn(true);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
@@ -83,42 +82,49 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
             ->with(2)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitApplication']->shouldReceive('saveOnFlush')
             ->with($irhpPermitApplication2019)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermitApplication2020 = m::mock(IrhpPermitApplication::class);
         $irhpPermitApplication2020->shouldReceive('updatePermitsRequired')
             ->with(4)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitApplication']->shouldReceive('saveOnFlush')
             ->with($irhpPermitApplication2020)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $irhpApplication->shouldReceive('resetCheckAnswersAndDeclaration')
+        $irhpApplication->shouldReceive('resetCheckAnswersAndDeclaration')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('saveOnFlush')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
-        $this->repoMap['IrhpPermitApplication']->shouldReceive('flushAll')
+            ->ordered()
+            ->andReturnNull();
+        $this->repoMap['IrhpPermitApplication']->shouldReceive('flushAll')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $irhpApplication->shouldReceive('haveFeesRequiredChanged')
+        $irhpApplication->shouldReceive('haveFeesRequiredChanged')->withNoArgs()
             ->once()
             ->globally()
             ->ordered()
@@ -136,10 +142,10 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
             new Result()
         );
 
-        $this->sut->shouldReceive('handleQuery')
-            ->andReturnUsing(function ($query) use ($irhpApplicationId) {
+        $this->sut->expects('handleQuery')
+            ->andReturnUsing(function (MaxStockPermitsByApplication $query) use ($irhpApplicationId) {
                 $this->assertInstanceOf(MaxStockPermitsByApplication::class, $query);
-                $this->assertEquals($irhpApplicationId, $query->getId());
+                $this->assertSame($irhpApplicationId, $query->getId());
 
                 return [
                     'result' => [
@@ -164,7 +170,7 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->repoMap['IrhpPermitApplication']->shouldReceive('getByIrhpApplicationWithStockInfo')
+        $this->repoMap['IrhpPermitApplication']->expects('getByIrhpApplicationWithStockInfo')->with(44)
             ->andReturn($irhpApplicationWithStockInfoResponse);
 
         $commandPermitsRequired = [
@@ -173,15 +179,15 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->shouldAllowMockingMethod('getId')->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($irhpApplicationId);
-        $command->shouldReceive('getPermitsRequired')
+        $command->shouldAllowMockingMethod('getPermitsRequired')->expects('getPermitsRequired')->withNoArgs()
             ->andReturn($commandPermitsRequired);
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($irhpApplicationId, $result->getId('irhpApplication'));
-        $this->assertEquals(
+        $this->assertSame($irhpApplicationId, $result->getId('irhpApplication'));
+        $this->assertSame(
             [
                 'Updated 2 required permit counts for IRHP application'
             ],
@@ -194,18 +200,19 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 44;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getId')
-            ->andReturn($irhpApplicationId);
-        $irhpApplication->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock(IrhpPermitType::class);
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_MULTILATERAL);
-        $irhpApplication->shouldReceive('storeFeesRequired')
+        $irhpApplication->shouldReceive('storeFeesRequired')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
-        $irhpApplication->shouldReceive('isReadyForNoOfPermits')
+            ->ordered()
+            ->andReturnNull();
+        $irhpApplication->expects('isReadyForNoOfPermits')->withNoArgs()
             ->andReturn(true);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
@@ -214,52 +221,59 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
             ->with(2)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitApplication']->shouldReceive('saveOnFlush')
             ->with($irhpPermitApplication2019)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermitApplication2020 = m::mock(IrhpPermitApplication::class);
         $irhpPermitApplication2020->shouldReceive('updatePermitsRequired')
             ->with(4)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitApplication']->shouldReceive('saveOnFlush')
             ->with($irhpPermitApplication2020)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $irhpApplication->shouldReceive('resetCheckAnswersAndDeclaration')
+        $irhpApplication->shouldReceive('resetCheckAnswersAndDeclaration')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('saveOnFlush')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->repoMap['IrhpPermitApplication']->shouldReceive('flushAll')
+        $this->repoMap['IrhpPermitApplication']->shouldReceive('flushAll')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $irhpApplication->shouldReceive('haveFeesRequiredChanged')
+        $irhpApplication->shouldReceive('haveFeesRequiredChanged')->withNoArgs()
             ->once()
             ->globally()
             ->ordered()
             ->andReturn(false);
 
-        $this->sut->shouldReceive('handleQuery')
-            ->andReturnUsing(function ($query) use ($irhpApplicationId) {
+        $this->sut->expects('handleQuery')
+            ->andReturnUsing(function (MaxStockPermitsByApplication $query) use ($irhpApplicationId) {
                 $this->assertInstanceOf(MaxStockPermitsByApplication::class, $query);
-                $this->assertEquals($irhpApplicationId, $query->getId());
+                $this->assertSame($irhpApplicationId, $query->getId());
 
                 return [
                     'result' => [
@@ -284,7 +298,7 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->repoMap['IrhpPermitApplication']->shouldReceive('getByIrhpApplicationWithStockInfo')
+        $this->repoMap['IrhpPermitApplication']->expects('getByIrhpApplicationWithStockInfo')->with(44)
             ->andReturn($irhpApplicationWithStockInfoResponse);
 
         $commandPermitsRequired = [
@@ -293,15 +307,15 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->shouldAllowMockingMethod('getId')->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($irhpApplicationId);
-        $command->shouldReceive('getPermitsRequired')
+        $command->shouldAllowMockingMethod('getPermitsRequired')->expects('getPermitsRequired')->withNoArgs()
             ->andReturn($commandPermitsRequired);
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($irhpApplicationId, $result->getId('irhpApplication'));
-        $this->assertEquals(
+        $this->assertSame($irhpApplicationId, $result->getId('irhpApplication'));
+        $this->assertSame(
             [
                 'Updated 2 required permit counts for IRHP application'
             ],
@@ -330,23 +344,24 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 44;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getId')
-            ->andReturn($irhpApplicationId);
-        $irhpApplication->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock(IrhpPermitType::class);
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitTypeId);
-        $irhpApplication->shouldReceive('storeFeesRequired')
-            ->once();
-        $irhpApplication->shouldReceive('isReadyForNoOfPermits')
+        $irhpApplication->shouldReceive('storeFeesRequired')->withNoArgs()
+            ->once()
+            ->andReturnNull();
+        $irhpApplication->expects('isReadyForNoOfPermits')->withNoArgs()
             ->andReturn(true);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
-        $this->sut->shouldReceive('handleQuery')
-            ->andReturnUsing(function ($query) use ($irhpApplicationId) {
+        $this->sut->expects('handleQuery')
+            ->andReturnUsing(function (MaxStockPermitsByApplication $query) use ($irhpApplicationId) {
                 $this->assertInstanceOf(MaxStockPermitsByApplication::class, $query);
-                $this->assertEquals($irhpApplicationId, $query->getId());
+                $this->assertSame($irhpApplicationId, $query->getId());
 
                 return [
                     'result' => [
@@ -374,7 +389,7 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->repoMap['IrhpPermitApplication']->shouldReceive('getByIrhpApplicationWithStockInfo')
+        $this->repoMap['IrhpPermitApplication']->expects('getByIrhpApplicationWithStockInfo')->with(44)
             ->andReturn($irhpApplicationWithStockInfoResponse);
 
         $commandPermitsRequired = [
@@ -383,9 +398,9 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->shouldAllowMockingMethod('getId')->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($irhpApplicationId);
-        $command->shouldReceive('getPermitsRequired')
+        $command->shouldAllowMockingMethod('getPermitsRequired')->expects('getPermitsRequired')->withNoArgs()
             ->andReturn($commandPermitsRequired);
 
         $this->sut->handleCommand($command);
@@ -401,20 +416,21 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 44;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getId')
-            ->andReturn($irhpApplicationId);
-        $irhpApplication->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock(IrhpPermitType::class);
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_MULTILATERAL);
-        $irhpApplication->shouldReceive('storeFeesRequired')
+        $irhpApplication->shouldReceive('storeFeesRequired')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $irhpApplication->shouldReceive('resetCheckAnswersAndDeclaration')
             ->never();
-        $irhpApplication->shouldReceive('isReadyForNoOfPermits')
+        $irhpApplication->expects('isReadyForNoOfPermits')->withNoArgs()
             ->andReturn(true);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
@@ -427,13 +443,15 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
             ->with(2)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitApplication']->shouldReceive('saveOnFlush')
             ->with($irhpPermitApplication2019)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermitApplication2020 = m::mock(IrhpPermitApplication::class);
         $irhpPermitApplication2020->shouldReceive('updatePermitsRequired')
@@ -446,10 +464,10 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplication->shouldReceive('haveFeesRequiredChanged')
             ->never();
 
-        $this->sut->shouldReceive('handleQuery')
-            ->andReturnUsing(function ($query) use ($irhpApplicationId) {
+        $this->sut->expects('handleQuery')
+            ->andReturnUsing(function (MaxStockPermitsByApplication $query) use ($irhpApplicationId) {
                 $this->assertInstanceOf(MaxStockPermitsByApplication::class, $query);
-                $this->assertEquals($irhpApplicationId, $query->getId());
+                $this->assertSame($irhpApplicationId, $query->getId());
 
                 return [
                     'result' => [
@@ -474,7 +492,7 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->repoMap['IrhpPermitApplication']->shouldReceive('getByIrhpApplicationWithStockInfo')
+        $this->repoMap['IrhpPermitApplication']->expects('getByIrhpApplicationWithStockInfo')->with(44)
             ->andReturn($irhpApplicationWithStockInfoResponse);
 
         $commandPermitsRequired = [
@@ -483,9 +501,9 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->shouldAllowMockingMethod('getId')->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($irhpApplicationId);
-        $command->shouldReceive('getPermitsRequired')
+        $command->shouldAllowMockingMethod('getPermitsRequired')->expects('getPermitsRequired')->withNoArgs()
             ->andReturn($commandPermitsRequired);
 
         $this->sut->handleCommand($command);
@@ -501,20 +519,21 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 44;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getId')
-            ->andReturn($irhpApplicationId);
-        $irhpApplication->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock(IrhpPermitType::class);
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn(IrhpPermitType::IRHP_PERMIT_TYPE_ID_MULTILATERAL);
-        $irhpApplication->shouldReceive('storeFeesRequired')
+        $irhpApplication->shouldReceive('storeFeesRequired')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $irhpApplication->shouldReceive('resetCheckAnswersAndDeclaration')
             ->never();
-        $irhpApplication->shouldReceive('isReadyForNoOfPermits')
+        $irhpApplication->expects('isReadyForNoOfPermits')->withNoArgs()
             ->andReturn(true);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
@@ -527,13 +546,15 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
             ->with(2)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitApplication']->shouldReceive('saveOnFlush')
             ->with($irhpPermitApplication2019)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermitApplication2020 = m::mock(IrhpPermitApplication::class);
         $irhpPermitApplication2020->shouldReceive('updatePermitsRequired')
@@ -549,10 +570,10 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         $irhpApplication->shouldReceive('haveFeesRequiredChanged')
             ->never();
 
-        $this->sut->shouldReceive('handleQuery')
-            ->andReturnUsing(function ($query) use ($irhpApplicationId) {
+        $this->sut->expects('handleQuery')
+            ->andReturnUsing(function (MaxStockPermitsByApplication $query) use ($irhpApplicationId) {
                 $this->assertInstanceOf(MaxStockPermitsByApplication::class, $query);
-                $this->assertEquals($irhpApplicationId, $query->getId());
+                $this->assertSame($irhpApplicationId, $query->getId());
 
                 return [
                     'result' => [
@@ -577,7 +598,7 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->repoMap['IrhpPermitApplication']->shouldReceive('getByIrhpApplicationWithStockInfo')
+        $this->repoMap['IrhpPermitApplication']->expects('getByIrhpApplicationWithStockInfo')->with(44)
             ->andReturn($irhpApplicationWithStockInfoResponse);
 
         $commandPermitsRequired = [
@@ -585,9 +606,9 @@ final class UpdateMultipleNoOfPermitsTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->shouldAllowMockingMethod('getId')->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($irhpApplicationId);
-        $command->shouldReceive('getPermitsRequired')
+        $command->shouldAllowMockingMethod('getPermitsRequired')->expects('getPermitsRequired')->withNoArgs()
             ->andReturn($commandPermitsRequired);
 
         $this->sut->handleCommand($command);

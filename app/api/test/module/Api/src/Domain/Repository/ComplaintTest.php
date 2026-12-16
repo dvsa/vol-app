@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Complaint as ComplaintRepo;
 use Dvsa\Olcs\Api\Entity\Cases\Complaint as Entity;
 use Dvsa\Olcs\Transfer\Query\QueryInterface;
 use Mockery as m;
+use Dvsa\Olcs\Transfer\Query\Complaint\ComplaintList;
 
 final class ComplaintTest extends RepositoryTestCase
 {
@@ -26,12 +27,12 @@ final class ComplaintTest extends RepositoryTestCase
         $result = m::mock(Entity::class);
 
         $command = m::mock(QueryInterface::class);
-        $command->shouldReceive('getId')->andReturn(111);
-        $command->shouldReceive('getIsCompliance')->andReturn(false);
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(111);
+        $command->shouldAllowMockingMethod('getIsCompliance')->expects('getIsCompliance')->withNoArgs()->andReturn(false);
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn([$result]);
-        $this->em->expects('lock')->with($result, LockMode::OPTIMISTIC, 1);
+        $this->em->expects('lock')->with($result, LockMode::OPTIMISTIC, 1)->andReturnNull();
 
         $this->assertSame($result, $this->sut->fetchUsingId($command, Query::HYDRATE_OBJECT, 1));
 
@@ -77,7 +78,7 @@ final class ComplaintTest extends RepositoryTestCase
         $previous->select('other')->from(Entity::class, 'other');
         $this->queryBuilder->modifyQuery($previous);
 
-        $query = m::mock(QueryInterface::class);
+        $query = m::mock(ComplaintList::class);
         foreach (['getCase', 'getIsCompliance', 'getLicence', 'getApplication'] as $getter) {
             $query->shouldReceive($getter)->with()->andReturn($criteria[$getter] ?? null);
         }
@@ -115,9 +116,9 @@ final class ComplaintTest extends RepositoryTestCase
     {
         $qb = $this->createRealQb();
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getCase', 'getIsCompliance')->andReturn(null);
-        $query->shouldReceive('getLicence')->andReturn(33);
-        $query->shouldReceive('getApplication')->andReturn(133);
+        $query->shouldAllowMockingMethod('getCase')->shouldAllowMockingMethod('getIsCompliance')->shouldReceive('getCase', 'getIsCompliance')->andReturn(null);
+        $query->shouldAllowMockingMethod('getLicence')->expects('getLicence')->withNoArgs()->andReturn(33);
+        $query->shouldAllowMockingMethod('getApplication')->expects('getApplication')->withNoArgs()->andReturn(133);
 
         $this->sut->applyListFilters($qb, $query);
 

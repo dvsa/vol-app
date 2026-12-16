@@ -56,10 +56,6 @@ final class CreateSubmissionSectionCommentTest extends AbstractCommandHandlerTes
 
         $cmd = Cmd::create([]);
 
-        $this->mockedSmServices[\Dvsa\Olcs\Api\Service\EditorJs\ConverterService::class]
-            ->shouldReceive('convertJsonToHtml')
-            ->andReturn('');
-
         $this->repoMap['SubmissionSectionComment']
             ->shouldReceive('isExist')->once()->with($cmd)->andReturn(true);
 
@@ -75,11 +71,6 @@ final class CreateSubmissionSectionCommentTest extends AbstractCommandHandlerTes
         ];
 
         $command = Cmd::create($data);
-
-        $this->mockedSmServices[\Dvsa\Olcs\Api\Service\EditorJs\ConverterService::class]
-            ->shouldReceive('convertJsonToHtml')
-            ->with('testing')
-            ->andReturn('testing');
 
         /** @var SubmissionSectionCommentEntity $savedSubmissionSectionComment */
         $savedSubmissionSectionComment = null;
@@ -110,13 +101,13 @@ final class CreateSubmissionSectionCommentTest extends AbstractCommandHandlerTes
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $this->references[Submission::class][$data['submission']],
             $savedSubmissionSectionComment->getSubmission()
         );
 
-        $this->assertEquals($data['comment'], $savedSubmissionSectionComment->getComment());
+        $this->assertSame($data['comment'], $savedSubmissionSectionComment->getComment());
     }
 }

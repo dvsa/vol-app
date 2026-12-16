@@ -54,6 +54,6 @@ final class NumberStackValueTest extends \PHPUnit\Framework\TestCase
         $expected = '12,300';
 
         $this->stackHelper->shouldReceive('getStackValue')->once()->with($data, ['foo', 'bar', 'cake'])->andReturn(12300);
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 }

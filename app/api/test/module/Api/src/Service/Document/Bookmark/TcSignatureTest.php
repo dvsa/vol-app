@@ -56,7 +56,7 @@ final class TcSignatureTest extends \PHPUnit\Framework\TestCase
         $bookmark->setFileStore($fileStoreMock);
         $bookmark->setParser($parserMock);
 
-        $this->assertEquals(
+        $this->assertSame(
             'an image',
             $bookmark->render()
         );

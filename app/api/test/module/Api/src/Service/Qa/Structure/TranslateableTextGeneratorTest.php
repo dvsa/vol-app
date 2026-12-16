@@ -19,13 +19,13 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class TranslateableTextGeneratorTest extends MockeryTestCase
 {
-    private $optionsKey;
+    private string $optionsKey;
 
-    private $translateableText;
+    private TranslateableText&m\MockInterface $translateableText;
 
-    private $translateableTextParameterGenerator;
+    private TranslateableTextParameterGenerator&m\MockInterface $translateableTextParameterGenerator;
 
-    private $translateableTextGenerator;
+    private TranslateableTextGenerator $translateableTextGenerator;
 
     #[\Override]
     public function setUp(): void
@@ -35,7 +35,7 @@ final class TranslateableTextGeneratorTest extends MockeryTestCase
         $this->translateableText = m::mock(TranslateableText::class);
 
         $translateableTextFactory = m::mock(TranslateableTextFactory::class);
-        $translateableTextFactory->shouldReceive('create')
+        $translateableTextFactory->expects('create')
             ->with($this->optionsKey)
             ->andReturn($this->translateableText);
 
@@ -96,11 +96,13 @@ final class TranslateableTextGeneratorTest extends MockeryTestCase
         $this->translateableText->shouldReceive('addParameter')
             ->with($translateableTextParameter1)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->translateableText->shouldReceive('addParameter')
             ->with($translateableTextParameter2)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->assertSame(
             $this->translateableText,

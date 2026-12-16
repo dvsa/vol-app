@@ -62,8 +62,8 @@ final class CreateOfficeCopyTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $mockLicence = m::mock()
-            ->shouldReceive('getSerialNoPrefixFromTrafficArea')
+        $mockLicence = m::mock(LicenceEntity::class)
+            ->shouldReceive('getSerialNoPrefixFromTrafficArea')->withNoArgs()
             ->andReturn('A')
             ->once()
             ->getMock();
@@ -78,7 +78,7 @@ final class CreateOfficeCopyTest extends AbstractCommandHandlerTestCase
         $communityLic = null;
 
         $this->repoMap['CommunityLic']
-            ->shouldReceive('fetchOfficeCopy')
+            ->shouldReceive('fetchOfficeCopy')->with(1)
             ->andReturn(null)
             ->once()
             ->shouldReceive('save')
@@ -113,11 +113,11 @@ final class CreateOfficeCopyTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals('A', $communityLic->getSerialNoPrefix());
-        $this->assertEquals($licenceId, $communityLic->getLicence()->getId());
-        $this->assertEquals(0, $communityLic->getIssueNo());
-        $this->assertEquals(CommunityLicEntity::STATUS_ACTIVE, $communityLic->getStatus()->getId());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame('A', $communityLic->getSerialNoPrefix());
+        $this->assertSame($licenceId, $communityLic->getLicence()->getId());
+        $this->assertSame(0, $communityLic->getIssueNo());
+        $this->assertSame(CommunityLicEntity::STATUS_ACTIVE, $communityLic->getStatus()->getId());
     }
 
     public function testHandleCommandOfficeCopyExists(): void
@@ -131,7 +131,7 @@ final class CreateOfficeCopyTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
         $this->repoMap['CommunityLic']
-            ->shouldReceive('fetchOfficeCopy')
+            ->shouldReceive('fetchOfficeCopy')->with(1)
             ->andReturn('officeCopy')
             ->once();
 

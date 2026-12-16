@@ -20,13 +20,13 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class RestrictedCountriesAnswerSummaryProviderTest extends MockeryTestCase
 {
-    private $irhpApplicationEntity;
+    private IrhpApplicationEntity&m\MockInterface $irhpApplicationEntity;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $element;
+    private ElementInterface&m\MockInterface $element;
 
-    private $restrictedCountriesAnswerSummaryProvider;
+    private RestrictedCountriesAnswerSummaryProvider $restrictedCountriesAnswerSummaryProvider;
 
     #[\Override]
     public function setUp(): void
@@ -42,7 +42,7 @@ final class RestrictedCountriesAnswerSummaryProviderTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'ecmt-restricted-countries',
             $this->restrictedCountriesAnswerSummaryProvider->getTemplateName()
         );
@@ -65,24 +65,24 @@ final class RestrictedCountriesAnswerSummaryProviderTest extends MockeryTestCase
         $country2Description = 'Hungary';
 
         $country1 = m::mock(Country::class);
-        $country1->shouldReceive('getCountryDesc')
+        $country1->expects('getCountryDesc')
             ->withNoArgs()
             ->andReturn($country1Description);
 
         $country2 = m::mock(Country::class);
-        $country2->shouldReceive('getCountryDesc')
+        $country2->expects('getCountryDesc')
             ->withNoArgs()
             ->andReturn($country2Description);
 
         $countries = [$country1, $country2];
 
-        $this->irhpApplicationEntity->shouldReceive('getCountrys')
+        $this->irhpApplicationEntity->expects('getCountrys')->withNoArgs()
             ->andReturn($countries);
 
-        $this->qaContext->shouldReceive('getAnswerValue')
+        $this->qaContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($hasRestrictedCountries);
-        $this->qaContext->shouldReceive('getQaEntity')
+        $this->qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($this->irhpApplicationEntity);
 
@@ -97,7 +97,7 @@ final class RestrictedCountriesAnswerSummaryProviderTest extends MockeryTestCase
             $isSnapshot
         );
 
-        $this->assertEquals($expectedTemplateVariables, $templateVariables);
+        $this->assertSame($expectedTemplateVariables, $templateVariables);
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpSnapshot')]
@@ -105,10 +105,10 @@ final class RestrictedCountriesAnswerSummaryProviderTest extends MockeryTestCase
     {
         $hasRestrictedCountries = false;
 
-        $this->qaContext->shouldReceive('getAnswerValue')
+        $this->qaContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($hasRestrictedCountries);
-        $this->qaContext->shouldReceive('getQaEntity')
+        $this->qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($this->irhpApplicationEntity);
 
@@ -123,7 +123,7 @@ final class RestrictedCountriesAnswerSummaryProviderTest extends MockeryTestCase
             $isSnapshot
         );
 
-        $this->assertEquals($expectedTemplateVariables, $templateVariables);
+        $this->assertSame($expectedTemplateVariables, $templateVariables);
     }
 
     public static function dpSnapshot(): \Iterator

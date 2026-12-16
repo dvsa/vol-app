@@ -39,7 +39,7 @@ final class SearchOrderFieldsetTest extends TestCase
         $options = ['index' => $index];
 
         $service = m::mock(SearchDataService::class);
-        $service->expects('setIndex')->with($index);
+        $service->expects('setIndex')->with($index)->andReturnNull();
         $service->shouldReceive('getOrderOptions')->withNoArgs()->once()->andReturn($orderOptions);
 
         $sut = new SearchOrderFieldset(null, $options);

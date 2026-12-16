@@ -24,10 +24,10 @@ final class DateTest extends \PHPUnit\Framework\TestCase
         $errorMessages = empty($errorMessages) ? ['error' => 'message'] : $errorMessages;
 
         $sut = new Date();
-        $this->assertEquals($expected, $sut->isValid($value));
+        $this->assertSame($expected, $sut->isValid($value));
 
         if (!$expected) {
-            $this->assertEquals($errorMessages, $sut->getMessages());
+            $this->assertSame($errorMessages, $sut->getMessages());
         }
     }
 

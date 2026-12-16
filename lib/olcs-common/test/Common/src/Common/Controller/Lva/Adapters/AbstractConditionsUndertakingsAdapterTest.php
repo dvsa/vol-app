@@ -13,9 +13,9 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 
 final class AbstractConditionsUndertakingsAdapterTest extends MockeryTestCase
 {
-    protected $sut;
+    private AbstractConditionsUndertakingsAdapter&m\MockInterface $sut;
 
-    protected $container;
+    private ContainerInterface&m\MockInterface $container;
 
     #[\Override]
     protected function setUp(): void
@@ -31,13 +31,13 @@ final class AbstractConditionsUndertakingsAdapterTest extends MockeryTestCase
 
     public function testAttachMainScripts(): void
     {
-        self::expectNotToPerformAssertions();
         $mockScript = m::mock();
 
-        $this->container->shouldReceive('get')->with(ScriptFactory::class)->andReturn($mockScript);
+        $this->container->expects('get')->with(ScriptFactory::class)->andReturn($mockScript);
 
-        $mockScript->shouldReceive('loadFile')
-            ->with('lva-crud');
+        $mockScript->expects('loadFile')
+            ->with('lva-crud')
+            ->andReturnNull();
 
         $this->sut->attachMainScripts();
     }
@@ -49,13 +49,13 @@ final class AbstractConditionsUndertakingsAdapterTest extends MockeryTestCase
 
     public function testGetTableName(): void
     {
-        $this->assertEquals('lva-conditions-undertakings', $this->sut->getTableName());
+        $this->assertSame('lva-conditions-undertakings', $this->sut->getTableName());
     }
 
     public function testAlterTable(): void
     {
         $table = m::mock(\Common\Service\Table\TableBuilder::class);
-        $table->shouldReceive('removeAction')->with('restore')->andReturnNull();
+        $table->expects('removeAction')->with('restore')->andReturnNull();
 
         $this->assertNull($this->sut->alterTable($table));
     }
@@ -77,7 +77,7 @@ final class AbstractConditionsUndertakingsAdapterTest extends MockeryTestCase
 
         $return = $this->sut->processDataForSave($data, $id);
 
-        $this->assertEquals($expected, $return);
+        $this->assertSame($expected, $return);
     }
 
     public function testProcessDataForSaveWithOperatingCentre(): void
@@ -97,6 +97,6 @@ final class AbstractConditionsUndertakingsAdapterTest extends MockeryTestCase
 
         $return = $this->sut->processDataForSave($data, $id);
 
-        $this->assertEquals($expected, $return);
+        $this->assertSame($expected, $return);
     }
 }

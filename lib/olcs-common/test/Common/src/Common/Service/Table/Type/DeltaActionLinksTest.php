@@ -29,7 +29,7 @@ final class DeltaActionLinksTest extends MockeryTestCase
         $this->sm = new ServiceManager();
 
         $table = m::mock(TableBuilder::class);
-        $table->expects('getServiceLocator')
+        $table->expects('getServiceLocator')->withNoArgs()
             ->andReturn($this->sm);
 
         $this->sut = new DeltaActionLinks($table);
@@ -42,7 +42,7 @@ final class DeltaActionLinksTest extends MockeryTestCase
 
         $this->sm->setService('translator', $mockTranslate);
 
-        $this->assertEquals($expected, $this->sut->render($data, []));
+        $this->assertSame($expected, $this->sut->render($data, []));
     }
 
     /**

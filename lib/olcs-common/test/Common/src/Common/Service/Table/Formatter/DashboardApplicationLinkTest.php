@@ -37,12 +37,12 @@ final class DashboardApplicationLinkTest extends MockeryTestCase
     {
         $value = reset($expectedParams);
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with($expectedRoute, $expectedParams)
             ->andReturn($expectedRoute . '/' . $value)
             ->getMock();
 
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 
     /**

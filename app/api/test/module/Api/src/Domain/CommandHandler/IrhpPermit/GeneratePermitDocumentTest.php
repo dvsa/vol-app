@@ -22,6 +22,9 @@ use Dvsa\Olcs\Api\Entity\System\SubCategory as SubCategoryEntity;
 use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpApplication;
 
 /**
  * GeneratePermitDocumentTest
@@ -58,43 +61,60 @@ final class GeneratePermitDocumentTest extends AbstractCommandHandlerTestCase
         );
 
         $irhpPermitType = m::mock(IrhpPermitTypeEntity::class);
-        $irhpPermitType->shouldReceive('getId')
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
         $country = m::mock(CountryEntity::class);
-        $country->shouldReceive('getId')
+        $country->shouldReceive('getId')->withNoArgs()
             ->andReturn($countryId)
-            ->shouldReceive('isMorocco')
+            ->shouldReceive('isMorocco')->withNoArgs()
             ->andReturn($countryId === CountryEntity::ID_MOROCCO);
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
-        $irhpPermitStock->shouldReceive('getId')
+        $irhpPermitStock->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitStockId)
-            ->shouldReceive('getIrhpPermitType')
+            ->shouldReceive('getIrhpPermitType')->withNoArgs()->once()
             ->andReturn($irhpPermitType)
-            ->shouldReceive('getCountry')
-            ->andReturn($country)
-            ->shouldReceive('getPermitCategory->getId')
+            ->shouldReceive('getCountry')->withNoArgs()
+            ->andReturn($country);
+        $permitCategory = m::mock(RefData::class);
+        $irhpPermitStock
+            ->shouldReceive('getPermitCategory')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($permitCategory);
+        $permitCategory->shouldReceive('getId')->withNoArgs()
             ->andReturn($permitCategoryId);
 
         $licence = m::mock(LicenceEntity::class);
-        $licence->shouldReceive('getId')
-            ->andReturn($licenceId)
-            ->shouldReceive('getOrganisation->getId')
+        $licence->expects('getId')->withNoArgs()
+            ->andReturn($licenceId);
+        $organisation = m::mock(Organisation::class);
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->expects('getId')->withNoArgs()
             ->andReturn($orgId);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication
+            ->shouldReceive('getIrhpPermitWindow')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->shouldReceive('getIrhpPermitStock')->withNoArgs()->twice()
             ->andReturn($irhpPermitStock);
-        $irhpPermitApplication->shouldReceive('getIrhpApplication->getLicence')
+        $irhpApplication = m::mock(IrhpApplication::class);
+        $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $irhpApplication->expects('getLicence')->withNoArgs()
             ->andReturn($licence);
 
         $irhpPermit = m::mock(IrhpPermitEntity::class);
-        $irhpPermit->shouldReceive('getIrhpPermitApplication')->andReturn($irhpPermitApplication);
-        $irhpPermit->shouldReceive('getId')->andReturn($irhpPermitId);
-        $irhpPermit->shouldReceive('getPermitNumber')->andReturn($permitNo);
+        $irhpPermit->shouldReceive('getIrhpPermitApplication')
+            ->withNoArgs()->twice()->andReturn($irhpPermitApplication);
+        $irhpPermit->expects('getId')->withNoArgs()->andReturn($irhpPermitId);
+        $irhpPermit->expects('getPermitNumber')->withNoArgs()->andReturn($permitNo);
 
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermit']->expects('fetchById')
             ->with($irhpPermitId, Query::HYDRATE_OBJECT)
             ->andReturn($irhpPermit);
 
@@ -128,7 +148,7 @@ final class GeneratePermitDocumentTest extends AbstractCommandHandlerTestCase
             'messages' => $expectedMessages
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function dpHandleCommand(): \Iterator
@@ -591,26 +611,40 @@ final class GeneratePermitDocumentTest extends AbstractCommandHandlerTestCase
     public function testHandleCommandCalledTwiceDoesNotAccumulateIds(): void
     {
         foreach ([1 => 123, 2 => 456] as $irhpPermitId => $permitNo) {
-            $licence = m::mock(LicenceEntity::class);
-            $licence->shouldReceive('getId')->andReturn(10);
-            $licence->shouldReceive('getOrganisation->getId')->andReturn(11);
+            $organisation = m::mock(Organisation::class);
+            $organisation->expects('getId')->withNoArgs()->andReturn(11);
 
-            $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
-            $irhpPermitStock->shouldReceive('getId')->andReturn(100);
-            $irhpPermitStock->shouldReceive('getIrhpPermitType->getId')
+            $licence = m::mock(LicenceEntity::class);
+            $licence->expects('getId')->withNoArgs()->andReturn(10);
+            $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+
+            $irhpPermitType = m::mock(IrhpPermitTypeEntity::class);
+            $irhpPermitType->expects('getId')->withNoArgs()
                 ->andReturn(IrhpPermitTypeEntity::IRHP_PERMIT_TYPE_ID_ECMT);
 
-            $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
-            $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+            $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
+            $irhpPermitStock->expects('getId')->withNoArgs()->andReturn(100);
+            $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+
+            $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+            $irhpPermitWindow->shouldReceive('getIrhpPermitStock')->withNoArgs()->twice()
                 ->andReturn($irhpPermitStock);
-            $irhpPermitApplication->shouldReceive('getIrhpApplication->getLicence')->andReturn($licence);
+
+            $irhpApplication = m::mock(IrhpApplication::class);
+            $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+
+            $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
+            $irhpPermitApplication->shouldReceive('getIrhpPermitWindow')->withNoArgs()->twice()
+                ->andReturn($irhpPermitWindow);
+            $irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
 
             $irhpPermit = m::mock(IrhpPermitEntity::class);
-            $irhpPermit->shouldReceive('getIrhpPermitApplication')->andReturn($irhpPermitApplication);
-            $irhpPermit->shouldReceive('getId')->andReturn($irhpPermitId);
-            $irhpPermit->shouldReceive('getPermitNumber')->andReturn($permitNo);
+            $irhpPermit->shouldReceive('getIrhpPermitApplication')->withNoArgs()->twice()
+                ->andReturn($irhpPermitApplication);
+            $irhpPermit->expects('getId')->withNoArgs()->andReturn($irhpPermitId);
+            $irhpPermit->expects('getPermitNumber')->withNoArgs()->andReturn($permitNo);
 
-            $this->repoMap['IrhpPermit']->shouldReceive('fetchById')
+            $this->repoMap['IrhpPermit']->expects('fetchById')
                 ->with($irhpPermitId, Query::HYDRATE_OBJECT)
                 ->andReturn($irhpPermit);
         }
@@ -626,7 +660,7 @@ final class GeneratePermitDocumentTest extends AbstractCommandHandlerTestCase
         $this->sut->handleCommand(Cmd::create(['irhpPermit' => 1]));
         $result = $this->sut->handleCommand(Cmd::create(['irhpPermit' => 2]));
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => ['permit' => 201],
                 'messages' => ['IRHP PERMIT ECMT 456 RTF created and stored'],
@@ -650,17 +684,21 @@ final class GeneratePermitDocumentTest extends AbstractCommandHandlerTestCase
         );
 
         $irhpPermitType = m::mock(IrhpPermitTypeEntity::class);
-        $irhpPermitType->shouldReceive('getId')
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getIrhpPermitType')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()
             ->andReturn($irhpPermitType);
 
         $irhpPermit = m::mock(IrhpPermitEntity::class);
-        $irhpPermit->shouldReceive('getIrhpPermitApplication')->andReturn($irhpPermitApplication);
+        $irhpPermit->expects('getIrhpPermitApplication')->withNoArgs()->andReturn($irhpPermitApplication);
 
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermit']->expects('fetchById')
             ->with($irhpPermitId, Query::HYDRATE_OBJECT)
             ->andReturn($irhpPermit);
 

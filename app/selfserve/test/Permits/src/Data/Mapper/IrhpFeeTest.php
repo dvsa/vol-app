@@ -16,9 +16,9 @@ use Laminas\Form\Form;
  */
 final class IrhpFeeTest extends TestCase
 {
-    private $irhpFee;
+    private IrhpFee $irhpFee;
 
-    private $form;
+    private Form&m\MockInterface $form;
 
     #[\Override]
     public function setUp(): void
@@ -40,14 +40,15 @@ final class IrhpFeeTest extends TestCase
         $submit = m::mock(Submit::class);
         $submit->shouldReceive('setValue')
             ->with(IrhpFee::SUBMIT_APPLICATION_CAPTION)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $fieldset = m::mock(Fieldset::class);
-        $fieldset->shouldReceive('get')
+        $fieldset->expects('get')
             ->with('SubmitButton')
             ->andReturn($submit);
 
-        $this->form->shouldReceive('get')
+        $this->form->expects('get')
             ->with('Submit')
             ->andReturn($fieldset);
 

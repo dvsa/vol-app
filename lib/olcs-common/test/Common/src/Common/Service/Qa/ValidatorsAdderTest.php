@@ -66,35 +66,38 @@ final class ValidatorsAdderTest extends MockeryTestCase
         $qaElementValidatorChain->shouldReceive('attachByName')
             ->with($betweenValidatorRule, $betweenValidatorParams)
             ->ordered()
-            ->once();
+            ->once()
+            ->andReturnNull();
         $qaElementValidatorChain->shouldReceive('attachByName')
             ->with($greaterThanValidatorRule, $greaterThanValidatorParams)
             ->ordered()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $qaElementInput = m::mock(ElementInterface::class);
-        $qaElementInput->shouldReceive('setContinueIfEmpty')
+        $qaElementInput->shouldAllowMockingMethod('setContinueIfEmpty')->shouldReceive('setContinueIfEmpty')
             ->with(true)
-            ->once();
-        $qaElementInput->shouldReceive('getValidatorChain')
+            ->once()
+            ->andReturnNull();
+        $qaElementInput->shouldAllowMockingMethod('getValidatorChain')->expects('getValidatorChain')->withNoArgs()
             ->andReturn($qaElementValidatorChain);
 
         $fieldsetInputFilter = m::mock(InputFilterInterface::class);
-        $fieldsetInputFilter->shouldReceive('get')
+        $fieldsetInputFilter->expects('get')
             ->with('qaElement')
             ->andReturn($qaElementInput);
 
         $qaFieldsetInputFilter = m::mock(InputFilterInterface::class);
-        $qaFieldsetInputFilter->shouldReceive('get')
+        $qaFieldsetInputFilter->expects('get')
             ->with($fieldsetName)
             ->andReturn($fieldsetInputFilter);
 
         $formInputFilter = m::mock(InputFilterInterface::class);
-        $formInputFilter->shouldReceive('get')
+        $formInputFilter->expects('get')
             ->with('qa')
             ->andReturn($qaFieldsetInputFilter);
 
-        $this->form->shouldReceive('getInputFilter')
+        $this->form->expects('getInputFilter')
             ->withNoArgs()
             ->andReturn($formInputFilter);
 

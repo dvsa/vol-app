@@ -12,8 +12,7 @@ use CommonTest\Common\Service\Data\AbstractListDataServiceTestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Service\Data\DocumentCategory::class)]
 final class DocumentCategoryTest extends AbstractListDataServiceTestCase
 {
-    /** @var DocumentCategory */
-    private $sut;
+    private DocumentCategory $sut;
 
     protected function setUp(): void
     {
@@ -36,18 +35,18 @@ final class DocumentCategoryTest extends AbstractListDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function (Qry $dto) use ($params) {
-                    $this->assertEquals($params['sort'], $dto->getSort());
-                    $this->assertEquals($params['order'], $dto->getOrder());
-                    $this->assertEquals($params['isDocCategory'], $dto->getIsDocCategory());
+                    $this->assertSame($params['sort'], $dto->getSort());
+                    $this->assertSame($params['order'], $dto->getOrder());
+                    $this->assertSame($params['isDocCategory'], $dto->getIsDocCategory());
                     return $this->query;
                 }
             );
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->once()
             ->getMock();
@@ -56,6 +55,6 @@ final class DocumentCategoryTest extends AbstractListDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData([]));
+        $this->assertSame($results['results'], $this->sut->fetchListData([]));
     }
 }

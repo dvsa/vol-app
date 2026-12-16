@@ -25,7 +25,7 @@ final class CommunityLicenceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('resultData')]
     public function testMapFromResult($apiData, $formData): void
     {
-        $this->assertEquals($formData, $this->communityLicence->mapFromResult($apiData));
+        $this->assertSame($formData, $this->communityLicence->mapFromResult($apiData));
     }
 
     /**
@@ -37,7 +37,7 @@ final class CommunityLicenceTest extends MockeryTestCase
     {
         $apiData['communityLicenceDocumentStatus'] = $apiData['communityLicenceDocumentStatus']['id'];
 
-        $this->assertEquals($apiData, $this->communityLicence->mapFromForm($formData));
+        $this->assertSame($apiData, $this->communityLicence->mapFromForm($formData));
     }
 
     /**

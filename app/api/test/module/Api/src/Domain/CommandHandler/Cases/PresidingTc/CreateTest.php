@@ -57,6 +57,6 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             'id' => ['PresidingTc' => 1],
             'messages' => ["PresidingTc '1' created"]
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

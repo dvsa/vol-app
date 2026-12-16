@@ -37,7 +37,7 @@ final class SelectedCandidatePermitsTest extends TestCase
 
         $selectedCandidatePermits = new SelectedCandidatePermits();
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $selectedCandidatePermits->mapFromForm($data)
         );

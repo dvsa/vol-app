@@ -14,14 +14,11 @@ use Mockery as m;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\Repository\DataDvaNi::class)]
 final class DataDvaNiTest extends MockeryTestCase
 {
-    public $mockResult;
-    /** @var  m\MockInterface */
-    private $mockStmt;
-    /** @var  m\MockInterface */
-    private $mockConn;
+    public Result&m\MockInterface $mockResult;
+    private Statement&m\MockInterface $mockStmt;
+    private Connection&m\MockInterface $mockConn;
 
-    /** @var DataDvaNi */
-    private $sut;
+    private DataDvaNi $sut;
 
     #[\Override]
     public function setUp(): void
@@ -29,7 +26,7 @@ final class DataDvaNiTest extends MockeryTestCase
         $this->mockResult = m::mock(Result::class);
 
         $this->mockStmt = m::mock(Statement::class);
-        $this->mockStmt->expects('executeQuery')->andReturn($this->mockResult);
+        $this->mockStmt->expects('executeQuery')->withNoArgs()->andReturn($this->mockResult);
 
         $this->mockConn = m::mock(Connection::class);
         $this->mockConn->shouldReceive('close')->withNoArgs();
@@ -45,6 +42,6 @@ final class DataDvaNiTest extends MockeryTestCase
             ->with('SELECT * FROM data_dva_ni_operator_licence_view')
             ->andReturn($this->mockStmt);
 
-        $this->assertEquals($this->mockResult, $this->sut->fetchNiOperatorLicences());
+        $this->assertSame($this->mockResult, $this->sut->fetchNiOperatorLicences());
     }
 }

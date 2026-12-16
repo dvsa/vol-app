@@ -9,12 +9,9 @@ use Dvsa\Olcs\Api\Entity\Application\ApplicationOperatingCentre;
 use Dvsa\Olcs\Api\Entity\OperatingCentre\OperatingCentre;
 use Dvsa\OlcsTest\Builder\BuilderInterface;
 
-class ApplicationOperatingCentreBuilder implements BuilderInterface
+final class ApplicationOperatingCentreBuilder implements BuilderInterface
 {
-    /**
-     * @var ApplicationOperatingCentre
-     */
-    protected $instance;
+    private ApplicationOperatingCentre $instance;
 
     /**
      * @param int|null $id

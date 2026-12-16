@@ -71,7 +71,7 @@ final class GenerateChecklistDocumentTest extends AbstractCommandHandlerTestCase
 
         $continuationDetail = m::mock(ContinuationDetail::class);
         $continuationDetail
-            ->shouldReceive('getLicence')->with()->atLeast()->times(1)->andReturn($this->references[Licence::class][7]);
+            ->shouldReceive('getLicence')->with()->times(4)->andReturn($this->references[Licence::class][7]);
 
         $continuationDetail->getLicence()
             ->setGoodsOrPsv($this->mapRefData($goodsOrPsv))

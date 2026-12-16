@@ -21,10 +21,10 @@ final class PermitStartDateFieldsetPopulatorTest extends MockeryTestCase
         $dateMustBeBefore = '2020-05-01';
 
         $translator = m::mock(TranslationHelperService::class);
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->with('qanda.ecmt-removal.permit-start-date.hint.line-1')
             ->andReturn('Choose any date up to 60 days ahead.');
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->with('qanda.ecmt-removal.permit-start-date.hint.line-2')
             ->andReturn('For example, 10 12 2019.');
 
@@ -39,7 +39,8 @@ final class PermitStartDateFieldsetPopulatorTest extends MockeryTestCase
             ->with($fieldset, 'hint', $expectedMarkup)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $expectedElementSpecification = [
             'name' => 'qaElement',
@@ -60,7 +61,8 @@ final class PermitStartDateFieldsetPopulatorTest extends MockeryTestCase
             ->with($expectedElementSpecification)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $permitStartDateFieldsetPopulator = new PermitStartDateFieldsetPopulator($translator, $htmlAdder);
 

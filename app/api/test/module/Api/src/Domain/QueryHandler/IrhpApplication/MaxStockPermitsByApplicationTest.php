@@ -12,6 +12,7 @@ use Dvsa\Olcs\Transfer\Query\IrhpApplication\MaxStockPermits as MaxStockPermitsQ
 use Dvsa\Olcs\Transfer\Query\IrhpApplication\MaxStockPermitsByApplication as MaxStockPermitsByApplicationQry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 final class MaxStockPermitsByApplicationTest extends QueryHandlerTestCase
 {
@@ -40,26 +41,28 @@ final class MaxStockPermitsByApplicationTest extends QueryHandlerTestCase
         ];
 
         $queryHandler = m::mock(AbstractQueryHandler::class);
-        $queryHandler->shouldReceive('handleQuery')
+        $queryHandler->expects('handleQuery')
             ->with(m::type(MaxStockPermitsQry::class))
-            ->andReturnUsing(function ($query) use ($licenceId, $expectedResult) {
-                $this->assertEquals($licenceId, $query->getLicence());
+            ->andReturnUsing(function (MaxStockPermitsQry $query) use ($licenceId, $expectedResult) {
+                $this->assertSame($licenceId, $query->getLicence());
 
                 return $expectedResult;
             });
 
-        $this->sut->shouldReceive('getQueryHandler')
+        $this->sut->expects('getQueryHandler')->withNoArgs()
             ->andReturn($queryHandler);
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getLicence->getId')
+        $licence = m::mock(Licence::class);
+        $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()
             ->andReturn($licenceId);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
         $result = $this->sut->handleQuery(MaxStockPermitsByApplicationQry::create(['id' => $irhpApplicationId]));
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 }

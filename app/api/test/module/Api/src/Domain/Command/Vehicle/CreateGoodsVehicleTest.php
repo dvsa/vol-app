@@ -28,13 +28,13 @@ final class CreateGoodsVehicleTest extends \PHPUnit\Framework\TestCase
 
         $command = CreateGoodsVehicle::create($data);
 
-        $this->assertEquals(99, $command->getLicence());
-        $this->assertEquals('VRM1', $command->getVrm());
-        $this->assertEquals(1000, $command->getPlatedWeight());
-        $this->assertEquals('01/01/2017', $command->getSpecifiedDate());
-        $this->assertEquals('01/01/2018', $command->getReceivedDate());
-        $this->assertEquals('N', $command->getConfirm());
-        $this->assertEquals(1, $command->getApplicationId());
+        $this->assertSame(99, $command->getLicence());
+        $this->assertSame('VRM1', $command->getVrm());
+        $this->assertSame(1000, $command->getPlatedWeight());
+        $this->assertSame('01/01/2017', $command->getSpecifiedDate());
+        $this->assertSame('01/01/2018', $command->getReceivedDate());
+        $this->assertSame('N', $command->getConfirm());
+        $this->assertSame(1, $command->getApplicationId());
         $this->assertTrue($command->getIdentifyDuplicates());
 
         $this->assertEquals(

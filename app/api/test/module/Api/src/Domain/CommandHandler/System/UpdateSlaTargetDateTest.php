@@ -65,12 +65,6 @@ final class UpdateSlaTargetDateTest extends AbstractCommandHandlerTestCase
         $command = Command::create($params);
 
         $mockUser = m::mock(\Dvsa\Olcs\Api\Entity\User\User::class)->makePartial();
-        $mockUser->shouldReceive('getUser')
-            ->andReturnSelf();
-
-        $this->mockedSmServices[\LmcRbacMvc\Service\AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
-            ->andReturn($mockUser);
 
         /** @var Entity $slaTargetDateEntity */
         $slaTargetDateEntity = $this->getSlaTargetDateEntity();
@@ -79,16 +73,16 @@ final class UpdateSlaTargetDateTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with($params['entityType'], $params['entityId'])
             ->andReturn($slaTargetDateEntity)
-            ->shouldReceive('save');
+            ->shouldReceive('save')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['SlaTargetDate Updated successfully'], $result->getMessages());
-        $this->assertEquals($params['agreedDate'], $slaTargetDateEntity->getAgreedDate());
-        $this->assertEquals($params['sentDate'], $slaTargetDateEntity->getSentDate());
-        $this->assertEquals($params['targetDate'], $slaTargetDateEntity->getTargetDate());
-        $this->assertEquals($params['underDelegation'], $slaTargetDateEntity->getUnderDelegation());
-        $this->assertEquals($params['notes'], $slaTargetDateEntity->getNotes());
+        $this->assertSame(['SlaTargetDate Updated successfully'], $result->getMessages());
+        $this->assertSame($params['agreedDate'], $slaTargetDateEntity->getAgreedDate());
+        $this->assertSame($params['sentDate'], $slaTargetDateEntity->getSentDate());
+        $this->assertSame($params['targetDate'], $slaTargetDateEntity->getTargetDate());
+        $this->assertSame($params['underDelegation'], $slaTargetDateEntity->getUnderDelegation());
+        $this->assertSame($params['notes'], $slaTargetDateEntity->getNotes());
     }
 
     public function testHandleCommandInvalidEntityType(): void

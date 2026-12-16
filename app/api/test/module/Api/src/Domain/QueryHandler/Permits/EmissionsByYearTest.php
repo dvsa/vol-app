@@ -38,7 +38,7 @@ final class EmissionsByYearTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindowsByTypeYear')
+        $this->repoMap['IrhpPermitWindow']->expects('fetchOpenWindowsByTypeYear')
             ->with(
                 $query->getIrhpPermitType(),
                 m::type(DateTime::class),
@@ -46,20 +46,24 @@ final class EmissionsByYearTest extends QueryHandlerTestCase
             )
             ->andReturn([$ipw1]);
 
-        $ipw1->shouldReceive('getIrhpPermitStock->getValidTo->format')
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
+        $ipw1->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $validTo = m::mock();
+        $irhpPermitStock->expects('getValidTo')->with(true)->andReturn($validTo);
+        $validTo->shouldReceive('format')
             ->with('Y')
             ->once()
             ->andReturn(3000);
 
-        $ipw1->shouldReceive('getIrhpPermitStock->hasEuro5Range')
+        $irhpPermitStock->shouldReceive('hasEuro5Range')->withNoArgs()
             ->once()
             ->andReturn(true);
 
-        $ipw1->shouldReceive('getIrhpPermitStock->hasEuro6Range')
+        $irhpPermitStock->shouldReceive('hasEuro6Range')->withNoArgs()
             ->once()
             ->andReturn(true);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'yearEmissions' => [3000 => ['euro5' => true, 'euro6' => true]],
             ],
@@ -78,7 +82,7 @@ final class EmissionsByYearTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'yearEmissions' => []
             ],
@@ -103,7 +107,7 @@ final class EmissionsByYearTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindowsByTypeYear')
+        $this->repoMap['IrhpPermitWindow']->expects('fetchOpenWindowsByTypeYear')
             ->with(
                 $query->getIrhpPermitType(),
                 m::type(DateTime::class),
@@ -111,7 +115,7 @@ final class EmissionsByYearTest extends QueryHandlerTestCase
             )
             ->andReturn([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'yearEmissions' => [],
             ],

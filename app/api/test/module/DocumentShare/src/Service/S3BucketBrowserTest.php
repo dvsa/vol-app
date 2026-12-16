@@ -14,9 +14,8 @@ use Dvsa\Olcs\DocumentShare\Service\S3BucketBrowser;
 use GuzzleHttp\Psr7\Response as Psr7Response;
 use GuzzleHttp\Psr7\Utils;
 use InvalidArgumentException;
-use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
-use Psr\Log\LoggerInterface;
+use Psr\Log\NullLogger;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(S3BucketBrowser::class)]
 final class S3BucketBrowserTest extends MockeryTestCase
@@ -35,7 +34,7 @@ final class S3BucketBrowserTest extends MockeryTestCase
             'retries' => 0,
             'handler' => $this->mockHandler,
         ]);
-        $logger = m::mock(LoggerInterface::class)->shouldIgnoreMissing();
+        $logger = new NullLogger();
 
         return new S3BucketBrowser($s3, $bucket, $rootPrefix, $logger);
     }

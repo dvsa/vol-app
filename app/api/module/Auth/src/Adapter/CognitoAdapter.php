@@ -21,7 +21,7 @@ use Laminas\Authentication\Adapter\AbstractAdapter;
 use Laminas\Authentication\Result;
 use Olcs\Logging\Log\Logger;
 
-class CognitoAdapter extends AbstractAdapter
+class CognitoAdapter extends AbstractAdapter implements IdentityProviderAdapterInterface
 {
     /**
      * Authentication success.
@@ -87,6 +87,7 @@ class CognitoAdapter extends AbstractAdapter
         }
     }
 
+    #[\Override]
     public function changePassword(string $identifier, string $previousPassword, string $newPassword, bool $permanent = true): ChangePasswordResult
     {
         try {
@@ -127,6 +128,7 @@ class CognitoAdapter extends AbstractAdapter
     /**
      * @throws ResetPasswordException
      */
+    #[\Override]
     public function resetPassword(string $identifier, string $newPassword, bool $permanent = true): bool
     {
         try {
@@ -144,6 +146,7 @@ class CognitoAdapter extends AbstractAdapter
      * @param array|null $attributes
      * @throws ClientException
      */
+    #[\Override]
     public function register(string $identifier, string $password, string $email, array $attributes = []): void
     {
         $attributes = array_merge(['email' => $email], $attributes);
@@ -153,6 +156,7 @@ class CognitoAdapter extends AbstractAdapter
     /**
      * @return Result
      */
+    #[\Override]
     public function changeExpiredPassword(string $newPassword, string $challengeToken, string $username): ChangeExpiredPasswordResult
     {
         try {
@@ -211,6 +215,7 @@ class CognitoAdapter extends AbstractAdapter
     /**
      * @return Result
      */
+    #[\Override]
     public function refreshToken(string $refreshToken, string $identifier): Result
     {
         try {
@@ -234,11 +239,13 @@ class CognitoAdapter extends AbstractAdapter
     /**
      * @throws ClientException
      */
+    #[\Override]
     public function changeAttribute(string $identifier, string $key, string $value): void
     {
         $this->client->changeAttribute($identifier, $key, $value);
     }
 
+    #[\Override]
     public function deleteUser(string $identifier): DeleteUserResult
     {
         try {
@@ -268,6 +275,7 @@ class CognitoAdapter extends AbstractAdapter
     /**
      * @throws ClientException
      */
+    #[\Override]
     public function disableUser(string $identifier): void
     {
         $this->client->disableUser($identifier);
@@ -276,6 +284,7 @@ class CognitoAdapter extends AbstractAdapter
     /**
      * @throws ClientException
      */
+    #[\Override]
     public function enableUser(string $identifier): void
     {
         $this->client->enableUser($identifier);
@@ -284,6 +293,7 @@ class CognitoAdapter extends AbstractAdapter
     /**
      * @throws ClientException
      */
+    #[\Override]
     public function getUserByIdentifier(string $identifier): ResourceOwnerInterface
     {
         return $this->client->getUserByIdentifier($identifier);
@@ -292,6 +302,7 @@ class CognitoAdapter extends AbstractAdapter
     /**
      * @throws ClientException
      */
+    #[\Override]
     public function registerIfNotPresent(string $identifier, string $password, string $email, array $attributes = []): bool
     {
         if (!$this->doesUserExist($identifier)) {
@@ -304,6 +315,7 @@ class CognitoAdapter extends AbstractAdapter
     /**
      * @throws ClientException
      */
+    #[\Override]
     public function doesUserExist(string $identifier): bool
     {
         try {

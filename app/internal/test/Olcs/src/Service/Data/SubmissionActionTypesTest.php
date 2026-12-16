@@ -15,11 +15,9 @@ use Mockery as m;
  */
 final class SubmissionActionTypesTest extends AbstractDataServiceTestCase
 {
-    /** @var SubmissionActionTypes */
-    protected $sut;
+    private SubmissionActionTypes $sut;
 
-    /** @var  m\MockInterface */
-    private $refDataService;
+    private RefData&m\MockInterface $refDataService;
 
     protected function setUp(): void
     {
@@ -89,7 +87,7 @@ final class SubmissionActionTypesTest extends AbstractDataServiceTestCase
 
         $mockRefData = [];
 
-        $this->refDataService->shouldReceive('fetchListData')
+        $this->refDataService->expects('fetchListData')
             ->with('sub_st_rec')
             ->andReturn($mockRefData);
 

@@ -37,7 +37,7 @@ final class TemplateCategoriesTest extends QueryHandlerTestCase
             ->once()
             ->andReturn($results);
 
-        $this->assertEquals([
+        $this->assertSame([
             'result' => $results,
             'count' => 2,
         ], $this->sut->handleQuery($query));

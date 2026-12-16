@@ -35,6 +35,6 @@ final class BusinessTypeTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, $output);
+        $this->assertSame($expected, $output);
     }
 }

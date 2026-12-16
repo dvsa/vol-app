@@ -85,6 +85,6 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             'messages' => ['IRHP Candidate Permit \'1212\' created']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

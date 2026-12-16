@@ -11,14 +11,14 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Type of licence review service test
  */
 final class TypeOfLicenceReviewServiceTest extends MockeryTestCase
 {
-    /** @var  TypeOfLicence review service */
-    protected $sut;
+    private TypeOfLicenceReviewService $sut;
 
     #[\Override]
     public function setUp(): void
@@ -26,7 +26,7 @@ final class TypeOfLicenceReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -38,19 +38,19 @@ final class TypeOfLicenceReviewServiceTest extends MockeryTestCase
         $gbContinuationDetail = new ContinuationDetail();
 
         $mockLicenceGb = m::mock(Licence::class)
-            ->shouldReceive('getNiFlag')
+            ->shouldReceive('getNiFlag')->withNoArgs()
             ->andReturn('N')
             ->once()
-            ->shouldReceive('getOperatorType')
+            ->shouldReceive('getOperatorType')->withNoArgs()
             ->andReturn('Goods')
             ->once()
-            ->shouldReceive('getOperatorLocation')
+            ->shouldReceive('getOperatorLocation')->withNoArgs()
             ->andReturn('Great Britain')
             ->once()
-            ->shouldReceive('getLicenceType')
+            ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getDescription')
+                m::mock(RefData::class)
+                    ->shouldReceive('getDescription')->withNoArgs()
                     ->andReturn('foo')
                     ->once()
                     ->getMock()
@@ -75,7 +75,7 @@ final class TypeOfLicenceReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($gbContinuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($gbContinuationDetail));
     }
 
     public function testGetConfigFromDataNi(): void
@@ -83,16 +83,16 @@ final class TypeOfLicenceReviewServiceTest extends MockeryTestCase
         $niContinuationDetail = new ContinuationDetail();
 
         $mockLicenceNi = m::mock(Licence::class)
-            ->shouldReceive('getNiFlag')
+            ->shouldReceive('getNiFlag')->withNoArgs()
             ->andReturn('Y')
             ->once()
-            ->shouldReceive('getOperatorLocation')
+            ->shouldReceive('getOperatorLocation')->withNoArgs()
             ->andReturn('Northern Ireland')
             ->once()
-            ->shouldReceive('getLicenceType')
+            ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getDescription')
+                m::mock(RefData::class)
+                    ->shouldReceive('getDescription')->withNoArgs()
                     ->andReturn('foo')
                     ->once()
                     ->getMock()
@@ -113,6 +113,6 @@ final class TypeOfLicenceReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($niContinuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($niContinuationDetail));
     }
 }

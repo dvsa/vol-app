@@ -24,10 +24,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class NamingModelTest extends MockeryTestCase
 {
-    /**
-     * @var NamingService
-     */
-    protected $sut;
+    private NamingModel $sut;
 
     public function setUpSut(mixed $date, mixed $description, mixed $extension, mixed $category = null, mixed $subCategory = null, mixed $entity = null): void
     {
@@ -41,7 +38,7 @@ final class NamingModelTest extends MockeryTestCase
         $date = $this->sut->getDate('d-M-Y h:i:s.u');
         $expected = $now->format('d-M-Y h:i:s.');
 
-        $this->assertEquals($expected, substr($date, 0, 21));
+        $this->assertSame($expected, substr($date, 0, 21));
         // can't actually test microseconds so let's test at least the length of returned date
         $this->assertSame(27, strlen($date));
     }
@@ -53,7 +50,7 @@ final class NamingModelTest extends MockeryTestCase
         $date = $this->sut->getDate('d-M-Y');
         $expected = $now->format('d-M-Y');
 
-        $this->assertEquals($expected, $date);
+        $this->assertSame($expected, $date);
     }
 
     public function testGetCategory(): void
@@ -63,7 +60,7 @@ final class NamingModelTest extends MockeryTestCase
 
         $this->sut = new NamingModel(new DateTime(), 'desc', 'ext', $category);
 
-        $this->assertEquals('catdesc', $this->sut->getCategory());
+        $this->assertSame('catdesc', $this->sut->getCategory());
     }
 
     public function testGetCategoryEmpty(): void
@@ -79,7 +76,7 @@ final class NamingModelTest extends MockeryTestCase
 
         $this->sut = new NamingModel(new DateTime(), 'desc', 'ext', null, $subCategory);
 
-        $this->assertEquals('subcatname', $this->sut->getSubCategory());
+        $this->assertSame('subcatname', $this->sut->getSubCategory());
     }
 
     public function testGetSubCategoryEmpty(): void
@@ -91,13 +88,13 @@ final class NamingModelTest extends MockeryTestCase
     public function testDescription(): void
     {
         $this->sut = new NamingModel(new DateTime(), 'desc', 'ext');
-        $this->assertEquals('desc', $this->sut->getDescription());
+        $this->assertSame('desc', $this->sut->getDescription());
     }
 
     public function testExtension(): void
     {
         $this->sut = new NamingModel(new DateTime(), 'desc', 'ext');
-        $this->assertEquals('ext', $this->sut->getExtension());
+        $this->assertSame('ext', $this->sut->getExtension());
     }
 
     public function testGetContext(): void
@@ -107,12 +104,12 @@ final class NamingModelTest extends MockeryTestCase
 
         $this->sut = new NamingModel(new DateTime(), 'desc', 'ext', null, null, $organisation);
 
-        $this->assertEquals(77, $this->sut->getContext());
+        $this->assertSame(77, $this->sut->getContext());
     }
 
     public function testGetContextEmpty(): void
     {
         $this->sut = new NamingModel(new DateTime(), 'desc', 'ext');
-        $this->assertEquals('', $this->sut->getContext());
+        $this->assertSame('', $this->sut->getContext());
     }
 }

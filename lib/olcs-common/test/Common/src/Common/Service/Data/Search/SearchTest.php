@@ -18,6 +18,7 @@ use Laminas\Stdlib\ArrayObject;
 use Laminas\View\HelperPluginManager as ViewHelperManager;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Common\Data\Object\Search\SearchAbstract;
 
 /**
  * Class SearchTest
@@ -25,17 +26,13 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class SearchTest extends MockeryTestCase
 {
-    /** @var  m\MockInterface */
-    private $tableService;
+    private TableFactory&m\MockInterface $tableService;
 
-    /** @var  m\MockInterface */
-    private $viewHelperManager;
+    private ViewHelperManager&m\MockInterface $viewHelperManager;
 
-    /** @var  m\MockInterface */
-    private $searchTypeManager;
+    private SearchTypeManager&m\MockInterface $searchTypeManager;
 
-    /** @var Search */
-    private $sut;
+    private Search $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -56,7 +53,7 @@ final class SearchTest extends MockeryTestCase
     {
         $this->sut->setQuery($query);
 
-        $this->assertEquals($expected, $this->sut->getLimit());
+        $this->assertSame($expected, $this->sut->getLimit());
     }
 
     /**
@@ -77,7 +74,7 @@ final class SearchTest extends MockeryTestCase
     {
         $this->sut->setQuery($query);
 
-        $this->assertEquals($expected, $this->sut->getPage());
+        $this->assertSame($expected, $this->sut->getPage());
     }
 
     /**
@@ -95,34 +92,32 @@ final class SearchTest extends MockeryTestCase
 
     public function testFetchResultsTable(): void
     {
-        $this->searchTypeManager->shouldReceive('get')->with('application')->andReturn(new SearchType());
+        $this->searchTypeManager->expects('get')->with('application')->andReturn(new SearchType());
 
-        $this->tableService->shouldReceive('buildTable')->andReturn('table');
+        $this->tableService->expects('buildTable')->andReturn('table');
 
         $mockRequest = m::mock(HttpRequest::class);
-        $mockRequest->shouldReceive('getPost')->withNoArgs()->andReturn(null);
 
         $this->sut->setData('results', ['results']);
         $this->sut->setIndex('application');
         $this->sut->setRequest($mockRequest);
 
-        $this->assertEquals('table', $this->sut->fetchResultsTable());
+        $this->assertSame('table', $this->sut->fetchResultsTable());
     }
 
     public function testFetchResultsTableNoResults(): void
     {
-        $this->searchTypeManager->shouldReceive('get')->with('application')->andReturn(new SearchType());
+        $this->searchTypeManager->expects('get')->with('application')->andReturn(new SearchType());
 
-        $this->tableService->shouldReceive('buildTable')->andReturn('table');
+        $this->tableService->expects('buildTable')->andReturn('table');
 
         $mockRequest = m::mock(HttpRequest::class);
-        $mockRequest->shouldReceive('getPost')->withNoArgs()->andReturn(null);
 
         $this->sut->setData('results', false);
         $this->sut->setIndex('application');
         $this->sut->setRequest($mockRequest);
 
-        $this->assertEquals('table', $this->sut->fetchResultsTable());
+        $this->assertSame('table', $this->sut->fetchResultsTable());
     }
 
     public function testFetchResults(): void
@@ -130,26 +125,31 @@ final class SearchTest extends MockeryTestCase
         $index = 'INDEX_NAME';
 
         $mockRestClient = m::mock(RestClient::class);
-        $mockRestClient->shouldReceive('get')->once()->andReturnUsing(
-            function ($uri) {
-                // This is the main assertion that test the uri is generated correctly
-                $this->assertSame('INDEX_NAME?q=SEARCH&limit=10&page=1&sort=field_name&order=desc', $uri);
-                return ['Filters' => []];
-            }
-        );
+        $mockRestClient->shouldReceive('get')
+            ->with('INDEX_NAME?q=SEARCH&limit=10&page=1&sort=field_name&order=desc')->once()->andReturnUsing(
+                function (string $uri) {
+                    // This is the main assertion that test the uri is generated correctly
+                    $this->assertSame('INDEX_NAME?q=SEARCH&limit=10&page=1&sort=field_name&order=desc', $uri);
+                    return ['Filters' => []];
+                }
+            );
 
-        $mockIndex = m::mock();
-        $mockIndex->shouldReceive('getFilters')->withNoArgs()->andReturn([]);
-        $mockIndex->shouldReceive('getDateRanges')->withNoArgs()->andReturn([]);
-        $mockIndex->shouldReceive('getSearchIndices')->withNoArgs()->andReturn($index);
+        $mockIndex = m::mock(SearchAbstract::class);
+        $mockIndex->shouldReceive('getFilters')->withNoArgs()->times(5)->andReturn([]);
+        $mockIndex->shouldReceive('getDateRanges')->withNoArgs()->times(3)->andReturn([]);
+        $mockIndex->expects('getSearchIndices')->withNoArgs()->andReturn($index);
 
-        $this->searchTypeManager->shouldReceive('get')->with($index)->andReturn($mockIndex);
+        $this->searchTypeManager->shouldReceive('get')->with($index)->times(9)->andReturn($mockIndex);
 
-        $this->viewHelperManager->shouldReceive('get->getContainer->getValue')->andReturn(m::mock(\Common\Form\Form::class));
+        $get = m::mock();
+        $this->viewHelperManager->expects('get')->with('placeholder')->andReturn($get);
+        $container = m::mock();
+        $get->expects('getContainer')->with('searchFilter')->andReturn($container);
+        $container->expects('getValue')->withNoArgs()->andReturn(m::mock(\Common\Form\Form::class));
 
         $mockRequest = m::mock(HttpRequest::class);
-        $mockRequest->shouldReceive('getPost')->withNoArgs()->andReturn([]);
-        $mockRequest->shouldReceive('getQuery')->withNoArgs()->andReturn([]);
+        $mockRequest->shouldReceive('getPost')->withNoArgs()->twice()->andReturn([]);
+        $mockRequest->shouldReceive('getQuery')->withNoArgs()->twice()->andReturn([]);
 
         $this->sut->setIndex($index);
         $this->sut->setRequest($mockRequest);
@@ -164,26 +164,31 @@ final class SearchTest extends MockeryTestCase
         $index = 'INDEX_NAME';
 
         $mockRestClient = m::mock(RestClient::class);
-        $mockRestClient->shouldReceive('get')->once()->andReturnUsing(
-            function ($uri) {
-                // This is the main assertion that test the uri is generated correctly
-                $this->assertSame('INDEX_NAME?q=SEARCH&limit=10&page=1&sort=&order=', $uri);
-                return ['Filters' => []];
-            }
-        );
+        $mockRestClient->shouldReceive('get')
+            ->with('INDEX_NAME?q=SEARCH&limit=10&page=1&sort=&order=')->once()->andReturnUsing(
+                function (string $uri) {
+                    // This is the main assertion that test the uri is generated correctly
+                    $this->assertSame('INDEX_NAME?q=SEARCH&limit=10&page=1&sort=&order=', $uri);
+                    return ['Filters' => []];
+                }
+            );
 
-        $mockIndex = m::mock();
-        $mockIndex->shouldReceive('getFilters')->withNoArgs()->andReturn([]);
-        $mockIndex->shouldReceive('getDateRanges')->withNoArgs()->andReturn([]);
-        $mockIndex->shouldReceive('getSearchIndices')->withNoArgs()->andReturn($index);
+        $mockIndex = m::mock(SearchAbstract::class);
+        $mockIndex->shouldReceive('getFilters')->withNoArgs()->times(5)->andReturn([]);
+        $mockIndex->shouldReceive('getDateRanges')->withNoArgs()->times(3)->andReturn([]);
+        $mockIndex->expects('getSearchIndices')->withNoArgs()->andReturn($index);
 
-        $this->searchTypeManager->shouldReceive('get')->with($index)->andReturn($mockIndex);
+        $this->searchTypeManager->shouldReceive('get')->with($index)->times(9)->andReturn($mockIndex);
 
-        $this->viewHelperManager->shouldReceive('get->getContainer->getValue')->andReturn(m::mock(\Common\Form\Form::class));
+        $get = m::mock();
+        $this->viewHelperManager->expects('get')->with('placeholder')->andReturn($get);
+        $container = m::mock();
+        $get->expects('getContainer')->with('searchFilter')->andReturn($container);
+        $container->expects('getValue')->withNoArgs()->andReturn(m::mock(\Common\Form\Form::class));
 
         $mockRequest = m::mock(HttpRequest::class);
-        $mockRequest->shouldReceive('getPost')->with()->andReturn([]);
-        $mockRequest->shouldReceive('getQuery')->with()->andReturn([]);
+        $mockRequest->shouldReceive('getPost')->with()->twice()->andReturn([]);
+        $mockRequest->shouldReceive('getQuery')->with()->twice()->andReturn([]);
 
         $this->sut->setIndex($index);
         $this->sut->setRequest($mockRequest);
@@ -195,28 +200,29 @@ final class SearchTest extends MockeryTestCase
     public function testUpdateFilterValuesFromFormHandlesBoolean(): void
     {
         $request = m::mock(Request::class);
-        $request->shouldReceive('getPost')
+        $request->shouldReceive('getPost')->withNoArgs()
                 ->once()
                 ->andReturn([
                     'filter' => [
                         'merged' => '0',
                     ],
                 ]);
-        $request->shouldReceive('getQuery')
+        $request->shouldReceive('getQuery')->withNoArgs()
                 ->once()
                 ->andReturn([]);
         $this->sut->setRequest($request);
 
         $booleanTerm = m::mock(MergedStatus::class);
-        $booleanTerm->shouldReceive('getKey')
+        $booleanTerm->shouldReceive('getKey')->withNoArgs()
                     ->times(3)
                     ->andReturn('merged');
         $booleanTerm->shouldReceive('setValue')
                     ->once()
-                    ->with('0');
+                    ->with('0')
+                    ->andReturnNull();
 
         $internalSearchAbstract = m::mock(InternalSearchAbstract::class);
-        $internalSearchAbstract->shouldReceive('getFilters')
+        $internalSearchAbstract->shouldReceive('getFilters')->withNoArgs()
                                ->once()
                                ->andReturn([$booleanTerm]);
 

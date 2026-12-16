@@ -25,7 +25,7 @@ use Olcs\Controller\Lva\Application\FinancialEvidenceAssessmentController;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionMethod;
 
-class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
+final class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
 {
     private FinancialEvidenceAssessmentController $sut;
 
@@ -64,11 +64,11 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
 
         if ($enabled) {
             $view = new ViewModel();
-            $this->sut->shouldReceive('maybeTranslateForNi')->once();
-            $this->sut->shouldReceive('indexAction')->once()->andReturn($view);
+            $this->sut->shouldReceive('maybeTranslateForNi')->withNoArgs()->once()->andReturnNull();
+            $this->sut->shouldReceive('indexAction')->withNoArgs()->once()->andReturn($view);
             $this->sut->shouldNotReceive('notFoundAction');
             if (!$skipPreDispatch) {
-                $this->sut->shouldReceive('preDispatch')->once()->andReturnNull();
+                $this->sut->shouldReceive('preDispatch')->withNoArgs()->once()->andReturnNull();
             } else {
                 $this->sut->shouldNotReceive('preDispatch');
             }
@@ -97,7 +97,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
      */
     public function testNavigationShowsSectionWhenApiReturnsIt(): void
     {
-        $this->sut->shouldNotReceive('handleQuery');
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldNotReceive('handleQuery');
         $this->expectNavigationData(true);
 
         $sections = (new ReflectionMethod($this->sut, 'getSectionsForView'))->invoke($this->sut);
@@ -113,7 +113,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
 
     public function testNavigationDoesNotQueryToggleWhenSectionIsAbsent(): void
     {
-        $this->sut->shouldNotReceive('handleQuery');
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldNotReceive('handleQuery');
         $this->expectNavigationData(false);
 
         $sections = (new ReflectionMethod($this->sut, 'getSectionsForView'))->invoke($this->sut);
@@ -145,7 +145,7 @@ class FinancialEvidenceAssessmentControllerTest extends MockeryTestCase
             $accessibleSections['financial_evidence_assessment'] = ['enabled' => true];
         }
 
-        $this->sut->shouldReceive('getApplicationId')->once()->andReturn(42);
+        $this->sut->shouldReceive('getApplicationId')->withNoArgs()->once()->andReturn(42);
         $this->sut->shouldReceive('getApplicationData')->with(42)->once()->andReturn([
             'applicationCompletion' => $completion,
             'status' => ['id' => 'apsts_consideration'],

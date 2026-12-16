@@ -9,6 +9,7 @@ use Mockery as m;
 use Dvsa\Olcs\Api\Domain\Repository\ContinuationDetail as ContinuationDetailRepo;
 use Dvsa\Olcs\Api\Domain\QueryHandler\ContinuationDetail\Review;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
+use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail;
 
 /**
  * Continuation details review test
@@ -31,15 +32,15 @@ final class ReviewTest extends QueryHandlerTestCase
     {
         $query = ReviewQry::create(['id' => 111]);
 
-        $continuationDetail = m::mock(ApplicationEntity::class)->makePartial();
+        $continuationDetail = m::mock(ContinuationDetail::class)->makePartial();
 
         $this->repoMap['ContinuationDetail']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($query)
             ->andReturn($continuationDetail);
 
         $this->mockedSmServices['ContinuationReview']
-            ->shouldReceive('generate')
+            ->expects('generate')
             ->with($continuationDetail)
             ->andReturn('<foo>');
 
@@ -47,6 +48,6 @@ final class ReviewTest extends QueryHandlerTestCase
             'markup' => '<foo>'
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
     }
 }

@@ -25,8 +25,7 @@ final class DeleteCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
 
     /** @var  DeleteCompanySubsidiary|m\MockInterface */
     protected $sut;
-    /** @var  m\MockInterface */
-    private $mockAuthSrv;
+    private AuthorizationService&m\MockInterface $mockAuthSrv;
 
     public function setUp(): void
     {
@@ -68,7 +67,7 @@ final class DeleteCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
         //  mock create task
         if ($expectTask === true) {
             $mockEntity = m::mock(Repository\CompanySubsidiary::class)
-                ->shouldReceive('getName')->times(3)->andReturn('Unit_EntityName')
+                ->shouldAllowMockingMethod('getName')->shouldReceive('getName')->withNoArgs()->times(3)->andReturn('Unit_EntityName')
                 ->getMock();
 
             $this->repoMap['CompanySubsidiary']
@@ -108,7 +107,7 @@ final class DeleteCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
                     'Unit delete result',
                 ],
             ];
-            $this->assertEquals($expected, $actual->toArray());
+            $this->assertSame($expected, $actual->toArray());
         }
     }
 
@@ -127,7 +126,7 @@ final class DeleteCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
     private function mockIsGranted(mixed $permission, mixed $result): void
     {
         $this->mockAuthSrv
-            ->shouldReceive('isGranted')
+            ->expects('isGranted')
             ->with($permission, null)
             ->andReturn($result);
     }

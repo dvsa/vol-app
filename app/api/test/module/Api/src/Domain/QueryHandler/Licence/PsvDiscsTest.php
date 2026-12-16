@@ -43,12 +43,9 @@ final class PsvDiscsTest extends QueryHandlerTestCase
             ->once()
             ->with([])
             ->andReturn(['foo' => 'bar', 'remainingSpacesPsv' => 10])
-            ->shouldReceive('getRemainingSpacesPsv')
+            ->shouldReceive('getRemainingSpacesPsv')->withNoArgs()
             ->andReturn(10)
             ->once();
-
-        $licence->shouldReceive('getPsvDiscs->count')
-            ->andReturn(10);
 
         $this->repoMap['Licence']->shouldReceive('fetchUsingId')
             ->with($query)

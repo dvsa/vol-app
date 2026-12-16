@@ -104,27 +104,27 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expectedResult, $result->toArray());
+        $this->assertSame($expectedResult, $result->toArray());
 
-        $this->assertEquals(111, $conv->getId());
+        $this->assertSame(111, $conv->getId());
         $this->assertSame($this->refData['def_t_dir'], $conv->getDefendantType());
         $this->assertSame($this->refData['conv_c_cat_1'], $conv->getConvictionCategory());
-        $this->assertEquals($data['categoryText'], $conv->getCategoryText());
+        $this->assertSame($data['categoryText'], $conv->getCategoryText());
         $this->assertSame($this->references[Entity\Tm\TransportManager::class][55], $conv->getTransportManager());
         $this->assertSame($this->references[Entity\Cases\Cases::class][50], $conv->getCase());
-        $this->assertEquals($data['personFirstName'], $conv->getPersonFirstname());
-        $this->assertEquals($data['personLastName'], $conv->getPersonLastName());
+        $this->assertSame($data['personFirstName'], $conv->getPersonFirstname());
+        $this->assertSame($data['personLastName'], $conv->getPersonLastName());
         $this->assertSame($data['birthDate'], $conv->getBirthDate()->format('Y-m-d'));
         $this->assertSame($data['offenceDate'], $conv->getOffenceDate()->format('Y-m-d'));
         $this->assertSame($data['convictionDate'], $conv->getConvictionDate()->format('Y-m-d'));
-        $this->assertEquals($data['msi'], $conv->getMsi());
-        $this->assertEquals($data['court'], $conv->getCourt());
-        $this->assertEquals($data['penalty'], $conv->getPenalty());
-        $this->assertEquals($data['costs'], $conv->getCosts());
-        $this->assertEquals($data['notes'], $conv->getNotes());
-        $this->assertEquals($data['takenIntoConsideration'], $conv->getTakenIntoConsideration());
-        $this->assertEquals($data['isDeclared'], $conv->getIsDeclared());
-        $this->assertEquals($data['isDealtWith'], $conv->getIsDealtWith());
+        $this->assertSame($data['msi'], $conv->getMsi());
+        $this->assertSame($data['court'], $conv->getCourt());
+        $this->assertSame($data['penalty'], $conv->getPenalty());
+        $this->assertSame($data['costs'], $conv->getCosts());
+        $this->assertSame($data['notes'], $conv->getNotes());
+        $this->assertSame($data['takenIntoConsideration'], $conv->getTakenIntoConsideration());
+        $this->assertSame($data['isDeclared'], $conv->getIsDeclared());
+        $this->assertSame($data['isDealtWith'], $conv->getIsDealtWith());
     }
 
     public function testHandleCommandWithoutOptional(): void
@@ -167,12 +167,12 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expectedResult, $result->toArray());
+        $this->assertSame($expectedResult, $result->toArray());
 
-        $this->assertEquals(111, $conv->getId());
-        $this->assertEquals($this->refData['def_t_dir'], $conv->getDefendantType());
+        $this->assertSame(111, $conv->getId());
+        $this->assertSame($this->refData['def_t_dir'], $conv->getDefendantType());
         $this->assertNull($conv->getConvictionCategory());
-        $this->assertEquals($data['categoryText'], $conv->getCategoryText());
+        $this->assertSame($data['categoryText'], $conv->getCategoryText());
         $this->assertNull($conv->getTransportManager());
         $this->assertNull($conv->getCase());
         $this->assertNull($conv->getPersonFirstname());
@@ -180,13 +180,13 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $this->assertNull($conv->getBirthDate());
         $this->assertSame($data['offenceDate'], $conv->getOffenceDate()->format('Y-m-d'));
         $this->assertSame($data['convictionDate'], $conv->getConvictionDate()->format('Y-m-d'));
-        $this->assertEquals($data['msi'], $conv->getMsi());
+        $this->assertSame($data['msi'], $conv->getMsi());
         $this->assertNull($conv->getCourt());
         $this->assertNull($conv->getPenalty());
         $this->assertNull($conv->getCosts());
         $this->assertNull($conv->getNotes());
         $this->assertNull($conv->getTakenIntoConsideration());
-        $this->assertEquals($data['isDeclared'], $conv->getIsDeclared());
-        $this->assertEquals($data['isDealtWith'], $conv->getIsDealtWith());
+        $this->assertSame($data['isDeclared'], $conv->getIsDeclared());
+        $this->assertSame($data['isDealtWith'], $conv->getIsDealtWith());
     }
 }

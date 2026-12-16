@@ -33,15 +33,15 @@ final class AnnualTestHistoryTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockCase = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->andReturn(['foo' => 'bar'])
             ->once()
             ->getMock();
 
-        $this->repoMap['Cases']->shouldReceive('fetchUsingId')
+        $this->repoMap['Cases']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockCase);
 
-        $this->assertEquals(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
+        $this->assertSame(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
     }
 }

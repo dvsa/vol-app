@@ -14,6 +14,9 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use Dvsa\Olcs\Email\Service\TemplateRenderer;
 use Dvsa\Olcs\Api\Domain\Command\TransportManagerApplication\Snapshot;
+use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
+use Dvsa\Olcs\Api\Entity\Application\Application;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * OperatorSignedTest
@@ -57,22 +60,23 @@ final class OperatorSignedTest extends AbstractCommandHandlerTestCase
         $command = Command::create(['id' => 863, 'version' => 234]);
 
         $mockTransportManager = m::mock(TransportManager::class)
-            ->shouldReceive('getTmType')
+            ->shouldReceive('getTmType')->withNoArgs()
             ->andReturnNull()
             ->once()
             ->shouldReceive('setTmType')
             ->with($this->refData[TransportManagerApplication::TYPE_EXTERNAL])
             ->once()
-            ->shouldReceive('getHomeCd')
+            ->andReturnNull()
+            ->shouldReceive('getHomeCd')->withNoArgs()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getEmailAddress')
+                m::mock(ContactDetails::class)
+                ->shouldReceive('getEmailAddress')->withNoArgs()
                 ->andReturn('email1')
                 ->twice()
                 ->getMock()
             )
             ->twice()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(123)
             ->once()
             ->getMock();
@@ -92,7 +96,7 @@ final class OperatorSignedTest extends AbstractCommandHandlerTestCase
                 );
             }
         );
-        $this->repoMap['TransportManager']->shouldReceive('save')->once();
+        $this->repoMap['TransportManager']->shouldReceive('save')->once()->andReturnNull();
 
         $data = [
             'id' => 12,
@@ -111,22 +115,23 @@ final class OperatorSignedTest extends AbstractCommandHandlerTestCase
         $command = Command::create(['id' => 863]);
 
         $mockTransportManager = m::mock(TransportManager::class)
-            ->shouldReceive('getTmType')
+            ->shouldReceive('getTmType')->withNoArgs()
             ->andReturnNull()
             ->once()
             ->shouldReceive('setTmType')
             ->with($this->refData[TransportManagerApplication::TYPE_EXTERNAL])
             ->once()
-            ->shouldReceive('getHomeCd')
+            ->andReturnNull()
+            ->shouldReceive('getHomeCd')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getEmailAddress')
+                m::mock(ContactDetails::class)
+                    ->shouldReceive('getEmailAddress')->withNoArgs()
                     ->andReturnNull()
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->twice()
             ->getMock();
@@ -146,7 +151,7 @@ final class OperatorSignedTest extends AbstractCommandHandlerTestCase
                 );
             }
         );
-        $this->repoMap['TransportManager']->shouldReceive('save')->once();
+        $this->repoMap['TransportManager']->shouldReceive('save')->once()->andReturnNull();
 
         $data = [
             'id' => 12,
@@ -161,14 +166,20 @@ final class OperatorSignedTest extends AbstractCommandHandlerTestCase
 
     private function assertEmailSent(mixed $tma): void
     {
-        $tma->shouldReceive('getApplication->getLicence->getTranslateToWelsh')->with()->once()->andReturn('Y');
-        $tma->shouldReceive('getApplication->getLicence->getOrganisation->getName')->with()->once()
+        $application = m::mock(Application::class);
+        $tma->shouldReceive('getApplication')->withNoArgs()->times(5)->andReturn($application);
+        $licence = m::mock(Licence::class);
+        $application->shouldReceive('getLicence')->withNoArgs()->times(3)->andReturn($licence);
+        $licence->shouldReceive('getTranslateToWelsh')->with()->once()->andReturn('Y');
+        $organisation = m::mock();
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->shouldReceive('getName')->with()->once()
             ->andReturn('ORG_NAME');
-        $tma->shouldReceive('getApplication->getLicence->getLicNo')->with()->once()->andReturn('LIC01');
-        $tma->shouldReceive('getApplication->getId')->with()->twice()->andReturn(76);
+        $licence->shouldReceive('getLicNo')->with()->once()->andReturn('LIC01');
+        $application->shouldReceive('getId')->with()->twice()->andReturn(76);
 
         $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->once()->andReturnUsing(
-            function (\Dvsa\Olcs\Email\Data\Message $message, $template, $vars, $layout) {
+            function (\Dvsa\Olcs\Email\Data\Message $message, string $template, array $vars, string $layout) {
 
                 $this->assertSame('email.transport-manager-confirmed.subject', $message->getSubject());
                 $this->assertSame('email1', $message->getTo());

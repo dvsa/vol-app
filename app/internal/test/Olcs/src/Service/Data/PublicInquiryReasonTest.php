@@ -8,16 +8,16 @@ use Olcs\Service\Data\PublicInquiryReason;
 use Dvsa\Olcs\Transfer\Query\Reason\ReasonList as Qry;
 use Mockery as m;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Common\Service\Cqrs\Response;
 
 final class PublicInquiryReasonTest extends AbstractPublicInquiryDataTestCase
 {
-    private $reasons = [
+    private array $reasons = [
         ['id' => 12, 'sectionCode' => 'Section A', 'description' => 'Description 1'],
         ['id' => 15, 'sectionCode' => 'Section C', 'description' => 'Description 2'],
     ];
 
-    /** @var PublicInquiryReason */
-    private $sut;
+    private PublicInquiryReason $sut;
 
     protected function setUp(): void
     {
@@ -35,18 +35,18 @@ final class PublicInquiryReasonTest extends AbstractPublicInquiryDataTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->once()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results, $this->sut->fetchListData([]));
+        $this->assertSame($results, $this->sut->fetchListData([]));
     }
 
     public function testFetchPublicInquiryReasonDataFailure(): void
@@ -57,11 +57,11 @@ final class PublicInquiryReasonTest extends AbstractPublicInquiryDataTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->once()
             ->getMock();
@@ -74,7 +74,7 @@ final class PublicInquiryReasonTest extends AbstractPublicInquiryDataTestCase
     #[DataProvider('provideFetchListOptions')]
     public function testFetchListOptions(string $niFlag, string $goodsOrPsv): void
     {
-        $this->licenceDataService->shouldReceive('getId')
+        $this->licenceDataService->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(7)
             ->shouldReceive('fetchLicenceData')
@@ -101,25 +101,25 @@ final class PublicInquiryReasonTest extends AbstractPublicInquiryDataTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
-                    $this->assertEquals($params['sort'], $dto->getSort());
-                    $this->assertEquals($params['order'], $dto->getOrder());
+                function (Qry $dto) use ($params) {
+                    $this->assertSame($params['sort'], $dto->getSort());
+                    $this->assertSame($params['order'], $dto->getOrder());
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->once()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals(self::SINGLE_EXPECTED, $this->sut->fetchListOptions($params));
+        $this->assertSame(self::SINGLE_EXPECTED, $this->sut->fetchListOptions($params));
     }
 
     public static function provideFetchListOptions(): \Iterator

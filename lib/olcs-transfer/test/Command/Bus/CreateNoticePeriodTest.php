@@ -23,7 +23,7 @@ final class CreateNoticePeriodTest extends \PHPUnit\Framework\TestCase
 
         $command = CreateNoticePeriod::create($data);
 
-        $this->assertEquals($noticeArea, $command->getNoticeArea());
-        $this->assertEquals($standardPeriod, $command->getStandardPeriod());
+        $this->assertSame($noticeArea, $command->getNoticeArea());
+        $this->assertSame($standardPeriod, $command->getStandardPeriod());
     }
 }

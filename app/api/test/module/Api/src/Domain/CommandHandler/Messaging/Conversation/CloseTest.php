@@ -16,8 +16,10 @@ use Dvsa\Olcs\Transfer\Command\Task\CloseTasks;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Messaging\MessagingConversation;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
-class CloseTest extends AbstractCommandHandlerTestCase
+final class CloseTest extends AbstractCommandHandlerTestCase
 {
     public function setUp(): void
     {
@@ -30,26 +32,26 @@ class CloseTest extends AbstractCommandHandlerTestCase
 
         $defaultMockTask = m::mock(Entity\Task\Task::class)
                             ->makePartial()
-                            ->allows('getId')
+                            ->expects('getId')->withNoArgs()->andReturnNull()
                             ->getMock();
         $defaultMockConversation = m::mock(Entity\Messaging\MessagingConversation::class)
                                     ->makePartial()
-                                    ->allows('getTask')
+                                    ->expects('getTask')->withNoArgs()
                                     ->andReturn($defaultMockTask)
                                     ->getMock()
-                                    ->allows('getRelatedLicence')
+                                    ->expects('getRelatedLicence')->withNoArgs()->andReturn(m::mock(Licence::class))
                                     ->getMock();
         $this->repoMap[Repository\Conversation::class]
-            ->allows('fetchUsingId')
+            ->expects('fetchUsingId')
             ->andReturn($defaultMockConversation)
             ->byDefault();
         $this->repoMap[Repository\Conversation::class]
-            ->allows('save')
+            ->expects('save')
             ->byDefault();
 
         parent::setUp();
 
-        $this->commandHandler->allows('handleCommand')
+        $this->commandHandler->shouldReceive('handleCommand')->times(4)
                              ->andReturn(new Result())
                              ->byDefault();
     }
@@ -62,12 +64,13 @@ class CloseTest extends AbstractCommandHandlerTestCase
             ->expects('save')
             ->with(
                 m::on(
-                    function ($conversation) {
+                    function (MessagingConversation $conversation) {
                         $this->assertTrue($conversation->getIsClosed());
                         return true;
                     },
                 ),
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

@@ -17,6 +17,7 @@ use Dvsa\Olcs\Api\Entity\Fee\FeeType;
 use Dvsa\Olcs\Api\Entity\Permits\IrhpApplication;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 final class RegenerateApplicationFeeTest extends AbstractCommandHandlerTestCase
 {
@@ -36,12 +37,12 @@ final class RegenerateApplicationFeeTest extends AbstractCommandHandlerTestCase
 
         $existingFee1Id = 78;
         $existingFee1 = m::mock(Fee::class);
-        $existingFee1->shouldReceive('getId')
+        $existingFee1->expects('getId')->withNoArgs()
             ->andReturn($existingFee1Id);
 
         $existingFee2Id = 79;
         $existingFee2 = m::mock(Fee::class);
-        $existingFee2->shouldReceive('getId')
+        $existingFee2->expects('getId')->withNoArgs()
             ->andReturn($existingFee2Id);
 
         $existingFees = [$existingFee1, $existingFee2];
@@ -53,14 +54,14 @@ final class RegenerateApplicationFeeTest extends AbstractCommandHandlerTestCase
         $product1FeeTypeFixedValue = 23;
 
         $product1FeeType = m::mock(FeeType::class);
-        $product1FeeType->shouldReceive('getId')
+        $product1FeeType->expects('getId')->withNoArgs()
             ->andReturn($product1FeeTypeId);
-        $product1FeeType->shouldReceive('getDescription')
+        $product1FeeType->expects('getDescription')->withNoArgs()
             ->andReturn($product1FeeTypeDescription);
-        $product1FeeType->shouldReceive('getFixedValue')
+        $product1FeeType->expects('getFixedValue')->withNoArgs()
             ->andReturn($product1FeeTypeFixedValue);
 
-        $this->repoMap['FeeType']->shouldReceive('getLatestByProductReference')
+        $this->repoMap['FeeType']->expects('getLatestByProductReference')
             ->with($product1Reference)
             ->andReturn($product1FeeType);
 
@@ -71,14 +72,14 @@ final class RegenerateApplicationFeeTest extends AbstractCommandHandlerTestCase
         $product2FeeTypeFixedValue = 35;
 
         $product2FeeType = m::mock(FeeType::class);
-        $product2FeeType->shouldReceive('getId')
+        $product2FeeType->expects('getId')->withNoArgs()
             ->andReturn($product2FeeTypeId);
-        $product2FeeType->shouldReceive('getDescription')
+        $product2FeeType->expects('getDescription')->withNoArgs()
             ->andReturn($product2FeeTypeDescription);
-        $product2FeeType->shouldReceive('getFixedValue')
+        $product2FeeType->expects('getFixedValue')->withNoArgs()
             ->andReturn($product2FeeTypeFixedValue);
 
-        $this->repoMap['FeeType']->shouldReceive('getLatestByProductReference')
+        $this->repoMap['FeeType']->expects('getLatestByProductReference')
             ->with($product2Reference)
             ->andReturn($product2FeeType);
 
@@ -88,23 +89,23 @@ final class RegenerateApplicationFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getId')
-            ->andReturn($irhpApplicationId);
-        $irhpApplication->shouldReceive('canCreateOrReplaceApplicationFee')
+        $irhpApplication->expects('canCreateOrReplaceApplicationFee')->withNoArgs()
             ->andReturn(true);
-        $irhpApplication->shouldReceive('getOutstandingApplicationFees')
+        $irhpApplication->expects('getOutstandingApplicationFees')->withNoArgs()
             ->andReturn($existingFees);
-        $irhpApplication->shouldReceive('getLicence->getId')
+        $licence = m::mock(Licence::class);
+        $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()
             ->andReturn($licenceId);
-        $irhpApplication->shouldReceive('getApplicationFeeProductRefsAndQuantities')
+        $irhpApplication->expects('getApplicationFeeProductRefsAndQuantities')->withNoArgs()
             ->andReturn($productRefsAndQuantities);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $this->expectedSideEffect(
@@ -149,8 +150,8 @@ final class RegenerateApplicationFeeTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($irhpApplicationId, $result->getId('irhpApplication'));
-        $this->assertEquals(
+        $this->assertSame($irhpApplicationId, $result->getId('irhpApplication'));
+        $this->assertSame(
             ['Refreshed Application fee list'],
             $result->getMessages()
         );
@@ -166,17 +167,15 @@ final class RegenerateApplicationFeeTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 47;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getId')
-            ->andReturn($irhpApplicationId);
-        $irhpApplication->shouldReceive('canCreateOrReplaceApplicationFee')
+        $irhpApplication->expects('canCreateOrReplaceApplicationFee')->withNoArgs()
             ->andReturn(false);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $this->sut->handleCommand($command);

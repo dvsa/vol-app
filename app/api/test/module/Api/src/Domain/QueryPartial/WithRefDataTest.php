@@ -15,8 +15,7 @@ use Mockery as m;
  */
 final class WithRefDataTest extends QueryPartialTestCase
 {
-    /** @var m\Mock */
-    private $em;
+    private EntityManagerInterface&m\MockInterface $em;
 
     public function setUp(): void
     {

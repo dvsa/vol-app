@@ -20,10 +20,7 @@ final class CommandServiceFactoryTest extends MockeryTestCase
 {
     use MocksServicesTrait;
 
-    /**
-     * @var CommandServiceFactory
-     */
-    protected $sut;
+    private CommandServiceFactory $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -80,7 +77,7 @@ final class CommandServiceFactoryTest extends MockeryTestCase
         $this->sut->__invoke($this->serviceManager(), null);
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new CommandServiceFactory();
     }
@@ -95,7 +92,7 @@ final class CommandServiceFactoryTest extends MockeryTestCase
         return $serviceManager;
     }
 
-    protected function config(array $config = []): void
+    private function config(array $config = []): void
     {
         $this->serviceManager->setService('Config', $config);
     }

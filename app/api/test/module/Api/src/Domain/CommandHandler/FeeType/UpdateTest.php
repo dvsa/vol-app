@@ -46,7 +46,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->with($command)
             ->andReturn($existingFeeType);
 
-        $existingFeeType->shouldReceive('updateNewFeeType')
+        $existingFeeType->expects('updateNewFeeType')
             ->with(
                 $command->getEffectiveFrom(),
                 $command->getFixedValue(),
@@ -59,7 +59,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['FeeType']
             ->shouldReceive('save')
             ->once()
-            ->with($newFeeType);
+            ->with($newFeeType)
+            ->andReturnNull();
 
         $newFeeType->shouldReceive('getId')
             ->withNoArgs()
@@ -75,6 +76,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'messages' => ['Fee Type updated'],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

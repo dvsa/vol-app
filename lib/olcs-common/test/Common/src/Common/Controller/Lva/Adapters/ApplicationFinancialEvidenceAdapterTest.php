@@ -14,12 +14,14 @@ use Laminas\Form\ElementInterface;
 use Laminas\Form\Form;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Laminas\Form\FieldsetInterface;
+use Common\Service\Cqrs\Response;
 
 final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
 {
-    protected $sut;
+    private ApplicationFinancialEvidenceAdapter&m\MockInterface $sut;
 
-    protected $container;
+    private ContainerInterface&m\MockInterface $container;
 
     #[\Override]
     protected function setUp(): void
@@ -36,7 +38,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
             ->shouldReceive('get')
             ->with('finance')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('requiredFinance')
                     ->andReturn(
@@ -44,6 +46,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
                             ->shouldReceive('setValue')
                             ->with('markup-required-finance-application')
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()
@@ -76,7 +79,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
             'licence'     => $licenceId,
         ];
 
-        $this->assertEquals($expected, $this->sut->getUploadMetaData($file, $applicationId));
+        $this->assertSame($expected, $this->sut->getUploadMetaData($file, $applicationId));
     }
 
     public function testGetData(): void
@@ -86,7 +89,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
         $this->container->shouldReceive('get')
             ->with(AnnotationBuilder::class)
             ->andReturn(
-                m::mock()
+                m::mock(AnnotationBuilder::class)
                     ->shouldReceive('createQuery')
                     ->andReturn('query')
                     ->once()
@@ -101,7 +104,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
                     ->with('query')
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getResult')
+                            ->shouldReceive('getResult')->withNoArgs()
                             ->once()
                             ->andReturn('foo')
                             ->getMock()
@@ -112,9 +115,9 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
             ->once()
             ->getMock();
 
-        $this->assertEquals('foo', $this->sut->getData($applicationId, true));
+        $this->assertSame('foo', $this->sut->getData($applicationId, true));
         // testing cache
-        $this->assertEquals('foo', $this->sut->getData($applicationId, false));
+        $this->assertSame('foo', $this->sut->getData($applicationId, false));
     }
 
     public function testGetDocumentsMergesAnalysisStatus(): void
@@ -139,7 +142,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
 
         $result = $this->sut->getDocuments($applicationId, true);
 
-        $this->assertEquals('SUCCESS', $result[0]['analysisStatus']);
+        $this->assertSame('SUCCESS', $result[0]['analysisStatus']);
         $this->assertNull($result[1]['analysisStatus']);
     }
 
@@ -181,7 +184,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
             ->andReturn([])
             ->once();
 
-        $this->assertEquals([], $this->sut->getDocuments($applicationId, true));
+        $this->assertSame([], $this->sut->getDocuments($applicationId, true));
     }
 
     public function testGetAnalysesByDocumentIdReturnsEmptyArrayWhenResponseNotOk(): void
@@ -189,13 +192,13 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
         $applicationId = 1;
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')->andReturn(false)->once()
+            ->shouldReceive('isOk')->withNoArgs()->andReturn(false)->once()
             ->getMock();
 
         $this->container->shouldReceive('get')
             ->with(AnnotationBuilder::class)
             ->andReturn(
-                m::mock()->shouldReceive('createQuery')->andReturn('query')->once()->getMock()
+                m::mock(AnnotationBuilder::class)->shouldReceive('createQuery')->andReturn('query')->once()->getMock()
             )
             ->once()
             ->shouldReceive('get')
@@ -209,7 +212,7 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
         $method = new \ReflectionMethod($this->sut, 'getAnalysesByDocumentId');
         $method->setAccessible(true);
 
-        $this->assertEquals([], $method->invoke($this->sut, $applicationId));
+        $this->assertSame([], $method->invoke($this->sut, $applicationId));
     }
 
     /**
@@ -220,9 +223,9 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
     {
         $applicationId = 1;
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')->andReturn(true)->once()
-            ->shouldReceive('getResult')->andReturn([
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()->andReturn(true)->once()
+            ->shouldReceive('getResult')->withNoArgs()->andReturn([
                 'analyses' => [
                     ['documentId' => 101, 'status' => 'SUCCESS'],
                     ['documentId' => 102, 'status' => 'PENDING'],
@@ -233,8 +236,8 @@ final class ApplicationFinancialEvidenceAdapterTest extends MockeryTestCase
         $this->container->shouldReceive('get')
             ->with(AnnotationBuilder::class)
             ->andReturn(
-                m::mock()->shouldReceive('createQuery')
-                    ->with(m::on(static fn($dto): bool => $dto instanceof DocumentAnalysisList
+                m::mock(AnnotationBuilder::class)->shouldReceive('createQuery')
+                    ->with(m::on(static fn(DocumentAnalysisList $dto): bool => $dto instanceof DocumentAnalysisList
                         && $dto->getApplication() === $applicationId
                         && $dto->getPage() === 1
                         && $dto->getLimit() === 100

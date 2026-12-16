@@ -57,7 +57,7 @@ final class EcmtCandidatePermitSelectionValidatingElementTest extends MockeryTes
         $this->assertFalse($callback('notused', ['candidate-1' => '0']));
         unset($actual['validators'][0]['options']['callback']);
 
-        $this->assertEquals($expectedInputSpecification, $actual);
+        $this->assertSame($expectedInputSpecification, $actual);
     }
 
     public function testInstanceOf(): void

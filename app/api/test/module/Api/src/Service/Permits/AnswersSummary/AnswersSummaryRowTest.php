@@ -28,7 +28,7 @@ final class AnswersSummaryRowTest extends MockeryTestCase
 
         $answersSummaryRow = new AnswersSummaryRow($question, $formattedAnswer, $slug);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $answersSummaryRow->getRepresentation()
         );

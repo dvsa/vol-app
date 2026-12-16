@@ -77,10 +77,10 @@ final class UpdateTest extends AbstractHandlerTestCase
 
         $workshops = $this->getWorkshops();
 
-        $workshops[0]->shouldReceive('getLicence')
+        $workshops[0]->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getId')
+                m::mock(Licence::class)
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn($licenceId)
                 ->once()
                 ->getMock()
@@ -88,7 +88,7 @@ final class UpdateTest extends AbstractHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->assertEquals($expected, $this->sut->isValid($dto));
+        $this->assertSame($expected, $this->sut->isValid($dto));
     }
 
     public static function licenceProvider(): \Iterator
@@ -115,7 +115,7 @@ final class UpdateTest extends AbstractHandlerTestCase
         $workshop = m::mock(Workshop::class);
 
         $mockWorkshopRepo = $this->mockRepo('Workshop');
-        $mockWorkshopRepo->shouldReceive('fetchById')->with(111)->andReturn($workshop);
+        $mockWorkshopRepo->expects('fetchById')->with(111)->andReturn($workshop);
 
         return [$workshop];
     }
@@ -123,10 +123,10 @@ final class UpdateTest extends AbstractHandlerTestCase
     public function mockGetLicenceFromApplication(mixed $licence, mixed $application): void
     {
         $mockApplication = m::mock(Application::class)
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getId')
+                m::mock(Licence::class)
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($licence)
                     ->once()
                     ->getMock()
@@ -135,7 +135,7 @@ final class UpdateTest extends AbstractHandlerTestCase
             ->getMock();
 
         $mockApplicationRepo = $this->mockRepo('Application');
-        $mockApplicationRepo->shouldReceive('fetchById')
+        $mockApplicationRepo->expects('fetchById')
             ->with($application)
             ->andReturn($mockApplication)
             ->getMock();

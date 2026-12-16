@@ -32,7 +32,7 @@ final class InternalApplicationsSummaryTest extends QueryHandlerTestCase
             'row3',
         ];
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchInternalApplicationsSummary')
+        $this->repoMap['IrhpApplication']->expects('fetchInternalApplicationsSummary')
             ->with($licenceId, $status)
             ->andReturn($rows);
 
@@ -41,6 +41,6 @@ final class InternalApplicationsSummaryTest extends QueryHandlerTestCase
                 ['licence' => $licenceId, 'status' => $status]
             )
         );
-        $this->assertEquals($rows, $result);
+        $this->assertSame($rows, $result);
     }
 }

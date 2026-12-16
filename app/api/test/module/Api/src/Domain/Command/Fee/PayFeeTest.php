@@ -28,6 +28,6 @@ final class PayFeeTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(69, $command->getId());
+        $this->assertSame(69, $command->getId());
     }
 }

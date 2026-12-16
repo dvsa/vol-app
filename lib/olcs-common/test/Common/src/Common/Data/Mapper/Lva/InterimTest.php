@@ -54,7 +54,7 @@ final class InterimTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, Interim::mapFromResult($data));
+        $this->assertSame($expected, Interim::mapFromResult($data));
     }
 
     public function testMapFromForm(): void
@@ -92,7 +92,7 @@ final class InterimTest extends MockeryTestCase
             'status' => '123'
         ];
 
-        $this->assertEquals($expected, Interim::mapFromForm($data));
+        $this->assertSame($expected, Interim::mapFromForm($data));
     }
 
     public function testMapFormErrors(): void
@@ -145,12 +145,14 @@ final class InterimTest extends MockeryTestCase
         $form = m::mock(\Laminas\Form\Form::class);
         $form->shouldReceive('setMessages')
             ->once()
-            ->with($expected);
+            ->with($expected)
+            ->andReturnNull();
 
         $fm = m::mock(FlashMessengerHelperService::class);
         $fm->shouldReceive('addCurrentErrorMessage')
             ->once()
-            ->with('bar6');
+            ->with('bar6')
+            ->andReturnNull();
 
         Interim::mapFormErrors($form, $messages, $fm);
     }

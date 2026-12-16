@@ -38,7 +38,7 @@ final class Text1Test extends MockeryTestCase
         $sut->process($publicationLink, new ImmutableArrayObject($input));
 
         $expectedString = "OB12345 SN\n(9876)";
-        $this->assertEquals($expectedString, $publicationLink->getText1());
+        $this->assertSame($expectedString, $publicationLink->getText1());
     }
 
     public function testProcessNoPreviousPublication(): void
@@ -58,7 +58,7 @@ final class Text1Test extends MockeryTestCase
         $sut->process($publicationLink, new ImmutableArrayObject($input));
 
         $expectedString = "OB12345 SN";
-        $this->assertEquals($expectedString, $publicationLink->getText1());
+        $this->assertSame($expectedString, $publicationLink->getText1());
     }
 
     public function testProcessNotGoods(): void
@@ -79,6 +79,6 @@ final class Text1Test extends MockeryTestCase
         $sut->process($publicationLink, new ImmutableArrayObject($input));
 
         $expectedString = "OB12345 SN";
-        $this->assertEquals($expectedString, $publicationLink->getText1());
+        $this->assertSame($expectedString, $publicationLink->getText1());
     }
 }

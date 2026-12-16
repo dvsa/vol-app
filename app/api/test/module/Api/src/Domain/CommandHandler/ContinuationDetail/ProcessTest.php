@@ -68,9 +68,9 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
             ],
             FeeType::class => [
                 999 => m::mock(FeeType::class)->makePartial()
-                    ->shouldReceive('getFixedValue')
+                    ->shouldReceive('getFixedValue')->withNoArgs()
                     ->andReturn('123.45')
-                    ->shouldReceive('getDescription')
+                    ->shouldReceive('getDescription')->withNoArgs()
                     ->andReturn('Test continuation fee')
                     ->getMock(),
             ],
@@ -106,8 +106,8 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['Continuation detail no longer pending'], $result->getMessages());
-        $this->assertEquals(['continuationDetail' => $id], $result->getIds());
+        $this->assertSame(['Continuation detail no longer pending'], $result->getMessages());
+        $this->assertSame(['continuationDetail' => $id], $result->getIds());
     }
 
     public function testHandleCommand(): void
@@ -141,7 +141,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
             ->setTrafficArea($this->mapReference(TrafficArea::class, 'B'))
             ->setLicNo($licNo);
 
-        $this->repoMap['SystemParameter']->shouldReceive('getDisabledDigitalContinuations')->andReturn(true);
+        $this->repoMap['SystemParameter']->expects('getDisabledDigitalContinuations')->withNoArgs()->andReturn(true);
         $this->repoMap['ContinuationDetail']
             ->shouldReceive('fetchUsingId')
             ->with($command)
@@ -160,7 +160,8 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ContinuationDetail']
             ->shouldReceive('save')
             ->with($continuationDetail)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Fee']
             ->shouldReceive('fetchOutstandingContinuationFeesByLicenceId')
@@ -178,7 +179,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
                 $this->mapRefData(Licence::LICENCE_TYPE_SPECIAL_RESTRICTED),
                 m::on(
                     // compare date objects
-                    fn($arg) => $arg == $now
+                    fn(DateTime $arg) => $arg == $now
                 ),
                 $this->mapReference(TrafficArea::class, 'B')
             )
@@ -209,7 +210,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
 
         $this->assertSame($document, $continuationDetail->getChecklistDocument());
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Document dispatched',
                 'Fee created',
@@ -246,7 +247,6 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
         $command = Command::create($data);
 
         $licence = $this->mapReference(Licence::class, $licenceId);
-        $licence->shouldReceive('getNiFlag')->andReturn('Y');
 
         $continuationDetail = new ContinuationDetail();
         $continuationDetail
@@ -261,7 +261,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
             ->setTrafficArea($this->mapReference(TrafficArea::class, 'N'))
             ->setLicNo($licNo);
 
-        $this->repoMap['SystemParameter']->shouldReceive('getDisabledDigitalContinuations')->andReturn(true);
+        $this->repoMap['SystemParameter']->expects('getDisabledDigitalContinuations')->withNoArgs()->andReturn(true);
         $this->repoMap['ContinuationDetail']
             ->shouldReceive('fetchUsingId')
             ->with($command)
@@ -280,7 +280,8 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ContinuationDetail']
             ->shouldReceive('save')
             ->with($continuationDetail)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Fee']
             ->shouldReceive('fetchOutstandingContinuationFeesByLicenceId')
@@ -298,7 +299,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
                 $this->mapRefData(Licence::LICENCE_TYPE_STANDARD_NATIONAL),
                 m::on(
                     // compare date objects
-                    fn($arg) => $arg == $now
+                    fn(DateTime $arg) => $arg == $now
                 ),
                 $this->mapReference(TrafficArea::class, 'N')
             )
@@ -329,7 +330,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
 
         $this->assertSame($document, $continuationDetail->getChecklistDocument());
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Document dispatched',
                 'Fee created',
@@ -359,7 +360,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
                 $this->mapRefData(Licence::LICENCE_TYPE_STANDARD_NATIONAL),
                 m::on(
                     // compare date objects
-                    fn($arg) => $arg == $now
+                    fn(DateTime $arg) => $arg == $now
                 ),
                 $this->mapReference(TrafficArea::class, 'B')
             )
@@ -443,16 +444,16 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
         $continuationDetail = $this->setupContinuationDetail($id);
 
         $this->repoMap['SystemParameter']
-            ->shouldReceive('getDisabledDigitalContinuations')->andReturn(false);
+            ->expects('getDisabledDigitalContinuations')->withNoArgs()->andReturn(false);
         $this->repoMap['ContinuationDetail']
             ->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($continuationDetail);
 
         $this->assertDocumentCreated($id, $userId);
 
         $this->repoMap['Document']
-            ->shouldReceive('fetchById')->with($documentId)->once();
+            ->shouldReceive('fetchById')->with($documentId)->once()->andReturnNull();
         $this->repoMap['ContinuationDetail']
-            ->shouldReceive('save')->with($continuationDetail)->once();
+            ->shouldReceive('save')->with($continuationDetail)->once()->andReturnNull();
         $this->repoMap['Fee']
             ->shouldReceive('fetchOutstandingContinuationFeesByLicenceId')->once()->andReturn([]);
 
@@ -460,7 +461,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Document dispatched',
                 'Fee created',
@@ -512,12 +513,12 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('getAdminEmailAddresses')->with()->twice()->andReturn(['a@a.com']);
 
         $this->repoMap['SystemParameter']
-            ->shouldReceive('getDisabledDigitalContinuations')->andReturn(false);
+            ->expects('getDisabledDigitalContinuations')->withNoArgs()->andReturn(false);
         $this->repoMap['ContinuationDetail']
             ->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($continuationDetail);
 
         $this->repoMap['ContinuationDetail']
-            ->shouldReceive('save')->with($continuationDetail)->once();
+            ->shouldReceive('save')->with($continuationDetail)->once()->andReturnNull();
         $this->repoMap['Fee']
             ->shouldReceive('fetchOutstandingContinuationFeesByLicenceId')->once()->andReturn([]);
 
@@ -536,7 +537,7 @@ final class ProcessTest extends AbstractCommandHandlerTestCase
                 'continueLicenceUrl' => sprintf('http://selfserve/continuation/%d', $id),
             ],
             'default'
-        );
+        )->andReturnNull();
         $this->expectedSideEffect(SendEmail::class, [], new Result());
 
         $this->sut->handleCommand($command);

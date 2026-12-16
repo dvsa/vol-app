@@ -12,11 +12,11 @@ use Laminas\Mvc\Controller\AbstractActionController;
  *
  * @author Dan Eggleston <dan@stolenegg.com>
  */
-class ApplicationControllerTraitStub extends AbstractActionController
+final class ApplicationControllerTraitStub extends AbstractActionController
 {
     use ApplicationControllerTrait;
 
-    protected $lva = 'application';
+    protected string $lva = 'application';
 
     public function callRender(string|\Laminas\View\Model\ViewModel $title, ?\Common\Form\Form $form = null, array $variables = []): \Laminas\View\Model\ViewModel
     {

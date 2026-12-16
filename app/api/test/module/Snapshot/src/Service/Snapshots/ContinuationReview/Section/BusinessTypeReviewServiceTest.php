@@ -11,14 +11,14 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * Business type review service test
  */
 final class BusinessTypeReviewServiceTest extends MockeryTestCase
 {
-    /** @var  BusinessType review service */
-    protected $sut;
+    private BusinessTypeReviewService $sut;
 
     #[\Override]
     public function setUp(): void
@@ -26,7 +26,7 @@ final class BusinessTypeReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -38,13 +38,13 @@ final class BusinessTypeReviewServiceTest extends MockeryTestCase
         $continuationDetail = new ContinuationDetail();
 
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getType')
+                m::mock(Organisation::class)
+                ->shouldReceive('getType')->withNoArgs()
                 ->andReturn(
                     m::mock()
-                    ->shouldReceive('getDescription')
+                    ->shouldReceive('getDescription')->withNoArgs()
                     ->andReturn('Limited company')
                     ->once()
                     ->getMock()
@@ -64,6 +64,6 @@ final class BusinessTypeReviewServiceTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($continuationDetail));
     }
 }
