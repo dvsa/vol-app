@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Translation key modal harness</title>
+  </head>
+  <body>
+    <!--
+      The internal app's add and edit translation key modal (translation-key-modal.js), run
+      against the markup the server gives it, with the real EditorJS component and GOV.UK
+      library. $.ajax is replaced by a stand-in for the server, and the scenario in the query
+      string decides what the server-rendered hidden fields and its answers are.
+    -->
+    <div class="modal__wrapper">
+      <ul id="languageTabs" class="horizontal-navigation"></ul>
+      <ul id="translationNotes" class="govuk-list govuk-error-message js-hidden"></ul>
+      <div id="existingMarkupPicker" class="js-hidden">
+        <label for="existingMarkupSearch">Use an existing markup key</label>
+        <input id="existingMarkupSearch" type="search" autocomplete="off" />
+        <ul id="existingMarkupResults" class="govuk-list"></ul>
+      </div>
+      <button id="convertTranslation" type="button" class="js-hidden">
+        Review and convert existing HTML to rich text
+      </button>
+      <div id="loading">Loading..</div>
+      <div id="mainForm" class="js-hidden">
+        <form method="post" id="translationKeyForm">
+          <fieldset class="translation-keys hidden" data-group="fields">
+            <input type="hidden" name="fields[id]" id="id" value="" />
+            <input type="hidden" name="fields[format]" id="format" value="text" />
+            <div class="field newTranslationKeyContainer js-hidden">
+              <label for="translationKey">New Translation Key</label>
+              <input type="text" name="fields[translationKey]" id="translationKey" value="" />
+            </div>
+            <div class="field translationDescriptionContainer js-hidden">
+              <label for="description">Description</label>
+              <input type="text" name="fields[description]" id="description" value="" />
+            </div>
+          </fieldset>
+          <input type="hidden" name="jsonUrl" id="jsonUrl" value="/admin/long-text/" />
+          <input type="hidden" name="resultsKey" id="resultsKey" value="translationKeyTexts" />
+          <input type="hidden" name="translationVar" id="translationVar" value="translatedText" />
+          <input type="hidden" name="addedit" id="addedit" value="edit" />
+          <input type="hidden" name="longTextMode" id="longTextMode" value="1" />
+          <button type="submit" id="save">Save</button>
+        </form>
+      </div>
+    </div>
+
+    <style>
+      .js-hidden,
+      .hidden {
+        display: none;
+      }
+    </style>
+
+    <script src="../../node_modules/jquery/dist/jquery.min.js"></script>
+    <script src="../../node_modules/@editorjs/editorjs/dist/editorjs.umd.js"></script>
+    <script src="../../node_modules/@vitriltd/editor-js-govuk-frontend/dist/editor-js-govuk-frontend.js"></script>
+    <script>
+      window.OLCS = {};
+    </script>
+    <script src="../../assets/_js/components/logger.js"></script>
+    <script src="../../assets/_js/components/eventEmitter.js"></script>
+    <script src="../../assets/_js/components/editorjs.js"></script>
+    <script>
+      var english = { id: 1, isoCode: "en_GB" };
+      var welsh = { id: 2, isoCode: "cy_GB" };
+      var scenarios = {
+        rich: {
+          format: "editorjs",
+          description: "Application declaration",
+          translationKeyTexts: [
+            {
+              language: english,
+              translatedText: '<p class="govuk-body">I declare that the statements are true.</p>',
+              contentJson: {
+                blocks: [
+                  { type: "paragraph", data: { text: "I declare that the statements are true.", size: "body" } },
+                ],
+                version: "2.31.7",
+                pluginVersion: "1.1.0",
+              },
+            },
+            {
+              language: welsh,
+              translatedText: '<p class="govuk-body">Rwy\'n datgan bod y datganiadau yn wir.</p>',
+              contentJson: null,
+            },
+          ],
+        },
+        convert: {
+          format: "text",
+          description: "Privacy notice",
+          translationKeyTexts: [
+            {
+              language: english,
+              translatedText:
+                '<h2>Your data</h2><p>We keep it <strong>safe</strong>.</p><ul class="list--bullet"><li>Name</li><li>Address</li></ul>',
+            },
+          ],
+        },
+      };
+
+      var scenario = new URLSearchParams(window.location.search).get("scenario");
+      if (scenario === "add") {
+        $("#addedit").val("add");
+        $("#format").val("editorjs");
+      } else {
+        $("#id").val("12");
+      }
+      if (scenario === "plain") {
+        $("#longTextMode").val("0");
+        $("#jsonUrl").val("/admin/editable-translations/");
+      }
+
+      var server = {
+        "/admin/long-text/languages": { languages: { en_GB: { label: "English" }, cy_GB: { label: "Welsh" } } },
+        "/admin/long-text/gettext/12": scenarios[scenario],
+        "/admin/long-text/xhrsearch": {
+          results: [
+            {
+              id: 40,
+              translationKey: "markup-privacy-notice",
+              description: "Privacy notice",
+              detailsUrl: "/admin/long-text/details/40",
+            },
+          ],
+        },
+        "/admin/editable-translations/languages": { languages: { en_GB: { label: "English" } } },
+        "/admin/editable-translations/gettext/12": {
+          format: "text",
+          description: "Button label",
+          translationKeyTexts: [{ language: english, translatedText: "Save and continue" }],
+        },
+      };
+
+      window.requests = [];
+      $.ajax = function (options) {
+        var answer = $.Deferred();
+        window.requests.push({ url: options.url, data: options.data });
+        setTimeout(function () {
+          if (!server[options.url]) {
+            answer.reject();
+            return;
+          }
+          if (options.success) {
+            options.success(server[options.url]);
+          }
+          answer.resolve(server[options.url]);
+        }, 10);
+        return answer.promise();
+      };
+
+      window.posted = null;
+      $("#translationKeyForm").on("submit", function (event) {
+        event.preventDefault();
+        window.posted = {};
+        $(this)
+          .serializeArray()
+          .forEach(function (field) {
+            window.posted[field.name] = field.value;
+          });
+      });
+
+      OLCS.editorjs();
+    </script>
+    <script src="../../../internal/module/Admin/assets/js/inline/forms/translation-key-modal.js"></script>
+  </body>
+</html>
