@@ -56,6 +56,7 @@ final class FormErrorsTest extends MockeryTestCase
         // Setup
         $serviceLocator = $this->setUpServiceLocator();
         $sut = $this->setUpSut($serviceLocator);
+        $sut->setView($this->createView());
         $form = new Form();
         $form->setMessages(['<a>some text</a>']);
 
@@ -64,6 +65,18 @@ final class FormErrorsTest extends MockeryTestCase
 
         // Assert
         $this->assertStringNotContainsString('<a>', (string) $result);
+    }
+
+    #[\PHPUnit\Framework\Attributes\Test]
+    public function invokeHidesIfApplicableInErrorMessages(): void
+    {
+        $form = new Form();
+        $form->setMessages(['adPlacedDate' => ['dateMissing' => 'Date of advert (if applicable) is required']]);
+
+        $result = $this->sut->__invoke($form);
+
+        $this->assertStringContainsString('<span class=js-hidden>(if applicable)</span>', $result);
+        $this->assertStringNotContainsString('Date of advert (if applicable)', $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
@@ -1186,10 +1199,20 @@ final class FormErrorsTest extends MockeryTestCase
     #[\Override]
     protected function setUp(): void
     {
-        $view = m::mock(\Laminas\View\Renderer\RendererInterface::class);
+        $view = $this->createView();
         $serviceLocator = $this->setUpServiceLocator();
         $this->sut = $this->setUpSut($serviceLocator);
         $this->sut->setView($view);
+    }
+
+    private function createView(): \Laminas\View\Renderer\RendererInterface
+    {
+        $view = m::mock(\Laminas\View\Renderer\RendererInterface::class);
+        $view->shouldReceive('addTags')
+            ->andReturnUsing(static fn(string $message): string => (new \Common\View\Helper\AddTags())($message))
+            ->byDefault();
+
+        return $view;
     }
 
     protected function setUpSut(ContainerInterface $serviceLocator): FormErrors

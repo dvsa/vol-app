@@ -155,6 +155,7 @@ class FormErrors extends AbstractHelper
         if ($shouldEscape && $elementShouldEscape !== false) {
             $message = call_user_func($this->getEscapeHtmlHelper(), $message);
         }
+        $message = $this->getView()->addTags($message);
 
         // Try and find an element to link to
         $anchor = $this->getNamedAnchor($element, $elementPath, $messageKey);
