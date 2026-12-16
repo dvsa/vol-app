@@ -78,7 +78,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = UpdateCmd::create($cmdData);
 
         $entity = m::mock(TranslationKeyEntity::class);
-        $entity->shouldReceive('getFormat')->andReturn('text');
+        $entity->shouldReceive('getFormat')->withNoArgs()->andReturn('text')->twice();
 
         $tktEntity = m::mock(TranslationKeyTextEntity::class);
 
@@ -198,7 +198,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         ];
 
         $entity = m::mock(TranslationKeyEntity::class);
-        $entity->shouldReceive('getFormat')->andReturn('text');
+        $entity->shouldReceive('getFormat')->withNoArgs()->andReturn('text')->twice();
 
         $command = UpdateCmd::create($cmdData);
 
@@ -223,10 +223,10 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = UpdateCmd::create(['id' => 12, 'format' => 'editorjs', 'translationsArray' => ['en_GB' => $payload]]);
 
         $entity = m::mock(TranslationKeyEntity::class);
-        $entity->shouldReceive('getId')->andReturn(12);
-        $entity->shouldReceive('getFormat')->andReturn('editorjs');
-        $this->repoMap['TranslationKey']->shouldReceive('fetchById')->with(12)->andReturn($entity);
-        $this->repoMap['TranslationKeyText']->shouldReceive('fetchByParentLanguage')->with(12, 1)->andReturnNull();
+        $entity->shouldReceive('getId')->withNoArgs()->andReturn(12)->twice();
+        $entity->shouldReceive('getFormat')->withNoArgs()->andReturn('editorjs')->twice();
+        $this->repoMap['TranslationKey']->expects('fetchById')->with(12)->andReturn($entity);
+        $this->repoMap['TranslationKeyText']->expects('fetchByParentLanguage')->with(12, 1)->andReturnNull();
         $this->expectedSideEffect(Create::class, [
             'translationKey' => 12,
             'language' => 1,
@@ -246,9 +246,9 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         ]]);
 
         $entity = m::mock(TranslationKeyEntity::class);
-        $entity->shouldReceive('getId')->andReturn(12);
-        $entity->shouldReceive('getFormat')->andReturn('editorjs');
-        $this->repoMap['TranslationKey']->shouldReceive('fetchById')->with(12)->andReturn($entity);
+        $entity->shouldReceive('getId')->withNoArgs()->andReturn(12)->twice();
+        $entity->shouldReceive('getFormat')->withNoArgs()->andReturn('editorjs')->twice();
+        $this->repoMap['TranslationKey']->expects('fetchById')->with(12)->andReturn($entity);
         $this->repoMap['TranslationKeyText']->shouldReceive('fetchByParentLanguage')->with(12, 1)->once()->andReturnNull();
         $this->expectedSideEffect(Create::class, [
             'translationKey' => 12,
@@ -266,10 +266,10 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = UpdateCmd::create(['id' => 12, 'format' => 'editorjs', 'translationsArray' => ['en_GB' => $this->richPayload(' ')]]);
 
         $entity = m::mock(TranslationKeyEntity::class);
-        $entity->shouldReceive('getId')->andReturn(12);
-        $entity->shouldReceive('getFormat')->andReturn('editorjs');
-        $entity->shouldReceive('getTranslationKeyTexts')->andReturn(new ArrayCollection([m::mock(TranslationKeyTextEntity::class)]));
-        $this->repoMap['TranslationKey']->shouldReceive('fetchById')->with(12)->andReturn($entity);
+        $entity->expects('getId')->withNoArgs()->andReturn(12);
+        $entity->shouldReceive('getFormat')->withNoArgs()->andReturn('editorjs')->twice();
+        $entity->expects('getTranslationKeyTexts')->withNoArgs()->andReturn(new ArrayCollection([m::mock(TranslationKeyTextEntity::class)]));
+        $this->repoMap['TranslationKey']->expects('fetchById')->with(12)->andReturn($entity);
         $this->repoMap['TranslationKeyText']->shouldNotReceive('fetchByParentLanguage');
         $this->expectedSideEffect(GenerateCache::class, [], new Result());
 
@@ -281,9 +281,9 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = UpdateCmd::create(['id' => 12, 'format' => 'editorjs', 'translationsArray' => ['en_GB' => $this->richPayload('')]]);
 
         $entity = m::mock(TranslationKeyEntity::class);
-        $entity->shouldReceive('getFormat')->andReturn('editorjs');
-        $entity->shouldReceive('getTranslationKeyTexts')->andReturn(new ArrayCollection());
-        $this->repoMap['TranslationKey']->shouldReceive('fetchById')->with(12)->andReturn($entity);
+        $entity->expects('getFormat')->withNoArgs()->andReturn('editorjs');
+        $entity->expects('getTranslationKeyTexts')->withNoArgs()->andReturn(new ArrayCollection());
+        $this->repoMap['TranslationKey']->expects('fetchById')->with(12)->andReturn($entity);
         $this->repoMap['TranslationKeyText']->shouldNotReceive('fetchByParentLanguage');
 
         $this->expectException(ValidationException::class);
@@ -298,13 +298,13 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'cy_GB' => $this->richPayload(''),
         ]]);
         $language = m::mock(LanguageEntity::class);
-        $language->shouldReceive('getId')->andReturn(2);
+        $language->expects('getId')->withNoArgs()->andReturn(2);
         $existing = m::mock(TranslationKeyTextEntity::class);
-        $existing->shouldReceive('getLanguage')->andReturn($language);
+        $existing->expects('getLanguage')->withNoArgs()->andReturn($language);
         $entity = m::mock(TranslationKeyEntity::class);
-        $entity->shouldReceive('getFormat')->andReturn('text');
-        $entity->shouldReceive('getTranslationKeyTexts')->andReturn(new ArrayCollection([$existing]));
-        $this->repoMap['TranslationKey']->shouldReceive('fetchById')->with(12)->andReturn($entity);
+        $entity->expects('getFormat')->withNoArgs()->andReturn('text');
+        $entity->expects('getTranslationKeyTexts')->withNoArgs()->andReturn(new ArrayCollection([$existing]));
+        $this->repoMap['TranslationKey']->expects('fetchById')->with(12)->andReturn($entity);
         $this->repoMap['TranslationKey']->shouldNotReceive('save');
 
         $this->expectException(ValidationException::class);
@@ -316,18 +316,18 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
     {
         $command = UpdateCmd::create(['id' => 12, 'format' => 'editorjs', 'translationsArray' => ['en_GB' => $this->richPayload('Hello')]]);
         $language = m::mock(LanguageEntity::class);
-        $language->shouldReceive('getId')->andReturn(1);
+        $language->expects('getId')->withNoArgs()->andReturn(1);
         $existing = m::mock(TranslationKeyTextEntity::class);
-        $existing->shouldReceive('getLanguage')->andReturn($language);
-        $existing->shouldReceive('getId')->andReturn(77);
+        $existing->expects('getLanguage')->withNoArgs()->andReturn($language);
+        $existing->expects('getId')->withNoArgs()->andReturn(77);
         $entity = m::mock(TranslationKeyEntity::class);
-        $entity->shouldReceive('getId')->andReturn(12);
-        $entity->shouldReceive('getFormat')->andReturn('text');
-        $entity->shouldReceive('getTranslationKeyTexts')->andReturn(new ArrayCollection([$existing]));
-        $entity->shouldReceive('setFormat')->with('editorjs')->once();
-        $this->repoMap['TranslationKey']->shouldReceive('fetchById')->with(12)->andReturn($entity);
-        $this->repoMap['TranslationKey']->shouldReceive('save')->with($entity)->once();
-        $this->repoMap['TranslationKeyText']->shouldReceive('fetchByParentLanguage')->with(12, 1)->andReturn($existing);
+        $entity->shouldReceive('getId')->withNoArgs()->andReturn(12)->twice();
+        $entity->shouldReceive('getFormat')->withNoArgs()->andReturn('text')->twice();
+        $entity->expects('getTranslationKeyTexts')->withNoArgs()->andReturn(new ArrayCollection([$existing]));
+        $entity->shouldReceive('setFormat')->with('editorjs')->once()->andReturnSelf();
+        $this->repoMap['TranslationKey']->expects('fetchById')->with(12)->andReturn($entity);
+        $this->repoMap['TranslationKey']->shouldReceive('save')->with($entity)->once()->andReturnNull();
+        $this->repoMap['TranslationKeyText']->expects('fetchByParentLanguage')->with(12, 1)->andReturn($existing);
         $this->expectedSideEffect(Update::class, [
             'id' => 77,
             'translatedText' => '<p class="govuk-body">Hello</p>',
@@ -342,8 +342,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
     {
         $command = UpdateCmd::create(['id' => 12, 'format' => 'text', 'translationsArray' => ['en_GB' => base64_encode('<p>Hello</p>')]]);
         $entity = m::mock(TranslationKeyEntity::class);
-        $entity->shouldReceive('getFormat')->andReturn('editorjs');
-        $this->repoMap['TranslationKey']->shouldReceive('fetchById')->with(12)->andReturn($entity);
+        $entity->expects('getFormat')->withNoArgs()->andReturn('editorjs');
+        $this->repoMap['TranslationKey']->expects('fetchById')->with(12)->andReturn($entity);
         $this->repoMap['TranslationKey']->shouldNotReceive('save');
         $this->repoMap['TranslationKeyText']->shouldNotReceive('fetchByParentLanguage');
 
@@ -356,8 +356,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
     {
         $command = UpdateCmd::create(['id' => 12, 'translationsArray' => ['en_GB' => base64_encode($payload)]]);
         $entity = m::mock(TranslationKeyEntity::class);
-        $entity->shouldReceive('getFormat')->andReturn('editorjs');
-        $this->repoMap['TranslationKey']->shouldReceive('fetchById')->with(12)->andReturn($entity);
+        $entity->shouldReceive('getFormat')->withNoArgs()->andReturn('editorjs')->twice();
+        $this->repoMap['TranslationKey']->expects('fetchById')->with(12)->andReturn($entity);
         $this->repoMap['TranslationKey']->shouldNotReceive('save');
         $this->repoMap['TranslationKeyText']->shouldNotReceive('fetchByParentLanguage');
 
@@ -383,13 +383,13 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
     {
         $command = UpdateCmd::create(['id' => 12, 'description' => 'New page name', 'translationsArray' => ['en_GB' => base64_encode('Hello')]]);
         $entity = m::mock(TranslationKeyEntity::class);
-        $entity->shouldReceive('getFormat')->andReturn('text');
-        $entity->shouldReceive('getDescription')->andReturn('Old page name');
-        $entity->shouldReceive('setDescription')->with('New page name')->once();
-        $entity->shouldReceive('getId')->andReturn(12);
-        $this->repoMap['TranslationKey']->shouldReceive('fetchById')->with(12)->andReturn($entity);
-        $this->repoMap['TranslationKey']->shouldReceive('save')->with($entity)->once();
-        $this->repoMap['TranslationKeyText']->shouldReceive('fetchByParentLanguage')->with(12, 1)->andReturnNull();
+        $entity->shouldReceive('getFormat')->withNoArgs()->andReturn('text')->twice();
+        $entity->expects('getDescription')->withNoArgs()->andReturn('Old page name');
+        $entity->shouldReceive('setDescription')->with('New page name')->once()->andReturnSelf();
+        $entity->shouldReceive('getId')->withNoArgs()->andReturn(12)->twice();
+        $this->repoMap['TranslationKey']->expects('fetchById')->with(12)->andReturn($entity);
+        $this->repoMap['TranslationKey']->shouldReceive('save')->with($entity)->once()->andReturnNull();
+        $this->repoMap['TranslationKeyText']->expects('fetchByParentLanguage')->with(12, 1)->andReturnNull();
         $this->expectedSideEffect(Create::class, [
             'translationKey' => 12,
             'language' => 1,
@@ -405,13 +405,13 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $description = str_repeat('a', 370);
         $command = UpdateCmd::create(['id' => 12, 'description' => $description, 'translationsArray' => ['en_GB' => base64_encode('Hello')]]);
         $entity = m::mock(TranslationKeyEntity::class);
-        $entity->shouldReceive('getFormat')->andReturn('text');
-        $entity->shouldReceive('getDescription')->andReturn($description);
+        $entity->shouldReceive('getFormat')->withNoArgs()->andReturn('text')->twice();
+        $entity->expects('getDescription')->withNoArgs()->andReturn($description);
         $entity->shouldNotReceive('setDescription');
-        $entity->shouldReceive('getId')->andReturn(12);
-        $this->repoMap['TranslationKey']->shouldReceive('fetchById')->with(12)->andReturn($entity);
+        $entity->shouldReceive('getId')->withNoArgs()->andReturn(12)->twice();
+        $this->repoMap['TranslationKey']->expects('fetchById')->with(12)->andReturn($entity);
         $this->repoMap['TranslationKey']->shouldNotReceive('save');
-        $this->repoMap['TranslationKeyText']->shouldReceive('fetchByParentLanguage')->with(12, 1)->andReturnNull();
+        $this->repoMap['TranslationKeyText']->expects('fetchByParentLanguage')->with(12, 1)->andReturnNull();
         $this->expectedSideEffect(Create::class, [
             'translationKey' => 12,
             'language' => 1,
@@ -426,13 +426,13 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
     {
         $command = UpdateCmd::create(['id' => 12, 'description' => '', 'translationsArray' => ['en_GB' => base64_encode('Hello')]]);
         $entity = m::mock(TranslationKeyEntity::class);
-        $entity->shouldReceive('getFormat')->andReturn('text');
-        $entity->shouldReceive('getDescription')->andReturnNull();
+        $entity->shouldReceive('getFormat')->withNoArgs()->andReturn('text')->twice();
+        $entity->expects('getDescription')->withNoArgs()->andReturnNull();
         $entity->shouldNotReceive('setDescription');
-        $entity->shouldReceive('getId')->andReturn(12);
-        $this->repoMap['TranslationKey']->shouldReceive('fetchById')->with(12)->andReturn($entity);
+        $entity->shouldReceive('getId')->withNoArgs()->andReturn(12)->twice();
+        $this->repoMap['TranslationKey']->expects('fetchById')->with(12)->andReturn($entity);
         $this->repoMap['TranslationKey']->shouldNotReceive('save');
-        $this->repoMap['TranslationKeyText']->shouldReceive('fetchByParentLanguage')->with(12, 1)->andReturnNull();
+        $this->repoMap['TranslationKeyText']->expects('fetchByParentLanguage')->with(12, 1)->andReturnNull();
         $this->expectedSideEffect(Create::class, [
             'translationKey' => 12,
             'language' => 1,
@@ -447,13 +447,13 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
     {
         $command = UpdateCmd::create(['id' => 12, 'description' => 'New page name', 'translationsArray' => ['en_GB' => $this->richPayload('Hello')]]);
         $entity = m::mock(TranslationKeyEntity::class);
-        $entity->shouldReceive('getFormat')->andReturn('editorjs');
-        $entity->shouldReceive('getDescription')->andReturn('Old page name');
-        $entity->shouldReceive('setDescription')->with('New page name')->once();
-        $entity->shouldReceive('getId')->andReturn(12);
-        $this->repoMap['TranslationKey']->shouldReceive('fetchById')->with(12)->andReturn($entity);
-        $this->repoMap['TranslationKey']->shouldReceive('save')->with($entity)->once();
-        $this->repoMap['TranslationKeyText']->shouldReceive('fetchByParentLanguage')->with(12, 1)->andReturnNull();
+        $entity->shouldReceive('getFormat')->withNoArgs()->andReturn('editorjs')->twice();
+        $entity->expects('getDescription')->withNoArgs()->andReturn('Old page name');
+        $entity->shouldReceive('setDescription')->with('New page name')->once()->andReturnSelf();
+        $entity->shouldReceive('getId')->withNoArgs()->andReturn(12)->twice();
+        $this->repoMap['TranslationKey']->expects('fetchById')->with(12)->andReturn($entity);
+        $this->repoMap['TranslationKey']->shouldReceive('save')->with($entity)->once()->andReturnNull();
+        $this->repoMap['TranslationKeyText']->expects('fetchByParentLanguage')->with(12, 1)->andReturnNull();
         $this->expectedSideEffect(Create::class, [
             'translationKey' => 12,
             'language' => 1,

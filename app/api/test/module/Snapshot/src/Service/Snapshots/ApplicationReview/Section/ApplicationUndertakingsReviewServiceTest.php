@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace Dvsa\OlcsTest\Snapshot\Service\Snapshots\ApplicationReview\Section;
 
-use Mockery as m;
-use Mockery\Adapter\Phpunit\MockeryTestCase;
+use PHPUnit\Framework\TestCase;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\ApplicationReview\Section\AbstractReviewServiceServices;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\ApplicationReview\Section\ApplicationUndertakingsReviewService;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
@@ -18,7 +17,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  *
  * @author Rob Caiger <rob@clocal.co.uk>
  */
-final class ApplicationUndertakingsReviewServiceTest extends MockeryTestCase
+final class ApplicationUndertakingsReviewServiceTest extends TestCase
 {
     private const string DECLARE_GB = '[markup-application_undertakings_GV79-declare]';
     private const string DECLARE_NI = '[markup-application_undertakings_GV79-NI-declare]';
@@ -30,13 +29,11 @@ final class ApplicationUndertakingsReviewServiceTest extends MockeryTestCase
     #[\Override]
     public function setUp(): void
     {
-        $translator = m::mock(TranslatorInterface::class);
-        $translator->shouldReceive('translate')->andReturnUsing(static fn(string $key): string => '[' . $key . ']');
+        $translator = $this->createStub(TranslatorInterface::class);
+        $translator->method('translate')->willReturnCallback(static fn(string $key): string => '[' . $key . ']');
 
-        $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
-            ->withNoArgs()
-            ->andReturn($translator);
+        $abstractReviewServiceServices = $this->createStub(AbstractReviewServiceServices::class);
+        $abstractReviewServiceServices->method('getTranslator')->willReturn($translator);
 
         $this->sut = new ApplicationUndertakingsReviewService($abstractReviewServiceServices);
     }
