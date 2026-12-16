@@ -48,7 +48,7 @@ final class CheckAcceptScoringAndPostScoringReportPrerequisitesTest extends Quer
             ->with($stockId, RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($euro5PermitCount);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('hasInScopeUnderConsiderationApplications')
+        $this->repoMap['IrhpApplication']->expects('hasInScopeUnderConsiderationApplications')
             ->with($stockId)
             ->andReturn(true);
 
@@ -64,7 +64,7 @@ final class CheckAcceptScoringAndPostScoringReportPrerequisitesTest extends Quer
             ->with($stockId, RefData::EMISSIONS_CATEGORY_EURO6_REF)
             ->andReturn($euro6PermitCount);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('getSuccessfulCountInScope')
+        $this->repoMap['IrhpApplication']->expects('getSuccessfulCountInScope')
             ->with($stockId, RefData::EMISSIONS_CATEGORY_EURO6_REF)
             ->andReturn($euro6SuccessfulCount);
 
@@ -72,7 +72,7 @@ final class CheckAcceptScoringAndPostScoringReportPrerequisitesTest extends Quer
             CheckAcceptScoringAndPostScoringReportPrerequisitesQry::create(['id' => $stockId])
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => $expectedResult,
                 'message' => $expectedMessage
@@ -101,7 +101,7 @@ final class CheckAcceptScoringAndPostScoringReportPrerequisitesTest extends Quer
         $stockId = 37;
 
         $this->repoMap['IrhpApplication']
-            ->shouldReceive('hasInScopeUnderConsiderationApplications')
+            ->expects('hasInScopeUnderConsiderationApplications')
             ->with($stockId)
             ->andReturn(false);
 
@@ -109,7 +109,7 @@ final class CheckAcceptScoringAndPostScoringReportPrerequisitesTest extends Quer
             CheckAcceptScoringAndPostScoringReportPrerequisitesQry::create(['id' => $stockId])
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => false,
                 'message' => 'No under consideration applications currently in scope'

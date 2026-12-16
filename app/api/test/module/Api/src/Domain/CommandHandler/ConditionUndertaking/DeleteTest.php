@@ -61,10 +61,10 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $conditionUndertaking->setId($command->getId());
 
         $refData = m::mock(RefData::class);
-            $refData->shouldReceive('getId')
+            $refData->expects('getId')->withNoArgs()
             ->andReturn(ConditionUndertakingEntity::TYPE_CONDITION);
 
-        $conditionUndertaking->shouldReceive('getConditionType')
+        $conditionUndertaking->shouldReceive('getConditionType')->withNoArgs()->twice()
             ->andReturn($refData);
 
         $this->repoMap['ConditionUndertaking']->shouldReceive('fetchById')
@@ -75,7 +75,8 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ConditionUndertaking']
             ->shouldReceive('delete')
             ->with($conditionUndertaking)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices['EventHistoryCreator']
             ->shouldReceive('create')
@@ -83,7 +84,8 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
                 $conditionUndertaking,
                 EventHistoryTypeEntity::EVENT_CODE_CONDITION_DELETED
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

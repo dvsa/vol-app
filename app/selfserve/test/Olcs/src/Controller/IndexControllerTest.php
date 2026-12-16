@@ -9,14 +9,14 @@ use Common\RefData;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Controller\IndexController;
+use LmcRbacMvc\Service\AuthorizationService;
 
 /**
  * Class Index Controller Test
  */
 final class IndexControllerTest extends MockeryTestCase
 {
-    /** @var IndexController|\Mockery\MockInterface  */
-    protected $sut;
+    private IndexController&m\MockInterface $sut;
 
     #[\Override]
     public function setUp(): void
@@ -27,16 +27,20 @@ final class IndexControllerTest extends MockeryTestCase
 
     public function testIndexLogin(): void
     {
-        $this->sut->shouldReceive('currentUser->getIdentity')
+        $currentUser = m::mock(AuthorizationService::class);
+        $this->sut->shouldAllowMockingMethod('currentUser')->expects('currentUser')->withNoArgs()->andReturn($currentUser);
+        $currentUser->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturnNull();
 
-        $this->sut->shouldReceive('redirect->toRoute')
+        $redirect = m::mock();
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('toRoute')
             ->with('auth/login/GET')
             ->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     public function testIndexLoginAnon(): void
@@ -44,16 +48,20 @@ final class IndexControllerTest extends MockeryTestCase
         $mockIdentity = new User();
         $mockIdentity->setUserType(User::USER_TYPE_ANON);
 
-        $this->sut->shouldReceive('currentUser->getIdentity')
+        $currentUser = m::mock(AuthorizationService::class);
+        $this->sut->shouldAllowMockingMethod('currentUser')->expects('currentUser')->withNoArgs()->andReturn($currentUser);
+        $currentUser->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($mockIdentity);
 
-        $this->sut->shouldReceive('redirect->toRoute')
+        $redirect = m::mock();
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('toRoute')
             ->with('auth/login/GET')
             ->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     public function testIndexLoginNotIdentified(): void
@@ -61,7 +69,9 @@ final class IndexControllerTest extends MockeryTestCase
         $mockIdentity = new User();
         $mockIdentity->setUserType(User::USER_TYPE_NOT_IDENTIFIED);
 
-        $this->sut->shouldReceive('currentUser->getIdentity')
+        $currentUser = m::mock(AuthorizationService::class);
+        $this->sut->shouldAllowMockingMethod('currentUser')->expects('currentUser')->withNoArgs()->andReturn($currentUser);
+        $currentUser->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($mockIdentity);
 
@@ -76,20 +86,24 @@ final class IndexControllerTest extends MockeryTestCase
         $mockIdentity->setUserType(User::USER_TYPE_OPERATOR);
         $mockIdentity->setUserData(['eligibleForPrompt' => false]);
 
-        $this->sut->shouldReceive('currentUser->getIdentity')
+        $currentUser = m::mock(AuthorizationService::class);
+        $this->sut->shouldAllowMockingMethod('currentUser')->expects('currentUser')->withNoArgs()->andReturn($currentUser);
+        $currentUser->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($mockIdentity);
 
-        $this->sut->shouldReceive('isGranted')
+        $this->sut->shouldAllowMockingMethod('isGranted')->expects('isGranted')
             ->with(RefData::PERMISSION_SELFSERVE_DASHBOARD)
             ->andReturn(true);
 
-        $this->sut->shouldReceive('redirect->toRoute')
+        $redirect = m::mock();
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('toRoute')
             ->with('dashboard', [], ['code' => 303])
             ->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     public function testIndexPrompt(): void
@@ -98,20 +112,24 @@ final class IndexControllerTest extends MockeryTestCase
         $mockIdentity->setUserType(User::USER_TYPE_OPERATOR);
         $mockIdentity->setUserData(['eligibleForPrompt' => true]);
 
-        $this->sut->shouldReceive('currentUser->getIdentity')
+        $currentUser = m::mock(AuthorizationService::class);
+        $this->sut->shouldAllowMockingMethod('currentUser')->expects('currentUser')->withNoArgs()->andReturn($currentUser);
+        $currentUser->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($mockIdentity);
 
-        $this->sut->shouldReceive('isGranted')
+        $this->sut->shouldAllowMockingMethod('isGranted')->expects('isGranted')
             ->with(RefData::PERMISSION_SELFSERVE_DASHBOARD)
             ->andReturn(true);
 
-        $this->sut->shouldReceive('redirect->toRoute')
+        $redirect = m::mock();
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('toRoute')
             ->with('prompt', [], ['code' => 303])
             ->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     public function testIndexBusReg(): void
@@ -119,20 +137,24 @@ final class IndexControllerTest extends MockeryTestCase
         $mockIdentity = new User();
         $mockIdentity->setUserType(User::USER_TYPE_LOCAL_AUTHORITY);
 
-        $this->sut->shouldReceive('currentUser->getIdentity')
+        $currentUser = m::mock(AuthorizationService::class);
+        $this->sut->shouldAllowMockingMethod('currentUser')->expects('currentUser')->withNoArgs()->andReturn($currentUser);
+        $currentUser->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($mockIdentity);
 
-        $this->sut->shouldReceive('isGranted')
+        $this->sut->shouldAllowMockingMethod('isGranted')->expects('isGranted')
             ->with(RefData::PERMISSION_SELFSERVE_DASHBOARD)
             ->andReturn(false);
 
-        $this->sut->shouldReceive('redirect->toRoute')
+        $redirect = m::mock();
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('toRoute')
             ->with('busreg-registrations', [], ['code' => 303])
             ->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     public function testIndexSearch(): void
@@ -140,19 +162,23 @@ final class IndexControllerTest extends MockeryTestCase
         $mockIdentity = new User();
         $mockIdentity->setUserType(User::USER_TYPE_OPERATOR);
 
-        $this->sut->shouldReceive('currentUser->getIdentity')
+        $currentUser = m::mock(AuthorizationService::class);
+        $this->sut->shouldAllowMockingMethod('currentUser')->expects('currentUser')->withNoArgs()->andReturn($currentUser);
+        $currentUser->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($mockIdentity);
 
-        $this->sut->shouldReceive('isGranted')
+        $this->sut->shouldAllowMockingMethod('isGranted')->expects('isGranted')
             ->with(RefData::PERMISSION_SELFSERVE_DASHBOARD)
             ->andReturn(false);
 
-        $this->sut->shouldReceive('redirect->toRoute')
+        $redirect = m::mock();
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('toRoute')
             ->with('search')
             ->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 }

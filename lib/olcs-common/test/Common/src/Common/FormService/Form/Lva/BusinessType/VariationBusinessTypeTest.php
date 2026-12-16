@@ -12,6 +12,7 @@ use Common\FormService\Form\Lva\BusinessType\VariationBusinessType;
 use Common\FormService\FormServiceInterface;
 use Common\Form\Form;
 use LmcRbacMvc\Service\AuthorizationService;
+use Common\FormService\FormServiceManager;
 
 /**
  * Variation Business Type Form Test
@@ -20,14 +21,11 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class VariationBusinessTypeTest extends MockeryTestCase
 {
-    /**
-     * @var VariationBusinessType
-     */
-    protected $sut;
+    private VariationBusinessType $sut;
 
-    protected $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
-    protected $fh;
+    private FormHelperService&m\MockInterface $fh;
 
     #[\Override]
     protected function setUp(): void
@@ -54,7 +52,8 @@ final class VariationBusinessTypeTest extends MockeryTestCase
 
         $mockVariation = m::mock(Variation::class);
         $mockVariation->expects('alterForm')
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $this->fsm->setService('lva-variation', $mockVariation);
 

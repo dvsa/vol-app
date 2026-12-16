@@ -11,10 +11,10 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\ContactDetail\PhoneContact\GetList::class)]
 final class GetListTest extends MockeryTestCase
 {
-    public function testGetSet()
+    public function testGetSet(): void
     {
         $sut = GetList::create(['contactDetailsId' => 9999]);
 
-        $this->assertEquals(9999, $sut->getContactDetailsId());
+        $this->assertSame(9999, $sut->getContactDetailsId());
     }
 }

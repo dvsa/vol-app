@@ -18,8 +18,7 @@ use Mockery as m;
  */
 final class IrhpPermitPrintStockTest extends AbstractDataServiceTestCase
 {
-    /** @var IrhpPermitPrintStock */
-    private $sut;
+    private IrhpPermitPrintStock $sut;
 
     protected function setUp(): void
     {
@@ -46,16 +45,16 @@ final class IrhpPermitPrintStockTest extends AbstractDataServiceTestCase
             ->andReturnUsing(
                 function (Qry $dto) use ($country) {
                     $this->assertSame(RefData::IRHP_BILATERAL_PERMIT_TYPE_ID, $dto->getIrhpPermitType());
-                    $this->assertEquals($country, $dto->getCountry());
+                    $this->assertSame($country, $dto->getCountry());
                     return $this->query;
                 }
             );
 
         $mockResponse = m::mock(Response::class)
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->once()
             ->andReturn($results)
             ->getMock();
@@ -65,9 +64,9 @@ final class IrhpPermitPrintStockTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(null));
-        $this->assertEquals(RefData::IRHP_BILATERAL_PERMIT_TYPE_ID, $this->sut->getIrhpPermitType());
-        $this->assertEquals($country, $this->sut->getCountry());
+        $this->assertSame($expected, $this->sut->fetchListOptions(null));
+        $this->assertSame(RefData::IRHP_BILATERAL_PERMIT_TYPE_ID, $this->sut->getIrhpPermitType());
+        $this->assertSame($country, $this->sut->getCountry());
     }
 
     public static function dpTestFetchListOptions(): \Iterator
@@ -161,7 +160,7 @@ final class IrhpPermitPrintStockTest extends AbstractDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock(Response::class)
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(false)
             ->getMock();

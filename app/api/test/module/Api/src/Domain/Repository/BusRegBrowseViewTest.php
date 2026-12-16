@@ -38,7 +38,7 @@ final class BusRegBrowseViewTest extends RepositoryTestCase
     public function testFetchForExport(array $columns, ?string $status, string $expected): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('toIterable')->andReturn(['RESULTS']);
+        $qb->stubbedQuery()->expects('toIterable')->withNoArgs()->andReturn(['RESULTS']);
 
         $this->assertSame(
             ['RESULTS'],

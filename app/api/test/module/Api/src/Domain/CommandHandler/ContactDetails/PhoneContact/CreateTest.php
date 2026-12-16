@@ -39,7 +39,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         //  mock contact details repo
         $mockContactDetailsEntity = m::mock(Entity\ContactDetails\ContactDetails::class);
 
-        $this->repoMap['ContactDetails']->shouldReceive('fetchById')
+        $this->repoMap['ContactDetails']->expects('fetchById')
             ->with($contactDetailsId)
             ->andReturn($mockContactDetailsEntity);
 
@@ -59,7 +59,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
                     $mockPhoneContactTypeEntity,
                     $mockContactDetailsEntity
                 ) {
-                    $this->assertEquals('unit_PhoneNr', $entity->getPhoneNumber());
+                    $this->assertSame('unit_PhoneNr', $entity->getPhoneNumber());
                     $this->assertSame($entity->getPhoneContactType(), $mockPhoneContactTypeEntity);
                     $this->assertSame($entity->getContactDetails(), $mockContactDetailsEntity);
 
@@ -74,6 +74,6 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             'id' => ['phoneContact' => $id],
             'messages' => ['Phone Contact \'' . $id . '\' created'],
         ];
-        $this->assertEquals($expected, $actual->toArray());
+        $this->assertSame($expected, $actual->toArray());
     }
 }

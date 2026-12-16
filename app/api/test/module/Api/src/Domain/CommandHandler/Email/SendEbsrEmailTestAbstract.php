@@ -26,6 +26,7 @@ use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Email\SendEbsrAbstract;
 use Dvsa\Olcs\Email\Data\Message;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * Send Ebsr Cancelled Email Test
@@ -131,14 +132,16 @@ abstract class SendEbsrEmailTestAbstract extends AbstractCommandHandlerTestCase
         $busRegEntity->shouldReceive('getPublicationLinksForGrantEmail')->never(); //only for registered & cancelled
 
         $ebsrSubmissionEntity = m::mock(EbsrSubmissionEntity::class);
-        $ebsrSubmissionEntity->shouldReceive('getId')->withNoArgs()->andReturn($this->ebsrSubmissionId);
-        $ebsrSubmissionEntity->shouldReceive('getSubmittedDate')->withNoArgs()->andReturn($submittedDate);
+        $ebsrSubmissionEntity->shouldReceive('getId')->withNoArgs()->twice()->andReturn($this->ebsrSubmissionId);
+        $ebsrSubmissionEntity->expects('getSubmittedDate')->withNoArgs()->andReturn($submittedDate);
         $ebsrSubmissionEntity->shouldReceive('getOrganisationEmailAddress')->once()->withNoArgs()->andReturn($orgEmail);
         $ebsrSubmissionEntity->shouldReceive('getBusReg')->once()->withNoArgs()->andReturn($busRegEntity);
-        $ebsrSubmissionEntity->shouldReceive('getOrganisation->getAdminEmailAddresses')
+        $organisation = m::mock(Organisation::class);
+        $ebsrSubmissionEntity->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->expects('getAdminEmailAddresses')
             ->withNoArgs()
             ->andReturn($orgAdminEmails);
-        $ebsrSubmissionEntity->shouldReceive('getDecodedSubmissionResult')->withNoArgs()->andReturn($submissionResult);
+        $ebsrSubmissionEntity->expects('getDecodedSubmissionResult')->withNoArgs()->andReturn($submissionResult);
 
         $this->repoMap['EbsrSubmission']
             ->shouldReceive('fetchUsingId')
@@ -146,7 +149,7 @@ abstract class SendEbsrEmailTestAbstract extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($ebsrSubmissionEntity);
 
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(\Dvsa\Olcs\Email\Data\Message::class),
             $this->template,
             [
@@ -163,7 +166,7 @@ abstract class SendEbsrEmailTestAbstract extends AbstractCommandHandlerTestCase
                 'pdfType' => $this->pdfType
             ],
             'default'
-        );
+        )->andReturnNull();
 
         $result = new Result();
         $data = [

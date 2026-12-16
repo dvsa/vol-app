@@ -8,6 +8,7 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\BusRegBrowseListDataService;
 use Dvsa\Olcs\Transfer\Query\Bus\BusRegBrowseContextList as Qry;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class BusRegBrowseListDataServiceTest
@@ -29,7 +30,7 @@ final class BusRegBrowseListDataServiceTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('BusRegBrowse' . ucfirst((string) $context), $result);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions($context));
+        $this->assertSame($expected, $this->sut->fetchListOptions($context));
     }
 
     /**
@@ -72,19 +73,19 @@ final class BusRegBrowseListDataServiceTest extends AbstractDataServiceTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
-                    $this->assertEquals($params['context'], $dto->getContext());
-                    $this->assertEquals($params['sort'], $dto->getSort());
-                    $this->assertEquals($params['order'], $dto->getOrder());
+                function (Qry $dto) use ($params) {
+                    $this->assertSame($params['context'], $dto->getContext());
+                    $this->assertSame($params['sort'], $dto->getSort());
+                    $this->assertSame($params['order'], $dto->getOrder());
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn(['result' => $result])
             ->once()
             ->getMock();
@@ -93,9 +94,9 @@ final class BusRegBrowseListDataServiceTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($expected, $this->sut->fetchListData($context));
+        $this->assertSame($expected, $this->sut->fetchListData($context));
         // test caching as well
-        $this->assertEquals($expected, $this->sut->fetchListData($context));
+        $this->assertSame($expected, $this->sut->fetchListData($context));
     }
 
     /**
@@ -131,8 +132,8 @@ final class BusRegBrowseListDataServiceTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();

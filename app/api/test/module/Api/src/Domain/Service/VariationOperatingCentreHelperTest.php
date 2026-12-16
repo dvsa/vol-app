@@ -27,37 +27,28 @@ use Dvsa\Olcs\Transfer\Query\Application\OperatingCentres as Qry;
  */
 final class VariationOperatingCentreHelperTest extends MockeryTestCase
 {
-    /**
-     * @var VariationOperatingCentreHelper
-     */
-    protected $sut;
+    private VariationOperatingCentreHelper $sut;
 
-    /**
-     * @var ApplicationOperatingCentre
-     */
-    protected $aocRepo;
+    private ApplicationOperatingCentre&m\MockInterface $aocRepo;
 
-    /**
-     * @var LicenceOperatingCentre
-     */
-    protected $locRepo;
+    private m\MockInterface $locRepo;
 
     #[\Override]
     public function setUp(): void
     {
-        $this->aocRepo = m::mock();
+        $this->aocRepo = m::mock(ApplicationOperatingCentre::class);
         $this->locRepo = m::mock();
 
         $repoSm = m::mock(ServiceLocatorInterface::class);
-        $repoSm->shouldReceive('get')
+        $repoSm->expects('get')
             ->with('ApplicationOperatingCentre')
             ->andReturn($this->aocRepo)
             ->shouldReceive('get')
-            ->with('LicenceOperatingCentre')
+            ->with('LicenceOperatingCentre')->once()
             ->andReturn($this->locRepo);
 
         $sm = m::mock(ServiceLocatorInterface::class);
-        $sm->shouldReceive('get')
+        $sm->expects('get')
             ->with('RepositoryServiceManager')
             ->andReturn($repoSm);
 
@@ -83,11 +74,11 @@ final class VariationOperatingCentreHelperTest extends MockeryTestCase
         $application->setId(111);
         $application->setLicence($licence);
 
-        $this->aocRepo->shouldReceive('fetchByApplicationIdForOperatingCentres')
+        $this->aocRepo->expects('fetchByApplicationIdForOperatingCentres')
             ->with(111)
             ->andReturn($aocData);
 
-        $this->locRepo->shouldReceive('fetchByLicenceIdForOperatingCentres')
+        $this->locRepo->expects('fetchByLicenceIdForOperatingCentres')
             ->with(222)
             ->andReturn($locData);
 

@@ -51,16 +51,17 @@ final class ReturnAllCommunityLicencesTest extends AbstractCommandHandlerTestCas
         $command = Cmd::create($data);
 
         $licence = m::mock(Licence::class);
-        $licence->expects('getId')->andReturn(608);
+        $licence->expects('getId')->withNoArgs()->andReturn(608);
         $this->expectedLicenceCacheClear($licence);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(608)
             ->andReturn($licence);
 
         $this->repoMap['CommunityLic']->shouldReceive('expireAllForLicence')
             ->with(608, CommunityLic::STATUS_RETURNDED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Licence\UpdateTotalCommunityLicences::class,
@@ -78,6 +79,6 @@ final class ReturnAllCommunityLicencesTest extends AbstractCommandHandlerTestCas
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

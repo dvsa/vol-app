@@ -44,6 +44,7 @@ final class LicenceInspectionRequestListTest extends QueryHandlerTestCase
                 [
                     m::mock(BundleSerializableInterface::class)
                         ->shouldReceive('serialize')
+                        ->with(['reportType', 'requestType', 'resultType', 'licence', 'application'])
                         ->andReturn(['foo'])
                         ->once()
                         ->getMock()

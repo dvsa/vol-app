@@ -16,11 +16,9 @@ use Laminas\View\Renderer\RendererInterface;
  */
 final class AnswerFormatterTest extends m\Adapter\Phpunit\MockeryTestCase
 {
-    /** @var AnswerFormatter */
-    private $sut;
+    private AnswerFormatter $sut;
 
-    /** @var RendererInterface|m\MockInterface */
-    private $view;
+    private RendererInterface&m\MockInterface $view;
 
     #[\Override]
     public function setUp(): void
@@ -41,22 +39,22 @@ final class AnswerFormatterTest extends m\Adapter\Phpunit\MockeryTestCase
             'escape' => true,
         ];
 
-        $this->view->shouldReceive('translate')
+        $this->view->shouldAllowMockingMethod('translate')->shouldReceive('translate')
             ->twice()
             ->with('Yes')
             ->andReturn('translated yes');
 
-        $this->view->shouldReceive('escapeHtml')
+        $this->view->shouldAllowMockingMethod('escapeHtml')->shouldReceive('escapeHtml')
             ->twice()
             ->with('translated yes')
             ->andReturn('escaped and translated yes');
 
-        $this->view->shouldReceive('translate')
+        $this->view->shouldAllowMockingMethod('translate')->shouldReceive('translate')
             ->twice()
             ->with('No')
             ->andReturn('translated no');
 
-        $this->view->shouldReceive('escapeHtml')
+        $this->view->shouldAllowMockingMethod('escapeHtml')->shouldReceive('escapeHtml')
             ->twice()
             ->with('translated no')
             ->andReturn('escaped and translated no');
@@ -67,7 +65,7 @@ final class AnswerFormatterTest extends m\Adapter\Phpunit\MockeryTestCase
             'escaped and translated yes' . AnswerFormatter::SEPARATOR .
             'escaped and translated no';
 
-        $this->assertEquals($expected, $this->sut->__invoke($input));
+        $this->assertSame($expected, $this->sut->__invoke($input));
     }
 
     public function testInvokeBooleanNoEscape(): void
@@ -81,17 +79,17 @@ final class AnswerFormatterTest extends m\Adapter\Phpunit\MockeryTestCase
             'escape' => false,
         ];
 
-        $this->view->shouldReceive('translate')
+        $this->view->shouldAllowMockingMethod('translate')->shouldReceive('translate')
             ->twice()
             ->with('Yes')
             ->andReturn('translated yes');
 
-        $this->view->shouldReceive('translate')
+        $this->view->shouldAllowMockingMethod('translate')->shouldReceive('translate')
             ->twice()
             ->with('No')
             ->andReturn('translated no');
 
-        $this->view->shouldReceive('escapeHtml')->never();
+        $this->view->shouldAllowMockingMethod('escapeHtml')->shouldReceive('escapeHtml')->never();
 
         $expected =
             'translated yes' . AnswerFormatter::SEPARATOR .
@@ -99,7 +97,7 @@ final class AnswerFormatterTest extends m\Adapter\Phpunit\MockeryTestCase
             'translated yes' . AnswerFormatter::SEPARATOR .
             'translated no';
 
-        $this->assertEquals($expected, $this->sut->__invoke($input));
+        $this->assertSame($expected, $this->sut->__invoke($input));
     }
 
     public function testInvokeInteger(): void
@@ -114,7 +112,7 @@ final class AnswerFormatterTest extends m\Adapter\Phpunit\MockeryTestCase
 
         $output = '1' . AnswerFormatter::SEPARATOR . '0' . AnswerFormatter::SEPARATOR . '999';
 
-        $this->assertEquals($output, $this->sut->__invoke($input));
+        $this->assertSame($output, $this->sut->__invoke($input));
     }
 
     /**
@@ -146,16 +144,16 @@ final class AnswerFormatterTest extends m\Adapter\Phpunit\MockeryTestCase
             'escape' => true,
         ];
 
-        $this->view->shouldReceive('translate')
+        $this->view->shouldAllowMockingMethod('translate')->shouldReceive('translate')
             ->times(3)
             ->andReturnUsing(
                 fn($arg) => 'translated ' . $arg
             );
 
-        $this->view->shouldReceive('escapeHtml')
+        $this->view->shouldAllowMockingMethod('escapeHtml')->shouldReceive('escapeHtml')
             ->times(3)
             ->andReturnUsing(
-                fn($arg) => 'escaped and ' . $arg
+                fn(string $arg) => 'escaped and ' . $arg
             );
 
         $expected =
@@ -163,7 +161,7 @@ final class AnswerFormatterTest extends m\Adapter\Phpunit\MockeryTestCase
             'escaped and translated 0' . AnswerFormatter::SEPARATOR .
             'escaped and translated text';
 
-        $this->assertEquals($expected, $this->sut->__invoke($input));
+        $this->assertSame($expected, $this->sut->__invoke($input));
     }
 
     /**
@@ -181,20 +179,20 @@ final class AnswerFormatterTest extends m\Adapter\Phpunit\MockeryTestCase
             'escape' => false,
         ];
 
-        $this->view->shouldReceive('translate')
+        $this->view->shouldAllowMockingMethod('translate')->shouldReceive('translate')
             ->times(3)
             ->andReturnUsing(
                 fn($arg) => 'translated ' . $arg
             );
 
-        $this->view->shouldReceive('escapeHtml')->never();
+        $this->view->shouldAllowMockingMethod('escapeHtml')->shouldReceive('escapeHtml')->never();
 
         $expected =
             'translated 1' . AnswerFormatter::SEPARATOR .
             'translated 0' . AnswerFormatter::SEPARATOR .
             'translated text';
 
-        $this->assertEquals($expected, $this->sut->__invoke($input));
+        $this->assertSame($expected, $this->sut->__invoke($input));
     }
 
     /**

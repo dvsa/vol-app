@@ -34,7 +34,7 @@ final class EbsrRegNumberLinkTest extends MockeryTestCase
      */
     public function testFormatWithNoId(): void
     {
-        $this->assertEquals('', $this->sut->format([]));
+        $this->assertSame('', $this->sut->format([]));
     }
 
     /**
@@ -56,7 +56,7 @@ final class EbsrRegNumberLinkTest extends MockeryTestCase
 
         $expected = sprintf(EbsrRegNumberLink::LINK_PATTERN, $url, $regNo);
 
-        $this->assertEquals($expected, $this->sut->format($data, []));
+        $this->assertSame($expected, $this->sut->format($data, []));
     }
 
     /**

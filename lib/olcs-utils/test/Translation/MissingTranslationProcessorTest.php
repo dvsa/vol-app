@@ -21,12 +21,12 @@ final class MissingTranslationProcessorTest extends TestCase
     /**
      * @var RendererInterface&Stub
      */
-    protected $mockRenderer;
+    private $mockRenderer;
 
     /**
      * @var ResolverInterface&Stub
      */
-    protected $mockResolver;
+    private $mockResolver;
 
     /**
      * Stand-in for the registered `getPlaceholder` view helper, which is
@@ -35,7 +35,7 @@ final class MissingTranslationProcessorTest extends TestCase
      *
      * @var \Closure
      */
-    protected $getPlaceholder;
+    private \Closure $getPlaceholder;
 
     public function setUp(): void
     {
@@ -77,7 +77,7 @@ final class MissingTranslationProcessorTest extends TestCase
                 ['en_GB/markup-some-partial', 'markup'],
             ]);
 
-        $this->assertEquals('markup', $this->getService()->processEvent($event));
+        $this->assertSame('markup', $this->getService()->processEvent($event));
     }
 
     public function testProcessEventForPartialNi(): void
@@ -103,7 +103,7 @@ final class MissingTranslationProcessorTest extends TestCase
                 ['en_NI/markup-some-partial', 'markup'],
             ]);
 
-        $this->assertEquals('markup', $this->getService()->processEvent($event));
+        $this->assertSame('markup', $this->getService()->processEvent($event));
     }
 
     public function testProcessEventForPartialNiFallsBackToGb(): void
@@ -129,7 +129,7 @@ final class MissingTranslationProcessorTest extends TestCase
                 ['en_GB/markup-some-partial', 'gb-markup'],
             ]);
 
-        $this->assertEquals('gb-markup', $this->getService()->processEvent($event));
+        $this->assertSame('gb-markup', $this->getService()->processEvent($event));
     }
 
     public function testProcessEventForPartialNiPrefersTheEditedGbText(): void
@@ -201,7 +201,7 @@ final class MissingTranslationProcessorTest extends TestCase
         $renderer = $this->createMock(RendererInterface::class);
         $renderer->expects($this->never())->method('render');
 
-        $this->assertEquals(
+        $this->assertSame(
             'text with a translated substring in it',
             $this->getService($renderer, $resolver)->processEvent($event),
         );
@@ -254,7 +254,7 @@ final class MissingTranslationProcessorTest extends TestCase
                 ['en_GB/markup-some-partial', 'markup {{PLACEHOLDER:FOO}} bar'],
             ]);
 
-        $this->assertEquals('markup foo-placeholder bar', $this->getService()->processEvent($event));
+        $this->assertSame('markup foo-placeholder bar', $this->getService()->processEvent($event));
     }
 
     public function testProcessEventReturnsNullWhenTargetIsNotATranslator(): void
@@ -283,7 +283,7 @@ final class MissingTranslationProcessorTest extends TestCase
         $this->assertNull($this->getService()->processEvent($event));
     }
 
-    protected function getService(
+    private function getService(
         ?RendererInterface $renderer = null,
         ?ResolverInterface $resolver = null,
     ): MissingTranslationProcessor {

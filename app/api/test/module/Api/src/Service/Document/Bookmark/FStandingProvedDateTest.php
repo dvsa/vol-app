@@ -26,7 +26,7 @@ final class FStandingProvedDateTest extends \PHPUnit\Framework\TestCase
     {
         $bookmark = new FStandingProvedDate();
         $bookmark->setData(['expiryDate' => $expiredDate]);
-        $this->assertEquals($expected, $bookmark->render());
+        $this->assertSame($expected, $bookmark->render());
     }
 
     public static function expiryDateProvider(): \Iterator

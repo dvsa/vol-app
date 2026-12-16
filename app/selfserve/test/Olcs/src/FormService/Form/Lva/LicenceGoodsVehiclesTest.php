@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace OlcsTest\FormService\Form\Lva;
 
 use Common\Service\Helper\FormHelperService;
-use Laminas\Form\ElementInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\LicenceGoodsVehicles;
@@ -14,6 +13,7 @@ use Laminas\Form\Fieldset;
 use Common\FormService\FormServiceManager;
 use Common\Service\Table\TableBuilder;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\FieldsetInterface;
 
 /**
  * Licence Goods Vehicles Form Test
@@ -22,14 +22,11 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class LicenceGoodsVehiclesTest extends MockeryTestCase
 {
-    /**
-     * @var LicenceGoodsVehicles
-     */
-    protected $sut;
+    private LicenceGoodsVehicles $sut;
 
-    protected $fh;
+    private FormHelperService&m\MockInterface $fh;
 
-    protected $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
     #[\Override]
     public function setUp(): void
@@ -44,7 +41,7 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
         $mockFieldset = m::mock(Fieldset::class);
         $mockTable = m::mock(TableBuilder::class);
 
-        $mockFormActions = m::mock(ElementInterface::class)
+        $mockFormActions = m::mock(FieldsetInterface::class)
             ->shouldReceive('has')
             ->with('cancel')
             ->andReturn(true)
@@ -52,6 +49,7 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
             ->shouldReceive('remove')
             ->with('cancel')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockForm = m::mock(Form::class)
@@ -76,6 +74,7 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
             ->shouldReceive('populateFormTable')
             ->with($mockFieldset, $mockTable)
             ->once()
+            ->andReturnNull()
 
             ->getMock();
 
@@ -87,6 +86,7 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
                 ->shouldReceive('alterForm')
                 ->with($mockForm)
                 ->once()
+                ->andReturnNull()
                 ->getMock()
             )
             ->shouldReceive('get')
@@ -97,6 +97,7 @@ final class LicenceGoodsVehiclesTest extends MockeryTestCase
                     ->shouldReceive('alterForm')
                     ->with($mockForm)
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->getMock();

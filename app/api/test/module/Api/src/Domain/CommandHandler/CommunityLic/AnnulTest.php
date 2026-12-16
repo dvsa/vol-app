@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Entity\CommunityLic\CommunityLic as CommunityLicEntity;
 use Dvsa\Olcs\Transfer\Command\CommunityLic\Annul as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\CommandHandler\CommunityLic\Annul::class)]
 final class AnnulTest extends AbstractCommandHandlerTestCase
@@ -55,15 +56,16 @@ final class AnnulTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockCommunityLicence = m::mock(CommunityLicEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(10)
             ->twice()
             ->shouldReceive('changeStatusAndExpiryDate')
             ->with($this->refData[CommunityLicEntity::STATUS_ANNUL], m::type(DateTime::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('hasCommunityLicenceOfficeCopy')
             ->with($communityLicenceIds)
             ->andReturn(true)
@@ -82,12 +84,13 @@ final class AnnulTest extends AbstractCommandHandlerTestCase
             ->with($licenceId)
             ->andReturn([$mockCommunityLicence])
             ->once()
-            ->shouldReceive('fetchLicencesByIds')
+            ->shouldReceive('fetchLicencesByIds')->with([10])
             ->andReturn([$mockCommunityLicence])
             ->once()
             ->shouldReceive('save')
             ->with($mockCommunityLicence)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedSideEffect(
@@ -108,7 +111,7 @@ final class AnnulTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithApplication(): void
@@ -126,15 +129,16 @@ final class AnnulTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockCommunityLicence = m::mock(CommunityLicEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(10)
             ->twice()
             ->shouldReceive('changeStatusAndExpiryDate')
             ->with($this->refData[CommunityLicEntity::STATUS_ANNUL], m::type(DateTime::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('hasCommunityLicenceOfficeCopy')
             ->with($communityLicenceIds)
             ->andReturn(true)
@@ -153,12 +157,13 @@ final class AnnulTest extends AbstractCommandHandlerTestCase
             ->with($licenceId)
             ->andReturn([$mockCommunityLicence])
             ->once()
-            ->shouldReceive('fetchLicencesByIds')
+            ->shouldReceive('fetchLicencesByIds')->with([10])
             ->andReturn([$mockCommunityLicence])
             ->once()
             ->shouldReceive('save')
             ->with($mockCommunityLicence)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedSideEffect(
@@ -188,7 +193,7 @@ final class AnnulTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testCommandHandlerWithException(): void
@@ -206,12 +211,12 @@ final class AnnulTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockCommunityLicence = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(11)
             ->once()
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('hasCommunityLicenceOfficeCopy')
             ->with($communityLicenceIds)
             ->andReturn(true)

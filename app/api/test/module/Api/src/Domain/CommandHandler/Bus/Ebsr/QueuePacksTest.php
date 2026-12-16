@@ -57,31 +57,35 @@ final class QueuePacksTest extends AbstractCommandHandlerTestCase
         $ebsrId2 = 456;
 
         $ebsrSub1 = m::mock(EbsrSubmission::class);
-        $ebsrSub1->shouldReceive('getId')->once()->andReturn($ebsrId1);
+        $ebsrSub1->shouldReceive('getId')->withNoArgs()->once()->andReturn($ebsrId1);
         $ebsrSub1->shouldReceive('submit')->once()->with(
             $this->refData[EbsrSubmission::SUBMITTED_STATUS],
             $this->refData[$submissionType]
-        );
+        )->andReturnNull();
 
         $ebsrSub2 = m::mock(EbsrSubmission::class);
-        $ebsrSub2->shouldReceive('getId')->once()->andReturn($ebsrId2);
+        $ebsrSub2->shouldReceive('getId')->withNoArgs()->once()->andReturn($ebsrId2);
         $ebsrSub2->shouldReceive('submit')->once()->with(
             $this->refData[EbsrSubmission::SUBMITTED_STATUS],
             $this->refData[$submissionType]
-        );
+        )->andReturnNull();
 
         $ebsrSubmissions = [$ebsrSub1, $ebsrSub2];
 
         $organisationId = 1245;
         $organisation = m::mock(OrganisationEntity::class);
-        $organisation->shouldReceive('getId')->andReturn($organisationId);
+        $organisation->shouldReceive('getId')->withNoArgs()->times(3)->andReturn($organisationId);
 
         $identity = m::mock(IdentityInterface::class);
-        $identity->shouldReceive('getUser->getOrganisationUsers->isEmpty')->once()->andReturn(false);
-        $identity->shouldReceive('getUser->getRelatedOrganisation')->once()->andReturn($organisation);
+        $user = m::mock();
+        $identity->shouldAllowMockingMethod('getUser')->shouldReceive('getUser')->withNoArgs()->twice()->andReturn($user);
+        $organisationUsers = m::mock();
+        $user->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
+        $organisationUsers->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(false);
+        $user->shouldReceive('getRelatedOrganisation')->withNoArgs()->once()->andReturn($organisation);
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($identity);
 
@@ -94,7 +98,8 @@ final class QueuePacksTest extends AbstractCommandHandlerTestCase
         $this->repoMap['EbsrSubmission']
             ->shouldReceive('save')
             ->times(2)
-            ->with(m::type(EbsrSubmission::class));
+            ->with(m::type(EbsrSubmission::class))
+            ->andReturnNull();
 
         $queueData1 = [
             'id' => $ebsrId1,
@@ -112,7 +117,7 @@ final class QueuePacksTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($cmd);
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals('2 packs were queued for upload', $result->getMessages()[0]);
+        $this->assertSame('2 packs were queued for upload', $result->getMessages()[0]);
     }
 
     /**
@@ -127,14 +132,18 @@ final class QueuePacksTest extends AbstractCommandHandlerTestCase
 
         $organisationId = 1245;
         $organisation = m::mock(OrganisationEntity::class);
-        $organisation->shouldReceive('getId')->andReturn($organisationId);
+        $organisation->expects('getId')->withNoArgs()->andReturn($organisationId);
 
         $identity = m::mock(IdentityInterface::class);
-        $identity->shouldReceive('getUser->getOrganisationUsers->isEmpty')->once()->andReturn(false);
-        $identity->shouldReceive('getUser->getRelatedOrganisation')->once()->andReturn($organisation);
+        $user = m::mock();
+        $identity->shouldAllowMockingMethod('getUser')->shouldReceive('getUser')->withNoArgs()->twice()->andReturn($user);
+        $organisationUsers = m::mock();
+        $user->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
+        $organisationUsers->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(false);
+        $user->shouldReceive('getRelatedOrganisation')->withNoArgs()->once()->andReturn($organisation);
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($identity);
 
@@ -158,10 +167,14 @@ final class QueuePacksTest extends AbstractCommandHandlerTestCase
         $cmd = QueuePacksCmd::create(['submissionType' => $submissionType]);
 
         $identity = m::mock(IdentityInterface::class);
-        $identity->shouldReceive('getUser->getOrganisationUsers->isEmpty')->once()->andReturn(true);
+        $user = m::mock();
+        $identity->shouldAllowMockingMethod('getUser')->expects('getUser')->withNoArgs()->andReturn($user);
+        $organisationUsers = m::mock();
+        $user->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
+        $organisationUsers->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(true);
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($identity);
 

@@ -19,8 +19,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class ConditionsUndertakingsReviewServiceTest extends MockeryTestCase
 {
-    /** @var VehiclesReviewService review service */
-    protected $sut;
+    private ConditionsUndertakingsReviewService $sut;
 
     #[\Override]
     public function setUp(): void
@@ -28,7 +27,7 @@ final class ConditionsUndertakingsReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -42,15 +41,15 @@ final class ConditionsUndertakingsReviewServiceTest extends MockeryTestCase
 
         $mockLicence = m::mock(Licence::class);
         $mockLicence
-            ->shouldReceive('getGroupedConditionsUndertakings')
+            ->shouldReceive('getGroupedConditionsUndertakings')->withNoArgs()
             ->andReturn(['foo'])
             ->once();
         $mockLicence
-            ->shouldReceive('isPsv')
+            ->shouldReceive('isPsv')->withNoArgs()
             ->andReturn($isPsv)
             ->once();
         $mockLicence
-            ->shouldReceive('isRestricted')
+            ->expects('isRestricted')->withNoArgs()
             ->andReturn($isRestricted);
 
         $continuationDetail->setLicence($mockLicence);
@@ -64,7 +63,7 @@ final class ConditionsUndertakingsReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($continuationDetail));
     }
 
     public static function licenceProvider(): \Iterator

@@ -17,8 +17,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
 
 final class LicenceDetailsServiceTest extends MockeryTestCase
 {
-    /** @var LicenceDetailsService review service */
-    protected $sut;
+    private LicenceDetailsService $sut;
 
     #[\Override]
     public function setUp(): void
@@ -26,7 +25,7 @@ final class LicenceDetailsServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -36,28 +35,28 @@ final class LicenceDetailsServiceTest extends MockeryTestCase
     public function testGetConfigFromData(): void
     {
         $organisation = m::mock(Organisation::class);
-        $organisation->shouldReceive('getName')->andReturn('OrgName');
+        $organisation->expects('getName')->withNoArgs()->andReturn('OrgName');
 
         $address = m::mock(Address::class);
-        $address->shouldReceive('getAddressLine1')->andReturn('Address Line 1');
-        $address->shouldReceive('getAddressLine2')->andReturn('Address Line 2');
-        $address->shouldReceive('getAddressLine3')->andReturn('Address Line 3');
-        $address->shouldReceive('getAddressLine4')->andReturn('Address Line 4');
-        $address->shouldReceive('getTown')->andReturn('Town');
-        $address->shouldReceive('getPostcode')->andReturn('Postcode');
-        $address->shouldReceive('getCountryCode')->andReturn(null);
+        $address->expects('getAddressLine1')->withNoArgs()->andReturn('Address Line 1');
+        $address->expects('getAddressLine2')->withNoArgs()->andReturn('Address Line 2');
+        $address->expects('getAddressLine3')->withNoArgs()->andReturn('Address Line 3');
+        $address->expects('getAddressLine4')->withNoArgs()->andReturn('Address Line 4');
+        $address->expects('getTown')->withNoArgs()->andReturn('Town');
+        $address->expects('getPostcode')->withNoArgs()->andReturn('Postcode');
+        $address->expects('getCountryCode')->withNoArgs()->andReturn(null);
 
         $contactDetails = m::mock(ContactDetails::class);
-        $contactDetails->shouldReceive('getAddress')->andReturn($address);
+        $contactDetails->expects('getAddress')->withNoArgs()->andReturn($address);
 
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getLicNo')->andReturn('ABC12345');
-        $licence->shouldReceive('getOrganisation')->andReturn($organisation);
-        $licence->shouldReceive('getTradingName')->andReturn('Trading Name');
-        $licence->shouldReceive('getCorrespondenceCd')->andReturn($contactDetails);
+        $licence->expects('getLicNo')->withNoArgs()->andReturn('ABC12345');
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $licence->expects('getTradingName')->withNoArgs()->andReturn('Trading Name');
+        $licence->expects('getCorrespondenceCd')->withNoArgs()->andReturn($contactDetails);
 
         $surrender = m::mock(Surrender::class);
-        $surrender->shouldReceive('getLicence')->andReturn($licence);
+        $surrender->expects('getLicence')->withNoArgs()->andReturn($licence);
 
         $markup = $this->sut->getConfigFromData($surrender);
 
@@ -84,6 +83,6 @@ final class LicenceDetailsServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $markup);
+        $this->assertSame($expected, $markup);
     }
 }

@@ -11,14 +11,15 @@ use Dvsa\Olcs\Transfer\Query\QueryInterface;
 use Psr\Container\ContainerInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
 
 final class QuerySenderTest extends MockeryTestCase
 {
-    protected $sut;
+    private QuerySender $sut;
 
-    protected $mockQueryService;
+    private CachingQueryService&m\MockInterface $mockQueryService;
 
-    protected $mockAnnotationBuilder;
+    private AnnotationBuilder&m\MockInterface $mockAnnotationBuilder;
 
     #[\Override]
     protected function setUp(): void
@@ -26,11 +27,11 @@ final class QuerySenderTest extends MockeryTestCase
         $this->sut = new QuerySender();
 
         $this->mockQueryService = m::mock(CachingQueryService::class);
-        $this->mockAnnotationBuilder = m::mock();
+        $this->mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
 
         $sm = m::mock(ContainerInterface::class);
-        $sm->shouldReceive('get')->with('QueryService')->andReturn($this->mockQueryService);
-        $sm->shouldReceive('get')->with('TransferAnnotationBuilder')->andReturn($this->mockAnnotationBuilder);
+        $sm->expects('get')->with('QueryService')->andReturn($this->mockQueryService);
+        $sm->expects('get')->with('TransferAnnotationBuilder')->andReturn($this->mockAnnotationBuilder);
 
         $this->sut->__invoke($sm, QuerySender::class);
     }
@@ -46,13 +47,14 @@ final class QuerySenderTest extends MockeryTestCase
             ->andReturn($constructedQuery);
 
         $this->mockQueryService
-            ->shouldReceive('setRecoverHttpClientException')
+            ->shouldReceive('setRecoverHttpClientException')->with(false)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('send')
             ->once()
             ->with($constructedQuery)
             ->andReturn('RESULT');
 
-        $this->assertEquals('RESULT', $this->sut->send($query));
+        $this->assertSame('RESULT', $this->sut->send($query));
     }
 }

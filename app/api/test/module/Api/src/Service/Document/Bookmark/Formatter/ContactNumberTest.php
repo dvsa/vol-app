@@ -15,7 +15,7 @@ final class ContactNumberTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dataProvider')]
     public function testFormat(mixed $input, mixed $expected): void
     {
-        $this->assertEquals($expected, ContactNumber::format($input));
+        $this->assertSame($expected, ContactNumber::format($input));
     }
 
     public static function dataProvider(): \Iterator

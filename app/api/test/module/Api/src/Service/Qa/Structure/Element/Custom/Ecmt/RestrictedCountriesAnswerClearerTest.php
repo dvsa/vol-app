@@ -30,27 +30,30 @@ final class RestrictedCountriesAnswerClearerTest extends MockeryTestCase
             ->with($emptyArrayCollection)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpApplication);
 
         $genericAnswerClearer = m::mock(GenericAnswerClearer::class);
         $genericAnswerClearer->shouldReceive('clear')
             ->with($qaContext)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $irhpApplicationRepo = m::mock(IrhpApplicationRepository::class);
         $irhpApplicationRepo->shouldReceive('save')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $arrayCollectionFactory = m::mock(ArrayCollectionFactory::class);
-        $arrayCollectionFactory->shouldReceive('create')
+        $arrayCollectionFactory->expects('create')
             ->withNoArgs()
             ->andReturn($emptyArrayCollection);
 

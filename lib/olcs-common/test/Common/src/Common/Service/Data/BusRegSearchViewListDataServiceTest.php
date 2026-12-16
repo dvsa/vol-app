@@ -8,6 +8,7 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\BusRegSearchViewListDataService;
 use Dvsa\Olcs\Transfer\Query\BusRegSearchView\BusRegSearchViewContextList as Qry;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class BusRegSearchViewListDataServiceTest
@@ -15,8 +16,7 @@ use Mockery as m;
  */
 final class BusRegSearchViewListDataServiceTest extends AbstractDataServiceTestCase
 {
-    /** @var BusRegSearchViewListDataService */
-    private $sut;
+    private BusRegSearchViewListDataService $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -35,7 +35,7 @@ final class BusRegSearchViewListDataServiceTest extends AbstractDataServiceTestC
     {
         $this->sut->setData('BusRegSearchView' . ucfirst((string) $context), $mockResultData);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions($context));
+        $this->assertSame($expected, $this->sut->fetchListOptions($context));
     }
 
     public function testFetchListOptionsInvalidContext(): void
@@ -60,17 +60,17 @@ final class BusRegSearchViewListDataServiceTest extends AbstractDataServiceTestC
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
-                    $this->assertEquals($params['context'], $dto->getContext());
+                function (Qry $dto) use ($params) {
+                    $this->assertSame($params['context'], $dto->getContext());
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn(['results' => $expected])
             ->once()
             ->getMock();
@@ -79,7 +79,7 @@ final class BusRegSearchViewListDataServiceTest extends AbstractDataServiceTestC
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($expected, $this->sut->fetchListData($context));
+        $this->assertSame($expected, $this->sut->fetchListData($context));
     }
 
     /**

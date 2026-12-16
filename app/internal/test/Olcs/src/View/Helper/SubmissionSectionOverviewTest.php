@@ -27,9 +27,9 @@ final class SubmissionSectionOverviewTest extends TestCase
 
         $mockViewHelper = m::mock(\Olcs\View\Helper\SubmissionSectionOverview::class);
 
-        $mockViewHelper->shouldReceive('__invoke');
-        $mockView->shouldReceive('plugin')->andReturn($mockViewHelper);
-        $mockView->shouldReceive('render');
+        $mockView->shouldReceive('render')
+            ->with('sections/cases/pages/submission/details', ['data' => ['data' => ['overview' => []]]])
+            ->andReturnNull();
 
         $sut->setView($mockView);
 
@@ -53,7 +53,9 @@ final class SubmissionSectionOverviewTest extends TestCase
 
         $mockView = m::mock(\Laminas\View\Renderer\RendererInterface::class);
 
-        $mockView->shouldReceive('render');
+        $mockView->expects('render')
+            ->with('sections/cases/pages/submission/details', ['data' => ['data' => ['overview' => []]]])
+            ->andReturnNull();
 
         $sut->setView($mockView);
 

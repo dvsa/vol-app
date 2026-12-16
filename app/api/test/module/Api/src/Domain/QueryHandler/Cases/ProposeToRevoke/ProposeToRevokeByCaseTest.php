@@ -16,6 +16,7 @@ use Dvsa\Olcs\Api\Entity\System\SlaTargetDate;
 use Dvsa\Olcs\Transfer\Query\Cases\ProposeToRevoke\ProposeToRevokeByCase as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\Sla;
 
 /**
  * ProposeToRevokeByCase Test
@@ -41,17 +42,18 @@ final class ProposeToRevokeByCaseTest extends QueryHandlerTestCase
                     \Dvsa\Olcs\Api\Entity\Pi\Reason::class
                 ]
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $proposeToRevokeEntity = m::mock(ProposeToRevoke::class);
 
         $this->repoMap['ProposeToRevoke']
-            ->shouldReceive('fetchProposeToRevokeUsingCase')
+            ->expects('fetchProposeToRevokeUsingCase')
             ->with($query)
             ->andReturn($proposeToRevokeEntity);
 
         $proposeToRevokeEntity
-            ->shouldReceive('getSlaTargetDates')
+            ->expects('getSlaTargetDates')->withNoArgs()
             ->andReturn(
                 [
                     $this->createSlaTargetDate('dummySlaProperty1', 'DUMMY-SLA-VAL-1'),
@@ -60,7 +62,7 @@ final class ProposeToRevokeByCaseTest extends QueryHandlerTestCase
             );
 
         $proposeToRevokeEntity
-            ->shouldReceive('serialize')
+            ->expects('serialize')
             ->with(
                 [
                     'presidingTc',
@@ -96,10 +98,11 @@ final class ProposeToRevokeByCaseTest extends QueryHandlerTestCase
                     \Dvsa\Olcs\Api\Entity\Pi\Reason::class
                 ]
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['ProposeToRevoke']
-            ->shouldReceive('fetchProposeToRevokeUsingCase')
+            ->expects('fetchProposeToRevokeUsingCase')
             ->with($query)
             ->andReturn(null);
 
@@ -118,11 +121,13 @@ final class ProposeToRevokeByCaseTest extends QueryHandlerTestCase
         $this->assertSame((array)$expected, (array)$this->sut->handleQuery($query));
     }
 
-    protected function createSlaTargetDate(mixed $name, mixed $targetDate): mixed
+    private function createSlaTargetDate(mixed $name, mixed $targetDate): mixed
     {
         $mock = m::mock(SlaTargetDate::class);
-        $mock->shouldReceive('getSla->getField')->andReturn($name);
-        $mock->shouldReceive('getTargetDate')->andReturn($targetDate);
+        $sla = m::mock(Sla::class);
+        $mock->expects('getSla')->withNoArgs()->andReturn($sla);
+        $sla->expects('getField')->withNoArgs()->andReturn($name);
+        $mock->expects('getTargetDate')->withNoArgs()->andReturn($targetDate);
         return $mock;
     }
 }

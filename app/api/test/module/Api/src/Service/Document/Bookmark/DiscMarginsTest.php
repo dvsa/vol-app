@@ -65,14 +65,14 @@ final class DiscMarginsTest extends MockeryTestCase
     private function repoManagerWith(array $values): RepositoryServiceManager
     {
         $repo = m::mock(SystemParameterRepo::class);
-        $repo->shouldReceive('fetchNumericValue')
+        $repo->shouldReceive('fetchNumericValue')->twice()
             ->andReturnUsing(static function (string $param, int $default) use ($values): int {
                 $value = $values[$param] ?? null;
                 return is_numeric($value) ? (int)$value : $default;
             });
 
         $repoManager = m::mock(RepositoryServiceManager::class);
-        $repoManager->shouldReceive('get')->with('SystemParameter')->andReturn($repo);
+        $repoManager->shouldReceive('get')->with('SystemParameter')->twice()->andReturn($repo);
 
         return $repoManager;
     }

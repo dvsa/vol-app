@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\ChangeOfEntity\DeleteChangeOfEntity as Cmd;
  */
 final class DeleteChangeOfEntityTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 111,
@@ -20,7 +20,7 @@ final class DeleteChangeOfEntityTest extends \PHPUnit\Framework\TestCase
 
         $command = Cmd::create($data);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals(222, $command->getVersion());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame(222, $command->getVersion());
     }
 }

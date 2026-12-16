@@ -12,7 +12,7 @@ use Olcs\Helper\LicenceProcessingHelper;
  */
 final class LicenceProcessingHelperTest extends \PHPUnit\Framework\TestCase
 {
-    protected $sut;
+    private LicenceProcessingHelper $sut;
 
     public function setUp(): void
     {
@@ -48,7 +48,7 @@ final class LicenceProcessingHelperTest extends \PHPUnit\Framework\TestCase
 
         $this->sut->setSections($sections);
 
-        $this->assertEquals($expected, $this->sut->getNavigation($licenceId, $activeSection));
+        $this->assertSame($expected, $this->sut->getNavigation($licenceId, $activeSection));
     }
 
     public static function getNavigationProvider(): \Iterator

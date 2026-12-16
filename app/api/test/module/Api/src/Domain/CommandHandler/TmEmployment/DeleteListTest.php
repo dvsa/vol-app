@@ -38,9 +38,9 @@ final class DeleteListTest extends AbstractCommandHandlerTestCase
         $ol2 = 'OL2';
 
         $this->repoMap['TmEmployment']->shouldReceive('fetchById')->with(4323)->once()->andReturn($ol1);
-        $this->repoMap['TmEmployment']->shouldReceive('delete')->with($ol1)->once()->andReturn();
+        $this->repoMap['TmEmployment']->shouldReceive('delete')->with($ol1)->once()->andReturnNull();
         $this->repoMap['TmEmployment']->shouldReceive('fetchById')->with(12373)->once()->andReturn($ol2);
-        $this->repoMap['TmEmployment']->shouldReceive('delete')->with($ol2)->once()->andReturn();
+        $this->repoMap['TmEmployment']->shouldReceive('delete')->with($ol2)->once()->andReturnNull();
 
         $response = $this->sut->handleCommand($command);
 

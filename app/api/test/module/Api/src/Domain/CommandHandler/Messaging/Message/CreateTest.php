@@ -28,7 +28,7 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
 
-class CreateTest extends AbstractCommandHandlerTestCase
+final class CreateTest extends AbstractCommandHandlerTestCase
 {
     public function setUp(): void
     {
@@ -82,9 +82,11 @@ class CreateTest extends AbstractCommandHandlerTestCase
 
         $mockTask = m::mock(Task::class);
         $mockTask->expects('setDescription')
-            ->with(CreateMessageHandler::TASK_DESCRIPTION_ON_INTERNAL_REPLY);
+            ->with(CreateMessageHandler::TASK_DESCRIPTION_ON_INTERNAL_REPLY)
+            ->andReturnNull();
         $mockTask->expects('setActionDate')
-            ->with(m::type(\DateTime::class));
+            ->with(m::type(\DateTime::class))
+            ->andReturnNull();
         $mockTask->expects('getId')
             ->withNoArgs()
             ->andReturn(1);
@@ -114,12 +116,14 @@ class CreateTest extends AbstractCommandHandlerTestCase
             ->times(3)
             ->with($conversationId)
             ->andReturn($mockConversation);
-        $this->repoMap[MessageContentRepo::class]->expects('save')->with(m::type(MessagingContent::class));
-        $this->repoMap[MessageRepo::class]->expects('save')->with(m::type(MessagingMessage::class));
+        $this->repoMap[MessageContentRepo::class]->expects('save')->with(m::type(MessagingContent::class))
+            ->andReturnNull();
+        $this->repoMap[MessageRepo::class]->expects('save')->with(m::type(MessagingMessage::class))->andReturnNull();
 
         $this->repoMap[TaskRepo::class]
             ->expects('save')
-            ->with(m::type(Task::class));
+            ->with(m::type(Task::class))
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             SendNewMessageNotificationToOperators::class,
@@ -157,10 +161,11 @@ class CreateTest extends AbstractCommandHandlerTestCase
 
         $mockTask = m::mock(Task::class);
         $mockTask->expects('setDescription')
-            ->with(CreateMessageHandler::TASK_DESCRIPTION_ON_EXTERNAL_REPLY);
+            ->with(CreateMessageHandler::TASK_DESCRIPTION_ON_EXTERNAL_REPLY)
+            ->andReturnNull();
         // The existing date is read back and re-set rather than pushed out.
         $mockTask->expects('getActionDate')->with(true)->andReturn($existingActionDate);
-        $mockTask->expects('setActionDate')->with($existingActionDate);
+        $mockTask->expects('setActionDate')->with($existingActionDate)->andReturnNull();
         $mockTask->expects('getId')->withNoArgs()->andReturn(1);
         $mockTask->expects('getDescription')
             ->withNoArgs()
@@ -184,12 +189,14 @@ class CreateTest extends AbstractCommandHandlerTestCase
             ->with($conversationId)
             ->andReturn($mockLastMessage);
 
-        $this->repoMap[MessageContentRepo::class]->expects('save')->with(m::type(MessagingContent::class));
-        $this->repoMap[MessageRepo::class]->expects('save')->with(m::type(MessagingMessage::class));
+        $this->repoMap[MessageContentRepo::class]->expects('save')->with(m::type(MessagingContent::class))
+            ->andReturnNull();
+        $this->repoMap[MessageRepo::class]->expects('save')->with(m::type(MessagingMessage::class))->andReturnNull();
 
         $this->repoMap[TaskRepo::class]
             ->expects('save')
-            ->with(m::type(Task::class));
+            ->with(m::type(Task::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -215,8 +222,9 @@ class CreateTest extends AbstractCommandHandlerTestCase
 
         $mockTask = m::mock(Task::class);
         $mockTask->expects('setDescription')
-            ->with(CreateMessageHandler::TASK_DESCRIPTION_ON_EXTERNAL_REPLY);
-        $mockTask->expects('setActionDate')->with(m::type(\DateTime::class));
+            ->with(CreateMessageHandler::TASK_DESCRIPTION_ON_EXTERNAL_REPLY)
+            ->andReturnNull();
+        $mockTask->expects('setActionDate')->with(m::type(\DateTime::class))->andReturnNull();
         $mockTask->expects('getId')->withNoArgs()->andReturn(1);
         $mockTask->expects('getDescription')
             ->withNoArgs()
@@ -240,12 +248,14 @@ class CreateTest extends AbstractCommandHandlerTestCase
             ->with($conversationId)
             ->andReturn($mockLastMessage);
 
-        $this->repoMap[MessageContentRepo::class]->expects('save')->with(m::type(MessagingContent::class));
-        $this->repoMap[MessageRepo::class]->expects('save')->with(m::type(MessagingMessage::class));
+        $this->repoMap[MessageContentRepo::class]->expects('save')->with(m::type(MessagingContent::class))
+            ->andReturnNull();
+        $this->repoMap[MessageRepo::class]->expects('save')->with(m::type(MessagingMessage::class))->andReturnNull();
 
         $this->repoMap[TaskRepo::class]
             ->expects('save')
-            ->with(m::type(Task::class));
+            ->with(m::type(Task::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -269,8 +279,9 @@ class CreateTest extends AbstractCommandHandlerTestCase
 
         $mockTask = m::mock(Task::class);
         $mockTask->expects('setDescription')
-            ->with(CreateMessageHandler::TASK_DESCRIPTION_ON_INTERNAL_REPLY);
-        $mockTask->expects('setActionDate')->with(m::type(\DateTime::class));
+            ->with(CreateMessageHandler::TASK_DESCRIPTION_ON_INTERNAL_REPLY)
+            ->andReturnNull();
+        $mockTask->expects('setActionDate')->with(m::type(\DateTime::class))->andReturnNull();
         $mockTask->expects('getId')->withNoArgs()->andReturn(1);
         $mockTask->expects('getDescription')
             ->withNoArgs()
@@ -295,12 +306,14 @@ class CreateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('fetchLastMessageByConversation')
             ->never();
 
-        $this->repoMap[MessageContentRepo::class]->expects('save')->with(m::type(MessagingContent::class));
-        $this->repoMap[MessageRepo::class]->expects('save')->with(m::type(MessagingMessage::class));
+        $this->repoMap[MessageContentRepo::class]->expects('save')->with(m::type(MessagingContent::class))
+            ->andReturnNull();
+        $this->repoMap[MessageRepo::class]->expects('save')->with(m::type(MessagingMessage::class))->andReturnNull();
 
         $this->repoMap[TaskRepo::class]
             ->expects('save')
-            ->with(m::type(Task::class));
+            ->with(m::type(Task::class))
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             SendNewMessageNotificationToOperators::class,
@@ -321,32 +334,40 @@ class CreateTest extends AbstractCommandHandlerTestCase
         $senderId = 291;
 
         $sender = m::mock(User::class);
-        $sender->allows('getId')->andReturn($senderId);
-        $this->mockedSmServices[AuthorizationService::class]->allows('getIdentity->getUser')->andReturn($sender);
+        $sender->shouldReceive('getId')->withNoArgs()->times(3)->andReturn($senderId);
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->times(3)
+            ->andReturn($identity);
+        $identity->allows('getUser')->andReturn($sender);
 
         $licence = m::mock(Licence::class);
-        $licence->allows('getId')->andReturn(7);
+        $licence->expects('getId')->withNoArgs()->andReturn(7);
 
         $task = m::mock(Task::class);
-        $task->allows('setDescription');
-        $task->allows('setActionDate');
-        $task->allows('getId')->andReturn(1);
-        $task->allows('getDescription')->andReturn(CreateMessageHandler::TASK_DESCRIPTION_ON_INTERNAL_REPLY);
-        $task->allows('getActionDate')->andReturn(new \DateTimeImmutable());
-        $task->allows('getLicence')->andReturn($licence);
-        $task->allows('getApplication')->andReturn(null);
+        $task->expects('setDescription')->with(CreateMessageHandler::TASK_DESCRIPTION_ON_INTERNAL_REPLY)
+            ->andReturnNull();
+        $task->expects('setActionDate')->andReturnNull();
+        $task->expects('getId')->withNoArgs()->andReturn(1);
+        $task->expects('getDescription')
+            ->withNoArgs()->andReturn(CreateMessageHandler::TASK_DESCRIPTION_ON_INTERNAL_REPLY);
+        $task->expects('getActionDate')->withNoArgs()->andReturn(new \DateTimeImmutable());
+        $task->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $task->expects('getApplication')->withNoArgs()->andReturn(null);
 
         $conversation = m::mock(MessagingConversation::class);
-        $conversation->allows('getId')->andReturn(1);
-        $conversation->allows('getIsClosed')->andReturn(0);
-        $conversation->allows('getIsArchived')->andReturn(0);
-        $conversation->allows('getTask')->andReturn($task);
-        $conversation->allows('getRelatedLicence')->andReturn($licence);
+        $conversation->expects('getId')->withNoArgs()->andReturn(1);
+        $conversation->expects('getIsClosed')->withNoArgs()->andReturn(0);
+        $conversation->expects('getIsArchived')->withNoArgs()->andReturn(0);
+        $conversation->shouldReceive('getTask')->withNoArgs()->times(3)->andReturn($task);
+        $conversation->expects('getRelatedLicence')->withNoArgs()->andReturn($licence);
 
-        $this->repoMap[ConversationRepo::class]->allows('fetchById')->with(1)->andReturn($conversation);
-        $this->repoMap[MessageContentRepo::class]->allows('save');
-        $this->repoMap[MessageRepo::class]->allows('save');
-        $this->repoMap[TaskRepo::class]->allows('save');
+        $this->repoMap[ConversationRepo::class]->shouldReceive('fetchById')->with(1)->times(3)->andReturn($conversation);
+        $this->repoMap[MessageContentRepo::class]->expects('save')->andReturnNull();
+        $this->repoMap[MessageRepo::class]->expects('save')->andReturnNull();
+        $this->repoMap[TaskRepo::class]->expects('save')->andReturnNull();
         $this->expectedSideEffect(SendNewMessageNotificationToOperators::class, ['id' => 7], new Result());
 
         $this->mockedSmServices[CacheEncryption::class]
@@ -355,10 +376,10 @@ class CreateTest extends AbstractCommandHandlerTestCase
             ->andReturn([11, 12, 13, 14]);
 
         $waiting = $this->uploadedBy($senderId, null);
-        $waiting->expects('setMessagingConversation')->with($conversation);
-        $waiting->expects('setMessagingMessage')->with(m::type(MessagingMessage::class));
-        $waiting->expects('setLicence')->with($licence);
-        $waiting->expects('setApplication')->with(null);
+        $waiting->expects('setMessagingConversation')->with($conversation)->andReturnNull();
+        $waiting->expects('setMessagingMessage')->with(m::type(MessagingMessage::class))->andReturnNull();
+        $waiting->expects('setLicence')->with($licence)->andReturnNull();
+        $waiting->expects('setApplication')->with(null)->andReturnNull();
 
         $alreadySent = $this->uploadedBy($senderId, m::mock(MessagingMessage::class));
         $alreadySent->expects('setMessagingMessage')->never();
@@ -371,8 +392,8 @@ class CreateTest extends AbstractCommandHandlerTestCase
         $this->repoMap[DocumentRepo::class]->expects('fetchById')->with(12)->andReturn($alreadySent);
         $this->repoMap[DocumentRepo::class]->expects('fetchById')->with(13)->andReturn($someoneElses);
         $this->repoMap[DocumentRepo::class]->expects('fetchById')->with(14)->andThrow(new NotFoundException());
-        $this->repoMap[DocumentRepo::class]->expects('saveOnFlush')->once()->with($waiting);
-        $this->repoMap[DocumentRepo::class]->expects('flushAll')->once();
+        $this->repoMap[DocumentRepo::class]->expects('saveOnFlush')->once()->with($waiting)->andReturnNull();
+        $this->repoMap[DocumentRepo::class]->expects('flushAll')->withNoArgs()->once()->andReturnNull();
 
         $this->sut->handleCommand(CreateMessageCommand::create([
             'conversation'   => 1,
@@ -384,7 +405,9 @@ class CreateTest extends AbstractCommandHandlerTestCase
     private function uploadedBy(int $userId, ?MessagingMessage $attachedTo): m\MockInterface
     {
         $document = m::mock(Document::class);
-        $document->allows('getCreatedBy->getId')->andReturn($userId);
+        $createdBy = m::mock(User::class);
+        $document->expects('getCreatedBy')->withNoArgs()->andReturn($createdBy);
+        $createdBy->allows('getId')->andReturn($userId);
         $document->allows('getMessagingMessage')->andReturn($attachedTo);
 
         return $document;

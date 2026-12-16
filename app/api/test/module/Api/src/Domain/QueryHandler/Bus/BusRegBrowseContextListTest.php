@@ -38,14 +38,11 @@ final class BusRegBrowseContextListTest extends QueryHandlerTestCase
         $reflectionProperty->setValue($query, $context);
 
         $this->repoMap['BusRegBrowseView']
-            ->shouldReceive('fetchDistinctList')
+            ->expects('fetchDistinctList')
             ->with($context)
-            ->andReturn(['foo'])
-            ->shouldReceive('fetchCount')
-            ->with($query)
-            ->andReturn(1);
+            ->andReturn(['foo']);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => ['foo'],
                 'count' => 1

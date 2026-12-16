@@ -51,6 +51,6 @@ final class DigitalSendRemindersTest extends AbstractCommandHandlerTestCase
 
         $command = Command::create([]);
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(['1 reminder queue jobs created'], $result->getMessages());
+        $this->assertSame(['1 reminder queue jobs created'], $result->getMessages());
     }
 }

@@ -42,12 +42,13 @@ abstract class AbstractDeleteCommandHandlerTestCase extends AbstractCommandHandl
             ->once()
             ->andReturn($entity);
 
-        $entity->shouldReceive('canDelete')->once()->andReturn(true);
+        $entity->shouldReceive('canDelete')->withNoArgs()->once()->andReturn(true);
 
         $this->repoMap[$this->repoServiceName]
             ->shouldReceive('delete')
             ->once()
-            ->with($entity);
+            ->with($entity)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -56,7 +57,7 @@ abstract class AbstractDeleteCommandHandlerTestCase extends AbstractCommandHandl
             'messages' => ['Id ' . $id . ' deleted']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -80,7 +81,7 @@ abstract class AbstractDeleteCommandHandlerTestCase extends AbstractCommandHandl
             ->once()
             ->andReturn($entity);
 
-        $entity->shouldReceive('canDelete')->once()->andReturn(false);
+        $entity->shouldReceive('canDelete')->withNoArgs()->once()->andReturn(false);
 
         $this->repoMap[$this->repoServiceName]
             ->shouldReceive('delete')
@@ -113,6 +114,6 @@ abstract class AbstractDeleteCommandHandlerTestCase extends AbstractCommandHandl
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->handleCommand($command)->toArray());
+        $this->assertSame($expected, $this->sut->handleCommand($command)->toArray());
     }
 }

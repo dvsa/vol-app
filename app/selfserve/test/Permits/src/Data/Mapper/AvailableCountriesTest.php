@@ -21,22 +21,23 @@ final class AvailableCountriesTest extends TestCase
     {
         $mockForm = m::mock(Form::class);
         $mockForm->shouldReceive('get')
-            ->with('fields')
+            ->with('fields')->twice()
             ->andReturnSelf()
             ->shouldReceive('get')
-            ->with('countries')
+            ->with('countries')->twice()
             ->andReturnSelf()
-            ->shouldReceive('setValueOptions')
+            ->getMock()->shouldAllowMockingMethod('setValueOptions')->shouldReceive('setValueOptions')
             ->with($expectedValueOptions)
             ->once()
             ->andReturnSelf()
             ->shouldReceive('setValue')
             ->with($expectedValue)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $availableCountries = new AvailableCountries();
 
-        $this->assertEquals($expected, $availableCountries->mapForFormOptions($data, $mockForm));
+        $this->assertSame($expected, $availableCountries->mapForFormOptions($data, $mockForm));
     }
 
     /**

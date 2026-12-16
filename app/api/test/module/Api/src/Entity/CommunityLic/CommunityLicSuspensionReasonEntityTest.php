@@ -29,6 +29,6 @@ final class CommunityLicSuspensionReasonEntityTest extends EntityTester
         $type = 'type';
         $sut = new Entity($suspension, $type);
         $this->assertSame($suspension, $sut->getCommunityLicSuspension());
-        $this->assertEquals($type, $sut->getType());
+        $this->assertSame($type, $sut->getType());
     }
 }

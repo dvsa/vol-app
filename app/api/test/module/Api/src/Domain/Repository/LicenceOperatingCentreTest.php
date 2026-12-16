@@ -43,7 +43,7 @@ final class LicenceOperatingCentreTest extends RepositoryTestCase
     public function testFetchByLicenceIdForOperatingCentres(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getArrayResult')->andReturn([['foo']]);
+        $qb->stubbedQuery()->expects('getArrayResult')->withNoArgs()->andReturn([['foo']]);
 
         $this->assertSame([['foo']], $this->sut->fetchByLicenceIdForOperatingCentres(111));
 
@@ -64,7 +64,7 @@ final class LicenceOperatingCentreTest extends RepositoryTestCase
     public function testFetchByLicenceIdForOperatingCentresWithQuery(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getArrayResult')->andReturn([['foo' => 'bar']]);
+        $qb->stubbedQuery()->expects('getArrayResult')->withNoArgs()->andReturn([['foo' => 'bar']]);
 
         $result = $this->sut->fetchByLicenceIdForOperatingCentres(
             1,

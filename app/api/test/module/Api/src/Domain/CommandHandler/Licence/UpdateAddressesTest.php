@@ -54,7 +54,7 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::SELFSERVE_USER, null)
             ->andReturn(true);
 
@@ -92,11 +92,11 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
 
         $licence = m::mock(LicenceEntity::class)
             ->makePartial()
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(123)
             ->getMock();
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($licence)
             ->getMock();
@@ -127,10 +127,6 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::SELFSERVE_USER, null)
-            ->andReturn(true);
-
         $result = new Result();
         $result->setFlag('isDirty', false);
         $result->setFlag('smsChanged', true);
@@ -138,7 +134,7 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
         $this->expectedSideEffect(SaveAddresses::class, $data, $result);
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($licence);
 

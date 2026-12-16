@@ -26,14 +26,14 @@ final class OpenCasesTest extends QueryHandlerTestCase
 
         $expected = [
             m::mock(\Dvsa\Olcs\Api\Entity\Cases\Cases::class)
-                ->shouldReceive('serialize')->once()->andReturn('foo')->getMock()
+                ->shouldReceive('serialize')->with([])->once()->andReturn('foo')->getMock()
         ];
 
-        $this->repoMap['Cases']->shouldReceive(
+        $this->repoMap['Cases']->expects(
             'fetchOpenCasesForSurrender'
         )->andReturn($expected);
 
-        $this->assertEquals([
+        $this->assertSame([
             'count' => 1,
             'results' => ['foo']
         ], $this->sut->handleQuery($query));

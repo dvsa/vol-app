@@ -39,12 +39,12 @@ final class SelectorTest extends MockeryTestCase
         ];
         $column = [];
 
-        $this->table->shouldReceive('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="table[id]" value="7" id="table[id][7]" />',
             $response
         );
@@ -65,15 +65,15 @@ final class SelectorTest extends MockeryTestCase
         ];
 
         $this->table
-            ->shouldReceive('getFieldset')
+            ->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset)
             ->shouldReceive('isRowDisabled')
-            ->with($data)
+            ->with($data)->once()
             ->andReturn(true);
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="table[id]" value="7" disabled="disabled" id="table[id][7]" />',
             $response
         );
@@ -88,12 +88,12 @@ final class SelectorTest extends MockeryTestCase
         ];
         $column = [];
 
-        $this->table->shouldReceive('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="id" value="7" id="[id][7]" />',
             $response
         );
@@ -113,12 +113,12 @@ final class SelectorTest extends MockeryTestCase
             ]
         ];
 
-        $this->table->shouldReceive('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="id" value="7" data-action="blap" id="[id][7]" />',
             $response
         );
@@ -141,12 +141,12 @@ final class SelectorTest extends MockeryTestCase
             ]
         ];
 
-        $this->table->shouldReceive('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="id" value="7" data-action="blap" id="[id][7]" />',
             $response
         );
@@ -172,12 +172,12 @@ final class SelectorTest extends MockeryTestCase
             ]
         ];
 
-        $this->table->shouldReceive('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="id" value="7" data-action="" id="[id][7]" />',
             $response
         );
@@ -194,12 +194,12 @@ final class SelectorTest extends MockeryTestCase
             'idIndex' => 'fooBarId'
         ];
 
-        $this->table->shouldReceive('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="id" value="7" id="[id][7]" />',
             $response
         );
@@ -218,11 +218,11 @@ final class SelectorTest extends MockeryTestCase
         ];
 
         $this->table
-            ->shouldReceive('getFieldset')
+            ->shouldReceive('getFieldset')->withNoArgs()
             ->andReturn($fieldset)
             ->once();
 
-        $this->assertEquals($expected, $this->sut->render($row, $column));
+        $this->assertSame($expected, $this->sut->render($row, $column));
     }
 
     /**
@@ -295,7 +295,7 @@ final class SelectorTest extends MockeryTestCase
     {
         $translatorMock = m::mock(Translator::class);
         $this->table
-            ->shouldReceive('getTranslator')
+            ->expects('getTranslator')->withNoArgs()
             ->andReturn($translatorMock);
 
         $column = [

@@ -76,7 +76,11 @@ final class WithdrawBusRegTest extends AbstractCommandHandlerTestCase
                ->andReturnSelf();
         $busReg->shouldReceive('getId')->once()->withNoArgs()->andReturn($id);
         $busReg->shouldReceive('isFromEbsr')->once()->withNoArgs()->andReturn($isEbsr);
-        $busReg->shouldReceive('getEbsrSubmissions->first->getId')
+        $ebsrSubmissions = m::mock(ArrayCollection::class);
+        $busReg->shouldReceive('getEbsrSubmissions')->withNoArgs()->zeroOrMoreTimes()->andReturn($ebsrSubmissions);
+        $first = m::mock();
+        $ebsrSubmissions->shouldReceive('first')->withNoArgs()->zeroOrMoreTimes()->andReturn($first);
+        $first->shouldReceive('getId')
             ->times($isEbsr ? 1 : 0)
             ->withNoArgs()
             ->andReturn($ebsrId);
@@ -98,7 +102,8 @@ final class WithdrawBusRegTest extends AbstractCommandHandlerTestCase
             ->andReturn($busReg)
             ->shouldReceive('save')
             ->with(m::type(BusRegEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

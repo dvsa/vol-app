@@ -29,10 +29,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
 {
     use MocksServicesTrait;
 
-    /**
-     * @var JWTIdentityProvider
-     */
-    protected $sut;
+    private JWTIdentityProvider $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function getIdentityThrowsBadRequestExceptionWhenHeaderIncorrect(): void
@@ -69,7 +66,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         // Expectations
 
         $client = $this->client();
-        $client->expects('decodeToken')->andThrow(InvalidTokenException::class);
+        $client->expects('decodeToken')->with('dsafdsa.fdsafdas.fdafda')->andThrow(InvalidTokenException::class);
 
         // Expectations
         $this->expectException(InvalidTokenException::class);
@@ -91,7 +88,8 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $request->setHeaders($headers);
 
         $client = $this->client();
-        $client->expects('decodeToken')->andThrow(new InvalidTokenException('', 1, new ExpiredException()));
+        $client->expects('decodeToken')
+            ->with('dsafdsa.fdsafdas.fdafda')->andThrow(new InvalidTokenException('', 1, new ExpiredException()));
 
         // Execute
         $identity = $this->sut->getIdentity();
@@ -127,7 +125,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
 
         // Expectations
         $client = $this->client();
-        $client->expects('decodeToken')->andReturn(['username' => 'username']);
+        $client->expects('decodeToken')->with('dsafdsa.fdsafdas.fdafda')->andReturn(['username' => 'username']);
 
         // Execute
         $identity = $this->sut->getIdentity();
@@ -149,11 +147,11 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $request->setHeaders($headers);
 
         $client = $this->client();
-        $client->expects('decodeToken')->andReturn(['username' => 'username']);
+        $client->expects('decodeToken')->with('dsafdsa.fdsafdas.fdafda')->andReturn(['username' => 'username']);
 
         $user = UserEntity::create('', UserEntity::USER_TYPE_OPERATOR, ['loginId' => 'username']);
         $repo = $this->userRepository();
-        $repo->expects('fetchEnabledIdentityByLoginId')->andReturn($user);
+        $repo->expects('fetchEnabledIdentityByLoginId')->with('username')->andReturn($user);
 
         // Execute
         $identity = $this->sut->getIdentity();
@@ -186,7 +184,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new JWTIdentityProvider(
             $this->userRepository(),
@@ -205,7 +203,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
     /**
      * @return MockInterface|User
      */
-    protected function userRepository(): mixed
+    private function userRepository(): mixed
     {
         if (!$this->serviceManager->has(User::class)) {
             $instance = $this->setUpMockService(User::class);
@@ -218,7 +216,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
     /**
      * @return Request
      */
-    protected function request(): mixed
+    private function request(): mixed
     {
         if (!$this->serviceManager->has(Request::class)) {
             $instance = new Request();
@@ -231,7 +229,7 @@ final class JWTIdentityProviderTest extends MockeryTestCase
     /**
      * @return MockInterface|Client
      */
-    protected function client(): mixed
+    private function client(): mixed
     {
         if (!$this->serviceManager->has(Client::class)) {
             $instance = $this->setUpMockService(Client::class);

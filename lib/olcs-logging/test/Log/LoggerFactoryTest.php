@@ -45,11 +45,11 @@ final class LoggerFactoryTest extends TestCase
             ],
         ];
 
-        $container->shouldReceive('get')->with('Config')->andReturn($config);
-        $container->shouldReceive('has')->with(Standard::class)->andReturn(true);
-        $container->shouldReceive('get')->with(Standard::class)->andReturn($standard);
-        $container->shouldReceive('has')->with(Microtime::class)->andReturn(true);
-        $container->shouldReceive('get')->with(Microtime::class)->andReturn($microtime);
+        $container->expects('get')->with('Config')->andReturn($config);
+        $container->expects('has')->with(Standard::class)->andReturn(true);
+        $container->expects('get')->with(Standard::class)->andReturn($standard);
+        $container->expects('has')->with(Microtime::class)->andReturn(true);
+        $container->expects('get')->with(Microtime::class)->andReturn($microtime);
 
         $sut = new LoggerFactory();
         $logger = $sut($container, 'Logger');
@@ -72,7 +72,7 @@ final class LoggerFactoryTest extends TestCase
     {
         $container = m::mock(ContainerInterface::class);
 
-        $container->shouldReceive('get')->with('Config')->andReturn([
+        $container->expects('get')->with('Config')->andReturn([
             'log' => [
                 'ExceptionLogger' => [
                     'writers' => [
@@ -104,7 +104,7 @@ final class LoggerFactoryTest extends TestCase
     public function testResolveLevelAcceptsBothStringAndIntPriorities(mixed $priority, Level $expected): void
     {
         $container = m::mock(ContainerInterface::class);
-        $container->shouldReceive('get')->with('Config')->andReturn([
+        $container->expects('get')->with('Config')->andReturn([
             'log' => [
                 'Logger' => [
                     'writers' => [
@@ -146,7 +146,7 @@ final class LoggerFactoryTest extends TestCase
     public function testResolveLevelThrowsOnUnrecognisedPriority(mixed $priority): void
     {
         $container = m::mock(ContainerInterface::class);
-        $container->shouldReceive('get')->with('Config')->andReturn([
+        $container->expects('get')->with('Config')->andReturn([
             'log' => [
                 'Logger' => [
                     'writers' => [
@@ -182,7 +182,7 @@ final class LoggerFactoryTest extends TestCase
     public function testResolveLevelThrowsWhenPriorityFilterMissing(): void
     {
         $container = m::mock(ContainerInterface::class);
-        $container->shouldReceive('get')->with('Config')->andReturn([
+        $container->expects('get')->with('Config')->andReturn([
             'log' => [
                 'Logger' => [
                     'writers' => [

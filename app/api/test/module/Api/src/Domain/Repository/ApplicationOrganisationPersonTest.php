@@ -76,7 +76,7 @@ final class ApplicationOrganisationPersonTest extends RepositoryTestCase
         $person = m::mock(Person::class);
 
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('execute')->withNoArgs();
+        $qb->stubbedQuery()->expects('execute')->withNoArgs()->andReturnNull();
 
         $this->sut->deleteForPerson($person);
 

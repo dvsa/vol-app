@@ -43,6 +43,7 @@ final class UpdateFinancialHistoryTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('updateFinancialHistory')
             ->with('Y', 'Y', 'Y', 'Y', 'Y', str_repeat('X', 200), '1')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')
@@ -52,6 +53,7 @@ final class UpdateFinancialHistoryTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($application)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $data = [
@@ -73,10 +75,10 @@ final class UpdateFinancialHistoryTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
-    protected function getCommand(): mixed
+    private function getCommand(): mixed
     {
         $data = [
             'id' => 1,
@@ -93,7 +95,7 @@ final class UpdateFinancialHistoryTest extends AbstractCommandHandlerTestCase
         return Cmd::create($data);
     }
 
-    protected function getApplication(): m\MockInterface
+    private function getApplication(): m\MockInterface
     {
         return m::mock(ApplicationEntity::class)->makePartial();
     }

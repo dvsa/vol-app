@@ -43,10 +43,10 @@ final class ConstrainedCountriesListTest extends MockeryTestCase
             ]
         ];
 
-        $this->translator->shouldReceive('translate')->andReturnUsing(
-            static fn($key) => '_TRNSLT_' . $key
+        $this->translator->shouldReceive('translate')->times(3)->andReturnUsing(
+            static fn(string $key) => '_TRNSLT_' . $key
         );
-        $this->assertEquals(
+        $this->assertSame(
             '_TRNSLT_United Kingdom, _TRNSLT_Trinidad &amp; Tobago, _TRNSLT_&quot;Third&quot; country',
             $this->sut->format($data, [])
         );
@@ -69,10 +69,10 @@ final class ConstrainedCountriesListTest extends MockeryTestCase
                 ],
             ]
         ];
-        $this->translator->shouldReceive('translate')->andReturnUsing(
-            static fn($key) => '_TRNSLT_' . $key
+        $this->translator->shouldReceive('translate')->times(3)->andReturnUsing(
+            static fn(string $key) => '_TRNSLT_' . $key
         );
-        $this->assertEquals(
+        $this->assertSame(
             '_TRNSLT_United Kingdom, _TRNSLT_Trinidad &amp; Tobago, _TRNSLT_&quot;Third&quot; country',
             $this->sut->format($data, ['name' => $columnName])
         );
@@ -83,10 +83,10 @@ final class ConstrainedCountriesListTest extends MockeryTestCase
         $data = [
             'constrainedCountries' => []
         ];
-        $this->translator->shouldReceive('translate')->andReturnUsing(
-            static fn($key) => '_TRNSLT_' . $key
+        $this->translator->expects('translate')->with('no.constrained.countries')->andReturnUsing(
+            static fn(string $key) => '_TRNSLT_' . $key
         );
-        $this->assertEquals(
+        $this->assertSame(
             '_TRNSLT_no.constrained.countries',
             $this->sut->format($data, [])
         );

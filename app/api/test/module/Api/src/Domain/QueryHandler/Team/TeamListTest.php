@@ -39,7 +39,7 @@ final class TeamListTest extends QueryHandlerTestCase
         $this->expectedUserDataCacheCall($userData);
 
         $mockTeam = m::mock();
-        $mockTeam->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockTeam->shouldReceive('serialize')->with([])->once()->andReturn('foo');
 
         $this->repoMap['Team']
             ->shouldReceive('fetchList')

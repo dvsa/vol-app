@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Service\Permits\Bilateral\Internal\QuestionHandlerDelegator;
 use Dvsa\Olcs\Api\Service\Qa\AnswerSaver\ApplicationAnswersClearer;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Generic\ApplicationPath;
 
 /**
  * ExistingIrhpPermitApplicationHandlerTest
@@ -30,21 +31,21 @@ final class ExistingIrhpPermitApplicationHandlerTest extends MockeryTestCase
         'requiredPermitsKey2' => 'requiredPermitsValue2'
     ];
 
-    private $applicationStep1;
+    private ApplicationStep&m\MockInterface $applicationStep1;
 
-    private $applicationStep2;
+    private ApplicationStep&m\MockInterface $applicationStep2;
 
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $irhpPermitApplicationRepo;
+    private IrhpPermitApplicationRepository&m\MockInterface $irhpPermitApplicationRepo;
 
-    private $irhpPermitStockRepo;
+    private IrhpPermitStockRepository&m\MockInterface $irhpPermitStockRepo;
 
-    private $applicationAnswersClearer;
+    private ApplicationAnswersClearer&m\MockInterface $applicationAnswersClearer;
 
-    private $questionHandlerDelegator;
+    private QuestionHandlerDelegator&m\MockInterface $questionHandlerDelegator;
 
-    private $existingIrhpPermitApplicationHandler;
+    private ExistingIrhpPermitApplicationHandler $existingIrhpPermitApplicationHandler;
 
     #[\Override]
     public function setUp(): void
@@ -56,10 +57,19 @@ final class ExistingIrhpPermitApplicationHandlerTest extends MockeryTestCase
         $applicationSteps = [$this->applicationStep1, $this->applicationStep2];
 
         $this->irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $this->irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getId')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $this->irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getId')
             ->withNoArgs()
             ->andReturn(self::EXISTING_STOCK_ID);
-        $this->irhpPermitApplication->shouldReceive('getActiveApplicationPath->getApplicationSteps')
+        $activeApplicationPath = m::mock(ApplicationPath::class);
+        $this->irhpPermitApplication
+            ->expects('getActiveApplicationPath')
+            ->withNoArgs()
+            ->andReturn($activeApplicationPath);
+        $activeApplicationPath->expects('getApplicationSteps')
             ->withNoArgs()
             ->andReturn($applicationSteps);
 
@@ -86,11 +96,11 @@ final class ExistingIrhpPermitApplicationHandlerTest extends MockeryTestCase
         $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getOpenWindow')
+        $irhpPermitStock->expects('getOpenWindow')
             ->withNoArgs()
             ->andReturn($irhpPermitWindow);
 
-        $this->irhpPermitStockRepo->shouldReceive('fetchById')
+        $this->irhpPermitStockRepo->expects('fetchById')
             ->with($newStockId)
             ->andReturn($irhpPermitStock);
 
@@ -98,37 +108,43 @@ final class ExistingIrhpPermitApplicationHandlerTest extends MockeryTestCase
             ->with($this->irhpPermitApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpPermitApplication->shouldReceive('updateIrhpPermitWindow')
             ->with($irhpPermitWindow)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->questionHandlerDelegator->shouldReceive('delegate')
             ->with($this->irhpPermitApplication, $this->applicationStep1, self::REQUIRED_PERMITS)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->questionHandlerDelegator->shouldReceive('delegate')
             ->with($this->irhpPermitApplication, $this->applicationStep2, self::REQUIRED_PERMITS)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpPermitApplication->shouldReceive('updateCheckAnswers')
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpPermitApplicationRepo->shouldReceive('save')
             ->with($this->irhpPermitApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->existingIrhpPermitApplicationHandler->handle(
             $this->irhpPermitApplication,
@@ -143,25 +159,29 @@ final class ExistingIrhpPermitApplicationHandlerTest extends MockeryTestCase
             ->with($this->irhpPermitApplication, $this->applicationStep1, self::REQUIRED_PERMITS)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->questionHandlerDelegator->shouldReceive('delegate')
             ->with($this->irhpPermitApplication, $this->applicationStep2, self::REQUIRED_PERMITS)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpPermitApplication->shouldReceive('updateCheckAnswers')
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpPermitApplicationRepo->shouldReceive('save')
             ->with($this->irhpPermitApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->existingIrhpPermitApplicationHandler->handle(
             $this->irhpPermitApplication,

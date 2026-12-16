@@ -19,10 +19,10 @@ final class VrmFactoryTest extends TestCase
         $mockTransferFilter = m::mock(TransferVrmFilter::class);
 
         $mockFilterPluginManager = m::mock(FilterPluginManager::class);
-        $mockFilterPluginManager->shouldReceive('get')->with(TransferVrmFilter::class)->andReturn($mockTransferFilter);
+        $mockFilterPluginManager->expects('get')->with(TransferVrmFilter::class)->andReturn($mockTransferFilter);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with(FilterPluginManager::class)->andReturn($mockFilterPluginManager);
+        $mockSl->expects('get')->with(FilterPluginManager::class)->andReturn($mockFilterPluginManager);
 
         $sut = new VrmFactory();
         $service = $sut->__invoke($mockSl, Vrm::class);

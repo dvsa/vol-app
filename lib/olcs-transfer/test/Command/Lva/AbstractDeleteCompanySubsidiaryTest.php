@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Command\Lva\AbstractDeleteCompanySubsidiary;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Command\Lva\AbstractDeleteCompanySubsidiary::class)]
 final class AbstractDeleteCompanySubsidiaryTest extends \PHPUnit\Framework\TestCase
 {
-    public function testGetSet()
+    public function testGetSet(): void
     {
         $class = new class extends AbstractDeleteCompanySubsidiary {
         };
@@ -20,6 +20,6 @@ final class AbstractDeleteCompanySubsidiaryTest extends \PHPUnit\Framework\TestC
             ]
         );
 
-        $this->assertEquals([111, 222, 333], $command->getIds());
+        $this->assertSame([111, 222, 333], $command->getIds());
     }
 }

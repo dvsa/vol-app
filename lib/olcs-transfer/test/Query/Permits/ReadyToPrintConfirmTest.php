@@ -11,15 +11,15 @@ use Dvsa\Olcs\Transfer\Query\Permits\ReadyToPrintConfirm;
  */
 final class ReadyToPrintConfirmTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = ReadyToPrintConfirm::create(
             [
                 'ids' => [1, 2, 3],
             ]
         );
-        $this->assertEquals([1, 2, 3], $sut->getIds());
-        $this->assertEquals(
+        $this->assertSame([1, 2, 3], $sut->getIds());
+        $this->assertSame(
             ['ids' => [1, 2, 3]],
             $sut->getArrayCopy()
         );

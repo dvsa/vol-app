@@ -20,6 +20,7 @@ use Dvsa\Olcs\Api\Entity\Organisation\OrganisationPerson;
 use Mockery as m;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Command\Organisation\ChangeBusinessType as Cmd;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Change Business Type Test
@@ -60,10 +61,12 @@ final class ChangeBusinessTypeTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $organisation = m::mock(Organisation::class);
-        $organisation->shouldReceive('getType->getId')
+        $type = m::mock(RefData::class);
+        $organisation->expects('getType')->withNoArgs()->andReturn($type);
+        $type->expects('getId')->withNoArgs()
             ->andReturn(Organisation::ORG_TYPE_REGISTERED_COMPANY);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchUsingId')
+        $this->repoMap['Organisation']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($organisation);
 
@@ -81,34 +84,38 @@ final class ChangeBusinessTypeTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $organisation = m::mock(Organisation::class);
-        $organisation->shouldReceive('getType->getId')
+        $type = m::mock(RefData::class);
+        $organisation->expects('getType')->withNoArgs()->andReturn($type);
+        $type->expects('getId')->withNoArgs()
             ->andReturn(Organisation::ORG_TYPE_REGISTERED_COMPANY);
 
-        $organisation->shouldReceive('setCompanyOrLlpNo')->once()->with(null);
-        $organisation->shouldReceive('setContactDetails')->once()->with(null);
+        $organisation->shouldReceive('setCompanyOrLlpNo')->once()->with(null)->andReturnNull();
+        $organisation->shouldReceive('setContactDetails')->once()->with(null)->andReturnNull();
         $organisation->shouldReceive('setType')->once()
-            ->with($this->refData[Organisation::ORG_TYPE_SOLE_TRADER]);
+            ->with($this->refData[Organisation::ORG_TYPE_SOLE_TRADER])
+            ->andReturnNull();
 
         $sub = m::mock(CompanySubsidiary::class);
 
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getCompanySubsidiaries')->andReturn([$sub]);
+        $licence->expects('getCompanySubsidiaries')->withNoArgs()->andReturn([$sub]);
 
         $person1 = m::mock(OrganisationPerson::class);
         $person2 = m::mock(OrganisationPerson::class);
 
-        $organisation->shouldReceive('getLicences')->andReturn([$licence]);
-        $organisation->shouldReceive('getOrganisationPersons')->andReturn([$person1, $person2]);
+        $organisation->expects('getLicences')->withNoArgs()->andReturn([$licence]);
+        $organisation->expects('getOrganisationPersons')->withNoArgs()->andReturn([$person1, $person2]);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchUsingId')
+        $this->repoMap['Organisation']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($organisation)
             ->shouldReceive('save')
             ->once()
-            ->with($organisation);
+            ->with($organisation)
+            ->andReturnNull();
 
-        $this->repoMap['CompanySubsidiary']->shouldReceive('delete')->once()->with($sub);
-        $this->repoMap['OrganisationPerson']->shouldReceive('delete')->once()->with($person2);
+        $this->repoMap['CompanySubsidiary']->shouldReceive('delete')->once()->with($sub)->andReturnNull();
+        $this->repoMap['OrganisationPerson']->shouldReceive('delete')->once()->with($person2)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -117,6 +124,6 @@ final class ChangeBusinessTypeTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

@@ -20,15 +20,15 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class QaEntityProviderTest extends MockeryTestCase
 {
-    private $irhpApplicationId = 17;
+    private int $irhpApplicationId = 17;
 
-    private $irhpPermitApplicationId = 50;
+    private int $irhpPermitApplicationId = 50;
 
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $qaEntityProvider;
+    private QaEntityProvider $qaEntityProvider;
 
     #[\Override]
     public function setUp(): void
@@ -38,7 +38,7 @@ final class QaEntityProviderTest extends MockeryTestCase
         $this->irhpPermitApplication = m::mock(IrhpPermitApplication::class);
 
         $irhpApplicationRepo = m::mock(IrhpApplicationRepository::class);
-        $irhpApplicationRepo->shouldReceive('fetchById')
+        $irhpApplicationRepo->expects('fetchById')
             ->with($this->irhpApplicationId)
             ->andReturn($this->irhpApplication);
 
@@ -60,7 +60,7 @@ final class QaEntityProviderTest extends MockeryTestCase
 
     public function testGetWithIrhpPermitApplication(): void
     {
-        $this->irhpPermitApplication->shouldReceive('getIrhpApplication')
+        $this->irhpPermitApplication->expects('getIrhpApplication')
             ->withNoArgs()
             ->andReturn($this->irhpApplication);
 
@@ -75,7 +75,7 @@ final class QaEntityProviderTest extends MockeryTestCase
         $this->expectException(NotFoundException::class);
         $this->expectExceptionMessage('Mismatched IrhpApplication and IrhpPermitApplication');
 
-        $this->irhpPermitApplication->shouldReceive('getIrhpApplication')
+        $this->irhpPermitApplication->expects('getIrhpApplication')
             ->withNoArgs()
             ->andReturn(m::mock(IrhpApplication::class));
 

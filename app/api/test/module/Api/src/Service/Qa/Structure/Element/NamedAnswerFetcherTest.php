@@ -17,11 +17,11 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class NamedAnswerFetcherTest extends MockeryTestCase
 {
-    private $fieldsetName;
+    private string $fieldsetName;
 
-    private $applicationStepEntity;
+    private ApplicationStepEntity&m\MockInterface $applicationStepEntity;
 
-    private $namedAnswerFetcher;
+    private NamedAnswerFetcher $namedAnswerFetcher;
 
     #[\Override]
     public function setUp(): void
@@ -29,7 +29,7 @@ final class NamedAnswerFetcherTest extends MockeryTestCase
         $this->fieldsetName = 'fields123';
 
         $this->applicationStepEntity = m::mock(ApplicationStepEntity::class);
-        $this->applicationStepEntity->shouldReceive('getFieldsetName')
+        $this->applicationStepEntity->expects('getFieldsetName')->withNoArgs()
             ->andReturn($this->fieldsetName);
 
         $this->namedAnswerFetcher = new NamedAnswerFetcher();
@@ -48,7 +48,7 @@ final class NamedAnswerFetcherTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $answerValue,
             $this->namedAnswerFetcher->fetch($this->applicationStepEntity, $postData, $elementName)
         );

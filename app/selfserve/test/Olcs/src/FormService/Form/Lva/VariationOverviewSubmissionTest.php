@@ -10,17 +10,16 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use OlcsTest\Bootstrap;
 use OlcsTest\FormService\Form\Lva\Stub\VariationOverviewSubmissionStub;
+use Laminas\Form\FormInterface;
+use Common\Service\Helper\FormHelperService;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\FormService\Form\Lva\VariationOverviewSubmission::class)]
 final class VariationOverviewSubmissionTest extends MockeryTestCase
 {
-    /** @var  VariationOverviewSubmissionStub */
-    private $sut;
+    private VariationOverviewSubmissionStub $sut;
 
-    /** @var  m\MockInterface | \Laminas\Form\FormInterface */
-    private $mockForm;
-    /** @var  m\MockInterface | \Common\Service\Helper\FormHelperService */
-    private $mockFormHlp;
+    private FormInterface&m\MockInterface $mockForm;
+    private FormHelperService&m\MockInterface $mockFormHlp;
 
     #[\Override]
     public function setUp(): void
@@ -41,7 +40,7 @@ final class VariationOverviewSubmissionTest extends MockeryTestCase
         $this->mockParentCall();
 
         //  mock expected
-        $this->mockFormHlp->shouldReceive('createForm')->andReturn($this->mockForm);
+        $this->mockFormHlp->expects('createForm')->with(\Lva\PaymentSubmission::class)->andReturn($this->mockForm);
 
         $this->mockForm
             ->shouldReceive('get')
@@ -49,13 +48,14 @@ final class VariationOverviewSubmissionTest extends MockeryTestCase
             ->once()
             ->andReturn(
                 m::mock(\Laminas\Form\ElementInterface::class)
-                    ->shouldReceive('setLabel')->once()->with($expect)
+                    ->shouldReceive('setLabel')->once()->with($expect)->andReturnNull()
                     ->getMock()
             );
 
         $this->mockFormHlp->shouldReceive('remove')
             ->with($this->mockForm, 'submitPay')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         //  call
@@ -106,11 +106,9 @@ final class VariationOverviewSubmissionTest extends MockeryTestCase
         $mockElm = m::mock(\Laminas\Form\Element::class)->makePartial();
 
         $this->mockForm
-            ->shouldReceive('get')->with('submitPay')->zeroOrMoreTimes()->andReturn($mockElm)
-            ->shouldReceive('setAttribute')->zeroOrMoreTimes();
+            ->shouldReceive('get')->with('submitPay')->once()->andReturn($mockElm);
 
         $this->mockFormHlp
-            ->shouldReceive('remove')->with($this->mockForm, 'amount')->once()
-            ->shouldReceive('disableElement')->zeroOrMoreTimes();
+            ->shouldReceive('remove')->with($this->mockForm, 'amount')->once()->andReturnNull();
     }
 }

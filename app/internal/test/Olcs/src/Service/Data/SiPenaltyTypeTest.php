@@ -10,11 +10,11 @@ use Dvsa\Olcs\Transfer\Query\Si\SiPenaltyTypeListData as Qry;
 use Mockery as m;
 use Olcs\Service\Data\SiPenaltyType;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Common\Service\Cqrs\Response;
 
 final class SiPenaltyTypeTest extends AbstractDataServiceTestCase
 {
-    /** @var SiPenaltyType */
-    private $sut;
+    private SiPenaltyType $sut;
 
     protected function setUp(): void
     {
@@ -25,7 +25,7 @@ final class SiPenaltyTypeTest extends AbstractDataServiceTestCase
 
     public function testFormatData(): void
     {
-        $this->assertEquals(self::SINGLE_EXPECTED_WITH_ID, $this->sut->formatData(self::SINGLE_SOURCE));
+        $this->assertSame(self::SINGLE_EXPECTED_WITH_ID, $this->sut->formatData(self::SINGLE_SOURCE));
     }
 
     #[DataProvider('provideFetchListOptions')]
@@ -33,7 +33,7 @@ final class SiPenaltyTypeTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('SiPenaltyType', $input);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(''));
+        $this->assertSame($expected, $this->sut->fetchListOptions(''));
     }
 
     public static function provideFetchListOptions(): \Iterator
@@ -51,19 +51,19 @@ final class SiPenaltyTypeTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->twice()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
-        $this->assertEquals($results['results'], $this->sut->fetchListData()); //ensure data is cached
+        $this->assertSame($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData()); //ensure data is cached
     }
 
     /**
@@ -78,8 +78,8 @@ final class SiPenaltyTypeTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();

@@ -75,13 +75,14 @@ final class DeleteOperatingCentresTest extends AbstractCommandHandlerTestCase
         $application = $this->mapReference(Application::class, 111);
         $application->setOperatingCentres($aocs);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(111)
             ->andReturn($application);
 
         $this->repoMap['ApplicationOperatingCentre']->shouldReceive('delete')
             ->once()
-            ->with($aoc1);
+            ->with($aoc1)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion::class,
@@ -119,7 +120,7 @@ final class DeleteOperatingCentresTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandCannotDelete(): void
@@ -150,7 +151,7 @@ final class DeleteOperatingCentresTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->setOperatingCentres($aocs);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(111)
             ->andReturn($application);
 
@@ -183,25 +184,29 @@ final class DeleteOperatingCentresTest extends AbstractCommandHandlerTestCase
         $licence->shouldReceive('setEnforcementArea')
             ->once()
             ->with(null)
+            ->andReturnNull()
             ->shouldReceive('setTrafficArea')
             ->once()
-            ->with(null);
+            ->with(null)
+            ->andReturnNull();
 
         /** @var Application $application */
         $application = $this->mapReference(Application::class, 111);
         $application->setOperatingCentres($aocs);
         $application->setLicence($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(111)
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->repoMap['ApplicationOperatingCentre']->shouldReceive('delete')
             ->once()
-            ->with($aoc1);
+            ->with($aoc1)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion::class,
@@ -241,6 +246,6 @@ final class DeleteOperatingCentresTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

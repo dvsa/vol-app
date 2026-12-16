@@ -25,24 +25,24 @@ final class NoOfPermitsFormTest extends TestCase
 
         $noOfPermitsForm = m::mock(NoOfPermitsForm::class)->makePartial()
             ->shouldAllowMockingProtectedMethods();
-        $noOfPermitsForm->shouldReceive('callParentGetMessages')
+        $noOfPermitsForm->expects('callParentGetMessages')->withNoArgs()
             ->andReturn($existingErrorMessages);
-        $noOfPermitsForm->shouldReceive('callParentIsValid')
+        $noOfPermitsForm->expects('callParentIsValid')->withNoArgs()
             ->andReturn(false);
 
         $this->assertFalse($noOfPermitsForm->isValid());
-        $this->assertEquals($existingErrorMessages, $noOfPermitsForm->getMessages());
+        $this->assertSame($existingErrorMessages, $noOfPermitsForm->getMessages());
     }
 
     public function testParentValidAllZeroFields(): void
     {
         $noOfPermitsForm = $this->createParentValidForm(false, false, false, false);
-        $noOfPermitsForm->shouldReceive('callParentGetMessages')
+        $noOfPermitsForm->expects('callParentGetMessages')->withNoArgs()
             ->andReturn([]);
 
         $this->assertFalse($noOfPermitsForm->isValid());
 
-        $this->assertEquals(
+        $this->assertSame(
             ['permits.page.no-of-permits.error.at-least-one'],
             $noOfPermitsForm->getMessages()
         );
@@ -91,7 +91,7 @@ final class NoOfPermitsFormTest extends TestCase
             ->shouldAllowMockingProtectedMethods();
         $noOfPermitsForm->add($fieldsFieldset);
 
-        $noOfPermitsForm->shouldReceive('callParentIsValid')
+        $noOfPermitsForm->expects('callParentIsValid')->withNoArgs()
             ->andReturn(true);
 
         return $noOfPermitsForm;
@@ -100,9 +100,9 @@ final class NoOfPermitsFormTest extends TestCase
     private function createNoOfPermitsElementMock(string $name, $hasNonZeroValue): NoOfPermitsElement
     {
         $noOfPermitsElement = m::mock(NoOfPermitsElement::class);
-        $noOfPermitsElement->shouldReceive('getName')
+        $noOfPermitsElement->expects('getName')->withNoArgs()
             ->andReturn($name);
-        $noOfPermitsElement->shouldReceive('hasNonZeroValue')
+        $noOfPermitsElement->shouldReceive('hasNonZeroValue')->withNoArgs()
             ->andReturn($hasNonZeroValue);
 
         return $noOfPermitsElement;

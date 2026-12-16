@@ -94,7 +94,7 @@ final class CompaniesHouseVsOlcsDiffsExportTest extends AbstractCommandHandlerTe
         $mockDbalResult->expects('fetchAssociative')->withNoArgs()->andReturnFalse();
 
         $this->repoMap['CompanyHouseVsOlcsDiffs']
-            ->shouldReceive($repoMethod)
+            ->shouldReceive($repoMethod)->withNoArgs()
             ->once()
             ->andReturn($mockDbalResult);
     }

@@ -21,7 +21,7 @@ use Laminas\Http\Response;
  */
 final class RemoveDeletedDocumentsTest extends AbstractCommandHandlerTestCase
 {
-    public $mockUploader;
+    public ContentStoreFileUploader&m\MockInterface $mockUploader;
     public function setUp(): void
     {
         $this->sut = new RemoveDeletedDocuments();
@@ -71,10 +71,10 @@ final class RemoveDeletedDocumentsTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['DocumentToDelete']
             ->shouldReceive('fetchListOfDocumentToDelete')->with(100)->once()->andReturn($documentsToDelete)
-            ->shouldReceive('delete')->with($documentsToDelete[0])->once()
-            ->shouldReceive('delete')->with($documentsToDelete[2])->once()
-            ->shouldReceive('delete')->with($documentsToDelete[3])->once()
-            ->shouldReceive('save')->with($documentsToDelete[1])->once()
+            ->shouldReceive('delete')->with($documentsToDelete[0])->once()->andReturnNull()
+            ->shouldReceive('delete')->with($documentsToDelete[2])->once()->andReturnNull()
+            ->shouldReceive('delete')->with($documentsToDelete[3])->once()->andReturnNull()
+            ->shouldReceive('save')->with($documentsToDelete[1])->once()->andReturnNull()
             ->shouldReceive('fetchListOfDocumentToDeleteIncludingPostponed')->with(1)->once()->andReturn([]);
 
         $result = $this->sut->handleCommand($command);
@@ -87,7 +87,7 @@ final class RemoveDeletedDocumentsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandQueueItemCreated(): void
@@ -123,7 +123,7 @@ final class RemoveDeletedDocumentsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandNoDocumentsToDelete(): void
@@ -146,7 +146,7 @@ final class RemoveDeletedDocumentsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandQueueItemCreatedWhenDocumentPostponed(): void
@@ -186,7 +186,7 @@ final class RemoveDeletedDocumentsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandQueueItemCreatedWhenDocumentAndQueueItemPostponed(): void
@@ -227,7 +227,7 @@ final class RemoveDeletedDocumentsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandQueueItemNotCreatedWhenQueueItemPostponedBeforeDocument(): void
@@ -262,7 +262,7 @@ final class RemoveDeletedDocumentsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandDisabled(): void
@@ -281,6 +281,6 @@ final class RemoveDeletedDocumentsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

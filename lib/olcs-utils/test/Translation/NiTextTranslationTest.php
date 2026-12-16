@@ -15,7 +15,7 @@ final class NiTextTranslationTest extends TestCase
     /**
      * @var Translator|MockObject
      */
-    protected $translator;
+    private $translator;
 
     public function setUp(): void
     {
@@ -24,7 +24,7 @@ final class NiTextTranslationTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('niFlagProvider')]
-    public function testSetLocaleForNiFlag($niFlag, $expected, $expectedFallback)
+    public function testSetLocaleForNiFlag($niFlag, $expected, $expectedFallback): void
     {
         $this->translator->expects($niFlag === 'N' ? $this->never() : $this->once())->method('setLocale')->with($expected);
         $this->translator->expects($niFlag === 'N' ? $this->never() : $this->once())->method('setFallbackLocale')->with($expectedFallback);
@@ -46,7 +46,7 @@ final class NiTextTranslationTest extends TestCase
         ];
     }
 
-    protected function getService(): NiTextTranslation
+    private function getService(): NiTextTranslation
     {
         $serviceManager = $this->createStub(ServiceManager::class);
         $serviceManager->method('get')->willReturnMap([

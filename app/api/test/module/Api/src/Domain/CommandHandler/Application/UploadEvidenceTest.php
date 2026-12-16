@@ -23,6 +23,7 @@ use Dvsa\Olcs\Api\Domain\Command\Task\CreateTask as CreateTaskCmd;
 use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
 use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
 use Dvsa\Olcs\Api\Domain\Command\Result;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * UploadEvidenceTest
@@ -86,10 +87,10 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
                 $this->categoryReferences[CategoryEntity::CATEGORY_APPLICATION],
                 $this->subCategoryReferences[SubCategoryEntity::DOC_SUB_CATEGORY_FINANCIAL_EVIDENCE_DIGITAL]
             )->once()->andReturn($documentCollection);
-        $application->shouldReceive('getLicence')
+        $application->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getId')
+                m::mock(Licence::class)
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(20)
                 ->once()
                 ->getMock()
@@ -98,7 +99,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Application']
             ->shouldReceive('fetchById')->with(111)->once()->andReturn($application)
-            ->shouldReceive('save')->with($application)->once()->andReturn();
+            ->shouldReceive('save')->with($application)->once()->andReturnNull();
 
         $this->repoMap['Task']
             ->shouldReceive('fetchByAppIdAndDescription')
@@ -127,7 +128,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
                 'Financial evidence uploaded'
             ]
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
         $this->assertSame(
             ApplicationEntity::FINANCIAL_EVIDENCE_UPLOADED,
             $application->getFinancialEvidenceUploaded()
@@ -161,7 +162,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
             )->once()->andReturn($documentCollection);
         $this->repoMap['Application']
             ->shouldReceive('fetchById')->with(111)->once()->andReturn($application)
-            ->shouldReceive('save')->with($application)->once()->andReturn();
+            ->shouldReceive('save')->with($application)->once()->andReturnNull();
 
         $this->repoMap['Task']
             ->shouldReceive('fetchByAppIdAndDescription')
@@ -177,7 +178,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
                 'Financial evidence uploaded'
             ]
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
         $this->assertSame(
             ApplicationEntity::FINANCIAL_EVIDENCE_UPLOADED,
             $application->getFinancialEvidenceUploaded()
@@ -209,7 +210,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
             'messages' => [
             ]
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
         $this->assertSame(
             ApplicationEntity::FINANCIAL_EVIDENCE_SEND_IN_POST,
             $application->getFinancialEvidenceUploaded()
@@ -231,11 +232,11 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
                 'financialEvidence' => true
             ]
         );
-        $mockOperatingCentre = m::mock()
-            ->shouldReceive('getOperatingCentre')
+        $mockOperatingCentre = m::mock(ApplicationOperatingCentreEntity::class)
+            ->expects('getOperatingCentre')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(222)
                     ->once()
                     ->getMock()
@@ -243,12 +244,15 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setAdPlaced')
             ->with(ApplicationOperatingCentreEntity::AD_UPLOAD_NOW)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setAdPlacedIn')
             ->with('foo')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setAdPlacedDate')
             ->with('2017-01-02')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $documentCollection = new ArrayCollection([]);
@@ -258,7 +262,6 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(10);
         $application
-            ->shouldReceive('get')
             ->shouldReceive('getApplicationDocuments')
             ->with(
                 $this->categoryReferences[CategoryEntity::CATEGORY_APPLICATION],
@@ -278,10 +281,10 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
             ->with(3)
             ->andReturn($mockOperatingCentre)
             ->once()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getId')
+                m::mock(Licence::class)
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(20)
                     ->once()
                     ->getMock()
@@ -313,7 +316,8 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ApplicationOperatingCentre']
             ->shouldReceive('save')
             ->with($mockOperatingCentre)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expected = [
             'id' => [],
@@ -323,7 +327,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
                 'Advert details for OC 222 saved'
             ]
         ];
-        $this->assertEquals($expected, $this->sut->handleCommand($command)->toArray());
+        $this->assertSame($expected, $this->sut->handleCommand($command)->toArray());
     }
 
     public function testCommandHandlerWithOcTaskExists(): void
@@ -342,11 +346,11 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
                 'supportingEvidence' => false,
             ]
         );
-        $mockOperatingCentre = m::mock()
-            ->shouldReceive('getOperatingCentre')
+        $mockOperatingCentre = m::mock(ApplicationOperatingCentreEntity::class)
+            ->expects('getOperatingCentre')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(222)
                     ->once()
                     ->getMock()
@@ -354,12 +358,15 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setAdPlaced')
             ->with(ApplicationOperatingCentreEntity::AD_UPLOAD_NOW)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setAdPlacedIn')
             ->with('foo')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setAdPlacedDate')
             ->with('2017-01-02')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $documentCollection = new ArrayCollection([]);
@@ -369,7 +376,6 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(10);
         $application
-            ->shouldReceive('get')
             ->shouldReceive('getApplicationDocuments')
             ->with(
                 $this->categoryReferences[CategoryEntity::CATEGORY_APPLICATION],
@@ -403,7 +409,8 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ApplicationOperatingCentre']
             ->shouldReceive('save')
             ->with($mockOperatingCentre)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expected = [
             'id' => [],
@@ -412,7 +419,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
                 'Advert details for OC 222 saved'
             ]
         ];
-        $this->assertEquals($expected, $this->sut->handleCommand($command)->toArray());
+        $this->assertSame($expected, $this->sut->handleCommand($command)->toArray());
     }
 
     public function testCommandHandlerNoOcException(): void
@@ -437,7 +444,6 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity|m\Mock $application */
         $application = m::mock(ApplicationEntity::class);//->makePartial();
         $application
-            ->shouldReceive('get')
             ->shouldReceive('getApplicationDocuments')
             ->with(
                 $this->categoryReferences[CategoryEntity::CATEGORY_APPLICATION],
@@ -468,17 +474,16 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
 
         $application->setId(10);
         $application
-            ->shouldReceive('get')
             ->shouldReceive('getApplicationDocuments')
             ->with(
                 $this->categoryReferences[CategoryEntity::CATEGORY_APPLICATION],
                 $this->subCategoryReferences[SubCategoryEntity::DOC_SUB_CATEGORY_SUPPORTING_EVIDENCE]
             )->once()->andReturn($documentCollection);
 
-        $application->shouldReceive('getLicence')
+        $application->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getId')
+                m::mock(Licence::class)
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(20)
                     ->once()
                     ->getMock()
@@ -487,7 +492,7 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Application']
             ->shouldReceive('fetchById')->with(10)->once()->andReturn($application)
-            ->shouldReceive('save')->with($application)->once()->andReturn();
+            ->shouldReceive('save')->with($application)->once()->andReturnNull();
 
         $createTaskData = [
             'category' => CategoryEntity::CATEGORY_APPLICATION,
@@ -506,6 +511,6 @@ final class UploadEvidenceTest extends AbstractCommandHandlerTestCase
             'id' => [],
             'messages' => ['Supporting document uploaded']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpPermitSector\Update;
  */
 final class UpdateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'sectors' => [['AU' => 200]],
@@ -19,6 +19,6 @@ final class UpdateTest extends \PHPUnit\Framework\TestCase
 
         $command = Update::create($data);
 
-        $this->assertEquals([['AU' => 200]], $command->getSectors());
+        $this->assertSame([['AU' => 200]], $command->getSectors());
     }
 }

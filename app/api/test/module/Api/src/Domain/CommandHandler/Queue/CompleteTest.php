@@ -51,14 +51,15 @@ final class CompleteTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Queue']
             ->shouldReceive('save')
             ->once()
-            ->with($item);
+            ->with($item)
+            ->andReturnNull();
 
         $this->expectedSideEffect(DeleteQueueCmd::class, ['id' => $id], new Result());
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['Queue item marked complete'], $result->getMessages());
+        $this->assertSame(['Queue item marked complete'], $result->getMessages());
 
-        $this->assertEquals(QueueEntity::STATUS_COMPLETE, $item->getStatus()->getId());
+        $this->assertSame(QueueEntity::STATUS_COMPLETE, $item->getStatus()->getId());
     }
 }

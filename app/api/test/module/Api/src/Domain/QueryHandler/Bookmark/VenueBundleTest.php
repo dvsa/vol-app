@@ -37,15 +37,15 @@ final class VenueBundleTest extends QueryHandlerTestCase
 
         /** @var Entity $entity */
         $entity = m::mock(Entity::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with(['address'])
             ->once()
             ->andReturn(['foo' => 'bar'])
             ->getMock();
 
-        $this->repoMap['Venue']->shouldReceive('fetchUsingId')
+        $this->repoMap['Venue']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($entity);
 
-        $this->assertEquals(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
+        $this->assertSame(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
     }
 }

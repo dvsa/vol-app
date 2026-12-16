@@ -22,12 +22,12 @@ final class FormRadioTest extends MockeryTestCase
         $idGenerator = null;
         if (!empty($options) && !isset($attributes['id'])) {
             $idGenerator = m::mock(UniqidGenerator::class);
-            $idGenerator->shouldReceive('generateId')->once()->andReturn('generated_id');
+            $idGenerator->shouldReceive('generateId')->withNoArgs()->once()->andReturn('generated_id');
         }
 
         $sut = new FormRadioStub($idGenerator);
         $translator = m::mock(TranslatorInterface::class);
-        $translator->shouldReceive('translate')->andReturnUsing(static fn($string, $domain) => $domain . '-translated-' . $string);
+        $translator->shouldReceive('translate')->andReturnUsing(static fn(string $string, string $domain) => $domain . '-translated-' . $string);
         $sut->setTranslator($translator);
         if (!is_null($globalAttributes)) {
             $sut->setLabelAttributes($globalAttributes);
@@ -39,11 +39,7 @@ final class FormRadioTest extends MockeryTestCase
 
         $renderer = m::mock(\Laminas\View\Renderer\RendererInterface::class);
         $formCollection = m::mock(FormCollection::class);
-        $formCollection->shouldReceive('setReadOnly');
-        $renderer->shouldReceive('formCollection')->andReturn($formCollection);
         $formRow = m::mock(FormRow::class);
-        $formRow->shouldReceive('__invoke')->andReturn('child_row');
-        $renderer->shouldReceive('plugin')->andReturn($formRow);
         $sut->setView($renderer);
 
         $element = new MultiCheckbox();

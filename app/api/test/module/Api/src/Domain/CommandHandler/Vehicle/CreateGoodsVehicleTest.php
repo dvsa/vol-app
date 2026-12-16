@@ -30,12 +30,9 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
     /** @var CreateGoodsVehicle  */
     protected $sut;
 
-    /** @var Entity\Application\Application | m\MockInterface */
-    private $mockApp;
-    /** @var Entity\Vehicle\Vehicle | m\MockInterface */
-    private $mockVehicle;
-    /** @var Entity\Licence\Licence | m\MockInterface */
-    private $mockLic;
+    private Application&m\MockInterface $mockApp;
+    private Vehicle&m\MockInterface $mockVehicle;
+    private Licence&m\MockInterface $mockLic;
 
     public function setUp(): void
     {
@@ -91,10 +88,10 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         $activeVehicles = new ArrayCollection();
         $activeVehicles->add($licenceVehicle);
 
-        $this->mockLic->shouldReceive('getActiveVehicles')->andReturn($activeVehicles);
+        $this->mockLic->expects('getActiveVehicles')->with(true)->andReturn($activeVehicles);
 
         $this->repoMap['Vehicle']->shouldReceive('fetchByVrm')->with(self::VRM)->once()->andReturn([]);
-        $this->repoMap['Licence']->shouldReceive('fetchById')->with(self::LIC_ID)->andReturn($this->mockLic);
+        $this->repoMap['Licence']->expects('fetchById')->with(self::LIC_ID)->andReturn($this->mockLic);
 
         $this->sut->handleCommand($command);
     }
@@ -136,7 +133,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('getActiveVehicles')
+        $licence->expects('getActiveVehicles')->with(true)
             ->andReturn($activeVehicles);
 
         /** @var Licence $otherLicence1 */
@@ -144,15 +141,15 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         $otherLicences = [$licence, $otherLicence1];
 
         $this->repoMap['Vehicle']->shouldReceive('fetchByVrm')->with('ABC123')->once()->andReturn([]);
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(self::LIC_ID)
             ->andReturn($licence);
 
-        $this->repoMap['Licence']->shouldReceive('fetchByVrm')
+        $this->repoMap['Licence']->expects('fetchByVrm')
             ->with('ABC123', true)
             ->andReturn($otherLicences);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(false);
 
@@ -175,10 +172,10 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('getActiveVehicles')
+        $licence->expects('getActiveVehicles')->with(true)
             ->andReturn($activeVehicles);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(self::LIC_ID)
             ->andReturn($licence);
 
@@ -188,11 +185,11 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         $licenceVehicles->add($licenceVehicle);
 
         $this->repoMap['Vehicle']->shouldReceive('fetchByVrm')->with('ABC123')->once()->andReturn([]);
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchDuplicates')
+        $this->repoMap['LicenceVehicle']->expects('fetchDuplicates')
             ->with($licence, 'ABC123', false)
             ->andReturn($licenceVehicles);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(false);
 
@@ -230,7 +227,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('getActiveVehicles')
+        $licence->expects('getActiveVehicles')->with(true)
             ->andReturn($activeVehicles);
 
         /** @var Licence $otherLicence1 */
@@ -244,15 +241,15 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         $otherLicences = [$licence, $otherLicence1, $otherLicence2];
 
         $this->repoMap['Vehicle']->shouldReceive('fetchByVrm')->with('ABC123')->once()->andReturn([]);
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(self::LIC_ID)
             ->andReturn($licence);
 
-        $this->repoMap['Licence']->shouldReceive('fetchByVrm')
+        $this->repoMap['Licence']->expects('fetchByVrm')
             ->with('ABC123', true)
             ->andReturn($otherLicences);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
@@ -291,7 +288,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('getActiveVehicles')
+        $licence->expects('getActiveVehicles')->with(true)
             ->andReturn($activeVehicles);
 
         /** @var Licence $otherLicence1 */
@@ -303,7 +300,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         $otherLicence2->setApplications($applications2);
 
         $this->repoMap['Vehicle']->shouldReceive('fetchByVrm')->with('ABC123')->once()->andReturn([]);
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(self::LIC_ID)
             ->andReturn($licence);
 
@@ -319,11 +316,11 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         $licenceVehicles->add($licenceVehicle1);
         $licenceVehicles->add($licenceVehicle2);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchDuplicates')
+        $this->repoMap['LicenceVehicle']->expects('fetchDuplicates')
             ->with($licence, 'ABC123', false)
             ->andReturn($licenceVehicles);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
@@ -346,7 +343,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('getActiveVehicles')
+        $licence->expects('getActiveVehicles')->with(true)
             ->andReturn($activeVehicles);
 
         $otherLicences = [];
@@ -356,17 +353,17 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Vehicle']->shouldReceive('fetchByVrm')->with('ABC123')->twice()->andReturn([$vehicle]);
         $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle)->once()->andReturn([$vehicle]);
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(self::LIC_ID)
             ->andReturn($licence)
             ->shouldReceive('fetchByVrm')
-            ->with('ABC123', true)
+            ->with('ABC123', true)->once()
             ->andReturn($otherLicences);
 
         /** @var LicenceVehicle $savedLicenceVehicle */
         $savedLicenceVehicle = null;
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('save')
+        $this->repoMap['LicenceVehicle']->expects('save')
             ->with(m::type(LicenceVehicle::class))
             ->andReturnUsing(
                 function (LicenceVehicle $licenceVehicle) use (&$savedLicenceVehicle) {
@@ -391,7 +388,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(Vehicle::class, $vehicle);
         $this->assertInstanceOf(LicenceVehicle::class, $savedLicenceVehicle);
@@ -403,7 +400,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             $savedLicenceVehicle->getSpecifiedDate()->format('Y-m-d H:i:s')
         );
         $this->assertSame('2015-02-02', $savedLicenceVehicle->getReceivedDate()->format('Y-m-d'));
-        $this->assertEquals(100, $vehicle->getPlatedWeight());
+        $this->assertSame(100, $vehicle->getPlatedWeight());
     }
 
     public function testHandleCommandIdentifyDuplicates(): void
@@ -423,11 +420,11 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('getActiveVehicles')
+        $licence->expects('getActiveVehicles')->with(true)
             ->andReturn($activeVehicles);
 
         $this->repoMap['Vehicle']->shouldReceive('fetchByVrm')->with('ABC123')->twice()->andReturn([]);
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(self::LIC_ID)
             ->andReturn($licence);
 
@@ -436,7 +433,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         /** @var LicenceVehicle $savedLicenceVehicle */
         $savedLicenceVehicle = null;
 
-        $this->repoMap['Vehicle']->shouldReceive('save')
+        $this->repoMap['Vehicle']->expects('save')
             ->with(m::type(Vehicle::class))
             ->andReturnUsing(
                 function (Vehicle $vehicle) use (&$savedVehicle) {
@@ -445,11 +442,11 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchDuplicates')
+        $this->repoMap['LicenceVehicle']->expects('fetchDuplicates')
             ->with($licence, 'ABC123', false)
             ->andReturn([])
             ->shouldReceive('save')
-            ->with(m::type(LicenceVehicle::class))
+            ->with(m::type(LicenceVehicle::class))->once()
             ->andReturnUsing(
                 function (LicenceVehicle $licenceVehicle) use (&$savedLicenceVehicle) {
                     $licenceVehicle->setId(321);
@@ -473,14 +470,14 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(Vehicle::class, $savedVehicle);
         $this->assertInstanceOf(LicenceVehicle::class, $savedLicenceVehicle);
 
         $this->assertSame($savedVehicle, $savedLicenceVehicle->getVehicle());
-        $this->assertEquals('ABC123', $savedVehicle->getVrm());
-        $this->assertEquals(100, $savedVehicle->getPlatedWeight());
+        $this->assertSame('ABC123', $savedVehicle->getVrm());
+        $this->assertSame(100, $savedVehicle->getPlatedWeight());
 
         $this->assertSame($licence, $savedLicenceVehicle->getLicence());
         $this->assertSame(
@@ -506,17 +503,17 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('getActiveVehicles')
+        $licence->expects('getActiveVehicles')->with(true)
             ->andReturn($activeVehicles);
 
         $otherLicences = [$licence];
 
         $this->repoMap['Vehicle']->shouldReceive('fetchByVrm')->with('ABC123')->twice()->andReturn([]);
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(self::LIC_ID)
             ->andReturn($licence)
             ->shouldReceive('fetchByVrm')
-            ->with('ABC123', true)
+            ->with('ABC123', true)->once()
             ->andReturn($otherLicences);
 
         /** @var Vehicle $savedVehicle */
@@ -524,7 +521,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         /** @var LicenceVehicle $savedLicenceVehicle */
         $savedLicenceVehicle = null;
 
-        $this->repoMap['Vehicle']->shouldReceive('save')
+        $this->repoMap['Vehicle']->expects('save')
             ->with(m::type(Vehicle::class))
             ->andReturnUsing(
                 function (Vehicle $vehicle) use (&$savedVehicle) {
@@ -533,7 +530,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('save')
+        $this->repoMap['LicenceVehicle']->expects('save')
             ->with(m::type(LicenceVehicle::class))
             ->andReturnUsing(
                 function (LicenceVehicle $licenceVehicle) use (&$savedLicenceVehicle) {
@@ -558,14 +555,14 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(Vehicle::class, $savedVehicle);
         $this->assertInstanceOf(LicenceVehicle::class, $savedLicenceVehicle);
 
         $this->assertSame($savedVehicle, $savedLicenceVehicle->getVehicle());
-        $this->assertEquals('ABC123', $savedVehicle->getVrm());
-        $this->assertEquals(100, $savedVehicle->getPlatedWeight());
+        $this->assertSame('ABC123', $savedVehicle->getVrm());
+        $this->assertSame(100, $savedVehicle->getPlatedWeight());
 
         $this->assertSame($licence, $savedLicenceVehicle->getLicence());
         $this->assertSame(
@@ -593,11 +590,11 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('getActiveVehicles')
+        $licence->expects('getActiveVehicles')->with(true)
             ->andReturn($activeVehicles);
 
         $this->repoMap['Vehicle']->shouldReceive('fetchByVrm')->with('ABC123')->twice()->andReturn([]);
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(self::LIC_ID)
             ->andReturn($licence);
 
@@ -606,7 +603,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         /** @var LicenceVehicle $savedLicenceVehicle */
         $savedLicenceVehicle = null;
 
-        $this->repoMap['Vehicle']->shouldReceive('save')
+        $this->repoMap['Vehicle']->expects('save')
             ->with(m::type(Vehicle::class))
             ->andReturnUsing(
                 function (Vehicle $vehicle) use (&$savedVehicle) {
@@ -616,18 +613,18 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             );
 
         $licenceVehicle = m::mock(LicenceVehicle::class)->makePartial();
-        $licenceVehicle->shouldReceive('updateDuplicateMark')->once();
+        $licenceVehicle->shouldReceive('updateDuplicateMark')->withNoArgs()->once()->andReturnNull();
 
         $licenceVehicles = new ArrayCollection();
         $licenceVehicles->add($licenceVehicle);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchDuplicates')
+        $this->repoMap['LicenceVehicle']->expects('fetchDuplicates')
             ->with($licence, 'ABC123', false)
             ->andReturn($licenceVehicles)
             ->shouldReceive('save')
-            ->with($licenceVehicle)
+            ->with($licenceVehicle)->once()->andReturnNull()
             ->shouldReceive('save')
-            ->with(m::type(LicenceVehicle::class))
+            ->with(m::type(LicenceVehicle::class))->once()
             ->andReturnUsing(
                 function (LicenceVehicle $licenceVehicle) use (&$savedLicenceVehicle) {
                     $licenceVehicle->setId(321);
@@ -651,14 +648,14 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(Vehicle::class, $savedVehicle);
         $this->assertInstanceOf(LicenceVehicle::class, $savedLicenceVehicle);
 
         $this->assertSame($savedVehicle, $savedLicenceVehicle->getVehicle());
-        $this->assertEquals('ABC123', $savedVehicle->getVrm());
-        $this->assertEquals(100, $savedVehicle->getPlatedWeight());
+        $this->assertSame('ABC123', $savedVehicle->getVrm());
+        $this->assertSame(100, $savedVehicle->getPlatedWeight());
 
         $this->assertSame($licence, $savedLicenceVehicle->getLicence());
         $this->assertSame(
@@ -680,17 +677,17 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
 
-        $activeVehicle = m::mock()
-            ->shouldReceive('getVehicle')
+        $activeVehicle = m::mock(LicenceVehicle::class)
+            ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getVrm')
+                ->shouldReceive('getVrm')->withNoArgs()
                 ->andReturn('FOO')
                 ->once()
                 ->getMock()
             )
             ->once()
-            ->shouldReceive('getApplication')
+            ->shouldReceive('getApplication')->withNoArgs()
             ->andReturn(null)
             ->once()
             ->getMock();
@@ -710,13 +707,13 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')->with($vehicle)->once()->andReturn([$vehicle]);
 
         $this->repoMap['Licence']
-            ->shouldReceive('fetchById')->with(self::LIC_ID)->andReturn($this->mockLic)
-            ->shouldReceive('fetchByVrm')->with('ABC123', true)->andReturn($otherLicences);
+            ->expects('fetchById')->with(self::LIC_ID)->andReturn($this->mockLic)
+            ->shouldReceive('fetchByVrm')->with('ABC123', true)->once()->andReturn($otherLicences);
 
         /** @var LicenceVehicle $savedLicenceVehicle */
         $savedLicenceVehicle = null;
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('save')
+        $this->repoMap['LicenceVehicle']->expects('save')
             ->with(m::type(LicenceVehicle::class))
             ->andReturnUsing(
                 function (LicenceVehicle $licenceVehicle) use (&$savedLicenceVehicle) {
@@ -741,7 +738,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(Vehicle::class, $vehicle);
         $this->assertInstanceOf(LicenceVehicle::class, $savedLicenceVehicle);
@@ -754,7 +751,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             $savedLicenceVehicle->getSpecifiedDate()->format('Y-m-d H:i:s')
         );
         $this->assertSame('2015-02-02', $savedLicenceVehicle->getReceivedDate()->format('Y-m-d'));
-        $this->assertEquals(100, $vehicle->getPlatedWeight());
+        $this->assertSame(100, $vehicle->getPlatedWeight());
     }
 
     public function testHandleCommandForApplicationNoActivevehicles(): void
@@ -788,13 +785,13 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')->with($vehicle)->once()->andReturn([$vehicle]);
 
         $this->repoMap['Licence']
-            ->shouldReceive('fetchById')->with(self::LIC_ID)->andReturn($licence)
-            ->shouldReceive('fetchByVrm')->with('ABC123', true)->andReturn($otherLicences);
+            ->expects('fetchById')->with(self::LIC_ID)->andReturn($licence)
+            ->shouldReceive('fetchByVrm')->with('ABC123', true)->once()->andReturn($otherLicences);
 
         /** @var LicenceVehicle $savedLicenceVehicle */
         $savedLicenceVehicle = null;
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('save')
+        $this->repoMap['LicenceVehicle']->expects('save')
             ->with(m::type(LicenceVehicle::class))
             ->andReturnUsing(
                 function (LicenceVehicle $licenceVehicle) use (&$savedLicenceVehicle) {
@@ -819,7 +816,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(Vehicle::class, $vehicle);
         $this->assertInstanceOf(LicenceVehicle::class, $savedLicenceVehicle);
@@ -832,7 +829,7 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             $savedLicenceVehicle->getSpecifiedDate()->format('Y-m-d H:i:s')
         );
         $this->assertSame('2015-02-02', $savedLicenceVehicle->getReceivedDate()->format('Y-m-d'));
-        $this->assertEquals(100, $vehicle->getPlatedWeight());
+        $this->assertSame(100, $vehicle->getPlatedWeight());
     }
 
     public function testHandleCommandForApplicationWithException(): void
@@ -849,9 +846,9 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
 
-        $licenceVehicle = m::mock()
-            ->shouldReceive('getApplication')->andReturn($this->mockApp)->once()
-            ->shouldReceive('getVehicle')->andReturn($this->mockVehicle)->once()
+        $licenceVehicle = m::mock(LicenceVehicle::class)
+            ->shouldReceive('getApplication')->withNoArgs()->andReturn($this->mockApp)->once()
+            ->shouldReceive('getVehicle')->withNoArgs()->andReturn($this->mockVehicle)->once()
             ->getMock();
 
         $activeVehicles = new ArrayCollection();
@@ -894,26 +891,26 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         $activeVehicles = new ArrayCollection();
 
-        $licenceVehicle = m::mock()
-            ->shouldReceive('getApplication')
+        $licenceVehicle = m::mock(LicenceVehicle::class)
+            ->shouldReceive('getApplication')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(888)
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getVehicle')
+            ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getVrm')
+                    ->shouldReceive('getVrm')->withNoArgs()
                     ->andReturn('ABC123')
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getSpecifiedDate')
+            ->shouldReceive('getSpecifiedDate')->withNoArgs()
             ->andReturn('01/01/2017')
             ->once()
             ->getMock();

@@ -35,7 +35,7 @@ final class SumContextTest extends MockeryTestCase
         $this->sut->setMin($min);
         $this->sut->setMax($max);
 
-        $this->assertEquals($expected, $this->sut->isValid(null, $context));
+        $this->assertSame($expected, $this->sut->isValid(null, $context));
     }
 
     /**

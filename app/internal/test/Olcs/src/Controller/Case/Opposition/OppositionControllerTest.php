@@ -64,7 +64,7 @@ final class OppositionControllerTest extends MockeryTestCase
             ->makePartial()
             ->shouldAllowMockingProtectedMethods();
 
-        $sut->shouldReceive('getCaseWithOppositionDates')->andReturn($data);
+        $sut->expects('getCaseWithOppositionDates')->withNoArgs()->andReturn($data);
 
         $form = new \Laminas\Form\Form();
 
@@ -130,8 +130,8 @@ final class OppositionControllerTest extends MockeryTestCase
             ]
         );
         $mockParams = $mockPluginManager->get('params');
-        $mockParams->shouldReceive('fromRoute')->with('opposition')->andReturn($oppositionId);
-        $mockParams->shouldReceive('fromRoute')->with('case')->andReturn($caseId);
+        $mockParams->expects('fromRoute')->with('opposition')->andReturn($oppositionId);
+        $mockParams->expects('fromRoute')->with('case')->andReturn($caseId);
 
         $mockRedirect = $mockPluginManager->get('redirect');
         $mockRedirect->shouldReceive('toRoute')->once()->with(
@@ -143,9 +143,8 @@ final class OppositionControllerTest extends MockeryTestCase
             ]
         )->andReturn('redirectResponse');
 
-        $mockPluginManager->shouldReceive('get')->with('redirect')->andReturn($mockRedirect);
         $this->sut->setPluginManager($mockPluginManager);
 
-        $this->assertEquals('redirectResponse', $this->sut->generateAction());
+        $this->assertSame('redirectResponse', $this->sut->generateAction());
     }
 }

@@ -44,17 +44,17 @@ final class AutoGrantTest extends AbstractCommandHandlerTestCase
         $command = AutoGrantCmd::create(['id' => 111]);
 
         $tracking = m::mock(ApplicationTracking::class)->makePartial();
-        $tracking->shouldReceive('getId')->once()->andReturn(222);
-        $tracking->shouldReceive('getVersion')->once()->andReturn(1);
+        $tracking->shouldReceive('getId')->withNoArgs()->once()->andReturn(222);
+        $tracking->shouldReceive('getVersion')->withNoArgs()->once()->andReturn(1);
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
         $application->setVersion(5);
-        $application->shouldReceive('getApplicationTracking')->once()->andReturn($tracking);
-        $application->shouldReceive('getOverrideOoo')->once()->andReturn(false);
-        $application->shouldReceive('getApplicationReferredToPi')->once()->andReturn('N');
-        $application->shouldReceive('setWasAutoGranted')->with(true)->once();
+        $application->shouldReceive('getApplicationTracking')->withNoArgs()->once()->andReturn($tracking);
+        $application->shouldReceive('getOverrideOoo')->withNoArgs()->once()->andReturn(false);
+        $application->shouldReceive('getApplicationReferredToPi')->withNoArgs()->once()->andReturn('N');
+        $application->shouldReceive('setWasAutoGranted')->with(true)->once()->andReturnNull();
 
         $refData = $this->refData;
 
@@ -65,7 +65,8 @@ final class AutoGrantTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         // Expect Overview command to set tracking
         $overviewResult = new Result();
@@ -123,16 +124,16 @@ final class AutoGrantTest extends AbstractCommandHandlerTestCase
         $command = AutoGrantCmd::create(['id' => 111]);
 
         $tracking = m::mock(ApplicationTracking::class)->makePartial();
-        $tracking->shouldReceive('getId')->once()->andReturn(222);
-        $tracking->shouldReceive('getVersion')->once()->andReturn(1);
+        $tracking->shouldReceive('getId')->withNoArgs()->once()->andReturn(222);
+        $tracking->shouldReceive('getVersion')->withNoArgs()->once()->andReturn(1);
 
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setId(111);
         $application->setVersion(5);
-        $application->shouldReceive('getApplicationTracking')->once()->andReturn($tracking);
-        $application->shouldReceive('getOverrideOoo')->once()->andReturn(true);
-        $application->shouldReceive('getApplicationReferredToPi')->once()->andReturn('Y');
-        $application->shouldReceive('setWasAutoGranted')->with(true)->once();
+        $application->shouldReceive('getApplicationTracking')->withNoArgs()->once()->andReturn($tracking);
+        $application->shouldReceive('getOverrideOoo')->withNoArgs()->once()->andReturn(true);
+        $application->shouldReceive('getApplicationReferredToPi')->withNoArgs()->once()->andReturn('Y');
+        $application->shouldReceive('setWasAutoGranted')->with(true)->once()->andReturnNull();
         $refData = $this->refData;
 
         $this->repoMap['Application']
@@ -142,7 +143,8 @@ final class AutoGrantTest extends AbstractCommandHandlerTestCase
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $overviewResult = new Result();
 

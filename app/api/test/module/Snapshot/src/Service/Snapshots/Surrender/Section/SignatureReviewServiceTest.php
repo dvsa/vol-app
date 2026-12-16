@@ -15,15 +15,9 @@ use Laminas\I18n\Translator\TranslatorInterface;
 
 final class SignatureReviewServiceTest extends MockeryTestCase
 {
-    /**
-     * @var SignatureReviewService
-     */
-    protected $sut;
+    private SignatureReviewService $sut;
 
-    /**
-     * @var TranslatorInterface
-     */
-    protected $translator;
+    private TranslatorInterface&m\MockInterface $translator;
 
     #[\Override]
     public function setUp(): void
@@ -31,7 +25,7 @@ final class SignatureReviewServiceTest extends MockeryTestCase
         $this->translator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->translator);
 
@@ -42,15 +36,15 @@ final class SignatureReviewServiceTest extends MockeryTestCase
     {
         $surrender = $this->mockSurrender(RefData::SIG_PHYSICAL_SIGNATURE);
 
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with('markup-signature-physical')
             ->andReturn('%s__%s__translated');
 
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with('directors-signature')
             ->andReturn('directors-signature-translated');
 
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with('return-address')
             ->andReturn('return-address-translated');
 
@@ -59,36 +53,36 @@ final class SignatureReviewServiceTest extends MockeryTestCase
             'markup' => "directors-signature-translated__return-address-translated__translated"
         ];
 
-        $this->assertEquals($expected, $markup);
+        $this->assertSame($expected, $markup);
     }
 
     public function testDigitalSignature(): void
     {
         $date = new \DateTime("2019-01-29");
         $signature = m::mock(DigitalSignature::class);
-        $signature->shouldReceive('getSignatureName')->andReturn('test-name');
-        $signature->shouldReceive('getDateOfBirth')->andReturn($date);
-        $signature->shouldReceive('getCreatedOn')->andReturn($date);
+        $signature->expects('getSignatureName')->withNoArgs()->andReturn('test-name');
+        $signature->expects('getDateOfBirth')->withNoArgs()->andReturn($date);
+        $signature->expects('getCreatedOn')->with(true)->andReturn($date);
 
         $surrender = $this->mockSurrender(RefData::SIG_DIGITAL_SIGNATURE);
-        $surrender->shouldReceive('getDigitalSignature')->andReturn($signature);
+        $surrender->expects('getDigitalSignature')->withNoArgs()->andReturn($signature);
 
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with('markup-signature-digital')
             ->andReturn('%s__%s__%s__translated');
 
         $markup = $this->sut->getConfigFromData($surrender);
         $expected = ['markup' => "test-name__29 Jan 2019__29 Jan 2019__translated"];
 
-        $this->assertEquals($expected, $markup);
+        $this->assertSame($expected, $markup);
     }
 
-    protected function mockSurrender(mixed $signatureType): mixed
+    private function mockSurrender(mixed $signatureType): mixed
     {
         $refData = m::mock(RefData::class);
-        $refData->shouldReceive('getId')->andReturn($signatureType);
+        $refData->expects('getId')->withNoArgs()->andReturn($signatureType);
         $surrender = m::mock(Surrender::class);
-        $surrender->shouldReceive('getSignatureType')->andReturn($refData);
+        $surrender->expects('getSignatureType')->withNoArgs()->andReturn($refData);
 
         return $surrender;
     }

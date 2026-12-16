@@ -15,8 +15,7 @@ use Psr\Container\ContainerInterface;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Service\Submission\Sections\AbstractFactory::class)]
 final class AbstractFactoryTest extends MockeryTestCase
 {
-    /** @var  ContainerInterface | m\MockInterface */
-    private $mockSl;
+    private ContainerInterface&m\MockInterface $mockSl;
 
     #[\Override]
     public function setUp(): void
@@ -29,9 +28,9 @@ final class AbstractFactoryTest extends MockeryTestCase
         $reqName = AbstractSectionStub::class;
 
         $this->mockSl
-            ->shouldReceive('get')
+            ->shouldReceive('get')->twice()
             ->andReturnUsing(
-                function ($class) {
+                function (string $class) {
                     $map = [
                         'ViewRenderer' => m::mock(PhpRenderer::class),
                         'QueryHandlerManager' => m::mock(QueryHandlerManager::class),

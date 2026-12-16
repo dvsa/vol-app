@@ -32,7 +32,15 @@ final class ByConversationTest extends QueryHandlerTestCase
 
         $this->mockedSmServices = ['SectionAccessService' => m::mock(), AuthorizationService::class => m::mock(AuthorizationService::class)->shouldReceive('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true)->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false)->getMock(),];
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser->getId')->andReturn(1);
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->times(8)
+            ->andReturn($identity);
+        $user = m::mock();
+        $identity->shouldReceive('getUser')->withNoArgs()->times(8)->andReturn($user);
+        $user->shouldReceive('getId')->withNoArgs()->times(8)->andReturn(1);
 
         parent::setUp();
     }
@@ -96,28 +104,29 @@ final class ByConversationTest extends QueryHandlerTestCase
         }
 
         $mockLicence = m::mock(Licence::class);
-        $mockLicence->shouldReceive('serialize')
+        $mockLicence->shouldReceive('serialize')->withNoArgs()
                     ->once()
                     ->andReturn(['id' => 123]);
 
         $mockApplication = m::mock(Application::class);
-        $mockApplication->shouldReceive('serialize')
+        $mockApplication->shouldReceive('serialize')->withNoArgs()
                         ->once()
                         ->andReturn(['id' => 456]);
 
         $mockTask = m::mock(Task::class);
-        $mockTask->shouldReceive('getLicence')
+        $mockTask->shouldReceive('getLicence')->withNoArgs()
                  ->once()
                  ->andReturn($mockLicence);
-        $mockTask->shouldReceive('getApplication')
+        $mockTask->shouldReceive('getApplication')->withNoArgs()
                  ->once()
                  ->andReturn($mockApplication);
         $conversation->setTask($mockTask);
 
         $mockUserMessageRead = m::mock(MessagingUserMessageRead::class);
-        $mockUserMessageRead->shouldReceive('setLastReadOn')->times(count($messages));
+        $mockUserMessageRead->shouldReceive('setLastReadOn')->times(count($messages))->andReturnNull();
         $this->repoMap[Repository\MessagingUserMessageRead::class]->shouldReceive('fetchByMessageIdAndUserId')->times(count($messages))->andReturn($mockUserMessageRead);
-        $this->repoMap[Repository\MessagingUserMessageRead::class]->shouldReceive('save')->times(count($messages));
+        $this->repoMap[Repository\MessagingUserMessageRead::class]->shouldReceive('save')->times(count($messages))
+            ->andReturnNull();
 
         $result = $this->sut->handleQuery($query);
 
@@ -126,9 +135,9 @@ final class ByConversationTest extends QueryHandlerTestCase
         $this->assertArrayHasKey('result', $result);
         $this->assertArrayHasKey('count', $result);
         $this->assertCount(8, $result['result']);
-        $this->assertEquals(10, $result['count']);
-        $this->assertEquals(456, $result['application']['id']);
-        $this->assertEquals(123, $result['licence']['id']);
+        $this->assertSame(10, $result['count']);
+        $this->assertSame(456, $result['application']['id']);
+        $this->assertSame(123, $result['licence']['id']);
         $this->assertNotEmpty($result['result'][0]['userMessageReads']);
         $this->assertEmpty($result['result'][1]['userMessageReads']);
     }

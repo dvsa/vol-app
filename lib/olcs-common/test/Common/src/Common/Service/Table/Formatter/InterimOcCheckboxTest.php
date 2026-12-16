@@ -26,7 +26,7 @@ final class InterimOcCheckboxTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('formatProvider')]
     public function testFormat($data, $expected): void
     {
-        $this->assertEquals($expected, new \Common\Service\Table\Formatter\InterimOcCheckbox()->format($data));
+        $this->assertSame($expected, new \Common\Service\Table\Formatter\InterimOcCheckbox()->format($data));
     }
 
     /**

@@ -23,6 +23,6 @@ final class CreateNextPublicationTest extends \PHPUnit\Framework\TestCase
     {
         $id = 5;
         $command = CreateNextPublication::create(['id' => $id]);
-        $this->assertEquals($id, $command->getId());
+        $this->assertSame($id, $command->getId());
     }
 }

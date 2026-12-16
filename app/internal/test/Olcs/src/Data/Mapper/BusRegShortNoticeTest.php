@@ -23,7 +23,7 @@ final class BusRegShortNoticeTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('mapFromResultDataProvider')]
     public function testMapFromResult(mixed $inData, mixed $expected): void
     {
-        $this->assertEquals($expected, Sut::mapFromResult($inData));
+        $this->assertSame($expected, Sut::mapFromResult($inData));
     }
 
     public static function mapFromResultDataProvider(): \Iterator
@@ -55,7 +55,7 @@ final class BusRegShortNoticeTest extends MockeryTestCase
         $inData = ['fields' => ['field' => 'data']];
         $expected = ['field' => 'data'];
 
-        $this->assertEquals($expected, Sut::mapFromForm($inData));
+        $this->assertSame($expected, Sut::mapFromForm($inData));
     }
 
     public function testMapFromErrors(): void
@@ -63,6 +63,6 @@ final class BusRegShortNoticeTest extends MockeryTestCase
         $mockForm = m::mock(FormInterface::class);
         $errors = ['field' => 'data'];
 
-        $this->assertEquals($errors, Sut::mapFromErrors($mockForm, $errors));
+        $this->assertSame($errors, Sut::mapFromErrors($mockForm, $errors));
     }
 }

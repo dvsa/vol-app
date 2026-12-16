@@ -23,6 +23,7 @@ use Dvsa\Olcs\Api\Entity\User as UserEntity;
 use Dvsa\Olcs\Transfer\Command\TmCaseDecision\CreateDeclareUnfit as Cmd;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * Create DeclareUnfit Test
@@ -40,17 +41,21 @@ final class CreateDeclareUnfitTest extends AbstractCommandHandlerTestCase
         ];
 
         /** @var UserEntity $mockUser */
-        $mockUser = m::mock(UserEntity::class)
-            ->shouldReceive('getId')
+        $mockUser = m::mock(User::class)
+            ->expects('getId')->withNoArgs()
             ->andReturn(2121)
-            ->shouldReceive('getTeam')
+            ->shouldReceive('getTeam')->withNoArgs()->once()
             ->andReturn(
-                m::mock(UserEntity\Team::class)->shouldReceive('getId')->andReturn(442)->getMock()
+                m::mock(UserEntity\Team::class)->expects('getId')->withNoArgs()->andReturn(442)->getMock()
             )
             ->getMock();
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         parent::setUp();
@@ -92,7 +97,7 @@ final class CreateDeclareUnfitTest extends AbstractCommandHandlerTestCase
         $transportManager = m::mock(TransportManager::class)->makePartial();
         $transportManager->setId($transportManagerId);
 
-        $this->references[CasesEntity::class][11]->shouldReceive('getTransportManager')
+        $this->references[CasesEntity::class][11]->shouldReceive('getTransportManager')->withNoArgs()
             ->once()
             ->andReturn($transportManager);
 
@@ -109,7 +114,8 @@ final class CreateDeclareUnfitTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['TransportManager']->shouldReceive('save')
             ->once()
-            ->with(m::type(TransportManager::class));
+            ->with(m::type(TransportManager::class))
+            ->andReturnNull();
 
         $result = new Result();
         $this->expectedSideEffect(
@@ -138,6 +144,6 @@ final class CreateDeclareUnfitTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

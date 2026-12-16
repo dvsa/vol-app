@@ -40,10 +40,10 @@ final class FeeUrlTest extends MockeryTestCase
         $this->mockRouteMatch = m::mock(\Laminas\Router\RouteMatch::class);
         $mockUrlHelper = m::mock();
         $request
-            ->shouldReceive('getQuery')
+            ->shouldReceive('getQuery')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('toArray')
+                    ->shouldReceive('toArray')->withNoArgs()
                     ->once()
                     ->andReturn(['foo' => 'bar'])
                     ->getMock()
@@ -52,7 +52,7 @@ final class FeeUrlTest extends MockeryTestCase
             ->getMock();
 
         $router
-            ->shouldReceive('match')
+            ->expects('match')
             ->with($request)
             ->andReturn($this->mockRouteMatch)
             ->getMock();
@@ -75,15 +75,15 @@ final class FeeUrlTest extends MockeryTestCase
     public function testFormat($data, $routeMatch, $expectedRoute, $expectedRouteParams, $expectedLink): void
     {
         $this->mockRouteMatch
-            ->shouldReceive('getMatchedRouteName')
+            ->expects('getMatchedRouteName')->withNoArgs()
             ->andReturn($routeMatch);
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with($expectedRoute, $expectedRouteParams, ['query' => ['foo' => 'bar']], true)
             ->andReturn('the_url');
 
-        $this->assertEquals($expectedLink, $this->sut->format($data, []));
+        $this->assertSame($expectedLink, $this->sut->format($data, []));
     }
 
     /**

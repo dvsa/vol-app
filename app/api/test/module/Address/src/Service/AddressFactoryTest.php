@@ -12,10 +12,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 
 final class AddressFactoryTest extends MockeryTestCase
 {
-    /**
-     * @var AddressFactory
-     */
-    protected $sut;
+    private AddressFactory $sut;
 
     #[\Override]
     public function setUp(): void
@@ -30,7 +27,7 @@ final class AddressFactoryTest extends MockeryTestCase
         $config = [];
 
         $sm = m::mock(ContainerInterface::class);
-        $sm->shouldReceive('get')
+        $sm->expects('get')
             ->with('config')
             ->andReturn($config);
 
@@ -48,7 +45,7 @@ final class AddressFactoryTest extends MockeryTestCase
         ];
 
         $sm = m::mock(ContainerInterface::class);
-        $sm->shouldReceive('get')
+        $sm->expects('get')
             ->with('config')
             ->andReturn($config);
 

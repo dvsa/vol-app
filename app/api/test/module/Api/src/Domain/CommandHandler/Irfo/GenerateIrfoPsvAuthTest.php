@@ -22,6 +22,7 @@ use Dvsa\Olcs\Api\Entity\System\SubCategory as SubCategoryEntity;
 use Dvsa\Olcs\Transfer\Command\Irfo\GenerateIrfoPsvAuth as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * Generate Irfo Psv Auth Test
@@ -75,24 +76,31 @@ final class GenerateIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->repoMap['Fee']->shouldReceive('fetchFeesByIrfoPsvAuthId')
+        $this->repoMap['Fee']->expects('fetchFeesByIrfoPsvAuthId')
             ->with($id, true)
             ->andReturn(['FEE']);
 
         /** @var IrfoPsvAuthEntity $irfoPsvAuth */
         $irfoPsvAuth = m::mock(IrfoPsvAuthEntity::class)->makePartial();
         $irfoPsvAuth->setIrfoPsvAuthNumbers([]);
-        $irfoPsvAuth->shouldReceive('update')->once();
+        $irfoPsvAuth->shouldReceive('update')->once()->andReturnNull();
         $irfoPsvAuth->shouldReceive('generate')->once()->with(['FEE'])->shouldReceive('getId')->andReturn($id);
-        $irfoPsvAuth->shouldReceive('getIrfoPsvAuthType->getIrfoFeeType->getId')->andReturn($irfoFeeTypeId);
-        $irfoPsvAuth->shouldReceive('getOrganisation->getId')->andReturn($orgId);
+        $irfoPsvAuthType = m::mock(IrfoPsvAuthTypeEntity::class);
+        $irfoPsvAuth->shouldReceive('getIrfoPsvAuthType')->withNoArgs()->atLeast()->once()->andReturn($irfoPsvAuthType);
+        $irfoFeeType = m::mock();
+        $irfoPsvAuthType->shouldReceive('getIrfoFeeType')->withNoArgs()->atLeast()->once()->andReturn($irfoFeeType);
+        $irfoFeeType->shouldReceive('getId')->withNoArgs()->andReturn($irfoFeeTypeId);
+        $organisation = m::mock(Organisation::class);
+        $irfoPsvAuth->shouldReceive('getOrganisation')->withNoArgs()->zeroOrMoreTimes()->andReturn($organisation);
+        $organisation->shouldReceive('getId')->withNoArgs()->andReturn($orgId);
 
-        $this->repoMap['IrfoPsvAuth']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrfoPsvAuth']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 2)
             ->andReturn($irfoPsvAuth)
             ->shouldReceive('save')
             ->with(m::type(IrfoPsvAuthEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         if (!empty($expectedDocs)) {
             foreach ($expectedDocs as $expectedTemplate) {

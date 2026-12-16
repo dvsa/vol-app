@@ -9,14 +9,15 @@ use Psr\Container\ContainerInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\Controller\Lva\Adapters\VariationLvaAdapter;
+use Laminas\Mvc\Controller\AbstractController;
 
 final class VariationLvaAdapterTest extends MockeryTestCase
 {
-    protected $sut;
+    private VariationLvaAdapter $sut;
 
-    protected $container;
+    private ContainerInterface&m\MockInterface $container;
 
-    protected $controller;
+    private AbstractController&m\MockInterface $controller;
 
     #[\Override]
     protected function setUp(): void
@@ -35,11 +36,12 @@ final class VariationLvaAdapterTest extends MockeryTestCase
 
         $this->container->expects('get')->with('ApplicationLvaAdapter')->andReturn($applicationAdapter);
 
-        $applicationAdapter->shouldReceive('setController')
+        $applicationAdapter->expects('setController')
             ->with($this->controller)
-            ->shouldReceive('getIdentifier')
+            ->andReturnNull()
+            ->shouldReceive('getIdentifier')->withNoArgs()->once()
             ->andReturn(5);
 
-        $this->assertEquals(5, $this->sut->getIdentifier());
+        $this->assertSame(5, $this->sut->getIdentifier());
     }
 }

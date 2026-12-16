@@ -42,7 +42,7 @@ final class BusRegSearchViewListTest extends QueryHandlerTestCase
     {
         /** @var \Dvsa\Olcs\Api\Entity\User\User|m\MockInterface $mockUser */
         $mockUser = m::mock(\Dvsa\Olcs\Api\Entity\User\User::class)->makePartial();
-        $mockUser->shouldReceive('getUser')
+        $mockUser->shouldAllowMockingMethod('getUser')->shouldReceive('getUser')->withNoArgs()
             ->andReturnSelf();
 
         if (!empty($localAuthorityId)) {
@@ -80,11 +80,11 @@ final class BusRegSearchViewListTest extends QueryHandlerTestCase
         $currentUser = $this->getCurrentUser($localAuthorityId, $organisationId);
 
         // check for operator
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(m::type('string'), null)->andReturn(true);
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
+            ->with(Permission::OPERATOR_ADMIN, null)->andReturn(true);
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->expects('getIdentity')->withNoArgs()
             ->andReturn($currentUser);
 
         $data = [
@@ -101,7 +101,7 @@ final class BusRegSearchViewListTest extends QueryHandlerTestCase
         $query = Qry::create($data);
 
         $mockRecord = m::mock();
-        $mockRecord->shouldReceive('serialize')->andReturn(['foo' => 'bar']);
+        $mockRecord->expects('serialize')->with([])->andReturn(['foo' => 'bar']);
 
         $this->repoMap['BusRegSearchView']
             ->shouldReceive('fetchList')
@@ -120,7 +120,7 @@ final class BusRegSearchViewListTest extends QueryHandlerTestCase
             'count' => 1
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
         $this->assertNotEmpty($query->getOrganisationId());
         $this->assertEmpty($query->getLocalAuthorityId());
         $expectedData = $data;
@@ -138,19 +138,17 @@ final class BusRegSearchViewListTest extends QueryHandlerTestCase
         $currentUser = $this->getCurrentUser($localAuthorityId, $organisationId);
 
         // checks for operator before local authority so we mock these first
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::OPERATOR_TC, null)->andReturnFalse();
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::OPERATOR_ADMIN, null)->andReturnFalse();
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::OPERATOR_USER, null)->andReturnFalse();
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::LOCAL_AUTHORITY_USER, null)->andReturnTrue();
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::LOCAL_AUTHORITY_ADMIN, null)->andReturnTrue();
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->expects('getIdentity')->withNoArgs()
             ->andReturn($currentUser);
 
         $data = [
@@ -166,7 +164,7 @@ final class BusRegSearchViewListTest extends QueryHandlerTestCase
         $query = Qry::create($data);
 
         $mockRecord = m::mock();
-        $mockRecord->shouldReceive('serialize')->andReturn(['foo' => 'bar']);
+        $mockRecord->expects('serialize')->with([])->andReturn(['foo' => 'bar']);
 
         $this->repoMap['BusRegSearchView']
             ->shouldReceive('fetchList')
@@ -185,7 +183,7 @@ final class BusRegSearchViewListTest extends QueryHandlerTestCase
             'count' => 1
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
         $this->assertNotEmpty($query->getLocalAuthorityId());
         $this->assertEmpty($query->getOrganisationId());
         $expectedData = $data;
@@ -203,19 +201,17 @@ final class BusRegSearchViewListTest extends QueryHandlerTestCase
         $currentUser = $this->getCurrentUser($localAuthorityId, $organisationId);
 
         // checks for operator before local authority so we mock these first
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::OPERATOR_TC, null)->andReturnFalse();
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::OPERATOR_ADMIN, null)->andReturnFalse();
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::OPERATOR_USER, null)->andReturnFalse();
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::LOCAL_AUTHORITY_USER, null)->andReturnTrue();
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::LOCAL_AUTHORITY_ADMIN, null)->andReturnTrue();
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->expects('getIdentity')->withNoArgs()
             ->andReturn($currentUser);
 
         $data = [
@@ -230,7 +226,7 @@ final class BusRegSearchViewListTest extends QueryHandlerTestCase
         $query = BusRegSearchViewTransferQry::create($data);
 
         $mockRecord = m::mock();
-        $mockRecord->shouldReceive('serialize')->andReturn(['foo' => 'bar']);
+        $mockRecord->expects('serialize')->with([])->andReturn(['foo' => 'bar']);
 
         $this->repoMap['BusRegSearchView']
             ->shouldReceive('fetchList')
@@ -249,10 +245,10 @@ final class BusRegSearchViewListTest extends QueryHandlerTestCase
             'count' => 1
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
         $expectedData = $data;
         $expectedData['sortWhitelist'] = [];
-        $this->assertEquals($expectedData, $query->getArrayCopy());
+        $this->assertSame($expectedData, $query->getArrayCopy());
         $this->assertArrayNotHasKey('localAuthorityId', $query->getArrayCopy());
     }
 }

@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\LicenceVehicle\UpdateUnlicensedOperatorLicenceVeh
  */
 final class UpdateUnlicensedOperatorLicenceVehicleTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 69,
@@ -22,9 +22,9 @@ final class UpdateUnlicensedOperatorLicenceVehicleTest extends \PHPUnit\Framewor
 
         $command = UpdateUnlicensedOperatorLicenceVehicle::create($data);
 
-        $this->assertEquals(69, $command->getId());
-        $this->assertEquals(1, $command->getVersion());
-        $this->assertEquals('ABC123', $command->getVrm());
-        $this->assertEquals(895, $command->getPlatedWeight());
+        $this->assertSame(69, $command->getId());
+        $this->assertSame(1, $command->getVersion());
+        $this->assertSame('ABC123', $command->getVrm());
+        $this->assertSame(895, $command->getPlatedWeight());
     }
 }

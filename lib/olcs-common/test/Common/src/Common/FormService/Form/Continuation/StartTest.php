@@ -40,6 +40,6 @@ final class StartTest extends MockeryTestCase
             ->once()
             ->getMock();
 
-        $this->assertEquals($form, $this->sut->getForm());
+        $this->assertSame($form, $this->sut->getForm());
     }
 }

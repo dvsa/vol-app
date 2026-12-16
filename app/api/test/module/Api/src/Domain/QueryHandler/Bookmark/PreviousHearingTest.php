@@ -38,16 +38,16 @@ final class PreviousHearingTest extends QueryHandlerTestCase
 
         /** @var Entity $entity */
         $entity = m::mock(Entity::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn(['foo' => 'bar'])
             ->getMock();
 
-        $this->repoMap['PiHearing']->shouldReceive('fetchPreviousHearing')
+        $this->repoMap['PiHearing']->expects('fetchPreviousHearing')
             ->with($pi, m::type(\DateTime::class))
             ->andReturn($entity);
 
-        $this->assertEquals(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
+        $this->assertSame(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
     }
 
     public function testHandleQueryEmpty(): void
@@ -58,7 +58,7 @@ final class PreviousHearingTest extends QueryHandlerTestCase
 
         $query = Qry::create(['pi' => $pi, 'hearingDate' => $hearingDate, 'bundle' => $bundle]);
 
-        $this->repoMap['PiHearing']->shouldReceive('fetchPreviousHearing')
+        $this->repoMap['PiHearing']->expects('fetchPreviousHearing')
             ->with($pi, m::type(\DateTime::class))
             ->andReturn(null);
 

@@ -15,11 +15,11 @@ use RuntimeException;
  */
 final class ValidatorTest extends MockeryTestCase
 {
-    private $validator;
+    private Validator $validator;
 
-    private $rule;
+    private string $rule;
 
-    private $params;
+    private array $params;
 
     #[\Override]
     public function setUp(): void
@@ -41,7 +41,7 @@ final class ValidatorTest extends MockeryTestCase
             'params' => $this->params
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $this->validator->getRepresentation()
         );
@@ -73,7 +73,7 @@ final class ValidatorTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $this->validator->getRepresentation()
         );

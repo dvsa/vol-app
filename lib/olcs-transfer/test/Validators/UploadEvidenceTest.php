@@ -7,6 +7,7 @@ namespace Dvsa\OlcsTest\Transfer\Validators;
 use Dvsa\Olcs\Transfer\Validators\UploadEvidence;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
+use Laminas\Validator\Translator\TranslatorInterface;
 
 /**
  * Upload evidence validator test
@@ -15,7 +16,7 @@ use Mockery as m;
  */
 final class UploadEvidenceTest extends MockeryTestCase
 {
-    protected $sut;
+    private UploadEvidence&m\MockInterface $sut;
 
     #[\Override]
     public function setUp(): void
@@ -24,25 +25,20 @@ final class UploadEvidenceTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('isNotValidProvider')]
-    public function testIsNotValid($value, $expected, $context)
+    public function testIsNotValid($value, $expected, $context): void
     {
-        $this->sut->shouldReceive('getTranslator')
+        $this->sut->expects('getTranslator')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(TranslatorInterface::class)
                     ->shouldReceive('translate')
                     ->with('upload_evidence_validator_please_upload_advert')
                     ->andReturn('translated')
                     ->once()
                     ->getMock()
-            )
-            ->shouldReceive('setMessage')
-            ->with('translated', UploadEvidence::UPLOAD_ADVERT)
-            ->once()
-            ->shouldReceive('error')
-            ->with(UploadEvidence::UPLOAD_ADVERT)
-            ->once()
-            ->getMock();
-        $this->assertEquals($expected, $this->sut->isValid($value, $context));
+            );
+        $this->sut->expects('setMessage')->with('translated', UploadEvidence::UPLOAD_ADVERT)->andReturnNull();
+        $this->sut->expects('error')->with(UploadEvidence::UPLOAD_ADVERT)->andReturnNull();
+        $this->assertSame($expected, $this->sut->isValid($value, $context));
     }
 
     public static function isNotValidProvider(): \Iterator
@@ -94,9 +90,9 @@ final class UploadEvidenceTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('isValidProvider')]
-    public function testIsValid($value, $expected, $context)
+    public function testIsValid($value, $expected, $context): void
     {
-        $this->assertEquals($expected, $this->sut->isValid($value, $context));
+        $this->assertSame($expected, $this->sut->isValid($value, $context));
     }
 
     public static function isValidProvider(): \Iterator

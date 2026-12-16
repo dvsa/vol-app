@@ -17,7 +17,7 @@ final class ApplicationPsvVehiclesTest extends AbstractLvaFormServiceTestCase
 {
     protected $classToTest = ApplicationPsvVehicles::class;
 
-    protected $formName = 'Lva\PsvVehicles';
+    private string $formName = 'Lva\PsvVehicles';
 
     public function setUp(): void
     {
@@ -29,21 +29,25 @@ final class ApplicationPsvVehiclesTest extends AbstractLvaFormServiceTestCase
     public function testGetForm(): void
     {
         $formActions = m::mock();
-        $formActions->shouldReceive('get->setLabel')
+        $get = m::mock();
+        $formActions->expects('get')->with('save')->andReturn($get);
+        $get->shouldReceive('setLabel')
             ->once()
-            ->with('internal.save.button');
+            ->with('internal.save.button')
+            ->andReturnNull();
 
         // Mocks
         $mockForm = m::mock();
 
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $mockForm->expects('get')->with('form-actions')->andReturn($formActions);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with($this->formName)
             ->andReturn($mockForm)
             ->shouldReceive('remove')
             ->once()
-            ->with($mockForm, 'shareInfo');
+            ->with($mockForm, 'shareInfo')
+            ->andReturnNull();
 
         $form = $this->sut->getForm();
 

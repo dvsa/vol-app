@@ -12,9 +12,9 @@ use RuntimeException;
 
 final class QuestionArrayProviderTest extends MockeryTestCase
 {
-    private $formattedTranslateableTextParametersGenerator;
+    private FormattedTranslateableTextParametersGenerator&m\MockInterface $formattedTranslateableTextParametersGenerator;
 
-    private $sut;
+    private QuestionArrayProvider $sut;
 
     #[\Override]
     public function setUp(): void
@@ -52,7 +52,7 @@ final class QuestionArrayProviderTest extends MockeryTestCase
             ]
         ];
 
-        $this->formattedTranslateableTextParametersGenerator->shouldReceive('generate')
+        $this->formattedTranslateableTextParametersGenerator->expects('generate')
             ->with($questionParameters)
             ->andReturn($formattedQuestionParameters);
 
@@ -61,7 +61,7 @@ final class QuestionArrayProviderTest extends MockeryTestCase
             'questionArgs' => $formattedQuestionParameters
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedArray,
             $this->sut->get($question)
         );

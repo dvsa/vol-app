@@ -12,7 +12,6 @@ use Common\View\Helper\Status as StatusFormatter;
 use Mockery as m;
 use Permits\Data\Mapper\EcmtNoOfPermits;
 use Permits\Data\Mapper\IrhpApplicationFeeSummary;
-use Permits\View\Helper\IrhpApplicationSection;
 use RuntimeException;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 
@@ -23,17 +22,17 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
 {
-    private $translationHelperService;
+    private TranslationHelperService&m\MockInterface $translationHelperService;
 
-    private $ecmtNoOfPermits;
+    private EcmtNoOfPermits&m\MockInterface $ecmtNoOfPermits;
 
-    private $statusFormatter;
+    private StatusFormatter&m\MockInterface $statusFormatter;
 
-    private $currencyFormatter;
+    private CurrencyFormatter&m\MockInterface $currencyFormatter;
 
-    private $urlHelperService;
+    private UrlHelperService&m\MockInterface $urlHelperService;
 
-    private $irhpApplicationFeeSummary;
+    private IrhpApplicationFeeSummary $irhpApplicationFeeSummary;
 
     public function setUp(): void
     {
@@ -67,7 +66,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
         $formattedFee = '£87';
         $translatedFormattedFee = '£87 (non-refundable)';
 
-        $this->currencyFormatter->shouldReceive('__invoke')
+        $this->currencyFormatter->expects('__invoke')
             ->with($fee)
             ->andReturn($formattedFee);
 
@@ -141,7 +140,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
 
         $expectedOutput = array_merge_recursive($inputData, $mappedData);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->irhpApplicationFeeSummary->mapForDisplay($inputData)
         );
@@ -158,7 +157,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
         $formattedPaidFee = '£37';
         $translatedFormattedPaidFee = '£37 (non-refundable)';
 
-        $this->currencyFormatter->shouldReceive('__invoke')
+        $this->currencyFormatter->expects('__invoke')
             ->with($paidFee)
             ->andReturn($formattedPaidFee);
 
@@ -178,7 +177,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
         $formattedRemainingFee = '£50';
         $translatedFormattedRemainingFee = '£50 (non-refundable)';
 
-        $this->currencyFormatter->shouldReceive('__invoke')
+        $this->currencyFormatter->expects('__invoke')
             ->with($remainingFee)
             ->andReturn($formattedRemainingFee);
 
@@ -282,7 +281,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
         $formattedPaidFee = '£87';
         $translatedFormattedPaidFee = '£87 (non-refundable)';
 
-        $this->currencyFormatter->shouldReceive('__invoke')
+        $this->currencyFormatter->expects('__invoke')
             ->with($paidFee)
             ->andReturn($formattedPaidFee);
 
@@ -378,7 +377,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
         $formattedFee = '£123.45';
         $translatedFormattedFee = '£123.45 (non-refundable)';
 
-        $this->currencyFormatter->shouldReceive('__invoke')
+        $this->currencyFormatter->expects('__invoke')
             ->with($fee)
             ->andReturn($formattedFee);
 
@@ -441,7 +440,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
 
         $expectedOutput = array_merge_recursive($inputData, $mappedData);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->irhpApplicationFeeSummary->mapForDisplay($inputData)
         );
@@ -460,7 +459,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
         $formattedFee = '£90';
         $translatedFormattedFee = '£90 (non-refundable)';
 
-        $this->currencyFormatter->shouldReceive('__invoke')
+        $this->currencyFormatter->expects('__invoke')
             ->with($fee)
             ->andReturn($formattedFee);
 
@@ -555,7 +554,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
 
         $expectedOutput = array_merge_recursive($inputData, $mappedData);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->irhpApplicationFeeSummary->mapForDisplay($inputData)
         );
@@ -590,7 +589,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
             ]
         ];
 
-        $this->ecmtNoOfPermits->shouldReceive('mapForDisplay')
+        $this->ecmtNoOfPermits->expects('mapForDisplay')
             ->with($irhpPermitApplicationInputData)
             ->andReturn([$formattedNoOfPermitsRequiredLine1, $formattedNoOfPermitsRequiredLine2]);
 
@@ -599,11 +598,11 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
         $formattedTotalApplicationFee = '£120';
         $translatedFormattedTotalApplicationFee = '£120 (non-refundable)';
 
-        $this->currencyFormatter->shouldReceive('__invoke')
+        $this->currencyFormatter->expects('__invoke')
             ->with($totalApplicationFee)
             ->andReturn($formattedTotalApplicationFee);
 
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.fee.permit.fee.non-refundable',
                 [$formattedTotalApplicationFee]
@@ -699,7 +698,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
 
         $expectedOutput = array_merge_recursive($inputData, $mappedData);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->irhpApplicationFeeSummary->mapForDisplay($inputData)
         );
@@ -746,7 +745,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
             ]
         ];
 
-        $this->ecmtNoOfPermits->shouldReceive('mapForDisplay')
+        $this->ecmtNoOfPermits->expects('mapForDisplay')
             ->with($irhpPermitApplicationInputData)
             ->andReturn([$formattedNoOfPermitsRequiredLine1, $formattedNoOfPermitsRequiredLine2]);
 
@@ -756,11 +755,11 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
         $formattedTotalApplicationFee = '£120';
         $translatedFormattedTotalApplicationFee = '£120 (non-refundable)';
 
-        $this->currencyFormatter->shouldReceive('__invoke')
+        $this->currencyFormatter->expects('__invoke')
             ->with($totalApplicationFee)
             ->andReturn($formattedTotalApplicationFee);
 
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.fee.permit.fee.non-refundable',
                 [$formattedTotalApplicationFee]
@@ -768,7 +767,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
             ->andReturn($translatedFormattedTotalApplicationFee);
 
         $formattedStatus = '<span class="status orange">Under Consideration</span>';
-        $this->statusFormatter->shouldReceive('__invoke')
+        $this->statusFormatter->expects('__invoke')
             ->with($status)
             ->andReturn($formattedStatus);
 
@@ -862,7 +861,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
 
         $expectedOutput = array_merge_recursive($inputData, $mappedData);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->irhpApplicationFeeSummary->mapForDisplay($inputData)
         );
@@ -899,7 +898,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
             'requiredEuro6' => 5
         ];
 
-        $this->ecmtNoOfPermits->shouldReceive('mapForDisplay')
+        $this->ecmtNoOfPermits->expects('mapForDisplay')
             ->with($ecmtNoOfPermitsInputData)
             ->andReturn([$formattedNoOfPermitsRequiredLine1, $formattedNoOfPermitsRequiredLine2]);
 
@@ -908,11 +907,11 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
         $formattedTotalApplicationFee = '£120';
         $translatedFormattedTotalApplicationFee = '£120 (non-refundable)';
 
-        $this->currencyFormatter->shouldReceive('__invoke')
+        $this->currencyFormatter->expects('__invoke')
             ->with($totalApplicationFee)
             ->andReturn($formattedTotalApplicationFee);
 
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.fee.permit.fee.non-refundable',
                 [$formattedTotalApplicationFee]
@@ -1026,7 +1025,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
 
         $expectedOutput = array_merge_recursive($inputData, $mappedData);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->irhpApplicationFeeSummary->mapForDisplay($inputData)
         );
@@ -1065,7 +1064,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
             'requiredEuro6' => 5
         ];
 
-        $this->ecmtNoOfPermits->shouldReceive('mapForDisplay')
+        $this->ecmtNoOfPermits->expects('mapForDisplay')
             ->with($ecmtNoOfPermitsInputData)
             ->andReturn([$formattedNoOfPermitsRequiredLine1, $formattedNoOfPermitsRequiredLine2]);
 
@@ -1074,11 +1073,11 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
         $formattedTotalApplicationFee = '£120';
         $translatedFormattedTotalApplicationFee = '£120 (non-refundable)';
 
-        $this->currencyFormatter->shouldReceive('__invoke')
+        $this->currencyFormatter->expects('__invoke')
             ->with($totalApplicationFee)
             ->andReturn($formattedTotalApplicationFee);
 
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.fee.permit.fee.non-refundable',
                 [$formattedTotalApplicationFee]
@@ -1088,15 +1087,8 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
             ->with(
                 'markup-ecmt-fee-successful-hint',
                 [$totalPermitsAwarded, $totalPermitsRequired]
-            )
-            ->andReturn('translated-markup-ecmt-fee-successful-hint')
-            ->shouldReceive('translate')
-            ->with('permits.page.view.permit.restrictions')
-            ->andReturn('UNPAID_PERMITS_LABEL');
-
-        $this->urlHelperService->shouldReceive('fromRoute')
-            ->with(IrhpApplicationSection::ROUTE_UNPAID_PERMITS, [], [], true)
-            ->andReturn('UNPAID_PERMITS_URL');
+            )->once()
+            ->andReturn('translated-markup-ecmt-fee-successful-hint');
 
         $inputData = [
             'application' => [
@@ -1211,7 +1203,7 @@ final class IrhpApplicationFeeSummaryTest extends MockeryTestCase
 
         $expectedOutput = array_merge_recursive($inputData, $mappedData);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->irhpApplicationFeeSummary->mapForDisplay($inputData)
         );

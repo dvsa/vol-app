@@ -76,19 +76,19 @@ final class ReprintTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $mockCommunityLicence1 = m::mock(CommunityLicEntity::class)
-            ->shouldReceive('isActive')
+            ->shouldReceive('isActive')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getIssueNo')
+            ->shouldReceive('getIssueNo')->withNoArgs()
             ->once()
             ->andReturn($issueNo1)
             ->getMock();
 
         $mockCommunityLicence2 = m::mock(CommunityLicEntity::class)
-            ->shouldReceive('isActive')
+            ->shouldReceive('isActive')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getIssueNo')
+            ->shouldReceive('getIssueNo')->withNoArgs()
             ->once()
             ->andReturn($issueNo2)
             ->getMock();
@@ -131,7 +131,7 @@ final class ReprintTest extends AbstractCommandHandlerTestCase
         $this->expectedSideEffect(UpdateTotalCommunityLicencesCommand::class, ['id' => $licenceId], new Result());
 
         $mockLicence = m::mock(LicenceEntity::class)
-            ->shouldReceive('getSerialNoPrefixFromTrafficArea')
+            ->shouldReceive('getSerialNoPrefixFromTrafficArea')->withNoArgs()
             ->andReturn($serialNoPrefix)
             ->once()
             ->getMock();
@@ -167,21 +167,21 @@ final class ReprintTest extends AbstractCommandHandlerTestCase
         ];
 
         //check confirmation messages
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         //first new community licence record
-        $this->assertEquals($communityLicenceId1, $communityLic->getId());
-        $this->assertEquals($serialNoPrefix, $communityLic->getSerialNoPrefix());
-        $this->assertEquals($mockLicence, $communityLic->getLicence());
-        $this->assertEquals($issueNo1, $communityLic->getIssueNo());
-        $this->assertEquals(CommunityLicEntity::STATUS_ACTIVE, $communityLic->getStatus()->getId());
+        $this->assertSame($communityLicenceId1, $communityLic->getId());
+        $this->assertSame($serialNoPrefix, $communityLic->getSerialNoPrefix());
+        $this->assertSame($mockLicence, $communityLic->getLicence());
+        $this->assertSame($issueNo1, $communityLic->getIssueNo());
+        $this->assertSame(CommunityLicEntity::STATUS_ACTIVE, $communityLic->getStatus()->getId());
 
         //second new community licence record
-        $this->assertEquals($communityLicenceId2, $communityLic2->getId());
-        $this->assertEquals($serialNoPrefix, $communityLic2->getSerialNoPrefix());
-        $this->assertEquals($mockLicence, $communityLic2->getLicence());
-        $this->assertEquals($issueNo2, $communityLic2->getIssueNo());
-        $this->assertEquals(CommunityLicEntity::STATUS_ACTIVE, $communityLic2->getStatus()->getId());
+        $this->assertSame($communityLicenceId2, $communityLic2->getId());
+        $this->assertSame($serialNoPrefix, $communityLic2->getSerialNoPrefix());
+        $this->assertSame($mockLicence, $communityLic2->getLicence());
+        $this->assertSame($issueNo2, $communityLic2->getIssueNo());
+        $this->assertSame(CommunityLicEntity::STATUS_ACTIVE, $communityLic2->getStatus()->getId());
     }
 
     public static function dpHandleCommand(): \Iterator
@@ -212,10 +212,10 @@ final class ReprintTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $mockCommunityLicence = m::mock(CommunityLicEntity::class)
-            ->shouldReceive('isActive')
+            ->shouldReceive('isActive')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getIssueNo')
+            ->shouldReceive('getIssueNo')->withNoArgs()
             ->once()
             ->andReturn(999)
             ->getMock();
@@ -246,7 +246,7 @@ final class ReprintTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithException(): void
@@ -265,7 +265,7 @@ final class ReprintTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockCommunityLicence = m::mock(CommunityLicEntity::class)
-            ->shouldReceive('isActive')
+            ->shouldReceive('isActive')->withNoArgs()
             ->once()
             ->andReturn(false)
             ->getMock();

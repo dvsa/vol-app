@@ -29,10 +29,10 @@ final class UploadCsvTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals($csvContent, $command->getCsvContent());
-        $this->assertEquals($fileDescription, $command->getFileDescription());
-        $this->assertEquals($category, $command->getCategory());
-        $this->assertEquals($subCategory, $command->getSubCategory());
-        $this->assertEquals($user, $command->getUser());
+        $this->assertSame($csvContent, $command->getCsvContent());
+        $this->assertSame($fileDescription, $command->getFileDescription());
+        $this->assertSame($category, $command->getCategory());
+        $this->assertSame($subCategory, $command->getSubCategory());
+        $this->assertSame($user, $command->getUser());
     }
 }

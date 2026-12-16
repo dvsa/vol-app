@@ -104,7 +104,7 @@ final class CreateVehicleListDocumentTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function dataProviderTestHandleCommandAll(): \Iterator

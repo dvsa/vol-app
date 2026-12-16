@@ -19,6 +19,7 @@ use Dvsa\Olcs\Api\Service\Permits\Fees\EcmtApplicationFeeCommandCreator;
 use Dvsa\Olcs\Transfer\Command\IrhpApplication\ResetToNotYetSubmittedFromCancelled as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
 
 /**
  * Reset to Not Yet Submitted from Cancelled test
@@ -32,7 +33,7 @@ final class ResetToNotYetSubmittedFromCancelledTest extends AbstractCommandHandl
         $this->mockRepo('IrhpApplication', IrhpApplicationRepo::class);
 
         $this->mockedSmServices = [
-            'PermitsFeesEcmtApplicationFeeCommandCreator' => m::mock(ApplicationFeeCommandCreator::class),
+            'PermitsFeesEcmtApplicationFeeCommandCreator' => m::mock(EcmtApplicationFeeCommandCreator::class),
         ];
 
         parent::setUp();
@@ -60,21 +61,28 @@ final class ResetToNotYetSubmittedFromCancelledTest extends AbstractCommandHandl
         );
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getFirstIrhpPermitApplication->getTotalEmissionsCategoryPermitsRequired')
+        $firstIrhpPermitApplication = m::mock(IrhpPermitApplication::class);
+        $irhpApplication
+            ->expects('getFirstIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($firstIrhpPermitApplication);
+        $firstIrhpPermitApplication->expects('getTotalEmissionsCategoryPermitsRequired')
             ->withNoArgs()
             ->andReturn($permitsRequired);
         $irhpApplication->shouldReceive('resetToNotYetSubmittedFromCancelled')
             ->with($this->refData[IrhpInterface::STATUS_NOT_YET_SUBMITTED])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpApplication']->shouldReceive('save')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
@@ -96,7 +104,7 @@ final class ResetToNotYetSubmittedFromCancelledTest extends AbstractCommandHandl
 
         $createFeeCommand = CreateFee::create($createFeeParams);
 
-        $this->mockedSmServices['PermitsFeesEcmtApplicationFeeCommandCreator']->shouldReceive('create')
+        $this->mockedSmServices['PermitsFeesEcmtApplicationFeeCommandCreator']->expects('create')
             ->with($irhpApplication, $permitsRequired)
             ->andReturn($createFeeCommand);
 

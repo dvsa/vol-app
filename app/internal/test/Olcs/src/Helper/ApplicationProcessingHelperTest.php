@@ -14,7 +14,7 @@ use Olcs\Helper\ApplicationProcessingHelper;
  */
 final class ApplicationProcessingHelperTest extends \PHPUnit\Framework\TestCase
 {
-    public $sut;
+    public ApplicationProcessingHelper $sut;
 
     public function setUp(): void
     {
@@ -50,7 +50,7 @@ final class ApplicationProcessingHelperTest extends \PHPUnit\Framework\TestCase
 
         $this->sut->setSections($sections);
 
-        $this->assertEquals($expected, $this->sut->getNavigation($applicationId, $activeSection));
+        $this->assertSame($expected, $this->sut->getNavigation($applicationId, $activeSection));
     }
 
     public static function getNavigationProvider(): \Iterator

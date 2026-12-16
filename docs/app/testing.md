@@ -13,12 +13,13 @@ The API has three layers of automated verification:
 | Functional (E2E) | WebDriver/Cucumber suites from `dvsa/vol-functional-tests`                                    | Post-deploy per environment (`cd.yaml`) |
 
 This page documents how to run the unit tests in parallel or one at a time, how
-slow tests are reported, how repository unit tests assert against real Doctrine,
-the integration layer, the two baseline mechanisms that guard the Doctrine
-entity metadata, the Doctrine deprecation report both suites print, the three
-tests that guard output escaping in the table render pipeline, the snapshots
-that guard how API requests are validated and how forms are declared, and the
-API framework tests that pin the application shell for the laminas-mvc removal.
+slow tests are reported, how mocks are kept strict, how repository unit tests
+assert against real Doctrine, the integration layer, the two baseline mechanisms
+that guard the Doctrine entity metadata, the Doctrine deprecation report both
+suites print, the three tests that guard output escaping in the table render
+pipeline, the snapshots that guard how API requests are validated and how forms
+are declared, and the API framework tests that pin the application shell for the
+laminas-mvc removal.
 
 ## Running the tests
 
@@ -167,6 +168,51 @@ out again:
 
 If a library's suite grows to take tens of seconds, measure before revisiting
 this.
+
+## Mocks
+
+The test bootstrap of every package with Mockery tests (all but olcs-utils) puts
+Mockery in strict mode: a mock refuses an expectation for a method its class
+doesn't have, so a renamed method fails the test instead of leaving a stub
+nothing calls. A method the mocked type only reaches through `__call()` needs
+`shouldAllowMockingMethod('name')` first.
+
+Expectations are fully specified. Every `expects()` names its arguments
+(`with()` or `withNoArgs()`) and its return (`andReturn*()`, or `andThrow()`), and
+every `shouldReceive()` names those and an exact count (`once()`, `twice()` or
+`times(n)`). `shouldNotReceive()` and `never()` need none of these.
+
+### The Mockery policy check
+
+`composer run-script phpstan` also holds the tests to that policy, with the rules
+in `tools/phpstan`. Where a package's PHPStan config already analyses its tests
+(olcs-common, olcs-transfer, olcs-logging, vol-logging-mvc), it includes the
+rules. Elsewhere (api, selfserve, internal, olcs-auth) the script runs PHPStan a
+second time with `phpstan-mockery.neon.dist`, over the tests and with only these
+rules:
+
+| Identifier              | Reports                                                                              |
+| ----------------------- | ------------------------------------------------------------------------------------ |
+| `mockery.missingWith`   | an expectation with no `with()`, `withNoArgs()`, `withArgs()` or `withSomeOfArgs()`  |
+| `mockery.missingReturn` | an expectation with no `andReturn*()`, `andThrow*()`, `andYield()` or `passthru()`   |
+| `mockery.missingCount`  | a `shouldReceive()` with no `once()`, `twice()`, `times()` or `never()`              |
+| `mockery.looseCount`    | a `shouldReceive()` with `zeroOrMoreTimes()`, `atLeast()`, `atMost()` or `between()` |
+| `mockery.allows`        | `allows()`, which is never checked                                                   |
+| `mockery.ignoreMissing` | `shouldIgnoreMissing()`, which lets a mock answer any call                           |
+| `mockery.demeterChain`  | `shouldReceive('a->b')`, which invents a mock for each link                          |
+| `mockery.stringClass`   | `m::mock('Some\Class')` instead of `Some\Class::class`                               |
+
+The tests that broke the policy when the check was added are listed in each
+package's `phpstan-mockery-baseline.neon`. Don't add to it. PHPStan reports an
+entry that no longer matches, so after fixing some, regenerate it from the
+package directory and check the diff only removes entries:
+
+```bash
+# api, selfserve, internal, olcs-auth
+vendor/bin/phpstan analyse -c phpstan-mockery.neon.dist --generate-baseline phpstan-mockery-baseline.neon --allow-empty-baseline
+# olcs-common, olcs-transfer, vol-logging-mvc
+vendor/bin/phpstan analyse --generate-baseline phpstan-mockery-baseline.neon --allow-empty-baseline
+```
 
 ## Repository unit tests
 

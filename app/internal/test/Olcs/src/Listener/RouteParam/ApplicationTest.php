@@ -19,6 +19,8 @@ use Olcs\Event\RouteParam;
 use Olcs\Listener\RouteParams;
 use Olcs\Listener\RouteParam\Application;
 use Laminas\Navigation\Page\AbstractPage;
+use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
+use Common\Service\Cqrs\Response;
 
 final class ApplicationTest extends MockeryTestCase
 {
@@ -31,28 +33,27 @@ final class ApplicationTest extends MockeryTestCase
         parent::setUp();
     }
 
-    protected function setupMockApplication(mixed $id, mixed $applicationData): void
+    private function setupMockApplication(mixed $id, mixed $applicationData): void
     {
-        $mockAnnotationBuilder = m::mock();
+        $mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
         $mockQueryService  = m::mock();
 
         $mockAnnotationBuilder->shouldReceive('createQuery')->once()->andReturnUsing(
-            function ($dto) use ($id) {
+            function (\Dvsa\Olcs\Transfer\Query\Application\Application $dto) use ($id) {
                 $this->assertSame($id, $dto->getId());
                 return 'QUERY';
             }
         );
 
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
         $mockResult->shouldReceive('isOk')->with()->once()->andReturn(true);
         $mockResult->shouldReceive('getResult')->with()->once()->andReturn($applicationData);
 
         $mockQueryService->shouldReceive('send')->with('QUERY')->once()->andReturn($mockResult);
 
         $mockMarkerService = m::mock(MarkerService::class);
-        $mockMarkerService->shouldReceive('addData')->with('organisation', $applicationData['licence']['organisation']);
 
-        $mockApplicationService = m::mock()->shouldReceive('setId')->with($id)->getMock();
+        $mockApplicationService = m::mock()->expects('setId')->with($id)->andReturnNull()->getMock();
         $this->sut->setApplicationService($mockApplicationService);
 
         $this->sut->setAnnotationBuilder($mockAnnotationBuilder);
@@ -68,12 +69,13 @@ final class ApplicationTest extends MockeryTestCase
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'application',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onApplication';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -124,27 +126,29 @@ final class ApplicationTest extends MockeryTestCase
         $routeParam->setValue($applicationId);
         $routeParam->setTarget(
             m::mock()
-                ->shouldReceive('trigger')->once()->with('licence', 101)
+                ->shouldReceive('trigger')->once()->with('licence', 101)->andReturnNull()
                 ->getMock()
         );
 
         $event = new Event(null, $routeParam);
 
-        $mockApplicationCaseNavigationService = m::mock('\StdClass');
-        $mockApplicationCaseNavigationService->shouldReceive('setVisible')->times($expectedCallsNo)->with(false);
+        $mockApplicationCaseNavigationService = m::mock(AbstractPage::class);
+        $mockApplicationCaseNavigationService->shouldReceive('setVisible')->times($expectedCallsNo)->with(false)
+            ->andReturnNull();
 
         $mockNavigationService = m::mock(Navigation::class);
         $mockNavigationService
-            ->shouldReceive('findOneById')
+            ->shouldAllowMockingMethod('findOneById')->shouldReceive('findOneById')
             ->with('application_case')
             ->andReturn($mockApplicationCaseNavigationService)
-            ->shouldReceive('findOneById')
+            ->getMock()->shouldAllowMockingMethod('findOneById')->shouldReceive('findOneById')
             ->with('application_processing_inspection_request')
             ->andReturn(
-                m::mock()
+                m::mock(AbstractPage::class)
                     ->shouldReceive('setVisible')
                     ->with(false)
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once();
@@ -152,29 +156,30 @@ final class ApplicationTest extends MockeryTestCase
         $this->setupMockApplication($applicationId, $application);
 
         $mockContainer = m::mock(\Laminas\View\Helper\Placeholder\Container::class);
-        $mockContainer->shouldReceive('set')->with($application)->once();
-        $mockContainer->shouldReceive('set')->with('latest note')->once();
+        $mockContainer->shouldReceive('set')->with($application)->once()->andReturnNull();
+        $mockContainer->shouldReceive('set')->with('latest note')->once()->andReturnNull();
 
         $mockPlaceholder = m::mock(\Laminas\View\Helper\Placeholder::class);
         $mockPlaceholder->shouldReceive('getContainer')->with('application')->andReturn($mockContainer)->once();
         $mockPlaceholder->shouldReceive('getContainer')->with('note')->andReturn($mockContainer)->once();
 
         $mockViewHelperManager = m::mock(HelperPluginManager::class);
-        $mockViewHelperManager->shouldReceive('get')->with('placeholder')->andReturn($mockPlaceholder);
+        $mockViewHelperManager->shouldReceive('get')->with('placeholder')->twice()->andReturn($mockPlaceholder);
 
         $mockSidebar = m::mock()
-            ->shouldReceive('findById')
+            ->expects('findById')
             ->with('application-quick-actions')
             ->andReturn(
-                m::mock()
-                ->shouldReceive('setVisible')
+                m::mock(AbstractPage::class)
+                ->expects('setVisible')
                 ->with($quickViewActionsVisible)
+                ->andReturnNull()
                 ->getMock()
             )
-            ->shouldReceive('findById')
+            ->shouldReceive('findById')->times(11)
             ->andReturn(
-                m::mock()
-                ->shouldReceive('setVisible')
+                m::mock(AbstractPage::class)
+                ->shouldReceive('setVisible')->times(11)->andReturnNull()
                 ->getMock()
             )
             ->getMock();
@@ -229,77 +234,78 @@ final class ApplicationTest extends MockeryTestCase
         $routeParam = new RouteParam();
         $routeParam->setValue($applicationId);
         $routeParam->setTarget(
-            m::mock()->shouldReceive('trigger')->once()->with('licence', 101)->getMock()
+            m::mock()->shouldReceive('trigger')->once()->with('licence', 101)->andReturnNull()->getMock()
         );
 
         $event = new Event(null, $routeParam);
 
-        $mockApplicationCaseNavigationService = m::mock('\StdClass');
+        $mockApplicationCaseNavigationService = m::mock(AbstractPage::class);
         $mockApplicationCaseNavigationService->shouldReceive('setVisible')->times($expectedCallsNo)->with(false);
 
         $mockNavigationService = m::mock(Navigation::class);
-        $mockNavigationService->shouldReceive('findOneById')
-            ->with('application_case')
-            ->andReturn($mockApplicationCaseNavigationService);
-        $mockNavigationService->shouldReceive('findOneById')
+        $mockNavigationService->shouldAllowMockingMethod('findOneById')->shouldReceive('findOneById')
             ->with('application_processing_inspection_request')
             ->andReturn(
-                m::mock()
+                m::mock(AbstractPage::class)
                     ->shouldReceive('setVisible')
                     ->with(false)
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once();
 
         $variationCommunityLicencesPage = m::mock(AbstractPage::class);
-        $variationCommunityLicencesPage->shouldReceive('getLabel')
+        $variationCommunityLicencesPage->expects('getLabel')->withNoArgs()
             ->andReturn('variation.page.label');
         $variationCommunityLicencesPage->shouldReceive('setLabel')
             ->with('variation.page.label.psv')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $mockNavigationService->shouldReceive('findOneById')
+        $mockNavigationService->shouldAllowMockingMethod('findOneById')->expects('findOneById')
             ->with('variation_community_licences')
             ->andReturn($variationCommunityLicencesPage);
 
         $applicationCommunityLicencesPage = m::mock(AbstractPage::class);
-        $applicationCommunityLicencesPage->shouldReceive('getLabel')
+        $applicationCommunityLicencesPage->expects('getLabel')->withNoArgs()
             ->andReturn('application.page.label');
         $applicationCommunityLicencesPage->shouldReceive('setLabel')
             ->with('application.page.label.psv')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $mockNavigationService->shouldReceive('findOneById')
+        $mockNavigationService->shouldAllowMockingMethod('findOneById')->expects('findOneById')
             ->with('application_community_licences')
             ->andReturn($applicationCommunityLicencesPage);
 
         $this->setupMockApplication($applicationId, $application);
 
         $mockContainer = m::mock(\Laminas\View\Helper\Placeholder\Container::class);
-        $mockContainer->shouldReceive('set')->with($application)->once();
-        $mockContainer->shouldReceive('set')->with('latest note')->once();
+        $mockContainer->shouldReceive('set')->with($application)->once()->andReturnNull();
+        $mockContainer->shouldReceive('set')->with('latest note')->once()->andReturnNull();
 
         $mockPlaceholder = m::mock(\Laminas\View\Helper\Placeholder::class);
         $mockPlaceholder->shouldReceive('getContainer')->with('application')->andReturn($mockContainer)->once();
         $mockPlaceholder->shouldReceive('getContainer')->with('note')->andReturn($mockContainer)->once();
 
         $mockViewHelperManager = m::mock(HelperPluginManager::class);
-        $mockViewHelperManager->shouldReceive('get')->with('placeholder')->andReturn($mockPlaceholder);
+        $mockViewHelperManager->shouldReceive('get')->with('placeholder')->twice()->andReturn($mockPlaceholder);
 
         $mockSidebar = m::mock()
-            ->shouldReceive('findById')
+            ->expects('findById')
             ->with('application-quick-actions')
             ->andReturn(
-                m::mock()
-                ->shouldReceive('setVisible')
+                m::mock(AbstractPage::class)
+                ->expects('setVisible')
                 ->with($quickViewActionsVisible)
+                ->andReturnNull()
                 ->getMock()
             )
-            ->shouldReceive('findById')
+            ->shouldReceive('findById')->times(11)
             ->andReturn(
-                m::mock()
-                ->shouldReceive('setVisible')
+                m::mock(AbstractPage::class)
+                ->shouldReceive('setVisible')->times(11)->andReturnNull()
                 ->getMock()
             )
             ->getMock();
@@ -355,78 +361,79 @@ final class ApplicationTest extends MockeryTestCase
         $routeParam->setValue($applicationId);
         $routeParam->setTarget(
             m::mock()
-                ->shouldReceive('trigger')->once()->with('licence', 101)
+                ->shouldReceive('trigger')->once()->with('licence', 101)->andReturnNull()
                 ->getMock()
         );
 
         $event = new Event(null, $routeParam);
 
-        $mockApplicationCaseNavigationService = m::mock('\StdClass');
+        $mockApplicationCaseNavigationService = m::mock(AbstractPage::class);
         $mockApplicationCaseNavigationService->shouldReceive('setVisible')->times($expectedCallsNo)->with(false);
 
         $mockNavigationService = m::mock(Navigation::class);
-        $mockNavigationService->shouldReceive('findOneById')
-            ->with('application_case')
-            ->andReturn($mockApplicationCaseNavigationService);
-        $mockNavigationService->shouldReceive('findOneById')
+        $mockNavigationService->shouldAllowMockingMethod('findOneById')->shouldReceive('findOneById')
             ->with('application_processing_inspection_request')
             ->andReturn(
-                m::mock()
+                m::mock(AbstractPage::class)
                     ->shouldReceive('setVisible')
                     ->with(false)
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once();
 
         $variationOperatingCentresPage = m::mock(AbstractPage::class);
-        $variationOperatingCentresPage->shouldReceive('getLabel')
+        $variationOperatingCentresPage->expects('getLabel')->withNoArgs()
             ->andReturn('variation.page.label');
         $variationOperatingCentresPage->shouldReceive('setLabel')
             ->with('variation.page.label.lgv')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $mockNavigationService->shouldReceive('findOneById')
+        $mockNavigationService->shouldAllowMockingMethod('findOneById')->expects('findOneById')
             ->with('variation_operating_centres')
             ->andReturn($variationOperatingCentresPage);
 
         $applicationOperatingCentresPage = m::mock(AbstractPage::class);
-        $applicationOperatingCentresPage->shouldReceive('getLabel')
+        $applicationOperatingCentresPage->expects('getLabel')->withNoArgs()
             ->andReturn('application.page.label');
         $applicationOperatingCentresPage->shouldReceive('setLabel')
             ->with('application.page.label.lgv')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $mockNavigationService->shouldReceive('findOneById')
+        $mockNavigationService->shouldAllowMockingMethod('findOneById')->expects('findOneById')
             ->with('application_operating_centres')
             ->andReturn($applicationOperatingCentresPage);
 
         $this->setupMockApplication($applicationId, $application);
 
         $mockContainer = m::mock(\Laminas\View\Helper\Placeholder\Container::class);
-        $mockContainer->shouldReceive('set')->with($application)->once();
-        $mockContainer->shouldReceive('set')->with('latest note')->once();
+        $mockContainer->shouldReceive('set')->with($application)->once()->andReturnNull();
+        $mockContainer->shouldReceive('set')->with('latest note')->once()->andReturnNull();
 
         $mockPlaceholder = m::mock(\Laminas\View\Helper\Placeholder::class);
         $mockPlaceholder->shouldReceive('getContainer')->with('application')->andReturn($mockContainer)->once();
         $mockPlaceholder->shouldReceive('getContainer')->with('note')->andReturn($mockContainer)->once();
 
         $mockViewHelperManager = m::mock(HelperPluginManager::class);
-        $mockViewHelperManager->shouldReceive('get')->with('placeholder')->andReturn($mockPlaceholder);
+        $mockViewHelperManager->shouldReceive('get')->with('placeholder')->twice()->andReturn($mockPlaceholder);
 
         $mockSidebar = m::mock()
-            ->shouldReceive('findById')
+            ->expects('findById')
             ->with('application-quick-actions')
             ->andReturn(
-                m::mock()
-                ->shouldReceive('setVisible')
+                m::mock(AbstractPage::class)
+                ->expects('setVisible')
                 ->with($quickViewActionsVisible)
+                ->andReturnNull()
                 ->getMock()
             )
-            ->shouldReceive('findById')
+            ->shouldReceive('findById')->times(11)
             ->andReturn(
-                m::mock()
-                ->shouldReceive('setVisible')
+                m::mock(AbstractPage::class)
+                ->shouldReceive('setVisible')->times(11)->andReturnNull()
                 ->getMock()
             )
             ->getMock();
@@ -502,35 +509,35 @@ final class ApplicationTest extends MockeryTestCase
         $this->setupMockApplication(1066, $applicationData);
 
         $mockContainer = m::mock(\Laminas\View\Helper\Placeholder\Container::class);
-        $mockContainer->shouldReceive('set')->with($applicationData)->once();
-        $mockContainer->shouldReceive('set')->with('latest note')->once();
+        $mockContainer->shouldReceive('set')->with($applicationData)->once()->andReturnNull();
+        $mockContainer->shouldReceive('set')->with('latest note')->once()->andReturnNull();
 
         $mockPlaceholder = m::mock(\Laminas\View\Helper\Placeholder::class);
         $mockPlaceholder->shouldReceive('getContainer')->with('application')->andReturn($mockContainer)->once();
         $mockPlaceholder->shouldReceive('getContainer')->with('note')->andReturn($mockContainer)->once();
 
         $mockViewHelperManager = m::mock(HelperPluginManager::class);
-        $mockViewHelperManager->shouldReceive('get')->with('placeholder')->andReturn($mockPlaceholder);
+        $mockViewHelperManager->shouldReceive('get')->with('placeholder')->twice()->andReturn($mockPlaceholder);
         $this->sut->setViewHelperManager($mockViewHelperManager);
 
         $mockNavigationService = m::mock(Navigation::class);
-        $mockNavigationService->shouldReceive('findOneById')->andReturn(
-            m::mock()->shouldReceive('setVisible')->getMock()
+        $mockNavigationService->shouldAllowMockingMethod('findOneById')->expects('findOneById')->with('application_case')->andReturn(
+            m::mock(AbstractPage::class)->expects('setVisible')->with(false)->andReturnNull()->getMock()
         );
         $this->sut->setNavigationService($mockNavigationService);
 
-        $mockButton = m::mock();
-        $mockButton->shouldReceive('setLabel')->with('Republish application')->once();
-        $mockButton->shouldReceive('setVisible');
+        $mockButton = m::mock(AbstractPage::class);
+        $mockButton->shouldReceive('setLabel')->with('Republish application')->once()->andReturnNull();
+        $mockButton->shouldReceive('setVisible')->times(12)->andReturnNull();
 
         $mockSidebar = m::mock();
-        $mockSidebar->shouldReceive('findById')->andReturn($mockButton);
+        $mockSidebar->shouldReceive('findById')->times(12)->andReturn($mockButton);
         $this->sut->setSidebarNavigationService($mockSidebar);
 
         $routeParam = new RouteParam();
         $routeParam->setValue(1066);
         $routeParam->setTarget(
-            m::mock()->shouldReceive('trigger')->once()->with('licence', 99)->getMock()
+            m::mock()->shouldReceive('trigger')->once()->with('licence', 99)->andReturnNull()->getMock()
         );
 
         $event = new Event(null, $routeParam);
@@ -563,34 +570,34 @@ final class ApplicationTest extends MockeryTestCase
         $this->setupMockApplication(1066, $applicationData);
 
         $mockContainer = m::mock(\Laminas\View\Helper\Placeholder\Container::class);
-        $mockContainer->shouldReceive('set')->with($applicationData)->once();
-        $mockContainer->shouldReceive('set')->with('latest note')->once();
+        $mockContainer->shouldReceive('set')->with($applicationData)->once()->andReturnNull();
+        $mockContainer->shouldReceive('set')->with('latest note')->once()->andReturnNull();
 
         $mockPlaceholder = m::mock(\Laminas\View\Helper\Placeholder::class);
         $mockPlaceholder->shouldReceive('getContainer')->with('application')->andReturn($mockContainer)->once();
         $mockPlaceholder->shouldReceive('getContainer')->with('note')->andReturn($mockContainer)->once();
 
         $mockViewHelperManager = m::mock(HelperPluginManager::class);
-        $mockViewHelperManager->shouldReceive('get')->with('placeholder')->andReturn($mockPlaceholder);
+        $mockViewHelperManager->shouldReceive('get')->with('placeholder')->twice()->andReturn($mockPlaceholder);
         $this->sut->setViewHelperManager($mockViewHelperManager);
 
         $mockNavigationService = m::mock(Navigation::class);
-        $mockNavigationService->shouldReceive('findOneById')->andReturn(
-            m::mock()->shouldReceive('setVisible')->getMock()
+        $mockNavigationService->shouldAllowMockingMethod('findOneById')->expects('findOneById')->with('application_case')->andReturn(
+            m::mock(AbstractPage::class)->expects('setVisible')->with(false)->andReturnNull()->getMock()
         );
         $this->sut->setNavigationService($mockNavigationService);
 
-        $mockButton = m::mock();
-        $mockButton->shouldReceive('setVisible');
+        $mockButton = m::mock(AbstractPage::class);
+        $mockButton->shouldReceive('setVisible')->times(12)->andReturnNull();
 
         $mockSidebar = m::mock();
-        $mockSidebar->shouldReceive('findById')->andReturn($mockButton);
+        $mockSidebar->shouldReceive('findById')->times(12)->andReturn($mockButton);
         $this->sut->setSidebarNavigationService($mockSidebar);
 
         $routeParam = new RouteParam();
         $routeParam->setValue(1066);
         $routeParam->setTarget(
-            m::mock()->shouldReceive('trigger')->once()->with('licence', 99)->getMock()
+            m::mock()->shouldReceive('trigger')->once()->with('licence', 99)->andReturnNull()->getMock()
         );
 
         $event = new Event(null, $routeParam);
@@ -623,32 +630,32 @@ final class ApplicationTest extends MockeryTestCase
         $this->setupMockApplication(1066, $applicationData);
 
         $mockContainer = m::mock(\Laminas\View\Helper\Placeholder\Container::class);
-        $mockContainer->shouldReceive('set')->with($applicationData)->once();
-        $mockContainer->shouldReceive('set')->with('latest note')->once();
+        $mockContainer->shouldReceive('set')->with($applicationData)->once()->andReturnNull();
+        $mockContainer->shouldReceive('set')->with('latest note')->once()->andReturnNull();
 
         $mockPlaceholder = m::mock(\Laminas\View\Helper\Placeholder::class);
-        $mockPlaceholder->shouldReceive('getContainer')->with('application')->andReturn($mockContainer);
+        $mockPlaceholder->expects('getContainer')->with('application')->andReturn($mockContainer);
         $mockPlaceholder->shouldReceive('getContainer')->with('note')->andReturn($mockContainer)->once();
 
         $mockViewHelperManager = m::mock(HelperPluginManager::class);
-        $mockViewHelperManager->shouldReceive('get')->with('placeholder')->andReturn($mockPlaceholder);
+        $mockViewHelperManager->shouldReceive('get')->with('placeholder')->twice()->andReturn($mockPlaceholder);
         $this->sut->setViewHelperManager($mockViewHelperManager);
 
         $mockNavigationService = m::mock(Navigation::class);
-        $mockNavigationService->shouldReceive('findOneById')->andReturn(
-            m::mock()->shouldReceive('setVisible')->getMock()
+        $mockNavigationService->shouldAllowMockingMethod('findOneById')->expects('findOneById')->with('application_case')->andReturn(
+            m::mock(AbstractPage::class)->expects('setVisible')->with(false)->andReturnNull()->getMock()
         );
         $this->sut->setNavigationService($mockNavigationService);
 
-        $mockSidebar = m::mock()->shouldReceive('findById')->andReturn(
-            m::mock()->shouldReceive('setVisible')->getMock()
+        $mockSidebar = m::mock()->shouldReceive('findById')->times(12)->andReturn(
+            m::mock(AbstractPage::class)->shouldReceive('setVisible')->times(12)->andReturnNull()->getMock()
         )->getMock();
         $this->sut->setSidebarNavigationService($mockSidebar);
 
         $routeParam = new RouteParam();
         $routeParam->setValue(1066);
         $routeParam->setTarget(
-            m::mock()->shouldReceive('trigger')->once()->with('licence', 99)->getMock()
+            m::mock()->shouldReceive('trigger')->once()->with('licence', 99)->andReturnNull()->getMock()
         );
 
         $event = new Event(null, $routeParam);
@@ -688,14 +695,14 @@ final class ApplicationTest extends MockeryTestCase
         $mockApplicationService = m::mock();
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
-        $mockSl->shouldReceive('get')->with('navigation')->andReturn($mockNavigationService);
-        $mockSl->shouldReceive('get')->with('right-sidebar')->andReturn($mockSidebar);
-        $mockSl->shouldReceive('get')->with('TransferAnnotationBuilder')->andReturn($mockTransferAnnotationBuilder);
-        $mockSl->shouldReceive('get')->with('QueryService')->andReturn($mockQueryService);
-        $mockSl->shouldReceive('get')->with(MarkerService::class)->andReturn($mockMarkerService);
-        $mockSl->shouldReceive('get')->with(\Common\Service\Data\Application::class)->andReturn($mockApplicationService);
-        $mockSl->shouldReceive('get')->with('DataServiceManager')->andReturnSelf();
+        $mockSl->expects('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
+        $mockSl->expects('get')->with('navigation')->andReturn($mockNavigationService);
+        $mockSl->expects('get')->with('right-sidebar')->andReturn($mockSidebar);
+        $mockSl->expects('get')->with('TransferAnnotationBuilder')->andReturn($mockTransferAnnotationBuilder);
+        $mockSl->expects('get')->with('QueryService')->andReturn($mockQueryService);
+        $mockSl->expects('get')->with(MarkerService::class)->andReturn($mockMarkerService);
+        $mockSl->expects('get')->with(\Common\Service\Data\Application::class)->andReturn($mockApplicationService);
+        $mockSl->expects('get')->with('DataServiceManager')->andReturnSelf();
 
         $sut = new Application();
         $service = $sut->__invoke($mockSl, Application::class);
@@ -719,11 +726,11 @@ final class ApplicationTest extends MockeryTestCase
 
         $event = new Event(null, $routeParam);
 
-        $mockAnnotationBuilder = m::mock();
+        $mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
         $mockQueryService  = m::mock();
 
         $mockAnnotationBuilder->shouldReceive('createQuery')->once()->andReturnUsing(
-            function ($dto) use ($applicationId) {
+            function (\Dvsa\Olcs\Transfer\Query\Application\Application $dto) use ($applicationId) {
                 $this->assertSame($applicationId, $dto->getId());
                 return 'QUERY';
             }

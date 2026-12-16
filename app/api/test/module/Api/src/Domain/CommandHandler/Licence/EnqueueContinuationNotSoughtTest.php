@@ -77,9 +77,9 @@ final class EnqueueContinuationNotSoughtTest extends AbstractCommandHandlerTestC
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals($savedQueue->getType(), $this->refData[QueueEntity::TYPE_CNS_EMAIL]);
-        $this->assertEquals($savedQueue->getStatus(), $this->refData[QueueEntity::STATUS_QUEUED]);
-        $this->assertEquals($savedQueue->getOptions(), json_encode($data));
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame($savedQueue->getType(), $this->refData[QueueEntity::TYPE_CNS_EMAIL]);
+        $this->assertSame($savedQueue->getStatus(), $this->refData[QueueEntity::STATUS_QUEUED]);
+        $this->assertSame($savedQueue->getOptions(), json_encode($data));
     }
 }

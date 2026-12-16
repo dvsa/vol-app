@@ -55,15 +55,16 @@ final class UpdateChangeOfEntityTest extends AbstractCommandHandlerTestCase
             ->andReturn($changeOfEntity)
             ->shouldReceive('save')
             ->with($changeOfEntity)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $result = $this->sut->handleCommand($command);
 
         $this->assertInstanceOf(\Dvsa\Olcs\Api\Domain\Command\Result::class, $result);
         $this->assertTrue(property_exists($result, 'ids'));
         $this->assertTrue(property_exists($result, 'messages'));
         $this->assertContains('ChangeOfEntity Updated', $result->getMessages());
-        $this->assertEquals(11, $result->getId('changeOfEntity'));
-        $this->assertEquals('AB1234', $changeOfEntity->getOldLicenceNo());
-        $this->assertEquals('Foo', $changeOfEntity->getOldOrganisationName());
+        $this->assertSame(11, $result->getId('changeOfEntity'));
+        $this->assertSame('AB1234', $changeOfEntity->getOldLicenceNo());
+        $this->assertSame('Foo', $changeOfEntity->getOldOrganisationName());
     }
 }

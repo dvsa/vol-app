@@ -42,7 +42,7 @@ final class OppositionHelperServiceTest extends \PHPUnit\Framework\TestCase
         ];
 
         $result = $this->helper->sortOpenClosed($oppositions);
-        $this->assertEquals(
+        $this->assertSame(
             [$oppositions[0], $oppositions[2], $oppositions[1], $oppositions[3]],
             $result
         );

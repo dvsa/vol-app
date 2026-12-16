@@ -47,8 +47,8 @@ final class DeclarationTest extends MockeryTestCase
         $form = m::mock();
 
         $this->formHelper->shouldReceive('createForm')->with(FormModel::class)->once()->andReturn($form);
-        $form->shouldReceive('get')->with('content')->andReturn($contentElement);
-        $contentElement->shouldReceive('get')->with('declaration')->andReturn($declarationElement);
+        $form->shouldReceive('get')->with('content')->twice()->andReturn($contentElement);
+        $contentElement->expects('get')->with('declaration')->andReturn($declarationElement);
 
         $this->urlHelper->shouldReceive('fromRoute')->with('continuation/declaration/print', [], [], true)->once()
             ->andReturn('URL');
@@ -57,18 +57,20 @@ final class DeclarationTest extends MockeryTestCase
         $this->translator->shouldReceive('translateReplace')
             ->with('undertakings_declaration_download', ['URL', 'print-declaration-form'])->once()
             ->andReturn('undertakings_declaration_download');
-        $contentElement->shouldReceive('get')->with('declarationDownload')->andReturn(
-            m::mock()->shouldReceive('setAttribute')->with('value', 'undertakings_declaration_download')->getMock()
+        $contentElement->expects('get')->with('declarationDownload')->andReturn(
+            m::mock()->expects('setAttribute')->with('value', 'undertakings_declaration_download')
+                ->andReturnNull()->getMock()
         );
-        $declarationElement->shouldReceive('setValue')->with('DECLARATIONS')->once();
-        $this->formHelper->shouldReceive('remove')->with($form, 'content->signatureOptions')->once();
-        $this->formHelper->shouldReceive('remove')->with($form, 'content->declarationForVerify')->once();
-        $this->formHelper->shouldReceive('remove')->with($form, 'form-actions->sign')->once();
-        $this->formHelper->shouldReceive('remove')->with($form, 'form-actions->submitAndPay')->once();
-        $form->shouldReceive('get')->with('version')->andReturn($versionElement);
-        $versionElement->shouldReceive('setValue')->with(34)->once();
+        $declarationElement->shouldReceive('setValue')->with('DECLARATIONS')->once()->andReturnNull();
+        $this->formHelper->shouldReceive('remove')->with($form, 'content->signatureOptions')->once()->andReturnNull();
+        $this->formHelper->shouldReceive('remove')->with($form, 'content->declarationForVerify')->once()
+            ->andReturnNull();
+        $this->formHelper->shouldReceive('remove')->with($form, 'form-actions->sign')->once()->andReturnNull();
+        $this->formHelper->shouldReceive('remove')->with($form, 'form-actions->submitAndPay')->once()->andReturnNull();
+        $form->expects('get')->with('version')->andReturn($versionElement);
+        $versionElement->shouldReceive('setValue')->with(34)->once()->andReturnNull();
 
-        $this->formHelper->shouldReceive('remove')->with($form, 'signatureDetails')->once();
+        $this->formHelper->shouldReceive('remove')->with($form, 'signatureDetails')->once()->andReturnNull();
 
         $continuationDetailData = [
             'declarations' => 'DECLARATIONS',
@@ -77,7 +79,7 @@ final class DeclarationTest extends MockeryTestCase
             'version' => 34,
         ];
 
-        $this->assertEquals($form, $this->sut->getForm($continuationDetailData));
+        $this->assertSame($form, $this->sut->getForm($continuationDetailData));
     }
 
     public function testGetFormSignatureEnabled(): void
@@ -88,8 +90,8 @@ final class DeclarationTest extends MockeryTestCase
         $form = m::mock();
 
         $this->formHelper->shouldReceive('createForm')->with(FormModel::class)->once()->andReturn($form);
-        $form->shouldReceive('get')->with('content')->andReturn($contentElement);
-        $contentElement->shouldReceive('get')->with('declaration')->andReturn($declarationElement);
+        $form->shouldReceive('get')->with('content')->twice()->andReturn($contentElement);
+        $contentElement->expects('get')->with('declaration')->andReturn($declarationElement);
 
         $this->urlHelper->shouldReceive('fromRoute')->with('continuation/declaration/print', [], [], true)->once()
             ->andReturn('URL');
@@ -98,17 +100,18 @@ final class DeclarationTest extends MockeryTestCase
         $this->translator->shouldReceive('translateReplace')
             ->with('undertakings_declaration_download', ['URL', 'print-declaration-form'])->once()
             ->andReturn('undertakings_declaration_download');
-        $contentElement->shouldReceive('get')->with('declarationDownload')->andReturn(
-            m::mock()->shouldReceive('setAttribute')->with('value', 'undertakings_declaration_download')->getMock()
+        $contentElement->expects('get')->with('declarationDownload')->andReturn(
+            m::mock()->expects('setAttribute')->with('value', 'undertakings_declaration_download')
+                ->andReturnNull()->getMock()
         );
-        $declarationElement->shouldReceive('setValue')->with('DECLARATIONS')->once();
-        $this->formHelper->shouldReceive('remove')->with($form, 'content->disabledReview')->once();
-        $this->formHelper->shouldReceive('remove')->with($form, 'form-actions->submitAndPay')->once();
-        $form->shouldReceive('get')->with('version')->andReturn($versionElement);
-        $versionElement->shouldReceive('setValue')->with(34)->once();
+        $declarationElement->shouldReceive('setValue')->with('DECLARATIONS')->once()->andReturnNull();
+        $this->formHelper->shouldReceive('remove')->with($form, 'content->disabledReview')->once()->andReturnNull();
+        $this->formHelper->shouldReceive('remove')->with($form, 'form-actions->submitAndPay')->once()->andReturnNull();
+        $form->expects('get')->with('version')->andReturn($versionElement);
+        $versionElement->shouldReceive('setValue')->with(34)->once()->andReturnNull();
 
-        $this->formHelper->shouldReceive('remove')->with($form, 'signatureDetails')->once();
-        $this->scriptFactory->shouldReceive('loadFiles')->with(['continuation-declaration'])->once();
+        $this->formHelper->shouldReceive('remove')->with($form, 'signatureDetails')->once()->andReturnNull();
+        $this->scriptFactory->shouldReceive('loadFiles')->with(['continuation-declaration'])->once()->andReturnNull();
 
         $continuationDetailData = [
             'declarations' => 'DECLARATIONS',
@@ -117,7 +120,7 @@ final class DeclarationTest extends MockeryTestCase
             'version' => 34,
         ];
 
-        $this->assertEquals($form, $this->sut->getForm($continuationDetailData));
+        $this->assertSame($form, $this->sut->getForm($continuationDetailData));
     }
 
     public function testGetFormNoFees(): void
@@ -128,8 +131,8 @@ final class DeclarationTest extends MockeryTestCase
         $form = m::mock();
 
         $this->formHelper->shouldReceive('createForm')->with(FormModel::class)->once()->andReturn($form);
-        $form->shouldReceive('get')->with('content')->andReturn($contentElement);
-        $contentElement->shouldReceive('get')->with('declaration')->andReturn($declarationElement);
+        $form->shouldReceive('get')->with('content')->twice()->andReturn($contentElement);
+        $contentElement->expects('get')->with('declaration')->andReturn($declarationElement);
 
         $this->urlHelper->shouldReceive('fromRoute')->with('continuation/declaration/print', [], [], true)->once()
             ->andReturn('URL');
@@ -138,17 +141,18 @@ final class DeclarationTest extends MockeryTestCase
         $this->translator->shouldReceive('translateReplace')
             ->with('undertakings_declaration_download', ['URL', 'print-declaration-form'])->once()
             ->andReturn('undertakings_declaration_download');
-        $contentElement->shouldReceive('get')->with('declarationDownload')->andReturn(
-            m::mock()->shouldReceive('setAttribute')->with('value', 'undertakings_declaration_download')->getMock()
+        $contentElement->expects('get')->with('declarationDownload')->andReturn(
+            m::mock()->expects('setAttribute')->with('value', 'undertakings_declaration_download')
+                ->andReturnNull()->getMock()
         );
-        $declarationElement->shouldReceive('setValue')->with('DECLARATIONS')->once();
-        $this->formHelper->shouldReceive('remove')->with($form, 'content->disabledReview')->once();
-        $this->formHelper->shouldReceive('remove')->with($form, 'form-actions->submitAndPay')->once();
-        $form->shouldReceive('get')->with('version')->andReturn($versionElement);
-        $versionElement->shouldReceive('setValue')->with(34)->once();
+        $declarationElement->shouldReceive('setValue')->with('DECLARATIONS')->once()->andReturnNull();
+        $this->formHelper->shouldReceive('remove')->with($form, 'content->disabledReview')->once()->andReturnNull();
+        $this->formHelper->shouldReceive('remove')->with($form, 'form-actions->submitAndPay')->once()->andReturnNull();
+        $form->expects('get')->with('version')->andReturn($versionElement);
+        $versionElement->shouldReceive('setValue')->with(34)->once()->andReturnNull();
 
-        $this->formHelper->shouldReceive('remove')->with($form, 'signatureDetails')->once();
-        $this->scriptFactory->shouldReceive('loadFiles')->with(['continuation-declaration'])->once();
+        $this->formHelper->shouldReceive('remove')->with($form, 'signatureDetails')->once()->andReturnNull();
+        $this->scriptFactory->shouldReceive('loadFiles')->with(['continuation-declaration'])->once()->andReturnNull();
 
         $continuationDetailData = [
             'declarations' => 'DECLARATIONS',
@@ -157,7 +161,7 @@ final class DeclarationTest extends MockeryTestCase
             'version' => 34,
         ];
 
-        $this->assertEquals($form, $this->sut->getForm($continuationDetailData));
+        $this->assertSame($form, $this->sut->getForm($continuationDetailData));
     }
 
     public function testGetFormWithFees(): void
@@ -168,8 +172,8 @@ final class DeclarationTest extends MockeryTestCase
         $form = m::mock();
 
         $this->formHelper->shouldReceive('createForm')->with(FormModel::class)->once()->andReturn($form);
-        $form->shouldReceive('get')->with('content')->andReturn($contentElement);
-        $contentElement->shouldReceive('get')->with('declaration')->andReturn($declarationElement);
+        $form->shouldReceive('get')->with('content')->twice()->andReturn($contentElement);
+        $contentElement->expects('get')->with('declaration')->andReturn($declarationElement);
 
         $this->urlHelper->shouldReceive('fromRoute')->with('continuation/declaration/print', [], [], true)->once()
             ->andReturn('URL');
@@ -178,17 +182,18 @@ final class DeclarationTest extends MockeryTestCase
         $this->translator->shouldReceive('translateReplace')
             ->with('undertakings_declaration_download', ['URL', 'print-declaration-form'])->once()
             ->andReturn('undertakings_declaration_download');
-        $contentElement->shouldReceive('get')->with('declarationDownload')->andReturn(
-            m::mock()->shouldReceive('setAttribute')->with('value', 'undertakings_declaration_download')->getMock()
+        $contentElement->expects('get')->with('declarationDownload')->andReturn(
+            m::mock()->expects('setAttribute')->with('value', 'undertakings_declaration_download')
+                ->andReturnNull()->getMock()
         );
-        $declarationElement->shouldReceive('setValue')->with('DECLARATIONS')->once();
-        $this->formHelper->shouldReceive('remove')->with($form, 'content->disabledReview')->once();
-        $this->formHelper->shouldReceive('remove')->with($form, 'form-actions->submit')->once();
-        $form->shouldReceive('get')->with('version')->andReturn($versionElement);
-        $versionElement->shouldReceive('setValue')->with(34)->once();
+        $declarationElement->shouldReceive('setValue')->with('DECLARATIONS')->once()->andReturnNull();
+        $this->formHelper->shouldReceive('remove')->with($form, 'content->disabledReview')->once()->andReturnNull();
+        $this->formHelper->shouldReceive('remove')->with($form, 'form-actions->submit')->once()->andReturnNull();
+        $form->expects('get')->with('version')->andReturn($versionElement);
+        $versionElement->shouldReceive('setValue')->with(34)->once()->andReturnNull();
 
-        $this->formHelper->shouldReceive('remove')->with($form, 'signatureDetails')->once();
-        $this->scriptFactory->shouldReceive('loadFiles')->with(['continuation-declaration'])->once();
+        $this->formHelper->shouldReceive('remove')->with($form, 'signatureDetails')->once()->andReturnNull();
+        $this->scriptFactory->shouldReceive('loadFiles')->with(['continuation-declaration'])->once()->andReturnNull();
 
         $continuationDetailData = [
             'declarations' => 'DECLARATIONS',
@@ -197,7 +202,7 @@ final class DeclarationTest extends MockeryTestCase
             'version' => 34,
         ];
 
-        $this->assertEquals($form, $this->sut->getForm($continuationDetailData));
+        $this->assertSame($form, $this->sut->getForm($continuationDetailData));
     }
 
     public function testGetFormReviewSection(): void
@@ -208,8 +213,8 @@ final class DeclarationTest extends MockeryTestCase
         $form = m::mock();
 
         $this->formHelper->shouldReceive('createForm')->with(FormModel::class)->once()->andReturn($form);
-        $form->shouldReceive('get')->with('content')->andReturn($contentElement);
-        $contentElement->shouldReceive('get')->with('declaration')->andReturn($declarationElement);
+        $form->shouldReceive('get')->with('content')->times(3)->andReturn($contentElement);
+        $contentElement->expects('get')->with('declaration')->andReturn($declarationElement);
 
         $this->urlHelper->shouldReceive('fromRoute')->with('continuation/declaration/print', [], [], true)->once()
             ->andReturn('URL');
@@ -218,22 +223,24 @@ final class DeclarationTest extends MockeryTestCase
         $this->translator->shouldReceive('translateReplace')
             ->with('undertakings_declaration_download', ['URL', 'print-declaration-form'])->once()
             ->andReturn('undertakings_declaration_download');
-        $contentElement->shouldReceive('get')->with('declarationDownload')->andReturn(
-            m::mock()->shouldReceive('setAttribute')->with('value', 'undertakings_declaration_download')->getMock()
+        $contentElement->expects('get')->with('declarationDownload')->andReturn(
+            m::mock()->expects('setAttribute')->with('value', 'undertakings_declaration_download')
+                ->andReturnNull()->getMock()
         );
-        $declarationElement->shouldReceive('setValue')->with('DECLARATIONS')->once();
-        $this->formHelper->shouldReceive('remove')->with($form, 'content->disabledReview')->once();
-        $this->formHelper->shouldReceive('remove')->with($form, 'form-actions->submit')->once();
-        $form->shouldReceive('get')->with('version')->andReturn($versionElement);
-        $versionElement->shouldReceive('setValue')->with(34)->once();
+        $declarationElement->shouldReceive('setValue')->with('DECLARATIONS')->once()->andReturnNull();
+        $this->formHelper->shouldReceive('remove')->with($form, 'content->disabledReview')->once()->andReturnNull();
+        $this->formHelper->shouldReceive('remove')->with($form, 'form-actions->submit')->once()->andReturnNull();
+        $form->expects('get')->with('version')->andReturn($versionElement);
+        $versionElement->shouldReceive('setValue')->with(34)->once()->andReturnNull();
 
-        $contentElement->shouldReceive('get')->with('review')->andReturn(
+        $contentElement->expects('get')->with('review')->andReturn(
             m::mock()->shouldReceive('setTokens')->with(['application.review-declarations.review.business-owner'])
-                ->once()->getMock()
+                ->once()
+                ->andReturnNull()->getMock()
         );
 
-        $this->formHelper->shouldReceive('remove')->with($form, 'signatureDetails')->once();
-        $this->scriptFactory->shouldReceive('loadFiles')->with(['continuation-declaration'])->once();
+        $this->formHelper->shouldReceive('remove')->with($form, 'signatureDetails')->once()->andReturnNull();
+        $this->scriptFactory->shouldReceive('loadFiles')->with(['continuation-declaration'])->once()->andReturnNull();
 
         $continuationDetailData = [
             'declarations' => 'DECLARATIONS',
@@ -243,7 +250,7 @@ final class DeclarationTest extends MockeryTestCase
             'organisationTypeId' => RefData::ORG_TYPE_SOLE_TRADER,
         ];
 
-        $this->assertEquals($form, $this->sut->getForm($continuationDetailData));
+        $this->assertSame($form, $this->sut->getForm($continuationDetailData));
     }
 
     public function testGetFormSignature(): void
@@ -254,8 +261,8 @@ final class DeclarationTest extends MockeryTestCase
         $form = m::mock();
 
         $this->formHelper->shouldReceive('createForm')->with(FormModel::class)->once()->andReturn($form);
-        $form->shouldReceive('get')->with('content')->andReturn($contentElement);
-        $contentElement->shouldReceive('get')->with('declaration')->andReturn($declarationElement);
+        $form->shouldReceive('get')->with('content')->times(3)->andReturn($contentElement);
+        $contentElement->expects('get')->with('declaration')->andReturn($declarationElement);
 
         $this->urlHelper->shouldReceive('fromRoute')->with('continuation/declaration/print', [], [], true)->once()
             ->andReturn('URL');
@@ -264,30 +271,32 @@ final class DeclarationTest extends MockeryTestCase
         $this->translator->shouldReceive('translateReplace')
             ->with('undertakings_declaration_download', ['URL', 'print-declaration-form'])->once()
             ->andReturn('undertakings_declaration_download');
-        $contentElement->shouldReceive('get')->with('declarationDownload')->andReturn(
-            m::mock()->shouldReceive('setAttribute')->with('value', 'undertakings_declaration_download')->getMock()
+        $contentElement->expects('get')->with('declarationDownload')->andReturn(
+            m::mock()->expects('setAttribute')->with('value', 'undertakings_declaration_download')
+                ->andReturnNull()->getMock()
         );
-        $declarationElement->shouldReceive('setValue')->with('DECLARATIONS')->once();
-        $this->formHelper->shouldReceive('remove')->with($form, 'content->disabledReview')->once();
-        $this->formHelper->shouldReceive('remove')->with($form, 'form-actions->submit')->once();
-        $form->shouldReceive('get')->with('version')->andReturn($versionElement);
-        $versionElement->shouldReceive('setValue')->with(34)->once();
+        $declarationElement->shouldReceive('setValue')->with('DECLARATIONS')->once()->andReturnNull();
+        $this->formHelper->shouldReceive('remove')->with($form, 'content->disabledReview')->once()->andReturnNull();
+        $this->formHelper->shouldReceive('remove')->with($form, 'form-actions->submit')->once()->andReturnNull();
+        $form->expects('get')->with('version')->andReturn($versionElement);
+        $versionElement->shouldReceive('setValue')->with(34)->once()->andReturnNull();
 
-        $contentElement->shouldReceive('get')->with('review')->andReturn(
+        $contentElement->expects('get')->with('review')->andReturn(
             m::mock()->shouldReceive('setTokens')->with(['application.review-declarations.review.business-owner'])
-                ->once()->getMock()
+                ->once()
+                ->andReturnNull()->getMock()
         );
 
         $this->translator->shouldReceive('translateReplace')->with('undertakings_signed', ['NAME', '14/07/2017'])
             ->once()->andReturn('SIGNATURE_DETAILS');
         $form->shouldReceive('get')->with('signatureDetails')->once()->andReturn(
             m::mock()->shouldReceive('get')->with('signature')->once()->andReturn(
-                m::mock()->shouldReceive('setValue')->with('SIGNATURE_DETAILS')->once()->getMock()
+                m::mock()->shouldReceive('setValue')->with('SIGNATURE_DETAILS')->once()->andReturnNull()->getMock()
             )->getMock()
         );
 
-        $this->formHelper->shouldReceive('remove')->with($form, 'form-actions->sign')->once();
-        $this->formHelper->shouldReceive('remove')->with($form, 'content')->once();
+        $this->formHelper->shouldReceive('remove')->with($form, 'form-actions->sign')->once()->andReturnNull();
+        $this->formHelper->shouldReceive('remove')->with($form, 'content')->once()->andReturnNull();
 
         $continuationDetailData = [
             'declarations' => 'DECLARATIONS',
@@ -299,6 +308,6 @@ final class DeclarationTest extends MockeryTestCase
             'signatureType' => ['id' => RefData::SIGNATURE_TYPE_DIGITAL_SIGNATURE]
         ];
 
-        $this->assertEquals($form, $this->sut->getForm($continuationDetailData));
+        $this->assertSame($form, $this->sut->getForm($continuationDetailData));
     }
 }

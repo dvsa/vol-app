@@ -27,7 +27,7 @@ final class NysiisRestClientFactoryTest extends MockeryTestCase
         ];
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('config')->andReturn($config);
+        $mockSl->expects('get')->with('config')->andReturn($config);
         $sut = new NysiisRestClientFactory();
         $this->assertInstanceOf(NysiisRestClient::class, $sut->__invoke($mockSl, NysiisRestClient::class));
     }
@@ -51,7 +51,7 @@ final class NysiisRestClientFactoryTest extends MockeryTestCase
         ];
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('config')->andReturn($config);
+        $mockSl->expects('get')->with('config')->andReturn($config);
         $sut = new NysiisRestClientFactory();
         $sut->__invoke($mockSl, NysiisRestClient::class);
     }

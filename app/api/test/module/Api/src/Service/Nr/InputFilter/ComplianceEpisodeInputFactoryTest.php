@@ -25,10 +25,10 @@ final class ComplianceEpisodeInputFactoryTest extends MockeryTestCase
         $mockMemberStateFilter = m::mock(Filter\Format\MemberStateCode::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('FilterManager')->andReturnSelf();
-        $mockSl->shouldReceive('get')->with(Filter\Vrm::class)->andReturn($mockVrmFilter);
-        $mockSl->shouldReceive('get')->with(Filter\LicenceNumber::class)->andReturn($mockLicenceNumberFilter);
-        $mockSl->shouldReceive('get')->with(Filter\Format\MemberStateCode::class)->andReturn($mockMemberStateFilter);
+        $mockSl->expects('get')->with('FilterManager')->andReturnSelf();
+        $mockSl->expects('get')->with(Filter\Vrm::class)->andReturn($mockVrmFilter);
+        $mockSl->expects('get')->with(Filter\LicenceNumber::class)->andReturn($mockLicenceNumberFilter);
+        $mockSl->expects('get')->with(Filter\Format\MemberStateCode::class)->andReturn($mockMemberStateFilter);
 
         $sut = new ComplianceEpisodeInputFactory();
 

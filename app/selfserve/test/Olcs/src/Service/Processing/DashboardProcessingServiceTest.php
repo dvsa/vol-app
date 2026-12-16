@@ -44,9 +44,9 @@ final class DashboardProcessingServiceTest extends MockeryTestCase
         $sut = new DashboardProcessingService($tableService);
         $result = $sut->getTables($data);
 
-        $this->assertEquals($licences, $result['licences']);
-        $this->assertEquals($applications, $result['applications']);
-        $this->assertEquals($variations, $result['variations']);
+        $this->assertSame($licences, $result['licences']);
+        $this->assertSame($applications, $result['applications']);
+        $this->assertSame($variations, $result['variations']);
     }
 
     /**

@@ -56,9 +56,10 @@ final class CancelApplicationTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setStatus')
             ->with($this->refData[ApplicationEntity::APPLICATION_STATUS_CANCELLED])
             ->once()
-            ->shouldReceive('getId')
+            ->andReturnNull()
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($applicationId)
-            ->shouldReceive('getIsVariation')
+            ->shouldReceive('getIsVariation')->withNoArgs()
             ->andReturn(true)
             ->once()
             ->getMock();
@@ -70,7 +71,8 @@ final class CancelApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn($mockApplication)
             ->shouldReceive('save')
             ->with($mockApplication)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Application\CancelOutstandingFees::class,
@@ -97,22 +99,24 @@ final class CancelApplicationTest extends AbstractCommandHandlerTestCase
         $applicationId = 834;
         $command = Cmd::create(['id' => $applicationId]);
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(LicenceEntity::class)
             ->shouldReceive('setStatus')
             ->with($this->refData[LicenceEntity::LICENCE_STATUS_CANCELLED])
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockApplication = m::mock(ApplicationEntity::class)
             ->shouldReceive('setStatus')
             ->with($this->refData[ApplicationEntity::APPLICATION_STATUS_CANCELLED])
             ->once()
-            ->shouldReceive('getId')
+            ->andReturnNull()
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($applicationId)
-            ->shouldReceive('getIsVariation')
+            ->shouldReceive('getIsVariation')->withNoArgs()
             ->andReturn(false)
             ->once()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn($mockLicence)
             ->once()
             ->getMock();
@@ -124,12 +128,14 @@ final class CancelApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn($mockApplication)
             ->shouldReceive('save')
             ->with($mockApplication)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Licence']
             ->shouldReceive('save')
             ->with($mockLicence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Application\CancelOutstandingFees::class,

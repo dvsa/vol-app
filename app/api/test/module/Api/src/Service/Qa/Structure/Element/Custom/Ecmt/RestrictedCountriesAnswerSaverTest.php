@@ -19,6 +19,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Custom\Ecmt\RestrictedCountriesAn
 use Dvsa\Olcs\Api\Service\Qa\Structure\Element\NamedAnswerFetcher;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
 
 /**
  * RestrictedCountriesAnswerSaverTest
@@ -27,23 +28,23 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
 {
-    private $applicationStep;
+    private ApplicationStepEntity&m\MockInterface $applicationStep;
 
-    private $irhpApplication;
+    private IrhpApplicationEntity&m\MockInterface $irhpApplication;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $arrayCollection;
+    private ArrayCollection&m\MockInterface $arrayCollection;
 
-    private $irhpApplicationRepo;
+    private IrhpApplicationRepository&m\MockInterface $irhpApplicationRepo;
 
-    private $namedAnswerFetcher;
+    private NamedAnswerFetcher&m\MockInterface $namedAnswerFetcher;
 
-    private $genericAnswerWriter;
+    private GenericAnswerWriter&m\MockInterface $genericAnswerWriter;
 
-    private $stockBasedRestrictedCountryIdsProvider;
+    private StockBasedRestrictedCountryIdsProvider&m\MockInterface $stockBasedRestrictedCountryIdsProvider;
 
-    private $restrictedCountriesAnswerSaver;
+    private RestrictedCountriesAnswerSaver $restrictedCountriesAnswerSaver;
 
     #[\Override]
     public function setUp(): void
@@ -53,10 +54,10 @@ final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
         $this->irhpApplication = m::mock(IrhpApplicationEntity::class);
 
         $this->qaContext = m::mock(QaContext::class);
-        $this->qaContext->shouldReceive('getApplicationStepEntity')
+        $this->qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($this->applicationStep);
-        $this->qaContext->shouldReceive('getQaEntity')
+        $this->qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($this->irhpApplication);
 
@@ -67,7 +68,7 @@ final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
         $countryRepo = m::mock(CountryRepository::class);
 
         $arrayCollectionFactory = m::mock(ArrayCollectionFactory::class);
-        $arrayCollectionFactory->shouldReceive('create')
+        $arrayCollectionFactory->expects('create')
             ->withNoArgs()
             ->andReturn($this->arrayCollection);
 
@@ -109,17 +110,17 @@ final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
             ]
         ];
 
-        $this->namedAnswerFetcher->shouldReceive('fetch')
+        $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $postData, 'restrictedCountries')
             ->andReturn($restrictedCountries);
-        $this->namedAnswerFetcher->shouldReceive('fetch')
+        $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $postData, 'yesContent')
             ->andReturn($selectedRestrictedCountries);
 
-        $this->irhpApplicationRepo->shouldReceive('getReference')
+        $this->irhpApplicationRepo->expects('getReference')
             ->with(Country::class, $selectedCountry1Code)
             ->andReturn($selectedCountry1Reference);
-        $this->irhpApplicationRepo->shouldReceive('getReference')
+        $this->irhpApplicationRepo->expects('getReference')
             ->with(Country::class, $selectedCountry2Code)
             ->andReturn($selectedCountry2Reference);
 
@@ -127,27 +128,40 @@ final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
             ->with($selectedCountry1Reference)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->arrayCollection->shouldReceive('add')
             ->with($selectedCountry2Reference)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->irhpApplication->shouldReceive('getFirstIrhpPermitApplication->getIrhpPermitWindow->getIrhpPermitStock->getId')
+        $firstIrhpPermitApplication = m::mock(IrhpPermitApplication::class);
+        $this->irhpApplication
+            ->expects('getFirstIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($firstIrhpPermitApplication);
+        $irhpPermitWindow = m::mock();
+        $firstIrhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getId')->withNoArgs()
             ->andReturn($stockId);
 
         $this->irhpApplication->shouldReceive('updateCountries')
             ->with($this->arrayCollection)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpApplicationRepo->shouldReceive('save')
             ->with($this->irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->genericAnswerWriter->shouldReceive('write')
             ->with(
@@ -155,9 +169,10 @@ final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
                 true,
                 Question::QUESTION_TYPE_BOOLEAN
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $this->stockBasedRestrictedCountryIdsProvider->shouldReceive('getIds')
+        $this->stockBasedRestrictedCountryIdsProvider->expects('getIds')
             ->with($stockId)
             ->andReturn(['GR', 'HU', 'IT', 'RU']);
 
@@ -178,24 +193,23 @@ final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
             ]
         ];
 
-        $this->namedAnswerFetcher->shouldReceive('fetch')
+        $this->namedAnswerFetcher->expects('fetch')
             ->with($this->applicationStep, $postData, 'restrictedCountries')
             ->andReturn($restrictedCountries);
-        $this->namedAnswerFetcher->shouldReceive('fetch')
-            ->with($this->applicationStep, $postData, 'yesContent')
-            ->andReturn($selectedRestrictedCountries);
 
         $this->irhpApplication->shouldReceive('updateCountries')
             ->with($this->arrayCollection)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpApplicationRepo->shouldReceive('save')
             ->with($this->irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->genericAnswerWriter->shouldReceive('write')
             ->with(
@@ -203,7 +217,8 @@ final class RestrictedCountriesAnswerSaverTest extends MockeryTestCase
                 false,
                 Question::QUESTION_TYPE_BOOLEAN
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->restrictedCountriesAnswerSaver->save($this->qaContext, $postData);
     }

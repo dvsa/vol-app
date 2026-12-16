@@ -16,7 +16,7 @@ use Laminas\Form\Fieldset;
 
 final class LicencesAvailableTest extends TestCase
 {
-    private $licencesAvailable;
+    private LicencesAvailable $licencesAvailable;
 
     #[\Override]
     public function setUp(): void
@@ -60,7 +60,7 @@ final class LicencesAvailableTest extends TestCase
         ];
 
         $mockRadio = m::mock(Radio::class);
-        $mockRadio->shouldReceive('setValueOptions')->once()->with($valueOptions);
+        $mockRadio->shouldReceive('setValueOptions')->once()->with($valueOptions)->andReturnNull();
 
         $mockRadioVertical = m::mock(Fieldset::class);
         $mockRadioVertical->shouldReceive('get')->once()->with('licence')->andReturn($mockRadio);
@@ -72,7 +72,7 @@ final class LicencesAvailableTest extends TestCase
             ->andReturnUsing(
                 function (HtmlTranslated $htmlTranslated) {
                     $this->assertSame('7Content', $htmlTranslated->getName());
-                    $this->assertEquals(
+                    $this->assertSame(
                         LicencesAvailable::ECMT_RESTRICTED_HINT,
                         $htmlTranslated->getValue()
                     );
@@ -84,7 +84,7 @@ final class LicencesAvailableTest extends TestCase
         $mockForm = m::mock(Form::class);
         $mockForm->shouldReceive('get')->once()->with('fields')->andReturn($mockRadioVertical);
 
-        $this->assertEquals(
+        $this->assertSame(
             $inputData,
             $this->licencesAvailable->mapForFormOptions($inputData, $mockForm)
         );
@@ -144,7 +144,7 @@ final class LicencesAvailableTest extends TestCase
         ];
 
         $mockRadio = m::mock(Radio::class);
-        $mockRadio->shouldReceive('setValueOptions')->once()->with($valueOptions);
+        $mockRadio->shouldReceive('setValueOptions')->once()->with($valueOptions)->andReturnNull();
 
         $mockRadioVertical = m::mock(Fieldset::class);
         $mockRadioVertical->shouldReceive('get')->once()->with('licence')->andReturn($mockRadio);
@@ -152,7 +152,7 @@ final class LicencesAvailableTest extends TestCase
         $mockForm = m::mock(Form::class);
         $mockForm->shouldReceive('get')->once()->with('fields')->andReturn($mockRadioVertical);
 
-        $this->assertEquals(
+        $this->assertSame(
             $inputData,
             $this->licencesAvailable->mapForFormOptions($inputData, $mockForm)
         );
@@ -216,7 +216,7 @@ final class LicencesAvailableTest extends TestCase
         $outputData['warning'] = 'permits.irhp.bilateral.already-applied';
 
         $mockRadio = m::mock(Radio::class);
-        $mockRadio->shouldReceive('setValueOptions')->once()->with($valueOptions);
+        $mockRadio->shouldReceive('setValueOptions')->once()->with($valueOptions)->andReturnNull();
 
         $mockRadioVertical = m::mock(Fieldset::class);
         $mockRadioVertical->shouldReceive('get')->once()->with('licence')->andReturn($mockRadio);
@@ -224,7 +224,7 @@ final class LicencesAvailableTest extends TestCase
         $mockForm = m::mock(Form::class);
         $mockForm->shouldReceive('get')->once()->with('fields')->andReturn($mockRadioVertical);
 
-        $this->assertEquals(
+        $this->assertSame(
             $outputData,
             $this->licencesAvailable->mapForFormOptions($inputData, $mockForm)
         );

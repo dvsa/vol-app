@@ -35,19 +35,25 @@ final class AgreeTermsTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create([]);
 
         $loggedInUser = m::mock(UserEntity::class);
-        $loggedInUser->expects('getId')->andReturn($userId);
+        $loggedInUser->expects('getId')->withNoArgs()->andReturn($userId);
 
-        $this->mockedSmServices[AuthorizationService::class]->expects('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($loggedInUser);
 
         $this->mockedSmServices[CacheEncryption::class]->expects('removeCustomItems')
-            ->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, [$userId]);
+            ->with(CacheEncryption::USER_ACCOUNT_IDENTIFIER, [$userId])
+            ->andReturn([]);
 
         $userFromRepo = m::mock(UserEntity::class);
-        $userFromRepo->expects('agreeTermsAndConditions')->withNoArgs();
+        $userFromRepo->expects('agreeTermsAndConditions')->withNoArgs()->andReturnSelf();
 
         $this->repoMap['User']->expects('fetchById')->with($userId)->andReturn($userFromRepo);
-        $this->repoMap['User']->expects('save')->with($userFromRepo);
+        $this->repoMap['User']->expects('save')->with($userFromRepo)->andReturnNull();
 
         $expectedResult = [
             'id' => [
@@ -58,6 +64,6 @@ final class AgreeTermsTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expectedResult, $this->sut->handleCommand($command)->toArray());
+        $this->assertSame($expectedResult, $this->sut->handleCommand($command)->toArray());
     }
 }

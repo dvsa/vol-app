@@ -76,21 +76,23 @@ final class GrantDirectorChangeTest extends AbstractCommandHandlerTestCase
 
         $application = m::mock(ApplicationEntity::class)->makePartial();
 
-        $application->shouldReceive('getVariationType')->andReturn(
+        $application->expects('getVariationType')->withNoArgs()->andReturn(
             $this->refData[ApplicationEntity::VARIATION_TYPE_DIRECTOR_CHANGE]
         );
 
-        $application->shouldReceive('setStatus')->with($this->refData[ApplicationEntity::APPLICATION_STATUS_VALID]);
-        $application->shouldReceive('setGrantedDate')->with(m::type(DateTime::class));
+        $application->expects('setStatus')->with($this->refData[ApplicationEntity::APPLICATION_STATUS_VALID])
+            ->andReturnNull();
+        $application->expects('setGrantedDate')->with(m::type(DateTime::class))->andReturnNull();
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
         $this->repoMap['Application']
-            ->shouldReceive('save')
-            ->with($application);
+            ->expects('save')
+            ->with($application)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -108,10 +110,10 @@ final class GrantDirectorChangeTest extends AbstractCommandHandlerTestCase
 
         $application = m::mock(ApplicationEntity::class)->makePartial();
 
-        $application->shouldReceive('getVariationType')->andReturn(null);
+        $application->expects('getVariationType')->withNoArgs()->andReturn(null);
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -129,14 +131,14 @@ final class GrantDirectorChangeTest extends AbstractCommandHandlerTestCase
         );
 
         $nonDirectorChangeVariationRefData = m::mock(RefData::class)->makePartial();
-        $nonDirectorChangeVariationRefData->shouldReceive('getId')->andReturn('TEST_NON_DIRECTOR_CHANGE');
+        $nonDirectorChangeVariationRefData->expects('getId')->withNoArgs()->andReturn('TEST_NON_DIRECTOR_CHANGE');
 
         $application = m::mock(ApplicationEntity::class)->makePartial();
 
-        $application->shouldReceive('getVariationType')->andReturn($nonDirectorChangeVariationRefData);
+        $application->expects('getVariationType')->withNoArgs()->andReturn($nonDirectorChangeVariationRefData);
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 

@@ -19,38 +19,38 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class ForCpWithCountriesAndMultipleMatchingRangesProviderTest extends MockeryTestCase
 {
-    private $range1;
+    private array $range1;
 
-    private $range2;
+    private array $range2;
 
-    private $ranges;
+    private array $ranges;
 
-    private $applicationCountryIds;
+    private array $applicationCountryIds;
 
-    private $result;
+    private Result $result;
 
-    private $withFewestNonRequestedCountriesProvider;
+    private WithFewestNonRequestedCountriesProvider&m\MockInterface $withFewestNonRequestedCountriesProvider;
 
-    private $highestAvailabilityRangeSelector;
+    private HighestAvailabilityRangeSelector&m\MockInterface $highestAvailabilityRangeSelector;
 
-    private $rangesProvider;
+    private ForCpWithCountriesAndMultipleMatchingRangesProvider $rangesProvider;
 
     #[\Override]
     public function setUp(): void
     {
         $rangeEntity1Id = 47;
         $rangeEntity1 = m::mock(IrhpPermitRange::class);
-        $rangeEntity1->shouldReceive('getId')
+        $rangeEntity1->expects('getId')->withNoArgs()
             ->andReturn($rangeEntity1Id);
 
         $rangeEntity2Id = 49;
         $rangeEntity2 = m::mock(IrhpPermitRange::class);
-        $rangeEntity2->shouldReceive('getId')
+        $rangeEntity2->shouldReceive('getId')->withNoArgs()
             ->andReturn($rangeEntity2Id);
 
         $rangeEntity3Id = 55;
         $rangeEntity3 = m::mock(IrhpPermitRange::class);
-        $rangeEntity3->shouldReceive('getId')
+        $rangeEntity3->expects('getId')->withNoArgs()
             ->andReturn($rangeEntity3Id);
 
         $this->range1 = [
@@ -88,16 +88,16 @@ final class ForCpWithCountriesAndMultipleMatchingRangesProviderTest extends Mock
     {
         $matchingRanges = [$this->range2];
 
-        $this->withFewestNonRequestedCountriesProvider->shouldReceive('getRanges')
+        $this->withFewestNonRequestedCountriesProvider->expects('getRanges')
             ->with($this->applicationCountryIds, $this->ranges)
             ->andReturn($matchingRanges);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->range2,
             $this->rangesProvider->selectRange($this->result, $this->ranges, $this->applicationCountryIds)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 '    - more than one range found with most matching countries:',
                 '      - range with id 47 and countries RU, IT',
@@ -113,20 +113,20 @@ final class ForCpWithCountriesAndMultipleMatchingRangesProviderTest extends Mock
     {
         $matchingRanges = [$this->range1, $this->range2];
 
-        $this->withFewestNonRequestedCountriesProvider->shouldReceive('getRanges')
+        $this->withFewestNonRequestedCountriesProvider->expects('getRanges')
             ->with($this->applicationCountryIds, $this->ranges)
             ->andReturn($matchingRanges);
 
-        $this->highestAvailabilityRangeSelector->shouldReceive('getRange')
+        $this->highestAvailabilityRangeSelector->expects('getRange')
             ->with($this->result, $matchingRanges)
             ->andReturn($this->range1);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->range1,
             $this->rangesProvider->selectRange($this->result, $this->ranges, $this->applicationCountryIds)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 '    - more than one range found with most matching countries:',
                 '      - range with id 47 and countries RU, IT',

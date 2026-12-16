@@ -11,9 +11,9 @@ use Dvsa\Olcs\Api\Domain\Repository\UserPasswordReset as UserPasswordResetRepo;
 use Dvsa\Olcs\Api\Entity\EventHistory\EventHistoryType as EventHistoryTypeEntity;
 use Dvsa\Olcs\Api\Entity\User\UserPasswordReset as UserPasswordResetEntity;
 use Dvsa\Olcs\Api\Service\EventHistory\Creator as EventHistoryCreator;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Transfer\Command\Auth\ResetPassword as ResetPasswordCmd;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use Olcs\Logging\Log\Logger;
 
 class ResetPassword extends AbstractCommandHandler
@@ -28,7 +28,7 @@ class ResetPassword extends AbstractCommandHandler
     public const MSG_FAIL_DEBUG_LOG = '%s failed to reset password using cognito';
     public const MSG_FAIL_COGNITO_EXCEPTION = '%s failed to reset password due to cognito exception: %s';
 
-    public function __construct(private readonly ValidatableAdapterInterface $adapter, private readonly EventHistoryCreator $eventHistoryCreator)
+    public function __construct(private readonly IdentityProviderAdapterInterface $adapter, private readonly EventHistoryCreator $eventHistoryCreator)
     {
     }
 

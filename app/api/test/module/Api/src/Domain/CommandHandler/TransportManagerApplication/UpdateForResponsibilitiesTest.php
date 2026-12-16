@@ -89,7 +89,8 @@ final class UpdateForResponsibilitiesTest extends AbstractCommandHandlerTestCase
                 $this->refData['tmAppStatus']
             )
             ->once()
-            ->shouldReceive('getId')
+            ->andReturnNull()
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($id)
             ->once()
             ->getMock();
@@ -102,10 +103,11 @@ final class UpdateForResponsibilitiesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockTmApplication)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(
+        $this->assertSame(
             $result->toArray(),
             [
                 'id' => [

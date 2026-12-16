@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Dvsa\Olcs\Transfer\Command\System\UpdateFinancialStandingRate as Command;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use DateTime;
 
 /**
  * UpdateFinancialStandingRate command handler test
@@ -59,7 +60,8 @@ final class UpdateFinancialStandingRateTest extends AbstractCommandHandlerTestCa
             ->andReturn([])
             ->shouldReceive('save')
             ->once()
-            ->with($mockRate);
+            ->with($mockRate)
+            ->andReturnNull();
 
         $mockRate
             ->shouldReceive('setGoodsOrPsv')
@@ -86,7 +88,7 @@ final class UpdateFinancialStandingRateTest extends AbstractCommandHandlerTestCa
             ->once()
             ->with(
                 m::on(
-                    function ($arg) {
+                    function (DateTime $arg) {
                         $this->assertInstanceOf(\DateTime::class, $arg);
                         $this->assertSame('2015-09-10', $arg->format('Y-m-d'));
                         return true;
@@ -94,13 +96,13 @@ final class UpdateFinancialStandingRateTest extends AbstractCommandHandlerTestCa
                 )
             )
             ->andReturnSelf()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($id);
 
         $response = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['financialStandingRate' => $id], $response->getIds());
-        $this->assertEquals(['Financial Standing Rate updated'], $response->getMessages());
+        $this->assertSame(['financialStandingRate' => $id], $response->getIds());
+        $this->assertSame(['Financial Standing Rate updated'], $response->getMessages());
     }
 
     public static function dpHandleCommand(): \Iterator
@@ -161,14 +163,11 @@ final class UpdateFinancialStandingRateTest extends AbstractCommandHandlerTestCa
         $command = Command::create($params);
 
         $mockRate = m::mock(Entity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($id)
             ->getMock();
 
-        $mockExisting = m::mock(Entity::class)
-            ->shouldReceive('getId')
-            ->andReturn(99)
-            ->getMock();
+        $mockExisting = m::mock(Entity::class);
 
         $this->repoMap['FinancialStandingRate']
             ->shouldReceive('fetchUsingId')

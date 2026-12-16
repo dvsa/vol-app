@@ -16,6 +16,8 @@ use Dvsa\Olcs\Api\Service\Cqrs\CommandCreator;
 use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Text\Custom\EcmtRemoval\NoOfPermits\FeeCreator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use DateTime;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * FeeCreatorTest
@@ -41,11 +43,11 @@ final class FeeCreatorTest extends MockeryTestCase
         $outstandingIssueFee2Id = 78;
 
         $outstandingIssueFee1 = m::mock(FeeEntity::class);
-        $outstandingIssueFee1->shouldReceive('getId')
+        $outstandingIssueFee1->expects('getId')->withNoArgs()
             ->andReturn($outstandingIssueFee1Id);
 
         $outstandingIssueFee2 = m::mock(FeeEntity::class);
-        $outstandingIssueFee2->shouldReceive('getId')
+        $outstandingIssueFee2->expects('getId')->withNoArgs()
             ->andReturn($outstandingIssueFee2Id);
 
         $outstandingIssueFees = [
@@ -54,26 +56,28 @@ final class FeeCreatorTest extends MockeryTestCase
         ];
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
-        $irhpApplication->shouldReceive('getId')
+        $irhpApplication->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
-        $irhpApplication->shouldReceive('getLicence->getId')
+        $licence = m::mock(Licence::class);
+        $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()
             ->andReturn($licenceId);
-        $irhpApplication->shouldReceive('getOutstandingIrfoPermitFees')
+        $irhpApplication->expects('getOutstandingIrfoPermitFees')->withNoArgs()
             ->andReturn($outstandingIssueFees);
 
         $currentDateTime = m::mock(DateTime::class);
-        $currentDateTime->shouldReceive('format')
+        $currentDateTime->expects('format')
             ->with('Y-m-d')
             ->andReturn($currentDateFormatted);
 
         $feeType = m::mock(FeeTypeEntity::class);
-        $feeType->shouldReceive('getId')
+        $feeType->expects('getId')->withNoArgs()
             ->andReturn($feeTypeId);
-        $feeType->shouldReceive('getDescription')
+        $feeType->expects('getDescription')->withNoArgs()
             ->andReturn($feeTypeDescription);
 
         $feeTypeRepo = m::mock(FeeTypeRepository::class);
-        $feeTypeRepo->shouldReceive('getLatestByProductReference')
+        $feeTypeRepo->expects('getLatestByProductReference')
             ->with(FeeTypeEntity::FEE_TYPE_ECMT_REMOVAL_ISSUE_PRODUCT_REF)
             ->andReturn($feeType);
 
@@ -84,13 +88,13 @@ final class FeeCreatorTest extends MockeryTestCase
         $createFeeCommand = CreateFeeCmd::create([]);
 
         $commandCreator = m::mock(CommandCreator::class);
-        $commandCreator->shouldReceive('create')
+        $commandCreator->expects('create')
             ->with(CancelFeeCmd::class, ['id' => $outstandingIssueFee1Id])
             ->andReturn($cancelFeeCommand1);
-        $commandCreator->shouldReceive('create')
+        $commandCreator->expects('create')
             ->with(CancelFeeCmd::class, ['id' => $outstandingIssueFee2Id])
             ->andReturn($cancelFeeCommand2);
-        $commandCreator->shouldReceive('create')
+        $commandCreator->expects('create')
             ->with(
                 CreateFeeCmd::class,
                 [
@@ -108,16 +112,19 @@ final class FeeCreatorTest extends MockeryTestCase
         $commandHandlerManager = m::mock(CommandHandlerManager::class);
         $commandHandlerManager->shouldReceive('handleCommand')
             ->with($cancelFeeCommand1, false)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $commandHandlerManager->shouldReceive('handleCommand')
             ->with($cancelFeeCommand2, false)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $commandHandlerManager->shouldReceive('handleCommand')
             ->with($createFeeCommand, false)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $currentDateTimeFactory = m::mock(CurrentDateTimeFactory::class);
-        $currentDateTimeFactory->shouldReceive('create')
+        $currentDateTimeFactory->expects('create')->withNoArgs()
             ->andReturn($currentDateTime);
 
         $feeCreator = new FeeCreator(

@@ -9,14 +9,12 @@ use phpseclib3\Crypt\AES;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Entity\Types\EncryptedStringType;
+use Doctrine\DBAL\Types\Type;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Entity\Types\EncryptedStringType::class)]
 final class EncryptedStringTypeTest extends MockeryTestCase
 {
-    /**
-     * @var EncryptedStringType
-     */
-    private $sut;
+    private Type $sut;
 
     protected function setUp(): void
     {

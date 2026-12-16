@@ -29,10 +29,10 @@ final class ValidateIfTest extends MockeryTestCase
             ]
         );
 
-        $this->assertEquals('test', $sut->getContextField());
-        $this->assertEquals([null], $sut->getContextValues());
-        $this->assertEquals(false, $sut->getContextTruth());
-        $this->assertEquals(true, $sut->allowEmpty());
+        $this->assertSame('test', $sut->getContextField());
+        $this->assertSame([null], $sut->getContextValues());
+        $this->assertSame(false, $sut->getContextTruth());
+        $this->assertSame(true, $sut->allowEmpty());
     }
 
     /**
@@ -43,7 +43,7 @@ final class ValidateIfTest extends MockeryTestCase
         $mockValidator = m::mock(\Laminas\Validator\NotEmpty::class);
 
         $mockValidatorPluginManager = m::mock(\Laminas\Validator\ValidatorPluginManager::class);
-        $mockValidatorPluginManager->shouldReceive('get')->with('NotEmpty', [])->andReturn($mockValidator);
+        $mockValidatorPluginManager->expects('get')->with('NotEmpty', [])->andReturn($mockValidator);
 
         $sut = new ValidateIf();
         $sut->setValidatorPluginManager($mockValidatorPluginManager);
@@ -71,15 +71,15 @@ final class ValidateIfTest extends MockeryTestCase
 
         $mockValidatorChain = m::mock(\Laminas\Validator\ValidatorChain::class);
         $mockValidatorChain->shouldReceive('isValid')->with($value, $context)->andReturn($chainValid);
-        $mockValidatorChain->shouldReceive('getMessages')->andReturn($errorMessages);
+        $mockValidatorChain->shouldReceive('getMessages')->withNoArgs()->andReturn($errorMessages);
 
         $sut = new ValidateIf();
         $sut->setValidatorChain($mockValidatorChain);
         $sut->setOptions($options);
-        $this->assertEquals($expected, $sut->isValid($value, $context));
+        $this->assertSame($expected, $sut->isValid($value, $context));
 
         if (!$expected) {
-            $this->assertEquals($errorMessages, $sut->getMessages());
+            $this->assertSame($errorMessages, $sut->getMessages());
         }
     }
 
@@ -117,7 +117,7 @@ final class ValidateIfTest extends MockeryTestCase
     public function testIsValidInjecttPost(): void
     {
         $mockValidatorChain = m::mock(\Laminas\Validator\ValidatorChain::class);
-        $mockValidatorChain->shouldReceive('isValid')->with('XXX', ['bar' => 'VALUE'])->andReturn(true);
+        $mockValidatorChain->expects('isValid')->with('XXX', ['bar' => 'VALUE'])->andReturn(true);
 
         $_POST = ['foo' => ['bar' => 'VALUE']];
 
@@ -131,6 +131,6 @@ final class ValidateIfTest extends MockeryTestCase
         );
         $sut->setValidatorChain($mockValidatorChain);
 
-        $this->assertEquals(true, $sut->isValid('XXX'));
+        $this->assertSame(true, $sut->isValid('XXX'));
     }
 }

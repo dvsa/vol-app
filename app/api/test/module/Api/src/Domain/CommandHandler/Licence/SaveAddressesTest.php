@@ -141,45 +141,49 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $correspondenceCd = m::mock(ContactDetailsEntity::class)
-            ->shouldReceive('setFao')
+            ->expects('setFao')
             ->with('foo bar')
+            ->andReturnNull()
             ->shouldReceive('setEmailAddress')
-            ->with('contact@email.com')
-            ->shouldReceive('getVersion')
+            ->with('contact@email.com')->once()->andReturnNull()
+            ->shouldReceive('getVersion')->withNoArgs()->twice()
             ->andReturn(null, 1)
-            ->shouldReceive('getPhoneContacts')
+            ->shouldReceive('getPhoneContacts')->withNoArgs()->twice()
             ->andReturn(
                 m::mock()
                 ->shouldReceive('add')
                 ->times(2)
+                ->andReturnNull()
                 ->getMock()
             )
             ->getMock();
 
         $transportConsultantCd = m::mock(ContactDetailsEntity::class)
-            ->shouldReceive('setFao')
+            ->expects('setFao')
             ->with('A TC')
+            ->andReturnNull()
             ->shouldReceive('setEmailAddress')
-            ->with('tc@email.com')
+            ->with('tc@email.com')->once()->andReturnNull()
             ->shouldReceive('setWrittenPermissionToEngage')
-            ->with('Y')
-            ->shouldReceive('getVersion')
+            ->with('Y')->once()->andReturnNull()
+            ->shouldReceive('getVersion')->withNoArgs()->twice()
             ->andReturn(null, 1)
-            ->shouldReceive('getPhoneContacts')
+            ->shouldReceive('getPhoneContacts')->withNoArgs()->twice()
             ->andReturn(
                 m::mock()
                 ->shouldReceive('add')
                 ->times(2)
+                ->andReturnNull()
                 ->getMock()
             )
             ->getMock();
 
         $licence = m::mock(LicenceEntity::class)
             ->makePartial()
-            ->shouldReceive('setCorrespondenceCd')
-            ->shouldReceive('getCorrespondenceCd')
+            ->expects('setCorrespondenceCd')->andReturnNull()
+            ->shouldReceive('getCorrespondenceCd')->withNoArgs()->times(4)
             ->andReturn($correspondenceCd)
-            ->shouldReceive('getTransportConsultantCd')
+            ->shouldReceive('getTransportConsultantCd')->withNoArgs()->twice()
             ->andReturn($transportConsultantCd)
             ->getMock();
 
@@ -258,21 +262,25 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($licence)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['ContactDetails']->shouldReceive('save')
+        $this->repoMap['ContactDetails']->expects('save')
             ->with($correspondenceCd)
+            ->andReturnNull()
             ->shouldReceive('save')
-            ->with($transportConsultantCd);
+            ->with($transportConsultantCd)->once()->andReturnNull();
 
         $this->repoMap['PhoneContact']->shouldReceive('save')
             // correspondence phone contact +
             // transport consultant phone contacts
-            ->times(4);
+            ->times(4)
+            ->andReturnNull();
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($correspondenceCd, EventHistoryTypeEntity::EVENT_CODE_CHANGE_CORRESPONDENCE_ADDRESS, null, $licence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -315,17 +323,17 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
     private function expectSmsCorrespondenceSetup(Cmd $command, $phoneContacts): array
     {
         $correspondenceCd = m::mock(ContactDetailsEntity::class)
-            ->shouldReceive('setFao')
-            ->shouldReceive('setEmailAddress')
-            ->shouldReceive('getVersion')
+            ->expects('setFao')->with('foo bar')->andReturnNull()
+            ->shouldReceive('setEmailAddress')->with('contact@email.com')->once()->andReturnNull()
+            ->shouldReceive('getVersion')->withNoArgs()->twice()
             ->andReturn(1)
-            ->shouldReceive('getPhoneContacts')
+            ->shouldReceive('getPhoneContacts')->withNoArgs()
             ->andReturn($phoneContacts)
             ->getMock();
 
         $licence = m::mock(LicenceEntity::class)
             ->makePartial()
-            ->shouldReceive('getCorrespondenceCd')
+            ->shouldReceive('getCorrespondenceCd')->withNoArgs()->times(4)
             ->andReturn($correspondenceCd)
             ->getMock();
 
@@ -350,12 +358,12 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
             $result
         );
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($licence)
             ->shouldReceive('save')
-            ->with($licence);
-        $this->repoMap['ContactDetails']->shouldReceive('save')->with($correspondenceCd);
+            ->with($licence)->once()->andReturnNull();
+        $this->repoMap['ContactDetails']->expects('save')->with($correspondenceCd)->andReturnNull();
 
         return [$licence, $correspondenceCd];
     }
@@ -373,11 +381,12 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['PhoneContact']->shouldReceive('save')
             ->once()
-            ->with(m::on(function ($pc) {
+            ->with(m::on(function (PhoneContactEntity $pc) {
                 return $pc instanceof PhoneContactEntity
                     && $pc->getPhoneContactType()->getId() === PhoneContactEntity::TYPE_SMS
                     && $pc->getPhoneNumber() === '+447700900123';
-            }));
+            }))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -401,11 +410,10 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
         $existing = m::mock(PhoneContactEntity::class)->makePartial();
         $existing->setContactDetails($correspondenceCd);
         $existing->setPhoneNumber('+447700900123');
-        $existing->shouldReceive('getVersion')->andReturn(3);
-        $existing->shouldReceive('getId')->andReturn(99);
+        $existing->expects('getVersion')->withNoArgs()->andReturn(3);
 
-        $this->repoMap['PhoneContact']->shouldReceive('fetchById')->with(99, m::any(), 3)->andReturn($existing);
-        $this->repoMap['PhoneContact']->shouldReceive('save')->once()->with($existing);
+        $this->repoMap['PhoneContact']->expects('fetchById')->with(99, Query::HYDRATE_OBJECT, 3)->andReturn($existing);
+        $this->repoMap['PhoneContact']->shouldReceive('save')->once()->with($existing)->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -419,7 +427,7 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
         $row = m::mock(PhoneContactEntity::class)->makePartial();
         $row->setPhoneContactType(new RefData($type));
         $row->setPhoneNumber($number);
-        $row->shouldReceive('getId')->andReturn($id);
+        $row->shouldReceive('getId')->withNoArgs()->andReturn($id);
 
         return $row;
     }
@@ -434,14 +442,15 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
         ]));
 
         $existing = $this->smsRow(99, '+447700900123');
-        $existing->shouldReceive('getVersion')->andReturn(3, 4);
+        $existing->shouldReceive('getVersion')->withNoArgs()->twice()->andReturn(3, 4);
         $phoneContacts = new \Doctrine\Common\Collections\ArrayCollection([$existing]);
         [$licence] = $this->expectSmsCorrespondenceSetup($command, $phoneContacts);
 
-        $this->repoMap['PhoneContact']->shouldReceive('save')->once()->with($existing);
+        $this->repoMap['PhoneContact']->shouldReceive('save')->once()->with($existing)->andReturnNull();
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->once()
-            ->with($existing, EventHistoryTypeEntity::EVENT_CODE_CHANGE_CORRESPONDENCE_ADDRESS, null, $licence);
+            ->with($existing, EventHistoryTypeEntity::EVENT_CODE_CHANGE_CORRESPONDENCE_ADDRESS, null, $licence)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -468,10 +477,10 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
         $second->setContactDetails($correspondenceCd);
 
         if ($postedId !== '') {
-            $this->repoMap['PhoneContact']->shouldReceive('fetchById')->with(99, m::any(), 3)->andReturn($second);
+            $this->repoMap['PhoneContact']->expects('fetchById')->with(99, Query::HYDRATE_OBJECT, 3)->andReturn($second);
         }
-        $this->repoMap['PhoneContact']->shouldReceive('delete')->once()->with($first);
-        $this->repoMap['PhoneContact']->shouldReceive('delete')->once()->with($second);
+        $this->repoMap['PhoneContact']->shouldReceive('delete')->once()->with($first)->andReturnNull();
+        $this->repoMap['PhoneContact']->shouldReceive('delete')->once()->with($second)->andReturnNull();
         $this->repoMap['PhoneContact']->shouldReceive('delete')->never()->with($primary);
 
         $result = $this->sut->handleCommand($command);
@@ -485,18 +494,18 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
     private function licenceWithCorrespondence(Cmd $command, ?int $addressId = null): array
     {
         $address = m::mock(AddressEntity::class);
-        $address->shouldReceive('getId')->andReturn($addressId);
+        $address->shouldReceive('getId')->withNoArgs()->andReturn($addressId);
 
         $correspondenceCd = m::mock(ContactDetailsEntity::class)->makePartial();
-        $correspondenceCd->shouldReceive('getAddress')->andReturn($address);
-        $correspondenceCd->shouldReceive('getVersion')->andReturn(1);
+        $correspondenceCd->shouldReceive('getAddress')->withNoArgs()->andReturn($address);
+        $correspondenceCd->shouldReceive('getVersion')->withNoArgs()->andReturn(1);
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
-        $licence->shouldReceive('getCorrespondenceCd')->andReturn($correspondenceCd);
+        $licence->shouldReceive('getCorrespondenceCd')->withNoArgs()->andReturn($correspondenceCd);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')->with($command)->andReturn($licence);
+        $this->repoMap['Licence']->expects('fetchUsingId')->with($command)->andReturn($licence);
         $this->repoMap['Licence']->shouldReceive('save')->never();
-        $this->repoMap['ContactDetails']->shouldReceive('save');
+        $this->repoMap['ContactDetails']->shouldReceive('save')->andReturnNull();
 
         return [$licence, $correspondenceCd];
     }
@@ -517,9 +526,8 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
 
         $otherRow = m::mock(PhoneContactEntity::class)->makePartial();
         $otherRow->setContactDetails(m::mock(ContactDetailsEntity::class));
-        $otherRow->shouldReceive('getId')->andReturn(55);
 
-        $this->repoMap['PhoneContact']->shouldReceive('fetchById')->with(55, m::any(), 2)->andReturn($otherRow);
+        $this->repoMap['PhoneContact']->expects('fetchById')->with(55, Query::HYDRATE_OBJECT, 2)->andReturn($otherRow);
         $this->repoMap['PhoneContact']->shouldReceive('save')->never();
         $this->repoMap['PhoneContact']->shouldReceive('delete')->never();
 
@@ -555,12 +563,12 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
         $result->setFlag('hasChanged', true);
         $this->expectedSideEffect(SaveAddress::class, [], $result);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')->with($command)->andReturn($licence);
+        $this->repoMap['Licence']->expects('fetchUsingId')->with($command)->andReturn($licence);
         $this->references[ContactDetailsEntity::class][900] = $newCd;
-        $this->repoMap['Licence']->shouldReceive('save')->once()->with($licence);
-        $this->repoMap['ContactDetails']->shouldReceive('save')->with($newCd);
-        $this->repoMap['PhoneContact']->shouldReceive('fetchById')->with(55, m::any(), 2)->andReturn($row);
-        $this->repoMap['PhoneContact']->shouldReceive('save')->once()->with($row);
+        $this->repoMap['Licence']->shouldReceive('save')->once()->with($licence)->andReturnNull();
+        $this->repoMap['ContactDetails']->expects('save')->with($newCd)->andReturnNull();
+        $this->repoMap['PhoneContact']->expects('fetchById')->with(55, Query::HYDRATE_OBJECT, 2)->andReturn($row);
+        $this->repoMap['PhoneContact']->shouldReceive('save')->once()->with($row)->andReturnNull();
 
         $this->sut->handleCommand($command);
 
@@ -612,7 +620,7 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($this->smsCommandData(['phone_sms' => '0906 123 4567']));
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')->with($command)->andReturn($licence);
+        $this->repoMap['Licence']->expects('fetchUsingId')->with($command)->andReturn($licence);
 
         try {
             $this->sut->handleCommand($command);
@@ -678,17 +686,18 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $correspondenceCd = m::mock(ContactDetailsEntity::class)
-            ->shouldReceive('setFao')
+            ->expects('setFao')
             ->with('foo bar')
+            ->andReturnNull()
             ->shouldReceive('setEmailAddress')
-            ->with('contact@email.com')
-            ->shouldReceive('getVersion')
+            ->with('contact@email.com')->once()->andReturnNull()
+            ->shouldReceive('getVersion')->withNoArgs()->twice()
             ->andReturn(1)
             ->getMock();
 
         $licence = m::mock(LicenceEntity::class)
             ->makePartial()
-            ->shouldReceive('getCorrespondenceCd')
+            ->shouldReceive('getCorrespondenceCd')->withNoArgs()->times(4)
             ->andReturn($correspondenceCd)
             ->getMock();
 
@@ -722,36 +731,35 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($licence)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['ContactDetails']->shouldReceive('save')
-            ->with($correspondenceCd);
+        $this->repoMap['ContactDetails']->expects('save')
+            ->with($correspondenceCd)
+            ->andReturnNull();
 
         $this->repoMap['PhoneContact']->shouldReceive('save')
             ->times(2)
+            ->andReturnNull()
             ->shouldReceive('fetchById')
-            ->with(1, 1, 1)
+            ->with(1, 1, 1)->once()
             ->andReturn(
                 m::mock(PhoneContactEntity::class)
                 ->makePartial()
-                ->shouldReceive('setContactDetails')
-                ->with($correspondenceCd)
-                ->shouldReceive('getContactDetails')
+                ->shouldReceive('getContactDetails')->withNoArgs()->once()
                 ->andReturn($correspondenceCd)
-                ->shouldReceive('getVersion')
+                ->shouldReceive('getVersion')->withNoArgs()->once()
                 ->andReturn(2)
                 ->getMock()
             )
             ->shouldReceive('fetchById')
-            ->with(2, 1, 1)
+            ->with(2, 1, 1)->once()
             ->andReturn(
                 m::mock(PhoneContactEntity::class)
                 ->makePartial()
-                ->shouldReceive('setContactDetails')
-                ->with($correspondenceCd)
-                ->shouldReceive('getContactDetails')
+                ->shouldReceive('getContactDetails')->withNoArgs()->once()
                 ->andReturn($correspondenceCd)
-                ->shouldReceive('getVersion')
+                ->shouldReceive('getVersion')->withNoArgs()->once()
                 ->andReturn(2)
                 ->getMock()
             )
@@ -759,7 +767,8 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with(m::type(PhoneContactEntity::class), EventHistoryTypeEntity::EVENT_CODE_CHANGE_CORRESPONDENCE_ADDRESS, null, $licence)
-            ->twice();
+            ->twice()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -808,24 +817,26 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $correspondenceCd = m::mock(ContactDetailsEntity::class)
-            ->shouldReceive('setFao')
+            ->expects('setFao')
             ->with('foo bar')
+            ->andReturnNull()
             ->shouldReceive('setEmailAddress')
-            ->with('contact@email.com')
-            ->shouldReceive('getVersion')
+            ->with('contact@email.com')->once()->andReturnNull()
+            ->shouldReceive('getVersion')->withNoArgs()->twice()
             ->andReturn(1)
-            ->shouldReceive('getPhoneContacts')
+            ->shouldReceive('getPhoneContacts')->withNoArgs()->twice()
             ->andReturn(
                 m::mock()
                 ->shouldReceive('removeElement')
                 ->times(2)
+                ->andReturnNull()
                 ->getMock()
             )
             ->getMock();
 
         $licence = m::mock(LicenceEntity::class)
             ->makePartial()
-            ->shouldReceive('getCorrespondenceCd')
+            ->shouldReceive('getCorrespondenceCd')->withNoArgs()->times(4)
             ->andReturn($correspondenceCd)
             ->getMock();
 
@@ -859,36 +870,35 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($licence)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['ContactDetails']->shouldReceive('save')
-            ->with($correspondenceCd);
+        $this->repoMap['ContactDetails']->expects('save')
+            ->with($correspondenceCd)
+            ->andReturnNull();
 
         $this->repoMap['PhoneContact']->shouldReceive('delete')
             ->times(2)
+            ->andReturnNull()
             ->shouldReceive('fetchById')
-            ->with(1, 1, 1)
+            ->with(1, 1, 1)->once()
             ->andReturn(
                 m::mock(PhoneContactEntity::class)
                 ->makePartial()
-                ->shouldReceive('setContactDetails')
-                ->with($correspondenceCd)
-                ->shouldReceive('getContactDetails')
+                ->shouldReceive('getContactDetails')->withNoArgs()->once()
                 ->andReturn($correspondenceCd)
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()->once()
                 ->andReturn(1)
                 ->getMock()
             )
             ->shouldReceive('fetchById')
-            ->with(2, 1, 1)
+            ->with(2, 1, 1)->once()
             ->andReturn(
                 m::mock(PhoneContactEntity::class)
                 ->makePartial()
-                ->shouldReceive('setContactDetails')
-                ->with($correspondenceCd)
-                ->shouldReceive('getContactDetails')
+                ->shouldReceive('getContactDetails')->withNoArgs()->once()
                 ->andReturn($correspondenceCd)
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()->once()
                 ->andReturn(2)
                 ->getMock()
             )
@@ -944,25 +954,27 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $correspondenceCd = m::mock(ContactDetailsEntity::class)
-            ->shouldReceive('setFao')
+            ->expects('setFao')
             ->with('foo bar')
+            ->andReturnNull()
             ->shouldReceive('setEmailAddress')
-            ->with('contact@email.com')
-            ->shouldReceive('getVersion')
+            ->with('contact@email.com')->once()->andReturnNull()
+            ->shouldReceive('getVersion')->withNoArgs()->twice()
             ->andReturn(1)
             ->getMock();
 
         $transportConsultantCd = m::mock(ContactDetailsEntity::class);
         $transportConsultantAddress = m::mock(AddressEntity::class);
-        $transportConsultantCd->shouldReceive('getAddress')->andReturn($transportConsultantAddress);
+        $transportConsultantCd->shouldReceive('getAddress')
+            ->withNoArgs()->twice()->andReturn($transportConsultantAddress);
         $licence = m::mock(LicenceEntity::class)
             ->makePartial()
-            ->shouldReceive('getCorrespondenceCd')
+            ->shouldReceive('getCorrespondenceCd')->withNoArgs()->times(4)
             ->andReturn($correspondenceCd)
-            ->shouldReceive('getTransportConsultantCd')
+            ->shouldReceive('getTransportConsultantCd')->withNoArgs()->twice()
             ->andReturn($transportConsultantCd)
             ->shouldReceive('setTransportConsultantCd')
-            ->with(null)
+            ->with(null)->once()->andReturnNull()
             ->getMock();
 
         $this->expectedLicenceCacheClear($licence);
@@ -995,34 +1007,34 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($licence)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['ContactDetails']->shouldReceive('save')
-            ->with($correspondenceCd);
-        $this->repoMap['ContactDetails']->shouldReceive('delete')
-            ->with($transportConsultantCd);
+        $this->repoMap['ContactDetails']->expects('save')
+            ->with($correspondenceCd)
+            ->andReturnNull();
+        $this->repoMap['ContactDetails']->expects('delete')
+            ->with($transportConsultantCd)
+            ->andReturnNull();
 
         $this->repoMap['PhoneContact']->shouldReceive('save')
             ->times(2)
+            ->andReturnNull()
             ->shouldReceive('fetchById')
-            ->with(1, 1, 1)
+            ->with(1, 1, 1)->once()
             ->andReturn(
                 m::mock(PhoneContactEntity::class)
                 ->makePartial()
-                ->shouldReceive('setContactDetails')
-                ->with($correspondenceCd)
-                ->shouldReceive('getContactDetails')
+                ->shouldReceive('getContactDetails')->withNoArgs()->once()
                 ->andReturn($correspondenceCd)
                 ->getMock()
             )
             ->shouldReceive('fetchById')
-            ->with(2, 1, 1)
+            ->with(2, 1, 1)->once()
             ->andReturn(
                 m::mock(PhoneContactEntity::class)
                 ->makePartial()
-                ->shouldReceive('setContactDetails')
-                ->with($correspondenceCd)
-                ->shouldReceive('getContactDetails')
+                ->shouldReceive('getContactDetails')->withNoArgs()->once()
                 ->andReturn($correspondenceCd)
                 ->getMock()
             )
@@ -1030,10 +1042,12 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Address']->shouldReceive('delete')
                                  ->once()
-                                 ->with($transportConsultantAddress);
+                                 ->with($transportConsultantAddress)
+                                 ->andReturnNull();
         $this->repoMap['Address']->shouldReceive('refresh')
                                  ->once()
-                                 ->with($transportConsultantAddress);
+                                 ->with($transportConsultantAddress)
+                                 ->andReturnNull();
         $result = $this->sut->handleCommand($command);
 
         $expected = [
@@ -1083,22 +1097,21 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $correspondenceCd = m::mock(ContactDetailsEntity::class)
-            ->shouldReceive('setFao')
+            ->expects('setFao')
             ->with('foo bar')
+            ->andReturnNull()
             ->shouldReceive('setEmailAddress')
-            ->with('contact@email.com')
-            ->shouldReceive('getVersion')
+            ->with('contact@email.com')->once()->andReturnNull()
+            ->shouldReceive('getVersion')->withNoArgs()->twice()
             ->andReturn(1)
             ->getMock();
 
         $licence = m::mock(LicenceEntity::class)
             ->makePartial()
-            ->shouldReceive('getCorrespondenceCd')
+            ->shouldReceive('getCorrespondenceCd')->withNoArgs()->times(4)
             ->andReturn($correspondenceCd)
-            ->shouldReceive('getTransportConsultantCd')
+            ->shouldReceive('getTransportConsultantCd')->withNoArgs()->once()
             ->andReturn(null)
-            ->shouldReceive('setTransportConsultantCd')
-            ->with(null)
             ->getMock();
 
         $this->expectedLicenceCacheClear($licence);
@@ -1131,32 +1144,31 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($licence)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['ContactDetails']->shouldReceive('save')
-            ->with($correspondenceCd);
+        $this->repoMap['ContactDetails']->expects('save')
+            ->with($correspondenceCd)
+            ->andReturnNull();
 
         $this->repoMap['PhoneContact']->shouldReceive('save')
             ->times(2)
+            ->andReturnNull()
             ->shouldReceive('fetchById')
-            ->with(1, 1, 1)
+            ->with(1, 1, 1)->once()
             ->andReturn(
                 m::mock(PhoneContactEntity::class)
                     ->makePartial()
-                    ->shouldReceive('setContactDetails')
-                    ->with($correspondenceCd)
-                    ->shouldReceive('getContactDetails')
+                    ->shouldReceive('getContactDetails')->withNoArgs()->once()
                     ->andReturn($correspondenceCd)
                     ->getMock()
             )
             ->shouldReceive('fetchById')
-            ->with(2, 1, 1)
+            ->with(2, 1, 1)->once()
             ->andReturn(
                 m::mock(PhoneContactEntity::class)
                     ->makePartial()
-                    ->shouldReceive('setContactDetails')
-                    ->with($correspondenceCd)
-                    ->shouldReceive('getContactDetails')
+                    ->shouldReceive('getContactDetails')->withNoArgs()->once()
                     ->andReturn($correspondenceCd)
                     ->getMock()
             )
@@ -1170,7 +1182,7 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
             'flags' => ['isDirty' => false, 'hasChanged' => false]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleExistingCorrespondenceUpdateWithNoChangeAndDeletedTcWithoutAddress(): void
@@ -1209,24 +1221,25 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $correspondenceCd = m::mock(ContactDetailsEntity::class)
-            ->shouldReceive('setFao')
+            ->expects('setFao')
             ->with('foo bar')
+            ->andReturnNull()
             ->shouldReceive('setEmailAddress')
-            ->with('contact@email.com')
-            ->shouldReceive('getVersion')
+            ->with('contact@email.com')->once()->andReturnNull()
+            ->shouldReceive('getVersion')->withNoArgs()->twice()
             ->andReturn(1)
             ->getMock();
 
         $transportConsultantCd = m::mock(ContactDetailsEntity::class);
-        $transportConsultantCd->shouldReceive('getAddress')->andReturn(null);
+        $transportConsultantCd->expects('getAddress')->withNoArgs()->andReturn(null);
         $licence = m::mock(LicenceEntity::class)
             ->makePartial()
-            ->shouldReceive('getCorrespondenceCd')
+            ->shouldReceive('getCorrespondenceCd')->withNoArgs()->times(4)
             ->andReturn($correspondenceCd)
-            ->shouldReceive('getTransportConsultantCd')
+            ->shouldReceive('getTransportConsultantCd')->withNoArgs()->twice()
             ->andReturn($transportConsultantCd)
             ->shouldReceive('setTransportConsultantCd')
-            ->with(null)
+            ->with(null)->once()->andReturnNull()
             ->getMock();
 
         $this->expectedLicenceCacheClear($licence);
@@ -1259,34 +1272,34 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($licence)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->repoMap['ContactDetails']->shouldReceive('save')
-            ->with($correspondenceCd);
-        $this->repoMap['ContactDetails']->shouldReceive('delete')
-            ->with($transportConsultantCd);
+        $this->repoMap['ContactDetails']->expects('save')
+            ->with($correspondenceCd)
+            ->andReturnNull();
+        $this->repoMap['ContactDetails']->expects('delete')
+            ->with($transportConsultantCd)
+            ->andReturnNull();
 
         $this->repoMap['PhoneContact']->shouldReceive('save')
             ->times(2)
+            ->andReturnNull()
             ->shouldReceive('fetchById')
-            ->with(1, 1, 1)
+            ->with(1, 1, 1)->once()
             ->andReturn(
                 m::mock(PhoneContactEntity::class)
                     ->makePartial()
-                    ->shouldReceive('setContactDetails')
-                    ->with($correspondenceCd)
-                    ->shouldReceive('getContactDetails')
+                    ->shouldReceive('getContactDetails')->withNoArgs()->once()
                     ->andReturn($correspondenceCd)
                     ->getMock()
             )
             ->shouldReceive('fetchById')
-            ->with(2, 1, 1)
+            ->with(2, 1, 1)->once()
             ->andReturn(
                 m::mock(PhoneContactEntity::class)
                     ->makePartial()
-                    ->shouldReceive('setContactDetails')
-                    ->with($correspondenceCd)
-                    ->shouldReceive('getContactDetails')
+                    ->shouldReceive('getContactDetails')->withNoArgs()->once()
                     ->andReturn($correspondenceCd)
                     ->getMock()
             )
@@ -1302,6 +1315,6 @@ final class SaveAddressesTest extends AbstractCommandHandlerTestCase
             'flags' => ['isDirty' => true, 'hasChanged' => true]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

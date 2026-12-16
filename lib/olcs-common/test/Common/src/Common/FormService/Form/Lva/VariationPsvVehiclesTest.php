@@ -8,6 +8,7 @@ use Laminas\Form\Form;
 use Mockery as m;
 use Common\FormService\Form\Lva\VariationPsvVehicles;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\FieldsetInterface;
 
 /**
  * Variation Psv Vehicles Test
@@ -32,14 +33,15 @@ final class VariationPsvVehiclesTest extends AbstractLvaFormServiceTestCase
         // Mocks
         $mockForm = m::mock(\Common\Form\Form::class);
 
-        $mockForm->shouldReceive('has')->with('form-actions')->andReturn(false);
+        $mockForm->shouldReceive('has')->with('form-actions')->times(3)->andReturn(false);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with($this->formName)
             ->andReturn($mockForm)
             ->shouldReceive('remove')
             ->once()
-            ->with($mockForm, 'shareInfo');
+            ->with($mockForm, 'shareInfo')
+            ->andReturnNull();
 
         $form = $this->sut->getForm();
 
@@ -49,26 +51,27 @@ final class VariationPsvVehiclesTest extends AbstractLvaFormServiceTestCase
     #[\Override]
     public function testGetForm(): void
     {
-        $formActions = m::mock(\Laminas\Form\ElementInterface::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('save');
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('cancel');
-        $formActions->shouldReceive('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
+        $formActions = m::mock(FieldsetInterface::class);
+        $formActions->expects('has')->with('save')->andReturn(true);
+        $formActions->shouldReceive('remove')->once()->with('save')->andReturnNull();
+        $formActions->expects('has')->with('cancel')->andReturn(true);
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
+        $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
 
         // Mocks
         $mockForm = m::mock(\Common\Form\Form::class);
 
-        $mockForm->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $mockForm->shouldReceive('has')->with('form-actions')->times(3)->andReturn(true);
+        $mockForm->shouldReceive('get')->with('form-actions')->times(3)->andReturn($formActions);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with($this->formName)
             ->andReturn($mockForm)
             ->shouldReceive('remove')
             ->once()
-            ->with($mockForm, 'shareInfo');
+            ->with($mockForm, 'shareInfo')
+            ->andReturnNull();
 
         $form = $this->sut->getForm();
 

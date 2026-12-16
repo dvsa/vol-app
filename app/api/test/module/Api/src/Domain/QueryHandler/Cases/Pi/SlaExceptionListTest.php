@@ -32,24 +32,24 @@ final class SlaExceptionListTest extends QueryHandlerTestCase
     {
         // Create mock SLA exceptions
         $slaException1 = m::mock(SlaExceptionEntity::class);
-        $slaException1->shouldReceive('getId')->andReturn(1);
-        $slaException1->shouldReceive('getSlaDescription')->andReturn('Standard processing time');
-        $slaException1->shouldReceive('getSlaExceptionDescription')->andReturn('Exception for complex cases');
-        $slaException1->shouldReceive('getEffectiveFrom')->andReturn(new \DateTime('2024-01-01'));
-        $slaException1->shouldReceive('getEffectiveTo')->andReturn(new \DateTime('2024-12-31'));
+        $slaException1->expects('getId')->withNoArgs()->andReturn(1);
+        $slaException1->expects('getSlaDescription')->withNoArgs()->andReturn('Standard processing time');
+        $slaException1->expects('getSlaExceptionDescription')->withNoArgs()->andReturn('Exception for complex cases');
+        $slaException1->expects('getEffectiveFrom')->withNoArgs()->andReturn(new \DateTime('2024-01-01'));
+        $slaException1->expects('getEffectiveTo')->withNoArgs()->andReturn(new \DateTime('2024-12-31'));
 
         $slaException2 = m::mock(SlaExceptionEntity::class);
-        $slaException2->shouldReceive('getId')->andReturn(2);
-        $slaException2->shouldReceive('getSlaDescription')->andReturn('Fast track processing');
-        $slaException2->shouldReceive('getSlaExceptionDescription')->andReturn('Emergency exception');
-        $slaException2->shouldReceive('getEffectiveFrom')->andReturn(new \DateTime('2024-06-01'));
-        $slaException2->shouldReceive('getEffectiveTo')->andReturn(null);
+        $slaException2->expects('getId')->withNoArgs()->andReturn(2);
+        $slaException2->expects('getSlaDescription')->withNoArgs()->andReturn('Fast track processing');
+        $slaException2->expects('getSlaExceptionDescription')->withNoArgs()->andReturn('Emergency exception');
+        $slaException2->expects('getEffectiveFrom')->withNoArgs()->andReturn(new \DateTime('2024-06-01'));
+        $slaException2->expects('getEffectiveTo')->withNoArgs()->andReturn(null);
 
         $mockExceptions = [$slaException1, $slaException2];
 
         // Mock repository call
         $this->repoMap['SlaException']
-            ->shouldReceive('fetchActive')
+            ->shouldReceive('fetchActive')->withNoArgs()
             ->andReturn($mockExceptions)
             ->once();
 
@@ -62,23 +62,23 @@ final class SlaExceptionListTest extends QueryHandlerTestCase
         $this->assertArrayHasKey('result', $result);
         $this->assertArrayHasKey('count', $result);
 
-        $this->assertEquals(2, $result['count']);
+        $this->assertSame(2, $result['count']);
         $this->assertCount(2, $result['result']);
 
         // Check first result
         $firstResult = $result['result'][0];
-        $this->assertEquals(1, $firstResult['id']);
-        $this->assertEquals('Standard processing time', $firstResult['slaDescription']);
-        $this->assertEquals('Exception for complex cases', $firstResult['slaExceptionDescription']);
-        $this->assertEquals('2024-01-01', $firstResult['effectiveFrom']);
-        $this->assertEquals('2024-12-31', $firstResult['effectiveTo']);
+        $this->assertSame(1, $firstResult['id']);
+        $this->assertSame('Standard processing time', $firstResult['slaDescription']);
+        $this->assertSame('Exception for complex cases', $firstResult['slaExceptionDescription']);
+        $this->assertSame('2024-01-01', $firstResult['effectiveFrom']);
+        $this->assertSame('2024-12-31', $firstResult['effectiveTo']);
 
         // Check second result
         $secondResult = $result['result'][1];
-        $this->assertEquals(2, $secondResult['id']);
-        $this->assertEquals('Fast track processing', $secondResult['slaDescription']);
-        $this->assertEquals('Emergency exception', $secondResult['slaExceptionDescription']);
-        $this->assertEquals('2024-06-01', $secondResult['effectiveFrom']);
+        $this->assertSame(2, $secondResult['id']);
+        $this->assertSame('Fast track processing', $secondResult['slaDescription']);
+        $this->assertSame('Emergency exception', $secondResult['slaExceptionDescription']);
+        $this->assertSame('2024-06-01', $secondResult['effectiveFrom']);
         $this->assertNull($secondResult['effectiveTo']);
     }
 
@@ -89,7 +89,7 @@ final class SlaExceptionListTest extends QueryHandlerTestCase
     {
         // Mock repository call returning empty array
         $this->repoMap['SlaException']
-            ->shouldReceive('fetchActive')
+            ->shouldReceive('fetchActive')->withNoArgs()
             ->andReturn([])
             ->once();
 
@@ -102,9 +102,9 @@ final class SlaExceptionListTest extends QueryHandlerTestCase
         $this->assertArrayHasKey('result', $result);
         $this->assertArrayHasKey('count', $result);
 
-        $this->assertEquals(0, $result['count']);
+        $this->assertSame(0, $result['count']);
         $this->assertCount(0, $result['result']);
-        $this->assertEquals([], $result['result']);
+        $this->assertSame([], $result['result']);
     }
 
     /**
@@ -114,17 +114,17 @@ final class SlaExceptionListTest extends QueryHandlerTestCase
     {
         // Create mock SLA exception with string dates
         $slaException = m::mock(SlaExceptionEntity::class);
-        $slaException->shouldReceive('getId')->andReturn(1);
-        $slaException->shouldReceive('getSlaDescription')->andReturn('Test SLA');
-        $slaException->shouldReceive('getSlaExceptionDescription')->andReturn('Test Exception');
-        $slaException->shouldReceive('getEffectiveFrom')->andReturn('2024-01-01'); // String date
-        $slaException->shouldReceive('getEffectiveTo')->andReturn('2024-12-31'); // String date
+        $slaException->expects('getId')->withNoArgs()->andReturn(1);
+        $slaException->expects('getSlaDescription')->withNoArgs()->andReturn('Test SLA');
+        $slaException->expects('getSlaExceptionDescription')->withNoArgs()->andReturn('Test Exception');
+        $slaException->expects('getEffectiveFrom')->withNoArgs()->andReturn('2024-01-01'); // String date
+        $slaException->expects('getEffectiveTo')->withNoArgs()->andReturn('2024-12-31'); // String date
 
         $mockExceptions = [$slaException];
 
         // Mock repository call
         $this->repoMap['SlaException']
-            ->shouldReceive('fetchActive')
+            ->shouldReceive('fetchActive')->withNoArgs()
             ->andReturn($mockExceptions)
             ->once();
 
@@ -133,10 +133,10 @@ final class SlaExceptionListTest extends QueryHandlerTestCase
         $result = $this->sut->handleQuery($query);
 
         // Assertions
-        $this->assertEquals(1, $result['count']);
+        $this->assertSame(1, $result['count']);
         $firstResult = $result['result'][0];
-        $this->assertEquals('2024-01-01', $firstResult['effectiveFrom']);
-        $this->assertEquals('2024-12-31', $firstResult['effectiveTo']);
+        $this->assertSame('2024-01-01', $firstResult['effectiveFrom']);
+        $this->assertSame('2024-12-31', $firstResult['effectiveTo']);
     }
 
     /**
@@ -147,7 +147,7 @@ final class SlaExceptionListTest extends QueryHandlerTestCase
         $reflection = new \ReflectionClass($this->sut);
 
         $repoServiceNameProperty = $reflection->getProperty('repoServiceName');
-        $this->assertEquals('SlaException', $repoServiceNameProperty->getValue($this->sut));
+        $this->assertSame('SlaException', $repoServiceNameProperty->getValue($this->sut));
     }
 
     /**
@@ -157,17 +157,17 @@ final class SlaExceptionListTest extends QueryHandlerTestCase
     {
         // Create mock SLA exception
         $slaException = m::mock(SlaExceptionEntity::class);
-        $slaException->shouldReceive('getId')->andReturn(5);
-        $slaException->shouldReceive('getSlaDescription')->andReturn('Weekly reporting');
-        $slaException->shouldReceive('getSlaExceptionDescription')->andReturn('Holiday exception');
-        $slaException->shouldReceive('getEffectiveFrom')->andReturn(new \DateTime('2024-01-15'));
-        $slaException->shouldReceive('getEffectiveTo')->andReturn(new \DateTime('2024-01-22'));
+        $slaException->expects('getId')->withNoArgs()->andReturn(5);
+        $slaException->expects('getSlaDescription')->withNoArgs()->andReturn('Weekly reporting');
+        $slaException->expects('getSlaExceptionDescription')->withNoArgs()->andReturn('Holiday exception');
+        $slaException->expects('getEffectiveFrom')->withNoArgs()->andReturn(new \DateTime('2024-01-15'));
+        $slaException->expects('getEffectiveTo')->withNoArgs()->andReturn(new \DateTime('2024-01-22'));
 
         $mockExceptions = [$slaException];
 
         // Mock repository call
         $this->repoMap['SlaException']
-            ->shouldReceive('fetchActive')
+            ->shouldReceive('fetchActive')->withNoArgs()
             ->andReturn($mockExceptions)
             ->once();
 
@@ -176,15 +176,15 @@ final class SlaExceptionListTest extends QueryHandlerTestCase
         $result = $this->sut->handleQuery($query);
 
         // Assertions
-        $this->assertEquals(1, $result['count']);
+        $this->assertSame(1, $result['count']);
         $this->assertCount(1, $result['result']);
 
         $singleResult = $result['result'][0];
-        $this->assertEquals(5, $singleResult['id']);
-        $this->assertEquals('Weekly reporting', $singleResult['slaDescription']);
-        $this->assertEquals('Holiday exception', $singleResult['slaExceptionDescription']);
-        $this->assertEquals('2024-01-15', $singleResult['effectiveFrom']);
-        $this->assertEquals('2024-01-22', $singleResult['effectiveTo']);
+        $this->assertSame(5, $singleResult['id']);
+        $this->assertSame('Weekly reporting', $singleResult['slaDescription']);
+        $this->assertSame('Holiday exception', $singleResult['slaExceptionDescription']);
+        $this->assertSame('2024-01-15', $singleResult['effectiveFrom']);
+        $this->assertSame('2024-01-22', $singleResult['effectiveTo']);
     }
 
     /**
@@ -194,7 +194,7 @@ final class SlaExceptionListTest extends QueryHandlerTestCase
     {
         // Mock empty result
         $this->repoMap['SlaException']
-            ->shouldReceive('fetchActive')
+            ->shouldReceive('fetchActive')->withNoArgs()
             ->andReturn([])
             ->once();
 

@@ -26,10 +26,10 @@ final class ValidateDateCompareTest extends MockeryTestCase
             ]
         );
 
-        $this->assertEquals('test', $sut->getCompareTo());
-        $this->assertEquals([null], $sut->getCompareToLabel());
-        $this->assertEquals('lt', $sut->getOperator());
-        $this->assertEquals(false, $sut->hasTime());
+        $this->assertSame('test', $sut->getCompareTo());
+        $this->assertSame([null], $sut->getCompareToLabel());
+        $this->assertSame('lt', $sut->getOperator());
+        $this->assertSame(false, $sut->hasTime());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('provideIsValid')]
@@ -39,10 +39,10 @@ final class ValidateDateCompareTest extends MockeryTestCase
 
         $sut = new DateCompare();
         $sut->setOptions($options);
-        $this->assertEquals($expected, $sut->isValid($value, $context));
+        $this->assertSame($expected, $sut->isValid($value, $context));
 
         if (!$expected) {
-            $this->assertEquals($errorMessages, $sut->getMessages());
+            $this->assertSame($errorMessages, $sut->getMessages());
         }
     }
 

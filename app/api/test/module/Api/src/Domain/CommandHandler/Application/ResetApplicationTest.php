@@ -77,7 +77,7 @@ final class ResetApplicationTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setLicence($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -107,7 +107,7 @@ final class ResetApplicationTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setLicence($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -133,9 +133,9 @@ final class ResetApplicationTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $tasks = [
-            m::mock(TaskEntity::class)->makePartial()->shouldReceive('getIsClosed')
-                ->andReturn('N')->shouldReceive('setIsClosed')->with('Y')->getMock(),
-            m::mock(TaskEntity::class)->makePartial()->shouldReceive('getIsClosed')
+            m::mock(TaskEntity::class)->makePartial()->expects('getIsClosed')->withNoArgs()
+                ->andReturn('N')->shouldReceive('setIsClosed')->with('Y')->once()->andReturnNull()->getMock(),
+            m::mock(TaskEntity::class)->makePartial()->expects('getIsClosed')->withNoArgs()
                 ->andReturn('Y')->getMock()
         ];
 
@@ -156,20 +156,22 @@ final class ResetApplicationTest extends AbstractCommandHandlerTestCase
 
         if (!empty($associatedOperatingCentres)) {
             $this->repoMap['ApplicationOperatingCentre']->shouldReceive('delete')
-                ->times(count($associatedOperatingCentres));
+                ->times(count($associatedOperatingCentres))
+                ->andReturnNull();
             $application->setOperatingCentres($associatedOperatingCentres);
         }
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application)
+            ->with($application)->once()->andReturnNull()
             ->shouldReceive('delete')
-            ->with($application);
+            ->with($application)->once()->andReturnNull();
 
-        $this->repoMap['Licence']->shouldReceive('delete')
-            ->with($licence);
+        $this->repoMap['Licence']->expects('delete')
+            ->with($licence)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addId('application', 123);
@@ -190,7 +192,7 @@ final class ResetApplicationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function providerWithConfirm(): \Iterator

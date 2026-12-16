@@ -10,6 +10,7 @@ use Dvsa\Olcs\Transfer\Query\Application\Application as ApplicationQry;
 use Dvsa\Olcs\Transfer\Query\Application\OperatingCentres as OcQry;
 use Common\RefData as CommonRefData;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class Application Test
@@ -17,8 +18,7 @@ use Mockery as m;
  */
 final class ApplicationTest extends AbstractDataServiceTestCase
 {
-    /** @var Application */
-    private $sut;
+    private Application $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -30,7 +30,7 @@ final class ApplicationTest extends AbstractDataServiceTestCase
     public function testSetId(): void
     {
         $this->sut->setId(78);
-        $this->assertEquals(78, $this->sut->getId());
+        $this->assertSame(78, $this->sut->getId());
     }
 
     public function testGetId(): void
@@ -46,7 +46,7 @@ final class ApplicationTest extends AbstractDataServiceTestCase
 
         $result = $this->sut->fetchData($id);
 
-        $this->assertEquals($data, $result);
+        $this->assertSame($data, $result);
     }
 
     /**
@@ -59,7 +59,7 @@ final class ApplicationTest extends AbstractDataServiceTestCase
     public function testCanHaveCases($application, $expectedResult): void
     {
         $this->sut->setData($application['id'], $application);
-        $this->assertEquals($expectedResult, $this->sut->canHaveCases($application['id']));
+        $this->assertSame($expectedResult, $this->sut->canHaveCases($application['id']));
     }
 
     public function testFetchOperatingCentreData(): void
@@ -80,24 +80,24 @@ final class ApplicationTest extends AbstractDataServiceTestCase
             ->with(m::type(OcQry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
-                    $this->assertEquals($params['id'], $dto->getId());
+                function (OcQry $dto) use ($params) {
+                    $this->assertSame($params['id'], $dto->getId());
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($application)
             ->once()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($application, $this->sut->fetchOperatingCentreData(78));
+        $this->assertSame($application, $this->sut->fetchOperatingCentreData(78));
     }
 
     public function testFetchOperatingCentreDataWithException(): void
@@ -109,8 +109,8 @@ final class ApplicationTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
@@ -172,24 +172,24 @@ final class ApplicationTest extends AbstractDataServiceTestCase
             ->with(m::type(ApplicationQry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
-                    $this->assertEquals($params['id'], $dto->getId());
+                function (ApplicationQry $dto) use ($params) {
+                    $this->assertSame($params['id'], $dto->getId());
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($application)
             ->once()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($application, $this->sut->fetchApplicationData(78));
+        $this->assertSame($application, $this->sut->fetchApplicationData(78));
     }
 
     public function testFetchApplicationDataWithException(): void
@@ -201,8 +201,8 @@ final class ApplicationTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();

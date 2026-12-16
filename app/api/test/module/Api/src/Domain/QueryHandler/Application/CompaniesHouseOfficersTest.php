@@ -106,7 +106,7 @@ final class CompaniesHouseOfficersTest extends QueryHandlerTestCase
     {
         $query = $this->expectApplication(Organisation::ORG_TYPE_REGISTERED_COMPANY, '12345678');
 
-        $this->mockedSmServices[PeopleLookup::class]->shouldReceive('getPeople')->andReturn(
+        $this->mockedSmServices[PeopleLookup::class]->expects('getPeople')->with('12345678')->andReturn(
             [['officerId' => 'aB1_cD2-e'] + $this->officer('Jordan Lee', 'SMITHSON', 3, 1985)]
         );
 
@@ -121,7 +121,7 @@ final class CompaniesHouseOfficersTest extends QueryHandlerTestCase
     {
         $query = $this->expectApplication(Organisation::ORG_TYPE_REGISTERED_COMPANY, '12345678');
 
-        $this->mockedSmServices[PeopleLookup::class]->shouldReceive('getPeople')->andReturn(
+        $this->mockedSmServices[PeopleLookup::class]->expects('getPeople')->with('12345678')->andReturn(
             [
                 $this->officer('John', 'SMITH', 3, 1950),
                 $this->officer('John', 'SMITH', 6, 1980),
@@ -192,7 +192,8 @@ final class CompaniesHouseOfficersTest extends QueryHandlerTestCase
         $query = $this->expectApplication(Organisation::ORG_TYPE_LLP, 'OC123456');
 
         $this->mockedSmServices[PeopleLookup::class]
-            ->shouldReceive('getPeople')->once()->andThrow(new RateLimitException('Rate limit exceeded'));
+            ->shouldReceive('getPeople')
+            ->with('OC123456')->once()->andThrow(new RateLimitException('Rate limit exceeded'));
 
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage('Rate limit exceeded');
@@ -225,7 +226,7 @@ final class CompaniesHouseOfficersTest extends QueryHandlerTestCase
         $this->application = new Application($licence, new Entity\System\RefData(), $isVariation);
         $this->application->setId(self::APP_ID);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($query)->andReturn($this->application);
+        $this->repoMap['Application']->expects('fetchUsingId')->with($query)->andReturn($this->application);
 
         return $query;
     }

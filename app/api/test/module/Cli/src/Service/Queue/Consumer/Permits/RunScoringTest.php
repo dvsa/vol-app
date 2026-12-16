@@ -31,6 +31,6 @@ final class RunScoringTest extends AbstractConsumerTestCase
 
         $result = $this->sut->getCommandData($item);
 
-        $this->assertEquals(['id' => 135, 'deviation' => 1.5], $result);
+        $this->assertSame(['id' => 135, 'deviation' => 1.5], $result);
     }
 }

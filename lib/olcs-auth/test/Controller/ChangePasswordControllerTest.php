@@ -28,21 +28,15 @@ use RuntimeException;
  */
 final class ChangePasswordControllerTest extends MockeryTestCase
 {
-    /**
-     * @var ChangePasswordController
-     */
-    private $sut;
+    private ChangePasswordController $sut;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
-    private $flashMessenger;
+    private FlashMessengerHelperService&m\MockInterface $flashMessenger;
 
-    private $redirect;
+    private Redirect&m\MockInterface $redirect;
 
-    /**
-     * @var CommandSender|m\LegacyMockInterface|m\MockInterface
-     */
-    private $commandSender;
+    private CommandSender&m\MockInterface $commandSender;
 
     protected function setUp(): void
     {
@@ -77,7 +71,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
     {
         $form = m::mock(Form::class);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with(ChangePasswordForm::class, m::type(HttpRequest::class))
             ->andReturn($form);
 
@@ -88,7 +82,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
         $result = $this->sut->indexAction();
 
         $this->assertInstanceOf(ViewModel::class, $result);
-        $this->assertEquals('auth/change-password', $result->getTemplate());
+        $this->assertSame('auth/change-password', $result->getTemplate());
     }
 
     public function testIndexActionForPostWithInvalidData(): void
@@ -96,10 +90,10 @@ final class ChangePasswordControllerTest extends MockeryTestCase
         $post = [];
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('setData')->once();
-        $form->shouldReceive('isValid')->once()->andReturn(false);
+        $form->shouldReceive('setData')->once()->andReturnNull();
+        $form->shouldReceive('isValid')->withNoArgs()->once()->andReturn(false);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with(ChangePasswordForm::class, m::type(HttpRequest::class))
             ->andReturn($form);
 
@@ -111,7 +105,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
         $result = $this->sut->indexAction();
 
         $this->assertInstanceOf(ViewModel::class, $result);
-        $this->assertEquals('auth/change-password', $result->getTemplate());
+        $this->assertSame('auth/change-password', $result->getTemplate());
     }
 
     public function testIndexActionForPostWithCancel(): void
@@ -122,7 +116,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
 
         $form = m::mock(Form::class);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with(ChangePasswordForm::class, m::type(HttpRequest::class))
             ->andReturn($form);
 
@@ -131,9 +125,9 @@ final class ChangePasswordControllerTest extends MockeryTestCase
         $request->setMethod('POST');
         $request->setPost(new \Laminas\Stdlib\Parameters($post));
 
-        $this->redirect->shouldReceive('toRouteAjax')->with('my-account')->andReturn('REDIRECT');
+        $this->redirect->expects('toRouteAjax')->with('my-account')->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     public function testIndexActionForPostWithValidDataSuccess(): void
@@ -144,11 +138,11 @@ final class ChangePasswordControllerTest extends MockeryTestCase
         ];
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('setData')->once();
-        $form->shouldReceive('isValid')->once()->andReturn(true);
-        $form->shouldReceive('getData')->once()->andReturn($post);
+        $form->shouldReceive('setData')->once()->andReturnNull();
+        $form->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $form->shouldReceive('getData')->withNoArgs()->once()->andReturn($post);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with(ChangePasswordForm::class, m::type(HttpRequest::class))
             ->andReturn($form);
 
@@ -167,15 +161,16 @@ final class ChangePasswordControllerTest extends MockeryTestCase
             ]
         ]);
 
-        $this->commandSender->shouldReceive('send')->andReturn($result);
+        $this->commandSender->expects('send')->andReturn($result);
 
         $this->flashMessenger->shouldReceive('addSuccessMessage')
             ->with('auth.change-password.success')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $this->redirect->shouldReceive('toRouteAjax')->with('my-account')->andReturn('REDIRECT');
+        $this->redirect->expects('toRouteAjax')->with('my-account')->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     public function testIndexActionForPostWithValidDataFailure(): void
@@ -186,11 +181,11 @@ final class ChangePasswordControllerTest extends MockeryTestCase
         ];
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('setData')->once();
-        $form->shouldReceive('isValid')->once()->andReturn(true);
-        $form->shouldReceive('getData')->once()->andReturn($post);
+        $form->shouldReceive('setData')->once()->andReturnNull();
+        $form->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $form->shouldReceive('getData')->withNoArgs()->once()->andReturn($post);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with(ChangePasswordForm::class, m::type(HttpRequest::class))
             ->andReturn($form);
 
@@ -210,14 +205,14 @@ final class ChangePasswordControllerTest extends MockeryTestCase
             ]
         ]);
 
-        $this->commandSender->shouldReceive('send')->andReturn($result);
+        $this->commandSender->expects('send')->andReturn($result);
 
         $result = $this->sut->indexAction();
 
         $this->assertInstanceOf(ViewModel::class, $result);
-        $this->assertEquals('auth/change-password', $result->getTemplate());
-        $this->assertEquals(true, $result->getVariable('failed'));
-        $this->assertEquals('error message', $result->getVariable('failureReason'));
+        $this->assertSame('auth/change-password', $result->getTemplate());
+        $this->assertSame(true, $result->getVariable('failed'));
+        $this->assertSame('error message', $result->getVariable('failureReason'));
     }
 
     public function testIndexActionForPostWithValidDataBadResult(): void
@@ -228,11 +223,11 @@ final class ChangePasswordControllerTest extends MockeryTestCase
         ];
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('setData')->once();
-        $form->shouldReceive('isValid')->once()->andReturn(true);
-        $form->shouldReceive('getData')->once()->andReturn($post);
+        $form->shouldReceive('setData')->once()->andReturnNull();
+        $form->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $form->shouldReceive('getData')->withNoArgs()->once()->andReturn($post);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with(ChangePasswordForm::class, m::type(HttpRequest::class))
             ->andReturn($form);
 
@@ -246,7 +241,7 @@ final class ChangePasswordControllerTest extends MockeryTestCase
 
         $result = new Response($response);
 
-        $this->commandSender->shouldReceive('send')->andReturn($result);
+        $this->commandSender->expects('send')->andReturn($result);
 
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage(sprintf(ChangePasswordController::MESSAGE_BASE, ChangePasswordController::MESSAGE_RESULT_NOT_OK));

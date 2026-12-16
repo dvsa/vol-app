@@ -99,23 +99,18 @@ final class CreateConditionUndertakingTest extends AbstractCommandHandlerTestCas
         $caseEntity = m::mock(CasesEntity::class)->makePartial();
         $caseEntity->setLicence($licenceEntity);
 
-        $this->repoMap['OperatingCentre']
-            ->shouldReceive('fetchById')
-            ->with(16)
-            ->andReturn($operatingCentreEntity);
-
         $this->repoMap['Licence']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(7)
             ->andReturn($licenceEntity);
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(8)
             ->andReturn($applicationEntity);
 
         $this->repoMap['Cases']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(24)
             ->andReturn($caseEntity);
 
@@ -175,23 +170,18 @@ final class CreateConditionUndertakingTest extends AbstractCommandHandlerTestCas
         $caseEntity = m::mock(CasesEntity::class)->makePartial();
         $caseEntity->setLicence($licenceEntity);
 
-        $this->repoMap['OperatingCentre']
-            ->shouldReceive('fetchById')
-            ->with(16)
-            ->andReturn($operatingCentreEntity);
-
         $this->repoMap['Licence']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(7)
             ->andReturn($licenceEntity);
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(8)
             ->andReturn($applicationEntity);
 
         $this->repoMap['Cases']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(24)
             ->andReturn($caseEntity);
 

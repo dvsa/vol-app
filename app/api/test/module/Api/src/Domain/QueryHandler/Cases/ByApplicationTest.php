@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Cases as CasesRepo;
 use Dvsa\Olcs\Api\Domain\Repository\Application as ApplicationRepo;
 use Dvsa\Olcs\Transfer\Query\Cases\ByApplication as Qry;
 use Mockery as m;
+use Dvsa\Olcs\Transfer\Query\Cases\ByLicence;
 
 /**
  * ByApplication Test
@@ -47,47 +48,35 @@ final class ByApplicationTest extends QueryHandlerTestCase
         $mockResult = m::mock();
 
         $licence = m::mock()
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn($licenceId)
             ->getMock();
 
         $application = m::mock()
-            ->shouldReceive('getLicence')
+            ->expects('getLicence')->withNoArgs()
             ->andReturn($licence)
             ->getMock();
 
-        $application
-            ->shouldReceive('getLicence')
-            ->andReturn($licence);
-
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with($applicationId)
             ->andReturn($application);
 
-        $this->repoMap['Cases']->shouldReceive('fetchList')
-            ->with($query, m::type('integer'))
-            ->andReturn([$mockResult]);
-
-        $this->repoMap['Cases']->shouldReceive('fetchCount')
-            ->with($query)
-            ->andReturn(2);
-
-        $this->queryHandler->shouldReceive('handleQuery')
+        $this->queryHandler->expects('handleQuery')
             ->andReturnUsing(
-                function ($dto) use ($mockResult, $query, $applicationId) {
+                function (ByLicence $dto) use ($mockResult, $query, $applicationId) {
                     $this->assertInstanceOf(\Dvsa\Olcs\Transfer\Query\Cases\ByLicence::class, $dto);
                     $data = $dto->getArrayCopy();
 
-                    $this->assertEquals($query->getSort(), $data['sort']);
-                    $this->assertEquals($query->getOrder(), $data['order']);
-                    $this->assertEquals($query->getPage(), $data['page']);
-                    $this->assertEquals($query->getLimit(), $data['limit']);
-                    $this->assertEquals($query->getApplication(), $applicationId);
+                    $this->assertSame($query->getSort(), $data['sort']);
+                    $this->assertSame($query->getOrder(), $data['order']);
+                    $this->assertSame($query->getPage(), $data['page']);
+                    $this->assertSame($query->getLimit(), $data['limit']);
+                    $this->assertSame($query->getApplication(), $applicationId);
 
                     return $mockResult;
                 }
             );
 
-        $this->assertEquals($mockResult, $this->sut->handleQuery($query));
+        $this->assertSame($mockResult, $this->sut->handleQuery($query));
     }
 }

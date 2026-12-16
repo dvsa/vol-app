@@ -16,6 +16,8 @@ use Dvsa\Olcs\Api\Entity\System\Category;
 use Dvsa\Olcs\Transfer\Command as TransferCmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\CommandHandler\Bus\PrintLetter::class)]
 final class PrintLetterTest extends AbstractCommandHandlerTestCase
@@ -63,10 +65,14 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
         $cmd = TransferCmd\Bus\PrintLetter::create([]);
 
         $mockBusReg = m::mock(Entity\Bus\BusReg::class);
-        $mockBusReg->shouldReceive('getLicence->getId')->once()->andReturn(self::LIC_ID);
-        $mockBusReg->shouldReceive('getStatus->getId')->once()->andReturn('unit_StatusNotFound');
-        $mockBusReg->shouldReceive('getId')->once()->andReturn(self::BUS_REG_ID);
-        $mockBusReg->shouldReceive('isShortNoticeRefused')->once()->andReturn(false);
+        $licence = m::mock(Licence::class);
+        $mockBusReg->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::LIC_ID);
+        $status = m::mock(RefData::class);
+        $mockBusReg->expects('getStatus')->withNoArgs()->andReturn($status);
+        $status->shouldReceive('getId')->withNoArgs()->once()->andReturn('unit_StatusNotFound');
+        $mockBusReg->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::BUS_REG_ID);
+        $mockBusReg->shouldReceive('isShortNoticeRefused')->withNoArgs()->once()->andReturn(false);
 
         $this->repoMap['Bus']
             ->shouldReceive('fetchUsingId')->with($cmd)->once()->andReturn($mockBusReg);
@@ -84,14 +90,18 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
         $cmd = TransferCmd\Bus\PrintLetter::create([]);
 
         $mockBusReg = m::mock(Entity\Bus\BusReg::class);
-        $mockBusReg->shouldReceive('getLicence->getId')->once()->andReturn(self::LIC_ID);
-        $mockBusReg->shouldReceive('getStatus->getId')->times(2)->andReturn($status);
-        $mockBusReg->shouldReceive('getId')->once()->andReturn(self::BUS_REG_ID);
-        $mockBusReg->shouldReceive('isShortNoticeRefused')->times(2)->andReturn($isShortNoticeRefused);
-        $mockBusReg->shouldReceive('isFromEbsr')->once()->andReturn($isFromEbsr);
+        $licence = m::mock(Licence::class);
+        $mockBusReg->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::LIC_ID);
+        $statusMock = m::mock(RefData::class);
+        $mockBusReg->shouldReceive('getStatus')->withNoArgs()->twice()->andReturn($statusMock);
+        $statusMock->shouldReceive('getId')->withNoArgs()->times(2)->andReturn($status);
+        $mockBusReg->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::BUS_REG_ID);
+        $mockBusReg->shouldReceive('isShortNoticeRefused')->withNoArgs()->times(2)->andReturn($isShortNoticeRefused);
+        $mockBusReg->shouldReceive('isFromEbsr')->withNoArgs()->once()->andReturn($isFromEbsr);
 
         if ($isVariation !== null) {
-            $mockBusReg->shouldReceive('isVariation')->times(2)->andReturn($isVariation);
+            $mockBusReg->shouldReceive('isVariation')->withNoArgs()->times(2)->andReturn($isVariation);
         }
 
         $this->repoMap['Bus']
@@ -126,7 +136,7 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
             $this->expectedSideEffect(SendBSRNotificationToLTAs::class, $emailDtoData, new Result());
         }
 
-        $this->assertEquals($docResult, $this->sut->handleCommand($cmd));
+        $this->assertSame($docResult, $this->sut->handleCommand($cmd));
     }
 
     public static function dpTestHandleCommand(): \Iterator

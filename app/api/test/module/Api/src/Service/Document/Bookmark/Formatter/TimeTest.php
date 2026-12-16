@@ -14,7 +14,7 @@ final class TimeTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('nameProvider')]
     public function testFormat(mixed $input, mixed $expected): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             Formatter\Time::format((array)$input)
         );
