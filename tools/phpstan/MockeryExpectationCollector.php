@@ -6,6 +6,9 @@ namespace Dvsa\Olcs\PHPStan\Rules;
 
 use PhpParser\Node;
 use PhpParser\Node\Arg;
+use PhpParser\Node\ArrayItem;
+use PhpParser\Node\Expr;
+use PhpParser\Node\Expr\Array_;
 use PhpParser\Node\Expr\ArrowFunction;
 use PhpParser\Node\Expr\Closure;
 use PhpParser\Node\Expr\MethodCall;
@@ -147,14 +150,17 @@ final class MockeryExpectationCollector implements Collector
         $start = $segment[0];
         $starter = $this->name($start);
         $args = $start->getArgs();
-        $first = $args[0]->value ?? null;
 
-        if ($first instanceof String_ && str_contains($first->value, '->')) {
-            return [$this->error(
-                sprintf("'%s' makes Mockery invent a mock for each link; mock each link explicitly.", $first->value),
-                'mockery.demeterChain',
-                $start,
-            )];
+        $chains = $this->chains($args);
+        if ($chains !== []) {
+            return array_map(
+                fn (string $chain): array => $this->error(
+                    sprintf("'%s' makes Mockery invent a mock for each link; mock each link explicitly.", $chain),
+                    'mockery.demeterChain',
+                    $start,
+                ),
+                $chains,
+            );
         }
         if ($starter === 'allows') {
             return [$this->error(
@@ -233,6 +239,29 @@ final class MockeryExpectationCollector implements Collector
         }
 
         return $errors;
+    }
+
+    /**
+     * Mockery takes several method names, or an array of them as keys to return values, and any one can be a chain
+     *
+     * @param array<Arg> $args
+     * @return list<string>
+     */
+    private function chains(array $args): array
+    {
+        $chains = [];
+        foreach ($args as $arg) {
+            $names = $arg->value instanceof Array_
+                ? array_map(static fn (?ArrayItem $item): ?Expr => $item?->key, $arg->value->items)
+                : [$arg->value];
+            foreach ($names as $name) {
+                if ($name instanceof String_ && str_contains($name->value, '->')) {
+                    $chains[] = $name->value;
+                }
+            }
+        }
+
+        return $chains;
     }
 
     private function name(MethodCall $call): string
