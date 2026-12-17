@@ -16,7 +16,7 @@ The library renders the GOV.UK HTML in the browser when the admin saves (`saveWi
 1. rejects anything that is not the editor's document, or has no rendered HTML or library version
 2. cleans the HTML against the library's published list of allowed markup and stores it in `translation_key_text.translated_text`, which is what the pages show
 3. cleans the text of every block the same way and stores the document in `translation_key_text.content_json`, stamped with the library version (`pluginVersion`) so the library's `migrate()` can bring old content up to date
-4. rebuilds the translation cache, so the new wording is live as soon as the save returns
+4. rebuilds the translation cache once the save has committed, so the new wording is live as soon as the save returns
 
 Nothing in PHP builds GOV.UK markup for Long Text. To change how a block looks, change the library.
 
