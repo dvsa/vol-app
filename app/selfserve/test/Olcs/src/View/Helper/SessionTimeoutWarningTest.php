@@ -42,18 +42,18 @@ final class SessionTimeoutWarningTest extends MockeryTestCase
         $expectedResult = 'some-string';
 
         $headMeta = m::mock(HeadMeta::class);
-        $headMeta->expects('appendName')->with(
+        $headMeta->shouldAllowMockingMethod('appendName')->expects('appendName')->with(
             SessionTimeoutWarning::META_TAG_NAME_SESSION_WARNING_TIMEOUT,
             $warningTimeout
-        );
-        $headMeta->expects('appendName')->with(
+        )->andReturnNull();
+        $headMeta->shouldAllowMockingMethod('appendName')->expects('appendName')->with(
             SessionTimeoutWarning::META_TAG_NAME_SESSION_REDIRECT_TIMEOUT,
             $this->sessionGcMaxLifeTime
-        );
-        $headMeta->expects('appendName')->with(
+        )->andReturnNull();
+        $headMeta->shouldAllowMockingMethod('appendName')->expects('appendName')->with(
             SessionTimeoutWarning::META_TAG_NAME_TIMEOUT_REDIRECT_URL,
             self::TIMEOUT_REDIRECT_URL
-        );
+        )->andReturnNull();
         $headMeta->expects('toString')->with($indent)->andReturn($expectedResult);
 
         $sut = $this->setupSessionTimeoutWarning($headMeta, true);
@@ -75,7 +75,7 @@ final class SessionTimeoutWarningTest extends MockeryTestCase
         bool $enabled = false
     ): SessionTimeoutWarning {
         $mockedView = m::mock(RendererInterface::class);
-        $headMeta->shouldReceive('setView')->with($mockedView);
+        $headMeta->shouldReceive('setView')->with($mockedView)->andReturnNull();
 
         $sut = new SessionTimeoutWarning(
             $headMeta,

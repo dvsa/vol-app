@@ -23,7 +23,7 @@ final class FormFragmentTest extends MockeryTestCase
             'applicationStep1Key2' => 'applicationStep2Value2',
         ];
         $applicationStep1 = m::mock(ApplicationStep::class);
-        $applicationStep1->shouldReceive('getRepresentation')
+        $applicationStep1->expects('getRepresentation')->withNoArgs()
             ->andReturn($applicationStep1Representation);
 
         $applicationStep2Representation = [
@@ -31,7 +31,7 @@ final class FormFragmentTest extends MockeryTestCase
             'applicationStep2Key2' => 'applicationStep2Value2',
         ];
         $applicationStep2 = m::mock(ApplicationStep::class);
-        $applicationStep2->shouldReceive('getRepresentation')
+        $applicationStep2->expects('getRepresentation')->withNoArgs()
             ->andReturn($applicationStep2Representation);
 
         $formFragment = new FormFragment();
@@ -43,7 +43,7 @@ final class FormFragmentTest extends MockeryTestCase
             $applicationStep2Representation
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $formFragment->getRepresentation()
         );

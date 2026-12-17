@@ -22,20 +22,20 @@ final class SessionTimeoutWarningFactoryTest extends MockeryTestCase
         $container = m::mock(ContainerInterface::class);
         $container->expects('get')->with('Config')->andReturn([]);
 
-        $mockInputFilter = m::mock(SessionTimeoutWarningFactoryConfigInputFilter::class)
-            ->shouldIgnoreMissing();
-        $mockInputFilter->shouldReceive('isValid')->andReturn(true);
+        $mockInputFilter = m::mock(SessionTimeoutWarningFactoryConfigInputFilter::class);
+        $mockInputFilter->expects('setData')->with([])->andReturnSelf();
+        $mockInputFilter->expects('isValid')->withNoArgs()->andReturn(true);
 
         $mockInputFilter
-            ->shouldReceive('getValue')
+            ->expects('getValue')
             ->with(SessionTimeoutWarningFactoryConfigInputFilter::CONFIG_ENABLED)
             ->andReturn(true);
         $mockInputFilter
-            ->shouldReceive('getValue')
+            ->expects('getValue')
             ->with(SessionTimeoutWarningFactoryConfigInputFilter::CONFIG_SECONDS_BEFORE_EXPIRY_WARNING)
             ->andReturn(1);
         $mockInputFilter
-            ->shouldReceive('getValue')
+            ->expects('getValue')
             ->with(SessionTimeoutWarningFactoryConfigInputFilter::CONFIG_TIMEOUT_REDIRECT_URL)
             ->andReturn("");
 
@@ -52,7 +52,10 @@ final class SessionTimeoutWarningFactoryTest extends MockeryTestCase
         $container = m::mock(ContainerInterface::class);
         $container->expects('get')->with('Config')->andReturn([]);
 
-        $mockInputFilter = m::mock(SessionTimeoutWarningFactoryConfigInputFilter::class)->shouldIgnoreMissing();
+        $mockInputFilter = m::mock(SessionTimeoutWarningFactoryConfigInputFilter::class);
+        $mockInputFilter->expects('setData')->with([])->andReturnSelf();
+        $mockInputFilter->expects('isValid')->withNoArgs()->andReturnFalse();
+        $mockInputFilter->expects('getMessages')->withNoArgs()->andReturn([]);
 
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage("Unable to instantiate SessionTimeoutWarning due to invalid configuration:");

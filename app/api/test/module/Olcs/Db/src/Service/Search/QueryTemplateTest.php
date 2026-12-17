@@ -28,19 +28,19 @@ final class QueryTemplateTest extends m\Adapter\Phpunit\MockeryTestCase
         if ($searchTypes === true) {
             $transportManagerLicenceStatus = m::mock(TransportManagerLicenceStatus::class);
             $transportManagerLicenceStatus->shouldReceive('applySearch')->once()->andReturnUsing(
-                function (&$params) {
+                function (array &$params) {
                     $params['apple'] = 'banana';
                 }
             );
 
             $personSearchType = m::mock(Person::class);
-            $personSearchType->shouldReceive('getFilters')->andReturn([$transportManagerLicenceStatus]);
+            $personSearchType->expects('getFilters')->withNoArgs()->andReturn([$transportManagerLicenceStatus]);
 
             $searchTypes = [$personSearchType];
         }
 
         $sut = new QueryTemplate(__DIR__ . '/mock-query-template.json', $query, $filters, $filterTypes, $dates, $searchTypes);
-        $this->assertEquals($expected, $sut->getParam('query'));
+        $this->assertSame($expected, $sut->getParam('query'));
     }
 
     public function testQueryTemplateNotDecodingToAnArrayIsRejected(): void

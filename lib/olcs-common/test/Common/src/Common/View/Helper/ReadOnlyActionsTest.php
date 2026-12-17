@@ -30,9 +30,9 @@ final class ReadOnlyActionsTest extends MockeryTestCase
     protected function setUp(): void
     {
         $this->mockView = m::mock(RendererInterface::class)
-            ->shouldReceive('translate')
+            ->shouldAllowMockingMethod('translate')->expects('translate')->with('Bar')
             ->andReturnUsing(
-                static fn($text) => $text . '-translated'
+                static fn(string $text) => $text . '-translated'
             )
             ->getMock();
 
@@ -64,7 +64,7 @@ final class ReadOnlyActionsTest extends MockeryTestCase
             $label . '-translated'
         );
         $markup = sprintf(ReadOnlyActions::WRAPPER, $expected);
-        $this->assertEquals($markup, $this->sut->__invoke($actions));
+        $this->assertSame($markup, $this->sut->__invoke($actions));
     }
 
     public function testInvokeWithoutUrl(): void
@@ -79,12 +79,12 @@ final class ReadOnlyActionsTest extends MockeryTestCase
         ];
         $expected = sprintf(self::BUTTON_LAYOUT, strtolower($label), $class, $label);
         $this->mockView
-            ->shouldReceive('formInput')
+            ->shouldAllowMockingMethod('formInput')->shouldReceive('formInput')
             ->andReturn($expected)
             ->once()
             ->getMock();
 
         $markup = sprintf(ReadOnlyActions::WRAPPER, $expected);
-        $this->assertEquals($markup, $this->sut->__invoke($actions));
+        $this->assertSame($markup, $this->sut->__invoke($actions));
     }
 }

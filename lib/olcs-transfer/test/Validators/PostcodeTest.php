@@ -19,7 +19,7 @@ use Dvsa\Olcs\Transfer\Validators\Postcode;
  */
 final class PostcodeTest extends \PHPUnit\Framework\TestCase
 {
-    protected $sut;
+    private Postcode $sut;
 
     public function setUp(): void
     {
@@ -27,13 +27,13 @@ final class PostcodeTest extends \PHPUnit\Framework\TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('isValidProvider')]
-    public function testIsValid($value, $context, $expected, $expectedErrors = [], $options = [])
+    public function testIsValid($value, $context, $expected, $expectedErrors = [], $options = []): void
     {
         $this->sut->setOptions($options);
 
-        $this->assertEquals($expected, $this->sut->isValid($value, $context));
+        $this->assertSame($expected, $this->sut->isValid($value, $context));
 
-        $this->assertEquals($expectedErrors, $this->sut->getMessages());
+        $this->assertSame($expectedErrors, $this->sut->getMessages());
     }
 
     public static function isValidProvider(): \Iterator

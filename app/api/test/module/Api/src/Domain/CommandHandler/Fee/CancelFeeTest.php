@@ -54,7 +54,7 @@ final class CancelFeeTest extends AbstractCommandHandlerTestCase
         $fee->setId(863);
 
         $this->repoMap['Fee']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($fee);
-        $this->repoMap['Fee']->shouldReceive('save')->with($fee)->once();
+        $this->repoMap['Fee']->shouldReceive('save')->with($fee)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -65,7 +65,7 @@ final class CancelFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame($this->mapRefData(FeeEntity::STATUS_CANCELLED), $fee->getFeeStatus());
     }
@@ -78,11 +78,11 @@ final class CancelFeeTest extends AbstractCommandHandlerTestCase
         $fee->setId(863);
 
         $task = m::mock(TaskEntity::class);
-        $task->shouldReceive('getId')->andReturn(99);
+        $task->expects('getId')->withNoArgs()->andReturn(99);
         $fee->setTask($task);
 
         $this->repoMap['Fee']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($fee);
-        $this->repoMap['Fee']->shouldReceive('save')->with($fee)->once();
+        $this->repoMap['Fee']->shouldReceive('save')->with($fee)->once()->andReturnNull();
 
         $taskResult = new Result();
         $taskResult->addMessage('Task 99 closed');
@@ -102,7 +102,7 @@ final class CancelFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame($this->mapRefData(FeeEntity::STATUS_CANCELLED), $fee->getFeeStatus());
     }

@@ -64,26 +64,26 @@ final class OpenWindowsTest extends QueryHandlerTestCase
 
         $query = m::mock(QueryInterface::class);
 
-        $query->shouldReceive('getPermitType')
+        $query->shouldAllowMockingMethod('getPermitType')->expects('getPermitType')->withNoArgs()
             ->andReturn(10);
 
         $this->repoMap['IrhpPermitType']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(10)
             ->andReturn($irhpPermitType);
 
         $this->repoMap['IrhpPermitStock']
-            ->shouldReceive('fetchByIrhpPermitType')
+            ->expects('fetchByIrhpPermitType')
             ->with(10)
             ->andReturn($stocks);
 
         $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindows')
-            ->with(100, m::on(fn($dateTime) => $dateTime->format('Y-m-d H:i:s') == $dateTimeAsString))
+            ->with(100, m::on(fn(DateTime $dateTime) => $dateTime->format('Y-m-d H:i:s') == $dateTimeAsString))
             ->once()
             ->andReturn([]);
 
         $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindows')
-            ->with(200, m::on(fn($dateTime) => $dateTime->format('Y-m-d H:i:s') == $dateTimeAsString))
+            ->with(200, m::on(fn(DateTime $dateTime) => $dateTime->format('Y-m-d H:i:s') == $dateTimeAsString))
             ->once()
             ->andReturn([$irhpPermitWindowB]);
 
@@ -91,7 +91,7 @@ final class OpenWindowsTest extends QueryHandlerTestCase
             ->with(300, m::type(DataTime::class))
             ->never();
 
-        $this->assertEquals(
+        $this->assertSame(
             ['windows' => [$irhpPermitWindowB]],
             $this->sut->handleQuery($query)
         );
@@ -108,23 +108,23 @@ final class OpenWindowsTest extends QueryHandlerTestCase
 
         $query = m::mock(QueryInterface::class);
 
-        $query->shouldReceive('getPermitType')
+        $query->shouldAllowMockingMethod('getPermitType')->expects('getPermitType')->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
         $this->repoMap['IrhpPermitType']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($irhpPermitTypeId)
             ->andReturn($irhpPermitType);
 
         $this->repoMap['IrhpPermitStock']
-            ->shouldReceive('fetchByIrhpPermitType')
+            ->expects('fetchByIrhpPermitType')
             ->with($irhpPermitTypeId)
             ->andReturn($stocks);
 
-        $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindows')
+        $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindows')->times(3)
             ->andReturn([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['windows' => []],
             $this->sut->handleQuery($query)
         );

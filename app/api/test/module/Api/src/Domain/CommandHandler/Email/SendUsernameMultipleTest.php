@@ -74,7 +74,7 @@ final class SendUsernameMultipleTest extends AbstractCommandHandlerTestCase
 
         /** @var Organisation $organisation */
         $organisation = m::mock(Organisation::class)->makePartial();
-        $organisation->shouldReceive('getAdminOrganisationUsers')
+        $organisation->expects('getAdminOrganisationUsers')->withNoArgs()
             ->andReturn([$orgUser1, $orgUser2]);
 
         /** @var Licence $licence */
@@ -83,7 +83,7 @@ final class SendUsernameMultipleTest extends AbstractCommandHandlerTestCase
         $licence->setTranslateToWelsh(true);
         $licence->setOrganisation($organisation);
 
-        $this->repoMap['Licence']->shouldReceive('fetchByLicNo')
+        $this->repoMap['Licence']->expects('fetchByLicNo')
             ->with($licNo)
             ->andReturn($licence);
 
@@ -97,7 +97,8 @@ final class SendUsernameMultipleTest extends AbstractCommandHandlerTestCase
                     'url' => 'http://selfserve/'
                 ],
                 'default'
-            );
+            )
+            ->andReturnNull();
 
         $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')
             ->once()
@@ -109,7 +110,8 @@ final class SendUsernameMultipleTest extends AbstractCommandHandlerTestCase
                     'url' => 'http://selfserve/'
                 ],
                 'default'
-            );
+            )
+            ->andReturnNull();
 
         $result = new Result();
         $data = [
@@ -134,6 +136,6 @@ final class SendUsernameMultipleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

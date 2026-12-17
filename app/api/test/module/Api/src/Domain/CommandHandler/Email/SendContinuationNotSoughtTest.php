@@ -78,10 +78,11 @@ final class SendContinuationNotSoughtTest extends AbstractCommandHandlerTestCase
                 ],
                 'default' // layout
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices['translator']
-            ->shouldReceive('translate')
+            ->expects('translate')
             ->with('email.cns.subject')
             ->andReturn('CNS EMAIL FROM %s TO %s');
 
@@ -109,6 +110,6 @@ final class SendContinuationNotSoughtTest extends AbstractCommandHandlerTestCase
             1 => 'Continuation Not Sought email sent to: ' . $emailList . ' and CC to ' . $ccList,
         ];
 
-        $this->assertEquals($expectedMessages, $result->getMessages());
+        $this->assertSame($expectedMessages, $result->getMessages());
     }
 }

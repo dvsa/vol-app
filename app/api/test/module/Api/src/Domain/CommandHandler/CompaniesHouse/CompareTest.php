@@ -24,8 +24,7 @@ use Mockery as m;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\CommandHandler\CompaniesHouse\Compare::class)]
 final class CompareTest extends AbstractCommandHandlerTestCase
 {
-    /** @var  CompaniesHouseApi | m\MockInterface */
-    protected $mockApi;
+    private CompaniesHouseApi&m\MockInterface $mockApi;
 
     public function setUp(): void
     {
@@ -66,7 +65,7 @@ final class CompareTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         // assertions
-        $this->assertEquals(['No changes'], $result->getMessages());
+        $this->assertSame(['No changes'], $result->getMessages());
     }
 
     /**
@@ -104,8 +103,8 @@ final class CompareTest extends AbstractCommandHandlerTestCase
 
         // assertions
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals(['Alert created'], $result->getMessages());
-        $this->assertEquals(['companiesHouseAlert' => 101], $result->getIds());
+        $this->assertSame(['Alert created'], $result->getMessages());
+        $this->assertSame(['companiesHouseAlert' => 101], $result->getIds());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('handleCommandValidiateCompanyNumberDataProvider')]
@@ -201,8 +200,8 @@ final class CompareTest extends AbstractCommandHandlerTestCase
 
         // assertions
         $this->assertEquals($expectedSaveData, $company->toArray());
-        $this->assertEquals(['companiesHouseCompany' => 69], $result->getIds());
-        $this->assertEquals(['Saved new company'], $result->getMessages());
+        $this->assertSame(['companiesHouseCompany' => 69], $result->getIds());
+        $this->assertSame(['Saved new company'], $result->getMessages());
     }
 
     /**
@@ -1080,7 +1079,7 @@ final class CompareTest extends AbstractCommandHandlerTestCase
         $companyNr = 9999;
 
         $this->mockApi
-            ->shouldReceive('getCompanyProfile')
+            ->shouldReceive('getCompanyProfile')->with(9999, true)
             ->once()
             ->andThrowExceptions([new \Exception('unit_error_message')]);
 

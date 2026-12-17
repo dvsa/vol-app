@@ -15,12 +15,14 @@ use Olcs\FormService\Form\Lva\Addresses\LicenceAddresses;
 use Laminas\Form\Form;
 use Laminas\InputFilter\Input;
 use Laminas\InputFilter\InputFilter;
+use Laminas\Form\FieldsetInterface;
+use Common\Service\Helper\FormHelperService;
 
 final class LicenceAddressesTest extends MockeryTestCase
 {
-    protected $sut;
+    private LicenceAddresses $sut;
 
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     private m\MockInterface $querySender;
 
@@ -36,7 +38,7 @@ final class LicenceAddressesTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpCaptureToggle')]
     public function testGetForm(bool $captureOn): void
     {
-        $formActions = m::mock(ElementInterface::class);
+        $formActions = m::mock(FieldsetInterface::class);
         $formActions->shouldReceive('get')
             ->with('save')
             ->andReturn(
@@ -44,6 +46,7 @@ final class LicenceAddressesTest extends MockeryTestCase
                 ->shouldReceive('setAttribute')
                 ->with('class', 'govuk-button')
                 ->once()
+                ->andReturnNull()
                 ->getMock()
             )
             ->once()
@@ -56,8 +59,7 @@ final class LicenceAddressesTest extends MockeryTestCase
         $consultantAddress = m::mock(AddressFieldset::class);
         $consultantAddress->expects('useNamesAsIds')->withNoArgs()->andReturnNull();
         $mockForm->expects('get')->with('consultantAddress')->andReturn($consultantAddress);
-        $mockForm->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $mockForm->expects('get')->with('form-actions')->andReturn($formActions);
 
         $this->formHelper
             ->shouldReceive('createForm')
@@ -67,6 +69,7 @@ final class LicenceAddressesTest extends MockeryTestCase
             ->shouldReceive('remove')
             ->with($mockForm, 'form-actions->cancel')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->sut->getForm(
@@ -91,7 +94,8 @@ final class LicenceAddressesTest extends MockeryTestCase
             // not asked for until capture is on
             $this->formHelper->shouldReceive('removeFieldList')
                 ->once()
-                ->with($mockForm, 'contact', ['phone_sms', 'phone_sms_id', 'phone_sms_version']);
+                ->with($mockForm, 'contact', ['phone_sms', 'phone_sms_id', 'phone_sms_version'])
+                ->andReturnNull();
             $mockForm->shouldReceive('getInputFilter')->never();
             return;
         }
@@ -102,11 +106,11 @@ final class LicenceAddressesTest extends MockeryTestCase
         $contact->shouldReceive('get')->with('phone_sms')->once()->andReturn($smsInput);
         $inputFilter = m::mock(InputFilter::class);
         $inputFilter->shouldReceive('get')->with('contact')->once()->andReturn($contact);
-        $mockForm->shouldReceive('getInputFilter')->once()->andReturn($inputFilter);
+        $mockForm->shouldReceive('getInputFilter')->withNoArgs()->once()->andReturn($inputFilter);
 
         // Required, so the label drops "(optional)".
         $smsElement = m::mock(\Laminas\Form\Element::class);
-        $smsElement->shouldReceive('setLabel')->once()->with('contact-number-sms');
+        $smsElement->shouldReceive('setLabel')->once()->with('contact-number-sms')->andReturnNull();
         $contactFieldset = m::mock(\Laminas\Form\Fieldset::class);
         $contactFieldset->shouldReceive('get')->with('phone_sms')->once()->andReturn($smsElement);
         $mockForm->shouldReceive('get')->with('contact')->once()->andReturn($contactFieldset);

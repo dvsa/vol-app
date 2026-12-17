@@ -11,7 +11,7 @@ use InvalidArgumentException;
 /**
  * @see JourneyProgressDescriptionViewModel
  */
-class JourneyProgressDescriptionViewModelTest extends MockeryTestCase
+final class JourneyProgressDescriptionViewModelTest extends MockeryTestCase
 {
     protected const AN_UNKNOWN_SECTION_ID = 'UNKNOWN SECTION ID';
     protected const AN_EMPTY_SECTIONS_ARRAY = [];
@@ -24,10 +24,7 @@ class JourneyProgressDescriptionViewModelTest extends MockeryTestCase
     protected const APPLICATION_STEPS_TRANSLATION_KEY = 'application.steps';
     protected const DATA_VARIABLE_NAME = 'data';
 
-    /**
-     * @var JourneyProgressDescriptionViewModel
-     */
-    protected $sut;
+    protected JourneyProgressDescriptionViewModel $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function constructThrowsExceptionIfCurrentSectionIsNotInSections(): void
@@ -46,7 +43,7 @@ class JourneyProgressDescriptionViewModelTest extends MockeryTestCase
         $this->setUpSut(static::A_SECTION_ID, static::AN_ARRAY_WITH_A_SECTION);
 
         // Assert
-        $this->assertEquals(static::VIEW_MODEL_TEMPLATE, $this->sut->getTemplate());
+        $this->assertSame(static::VIEW_MODEL_TEMPLATE, $this->sut->getTemplate());
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -56,7 +53,7 @@ class JourneyProgressDescriptionViewModelTest extends MockeryTestCase
         $this->setUpSut(static::A_SECTION_ID, static::AN_ARRAY_WITH_A_SECTION);
 
         // Assert
-        $this->assertEquals(static::APPLICATION_STEPS_TRANSLATION_KEY, $this->sut->getVariable(static::TEXT_VARIABLE_NAME));
+        $this->assertSame(static::APPLICATION_STEPS_TRANSLATION_KEY, $this->sut->getVariable(static::TEXT_VARIABLE_NAME));
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -77,7 +74,7 @@ class JourneyProgressDescriptionViewModelTest extends MockeryTestCase
     public function constructSetsDataVariableWithCurrentSectionNumber(array $data): void
     {
         // Assert
-        $this->assertEquals(static::A_SECTIONS_NUMBER_IN_A_JOURNEY, $data[0]);
+        $this->assertSame(static::A_SECTIONS_NUMBER_IN_A_JOURNEY, $data[0]);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('constructSetsDataVariable')]
@@ -85,7 +82,7 @@ class JourneyProgressDescriptionViewModelTest extends MockeryTestCase
     public function constructSetsDataVariableWithNumberOfSections(array $data): void
     {
         // Assert
-        $this->assertEquals(count(static::AN_ARRAY_WITH_A_SECTION), $data[1]);
+        $this->assertSame(count(static::AN_ARRAY_WITH_A_SECTION), $data[1]);
     }
 
     protected function setUpSut(mixed ...$args): void

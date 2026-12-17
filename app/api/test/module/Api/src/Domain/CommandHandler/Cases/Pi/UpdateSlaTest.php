@@ -64,14 +64,15 @@ final class UpdateSlaTest extends AbstractCommandHandlerTestCase
         /** @var PiEntity $pi */
         $pi = m::mock(PiEntity::class)->makePartial();
         $pi->setId($id);
-        $pi->shouldReceive('isClosed')->once()->andReturn(false);
+        $pi->shouldReceive('isClosed')->withNoArgs()->once()->andReturn(false);
 
-        $this->repoMap['Pi']->shouldReceive('fetchUsingId')
+        $this->repoMap['Pi']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($pi)
             ->shouldReceive('save')
             ->with(m::type(PiEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             GenerateSlaTargetDateCmd::class,

@@ -70,21 +70,20 @@ final class DeleteForResponsibilitiesTest extends AbstractCommandHandlerTestCase
             $tma2
         ];
 
-        $this->repoMap['TransportManagerApplication']->shouldReceive('fetchByIds')
-            ->with([111, 222])
-            ->andReturn($tmas)
-            ->shouldReceive('fetchById')
-            ->with(111)
+        $this->repoMap['TransportManagerApplication']->shouldReceive('fetchById')
+            ->with(111)->twice()
             ->andReturn($tma1)
             ->shouldReceive('fetchById')
-            ->with(222)
+            ->with(222)->twice()
             ->andReturn($tma2)
             ->shouldReceive('delete')
             ->once()
             ->with($tma1)
+            ->andReturnNull()
             ->shouldReceive('delete')
             ->once()
-            ->with($tma2);
+            ->with($tma2)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('UpdateApplicationCompletion');
@@ -108,6 +107,6 @@ final class DeleteForResponsibilitiesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

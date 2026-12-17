@@ -47,7 +47,7 @@ final class AddressTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testFormat($data, $column, $expected): void
     {
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 
     /**
@@ -158,6 +158,6 @@ final class AddressTest extends \PHPUnit\Framework\TestCase
         $columns = [
             'name' => 'bar->baz'
         ];
-        $this->assertEquals('address 1', $this->sut->format($data, $columns));
+        $this->assertSame('address 1', $this->sut->format($data, $columns));
     }
 }

@@ -50,7 +50,7 @@ final class AbstractFactoryTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestCanCreate')]
     public function testCanCreate($requestedName, $expect): void
     {
-        $this->assertEquals($expect, $this->sut->canCreate($this->mockSl, $requestedName));
+        $this->assertSame($expect, $this->sut->canCreate($this->mockSl, $requestedName));
     }
 
     public static function dpTestCanCreate(): \Iterator
@@ -69,21 +69,21 @@ final class AbstractFactoryTest extends MockeryTestCase
     {
         $config['service_api_mapping']['endpoints']['backend'] = 'http://olcs-backend';
 
-        $this->mockTranslator->shouldReceive('getLocale')->withNoArgs()->andReturn('en-ts');
+        $this->mockTranslator->expects('getLocale')->withNoArgs()->andReturn('en-ts');
 
-        $this->mockRequest->shouldReceive('getCookie')->andReturn(new Cookie(['secureToken' => 'abad1dea']));
+        $this->mockRequest->expects('getCookie')->withNoArgs()->andReturn(new Cookie(['secureToken' => 'abad1dea']));
 
-        $this->mockSession->shouldReceive('read')->andReturn(['AccessToken' => 'abc123']);
+        $this->mockSession->expects('read')->withNoArgs()->andReturn(['AccessToken' => 'abc123']);
 
-        $this->mockSl->shouldReceive('get')->with('Config')->andReturn($config);
-        $this->mockSl->shouldReceive('get')->with('translator')->andReturn($this->mockTranslator);
-        $this->mockSl->shouldReceive('get')->with('Request')->andReturn($this->mockRequest);
-        $this->mockSl->shouldReceive('get')->with(Session::class)->andReturn($this->mockSession);
+        $this->mockSl->expects('get')->with('Config')->andReturn($config);
+        $this->mockSl->expects('get')->with('translator')->andReturn($this->mockTranslator);
+        $this->mockSl->expects('get')->with('Request')->andReturn($this->mockRequest);
+        $this->mockSl->expects('get')->with(Session::class)->andReturn($this->mockSession);
 
         $client = ($this->sut)($this->mockSl, 'Olcs\RestService\TaskType');
-        $this->assertEquals('olcs-backend', $client->url->getHost());
-        $this->assertEquals('/task-type', $client->url->getPath());
-        $this->assertEquals('en-ts', $client->getLanguage());
+        $this->assertSame('olcs-backend', $client->url->getHost());
+        $this->assertSame('/task-type', $client->url->getPath());
+        $this->assertSame('en-ts', $client->getLanguage());
     }
 
     public function testInvokeInvalidMapping(): void
@@ -112,20 +112,20 @@ final class AbstractFactoryTest extends MockeryTestCase
             ],
         ];
 
-        $this->mockTranslator->shouldReceive('getLocale')->withNoArgs()->andReturn('en-ts');
+        $this->mockTranslator->expects('getLocale')->withNoArgs()->andReturn('en-ts');
 
-        $this->mockRequest->shouldReceive('getCookie')->andReturn(new Cookie(['secureToken' => 'abad1dea']));
+        $this->mockRequest->expects('getCookie')->withNoArgs()->andReturn(new Cookie(['secureToken' => 'abad1dea']));
 
-        $this->mockSession->shouldReceive('read')->andReturn(['AccessToken' => 'abc123']);
+        $this->mockSession->expects('read')->withNoArgs()->andReturn(['AccessToken' => 'abc123']);
 
-        $this->mockSl->shouldReceive('get')->with('Config')->andReturn($config);
-        $this->mockSl->shouldReceive('get')->with('translator')->andReturn($this->mockTranslator);
-        $this->mockSl->shouldReceive('get')->with('Request')->andReturn($this->mockRequest);
-        $this->mockSl->shouldReceive('get')->with(Session::class)->andReturn($this->mockSession);
+        $this->mockSl->expects('get')->with('Config')->andReturn($config);
+        $this->mockSl->expects('get')->with('translator')->andReturn($this->mockTranslator);
+        $this->mockSl->expects('get')->with('Request')->andReturn($this->mockRequest);
+        $this->mockSl->expects('get')->with(Session::class)->andReturn($this->mockSession);
 
         $client = ($this->sut)($this->mockSl, 'myapi\\some-resource');
-        $this->assertEquals('external-api', $client->url->getHost());
-        $this->assertEquals('/some-resource', $client->url->getPath());
-        $this->assertEquals('en-ts', $client->getLanguage());
+        $this->assertSame('external-api', $client->url->getHost());
+        $this->assertSame('/some-resource', $client->url->getPath());
+        $this->assertSame('en-ts', $client->getLanguage());
     }
 }

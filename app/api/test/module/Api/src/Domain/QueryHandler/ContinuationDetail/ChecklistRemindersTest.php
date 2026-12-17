@@ -37,7 +37,7 @@ final class ChecklistRemindersTest extends QueryHandlerTestCase
         $query = Query\ContinuationDetail\ChecklistReminders::create($data);
 
         $reminder = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with(['licence' => ['status', 'goodOrPsv', 'organisation']])
             ->andReturn(['unit_RepoResult', null, null])
             ->once()
             ->getMock();
@@ -62,7 +62,7 @@ final class ChecklistRemindersTest extends QueryHandlerTestCase
 
         $actual = $this->sut->handleQuery($query);
 
-        $this->assertEquals([
+        $this->assertSame([
             'result' => [['unit_RepoResult', null, null]],
             'count' => 1,
         ], $actual);

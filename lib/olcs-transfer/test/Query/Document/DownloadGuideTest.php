@@ -11,7 +11,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\Document\DownloadGuide::class)]
 final class DownloadGuideTest extends MockeryTestCase
 {
-    public function testGetSet()
+    public function testGetSet(): void
     {
         $data = [
             'identifier' => 'unit_id',
@@ -19,6 +19,6 @@ final class DownloadGuideTest extends MockeryTestCase
 
         $sut = DownloadGuide::create($data);
 
-        $this->assertEquals('unit_id', $sut->getIdentifier());
+        $this->assertSame('unit_id', $sut->getIdentifier());
     }
 }

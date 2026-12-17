@@ -9,7 +9,7 @@ use Dvsa\Olcs\Snapshot\Service\Snapshots\ApplicationReview\Section\AbstractRevie
 /**
  * Stub class for testing AbstractReviewService
  */
-class AbstractReviewServiceStub extends AbstractReviewService
+final class AbstractReviewServiceStub extends AbstractReviewService
 {
     public function getConfigFromData(array $data = []): void
     {

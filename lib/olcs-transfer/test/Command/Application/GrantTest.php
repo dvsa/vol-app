@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Application\Grant;
  */
 final class GrantTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 111,
@@ -22,9 +22,9 @@ final class GrantTest extends \PHPUnit\Framework\TestCase
 
         $command = Grant::create($data);
 
-        $this->assertEquals(111, $command->getId());
+        $this->assertSame(111, $command->getId());
         $this->assertFalse($command->getShouldCreateInspectionRequest());
-        $this->assertEquals(3, $command->getDueDate());
-        $this->assertEquals('foo', $command->getNotes());
+        $this->assertSame(3, $command->getDueDate());
+        $this->assertSame('foo', $command->getNotes());
     }
 }

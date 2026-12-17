@@ -31,7 +31,8 @@ final class AnnualTripsAbroadAnswerSaverTest extends MockeryTestCase
         $baseAnswerSaver = m::mock(BaseAnswerSaver::class);
         $baseAnswerSaver->shouldReceive('save')
             ->with($qaContext, $postData, QuestionEntity::QUESTION_TYPE_STRING)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $annualTripsAbroadAnswerSaver = new AnnualTripsAbroadAnswerSaver($baseAnswerSaver);
         $annualTripsAbroadAnswerSaver->save($qaContext, $postData);

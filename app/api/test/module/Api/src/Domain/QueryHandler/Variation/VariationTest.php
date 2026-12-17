@@ -15,6 +15,8 @@ use Dvsa\Olcs\Transfer\Query\Application\Application as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Variation Test
@@ -31,22 +33,17 @@ final class VariationTest extends QueryHandlerTestCase
         $this->mockRepo('SystemParameter', \Dvsa\Olcs\Api\Domain\Repository\SystemParameter::class);
 
         /** @var UserEntity $currentUser */
-        $currentUser = m::mock(UserEntity::class)->makePartial();
-        $currentUser->shouldReceive('isAnonymous')->andReturn(false);
+        $currentUser = m::mock(User::class)->makePartial();
 
         $this->mockedSmServices = [
             'FeesHelperService' => m::mock(),
             'SectionAccessService' => m::mock(),
-            AuthorizationService::class => m::mock(AuthorizationService::class)
-                ->shouldReceive('isGranted')->andReturn(false)->getMock(),
+            AuthorizationService::class => m::mock(AuthorizationService::class),
             \Dvsa\Olcs\Api\Service\Sms\SmsNumberCapture::class => new \Dvsa\Olcs\Api\Service\Sms\SmsNumberCapture(
                 m::mock(\Dvsa\Olcs\Api\Service\Toggle\ToggleService::class)
-                    ->shouldReceive('isEnabled')->andReturn(false)->getMock()
+                    ->expects('isEnabled')->with('sms_number_capture')->andReturn(false)->getMock()
             ),
         ];
-
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
-            ->andReturn($currentUser);
 
         parent::setUp();
     }
@@ -62,38 +59,38 @@ final class VariationTest extends QueryHandlerTestCase
             ->setId($applicationId)
             ->shouldReceive('getPublicationLinks')->with()->once()
                 ->andReturn(new \Doctrine\Common\Collections\ArrayCollection())
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()->times(3)
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getId')
+                m::mock(Licence::class)
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(222)
                     ->once()
-                    ->shouldReceive('getOrganisation')->andReturn(
+                    ->shouldReceive('getOrganisation')->withNoArgs()->twice()->andReturn(
                         m::mock(OrganisationEntity::class)
-                            ->shouldReceive('isMlh')
+                            ->shouldReceive('isMlh')->withNoArgs()
                             ->once()
                             ->andReturn(true)
-                            ->shouldReceive('getAllowedOperatorLocation')
+                            ->shouldReceive('getAllowedOperatorLocation')->withNoArgs()
                             ->once()
                             ->andReturn('GB')
                             ->getMock()
                     )
                     ->getMock()
             )
-            ->shouldReceive('isSpecialRestricted')
+            ->shouldReceive('isSpecialRestricted')->withNoArgs()
             ->andReturn(false)
             ->once()
-            ->shouldReceive('serialize')->andReturn(['foo' => 'bar']);
+            ->shouldReceive('serialize')->once()->andReturn(['foo' => 'bar']);
         $application->setStatus(new \Dvsa\Olcs\Api\Entity\System\RefData()->setId('apsts_not_submitted'));
 
         $this->repoMap['SystemParameter']->shouldReceive('getDisableSelfServeCardPayments')->with()->once()
             ->andReturn(false);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($application);
 
-        $this->repoMap['Note']->shouldReceive('fetchForOverview')
+        $this->repoMap['Note']->expects('fetchForOverview')
             ->with(222)
             ->andReturn('latest note');
 
@@ -129,18 +126,12 @@ final class VariationTest extends QueryHandlerTestCase
             'canHaveInspectionRequest' => true
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
-    protected function getMockFee(mixed $amount): mixed
+    private function getMockFee(mixed $amount): mixed
     {
         $mock = m::mock(FeeEntity::class)->makePartial();
-        $mock
-            ->setGrossAmount($amount)
-            ->shouldReceive('getOutstandingAmount')
-            ->andReturn($amount)
-            ->shouldReceive('serialize')
-            ->andReturn(['amount' => $amount]);
         return $mock;
     }
 }

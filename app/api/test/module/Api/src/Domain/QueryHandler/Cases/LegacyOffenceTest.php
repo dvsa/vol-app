@@ -38,15 +38,15 @@ final class LegacyOffenceTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 1]);
 
         $mockLegacyOffence = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with(['case', 'lastModifiedBy', 'createdBy'])
             ->andReturn(['foo' => 'bar'])
             ->once()
             ->getMock();
 
-        $this->repoMap['LegacyOffence']->shouldReceive('fetchCaseLegacyOffenceUsingId')
+        $this->repoMap['LegacyOffence']->expects('fetchCaseLegacyOffenceUsingId')
             ->with($query)
             ->andReturn($mockLegacyOffence);
 
-        $this->assertEquals(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
+        $this->assertSame(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
     }
 }

@@ -19,22 +19,26 @@ use Olcs\Controller\UserRegistrationController as Sut;
 use Olcs\Session\ConsultantRegistration;
 use ReflectionClass;
 use LmcRbacMvc\Service\AuthorizationService;
+use Common\Service\Cqrs\Response;
+use Laminas\Http\Request;
+use Laminas\Mvc\Controller\Plugin\Redirect;
+use Laminas\Mvc\Controller\Plugin\Params;
 
 final class UserRegistrationControllerTest extends TestCase
 {
-    protected $sut;
+    private Sut&m\MockInterface $sut;
 
-    private $mockTranslationHelper;
+    private TranslationHelperService&m\MockInterface $mockTranslationHelper;
 
-    private $mockFlashMessengerHelper;
+    private FlashMessengerHelperService&m\MockInterface $mockFlashMessengerHelper;
 
-    private $mockFormHelper;
+    private FormHelperService&m\MockInterface $mockFormHelper;
 
-    private $mockScriptFactory;
+    private ScriptFactory&m\MockInterface $mockScriptFactory;
 
-    private $mockUrlHelper;
+    private UrlHelperService&m\MockInterface $mockUrlHelper;
 
-    private $mockFormatSaveDataMapper;
+    private CreateAccountMapper&m\MockInterface $mockFormatSaveDataMapper;
 
 
     #[\Override]
@@ -54,7 +58,7 @@ final class UserRegistrationControllerTest extends TestCase
         $this->mockFormatSaveDataMapper = m::mock(CreateAccountMapper::class)->makePartial();
         $mockConsultantRegistrationSession = m::mock(ConsultantRegistration::class)->makePartial();
 
-        $mockConsultantRegistrationSession->shouldReceive('getOperatorAdmin')->andReturn(true);
+        $mockConsultantRegistrationSession->shouldReceive('getOperatorAdmin')->withNoArgs()->andReturn(true);
 
         $reflectionClass = new ReflectionClass(Sut::class);
         $this->setMockedProperties($reflectionClass, 'niTextTranslationUtil', $mockniTextTranslationUtil);
@@ -79,9 +83,9 @@ final class UserRegistrationControllerTest extends TestCase
 
     public function testAddActionForGet(): void
     {
-        $mockRequest = m::mock();
-        $mockRequest->shouldReceive('isPost')->andReturn(false);
-        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+        $mockRequest = m::mock(Request::class);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(false);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
         $termsAgreedElement = new \Laminas\Form\Element();
         $termsAgreedElement->setLabel('termsAgreedLabel');
@@ -106,7 +110,8 @@ final class UserRegistrationControllerTest extends TestCase
         $this->mockTranslationHelper
             ->shouldReceive('translateReplace')
             ->with('termsAgreedLabel', ['URL'])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockUrlHelper
             ->shouldReceive('fromRoute')
@@ -117,13 +122,15 @@ final class UserRegistrationControllerTest extends TestCase
         $this->mockScriptFactory
             ->shouldReceive('loadFile')
             ->with('user-registration')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $placeholder = m::mock();
         $placeholder->shouldReceive('setPlaceholder')
             ->with('pageTitle', 'page.title.user-registration.add')
-            ->once();
-        $this->sut->shouldReceive('placeholder')->andReturn($placeholder);
+            ->once()
+            ->andReturnNull();
+        $this->sut->shouldAllowMockingMethod('placeholder')->expects('placeholder')->withNoArgs()->andReturn($placeholder);
 
         $view = $this->sut->addAction();
 
@@ -132,9 +139,9 @@ final class UserRegistrationControllerTest extends TestCase
 
     public function testAddActionForPostWithCancel(): void
     {
-        $mockRequest = m::mock();
-        $mockRequest->shouldReceive('isPost')->andReturn(true);
-        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+        $mockRequest = m::mock(Request::class);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
         $mockForm = m::mock(\Common\Form\Form::class);
 
@@ -146,12 +153,14 @@ final class UserRegistrationControllerTest extends TestCase
 
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(true);
 
-        $this->sut->shouldReceive('redirect->toRoute')
+        $redirect = m::mock(Redirect::class);
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('toRoute')
             ->with('index')
             ->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->addAction());
+        $this->assertSame('REDIRECT', $this->sut->addAction());
     }
 
     public function testAddActionForPostWithOrg(): void
@@ -170,14 +179,14 @@ final class UserRegistrationControllerTest extends TestCase
             ]
         ];
 
-        $mockRequest = m::mock();
-        $mockRequest->shouldReceive('isPost')->andReturn(true);
-        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+        $mockRequest = m::mock(Request::class);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockForm->shouldReceive('setData')->once()->with($postData);
-        $mockForm->shouldReceive('isValid')->once()->andReturn(true);
-        $mockForm->shouldReceive('getData')->once()->andReturn($postData);
+        $mockForm->shouldReceive('setData')->once()->with($postData)->andReturnNull();
+        $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($postData);
 
         $this->mockFormHelper
             ->shouldReceive('createFormWithRequest')
@@ -188,19 +197,20 @@ final class UserRegistrationControllerTest extends TestCase
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
         $this->sut->shouldReceive('isButtonPressed')->with('postAccount')->once()->andReturn(false);
 
-        $mockParams = m::mock();
-        $mockParams->shouldReceive('fromPost')->once()->andReturn($postData);
-        $this->sut->shouldReceive('params')->once()->andReturn($mockParams);
+        $mockParams = m::mock(Params::class);
+        $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
-        $response = m::mock('stdClass');
-        $response->shouldReceive('isOk')->andReturn(true);
-        $this->sut->shouldReceive('handleCommand')->with(m::type(CreateDto::class))->andReturn($response);
+        $response = m::mock(Response::class);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $this->sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')->with(m::type(CreateDto::class))->andReturn($response);
 
         $placeholder = m::mock();
         $placeholder->shouldReceive('setPlaceholder')
             ->with('pageTitle', 'user-registration.page.check-email.title')
-            ->once();
-        $this->sut->shouldReceive('placeholder')->andReturn($placeholder);
+            ->once()
+            ->andReturnNull();
+        $this->sut->shouldAllowMockingMethod('placeholder')->expects('placeholder')->withNoArgs()->andReturn($placeholder);
 
         $this->mockFormatSaveDataMapper->shouldReceive('formatSaveData')->once()->with($postData)->andReturn($postData);
         $this->mockFormatSaveDataMapper->shouldReceive('formatPostData')->once()->with($postData)->andReturn($postData);
@@ -208,7 +218,7 @@ final class UserRegistrationControllerTest extends TestCase
         $view = $this->sut->addAction();
 
         $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $view);
-        $this->assertEquals('olcs/user-registration/check-email', $view->getTemplate());
+        $this->assertSame('olcs/user-registration/check-email', $view->getTemplate());
     }
 
     public function testAddActionForPostWithOrgError(): void
@@ -227,17 +237,17 @@ final class UserRegistrationControllerTest extends TestCase
             ]
         ];
 
-        $mockRequest = m::mock();
-        $mockRequest->shouldReceive('isPost')->andReturn(true);
-        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+        $mockRequest = m::mock(Request::class);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->times(3)->andReturn($mockRequest);
 
         $termsAgreedElement = new \Laminas\Form\Element();
         $termsAgreedElement->setLabel('termsAgreedLabel');
 
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockForm->shouldReceive('setData')->twice()->with($postData);
-        $mockForm->shouldReceive('isValid')->once()->andReturn(true);
-        $mockForm->shouldReceive('getData')->once()->andReturn($postData);
+        $mockForm->shouldReceive('setData')->twice()->with($postData)->andReturnNull();
+        $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($postData);
         $mockForm->shouldReceive('get')->once()->with('fields')->andReturnSelf();
         $mockForm->shouldReceive('get')->once()->with('termsAgreed')->andReturn($termsAgreedElement);
 
@@ -250,24 +260,26 @@ final class UserRegistrationControllerTest extends TestCase
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
         $this->sut->shouldReceive('isButtonPressed')->with('postAccount')->once()->andReturn(false);
 
-        $mockParams = m::mock();
-        $mockParams->shouldReceive('fromPost')->once()->andReturn($postData);
-        $this->sut->shouldReceive('params')->once()->andReturn($mockParams);
+        $mockParams = m::mock(Params::class);
+        $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
-        $response = m::mock('stdClass');
-        $response->shouldReceive('isOk')->andReturn(false);
-        $response->shouldReceive('getResult')->andReturn([]);
-        $this->sut->shouldReceive('handleCommand')->with(m::type(CreateDto::class))->andReturn($response);
+        $response = m::mock(Response::class);
+        $response->expects('isOk')->withNoArgs()->andReturn(false);
+        $response->expects('getResult')->withNoArgs()->andReturn([]);
+        $this->sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')->with(m::type(CreateDto::class))->andReturn($response);
 
         $this->mockFlashMessengerHelper
             ->shouldReceive('addErrorMessage')
             ->once()
-            ->with('unknown-error');
+            ->with('unknown-error')
+            ->andReturnNull();
 
         $this->mockTranslationHelper
             ->shouldReceive('translateReplace')
             ->with('termsAgreedLabel', ['URL'])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockUrlHelper
             ->shouldReceive('fromRoute')
@@ -278,7 +290,8 @@ final class UserRegistrationControllerTest extends TestCase
         $this->mockScriptFactory
             ->shouldReceive('loadFile')
             ->with('user-registration')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockFormatSaveDataMapper->shouldReceive('formatSaveData')->once()->with($postData)->andReturn($postData);
         $this->mockFormatSaveDataMapper->shouldReceive('formatPostData')->once()->with($postData)->andReturn($postData);
@@ -317,17 +330,17 @@ final class UserRegistrationControllerTest extends TestCase
             ]
         ];
 
-        $mockRequest = m::mock();
-        $mockRequest->shouldReceive('isPost')->andReturn(true);
-        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+        $mockRequest = m::mock(Request::class);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->times(3)->andReturn($mockRequest);
 
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockForm->shouldReceive('setData')->once()->with($formattedPostData);
-        $mockForm->shouldReceive('isValid')->once()->andReturn(true);
-        $mockForm->shouldReceive('getData')->once()->andReturn($formattedPostData);
+        $mockForm->shouldReceive('setData')->once()->with($formattedPostData)->andReturnNull();
+        $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($formattedPostData);
 
         $mockFormAddress = m::mock(\Common\Form\Form::class);
-        $mockFormAddress->shouldReceive('setData')->once()->with($formattedPostData);
+        $mockFormAddress->shouldReceive('setData')->once()->with($formattedPostData)->andReturnNull();
 
         $this->mockFormHelper
             ->shouldReceive('createFormWithRequest')
@@ -343,9 +356,9 @@ final class UserRegistrationControllerTest extends TestCase
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
         $this->sut->shouldReceive('isButtonPressed')->with('postAccount')->once()->andReturn(false);
 
-        $mockParams = m::mock();
-        $mockParams->shouldReceive('fromPost')->once()->andReturn($postData);
-        $this->sut->shouldReceive('params')->once()->andReturn($mockParams);
+        $mockParams = m::mock(Params::class);
+        $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
         $licData = [
             'correspondenceCd' => [
@@ -355,23 +368,24 @@ final class UserRegistrationControllerTest extends TestCase
                 'name' => ['org name']
             ],
         ];
-        $response = m::mock('stdClass');
-        $response->shouldReceive('isOk')->andReturn(true);
-        $response->shouldReceive('getResult')->andReturn($licData);
-        $this->sut->shouldReceive('handleQuery')->with(m::type(LicenceByNumberDto::class))->andReturn($response);
+        $response = m::mock(Response::class);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getResult')->withNoArgs()->andReturn($licData);
+        $this->sut->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')->with(m::type(LicenceByNumberDto::class))->andReturn($response);
 
         $placeholder = m::mock();
         $placeholder->shouldReceive('setPlaceholder')
             ->with('pageTitle', 'user-registration.page.check-details.title')
-            ->once();
-        $this->sut->shouldReceive('placeholder')->andReturn($placeholder);
+            ->once()
+            ->andReturnNull();
+        $this->sut->shouldAllowMockingMethod('placeholder')->expects('placeholder')->withNoArgs()->andReturn($placeholder);
 
         $this->mockFormatSaveDataMapper->shouldReceive('formatPostData')->once()->with($postData)->andReturn($formattedPostData);
 
         $view = $this->sut->addAction();
 
         $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $view);
-        $this->assertEquals('olcs/user-registration/check-details', $view->getTemplate());
+        $this->assertSame('olcs/user-registration/check-details', $view->getTemplate());
     }
 
     public function testAddActionForPostWithLicError(): void
@@ -403,18 +417,18 @@ final class UserRegistrationControllerTest extends TestCase
             ]
         ];
 
-        $mockRequest = m::mock();
-        $mockRequest->shouldReceive('isPost')->andReturn(true);
-        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+        $mockRequest = m::mock(Request::class);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->times(3)->andReturn($mockRequest);
 
         $termsAgreedElement = new \Laminas\Form\Element();
         $termsAgreedElement->setLabel('termsAgreedLabel');
 
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockForm->shouldReceive('setData')->twice()->with($formattedPostData);
-        $mockForm->shouldReceive('isValid')->once()->andReturn(true);
-        $mockForm->shouldReceive('getData')->once()->andReturn($formattedPostData);
-        $mockForm->shouldReceive('setMessages')->once()->with(m::type('array'));
+        $mockForm->shouldReceive('setData')->twice()->with($formattedPostData)->andReturnNull();
+        $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($formattedPostData);
+        $mockForm->shouldReceive('setMessages')->once()->with(['fields' => ['licenceNumber' => 'err']])->andReturnNull();
         $mockForm->shouldReceive('get')->once()->with('fields')->andReturnSelf();
         $mockForm->shouldReceive('get')->once()->with('termsAgreed')->andReturn($termsAgreedElement);
 
@@ -427,20 +441,20 @@ final class UserRegistrationControllerTest extends TestCase
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
         $this->sut->shouldReceive('isButtonPressed')->with('postAccount')->once()->andReturn(false);
 
-        $mockParams = m::mock();
-        $mockParams->shouldReceive('fromPost')->once()->andReturn($postData);
-        $this->sut->shouldReceive('params')->once()->andReturn($mockParams);
+        $mockParams = m::mock(Params::class);
+        $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
-        $response = m::mock('stdClass');
-        $response->shouldReceive('isOk')->andReturn(false);
-        $response->shouldReceive('isNotFound')->andReturn(false);
-        $response->shouldReceive('getResult')->andReturn(['messages' => ['licenceNumber' => 'err']]);
-        $this->sut->shouldReceive('handleQuery')->with(m::type(LicenceByNumberDto::class))->andReturn($response);
+        $response = m::mock(Response::class);
+        $response->expects('isOk')->withNoArgs()->andReturn(false);
+        $response->expects('getResult')->withNoArgs()->andReturn(['messages' => ['licenceNumber' => 'err']]);
+        $this->sut->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')->with(m::type(LicenceByNumberDto::class))->andReturn($response);
 
         $this->mockTranslationHelper
             ->shouldReceive('translateReplace')
             ->with('termsAgreedLabel', ['URL'])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockUrlHelper
             ->shouldReceive('fromRoute')
@@ -451,7 +465,8 @@ final class UserRegistrationControllerTest extends TestCase
         $this->mockScriptFactory
             ->shouldReceive('loadFile')
             ->with('user-registration')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockFormatSaveDataMapper->shouldReceive('formatPostData')->once()->with($postData)->andReturn($formattedPostData);
 
@@ -489,14 +504,14 @@ final class UserRegistrationControllerTest extends TestCase
             ]
         ];
 
-        $mockRequest = m::mock();
-        $mockRequest->shouldReceive('isPost')->andReturn(true);
-        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+        $mockRequest = m::mock(Request::class);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockForm->shouldReceive('setData')->once()->with($formattedPostData);
-        $mockForm->shouldReceive('isValid')->once()->andReturn(true);
-        $mockForm->shouldReceive('getData')->once()->andReturn($formattedPostData);
+        $mockForm->shouldReceive('setData')->once()->with($formattedPostData)->andReturnNull();
+        $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($formattedPostData);
 
         $this->mockFormHelper
             ->shouldReceive('createFormWithRequest')
@@ -507,19 +522,20 @@ final class UserRegistrationControllerTest extends TestCase
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
         $this->sut->shouldReceive('isButtonPressed')->with('postAccount')->once()->andReturn(true);
 
-        $mockParams = m::mock();
-        $mockParams->shouldReceive('fromPost')->once()->andReturn($postData);
-        $this->sut->shouldReceive('params')->once()->andReturn($mockParams);
+        $mockParams = m::mock(Params::class);
+        $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
-        $response = m::mock('stdClass');
-        $response->shouldReceive('isOk')->andReturn(true);
-        $this->sut->shouldReceive('handleCommand')->with(m::type(CreateDto::class))->andReturn($response);
+        $response = m::mock(Response::class);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $this->sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')->with(m::type(CreateDto::class))->andReturn($response);
 
         $placeholder = m::mock();
         $placeholder->shouldReceive('setPlaceholder')
             ->with('pageTitle', 'user-registration.page.account-created.title')
-            ->once();
-        $this->sut->shouldReceive('placeholder')->andReturn($placeholder);
+            ->once()
+            ->andReturnNull();
+        $this->sut->shouldAllowMockingMethod('placeholder')->expects('placeholder')->withNoArgs()->andReturn($placeholder);
 
         $this->mockFormatSaveDataMapper->shouldReceive('formatSaveData')->once()->with($formattedPostData)->andReturn($formattedPostData);
         $this->mockFormatSaveDataMapper->shouldReceive('formatPostData')->once()->with($postData)->andReturn($formattedPostData);
@@ -527,7 +543,7 @@ final class UserRegistrationControllerTest extends TestCase
         $view = $this->sut->addAction();
 
         $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $view);
-        $this->assertEquals('olcs/user-registration/account-created', $view->getTemplate());
+        $this->assertSame('olcs/user-registration/account-created', $view->getTemplate());
     }
 
     public function testAddActionForPostWithLicConfirmedError(): void
@@ -559,18 +575,18 @@ final class UserRegistrationControllerTest extends TestCase
             ]
         ];
 
-        $mockRequest = m::mock();
-        $mockRequest->shouldReceive('isPost')->andReturn(true);
-        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+        $mockRequest = m::mock(Request::class);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->times(3)->andReturn($mockRequest);
 
         $termsAgreedElement = new \Laminas\Form\Element();
         $termsAgreedElement->setLabel('termsAgreedLabel');
 
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockForm->shouldReceive('setData')->twice()->with($formattedPostData);
-        $mockForm->shouldReceive('isValid')->once()->andReturn(true);
-        $mockForm->shouldReceive('getData')->once()->andReturn($formattedPostData);
-        $mockForm->shouldReceive('setMessages')->once()->with(m::type('array'));
+        $mockForm->shouldReceive('setData')->twice()->with($formattedPostData)->andReturnNull();
+        $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($formattedPostData);
+        $mockForm->shouldReceive('setMessages')->once()->with(['fields' => ['loginId' => 'err']])->andReturnNull();
         $mockForm->shouldReceive('get')->once()->with('fields')->andReturnSelf();
         $mockForm->shouldReceive('get')->once()->with('termsAgreed')->andReturn($termsAgreedElement);
 
@@ -583,19 +599,20 @@ final class UserRegistrationControllerTest extends TestCase
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
         $this->sut->shouldReceive('isButtonPressed')->with('postAccount')->once()->andReturn(true);
 
-        $mockParams = m::mock();
-        $mockParams->shouldReceive('fromPost')->once()->andReturn($postData);
-        $this->sut->shouldReceive('params')->once()->andReturn($mockParams);
+        $mockParams = m::mock(Params::class);
+        $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
-        $response = m::mock('stdClass');
-        $response->shouldReceive('isOk')->andReturn(false);
-        $response->shouldReceive('getResult')->andReturn(['messages' => ['loginId' => 'err']]);
-        $this->sut->shouldReceive('handleCommand')->with(m::type(CreateDto::class))->andReturn($response);
+        $response = m::mock(Response::class);
+        $response->expects('isOk')->withNoArgs()->andReturn(false);
+        $response->expects('getResult')->withNoArgs()->andReturn(['messages' => ['loginId' => 'err']]);
+        $this->sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')->with(m::type(CreateDto::class))->andReturn($response);
 
         $this->mockTranslationHelper
             ->shouldReceive('translateReplace')
             ->with('termsAgreedLabel', ['URL'])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockUrlHelper
             ->shouldReceive('fromRoute')
@@ -606,7 +623,8 @@ final class UserRegistrationControllerTest extends TestCase
         $this->mockScriptFactory
             ->shouldReceive('loadFile')
             ->with('user-registration')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockFormatSaveDataMapper->shouldReceive('formatSaveData')->once()->with($formattedPostData)->andReturn($formattedPostData);
         $this->mockFormatSaveDataMapper->shouldReceive('formatPostData')->once()->with($postData)->andReturn($formattedPostData);

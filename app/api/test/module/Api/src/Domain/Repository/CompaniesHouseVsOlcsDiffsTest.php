@@ -13,13 +13,10 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\Repository\CompaniesHouseVsOlcsDiffs::class)]
 final class CompaniesHouseVsOlcsDiffsTest extends MockeryTestCase
 {
-    /** @var  m\MockInterface */
-    private $mockStmt;
-    /** @var  m\MockInterface */
-    private $mockConn;
+    private Result&m\MockInterface $mockStmt;
+    private Connection&m\MockInterface $mockConn;
 
-    /** @var CompaniesHouseVsOlcsDiffs */
-    private $sut;
+    private CompaniesHouseVsOlcsDiffs $sut;
 
     #[\Override]
     public function setUp(): void

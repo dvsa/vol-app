@@ -39,7 +39,8 @@ final class CompletionTest extends QueryHandlerTestCase
             AuthorizationService::class => m::mock(AuthorizationService::class),
         ];
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->andReturnUsing(fn ($permission) => $permission === Permission::SELFSERVE_USER && $this->isExternal);
+            ->with(Permission::SELFSERVE_USER, null)
+            ->andReturnUsing(fn (string $permission) => $permission === Permission::SELFSERVE_USER && $this->isExternal);
 
         parent::setUp();
     }
@@ -48,28 +49,31 @@ final class CompletionTest extends QueryHandlerTestCase
     public function testHandleQuery(bool $isExternal, bool $captureOn, ?string $smsNumber, int $expectedAddressesStatus): void
     {
         $this->isExternal = $isExternal;
-        $this->toggleService->shouldReceive('isEnabled')->with(FeatureToggle::SMS_NUMBER_CAPTURE)->andReturn($captureOn);
+        $this->toggleService->expects('isEnabled')->with(FeatureToggle::SMS_NUMBER_CAPTURE)->andReturn($captureOn);
 
         $query = Qry::create(['id' => 7]);
 
         $correspondenceCd = m::mock(ContactDetails::class);
-        $correspondenceCd->shouldReceive('getPhoneContacts')->andReturn(new \Doctrine\Common\Collections\ArrayCollection($smsNumber === null ? [] : [(new \Dvsa\Olcs\Api\Entity\ContactDetails\PhoneContact(new \Dvsa\Olcs\Api\Entity\System\RefData(\Dvsa\Olcs\Api\Entity\ContactDetails\PhoneContact::TYPE_SMS)))->setPhoneNumber($smsNumber)]));
+        $correspondenceCd->shouldReceive('getPhoneContacts')
+            ->withNoArgs()->andReturn(new \Doctrine\Common\Collections\ArrayCollection($smsNumber === null ? [] : [(new \Dvsa\Olcs\Api\Entity\ContactDetails\PhoneContact(new \Dvsa\Olcs\Api\Entity\System\RefData(\Dvsa\Olcs\Api\Entity\ContactDetails\PhoneContact::TYPE_SMS)))->setPhoneNumber($smsNumber)]));
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getCorrespondenceCd')->andReturn($correspondenceCd);
+        $licence->shouldReceive('getCorrespondenceCd')->withNoArgs()->andReturn($correspondenceCd);
         $completion = m::mock(ApplicationCompletion::class);
-        $completion->shouldReceive('getAddressesStatus')->andReturn(ApplicationCompletion::STATUS_COMPLETE);
+        $completion->shouldReceive('getAddressesStatus')
+            ->withNoArgs()->andReturn(ApplicationCompletion::STATUS_COMPLETE);
 
         $application = m::mock(ApplicationEntity::class);
-        $application->shouldReceive('isVariation')->andReturn(false);
-        $application->shouldReceive('getStatus')->andReturn(new RefData(ApplicationEntity::APPLICATION_STATUS_NOT_SUBMITTED));
-        $application->shouldReceive('getApplicationCompletion')->andReturn($completion);
-        $application->shouldReceive('getLicence')->andReturn($licence);
-        $application->shouldReceive('serialize')->with(['applicationCompletion'])->andReturn([
+        $application->shouldReceive('isVariation')->withNoArgs()->andReturn(false);
+        $application->shouldReceive('getStatus')
+            ->withNoArgs()->andReturn(new RefData(ApplicationEntity::APPLICATION_STATUS_NOT_SUBMITTED));
+        $application->shouldReceive('getApplicationCompletion')->withNoArgs()->andReturn($completion);
+        $application->shouldReceive('getLicence')->withNoArgs()->andReturn($licence);
+        $application->expects('serialize')->with(['applicationCompletion'])->andReturn([
             'id' => 7,
             'applicationCompletion' => ['addressesStatus' => ApplicationCompletion::STATUS_COMPLETE, 'peopleStatus' => 2],
         ]);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($query)->andReturn($application);
+        $this->repoMap['Application']->expects('fetchUsingId')->with($query)->andReturn($application);
 
         $data = $this->sut->handleQuery($query)->serialize();
 

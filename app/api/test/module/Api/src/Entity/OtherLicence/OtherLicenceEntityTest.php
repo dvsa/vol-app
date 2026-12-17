@@ -8,6 +8,8 @@ use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
 use Dvsa\OlcsTest\Api\Entity\Abstracts\EntityTester;
 use Dvsa\Olcs\Api\Entity\OtherLicence\OtherLicence as Entity;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\Tm\TransportManager;
 
 /**
  * OtherLicence Entity Unit Tests
@@ -38,10 +40,10 @@ final class OtherLicenceEntityTest extends EntityTester
     ): void {
         /** @var m\Mock|Entity $sut */
         $sut = m::mock(Entity::class)->makePartial()
-            ->shouldReceive('getPreviousLicenceType')
+            ->shouldReceive('getPreviousLicenceType')->withNoArgs()->twice()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getId')
+                m::mock(RefData::class)
+                ->shouldReceive('getId')->withNoArgs()->twice()
                 ->andReturn($previousLicenceType)
                 ->getMock()
             )
@@ -93,13 +95,13 @@ final class OtherLicenceEntityTest extends EntityTester
         if (!$previousLicenceType) {
             $mockPreviousLicenceType = null;
         } else {
-            $mockPreviousLicenceType = m::mock()
-                ->shouldReceive('getId')
+            $mockPreviousLicenceType = m::mock(RefData::class)
+                ->expects('getId')->withNoArgs()
                 ->andReturn($previousLicenceType)
                 ->getMock();
         }
         $sut = m::mock(Entity::class)->makePartial()
-            ->shouldReceive('getPreviousLicenceType')
+            ->expects('getPreviousLicenceType')->withNoArgs()
             ->andReturn($mockPreviousLicenceType)
             ->getMock();
 
@@ -142,12 +144,12 @@ final class OtherLicenceEntityTest extends EntityTester
     {
         $sut = m::mock(Entity::class)->makePartial();
         $sut->updateOtherLicenceForTml('role', 'tml', 'hpw', 'ln', 'oc', 'tav');
-        $this->assertEquals('role', $sut->getRole());
-        $this->assertEquals('tml', $sut->getTransportManagerLicence());
-        $this->assertEquals('hpw', $sut->getHoursPerWeek());
-        $this->assertEquals('ln', $sut->getLicNo());
-        $this->assertEquals('oc', $sut->getOperatingCentres());
-        $this->assertEquals('tav', $sut->getTotalAuthVehicles());
+        $this->assertSame('role', $sut->getRole());
+        $this->assertSame('tml', $sut->getTransportManagerLicence());
+        $this->assertSame('hpw', $sut->getHoursPerWeek());
+        $this->assertSame('ln', $sut->getLicNo());
+        $this->assertSame('oc', $sut->getOperatingCentres());
+        $this->assertSame('tav', $sut->getTotalAuthVehicles());
     }
 
     public function testGetRelatedOrganisationWithNoApplication(): void
@@ -162,11 +164,11 @@ final class OtherLicenceEntityTest extends EntityTester
         $sut = new Entity();
 
         $mockApplication = m::mock();
-        $mockApplication->shouldReceive('getLicence')
+        $mockApplication->shouldReceive('getLicence')->withNoArgs()
             ->once()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getOrganisation')
+                ->shouldReceive('getOrganisation')->withNoArgs()
                 ->andReturn('ORG1')
                 ->once()
                 ->getMock()
@@ -182,11 +184,11 @@ final class OtherLicenceEntityTest extends EntityTester
         $sut = new Entity();
 
         $mockTmLicence = m::mock()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->once()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getOrganisation')
+                ->shouldReceive('getOrganisation')->withNoArgs()
                 ->once()
                 ->andReturn('ORG1')
                 ->getMock()
@@ -202,15 +204,15 @@ final class OtherLicenceEntityTest extends EntityTester
         $sut = new Entity();
 
         $mockTmApplication = m::mock()
-            ->shouldReceive('getApplication')
+            ->shouldReceive('getApplication')->withNoArgs()
             ->once()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getLicence')
+                ->shouldReceive('getLicence')->withNoArgs()
                 ->once()
                 ->andReturn(
                     m::mock()
-                        ->shouldReceive('getOrganisation')
+                        ->shouldReceive('getOrganisation')->withNoArgs()
                         ->once()
                         ->andReturn('ORG1')
                         ->getMock()
@@ -228,15 +230,15 @@ final class OtherLicenceEntityTest extends EntityTester
         $sut = new Entity();
 
         $mockTma1 = m::mock()
-            ->shouldReceive('getApplication')
+            ->shouldReceive('getApplication')->withNoArgs()
             ->once()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getLicence')
+                    ->shouldReceive('getLicence')->withNoArgs()
                     ->once()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getOrganisation')
+                            ->shouldReceive('getOrganisation')->withNoArgs()
                             ->once()
                             ->andReturn('ORG1')
                             ->getMock()
@@ -246,15 +248,15 @@ final class OtherLicenceEntityTest extends EntityTester
             ->getMock();
 
         $mockTma2 = m::mock()
-            ->shouldReceive('getApplication')
+            ->shouldReceive('getApplication')->withNoArgs()
             ->once()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getLicence')
+                    ->shouldReceive('getLicence')->withNoArgs()
                     ->once()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getOrganisation')
+                            ->shouldReceive('getOrganisation')->withNoArgs()
                             ->once()
                             ->andReturn('ORG2')
                             ->getMock()
@@ -263,8 +265,8 @@ final class OtherLicenceEntityTest extends EntityTester
             )
             ->getMock();
 
-        $mockTransportManager = m::mock()
-            ->shouldReceive('getTmApplications')
+        $mockTransportManager = m::mock(TransportManager::class)
+            ->shouldReceive('getTmApplications')->withNoArgs()
             ->once()
             ->andReturn([$mockTma1, $mockTma2])
             ->getMock();

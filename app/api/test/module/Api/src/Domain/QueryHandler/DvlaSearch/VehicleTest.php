@@ -53,7 +53,7 @@ final class VehicleTest extends QueryHandlerTestCase
                 ]
             ]
         ];
-        $this->assertEquals($expected, $actual);
+        $this->assertSame($expected, $actual);
     }
 
     public function testNoVehicleReturnsEmptyResultSetHandleQuery(): void
@@ -71,6 +71,6 @@ final class VehicleTest extends QueryHandlerTestCase
             'count' => 0,
             'result' => []
         ];
-        $this->assertEquals($expected, $actual);
+        $this->assertSame($expected, $actual);
     }
 }

@@ -74,6 +74,6 @@ final class GetLatestFeeTypeTest extends QueryHandlerTestCase
             'count' => 1
          ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

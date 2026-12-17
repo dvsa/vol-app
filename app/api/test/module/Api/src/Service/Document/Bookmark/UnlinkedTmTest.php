@@ -90,6 +90,6 @@ final class UnlinkedTmTest extends \PHPUnit\Framework\TestCase
         $bookmark = new UnlinkedTm();
         $bookmark->setData($results);
 
-        $this->assertEquals($expected, $bookmark->render());
+        $this->assertSame($expected, $bookmark->render());
     }
 }

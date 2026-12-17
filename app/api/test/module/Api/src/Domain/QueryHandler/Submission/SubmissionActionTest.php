@@ -40,16 +40,17 @@ final class SubmissionActionTest extends QueryHandlerTestCase
                 ]
             )
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchUsingId')
-            ->with($query)
+            ->with($query)->once()
             ->andReturn(
                 m::mock(BundleSerializableInterface::class)
-                    ->shouldReceive('serialize')
+                    ->expects('serialize')->with(['actionTypes', 'reasons'])
                     ->andReturn(['foo'])
                     ->getMock()
             );
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(['foo'], $result->serialize());
+        $this->assertSame(['foo'], $result->serialize());
     }
 }

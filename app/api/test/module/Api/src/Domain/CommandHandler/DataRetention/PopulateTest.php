@@ -19,7 +19,7 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class PopulateTest extends AbstractCommandHandlerTestCase
 {
-    private $mockedConnection;
+    private Connection&m\MockInterface $mockedConnection;
 
     public function setUp(): void
     {
@@ -27,10 +27,10 @@ final class PopulateTest extends AbstractCommandHandlerTestCase
         $this->mockRepo('DataRetentionRule', DataRetentionRule::class);
         $this->mockedSmServices[AuthorizationService::class] = m::mock(AuthorizationService::class);
         $this->mockedConnection = m::mock(Connection::class);
-        $this->mockedConnection->shouldReceive('beginTransaction');
+        $this->mockedConnection->shouldReceive('beginTransaction')->withNoArgs()->twice()->andReturnNull();
         $this->mockedSmServices['doctrine.entitymanager.orm_default'] = m::mock(EntityManager::class);
         $this->mockedSmServices['doctrine.entitymanager.orm_default']
-            ->shouldReceive('getConnection')
+            ->expects('getConnection')->withNoArgs()
             ->andReturn($this->mockedConnection);
         parent::setUp();
     }
@@ -56,9 +56,15 @@ final class PopulateTest extends AbstractCommandHandlerTestCase
         /** @var User $currentUser */
         $currentUser = m::mock(User::class)->makePartial();
         $currentUser->setId(222);
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
-        $this->mockedConnection->shouldReceive('commit')->twice();
+        $this->mockedConnection->shouldReceive('commit')->withNoArgs()->twice()->andReturnNull();
         $result = $this->sut->handleCommand($command);
 
         $expected = [
@@ -69,7 +75,7 @@ final class PopulateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWhenProcedureReturnsFalse(): void
@@ -93,9 +99,15 @@ final class PopulateTest extends AbstractCommandHandlerTestCase
         /** @var User $currentUser */
         $currentUser = m::mock(User::class)->makePartial();
         $currentUser->setId(222);
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
-        $this->mockedConnection->shouldReceive('commit')->twice();
+        $this->mockedConnection->shouldReceive('commit')->withNoArgs()->twice()->andReturnNull();
         $result = $this->sut->handleCommand($command);
 
         $expected = [
@@ -107,7 +119,7 @@ final class PopulateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWhenProcedureThrowsException(): void
@@ -131,10 +143,16 @@ final class PopulateTest extends AbstractCommandHandlerTestCase
         /** @var User $currentUser */
         $currentUser = m::mock(User::class)->makePartial();
         $currentUser->setId(222);
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
-        $this->mockedConnection->shouldReceive('commit')->once();
-        $this->mockedConnection->shouldReceive('rollBack')->once();
+        $this->mockedConnection->shouldReceive('commit')->withNoArgs()->once()->andReturnNull();
+        $this->mockedConnection->shouldReceive('rollBack')->withNoArgs()->once()->andReturnNull();
         $result = $this->sut->handleCommand($command);
 
         $expected = [
@@ -146,6 +164,6 @@ final class PopulateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

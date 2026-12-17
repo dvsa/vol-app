@@ -62,7 +62,7 @@ final class TaskIdentifierTest extends \PHPUnit\Framework\TestCase
 
         $result = $this->sut->format($data, $column);
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**

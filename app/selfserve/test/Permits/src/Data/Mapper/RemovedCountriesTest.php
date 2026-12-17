@@ -54,29 +54,31 @@ final class RemovedCountriesTest extends TestCase
         $removedCountriesElement = m::mock(Html::class);
         $removedCountriesElement->shouldReceive('setValue')
             ->with($expectedMarkup)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $countriesElement = m::mock(Hidden::class);
         $countriesElement->shouldReceive('setValue')
             ->with($validatedSelectedCountryCodesCsv)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $fieldset = m::mock(Fieldset::class);
-        $fieldset->shouldReceive('get')
+        $fieldset->expects('get')
             ->with('removedCountries')
             ->andReturn($removedCountriesElement);
-        $fieldset->shouldReceive('get')
+        $fieldset->expects('get')
             ->with('countries')
             ->andReturn($countriesElement);
 
         $form = m::mock(Form::class);
         $form->shouldReceive('get')
-            ->with('fields')
+            ->with('fields')->twice()
             ->andReturn($fieldset);
 
         $removedCountries = new RemovedCountries();
 
-        $this->assertEquals(
+        $this->assertSame(
             $data,
             $removedCountries->mapForFormOptions($data, $form)
         );

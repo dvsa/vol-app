@@ -27,7 +27,7 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
  */
 final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTestCase
 {
-    protected $dto;
+    private $dto;
 
     public function setUp(): void
     {
@@ -51,7 +51,7 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
     {
         $results = null;
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchQueuedForWarning')
+        $this->repoMap['LicenceVehicle']->expects('fetchQueuedForWarning')->withNoArgs()
             ->andReturn($results);
 
         $result = $this->sut->handleCommand($this->dto);
@@ -63,7 +63,7 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandNoDuplicates(): void
@@ -79,21 +79,22 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
         $licenceVehicle1 = m::mock(LicenceVehicle::class)->makePartial();
         $licenceVehicle1->setVehicle($vehicle1);
         $licenceVehicle1->setLicence($licence1);
-        $licenceVehicle1->shouldReceive('removeDuplicateMark')->once();
+        $licenceVehicle1->shouldReceive('removeDuplicateMark')->withNoArgs()->once()->andReturnNull();
 
         $results = [
             // No Duplicates
             $licenceVehicle1
         ];
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchQueuedForWarning')
+        $this->repoMap['LicenceVehicle']->expects('fetchQueuedForWarning')->withNoArgs()
             ->andReturn($results)
             ->shouldReceive('fetchDuplicates')
-            ->with($licence1, 'AB123', false)
+            ->with($licence1, 'AB123', false)->once()
             ->andReturn(null)
             ->shouldReceive('save')
             ->once()
-            ->with($licenceVehicle1);
+            ->with($licenceVehicle1)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($this->dto);
 
@@ -106,7 +107,7 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithDuplicates(): void
@@ -129,10 +130,10 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
             $licenceVehicle1
         ];
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchQueuedForWarning')
+        $this->repoMap['LicenceVehicle']->expects('fetchQueuedForWarning')->withNoArgs()
             ->andReturn($results)
             ->shouldReceive('fetchDuplicates')
-            ->with($licence1, 'AB123', false)
+            ->with($licence1, 'AB123', false)->once()
             ->andReturn(['foo' => 'bar']);
 
         $result1 = new Result();
@@ -152,7 +153,7 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithFailure(): void
@@ -175,10 +176,10 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
             $licenceVehicle1
         ];
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchQueuedForWarning')
+        $this->repoMap['LicenceVehicle']->expects('fetchQueuedForWarning')->withNoArgs()
             ->andReturn($results)
             ->shouldReceive('fetchDuplicates')
-            ->with($licence1, 'AB123', false)
+            ->with($licence1, 'AB123', false)->once()
             ->andReturn(['foo' => 'bar']);
 
         $exception = new \Exception('foo');
@@ -196,6 +197,6 @@ final class ProcessDuplicateVehicleWarningsTest extends AbstractCommandHandlerTe
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

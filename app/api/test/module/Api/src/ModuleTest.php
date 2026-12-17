@@ -8,7 +8,6 @@ use Doctrine\DBAL\Platforms\MySQLPlatform;
 use Doctrine\DBAL\Types\Type;
 use Dvsa\Olcs\Api\Entity\Types\EncryptedStringType;
 use Dvsa\Olcs\Api\Module;
-use Laminas\EventManager\Event;
 use Laminas\Mvc\Application;
 use Laminas\Mvc\ResponseSender\SendResponseEvent;
 use Laminas\ServiceManager\ServiceManager;
@@ -21,14 +20,15 @@ use Olcs\Logging\Test\RecordingLogger;
 use phpseclib3\Crypt\AES;
 use Psr\Log\LogLevel;
 use Psr\Log\NullLogger;
+use Laminas\Mvc\MvcEvent;
+use Laminas\EventManager\EventManagerInterface;
 
 /**
  * Tests the Api Module php
  */
 final class ModuleTest extends MockeryTestCase
 {
-    /** @var  Module */
-    private $sut;
+    private Module&m\MockInterface $sut;
 
     #[\Override]
     public function setUp(): void
@@ -57,32 +57,37 @@ final class ModuleTest extends MockeryTestCase
                 \Laminas\Mvc\SendResponseListener::class,
                 SendResponseEvent::EVENT_SEND_RESPONSE,
                 m::type('callable')
-            );
+            )
+            ->andReturnNull();
 
-        $mockEm = m::mock();
-        $mockEm->shouldReceive('getSharedManager')->andReturn($mockShm);
+        $mockEm = m::mock(EventManagerInterface::class);
+        $mockEm->expects('getSharedManager')->withNoArgs()->andReturn($mockShm);
 
         $mockPvl = m::mock();
-        $mockPvl->shouldReceive('attach')->with($mockEm, 1)->once();
+        $mockPvl->shouldReceive('attach')->with($mockEm, 1)->once()->andReturnNull();
 
         $mockAuth = m::mock(AuthorizationService::class);
-        $mockAuth->shouldReceive('getIdentity->getUser->getLoginId')->once()->andReturn($loginId);
+        $identity = m::mock();
+        $mockAuth->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $user = m::mock();
+        $identity->expects('getUser')->withNoArgs()->andReturn($user);
+        $user->shouldReceive('getLoginId')->withNoArgs()->once()->andReturn($loginId);
 
         $mockUserIdProcessor = m::mock(UserId::class);
-        $mockUserIdProcessor->shouldReceive('setUserId')->with($loginId)->once();
+        $mockUserIdProcessor->shouldReceive('setUserId')->with($loginId)->once()->andReturnNull();
 
         $mockSm = m::mock(ServiceManager::class);
-        $mockSm->shouldReceive('get')->with('PayloadValidationListener')->andReturn($mockPvl);
-        $mockSm->shouldReceive('get')->with(AuthorizationService::class)->andReturn($mockAuth);
-        $mockSm->shouldReceive('get')->with(UserId::class)->andReturn($mockUserIdProcessor);
-        $mockSm->shouldReceive('get')->with('config')->andReturn([]);
+        $mockSm->expects('get')->with('PayloadValidationListener')->andReturn($mockPvl);
+        $mockSm->expects('get')->with(AuthorizationService::class)->andReturn($mockAuth);
+        $mockSm->expects('get')->with(UserId::class)->andReturn($mockUserIdProcessor);
+        $mockSm->expects('get')->with('config')->andReturn([]);
 
         $mockApp = m::mock(Application::class);
-        $mockApp->shouldReceive('getServiceManager')->andReturn($mockSm);
-        $mockApp->shouldReceive('getEventManager')->andReturn($mockEm);
+        $mockApp->shouldReceive('getServiceManager')->withNoArgs()->twice()->andReturn($mockSm);
+        $mockApp->expects('getEventManager')->withNoArgs()->andReturn($mockEm);
 
-        $mockEvent = m::mock(Event::class);
-        $mockEvent->shouldReceive('getApplication')->andReturn($mockApp);
+        $mockEvent = m::mock(MvcEvent::class);
+        $mockEvent->shouldReceive('getApplication')->withNoArgs()->times(3)->andReturn($mockApp);
 
         $this->sut->onBootstrap($mockEvent);
     }
@@ -109,7 +114,7 @@ final class ModuleTest extends MockeryTestCase
 
         $mockRespone = m::mock(\Laminas\Http\PhpEnvironment\Response::class);
         $mockRespone->shouldReceive('getContent')->with()->once()->andReturn('');
-        $mockRespone->shouldReceive('getStatusCode')->with()->andReturn(206);
+        $mockRespone->shouldReceive('getStatusCode')->with()->twice()->andReturn(206);
 
         $this->sut->logResponse($mockRespone);
 
@@ -150,7 +155,7 @@ final class ModuleTest extends MockeryTestCase
         $encryptedValue = $doctrineEncryptedString->convertToDatabaseValue($testData, $platform);
         $decryptedValue = $doctrineEncryptedString->convertToPhpValue($encryptedValue, $platform);
 
-        $this->assertEquals($decryptedValue, $testData);
+        $this->assertSame($decryptedValue, $testData);
     }
 
     /**

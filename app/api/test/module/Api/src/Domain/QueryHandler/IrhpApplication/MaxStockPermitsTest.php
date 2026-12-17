@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Dvsa\Olcs\Transfer\Query\IrhpApplication\MaxStockPermits as MaxStockPermitsQry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 final class MaxStockPermitsTest extends QueryHandlerTestCase
 {
@@ -32,11 +33,11 @@ final class MaxStockPermitsTest extends QueryHandlerTestCase
         $totAuthVehicles = 12;
 
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getTotAuthVehicles')
+        $licence->expects('getTotAuthVehicles')
             ->withNoArgs()
             ->andReturn($totAuthVehicles);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with($licenceId)
             ->andReturn($licence);
 
@@ -55,29 +56,29 @@ final class MaxStockPermitsTest extends QueryHandlerTestCase
             ]
         ];
 
-        $this->repoMap['IrhpPermit']->shouldReceive('getLivePermitCountsGroupedByStock')
+        $this->repoMap['IrhpPermit']->expects('getLivePermitCountsGroupedByStock')
             ->with($licenceId)
             ->andReturn($livePermitCounts);
 
         $irhpPermitStock1 = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock1->shouldReceive('getId')
+        $irhpPermitStock1->expects('getId')->withNoArgs()
             ->andReturn(5);
 
         $irhpPermitStock2 = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock2->shouldReceive('getId')
+        $irhpPermitStock2->expects('getId')->withNoArgs()
             ->andReturn(6);
 
         $irhpPermitStock3 = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock3->shouldReceive('getId')
+        $irhpPermitStock3->expects('getId')->withNoArgs()
             ->andReturn(7);
 
         $irhpPermitStock4 = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock4->shouldReceive('getId')
+        $irhpPermitStock4->expects('getId')->withNoArgs()
             ->andReturn(8);
 
         $irhpPermitStocks = [$irhpPermitStock1, $irhpPermitStock2, $irhpPermitStock3, $irhpPermitStock4];
 
-        $this->repoMap['IrhpPermitStock']->shouldReceive('fetchAll')
+        $this->repoMap['IrhpPermitStock']->expects('fetchAll')->withNoArgs()
             ->andReturn($irhpPermitStocks);
 
         $expectedResult = [
@@ -90,6 +91,6 @@ final class MaxStockPermitsTest extends QueryHandlerTestCase
         ];
 
         $result = $this->sut->handleQuery(MaxStockPermitsQry::create(['licence' => $licenceId]));
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 }

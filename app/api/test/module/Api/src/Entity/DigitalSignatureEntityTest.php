@@ -31,12 +31,12 @@ final class DigitalSignatureEntityTest extends EntityTester
         $array = ['attributes'];
 
         $attributes = m::mock(Attributes::class);
-        $attributes->expects('isValidSignature')->andReturnTrue();
+        $attributes->expects('isValidSignature')->withNoArgs()->andReturnTrue();
         $attributes->expects('getArrayCopy')->withNoArgs()->andReturn($array);
 
         $sut->addSignatureInfo($attributes, $response);
-        $this->assertEquals($array, $sut->getAttributesArray());
-        $this->assertEquals($response, $sut->getSamlResponse());
+        $this->assertSame($array, $sut->getAttributesArray());
+        $this->assertSame($response, $sut->getSamlResponse());
     }
 
     public function testAddSignatureWithInvalidSignature(): void
@@ -47,7 +47,7 @@ final class DigitalSignatureEntityTest extends EntityTester
         $sut = new Entity();
 
         $attributes = m::mock(Attributes::class);
-        $attributes->expects('isValidSignature')->andReturnFalse();
+        $attributes->expects('isValidSignature')->withNoArgs()->andReturnFalse();
 
         $sut->addSignatureInfo($attributes, 'response');
     }

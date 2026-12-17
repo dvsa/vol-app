@@ -20,11 +20,9 @@ final class ContentStoreFileUploaderTest extends MockeryTestCase
 {
     public const string IDENTIFIER = 'unit_Identifier';
 
-    /** @var ContentStoreFileUploader */
-    protected $sut;
+    private ContentStoreFileUploader $sut;
 
-    /** @var m\MockInterface  */
-    protected $mockContentStoreCli;
+    private ContentStoreClient&m\MockInterface $mockContentStoreCli;
 
     #[\Override]
     public function setUp(): void
@@ -35,11 +33,10 @@ final class ContentStoreFileUploaderTest extends MockeryTestCase
 
         $sm = m::mock(ServiceManager::class);
 
-        $sm->shouldReceive('setService')
+        $sm->shouldReceive('setService')->twice()
             ->andReturnUsing(
-                function ($alias, $service) use ($sm) {
-                    $sm->shouldReceive('get')->with($alias)->andReturn($service);
-                    $sm->shouldReceive('has')->with($alias)->andReturn(true);
+                function (string $alias, $service) use ($sm) {
+                    $sm->expects('get')->with($alias)->andReturn($service);
                     return $sm;
                 }
             );
@@ -58,7 +55,7 @@ final class ContentStoreFileUploaderTest extends MockeryTestCase
             ->with(self::IDENTIFIER)
             ->andReturn($returnedFile);
 
-        $this->assertEquals($returnedFile, $this->sut->download(self::IDENTIFIER));
+        $this->assertSame($returnedFile, $this->sut->download(self::IDENTIFIER));
     }
 
     public function testRemove(): void
@@ -82,7 +79,7 @@ final class ContentStoreFileUploaderTest extends MockeryTestCase
         $file->setContent($expectContent);
 
         $response = m::mock(Response::class);
-        $response->shouldReceive('isSuccess')
+        $response->expects('isSuccess')->withNoArgs()
             ->andReturn(true);
 
         $this->mockContentStoreCli->shouldReceive('write')
@@ -94,8 +91,8 @@ final class ContentStoreFileUploaderTest extends MockeryTestCase
         $actual = $this->sut->upload(self::IDENTIFIER, $file);
 
         $this->assertSame($file, $actual);
-        $this->assertEquals($expectContent, $actual->getContent());
-        $this->assertEquals(self::IDENTIFIER, $actual->getIdentifier());
+        $this->assertSame($expectContent, $actual->getContent());
+        $this->assertSame(self::IDENTIFIER, $actual->getIdentifier());
     }
 
     public function testUploadFail(): void
@@ -107,9 +104,9 @@ final class ContentStoreFileUploaderTest extends MockeryTestCase
 
         $response = m::mock(Response::class);
         $response
-            ->shouldReceive('isSuccess')->once()->andReturn(false)
-            ->shouldReceive('getStatusCode')->andReturn(Response::STATUS_CODE_500)
-            ->shouldReceive('getBody')->once()->andReturn($respBody);
+            ->shouldReceive('isSuccess')->withNoArgs()->once()->andReturn(false)
+            ->shouldReceive('getStatusCode')->withNoArgs()->twice()->andReturn(Response::STATUS_CODE_500)
+            ->shouldReceive('getBody')->withNoArgs()->once()->andReturn($respBody);
 
         $this->mockContentStoreCli->shouldReceive('write')
             ->once()
@@ -124,8 +121,8 @@ final class ContentStoreFileUploaderTest extends MockeryTestCase
 
         $response = m::mock(Response::class);
         $response
-            ->shouldReceive('isSuccess')->once()->andReturn(false)
-            ->shouldReceive('getStatusCode')->once()->andReturn(Response::STATUS_CODE_415);
+            ->shouldReceive('isSuccess')->withNoArgs()->once()->andReturn(false)
+            ->shouldReceive('getStatusCode')->withNoArgs()->once()->andReturn(Response::STATUS_CODE_415);
 
         $this->mockContentStoreCli->shouldReceive('write')
             ->once()

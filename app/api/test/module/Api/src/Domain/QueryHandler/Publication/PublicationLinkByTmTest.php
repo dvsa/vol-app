@@ -15,6 +15,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Repository\PublicationLink as PublicationLinkRepo;
 use Dvsa\Olcs\Transfer\Query\Publication\PublicationLinkTmList as Qry;
 use Mockery as m;
+use Doctrine\ORM\Query;
 
 /**
  * PublicationLinkByTm Test
@@ -37,18 +38,19 @@ final class PublicationLinkByTmTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')
+            ->with([0 => 'publicationSection', 'publication' => ['pubStatus', 'trafficArea']])->once()->andReturn('foo');
 
-        $this->repoMap['PublicationLink']->shouldReceive('fetchList')
-            ->with($query, m::type('integer'))
+        $this->repoMap['PublicationLink']->expects('fetchList')
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult]);
 
-        $this->repoMap['PublicationLink']->shouldReceive('fetchCount')
+        $this->repoMap['PublicationLink']->expects('fetchCount')
             ->with($query)
             ->andReturn($count);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals($result['count'], $count);
-        $this->assertEquals($result['result'], ['foo']);
+        $this->assertSame($result['count'], $count);
+        $this->assertSame($result['result'], ['foo']);
     }
 }

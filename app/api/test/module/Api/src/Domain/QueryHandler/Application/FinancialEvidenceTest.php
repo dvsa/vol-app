@@ -24,8 +24,8 @@ use Dvsa\Olcs\Api\Entity\Application\Application;
 use Doctrine\ORM\Query;
 use Dvsa\Olcs\Api\Service\FinancialStandingHelperService;
 use Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface;
-use LmcRbacMvc\Identity\IdentityInterface;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Rbac\Identity;
 
 /**
  * Financial Evidence Test
@@ -57,10 +57,7 @@ final class FinancialEvidenceTest extends QueryHandlerTestCase
 
         $query = Qry::create(['id' => $applicationId]);
 
-        $mockGoodsOrPsv = m::mock()
-            ->shouldReceive('getId')
-            ->andReturn($goodsOrPsv)
-            ->getMock();
+        $mockGoodsOrPsv = m::mock();
 
         $mockDocument = m::mock()
             ->shouldReceive('serialize')
@@ -74,14 +71,12 @@ final class FinancialEvidenceTest extends QueryHandlerTestCase
             ->with('category', 'subCategory')
             ->andReturn([$mockDocument])
             ->once()
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with(['licence'])
             ->andReturn(['id' => $applicationId])
             ->once()
-            ->shouldReceive('getTotAuthVehicles')
+            ->shouldReceive('getTotAuthVehicles')->withNoArgs()->once()
             ->andReturn($totAuthVehicles)
-            ->shouldReceive('getGoodsOrPsv')
-            ->andReturn($mockGoodsOrPsv)
-            ->shouldReceive('getOtherActiveLicencesForOrganisation')
+            ->shouldReceive('getOtherActiveLicencesForOrganisation')->withNoArgs()->once()
             ->andReturn(
                 array_filter(
                     $organisationLicences,
@@ -105,7 +100,7 @@ final class FinancialEvidenceTest extends QueryHandlerTestCase
             ->once();
 
         $this->mockedSmServices['FinancialStandingHelperService']
-            ->shouldReceive('getRatesForView')
+            ->expects('getRatesForView')
             ->withNoArgs()
             ->andReturn(
                 [
@@ -126,18 +121,19 @@ final class FinancialEvidenceTest extends QueryHandlerTestCase
                 ]
             );
         $this->mockedSmServices['FinancialStandingHelperService']
-            ->shouldReceive('getOtherNewApplications')
+            ->expects('getOtherNewApplications')
             ->with($mockApplication)
             ->andReturn($otherNewApplications);
         $this->mockedSmServices['FinancialStandingHelperService']
-            ->shouldReceive('getRequiredFinance')
+            ->expects('getRequiredFinance')
             ->with($mockApplication)
             ->andReturn($totalRequired);
-        $mockedId = m::mock(IdentityInterface::class)->shouldReceive('getUser')->andReturn(
-            m::mock(User::class)->shouldReceive('getRoles')->andReturn(new ArrayCollection([]))->getMock()
+        $mockedId = m::mock(Identity::class)->expects('getUser')->withNoArgs()->andReturn(
+            m::mock(User::class)->expects('getRoles')->withNoArgs()->andReturn(new ArrayCollection([]))->getMock()
         )->getMock();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')->andReturn($mockedId);
+        $this->mockedSmServices[AuthorizationService::class]->expects('getIdentity')
+            ->withNoArgs()->andReturn($mockedId);
 
         $expectedResult = [
             'id' => $applicationId,
@@ -167,7 +163,7 @@ final class FinancialEvidenceTest extends QueryHandlerTestCase
         $this->assertEquals($expectedResult, $this->sut->handleQuery($query)->serialize());
     }
 
-    protected function getMockOrganisationLicences(): array
+    private function getMockOrganisationLicences(): array
     {
         $values = [
             // id, category, vehicle auth
@@ -180,15 +176,12 @@ final class FinancialEvidenceTest extends QueryHandlerTestCase
             function ($value) {
                 $mockLicence = m::mock();
                 $mockLicence
-                    ->shouldReceive('getId')
+                    ->expects('getId')->withNoArgs()
                     ->andReturn($value[0])
-                    ->shouldReceive('getTotAuthVehicles')
+                    ->shouldReceive('getTotAuthVehicles')->withNoArgs()
                     ->andReturn($value[2]);
 
                 // can't chain demeter expectations :-/
-                $mockLicence
-                    ->shouldReceive('getGoodsOrPsv->getId')
-                    ->andReturn($value[1]);
 
                 return $mockLicence;
             },
@@ -207,7 +200,7 @@ final class FinancialEvidenceTest extends QueryHandlerTestCase
             function ($value) {
                 $mockApplication = m::mock();
                 $mockApplication
-                    ->shouldReceive('getTotAuthVehicles')
+                    ->expects('getTotAuthVehicles')->withNoArgs()
                     ->andReturn($value[0]);
 
                 return $mockApplication;

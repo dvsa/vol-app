@@ -41,13 +41,13 @@ final class CanUpdateTxcInboxTest extends AbstractValidatorsTestCase
     {
         $this->setIsGranted(Permission::INTERNAL_USER, false);
 
-        $this->auth->shouldReceive('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)
+        $this->auth->expects('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)
             ->andReturn($canUpdate);
 
         $this->auth->shouldReceive('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)
             ->andReturn($canUpdate);
 
-        $this->assertEquals($expected, $this->sut->isValid(111));
+        $this->assertSame($expected, $this->sut->isValid(111));
     }
 
     public function testIsValidWithEmptyId(): void
@@ -62,27 +62,18 @@ final class CanUpdateTxcInboxTest extends AbstractValidatorsTestCase
         $entity = m::mock(TxcInbox::class)->makePartial();
 
         if (!$canUpdate) {
-            $this->auth->shouldReceive('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)
+            $this->auth->expects('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)
                 ->andReturn($canUpdate);
-            $this->auth->shouldReceive('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)
+            $this->auth->expects('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)
                 ->andReturn($canUpdate);
         }
         $repo = $this->mockRepo('TxcInbox');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
 
-        $this->assertEquals($expected, $this->sut->isValid(111));
+        $this->assertSame($expected, $this->sut->isValid(111));
     }
 
     public function testIsValidWithOtherUsers(): void
     {
-        $this->auth->shouldReceive('isGranted')->with(Permission::INTERNAL_USER, null)
-            ->andReturn(false);
-        $this->auth->shouldReceive('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)
-            ->andReturn(false);
-
-        $this->auth->shouldReceive('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)
-            ->andReturn(false);
-
         $this->assertFalse($this->sut->isValid(null));
     }
 

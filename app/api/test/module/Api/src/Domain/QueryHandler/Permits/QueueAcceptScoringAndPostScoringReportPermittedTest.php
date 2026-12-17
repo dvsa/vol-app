@@ -33,19 +33,19 @@ final class QueueAcceptScoringAndPostScoringReportPermittedTest extends QueryHan
         $stockId = 28;
 
         $stock = m::mock(IrhpPermitStock::class);
-        $stock->shouldReceive('statusAllowsQueueAcceptScoringAndPostScoringReport')
+        $stock->expects('statusAllowsQueueAcceptScoringAndPostScoringReport')->withNoArgs()
             ->andReturn(true);
 
-        $this->repoMap['IrhpPermitStock']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermitStock']->expects('fetchById')
             ->with($stockId)
             ->andReturn($stock);
 
         $queryHandler = m::mock(AbstractQueryHandler::class);
 
-        $queryHandler->shouldReceive('handleQuery')
+        $queryHandler->expects('handleQuery')
             ->with(m::type(CheckAcceptScoringAndPostScoringReportPrerequisites::class))
-            ->andReturnUsing(function ($query) use ($stockId, $prerequisiteResult, $prerequisiteMessage) {
-                $this->assertEquals($stockId, $query->getId());
+            ->andReturnUsing(function (CheckAcceptScoringAndPostScoringReportPrerequisites $query) use ($stockId, $prerequisiteResult, $prerequisiteMessage) {
+                $this->assertSame($stockId, $query->getId());
 
                 return [
                     'result' => $prerequisiteResult,
@@ -53,14 +53,14 @@ final class QueueAcceptScoringAndPostScoringReportPermittedTest extends QueryHan
                 ];
             });
 
-        $this->sut->shouldReceive('getQueryHandler')
+        $this->sut->expects('getQueryHandler')->withNoArgs()
             ->andReturn($queryHandler);
 
         $result = $this->sut->handleQuery(
             CheckAcceptScoringAndPostScoringReportPrerequisites::create(['id' => $stockId])
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => $prerequisiteResult,
                 'message' => $prerequisiteMessage
@@ -74,12 +74,12 @@ final class QueueAcceptScoringAndPostScoringReportPermittedTest extends QueryHan
         $stockId = 28;
 
         $stock = m::mock(IrhpPermitStock::class);
-        $stock->shouldReceive('statusAllowsQueueAcceptScoringAndPostScoringReport')
+        $stock->expects('statusAllowsQueueAcceptScoringAndPostScoringReport')->withNoArgs()
             ->andReturn(false);
-        $stock->shouldReceive('getStatusDescription')
+        $stock->expects('getStatusDescription')->withNoArgs()
             ->andReturn('stock status description');
 
-        $this->repoMap['IrhpPermitStock']->shouldReceive('fetchById')
+        $this->repoMap['IrhpPermitStock']->expects('fetchById')
             ->with($stockId)
             ->andReturn($stock);
 
@@ -87,7 +87,7 @@ final class QueueAcceptScoringAndPostScoringReportPermittedTest extends QueryHan
             CheckAcceptScoringAndPostScoringReportPrerequisites::create(['id' => $stockId])
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => false,
                 'message' => 'Acceptance, stock alignment and post scoring report are not permitted when stock status is \'stock status description\''

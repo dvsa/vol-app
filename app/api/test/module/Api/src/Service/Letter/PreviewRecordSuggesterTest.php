@@ -39,18 +39,20 @@ final class PreviewRecordSuggesterTest extends MockeryTestCase
         bool $deleted = false
     ): m\MockInterface {
         $variant = m::mock(LetterSectionVariant::class);
-        $variant->shouldReceive('isDeleted')->andReturn($deleted);
-        $variant->shouldReceive('getGoodsOrPsv')->andReturn($goodsOrPsv === null ? null : $this->refData($goodsOrPsv));
-        $variant->shouldReceive('getIsVariation')->andReturn($isVariation);
-        $variant->shouldReceive('getIsNi')->andReturn($isNi);
-        $variant->shouldReceive('getOrganisationType')->andReturn($orgType === null ? null : $this->refData($orgType));
+        $variant->expects('isDeleted')->withNoArgs()->andReturn($deleted);
+        $variant->shouldReceive('getGoodsOrPsv')
+            ->withNoArgs()->andReturn($goodsOrPsv === null ? null : $this->refData($goodsOrPsv));
+        $variant->shouldReceive('getIsVariation')->withNoArgs()->andReturn($isVariation);
+        $variant->shouldReceive('getIsNi')->withNoArgs()->andReturn($isNi);
+        $variant->shouldReceive('getOrganisationType')
+            ->withNoArgs()->andReturn($orgType === null ? null : $this->refData($orgType));
         return $variant;
     }
 
     private function section(array $variants): m\MockInterface
     {
         $section = m::mock(LetterSection::class);
-        $section->shouldReceive('getVariants')->andReturn(new ArrayCollection($variants));
+        $section->expects('getVariants')->withNoArgs()->andReturn(new ArrayCollection($variants));
         return $section;
     }
 
@@ -110,9 +112,9 @@ final class PreviewRecordSuggesterTest extends MockeryTestCase
             ->shouldAllowMockingProtectedMethods();
 
         $record = ['applicationId' => 3, 'licenceId' => 7, 'licNo' => 'OB1', 'status' => 'Valid', 'isVariation' => false];
-        $sut->shouldReceive('findExampleFor')
+        $sut->expects('findExampleFor')
             ->with(['goodsOrPsv' => 'lcat_gv', 'isVariation' => false])->andReturn($record);
-        $sut->shouldReceive('findExampleFor')
+        $sut->expects('findExampleFor')
             ->with(['goodsOrPsv' => 'lcat_psv', 'isVariation' => true])->andReturn(null);
 
         $suggestions = $sut->suggest([

@@ -8,10 +8,11 @@ use Laminas\Form\ElementInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\Licence;
+use Laminas\Form\FieldsetInterface;
 
 final class LicenceTest extends MockeryTestCase
 {
-    protected $sut;
+    private Licence $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -26,30 +27,32 @@ final class LicenceTest extends MockeryTestCase
         $form = m::mock(\Laminas\Form\Form::class);
 
         $form->shouldReceive('has')
-            ->with('form-actions')
+            ->with('form-actions')->twice()
             ->andReturn(true)
             ->shouldReceive('get')
-            ->with('form-actions')
+            ->with('form-actions')->twice()
             ->andReturn(
-                m::mock(ElementInterface::class)
-                    ->shouldReceive('has')
+                m::mock(FieldsetInterface::class)
+                    ->expects('has')
                     ->with('saveAndContinue')
                     ->andReturn(true)
                     ->shouldReceive('has')
-                    ->with('save')
+                    ->with('save')->once()
                     ->andReturn(true)
                     ->shouldReceive('get')
-                    ->with('save')
+                    ->with('save')->once()
                     ->andReturn(
                         m::mock(ElementInterface::class)
                             ->shouldReceive('setAttribute')
                             ->once()
                             ->with('class', 'govuk-button')
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->shouldReceive('remove')
                     ->once()
                     ->with('saveAndContinue')
+                    ->andReturnNull()
                     ->getMock()
             );
 

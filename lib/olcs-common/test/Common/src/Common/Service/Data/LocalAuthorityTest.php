@@ -8,6 +8,7 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\LocalAuthority;
 use Mockery as m;
 use Dvsa\Olcs\Transfer\Query\LocalAuthority\LocalAuthorityList as Qry;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class LocalAuthority Test
@@ -15,8 +16,7 @@ use Dvsa\Olcs\Transfer\Query\LocalAuthority\LocalAuthorityList as Qry;
  */
 final class LocalAuthorityTest extends AbstractDataServiceTestCase
 {
-    /** @var LocalAuthority */
-    private $sut;
+    private LocalAuthority $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -30,7 +30,7 @@ final class LocalAuthorityTest extends AbstractDataServiceTestCase
         $source = self::getSingleSource();
         $expected = self::getSingleExpected();
 
-        $this->assertEquals($expected, $this->sut->formatData($source));
+        $this->assertSame($expected, $this->sut->formatData($source));
     }
 
     public function testFormatDataForGroups(): void
@@ -38,7 +38,7 @@ final class LocalAuthorityTest extends AbstractDataServiceTestCase
         $source = self::getSingleSource();
         $expected = self::getGroupsExpected();
 
-        $this->assertEquals($expected, $this->sut->formatDataForGroups($source));
+        $this->assertSame($expected, $this->sut->formatDataForGroups($source));
     }
 
     /**
@@ -51,7 +51,7 @@ final class LocalAuthorityTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('LocalAuthority', $input);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions('', $useGroups));
+        $this->assertSame($expected, $this->sut->fetchListOptions('', $useGroups));
     }
 
     /**
@@ -75,19 +75,19 @@ final class LocalAuthorityTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->once()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
-        $this->assertEquals($results['results'], $this->sut->fetchListData()); //ensure data is cached
+        $this->assertSame($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData()); //ensure data is cached
     }
 
     public function testFetchLicenceDataWithException(): void
@@ -99,8 +99,8 @@ final class LocalAuthorityTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
@@ -127,7 +127,7 @@ final class LocalAuthorityTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleExpected()
+    private static function getSingleExpected()
     {
         return [
             '1' => 'A1 Council',
@@ -140,7 +140,7 @@ final class LocalAuthorityTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getGroupsExpected()
+    private static function getGroupsExpected()
     {
         return [
             'A' => [
@@ -168,7 +168,7 @@ final class LocalAuthorityTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleSource()
+    private static function getSingleSource()
     {
         return [
             ['id' => '1', 'description' => 'A1 Council', 'trafficArea' => ['name' => 'AAA', 'id' => 'A']],

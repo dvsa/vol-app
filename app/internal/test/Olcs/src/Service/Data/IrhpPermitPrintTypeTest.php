@@ -16,8 +16,7 @@ use Mockery as m;
  */
 final class IrhpPermitPrintTypeTest extends AbstractDataServiceTestCase
 {
-    /** @var IrhpPermitPrintType */
-    private $sut;
+    private IrhpPermitPrintType $sut;
 
     protected function setUp(): void
     {
@@ -35,17 +34,17 @@ final class IrhpPermitPrintTypeTest extends AbstractDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock(Response::class)
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->once()
             ->andReturn($results)
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(null));
+        $this->assertSame($expected, $this->sut->fetchListOptions(null));
     }
 
     public static function dpTestFetchListOptions(): \Iterator
@@ -95,7 +94,7 @@ final class IrhpPermitPrintTypeTest extends AbstractDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock(Response::class)
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(false)
             ->getMock();

@@ -16,7 +16,7 @@ final class AddressHelperServiceTest extends TestCase
     private $addressServiceMock;
     private $postcodeEnforcementAreaRepositoryMock;
     private $adminAreaTrafficAreaRepositoryMock;
-    private $addressHelperService;
+    private AddressHelperService $addressHelperService;
 
     protected function setUp(): void
     {
@@ -40,7 +40,7 @@ final class AddressHelperServiceTest extends TestCase
 
         $result = $this->addressHelperService->lookupAddress($query);
 
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 
     public function testFetchTrafficAreaByPostcodeOrUprnValid(): void
@@ -56,7 +56,7 @@ final class AddressHelperServiceTest extends TestCase
 
         $result = $this->addressHelperService->fetchTrafficAreaByPostcodeOrUprn($query);
 
-        $this->assertEquals($expectedTrafficArea, $result);
+        $this->assertSame($expectedTrafficArea, $result);
     }
 
     public function testFetchTrafficAreaByPostcodeOrUprnInvalid(): void
@@ -79,7 +79,7 @@ final class AddressHelperServiceTest extends TestCase
 
         $result = $this->addressHelperService->fetchEnforcementAreaByPostcode($postcode);
 
-        $this->assertEquals($expectedEnforcementArea, $result);
+        $this->assertSame($expectedEnforcementArea, $result);
     }
 
     public function testFetchEnforcementAreaByPostcodeInvalid(): void

@@ -32,8 +32,8 @@ final class IrhpPermitJurisdictionQuotaEntityTest extends EntityTester
         $entity = $this->createEntity($trafficArea, $stock);
 
         $this->assertInstanceOf(Entity::class, $entity);
-        $this->assertEquals($trafficArea, $entity->getTrafficArea());
-        $this->assertEquals($stock, $entity->getIrhpPermitStock());
+        $this->assertSame($trafficArea, $entity->getTrafficArea());
+        $this->assertSame($stock, $entity->getIrhpPermitStock());
     }
 
     public function testUpdate(): void
@@ -43,7 +43,7 @@ final class IrhpPermitJurisdictionQuotaEntityTest extends EntityTester
         $entity = $this->createEntity();
         $entity->update($quotaNumber);
 
-        $this->assertEquals($quotaNumber, $entity->getQuotaNumber());
+        $this->assertSame($quotaNumber, $entity->getQuotaNumber());
     }
 
     /**

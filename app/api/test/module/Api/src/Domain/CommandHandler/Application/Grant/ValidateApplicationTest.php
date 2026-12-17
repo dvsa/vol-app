@@ -70,12 +70,13 @@ final class ValidateApplicationTest extends AbstractCommandHandlerTestCase
         $application->setRequestInspectionDelay(3);
         $application->setRequestInspectionComment('foo');
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('CreateSnapshot');
@@ -122,6 +123,6 @@ final class ValidateApplicationTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

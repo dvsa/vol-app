@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Submission\StoreSubmissionSnapshot as Cmd;
  */
 final class StoreSubmissionSnapshotTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 54,
@@ -20,7 +20,7 @@ final class StoreSubmissionSnapshotTest extends \PHPUnit\Framework\TestCase
 
         $command = Cmd::create($data);
 
-        $this->assertEquals(54, $command->getId());
-        $this->assertEquals('HTML', $command->getHtml());
+        $this->assertSame(54, $command->getId());
+        $this->assertSame('HTML', $command->getHtml());
     }
 }

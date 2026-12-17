@@ -56,26 +56,32 @@ final class UpdateGracePeriodTest extends AbstractCommandHandlerTestCase
             ->andReturn($type);
 
         $this->repoMap['GracePeriod']
-            ->shouldReceive('fetchById')
+            ->shouldReceive('fetchById')->with(1, 1, null)
             ->once()
             ->andReturn(
                 m::mock(GracePeriod::class)
                     ->shouldReceive('setStartDate')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('setEndDate')
                     ->once()
-                    ->shouldReceive('setDescription')
+                    ->andReturnNull()
+                    ->shouldReceive('setDescription')->with('description')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('setGracePeriodType')
                     ->once()
                     ->with($type)
-                    ->shouldReceive('getId')
+                    ->andReturnNull()
+                    ->shouldReceive('getId')->withNoArgs()
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(GracePeriod::class));
+            ->with(m::type(GracePeriod::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -88,6 +94,6 @@ final class UpdateGracePeriodTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

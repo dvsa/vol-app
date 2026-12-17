@@ -20,20 +20,19 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class FinanceReviewServiceTest extends MockeryTestCase
 {
-    /** @var DeclarationReviewService */
-    protected $sut;
+    private FinanceReviewService $sut;
 
-    /** @var ContinuationDetail */
-    private $continuationDetail;
+    private ContinuationDetail $continuationDetail;
 
-    /** @var DocumentRepository */
-    private $mockDocumentRepo;
+    private DocumentRepository&m\MockInterface $mockDocumentRepo;
 
     #[\Override]
     public function setUp(): void
     {
         $mockLicence = m::mock();
-        $mockLicence->shouldReceive('getOrganisation->getId')->once()->with()->andReturn(123);
+        $organisation = m::mock();
+        $mockLicence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->shouldReceive('getId')->once()->with()->andReturn(123);
 
         $this->continuationDetail = new ContinuationDetail();
         $this->continuationDetail->setId(99);
@@ -44,11 +43,11 @@ final class FinanceReviewServiceTest extends MockeryTestCase
 
         $mockTranslator = m::mock(TranslatorInterface::class);
         $mockTranslator->shouldReceive('translate')->andReturnUsing(
-            fn($message) => $message . '_translated'
+            fn(string $message) => $message . '_translated'
         );
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 

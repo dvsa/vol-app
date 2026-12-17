@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpCandidatePermit;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
 
 abstract class AbstractReviveFromUnsuccessfulTestCase extends AbstractCommandHandlerTestCase
 {
@@ -38,11 +39,11 @@ abstract class AbstractReviveFromUnsuccessfulTestCase extends AbstractCommandHan
         $this->application = m::mock($this->entityClass);
 
         $this->command = m::mock(CommandInterface::class);
-        $this->command->shouldReceive('getId')
+        $this->command->shouldAllowMockingMethod('getId')->expects('getId')
             ->withNoArgs()
             ->andReturn($this->applicationId);
 
-        $this->repoMap[$this->applicationRepoServiceName]->shouldReceive('fetchById')
+        $this->repoMap[$this->applicationRepoServiceName]->expects('fetchById')
             ->with($this->applicationId)
             ->andReturn($this->application);
 
@@ -66,55 +67,66 @@ abstract class AbstractReviveFromUnsuccessfulTestCase extends AbstractCommandHan
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpCandidatePermit']->shouldReceive('save')
             ->with($irhpCandidatePermit1)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpCandidatePermit2 = m::mock(IrhpCandidatePermit::class);
         $irhpCandidatePermit2->shouldReceive('reviveFromUnsuccessful')
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpCandidatePermit']->shouldReceive('save')
             ->with($irhpCandidatePermit2)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpCandidatePermits = new ArrayCollection([$irhpCandidatePermit1, $irhpCandidatePermit2]);
 
-        $this->application->shouldReceive('canBeRevivedFromUnsuccessful')
+        $this->application->expects('canBeRevivedFromUnsuccessful')
             ->withNoArgs()
             ->andReturnTrue();
-        $this->application->shouldReceive('getFirstIrhpPermitApplication->getIrhpCandidatePermits')
+        $firstIrhpPermitApplication = m::mock(IrhpPermitApplication::class);
+        $this->application
+            ->expects('getFirstIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($firstIrhpPermitApplication);
+        $firstIrhpPermitApplication->expects('getIrhpCandidatePermits')
             ->withNoArgs()
             ->andReturn($irhpCandidatePermits);
         $this->application->shouldReceive('reviveFromUnsuccessful')
             ->with($this->refData[IrhpInterface::STATUS_UNDER_CONSIDERATION])
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap[$this->applicationRepoServiceName]->shouldReceive('save')
             ->with($this->application)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Application revived from unsuccessful state'],
             $result->getMessages()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->applicationId,
             $result->getId($this->applicationRepoServiceName)
         );
@@ -125,7 +137,7 @@ abstract class AbstractReviveFromUnsuccessfulTestCase extends AbstractCommandHan
         $this->expectException(ForbiddenException::class);
         $this->expectExceptionMessage('Application cannot be revived from unsuccessful');
 
-        $this->application->shouldReceive('canBeRevivedFromUnsuccessful')
+        $this->application->expects('canBeRevivedFromUnsuccessful')
             ->withNoArgs()
             ->andReturnFalse();
 

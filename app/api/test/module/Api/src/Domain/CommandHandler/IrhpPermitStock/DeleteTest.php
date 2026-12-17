@@ -62,12 +62,12 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->andReturn($irhpPermitStock);
 
         $irhpPermitStock
-            ->shouldReceive('canDelete')
+            ->shouldReceive('canDelete')->withNoArgs()
             ->once()
             ->andReturn(true);
 
         $irhpPermitStock
-            ->shouldReceive('getIrhpPermitJurisdictionQuotas')
+            ->shouldReceive('getIrhpPermitJurisdictionQuotas')->withNoArgs()
             ->once()
             ->andReturn(
                 new ArrayCollection(
@@ -82,20 +82,23 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpPermitJurisdictionQuota']
             ->shouldReceive('delete')
             ->with($jurisdictionQuota1)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitJurisdictionQuota']
             ->shouldReceive('delete')
             ->with($jurisdictionQuota2)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitJurisdictionQuota']
             ->shouldReceive('delete')
             ->with($jurisdictionQuota3)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $irhpPermitStock
-            ->shouldReceive('getIrhpPermitSectorQuotas')
+            ->shouldReceive('getIrhpPermitSectorQuotas')->withNoArgs()
             ->once()
             ->andReturn(
                 new ArrayCollection(
@@ -110,22 +113,26 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpPermitSectorQuota']
             ->shouldReceive('delete')
             ->with($sectorQuota1)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitSectorQuota']
             ->shouldReceive('delete')
             ->with($sectorQuota2)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitSectorQuota']
             ->shouldReceive('delete')
             ->with($sectorQuota3)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitStock']
             ->shouldReceive('delete')
             ->once()
-            ->with($irhpPermitStock);
+            ->with($irhpPermitStock)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -163,7 +170,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->andReturn($irhpPermitStock);
 
         $irhpPermitStock
-            ->shouldReceive('canDelete')
+            ->shouldReceive('canDelete')->withNoArgs()
             ->once()
             ->andReturn(false);
 
@@ -199,12 +206,12 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->andReturn(true);
 
         $irhpPermitStock
-            ->shouldReceive('getIrhpPermitJurisdictionQuotas')
+            ->shouldReceive('getIrhpPermitJurisdictionQuotas')->withNoArgs()
             ->once()
             ->andReturn(new ArrayCollection([]));
 
         $irhpPermitStock
-            ->shouldReceive('getIrhpPermitSectorQuotas')
+            ->shouldReceive('getIrhpPermitSectorQuotas')->withNoArgs()
             ->once()
             ->andReturn(new ArrayCollection([]));
 
@@ -221,6 +228,6 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             'messages' => ['Id 1 not found']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

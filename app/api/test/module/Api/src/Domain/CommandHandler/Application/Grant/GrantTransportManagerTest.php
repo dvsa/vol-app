@@ -76,15 +76,16 @@ final class GrantTransportManagerTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setLicence($licence);
 
-        $licence->shouldReceive('isRestricted')
+        $licence->expects('isRestricted')->withNoArgs()
             ->andReturn(true);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->repoMap['TransportManagerLicence']->shouldReceive('delete')
-            ->with($tmLicence);
+        $this->repoMap['TransportManagerLicence']->expects('delete')
+            ->with($tmLicence)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -95,7 +96,7 @@ final class GrantTransportManagerTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandAdd(): void
@@ -141,21 +142,24 @@ final class GrantTransportManagerTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setTransportManagers($tmas);
 
-        $licence->shouldReceive('isRestricted')
+        $licence->expects('isRestricted')->withNoArgs()
             ->andReturn(false);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
         $this->repoMap['TransportManagerLicence']->shouldReceive('delete')
             ->with($ltm)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['OtherLicence']->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = new Result();
         $data = [
@@ -174,7 +178,7 @@ final class GrantTransportManagerTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandDelete(): void
@@ -213,16 +217,17 @@ final class GrantTransportManagerTest extends AbstractCommandHandlerTestCase
         $application->setTransportManagers($tmas);
         $application->setIsVariation(true);
 
-        $licence->shouldReceive('isRestricted')
+        $licence->expects('isRestricted')->withNoArgs()
             ->andReturn(false);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
         $this->repoMap['TransportManagerLicence']->shouldReceive('delete')
             ->with($ltm)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('TmNominatedTask');
@@ -241,6 +246,6 @@ final class GrantTransportManagerTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

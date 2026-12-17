@@ -26,6 +26,9 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
 use Olcs\Logging\Log\Logger;
+use Dvsa\Olcs\Cpms\Client\ClientOptions;
+use Dvsa\Olcs\Cpms\Authenticate\CpmsIdentityProvider;
+use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Service\CpmsV2HelperService::class)]
 final class CpmsV2HelperServiceTest extends MockeryTestCase
@@ -33,32 +36,30 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
     public const int CHEQUE_NR = 100001;
 
     /** @var CpmsV2HelperService */
-    protected $sut;
+    private $sut;
 
-    /** @var \Mockery\MockInterface (ApiService) */
-    protected $cpmsClient;
+    private ApiService&m\MockInterface $cpmsClient;
 
-    /** @var \Dvsa\Olcs\Api\Service\FeesHelperService | m\MockInterface */
-    protected $feesHelper;
+    private FeesHelperService&m\MockInterface $feesHelper;
 
-    protected $identity;
+    private CpmsIdentityProvider&m\MockInterface $identity;
 
     public function setUp(): void
     {
-        $options = m::mock()
-            ->shouldReceive('getDomain')
+        $options = m::mock(ClientOptions::class)
+            ->shouldReceive('getDomain')->withNoArgs()
             ->andReturn('fake-domain')
             ->getMock();
 
         // Mock the CPMS client
-        $this->cpmsClient = m::mock()
-            ->shouldReceive('getOptions')
+        $this->cpmsClient = m::mock(ApiService::class)
+            ->shouldReceive('getOptions')->withNoArgs()
             ->andReturn($options)
             ->getMock();
 
         $this->feesHelper = m::mock(FeesHelperService::class);
 
-        $this->identity = m::mock();
+        $this->identity = m::mock(CpmsIdentityProvider::class);
 
         $config = [
             'cpms_credentials' => [
@@ -85,18 +86,15 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
         /** @var ContainerInterface | m\MockInterface $sm */
         $sm = m::mock(ContainerInterface::class);
         $sm
-            ->shouldReceive('get')
+            ->expects('get')
             ->with(ApiServiceFactory::class)
             ->andReturn($api)
             ->shouldReceive('get')
-            ->with('FeesHelperService')
+            ->with('FeesHelperService')->once()
             ->andReturn($feesHelper)
             ->shouldReceive('get')
-            ->with('config')
-            ->andReturn($config)
-            ->shouldReceive('get')
-            ->with('identity')
-            ->andReturn($this->identity);
+            ->with('config')->once()
+            ->andReturn($config);
 
         $sut = new CpmsV2HelperService();
         return $sut->__invoke($sm, CpmsV2HelperService::class);
@@ -113,7 +111,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             ->with('/api/gateway/' . $ref . '/complete', ApiService::SCOPE_CARD, $data)
             ->andReturn('EXPECTED');
 
-        $this->assertEquals('EXPECTED', $this->sut->handleResponse($ref, $data));
+        $this->assertSame('EXPECTED', $this->sut->handleResponse($ref, $data));
     }
 
     public function testHanldeResponseWithNi(): void
@@ -122,10 +120,10 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
         $ref = 'unit_ref';
 
         $mockFee = m::mock()
-            ->shouldReceive('getFeeType')
+            ->shouldReceive('getFeeType')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getIsNi')
+                    ->shouldReceive('getIsNi')->withNoArgs()
                     ->andReturn('Y')
                     ->once()
                     ->getMock()
@@ -139,10 +137,9 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             ->shouldReceive('put')
             ->once()
             ->with('/api/gateway/' . $ref . '/complete', ApiService::SCOPE_CARD, $data)
-            ->andReturn('EXPECTED')
-            ->shouldReceive('getIdenity')->andReturn(4);
+            ->andReturn('EXPECTED');
 
-        $this->assertEquals('EXPECTED', $this->sut->handleResponse($ref, $data, $mockFee));
+        $this->assertSame('EXPECTED', $this->sut->handleResponse($ref, $data, $mockFee));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestGetPaymentStatus')]
@@ -154,12 +151,12 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
         $sut = m::mock(CpmsV2HelperService::class . '[send]')
             ->shouldAllowMockingProtectedMethods()
             ->shouldReceive('send')
-            ->with('get', '/api/payment/' . $ref, ApiService::SCOPE_QUERY_TXN, m::type('array'), 'fee')
+            ->with('get', '/api/payment/' . $ref, ApiService::SCOPE_QUERY_TXN, ['required_fields' => ['payment' => ['payment_status']]], 'fee')
             ->once()
             ->andReturn($response)
             ->getMock();
 
-        $this->assertEquals($expect, $sut->getPaymentStatus($ref, 'fee'));
+        $this->assertSame($expect, $sut->getPaymentStatus($ref, 'fee'));
     }
 
     public static function dpTestGetPaymentStatus(): \Iterator
@@ -190,7 +187,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
         $sut = m::mock(CpmsV2HelperService::class . '[send]')
             ->shouldAllowMockingProtectedMethods()
             ->shouldReceive('send')
-            ->with('get', '/api/payment/' . $ref, ApiService::SCOPE_QUERY_TXN, m::type('array'), 'fee')
+            ->with('get', '/api/payment/' . $ref, ApiService::SCOPE_QUERY_TXN, ['required_fields' => ['payment' => ['payment_status']]], 'fee')
             ->once()
             ->andReturn($response)
             ->getMock();
@@ -200,7 +197,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             'message' => 'Payment not found, code: 701'
         ];
 
-        $this->assertEquals($expected, $sut->getPaymentStatus($ref, 'fee'));
+        $this->assertSame($expected, $sut->getPaymentStatus($ref, 'fee'));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('miscParamsProvider')]
@@ -451,13 +448,9 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
         $this->mockSchemaIdChange();
 
         $this->cpmsClient
-            ->shouldReceive('post')
-            ->with('/api/payment/card', 'CARD', m::any())
+            ->expects('post')
+            ->with('/api/payment/card', 'CARD', [])
             ->andReturn([]);
-
-        $this->cpmsClient
-            ->shouldReceive('getClient->getHttpClient->getResponse->getStatusCode')
-            ->andReturn(400);
 
         $this->sut->initiateCardRequest('http://olcs-selfserve/foo', []);
     }
@@ -558,7 +551,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             ->andReturn($response);
 
         $this->feesHelper
-            ->shouldReceive('allocatePayments')
+            ->expects('allocatePayments')
             ->with('1000.00', $fees)
             ->andReturn(
                 [
@@ -666,7 +659,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             ->andReturn($response);
 
         $this->feesHelper
-            ->shouldReceive('allocatePayments')
+            ->expects('allocatePayments')
             ->with('1000.00', $fees)
             ->andReturn(
                 [
@@ -778,7 +771,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             ->andReturn($response);
 
         $this->feesHelper
-            ->shouldReceive('allocatePayments')
+            ->expects('allocatePayments')
             ->with('1000.00', $fees)
             ->andReturn(
                 [
@@ -834,10 +827,10 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             ->andReturn($response);
 
         $mockFee = m::mock(FeeEntity::class)
-            ->shouldReceive('getFeeType')
+            ->shouldReceive('getFeeType')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getIsNi')
+                m::mock(FeeType::class)
+                    ->shouldReceive('getIsNi')->withNoArgs()
                     ->andReturn('Y')
                     ->once()
                     ->getMock()
@@ -1051,14 +1044,16 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             ->setLicNo($licNo)
             ->setCorrespondenceCd(
                 m::mock()
-                    ->shouldReceive('getAddress')
+                    ->shouldReceive('getAddress')->withNoArgs()
                     ->andReturn($address)
                     ->getMock()
             );
         if (!is_null($licenceStartDate)) {
             $licence->setInForceDate($licenceStartDate);
         }
-        $licence->shouldReceive('getTrafficArea->getSalesPersonReference')->andReturn('Traffic Area Ref');
+        $trafficArea = m::mock(TrafficArea::class);
+        $licence->shouldReceive('getTrafficArea')->withNoArgs()->zeroOrMoreTimes()->andReturn($trafficArea);
+        $trafficArea->shouldReceive('getSalesPersonReference')->withNoArgs()->andReturn('Traffic Area Ref');
 
         $fee = new FeeEntity($feeType, $amount, $status);
         $fee
@@ -1192,23 +1187,23 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
         $this->mockSchemaIdChange(false, 2);
 
         $ft = m::mock(FeeTransactionEntity::class);
-        $ft->shouldReceive('getAmount')->andReturn('100.00');
-        $ft->shouldReceive('getTransaction')
+        $ft->shouldReceive('getAmount')->withNoArgs()->times(3)->andReturn('100.00');
+        $ft->shouldReceive('getTransaction')->withNoArgs()->times(5)
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getPaymentMethod')
+                m::mock(TransactionEntity::class)
+                    ->shouldReceive('getPaymentMethod')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getId')
+                            ->shouldReceive('getId')->withNoArgs()
                             ->andReturn(FeeEntity::METHOD_CARD_ONLINE)
                             ->once()
                             ->getMock()
                     )
                     ->once()
-                    ->shouldReceive('getReference')
+                    ->shouldReceive('getReference')->withNoArgs()
                     ->andReturn('payment_ref')
                     ->times(3)
-                    ->shouldReceive('getCpmsSchema')
+                    ->shouldReceive('getCpmsSchema')->withNoArgs()
                     ->andReturn('client_id')
                     ->once()
                     ->getMock()
@@ -1222,63 +1217,60 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             $customerReference = $miscParams['customer_reference'];
         }
         $fee
-            ->shouldReceive('getFeeTransactionsForRefund')
+            ->shouldReceive('getFeeTransactionsForRefund')->withNoArgs()->twice()
             ->andReturn([$ft])
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
-                    ->andReturn(99)
-                    ->getMock()
             )
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(101)
-            ->shouldReceive('isBalancingFee')
+            ->shouldReceive('isBalancingFee')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getInvoiceLineNo')
-            ->andReturn('LINE_NO')
-            ->shouldReceive('getAmount')
-            ->andReturn('200.00')
-            ->shouldReceive('getOutstandingAmount')
+            ->shouldReceive('getOutstandingAmount')->withNoArgs()->once()
             ->andReturn('0.00')
-            ->shouldReceive('getInvoicedDate')
+            ->shouldReceive('getInvoicedDate')->withNoArgs()->once()
             ->andReturn(new \DateTime('2015-10-09'))
-            ->shouldReceive('getCustomerNameForInvoice')
+            ->shouldReceive('getCustomerNameForInvoice')->withNoArgs()
             ->andReturn('some organisation')
-            ->shouldReceive('getCustomerAddressForInvoice')
+            ->shouldReceive('getCustomerAddressForInvoice')->withNoArgs()
             ->andReturn($address)
-            ->shouldReceive('getRuleStartDate')
+            ->shouldReceive('getRuleStartDate')->withNoArgs()->once()
             ->andReturn(new \DateTime('2015-10-12'))
-            ->shouldReceive('getDefermentPeriod')
+            ->shouldReceive('getDefermentPeriod')->withNoArgs()->once()
             ->andReturn('1')
-            ->shouldReceive('getSalesPersonReference')
+            ->shouldReceive('getSalesPersonReference')->withNoArgs()->once()
             ->andReturn('TEST_SALES_PERSON_REF')
-            ->shouldReceive('getNetAmount')
+            ->shouldReceive('getNetAmount')->withNoArgs()->once()
             ->andReturn('12.00')
-            ->shouldReceive('getVatAmount')
+            ->shouldReceive('getVatAmount')->withNoArgs()->once()
             ->andReturn('15.00')
-            ->shouldReceive('getGrossAmount')
+            ->shouldReceive('getGrossAmount')->withNoArgs()->once()
             ->andReturn('9.99')
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getLicNo')
+                m::mock(LicenceEntity::class)
+                    ->shouldReceive('getLicNo')->withNoArgs()
                     ->andReturn('OB1234567')
                     ->getMock()
             )
-            ->shouldReceive('getCustomerReference')
+            ->shouldReceive('getCustomerReference')->withNoArgs()
             ->andReturn($customerReference);
 
-        $fee->shouldReceive('getFeeType->getDescription')->andReturn('TEST_FEE_TYPE');
-        $fee->shouldReceive('getFeeType->getVatCode')->andReturn('VAT_CODE');
-        $fee->shouldReceive('getFeeType->getVatRate')->andReturn('VAT_RATE');
-        $fee->shouldReceive('getFeeType->getCountryCode')->andReturn('NI');
-        $fee->shouldReceive('getFeeType->isMiscellaneous')->andReturn($isMiscellaneous);
-        $fee->shouldReceive('getFeeType->getIrfoFeeType')->andReturnNull();
-        $fee->shouldReceive('getFeeType->getFeeType->getId')->andReturn('APP');
-        $fee->shouldReceive('getFeeType->getIsNi')->andReturn('N');
+        $feeType = m::mock(FeeType::class);
+        $fee->shouldReceive('getFeeType')->withNoArgs()->atLeast()->once()->andReturn($feeType);
+        $feeType->shouldReceive('getDescription')->withNoArgs()->twice()->andReturn('TEST_FEE_TYPE');
+        $feeType->expects('getVatCode')->withNoArgs()->andReturn('VAT_CODE');
+        $feeType->expects('getVatRate')->withNoArgs()->andReturn('VAT_RATE');
+        $feeType->shouldReceive('getCountryCode')->withNoArgs()->times(3)->andReturn('NI');
+        $feeType->shouldReceive('isMiscellaneous')->withNoArgs()->andReturn($isMiscellaneous);
+        $feeType->shouldReceive('getIrfoFeeType')->withNoArgs()->andReturnNull();
+        $feeTypeMock = m::mock();
+        $feeType->shouldReceive('getFeeType')->withNoArgs()->zeroOrMoreTimes()->andReturn($feeTypeMock);
+        $feeTypeMock->shouldReceive('getId')->withNoArgs()->andReturn('APP');
+        $feeType->expects('getIsNi')->withNoArgs()->andReturn('N');
 
-        $ft->shouldReceive('getFee')->andReturn($fee);
+        $ft->shouldReceive('getFee')->withNoArgs()->twice()->andReturn($fee);
 
         $params = array_merge(
             $expectedCustomer,
@@ -1346,23 +1338,23 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
         $this->mockSchemaIdChange(false, 2);
 
         $ft = m::mock(FeeTransactionEntity::class);
-        $ft->shouldReceive('getAmount')->andReturn('100.00');
-        $ft->shouldReceive('getTransaction')
+        $ft->shouldReceive('getAmount')->withNoArgs()->times(3)->andReturn('100.00');
+        $ft->shouldReceive('getTransaction')->withNoArgs()->times(4)
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getPaymentMethod')
+                m::mock(TransactionEntity::class)
+                    ->shouldReceive('getPaymentMethod')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getId')
+                            ->shouldReceive('getId')->withNoArgs()
                             ->andReturn(FeeEntity::METHOD_CARD_ONLINE)
                             ->once()
                             ->getMock()
                     )
                     ->once()
-                    ->shouldReceive('getReference')
+                    ->shouldReceive('getReference')->withNoArgs()
                     ->andReturn('payment_ref')
                     ->twice(2)
-                    ->shouldReceive('getCpmsSchema')
+                    ->shouldReceive('getCpmsSchema')->withNoArgs()
                     ->once()
                     ->andReturn(null)
                     ->getMock()
@@ -1372,88 +1364,84 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
         $address = new Address();
         $address->updateAddress('ADDR1', 'ADDR2', 'ADDR3', 'ADDR4', 'TOWN', 'POSTCODE');
 
-        $mockFeeType = m::mock()
-            ->shouldReceive('getDescription')
+        $mockFeeType = m::mock(FeeType::class)
+            ->shouldReceive('getDescription')->withNoArgs()
             ->andReturn('TEST_FEE_TYPE')
             ->twice()
-            ->shouldReceive('getVatCode')
+            ->shouldReceive('getVatCode')->withNoArgs()
             ->andReturn('VAT_CODE')
             ->once()
-            ->shouldReceive('getVatRate')
+            ->shouldReceive('getVatRate')->withNoArgs()
             ->andReturn('VAT_RATE')
             ->once()
-            ->shouldReceive('getCountryCode')
+            ->shouldReceive('getCountryCode')->withNoArgs()
             ->andReturn('NI')
             ->times(3)
-            ->shouldReceive('isMiscellaneous')
+            ->shouldReceive('isMiscellaneous')->withNoArgs()
             ->andReturn(false)
             ->once()
-            ->shouldReceive('getIrfoFeeType')
+            ->shouldReceive('getIrfoFeeType')->withNoArgs()
             ->andReturnNull()
             ->once()
-            ->shouldReceive('getFeeType')
+            ->shouldReceive('getFeeType')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn('APP')
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getIsNi')
+            ->shouldReceive('getIsNi')->withNoArgs()
             ->andReturn('N')
             ->twice()
             ->getMock();
 
         $fee
-            ->shouldReceive('getFeeTransactionsForRefund')
+            ->shouldReceive('getFeeTransactionsForRefund')->withNoArgs()->twice()
             ->andReturn([$ft])
-            ->shouldReceive('getOrganisation')
-            ->shouldReceive('getId')
+            ->shouldReceive('getOrganisation')->withNoArgs()->once()->andReturnNull()
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(101)
-            ->shouldReceive('isBalancingFee')
+            ->shouldReceive('isBalancingFee')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getInvoiceLineNo')
-            ->andReturn('LINE_NO')
-            ->shouldReceive('getAmount')
-            ->andReturn('200.00')
-            ->shouldReceive('getOutstandingAmount')
+            ->shouldReceive('getOutstandingAmount')->withNoArgs()->once()
             ->andReturn('0.00')
-            ->shouldReceive('getInvoicedDate')
+            ->shouldReceive('getInvoicedDate')->withNoArgs()->once()
             ->andReturn(new \DateTime('2015-10-09'))
-            ->shouldReceive('getCustomerNameForInvoice')
+            ->shouldReceive('getCustomerNameForInvoice')->withNoArgs()->times(3)
             ->andReturn('Test Customer')
-            ->shouldReceive('getCustomerAddressForInvoice')
+            ->shouldReceive('getCustomerAddressForInvoice')->withNoArgs()->twice()
             ->andReturn($address)
-            ->shouldReceive('getRuleStartDate')
+            ->shouldReceive('getRuleStartDate')->withNoArgs()->once()
             ->andReturn(new \DateTime('2015-10-12'))
-            ->shouldReceive('getDefermentPeriod')
+            ->shouldReceive('getDefermentPeriod')->withNoArgs()->once()
             ->andReturn('1')
-            ->shouldReceive('getSalesPersonReference')
+            ->shouldReceive('getSalesPersonReference')->withNoArgs()->once()
             ->andReturn('TEST_SALES_PERSON_REF')
-            ->shouldReceive('getNetAmount')
+            ->shouldReceive('getNetAmount')->withNoArgs()->once()
             ->andReturn('12.00')
-            ->shouldReceive('getVatAmount')
+            ->shouldReceive('getVatAmount')->withNoArgs()->once()
             ->andReturn('15.00')
-            ->shouldReceive('getGrossAmount')
+            ->shouldReceive('getGrossAmount')->withNoArgs()->once()
             ->andReturn('9.99')
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()->once()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getLicNo')
+                m::mock(LicenceEntity::class)
+                    ->expects('getLicNo')->withNoArgs()
                     ->andReturn('OB1234567')
                     ->getMock()
             )
-            ->shouldReceive('getFeeType')
+            ->shouldReceive('getFeeType')->withNoArgs()->times(10)
             ->andReturn($mockFeeType)
             ->getMock()
-            ->shouldReceive('getCustomerReference')
+            ->shouldReceive('getCustomerReference')->withNoArgs()->twice()
             ->andReturn(99);
 
-        $ft->shouldReceive('getFee')->andReturn($fee);
+        $ft->shouldReceive('getFee')->withNoArgs()->twice()->andReturn($fee);
 
         $this->cpmsClient
-            ->shouldReceive('post')
+            ->expects('post')
             ->with('/api/payment/payment_ref/refund', 'REFUND', m::any())
             ->andReturn([])
             ->shouldReceive('get')
@@ -1463,10 +1451,6 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             )
             ->once()
             ->getMock();
-
-        $this->cpmsClient
-            ->shouldReceive('getClient->getHttpClient->getResponse->getStatusCode')
-            ->andReturn(401);
 
         $this->sut->refundFee($fee);
     }
@@ -1480,26 +1464,26 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
         $this->mockSchemaIdChange();
 
         $txn = m::mock(TransactionEntity::class);
-        $txn->shouldReceive('getReference')
+        $txn->shouldReceive('getReference')->withNoArgs()->twice()
             ->andReturn('payment_ref');
-        $txn->shouldReceive('getCpmsSchema')
+        $txn->shouldReceive('getCpmsSchema')->withNoArgs()->twice()
             ->andReturn('client_id');
 
         $ft = m::mock(FeeTransactionEntity::class);
         $ft
-            ->shouldReceive('getTransaction')
+            ->shouldReceive('getTransaction')->withNoArgs()->twice()
             ->andReturn($txn);
 
         $ft
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->withNoArgs()->twice()
             ->andReturn('100.00');
 
         $ft2 = m::mock(FeeTransactionEntity::class);
         $ft2
-            ->shouldReceive('getTransaction')
+            ->shouldReceive('getTransaction')->withNoArgs()->twice()
             ->andReturn($txn);
         $ft2
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->withNoArgs()->twice()
             ->andReturn('201.00');
 
         $address = new Address();
@@ -1507,36 +1491,36 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
 
         $mockFeeType = m::mock(FeeType::class);
 
-        $mockFeeType->shouldReceive('getDescription')
+        $mockFeeType->shouldReceive('getDescription')->withNoArgs()
             ->andReturn('TEST_FEE_TYPE')
             ->times(4);
 
-        $mockFeeType->shouldReceive('getVatCode')
+        $mockFeeType->shouldReceive('getVatCode')->withNoArgs()
             ->andReturn('VAT_CODE')
             ->twice();
 
         $mockFeeType
-            ->shouldReceive('getVatRate')
+            ->shouldReceive('getVatRate')->withNoArgs()
             ->andReturn('VAT_RATE')
             ->twice();
 
         $mockFeeType
-            ->shouldReceive('getCountryCode')
+            ->shouldReceive('getCountryCode')->withNoArgs()
             ->andReturn('NI')
             ->times(5);
 
         if (!$isMiscellaneous) {
             $mockFeeType
-                ->shouldReceive('isMiscellaneous')
+                ->shouldReceive('isMiscellaneous')->withNoArgs()
                 ->andReturn($isMiscellaneous)
                 ->twice()
-                ->shouldReceive('getIrfoFeeType')
+                ->shouldReceive('getIrfoFeeType')->withNoArgs()
                 ->andReturnNull()
                 ->twice()
-                ->shouldReceive('getFeeType')
+                ->shouldReceive('getFeeType')->withNoArgs()
                 ->andReturn(
-                    m::mock()
-                        ->shouldReceive('getId')
+                    m::mock(RefData::class)
+                        ->shouldReceive('getId')->withNoArgs()
                         ->andReturn('APP')
                         ->twice()
                         ->getMock()
@@ -1549,58 +1533,51 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             $customerReference = $miscParams['customer_reference'];
         }
         $fee
-            ->shouldReceive('getFeeTransactionsForRefund')
+            ->shouldReceive('getFeeTransactionsForRefund')->withNoArgs()->twice()
             ->andReturn([$ft, $ft2])
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
-                    ->andReturn(99)
-                    ->getMock()
             )
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()->times(4)
             ->andReturn(101)
-            ->shouldReceive('isBalancingFee')
+            ->shouldReceive('isBalancingFee')->withNoArgs()->twice()
             ->andReturn(false)
-            ->shouldReceive('getInvoiceLineNo')
-            ->andReturn('LINE_NO')
-            ->shouldReceive('getAmount')
-            ->andReturn('200.00')
-            ->shouldReceive('getOutstandingAmount')
+            ->shouldReceive('getOutstandingAmount')->withNoArgs()->twice()
             ->andReturn('0.00')
-            ->shouldReceive('getInvoicedDate')
+            ->shouldReceive('getInvoicedDate')->withNoArgs()->twice()
             ->andReturn(new \DateTime('2015-10-09'))
-            ->shouldReceive('getCustomerNameForInvoice')
+            ->shouldReceive('getCustomerNameForInvoice')->withNoArgs()
             ->andReturn('some organisation')
-            ->shouldReceive('getCustomerAddressForInvoice')
+            ->shouldReceive('getCustomerAddressForInvoice')->withNoArgs()
             ->andReturn($address)
-            ->shouldReceive('getRuleStartDate')
+            ->shouldReceive('getRuleStartDate')->withNoArgs()->twice()
             ->andReturn(new \DateTime('2015-10-12'))
-            ->shouldReceive('getDefermentPeriod')
+            ->shouldReceive('getDefermentPeriod')->withNoArgs()->twice()
             ->andReturn('1')
-            ->shouldReceive('getSalesPersonReference')
+            ->shouldReceive('getSalesPersonReference')->withNoArgs()->twice()
             ->andReturn('TEST_SALES_PERSON_REF')
-            ->shouldReceive('getNetAmount')
+            ->shouldReceive('getNetAmount')->withNoArgs()->twice()
             ->andReturn('12.00')
-            ->shouldReceive('getVatAmount')
+            ->shouldReceive('getVatAmount')->withNoArgs()->twice()
             ->andReturn('15.00')
-            ->shouldReceive('getGrossAmount')
+            ->shouldReceive('getGrossAmount')->withNoArgs()->twice()
             ->andReturn('9.99')
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getLicNo')
+                m::mock(LicenceEntity::class)
+                    ->shouldReceive('getLicNo')->withNoArgs()
                     ->andReturn('OB1234567')
                     ->getMock()
             )
-            ->shouldReceive('getFeeType')
+            ->shouldReceive('getFeeType')->withNoArgs()
             ->andReturn($mockFeeType)
-            ->shouldReceive('getCustomerReference')
+            ->shouldReceive('getCustomerReference')->withNoArgs()
             ->andReturn($customerReference)
             ->getMock();
 
-        $ft->shouldReceive('getFee')->andReturn($fee);
-        $ft2->shouldReceive('getFee')->andReturn($fee);
+        $ft->shouldReceive('getFee')->withNoArgs()->twice()->andReturn($fee);
+        $ft2->shouldReceive('getFee')->withNoArgs()->twice()->andReturn($fee);
 
         $params = array_merge(
             $expectedCustomer,
@@ -1694,13 +1671,12 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
 
         $fee = m::mock(FeeEntity::class);
         $fee
-            ->shouldReceive('getFeeTransactionsForRefund')
+            ->expects('getFeeTransactionsForRefund')->withNoArgs()
             ->andReturn([])
-            ->shouldReceive('getOrganisation')
-            ->shouldReceive('getCustomerNameForInvoice')
+            ->shouldReceive('getCustomerNameForInvoice')->withNoArgs()
             ->andReturn('foo')
             ->twice()
-            ->shouldReceive('getCustomerAddressForInvoice')
+            ->shouldReceive('getCustomerAddressForInvoice')->withNoArgs()
             ->andReturn(
                 [
                     'addressLine1' => 'line1',
@@ -1712,30 +1688,26 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
                 ]
             )
             ->once()
-            ->shouldReceive('getFeeType')
+            ->shouldReceive('getFeeType')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getCountryCode')
+                m::mock(FeeType::class)
+                    ->shouldReceive('getCountryCode')->withNoArgs()
                     ->andReturn('GB')
                     ->once()
-                    ->shouldReceive('getIsNi')
+                    ->shouldReceive('getIsNi')->withNoArgs()
                     ->andReturn('N')
                     ->once()
                     ->getMock()
             )
             ->twice()
             ->getMock()
-            ->shouldReceive('getCustomerReference')
+            ->shouldReceive('getCustomerReference')->withNoArgs()->twice()
             ->andReturn(99);
 
         $this->cpmsClient
-            ->shouldReceive('post')
+            ->expects('post')
             ->with('/api/refund', 'REFUND', m::any())
             ->andReturn([]);
-
-        $this->cpmsClient
-            ->shouldReceive('getClient->getHttpClient->getResponse->getStatusCode')
-            ->andReturn(401);
 
         $this->sut->batchRefund($fee);
     }
@@ -1748,63 +1720,63 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
         $fee = m::mock(FeeEntity::class);
 
         $txn = m::mock(TransactionEntity::class);
-        $txn->shouldReceive('getReference')
+        $txn->expects('getReference')->withNoArgs()
             ->andReturn('payment_ref');
-        $txn->shouldReceive('getCpmsSchema')
+        $txn->expects('getCpmsSchema')->withNoArgs()
             ->andReturn('client_id');
 
         $txn2 = m::mock(TransactionEntity::class);
-        $txn2->shouldReceive('getReference')
+        $txn2->expects('getReference')->withNoArgs()
             ->andReturn('payment_ref');
-        $txn2->shouldReceive('getCpmsSchema')
+        $txn2->expects('getCpmsSchema')->withNoArgs()
             ->andReturn('client_id_2');
 
         $ft = m::mock(FeeTransactionEntity::class);
         $ft
-            ->shouldReceive('getTransaction')
+            ->shouldReceive('getTransaction')->withNoArgs()->twice()
             ->andReturn($txn);
         $ft
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->withNoArgs()->twice()
             ->andReturn('100.00');
 
         $ft2 = m::mock(FeeTransactionEntity::class);
         $ft2
-            ->shouldReceive('getTransaction')
+            ->shouldReceive('getTransaction')->withNoArgs()->twice()
             ->andReturn($txn2);
         $ft2
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->withNoArgs()->twice()
             ->andReturn('201.00');
 
         $address = new Address();
         $address->updateAddress('Foo', null, null, null, 'Bar', 'LS9 6NF');
 
-        $mockFeeType = m::mock()
-            ->shouldReceive('getDescription')
+        $mockFeeType = m::mock(FeeType::class)
+            ->shouldReceive('getDescription')->withNoArgs()
             ->andReturn('TEST_FEE_TYPE')
             ->times(4)
-            ->shouldReceive('getVatCode')
+            ->shouldReceive('getVatCode')->withNoArgs()
             ->andReturn('VAT_CODE')
             ->twice()
-            ->shouldReceive('getVatRate')
+            ->shouldReceive('getVatRate')->withNoArgs()
             ->andReturn('VAT_RATE')
             ->twice()
-            ->shouldReceive('getCountryCode')
+            ->shouldReceive('getCountryCode')->withNoArgs()
             ->andReturn('NI')
             ->times(4)
             ->getMock();
 
         if (!$isMiscellaneous) {
             $mockFeeType
-                ->shouldReceive('isMiscellaneous')
+                ->shouldReceive('isMiscellaneous')->withNoArgs()
                 ->andReturn($isMiscellaneous)
                 ->twice()
-                ->shouldReceive('getIrfoFeeType')
+                ->shouldReceive('getIrfoFeeType')->withNoArgs()
                 ->andReturnNull()
                 ->twice()
-                ->shouldReceive('getFeeType')
+                ->shouldReceive('getFeeType')->withNoArgs()
                 ->andReturn(
                     m::mock()
-                        ->shouldReceive('getId')
+                        ->shouldReceive('getId')->withNoArgs()
                         ->andReturn('APP')
                         ->twice()
                         ->getMock()
@@ -1814,56 +1786,49 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
         }
 
         $fee
-            ->shouldReceive('getFeeTransactionsForRefund')
+            ->shouldReceive('getFeeTransactionsForRefund')->withNoArgs()->twice()
             ->andReturn([$ft, $ft2])
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
-                    ->andReturn(99)
-                    ->getMock()
             )
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()->times(4)
             ->andReturn(101)
-            ->shouldReceive('isBalancingFee')
+            ->shouldReceive('isBalancingFee')->withNoArgs()->twice()
             ->andReturn(false)
-            ->shouldReceive('getInvoiceLineNo')
-            ->andReturn('LINE_NO')
-            ->shouldReceive('getAmount')
-            ->andReturn('200.00')
-            ->shouldReceive('getOutstandingAmount')
+            ->shouldReceive('getOutstandingAmount')->withNoArgs()->twice()
             ->andReturn('0.00')
-            ->shouldReceive('getInvoicedDate')
+            ->shouldReceive('getInvoicedDate')->withNoArgs()->twice()
             ->andReturn(new \DateTime('2015-10-09'))
-            ->shouldReceive('getCustomerNameForInvoice')
+            ->shouldReceive('getCustomerNameForInvoice')->withNoArgs()
             ->andReturn('some organisation')
-            ->shouldReceive('getCustomerAddressForInvoice')
+            ->shouldReceive('getCustomerAddressForInvoice')->withNoArgs()
             ->andReturn($address)
-            ->shouldReceive('getRuleStartDate')
+            ->shouldReceive('getRuleStartDate')->withNoArgs()->twice()
             ->andReturn(new \DateTime('2015-10-12'))
-            ->shouldReceive('getDefermentPeriod')
+            ->shouldReceive('getDefermentPeriod')->withNoArgs()->twice()
             ->andReturn('1')
-            ->shouldReceive('getSalesPersonReference')
+            ->shouldReceive('getSalesPersonReference')->withNoArgs()->twice()
             ->andReturn('TEST_SALES_PERSON_REF')
-            ->shouldReceive('getNetAmount')
+            ->shouldReceive('getNetAmount')->withNoArgs()->twice()
             ->andReturn('12.00')
-            ->shouldReceive('getVatAmount')
+            ->shouldReceive('getVatAmount')->withNoArgs()->twice()
             ->andReturn('15.00')
-            ->shouldReceive('getGrossAmount')
+            ->shouldReceive('getGrossAmount')->withNoArgs()->twice()
             ->andReturn('9.99')
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getLicNo')
+                m::mock(LicenceEntity::class)
+                    ->shouldReceive('getLicNo')->withNoArgs()
                     ->andReturn('OB1234567')
                     ->getMock()
             )
-            ->shouldReceive('getFeeType')
+            ->shouldReceive('getFeeType')->withNoArgs()
             ->andReturn($mockFeeType)
             ->getMock();
 
-        $ft->shouldReceive('getFee')->andReturn($fee);
-        $ft2->shouldReceive('getFee')->andReturn($fee);
+        $ft->shouldReceive('getFee')->withNoArgs()->twice()->andReturn($fee);
+        $ft2->shouldReceive('getFee')->withNoArgs()->twice()->andReturn($fee);
 
         $response = [
             'code' => CpmsV2HelperService::RESPONSE_SUCCESS,
@@ -1930,19 +1895,19 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
 
     public function testGetReceiverReferenceMiscFee(): void
     {
-        $mockFee = m::mock()
-            ->shouldReceive('getLicence')
+        $mockFee = m::mock(FeeEntity::class)
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturnNull()
             ->once()
-            ->shouldReceive('getFeeType')
+            ->shouldReceive('getFeeType')->withNoArgs()->once()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('isMiscellaneous')
+                m::mock(FeeType::class)
+                    ->shouldReceive('isMiscellaneous')->withNoArgs()
                     ->andReturn(true)
                     ->once()
                     ->getMock()
             )
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()->once()
             ->andReturnNull()
             ->getMock();
 
@@ -1953,25 +1918,25 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
 
     public function testGetReceiverReferenceIrfoFee(): void
     {
-        $mockFee = m::mock()
-            ->shouldReceive('getLicence')
+        $mockFee = m::mock(FeeEntity::class)
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturnNull()
             ->once()
-            ->shouldReceive('getFeeType')
+            ->shouldReceive('getFeeType')->withNoArgs()->once()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('isMiscellaneous')
+                m::mock(FeeType::class)
+                    ->shouldReceive('isMiscellaneous')->withNoArgs()
                     ->andReturn(false)
                     ->once()
-                    ->shouldReceive('getIrfoFeeType')
+                    ->shouldReceive('getIrfoFeeType')->withNoArgs()
                     ->andReturn('FOO')
                     ->once()
                     ->getMock()
             )
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()->once()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(1)
                     ->once()
                     ->getMock()
@@ -1980,118 +1945,118 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
 
         $sut = m::mock(\Dvsa\Olcs\Api\Service\CpmsV2HelperService::class)->makePartial();
 
-        $this->assertEquals('IR0000001', $sut->getReceiverReference($mockFee));
+        $this->assertSame('IR0000001', $sut->getReceiverReference($mockFee));
     }
 
     public function testGetReceiverReferenceBusFee(): void
     {
-        $mockFee = m::mock()
-            ->shouldReceive('getLicence')
+        $mockFee = m::mock(FeeEntity::class)
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getLicNo')
+                    ->shouldReceive('getLicNo')->withNoArgs()
                     ->andReturn('OB1234567')
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getFeeType')
+            ->shouldReceive('getFeeType')->withNoArgs()->once()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('isMiscellaneous')
+                m::mock(FeeType::class)
+                    ->shouldReceive('isMiscellaneous')->withNoArgs()
                     ->andReturn(false)
                     ->once()
-                    ->shouldReceive('getIrfoFeeType')
+                    ->shouldReceive('getIrfoFeeType')->withNoArgs()
                     ->andReturnNull()
                     ->once()
-                    ->shouldReceive('getFeeType')
+                    ->shouldReceive('getFeeType')->withNoArgs()->once()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getId')
+                            ->shouldReceive('getId')->withNoArgs()
                             ->andReturn(FeeTypeEntity::FEE_TYPE_BUSAPP)
                             ->once()
                             ->getMock()
                     )
                     ->getMock()
             )
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()->once()
             ->andReturnNull()
             ->getMock();
 
         $sut = m::mock(\Dvsa\Olcs\Api\Service\CpmsV2HelperService::class)->makePartial();
 
-        $this->assertEquals('OB1234567B', $sut->getReceiverReference($mockFee));
+        $this->assertSame('OB1234567B', $sut->getReceiverReference($mockFee));
     }
 
     public function testGetReceiverReferenceLicenceFee(): void
     {
-        $mockFee = m::mock()
-            ->shouldReceive('getLicence')
+        $mockFee = m::mock(FeeEntity::class)
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getLicNo')
+                    ->shouldReceive('getLicNo')->withNoArgs()
                     ->andReturn('OB1234567')
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getFeeType')
+            ->shouldReceive('getFeeType')->withNoArgs()->once()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('isMiscellaneous')
+                m::mock(FeeType::class)
+                    ->shouldReceive('isMiscellaneous')->withNoArgs()
                     ->andReturn(false)
                     ->once()
-                    ->shouldReceive('getIrfoFeeType')
+                    ->shouldReceive('getIrfoFeeType')->withNoArgs()
                     ->andReturnNull()
                     ->once()
-                    ->shouldReceive('getFeeType')
+                    ->shouldReceive('getFeeType')->withNoArgs()->once()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getId')
+                            ->shouldReceive('getId')->withNoArgs()
                             ->andReturn('FOO')
                             ->once()
                             ->getMock()
                     )
                     ->getMock()
             )
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()->once()
             ->andReturnNull()
             ->getMock();
 
         $sut = m::mock(\Dvsa\Olcs\Api\Service\CpmsV2HelperService::class)->makePartial();
 
-        $this->assertEquals('OB1234567', $sut->getReceiverReference($mockFee));
+        $this->assertSame('OB1234567', $sut->getReceiverReference($mockFee));
     }
 
     public function testGetReceiverReferenceOrgFee(): void
     {
-        $mockFee = m::mock()
-            ->shouldReceive('getLicence')
+        $mockFee = m::mock(FeeEntity::class)
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturnNull()
             ->once()
-            ->shouldReceive('getFeeType')
+            ->shouldReceive('getFeeType')->withNoArgs()->once()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('isMiscellaneous')
+                m::mock(FeeType::class)
+                    ->shouldReceive('isMiscellaneous')->withNoArgs()
                     ->andReturn(false)
                     ->once()
-                    ->shouldReceive('getIrfoFeeType')
+                    ->shouldReceive('getIrfoFeeType')->withNoArgs()
                     ->andReturnNull()
                     ->once()
-                    ->shouldReceive('getFeeType')
+                    ->shouldReceive('getFeeType')->withNoArgs()->once()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getId')
+                            ->shouldReceive('getId')->withNoArgs()
                             ->andReturn('FOO')
                             ->once()
                             ->getMock()
                     )
                     ->getMock()
             )
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()->once()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(99)
                     ->once()
                     ->getMock()
@@ -2100,35 +2065,35 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
 
         $sut = m::mock(\Dvsa\Olcs\Api\Service\CpmsV2HelperService::class)->makePartial();
 
-        $this->assertEquals(99, $sut->getReceiverReference($mockFee));
+        $this->assertSame(99, $sut->getReceiverReference($mockFee));
     }
 
     public function testGetReceiverReferenceNoFee(): void
     {
-        $mockFee = m::mock()
-            ->shouldReceive('getLicence')
+        $mockFee = m::mock(FeeEntity::class)
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturnNull()
             ->once()
-            ->shouldReceive('getFeeType')
+            ->shouldReceive('getFeeType')->withNoArgs()->once()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('isMiscellaneous')
+                m::mock(FeeType::class)
+                    ->shouldReceive('isMiscellaneous')->withNoArgs()
                     ->andReturn(false)
                     ->once()
-                    ->shouldReceive('getIrfoFeeType')
+                    ->shouldReceive('getIrfoFeeType')->withNoArgs()
                     ->andReturnNull()
                     ->once()
-                    ->shouldReceive('getFeeType')
+                    ->shouldReceive('getFeeType')->withNoArgs()->once()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getId')
+                            ->shouldReceive('getId')->withNoArgs()
                             ->andReturn('FOO')
                             ->once()
                             ->getMock()
                     )
                     ->getMock()
             )
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()->once()
             ->andReturnNull()
             ->getMock();
 
@@ -2158,7 +2123,7 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
             'postcode' => null,
         ];
 
-        $this->assertEquals($sut->formatAddress($address), $expected);
+        $this->assertSame($sut->formatAddress($address), $expected);
     }
 
     public function testFormatAddressObject(): void
@@ -2181,22 +2146,24 @@ final class CpmsV2HelperServiceTest extends MockeryTestCase
         $address->setTown('city');
         $address->setPostcode(null);
 
-        $this->assertEquals($sut->formatAddress($address), $expected);
+        $this->assertSame($sut->formatAddress($address), $expected);
     }
 
-    protected function mockSchemaIdChange(bool $isNi = false, int $times = 1): void
+    private function mockSchemaIdChange(bool $isNi = false, int $times = 1): void
     {
         $this->identity
             ->shouldReceive('setClientId')
             ->with('client_id' . ($isNi ? '_ni' : ''))
             ->times($times)
+            ->andReturnNull()
             ->shouldReceive('setClientSecret')
             ->with('client_secret' . ($isNi ? '_ni' : ''))
             ->times($times)
+            ->andReturnNull()
             ->getMock();
 
         $this->cpmsClient
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()
             ->andReturn($this->identity)
             ->getMock();
     }

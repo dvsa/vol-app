@@ -10,20 +10,20 @@ use Olcs\XmlTools\Validator\XsdFactory;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
 
-class XsdFactoryTest extends TestCase
+final class XsdFactoryTest extends TestCase
 {
     public function testInvoke(): void
     {
         $config = ['xsd_mappings' => ['test' => 'test.path']];
 
         $container = m::mock(ContainerInterface::class);
-        $container->shouldReceive('get')->with('Config')->andReturn($config);
+        $container->expects('get')->with('Config')->andReturn($config);
 
         $xsdFactory = new XsdFactory();
 
         $service = $xsdFactory->__invoke($container, Xsd::class);
 
         $this->assertInstanceOf(Xsd::class, $service);
-        $this->assertEquals($config['xsd_mappings'], $service->getMappings());
+        $this->assertSame($config['xsd_mappings'], $service->getMappings());
     }
 }

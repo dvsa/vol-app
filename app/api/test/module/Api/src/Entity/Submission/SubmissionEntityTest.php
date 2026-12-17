@@ -10,6 +10,8 @@ use Dvsa\Olcs\Api\Entity\Submission\Submission as Entity;
 use Dvsa\Olcs\Api\Entity\Cases\Cases as CaseEntity;
 use Dvsa\Olcs\Api\Entity\System\RefData as RefDataEntity;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * Submission Entity Unit Tests
@@ -27,7 +29,7 @@ final class SubmissionEntityTest extends EntityTester
     /**
      * @var Entity
      */
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {
@@ -69,11 +71,11 @@ final class SubmissionEntityTest extends EntityTester
      */
     public function testIsNiLicenceCase(): void
     {
-        $mockLicence = m::mock();
-        $mockLicence->shouldReceive('getNiFlag')->andReturn('Y');
+        $mockLicence = m::mock(Licence::class);
+        $mockLicence->expects('getNiFlag')->withNoArgs()->andReturn('Y');
 
         $case = m::mock(CaseEntity::class)->makePartial();
-        $case->shouldReceive('getLicence')->andReturn($mockLicence);
+        $case->expects('getLicence')->withNoArgs()->andReturn($mockLicence);
 
         $submissionType = m::mock(RefDataEntity::class)->makePartial();
         $submission = new Entity($case, $submissionType);
@@ -86,11 +88,11 @@ final class SubmissionEntityTest extends EntityTester
      */
     public function testIsNotNiLicenceCase(): void
     {
-        $mockLicence = m::mock();
-        $mockLicence->shouldReceive('getNiFlag')->andReturn('N');
+        $mockLicence = m::mock(Licence::class);
+        $mockLicence->expects('getNiFlag')->withNoArgs()->andReturn('N');
 
         $case = m::mock(CaseEntity::class)->makePartial();
-        $case->shouldReceive('getLicence')->andReturn($mockLicence);
+        $case->expects('getLicence')->withNoArgs()->andReturn($mockLicence);
 
         $submissionType = m::mock(RefDataEntity::class)->makePartial();
         $submission = new Entity($case, $submissionType);
@@ -103,14 +105,13 @@ final class SubmissionEntityTest extends EntityTester
      */
     public function testIsNiApplicationCase(): void
     {
-        $mockApplication = m::mock();
-        $mockApplication->shouldReceive('getNiFlag')->andReturn('Y');
+        $mockApplication = m::mock(Application::class);
+        $mockApplication->expects('getNiFlag')->withNoArgs()->andReturn('Y');
 
         $case = m::mock(CaseEntity::class)->makePartial();
-        $case->shouldReceive('getLicence')->andReturnNull();
 
         $case = m::mock(CaseEntity::class)->makePartial();
-        $case->shouldReceive('getApplication')->andReturn($mockApplication);
+        $case->expects('getApplication')->withNoArgs()->andReturn($mockApplication);
 
         $submissionType = m::mock(RefDataEntity::class)->makePartial();
         $submission = new Entity($case, $submissionType);
@@ -123,14 +124,13 @@ final class SubmissionEntityTest extends EntityTester
      */
     public function testIsNotNiApplicationCase(): void
     {
-        $mockApplication = m::mock();
-        $mockApplication->shouldReceive('getNiFlag')->andReturn('N');
+        $mockApplication = m::mock(Application::class);
+        $mockApplication->expects('getNiFlag')->withNoArgs()->andReturn('N');
 
         $case = m::mock(CaseEntity::class)->makePartial();
-        $case->shouldReceive('getLicence')->andReturnNull();
 
         $case = m::mock(CaseEntity::class)->makePartial();
-        $case->shouldReceive('getApplication')->andReturn($mockApplication);
+        $case->expects('getApplication')->withNoArgs()->andReturn($mockApplication);
 
         $submissionType = m::mock(RefDataEntity::class)->makePartial();
         $submission = new Entity($case, $submissionType);
@@ -144,13 +144,11 @@ final class SubmissionEntityTest extends EntityTester
     public function testIsNiTransportManagerCase(): void
     {
         $mockApplication = m::mock();
-        $mockApplication->shouldReceive('getNiFlag')->andReturn('N');
 
         $case = m::mock(CaseEntity::class)->makePartial();
-        $case->shouldReceive('getLicence')->andReturnNull();
 
         $case = m::mock(CaseEntity::class)->makePartial();
-        $case->shouldReceive('getApplication')->andReturnNull();
+        $case->expects('getApplication')->withNoArgs()->andReturnNull();
 
         $submissionType = m::mock(RefDataEntity::class)->makePartial();
         $submission = new Entity($case, $submissionType);

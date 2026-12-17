@@ -47,6 +47,6 @@ final class ByPermitNumberTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals($permitRanges, $result);
+        $this->assertSame($permitRanges, $result);
     }
 }

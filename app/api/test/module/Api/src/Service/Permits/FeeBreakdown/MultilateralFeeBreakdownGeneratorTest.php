@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 use Dvsa\Olcs\Api\Service\Permits\FeeBreakdown\MultilateralFeeBreakdownGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 /**
  * MultilateralFeeBreakdownGeneratorTest
@@ -30,21 +31,21 @@ final class MultilateralFeeBreakdownGeneratorTest extends MockeryTestCase
         $issueFeeFullProdRef = 'PRODUCT_REFERENCE_MULTILATERAL_ISSUE_FULL';
 
         $issueFeeTypePartial = m::mock(FeeType::class);
-        $issueFeeTypePartial->shouldReceive('getProductReference')
+        $issueFeeTypePartial->expects('getProductReference')->withNoArgs()
             ->andReturn($issueFeePartialProdRef);
 
         $issueFeeTypeFull = m::mock(FeeType::class);
-        $issueFeeTypeFull->shouldReceive('getProductReference')
+        $issueFeeTypeFull->expects('getProductReference')->withNoArgs()
             ->andReturn($issueFeeFullProdRef);
 
         $outstandingIssueFee1 = m::mock(Fee::class);
-        $outstandingIssueFee1->shouldReceive('getFeeType')
+        $outstandingIssueFee1->expects('getFeeType')->withNoArgs()
             ->andReturn($issueFeeTypePartial);
-        $outstandingIssueFee1->shouldReceive('getInvoicedDate')
+        $outstandingIssueFee1->expects('getInvoicedDate')->with(true)
             ->andReturn(new DateTime('2019-06-01 13:14:26', new DateTimeZone('+0000')));
 
         $outstandingIssueFee2 = m::mock(Fee::class);
-        $outstandingIssueFee2->shouldReceive('getFeeType')
+        $outstandingIssueFee2->expects('getFeeType')->withNoArgs()
             ->andReturn($issueFeeTypeFull);
 
         $outstandingIssueFees = [
@@ -87,19 +88,22 @@ final class MultilateralFeeBreakdownGeneratorTest extends MockeryTestCase
         $fullFeePerPermit = 100;
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getIrhpPermitType->isMultilateral')
-            ->andReturn(true);
-        $irhpApplication->shouldReceive('getIrhpPermitApplications')
+        $irhpApplication->expects('getIrhpPermitApplications')->withNoArgs()
             ->andReturn($irhpPermitApplications);
-        $irhpApplication->shouldReceive('getLatestOutstandingApplicationFee->getFeeType')
+        $latestOutstandingApplicationFee = m::mock(Fee::class);
+        $irhpApplication
+            ->expects('getLatestOutstandingApplicationFee')
+            ->withNoArgs()
+            ->andReturn($latestOutstandingApplicationFee);
+        $latestOutstandingApplicationFee->expects('getFeeType')->withNoArgs()
             ->andReturn($applicationFeeType);
-        $irhpApplication->shouldReceive('getOutstandingIssueFees')
+        $irhpApplication->expects('getOutstandingIssueFees')->withNoArgs()
             ->andReturn($outstandingIssueFees);
-        $irhpApplication->shouldReceive('getFeePerPermit')
+        $irhpApplication->expects('getFeePerPermit')
             ->with($applicationFeeType, $issueFeeTypePartial)
             ->andReturn($partialFeePerPermit);
         $irhpApplication->shouldReceive('getFeePerPermit')
-            ->with($applicationFeeType, $issueFeeTypeFull)
+            ->with($applicationFeeType, $issueFeeTypeFull)->twice()
             ->andReturn($fullFeePerPermit);
 
         $expectedResult = [
@@ -131,7 +135,7 @@ final class MultilateralFeeBreakdownGeneratorTest extends MockeryTestCase
 
         $multilateralFeeBreakdownGenerator = new MultilateralFeeBreakdownGenerator();
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedResult,
             $multilateralFeeBreakdownGenerator->generate($irhpApplication)
         );
@@ -140,9 +144,15 @@ final class MultilateralFeeBreakdownGeneratorTest extends MockeryTestCase
     private function createIrhpPermitApplicationMock(mixed $permitsRequired, mixed $irhpPermitStock, mixed $issueFeeProductReference): mixed
     {
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('countPermitsRequired')
+        $irhpPermitApplication->shouldReceive('countPermitsRequired')->withNoArgs()
             ->andReturn($permitsRequired);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication
+            ->shouldReceive('getIrhpPermitWindow')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->shouldReceive('getIrhpPermitStock')->withNoArgs()
             ->andReturn($irhpPermitStock);
         $irhpPermitApplication->shouldReceive('getIssueFeeProductReference')
             ->andReturn($issueFeeProductReference);
@@ -155,9 +165,9 @@ final class MultilateralFeeBreakdownGeneratorTest extends MockeryTestCase
         $dateTimeZone = new DateTimeZone('+0000');
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getValidFrom')
+        $irhpPermitStock->shouldReceive('getValidFrom')->with(true)
             ->andReturn(new DateTime($year . '-01-01 00:00:00', $dateTimeZone));
-        $irhpPermitStock->shouldReceive('getValidTo')
+        $irhpPermitStock->shouldReceive('getValidTo')->with(true)
             ->andReturn(new DateTime($year . '-12-31 23:59:59', $dateTimeZone));
 
         return $irhpPermitStock;

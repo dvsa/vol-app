@@ -91,6 +91,6 @@ final class CreatePsvVehicleListForDiscsTest extends AbstractCommandHandlerTestC
                 'message'
             ]
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

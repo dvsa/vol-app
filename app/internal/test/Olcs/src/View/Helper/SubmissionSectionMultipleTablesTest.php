@@ -26,7 +26,7 @@ final class SubmissionSectionMultipleTablesTest extends TestCase
         $sut = new SubmissionSectionMultipleTables();
 
         $translatorMock = m::mock(\Laminas\I18n\Translator\Translator::class);
-        $translatorMock->shouldReceive('translate')->with(m::type('string'))->andReturn('foo');
+        $translatorMock->shouldReceive('translate')->with('conditions-and-undertakings-conditions')->andReturn('foo');
 
         $sut->setTranslator($translatorMock);
 
@@ -34,12 +34,10 @@ final class SubmissionSectionMultipleTablesTest extends TestCase
 
         $mockViewHelper = m::mock(\Olcs\View\Helper\SubmissionSectionMultipleTables::class);
         $mockTableHelper = m::mock(\Olcs\View\Helper\SubmissionSectionTable::class);
-        $mockTableHelper->shouldReceive('__invoke')->andReturn('<table></table>');
 
-        $mockViewHelper->shouldReceive('__invoke');
-        $mockView->shouldReceive('plugin')->andReturn($mockViewHelper);
-        $mockView->shouldReceive('SubmissionSectionTable')->andReturn($mockTableHelper);
-        $mockView->shouldReceive('render');
+        $mockViewHelper->shouldReceive('__invoke')->andReturnNull();
+        $mockView->shouldReceive('plugin')->with('SubmissionSectionTable')->andReturn($mockViewHelper);
+        $mockView->shouldReceive('render')->andReturnNull();
 
         $sut->setView($mockView);
 
@@ -48,7 +46,7 @@ final class SubmissionSectionMultipleTablesTest extends TestCase
             $input['data']
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $result
         );

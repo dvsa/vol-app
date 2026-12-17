@@ -63,20 +63,21 @@ final class DeleteWorkshopTest extends AbstractCommandHandlerTestCase
         $contactDetails1 = m::mock(ContactDetailsEntity::class);
         $address1 = m::mock(AddressEntity::class);
         $licence1 = m::mock(LicenceEntity::class);
-        $contactDetails1->shouldReceive('getAddress')->andReturn($address1);
-        $workshopEntity1->shouldReceive('getContactDetails')->andReturn($contactDetails1);
-        $workshopEntity1->shouldReceive('getLicence')->andReturn($licence1);
+        $contactDetails1->shouldReceive('getAddress')->withNoArgs()->times(3)->andReturn($address1);
+        $workshopEntity1->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails1);
+        $workshopEntity1->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licence1);
         $workshopEntity2 = m::mock(WorkshopEntity::class);
-        $workshopEntity2->shouldReceive('getContactDetails')->andReturn(null);
-        $workshopEntity2->shouldReceive('getLicence')->andReturnNull();
+        $workshopEntity2->expects('getContactDetails')->withNoArgs()->andReturn(null);
 
         $this->repoMap['Address']->shouldReceive('delete')
                                  ->once()
-                                 ->with($address1);
+                                 ->with($address1)
+                                 ->andReturnNull();
         $this->repoMap['Address']->shouldReceive('refresh')
                                  ->once()
-                                 ->with($address1);
-        $this->repoMap['ContactDetails']->shouldReceive('delete')->with($contactDetails1);
+                                 ->with($address1)
+                                 ->andReturnNull();
+        $this->repoMap['ContactDetails']->expects('delete')->with($contactDetails1)->andReturnNull();
 
         $this->repoMap['Workshop']->shouldReceive('fetchById')
             ->with(111)
@@ -89,22 +90,28 @@ final class DeleteWorkshopTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('delete')
             ->with($workshopEntity1)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('delete')
             ->with($workshopEntity2)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($workshopEntity1, EventHistoryTypeEntity::EVENT_CODE_DELETE_SAFETY_INSPECTOR)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('create')
             ->with($workshopEntity2, EventHistoryTypeEntity::EVENT_CODE_DELETE_SAFETY_INSPECTOR)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('create')
             ->with($contactDetails1, EventHistoryTypeEntity::EVENT_CODE_DELETE_SAFETY_INSPECTOR, null, $licence1)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('create')
             ->with($address1, EventHistoryTypeEntity::EVENT_CODE_DELETE_SAFETY_INSPECTOR, null, $licence1)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -115,6 +122,6 @@ final class DeleteWorkshopTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

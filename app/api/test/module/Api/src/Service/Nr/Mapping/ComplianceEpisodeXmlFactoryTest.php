@@ -29,7 +29,7 @@ final class ComplianceEpisodeXmlFactoryTest extends TestCase
         $mockSl = m::mock(ContainerInterface::class);
         $mockSl->shouldReceive('get')->once()->with('FilterManager')->andReturnSelf();
         $mockSl->shouldReceive('get')->once()->with(MapXmlFile::class)->andReturn($mockMapXmlFile);
-        $mockSl->shouldReceive('get')->with('config')->andReturn($config);
+        $mockSl->expects('get')->with('config')->andReturn($config);
 
         $sut = new ComplianceEpisodeXmlFactory();
 
@@ -44,7 +44,7 @@ final class ComplianceEpisodeXmlFactoryTest extends TestCase
         $this->expectExceptionMessage('Missing xmlNs for INR config');
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('config')->andReturn([]);
+        $mockSl->expects('get')->with('config')->andReturn([]);
 
         $sut = new ComplianceEpisodeXmlFactory();
         $sut->__invoke($mockSl, ComplianceEpisodeXml::class);

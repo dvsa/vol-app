@@ -54,11 +54,11 @@ final class FlashMessengerTest extends MockeryTestCase
     {
         $namespace = 'foo';
 
-        $this->flashMessengerPlugin->shouldReceive('getMessagesFromNamespace')
+        $this->flashMessengerPlugin->expects('getMessagesFromNamespace')
             ->with('foo')
             ->andReturn(['foo', 'bar']);
 
-        $this->assertEquals(['foo', 'bar'], $this->sut->getMessagesFromNamespace($namespace));
+        $this->assertSame(['foo', 'bar'], $this->sut->getMessagesFromNamespace($namespace));
     }
 
     public function testInvokeNoRender(): void
@@ -72,48 +72,48 @@ final class FlashMessengerTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\Group('flash_messenger_view_helper')]
     public function testRenderWithoutMessages(): void
     {
-        $this->flashMessengerHelperService->shouldReceive('getCurrentMessages')
+        $this->flashMessengerHelperService->shouldReceive('getCurrentMessages')->times(5)
             ->andReturn([]);
 
-        $this->flashMessengerPlugin->shouldReceive('getMessagesFromNamespace')
+        $this->flashMessengerPlugin->shouldReceive('getMessagesFromNamespace')->times(5)
             ->andReturn([])
-            ->shouldReceive('getCurrentMessages')
+            ->shouldReceive('getCurrentMessages')->times(5)
             ->andReturn([]);
 
         $markup = $this->sut->render();
 
-        $this->assertEquals('', $markup);
+        $this->assertSame('', $markup);
     }
 
     #[\PHPUnit\Framework\Attributes\Group('view_helper')]
     #[\PHPUnit\Framework\Attributes\Group('flash_messenger_view_helper')]
     public function testInvokeWithoutMessages(): void
     {
-        $this->flashMessengerHelperService->shouldReceive('getCurrentMessages')
+        $this->flashMessengerHelperService->shouldReceive('getCurrentMessages')->times(5)
             ->andReturn([]);
 
-        $this->flashMessengerPlugin->shouldReceive('getMessagesFromNamespace')
+        $this->flashMessengerPlugin->shouldReceive('getMessagesFromNamespace')->times(5)
             ->andReturn([])
-            ->shouldReceive('getCurrentMessages')
+            ->shouldReceive('getCurrentMessages')->times(5)
             ->andReturn([]);
 
         $obj = $this->sut;
 
         $markup = $obj();
 
-        $this->assertEquals('', $markup);
+        $this->assertSame('', $markup);
     }
 
     #[\PHPUnit\Framework\Attributes\Group('view_helper')]
     #[\PHPUnit\Framework\Attributes\Group('flash_messenger_view_helper')]
     public function testRenderWithMessages(): void
     {
-        $this->flashMessengerHelperService->shouldReceive('getCurrentMessages')
+        $this->flashMessengerHelperService->shouldReceive('getCurrentMessages')->times(5)
             ->andReturn(['foo']);
 
-        $this->flashMessengerPlugin->shouldReceive('getMessagesFromNamespace')
+        $this->flashMessengerPlugin->shouldReceive('getMessagesFromNamespace')->times(5)
             ->andReturn(['bar'])
-            ->shouldReceive('getCurrentMessages')
+            ->shouldReceive('getCurrentMessages')->times(5)
             ->andReturn(['baz']);
 
         $expected = '<div class="notice-container"><div class="notice--danger"><p role="alert">*bar*</p></div>'
@@ -136,12 +136,12 @@ final class FlashMessengerTest extends MockeryTestCase
         $markup = $this->sut->render();
 
         //check initial markup
-        $this->assertEquals($expected, $markup);
+        $this->assertSame($expected, $markup);
 
         //make sure get is rendered has been set
-        $this->assertEquals(true, $this->sut->getIsRendered());
+        $this->assertSame(true, $this->sut->getIsRendered());
 
         //check messages don't render twice
-        $this->assertEquals('', $this->sut->render());
+        $this->assertSame('', $this->sut->render());
     }
 }

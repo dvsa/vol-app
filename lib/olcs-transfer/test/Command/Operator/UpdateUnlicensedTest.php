@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Operator\UpdateUnlicensed as Cmd;
  */
 final class UpdateUnlicensedTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'name' => 'Foo Ltd.',
@@ -22,9 +22,9 @@ final class UpdateUnlicensedTest extends \PHPUnit\Framework\TestCase
 
         $command = Cmd::create($data);
 
-        $this->assertEquals('Foo Ltd.', $command->getName());
-        $this->assertEquals('lcat_psv', $command->getOperatorType());
-        $this->assertEquals('B', $command->getTrafficArea());
-        $this->assertEquals(['foo'], $command->getContactDetails());
+        $this->assertSame('Foo Ltd.', $command->getName());
+        $this->assertSame('lcat_psv', $command->getOperatorType());
+        $this->assertSame('B', $command->getTrafficArea());
+        $this->assertSame(['foo'], $command->getContactDetails());
     }
 }

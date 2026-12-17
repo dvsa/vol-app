@@ -37,7 +37,7 @@ final class FeeDueDateTest extends MockeryTestCase
         $bookmark->setDateHelper($dateHelper);
 
         //  call
-        $this->assertEquals('03/02/2001', $bookmark->render());
+        $this->assertSame('03/02/2001', $bookmark->render());
     }
 
     public static function dpTestRender(): \Iterator

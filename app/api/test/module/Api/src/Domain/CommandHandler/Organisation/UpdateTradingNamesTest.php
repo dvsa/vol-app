@@ -85,7 +85,7 @@ final class UpdateTradingNamesTest extends AbstractCommandHandlerTestCase
 
         $this->expectedLicenceCacheClearSideEffect(111);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(111)
             ->andReturn($licence);
 
@@ -95,8 +95,9 @@ final class UpdateTradingNamesTest extends AbstractCommandHandlerTestCase
         $this->repoMap['TradingName']->shouldReceive('delete')
             ->once()
             ->with($this->references[TradingNameEntity::class][2])
+            ->andReturnNull()
             ->shouldReceive('save')
-            ->with(m::type(TradingNameEntity::class))
+            ->with(m::type(TradingNameEntity::class))->once()
             ->andReturnUsing(
                 function (TradingNameEntity $tradingName) use (&$createdTradingName) {
                     $createdTradingName = $tradingName;
@@ -150,7 +151,7 @@ final class UpdateTradingNamesTest extends AbstractCommandHandlerTestCase
 
         $this->expectedOrganisationCacheClearSideEffect($orgId);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchById')
+        $this->repoMap['Organisation']->expects('fetchById')
             ->with(111)
             ->andReturn($organisation);
 
@@ -160,8 +161,9 @@ final class UpdateTradingNamesTest extends AbstractCommandHandlerTestCase
         $this->repoMap['TradingName']->shouldReceive('delete')
             ->once()
             ->with($this->references[TradingNameEntity::class][2])
+            ->andReturnNull()
             ->shouldReceive('save')
-            ->with(m::type(TradingNameEntity::class))
+            ->with(m::type(TradingNameEntity::class))->once()
             ->andReturnUsing(
                 function (TradingNameEntity $tradingName) use (&$createdTradingName) {
                     $createdTradingName = $tradingName;
@@ -204,7 +206,7 @@ final class UpdateTradingNamesTest extends AbstractCommandHandlerTestCase
         $tradingNames = m::mock(ArrayCollection::class)->makePartial();
         $tradingNames->add($this->references[TradingNameEntity::class][1]);// Foo
         $tradingNames->add($this->references[TradingNameEntity::class][2]);// Bar
-        $tradingNames->shouldReceive('matching')
+        $tradingNames->expects('matching')
             ->with(m::type(Criteria::class))
             ->andReturnSelf();
 
@@ -212,7 +214,7 @@ final class UpdateTradingNamesTest extends AbstractCommandHandlerTestCase
         $organisation = m::mock(OrganisationEntity::class)->makePartial();
         $organisation->setTradingNames($tradingNames);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchById')
+        $this->repoMap['Organisation']->expects('fetchById')
             ->with(111)
             ->andReturn($organisation);
 
@@ -226,7 +228,7 @@ final class UpdateTradingNamesTest extends AbstractCommandHandlerTestCase
             'flags' => ['hasChanged' => false]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertFalse($result->getFlag('hasChanged'));
     }
@@ -250,7 +252,7 @@ final class UpdateTradingNamesTest extends AbstractCommandHandlerTestCase
         $organisation = m::mock(OrganisationEntity::class)->makePartial();
         $organisation->setTradingNames(new ArrayCollection([$licenceTradingName, $orgTradingName]));
 
-        $this->repoMap['Organisation']->shouldReceive('fetchById')
+        $this->repoMap['Organisation']->expects('fetchById')
             ->with(111)
             ->andReturn($organisation);
 
@@ -266,6 +268,6 @@ final class UpdateTradingNamesTest extends AbstractCommandHandlerTestCase
             'flags' => ['hasChanged' => false]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

@@ -52,7 +52,7 @@ final class AccessedCorrespondenceTest extends MockeryTestCase
         $this->translator->expects('translate')->with('link.opens-new-window')->andReturn('(opens in new tab)');
 
         $sut = new AccessedCorrespondence($this->urlHelper, $this->translator);
-        $this->assertEquals($expected, $sut->format($data, []));
+        $this->assertSame($expected, $sut->format($data, []));
     }
 
 

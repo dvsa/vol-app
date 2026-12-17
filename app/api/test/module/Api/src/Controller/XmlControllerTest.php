@@ -20,7 +20,7 @@ use Laminas\Mvc\Controller\PluginManager;
  */
 final class XmlControllerTest extends TestCase
 {
-    protected $commandHandlerManager;
+    private CommandHandlerManager&m\MockInterface $commandHandlerManager;
 
     #[\Override]
     public function setUp(): void
@@ -32,7 +32,7 @@ final class XmlControllerTest extends TestCase
      * @param $mockSl
      * @return XmlController
      */
-    protected function setupSut(mixed $mockSl): mixed
+    private function setupSut(mixed $mockSl): mixed
     {
         $sut = new XmlController($this->commandHandlerManager);
         $sut->setPluginManager($mockSl);
@@ -50,12 +50,12 @@ final class XmlControllerTest extends TestCase
         $result = new Result();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('xmlAccepted')->andReturn($validResponse);
+        $mockResponse->expects('xmlAccepted')->withNoArgs()->andReturn($validResponse);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($command);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($command);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')->with($command)->andReturn($result);
+        $this->commandHandlerManager->expects('handleCommand')->with($command)->andReturn($result);
 
         $mockSl = $this->getMockSl($mockResponse, $mockParams);
 
@@ -76,12 +76,12 @@ final class XmlControllerTest extends TestCase
         $command = m::mock(CommandInterface::class);
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('xmlBadRequest')->andReturn($badRequestResponse);
+        $mockResponse->expects('xmlBadRequest')->withNoArgs()->andReturn($badRequestResponse);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($command);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($command);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($command)
             ->andThrow(\Dvsa\Olcs\Api\Domain\Exception\Exception::class);
 
@@ -101,12 +101,12 @@ final class XmlControllerTest extends TestCase
      * @param $mockCommandHandler
      * @return m\MockInterface
      */
-    protected function getMockSl(mixed $mockResponse, mixed $mockParams): m\MockInterface
+    private function getMockSl(mixed $mockResponse, mixed $mockParams): m\MockInterface
     {
         $mockSl = m::mock(PluginManager::class);
-        $mockSl->shouldReceive('get')->with('response', null)->andReturn($mockResponse);
-        $mockSl->shouldReceive('get')->with('params', null)->andReturn($mockParams);
-        $mockSl->shouldReceive('setController');
+        $mockSl->expects('get')->with('response', null)->andReturn($mockResponse);
+        $mockSl->expects('get')->with('params', null)->andReturn($mockParams);
+        $mockSl->shouldReceive('setController')->times(3)->andReturnNull();
 
         return $mockSl;
     }

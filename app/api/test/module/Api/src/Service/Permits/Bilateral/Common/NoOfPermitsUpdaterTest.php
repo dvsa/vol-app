@@ -18,6 +18,8 @@ use Dvsa\Olcs\Api\Service\Permits\Bilateral\ApplicationFeesClearer;
 use Dvsa\Olcs\Api\Service\Permits\Bilateral\Common\NoOfPermitsUpdater;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Fee\FeeType;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * NoOfPermitsUpdaterTest
@@ -34,7 +36,7 @@ final class NoOfPermitsUpdaterTest extends MockeryTestCase
 
         $currentDateTimeString = '2020-04-25';
         $currentDateTime = m::mock(DateTime::class);
-        $currentDateTime->shouldReceive('format')
+        $currentDateTime->expects('format')
             ->with('Y-m-d')
             ->andReturn($currentDateTimeString);
 
@@ -42,7 +44,7 @@ final class NoOfPermitsUpdaterTest extends MockeryTestCase
         $productReference1Quantity = 14;
         $productReference1FeeTypeId = 100;
         $productReference1FeeType = m::mock(FeeType::class);
-        $productReference1FeeType->shouldReceive('getId')
+        $productReference1FeeType->expects('getId')
             ->withNoArgs()
             ->andReturn($productReference1FeeTypeId);
 
@@ -60,7 +62,7 @@ final class NoOfPermitsUpdaterTest extends MockeryTestCase
         $productReference2Quantity = 8;
         $productReference2FeeTypeId = 200;
         $productReference2FeeType = m::mock(FeeType::class);
-        $productReference2FeeType->shouldReceive('getId')
+        $productReference2FeeType->expects('getId')
             ->withNoArgs()
             ->andReturn($productReference2FeeTypeId);
 
@@ -85,41 +87,45 @@ final class NoOfPermitsUpdaterTest extends MockeryTestCase
         ];
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getId')
+        $irhpApplication->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplicationId);
-        $irhpApplication->shouldReceive('getLicence->getId')
+        $licence = m::mock(Licence::class);
+        $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')
             ->withNoArgs()
             ->andReturn($licenceId);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getId')
+        $irhpPermitApplication->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpPermitApplicationId);
-        $irhpPermitApplication->shouldReceive('getIrhpApplication')
+        $irhpPermitApplication->expects('getIrhpApplication')
             ->withNoArgs()
             ->andReturn($irhpApplication);
-        $irhpPermitApplication->shouldReceive('getBilateralFeeProductRefsAndQuantities')
+        $irhpPermitApplication->expects('getBilateralFeeProductRefsAndQuantities')
             ->withNoArgs()
             ->andReturn($productRefsAndQuantities);
         $irhpPermitApplication->shouldReceive('updateBilateralRequired')
             ->with($updatedAnswers)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermitApplicationRepo = m::mock(IrhpPermitApplicationRepository::class);
         $irhpPermitApplicationRepo->shouldReceive('save')
             ->with($irhpPermitApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $feeTypeRepo = m::mock(FeeTypeRepository::class);
-        $feeTypeRepo->shouldReceive('getLatestByProductReference')
+        $feeTypeRepo->expects('getLatestByProductReference')
             ->with($productReference1)
             ->andReturn($productReference1FeeType);
-        $feeTypeRepo->shouldReceive('getLatestByProductReference')
+        $feeTypeRepo->expects('getLatestByProductReference')
             ->with($productReference2)
             ->andReturn($productReference2FeeType);
 
@@ -127,28 +133,31 @@ final class NoOfPermitsUpdaterTest extends MockeryTestCase
         $createFeeCommand2 = CreateFee::create([]);
 
         $commandCreator = m::mock(CommandCreator::class);
-        $commandCreator->shouldReceive('create')
+        $commandCreator->expects('create')
             ->with(CreateFee::class, $expectedProductReference1FeeParams)
             ->andReturn($createFeeCommand1);
-        $commandCreator->shouldReceive('create')
+        $commandCreator->expects('create')
             ->with(CreateFee::class, $expectedProductReference2FeeParams)
             ->andReturn($createFeeCommand2);
 
         $commandHandlerManager = m::mock(CommandHandlerManager::class);
         $commandHandlerManager->shouldReceive('handleCommand')
             ->with($createFeeCommand1, false)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $commandHandlerManager->shouldReceive('handleCommand')
             ->with($createFeeCommand2, false)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $applicationFeesClearer = m::mock(ApplicationFeesClearer::class);
         $applicationFeesClearer->shouldReceive('clear')
             ->with($irhpPermitApplication)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $currentDateTimeFactory = m::mock(CurrentDateTimeFactory::class);
-        $currentDateTimeFactory->shouldReceive('create')
+        $currentDateTimeFactory->expects('create')
             ->withNoArgs()
             ->andReturn($currentDateTime);
 

@@ -17,6 +17,7 @@ use Laminas\InputFilter\InputFilter;
 use Laminas\Form\Element;
 use Laminas\Form\Fieldset;
 use Laminas\Form\Form;
+use Laminas\Form\FieldsetInterface;
 
 final class ApplicationTypeOfLicenceTest extends MockeryTestCase
 {
@@ -54,7 +55,8 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
 
         $appService->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $form = $this->sut->getForm([]);
 
@@ -71,14 +73,16 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
             ->with('Lva\TypeOfLicence')
             ->andReturn($mockForm);
 
-        $this->fh->expects('disableElement')->with($mockForm, 'type-of-licence->licence-type->licence-type');
+        $this->fh->expects('disableElement')->with($mockForm, 'type-of-licence->licence-type->licence-type')
+            ->andReturnNull();
 
         $appService = m::mock(Application::class);
         $this->fsm->setService('lva-application', $appService);
 
         $appService->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $form = $this->sut->getForm([]);
 
@@ -99,6 +103,7 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
             ->shouldReceive('setValue')
             ->with($locationValue)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockForm = m::mock(Form::class)
@@ -106,7 +111,7 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
             ->with('type-of-licence')
             ->once()
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                 ->shouldReceive('get')
                 ->with('operator-location')
                 ->once()
@@ -118,9 +123,11 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
         $this->fh->shouldReceive('disableElement')
             ->with($mockForm, 'type-of-licence->operator-location')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('lockElement')
             ->with($mockOperatorLocation, $message)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->sut->setAndLockOperatorLocation($mockForm, $location);
@@ -142,7 +149,7 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
     public function testMaybeAlterFormForNi(): void
     {
         $mockOperatorLocation = m::mock(\Laminas\Form\Element::class)
-            ->shouldReceive('getValue')
+            ->shouldReceive('getValue')->withNoArgs()
             ->andReturn('Y')
             ->once()
             ->getMock();
@@ -152,27 +159,28 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
             ->with('type-of-licence')
             ->once()
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('operator-location')
                     ->once()
                     ->andReturn($mockOperatorLocation)
                     ->getMock()
             )
-            ->shouldReceive('getInputFilter')
+            ->shouldReceive('getInputFilter')->withNoArgs()
             ->andReturn(
                 m::mock(InputFilterInterface::class)
                 ->shouldReceive('get')
                 ->with('type-of-licence')
                 ->andReturn(
-                    m::mock(ElementInterface::class)
+                    m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('operator-type')
                     ->andReturn(
                         m::mock(ElementInterface::class)
-                        ->shouldReceive('setRequired')
+                        ->shouldAllowMockingMethod('setRequired')->shouldReceive('setRequired')
                         ->with(false)
                         ->once()
+                        ->andReturnNull()
                         ->getMock()
                     )
                     ->once()
@@ -194,54 +202,52 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
         $licenceTypeValue,
         $vehicleTypeValue
     ): void {
-        self::expectNotToPerformAssertions();
-
         $licenceType = m::mock(Element::class);
-        $licenceType->shouldReceive('getValue')
+        $licenceType->expects('getValue')
             ->withNoArgs()
             ->andReturn($licenceTypeValue);
 
         $operatorLocation = m::mock(Element::class);
-        $operatorLocation->shouldReceive('getValue')
+        $operatorLocation->expects('getValue')
             ->withNoArgs()
             ->andReturn($operatorLocationValue);
 
         $operatorType = m::mock(Element::class);
-        $operatorType->shouldReceive('getValue')
+        $operatorType->expects('getValue')
             ->withNoArgs()
             ->andReturn($operatorTypeValue);
 
         $vehicleType = m::mock(Element::class);
-        $vehicleType->shouldReceive('getValue')
+        $vehicleType->expects('getValue')
             ->withNoArgs()
             ->andReturn($vehicleTypeValue);
 
         $ltypSiContentFieldset = m::mock(Fieldset::class);
-        $ltypSiContentFieldset->shouldReceive('get')
+        $ltypSiContentFieldset->expects('get')
             ->with('vehicle-type')
             ->andReturn($vehicleType);
 
         $licenceTypeFieldset = m::mock(Fieldset::class);
-        $licenceTypeFieldset->shouldReceive('get')
+        $licenceTypeFieldset->expects('get')
             ->with('licence-type')
             ->andReturn($licenceType);
-        $licenceTypeFieldset->shouldReceive('get')
+        $licenceTypeFieldset->expects('get')
             ->with('ltyp_siContent')
             ->andReturn($ltypSiContentFieldset);
 
         $typeOfLicenceFieldset = m::mock(Fieldset::class);
-        $typeOfLicenceFieldset->shouldReceive('get')
+        $typeOfLicenceFieldset->expects('get')
             ->with('licence-type')
             ->andReturn($licenceTypeFieldset);
-        $typeOfLicenceFieldset->shouldReceive('get')
+        $typeOfLicenceFieldset->expects('get')
             ->with('operator-location')
             ->andReturn($operatorLocation);
-        $typeOfLicenceFieldset->shouldReceive('get')
+        $typeOfLicenceFieldset->expects('get')
             ->with('operator-type')
             ->andReturn($operatorType);
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('type-of-licence')
             ->andReturn($typeOfLicenceFieldset);
 
@@ -283,74 +289,75 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
         $vehicleTypeValue
     ): void {
         $licenceType = m::mock(Element::class);
-        $licenceType->shouldReceive('getValue')
+        $licenceType->expects('getValue')
             ->withNoArgs()
             ->andReturn($licenceTypeValue);
 
         $operatorLocation = m::mock(Element::class);
-        $operatorLocation->shouldReceive('getValue')
+        $operatorLocation->expects('getValue')
             ->withNoArgs()
             ->andReturn($operatorLocationValue);
 
         $operatorType = m::mock(Element::class);
-        $operatorType->shouldReceive('getValue')
+        $operatorType->expects('getValue')
             ->withNoArgs()
             ->andReturn($operatorTypeValue);
 
         $vehicleType = m::mock(Element::class);
-        $vehicleType->shouldReceive('getValue')
+        $vehicleType->expects('getValue')
             ->withNoArgs()
             ->andReturn($vehicleTypeValue);
 
         $ltypSiContentFieldset = m::mock(Fieldset::class);
-        $ltypSiContentFieldset->shouldReceive('get')
+        $ltypSiContentFieldset->expects('get')
             ->with('vehicle-type')
             ->andReturn($vehicleType);
 
         $licenceTypeFieldset = m::mock(Fieldset::class);
-        $licenceTypeFieldset->shouldReceive('get')
+        $licenceTypeFieldset->expects('get')
             ->with('licence-type')
             ->andReturn($licenceType);
-        $licenceTypeFieldset->shouldReceive('get')
+        $licenceTypeFieldset->expects('get')
             ->with('ltyp_siContent')
             ->andReturn($ltypSiContentFieldset);
 
         $typeOfLicenceFieldset = m::mock(Fieldset::class);
-        $typeOfLicenceFieldset->shouldReceive('get')
+        $typeOfLicenceFieldset->expects('get')
             ->with('licence-type')
             ->andReturn($licenceTypeFieldset);
-        $typeOfLicenceFieldset->shouldReceive('get')
+        $typeOfLicenceFieldset->expects('get')
             ->with('operator-location')
             ->andReturn($operatorLocation);
-        $typeOfLicenceFieldset->shouldReceive('get')
+        $typeOfLicenceFieldset->expects('get')
             ->with('operator-type')
             ->andReturn($operatorType);
 
         $ltypSiContentInputFilter = m::mock(InputFilter::class);
         $ltypSiContentInputFilter->shouldReceive('remove')
             ->with('lgv-declaration')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $licenceTypeInputFilter = m::mock(InputFilter::class);
-        $licenceTypeInputFilter->shouldReceive('get')
+        $licenceTypeInputFilter->expects('get')
             ->with('ltyp_siContent')
             ->andReturn($ltypSiContentInputFilter);
 
         $typeOfLicenceInputFilter = m::mock(InputFilter::class);
-        $typeOfLicenceInputFilter->shouldReceive('get')
+        $typeOfLicenceInputFilter->expects('get')
             ->with('licence-type')
             ->andReturn($licenceTypeInputFilter);
 
         $formInputFilter = m::mock(InputFilter::class);
-        $formInputFilter->shouldReceive('get')
+        $formInputFilter->expects('get')
             ->with('type-of-licence')
             ->andReturn($typeOfLicenceInputFilter);
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('type-of-licence')
             ->andReturn($typeOfLicenceFieldset);
-        $form->shouldReceive('getInputFilter')
+        $form->expects('getInputFilter')
             ->withNoArgs()
             ->andReturn($formInputFilter);
 
@@ -393,69 +400,70 @@ final class ApplicationTypeOfLicenceTest extends MockeryTestCase
         $vehicleTypeValue = '';
 
         $licenceType = m::mock(Element::class);
-        $licenceType->shouldReceive('getValue')
+        $licenceType->expects('getValue')
             ->withNoArgs()
             ->andReturn($licenceTypeValue);
 
         $operatorLocation = m::mock(Element::class);
-        $operatorLocation->shouldReceive('getValue')
+        $operatorLocation->expects('getValue')
             ->withNoArgs()
             ->andReturn($operatorLocationValue);
 
         $operatorType = m::mock(Element::class);
-        $operatorType->shouldReceive('getValue')
+        $operatorType->expects('getValue')
             ->withNoArgs()
             ->andReturn($operatorTypeValue);
 
         $vehicleType = m::mock(Element::class);
-        $vehicleType->shouldReceive('getValue')
+        $vehicleType->expects('getValue')
             ->withNoArgs()
             ->andReturn($vehicleTypeValue);
 
         $ltypSiContentFieldset = m::mock(Fieldset::class);
-        $ltypSiContentFieldset->shouldReceive('get')
+        $ltypSiContentFieldset->expects('get')
             ->with('vehicle-type')
             ->andReturn($vehicleType);
 
         $licenceTypeFieldset = m::mock(Fieldset::class);
-        $licenceTypeFieldset->shouldReceive('get')
+        $licenceTypeFieldset->expects('get')
             ->with('licence-type')
             ->andReturn($licenceType);
-        $licenceTypeFieldset->shouldReceive('get')
+        $licenceTypeFieldset->expects('get')
             ->with('ltyp_siContent')
             ->andReturn($ltypSiContentFieldset);
 
         $typeOfLicenceFieldset = m::mock(Fieldset::class);
-        $typeOfLicenceFieldset->shouldReceive('get')
+        $typeOfLicenceFieldset->expects('get')
             ->with('licence-type')
             ->andReturn($licenceTypeFieldset);
-        $typeOfLicenceFieldset->shouldReceive('get')
+        $typeOfLicenceFieldset->expects('get')
             ->with('operator-location')
             ->andReturn($operatorLocation);
-        $typeOfLicenceFieldset->shouldReceive('get')
+        $typeOfLicenceFieldset->expects('get')
             ->with('operator-type')
             ->andReturn($operatorType);
 
         $licenceTypeInputFilter = m::mock(InputFilter::class);
         $licenceTypeInputFilter->shouldReceive('remove')
             ->with('ltyp_siContent')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $typeOfLicenceInputFilter = m::mock(InputFilter::class);
-        $typeOfLicenceInputFilter->shouldReceive('get')
+        $typeOfLicenceInputFilter->expects('get')
             ->with('licence-type')
             ->andReturn($licenceTypeInputFilter);
 
         $formInputFilter = m::mock(InputFilter::class);
-        $formInputFilter->shouldReceive('get')
+        $formInputFilter->expects('get')
             ->with('type-of-licence')
             ->andReturn($typeOfLicenceInputFilter);
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('type-of-licence')
             ->andReturn($typeOfLicenceFieldset);
-        $form->shouldReceive('getInputFilter')
+        $form->expects('getInputFilter')
             ->withNoArgs()
             ->andReturn($formInputFilter);
 

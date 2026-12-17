@@ -13,7 +13,7 @@ use Mockery as m;
  * Class RecursionValueTest
  * @package OlcsTest\XmlTools\Xml\Specification
  */
-class RecursionValueTest extends TestCase
+final class RecursionValueTest extends TestCase
 {
     public function testApply(): void
     {
@@ -24,13 +24,13 @@ class RecursionValueTest extends TestCase
         $element->nodeValue = $nodeValue;
 
         $recursion = m::mock(SpecificationInterface::class);
-        $recursion->shouldReceive('apply')->with($element)->andReturn([$nodeValue]);
+        $recursion->shouldReceive('apply')->with($element)->twice()->andReturn([$nodeValue]);
 
         $recursionValue = new RecursionValue('testprop', $recursion);
         $recursionValue->apply($element);
 
         $result = $recursionValue->apply($element);
 
-        $this->assertEquals(['testprop' => [$nodeValue]], $result);
+        $this->assertSame(['testprop' => [$nodeValue]], $result);
     }
 }

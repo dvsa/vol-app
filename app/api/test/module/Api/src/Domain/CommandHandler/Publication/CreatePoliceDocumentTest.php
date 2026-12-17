@@ -12,6 +12,8 @@ use Dvsa\Olcs\Api\Entity\Publication\Publication as PublicationEntity;
 use Dvsa\Olcs\Api\Domain\Command\Document\GenerateAndStore as GenerateAndStoreCmd;
 use Dvsa\Olcs\Api\Domain\Command\Publication\CreatePoliceDocument as CreatePoliceDocumentCmd;
 use Dvsa\Olcs\Api\Domain\Command\Result;
+use Dvsa\Olcs\Api\Entity\Doc\DocTemplate;
+use Dvsa\Olcs\Api\Entity\Doc\Document;
 
 /**
  * Class CreatePoliceDocumentTest
@@ -53,12 +55,20 @@ final class CreatePoliceDocumentTest extends AbstractCommandHandlerTestCase
         $command = CreatePoliceDocumentCmd::create(['id' => $id]);
 
         $publicationEntity = m::mock(PublicationEntity::class);
-        $publicationEntity->shouldReceive('getDocTemplate->getDescription')->once()->andReturn($docDescription);
-        $publicationEntity->shouldReceive('getDocTemplate->getCategory->getId')->once()->andReturn($docCategory);
-        $publicationEntity->shouldReceive('getDocTemplate->getSubCategory->getId')->once()->andReturn($docSubCategory);
-        $publicationEntity->shouldReceive('getDocument->getId')->once()->andReturn($previousDocId);
-        $publicationEntity->shouldReceive('getPublicationNo')->once()->andReturn($publicationNo);
-        $publicationEntity->shouldReceive('getId')->once()->andReturn($id);
+        $docTemplate = m::mock(DocTemplate::class);
+        $publicationEntity->shouldReceive('getDocTemplate')->withNoArgs()->times(3)->andReturn($docTemplate);
+        $docTemplate->shouldReceive('getDescription')->withNoArgs()->once()->andReturn($docDescription);
+        $category = m::mock();
+        $docTemplate->expects('getCategory')->withNoArgs()->andReturn($category);
+        $category->shouldReceive('getId')->withNoArgs()->once()->andReturn($docCategory);
+        $subCategory = m::mock();
+        $docTemplate->expects('getSubCategory')->withNoArgs()->andReturn($subCategory);
+        $subCategory->shouldReceive('getId')->withNoArgs()->once()->andReturn($docSubCategory);
+        $document = m::mock(Document::class);
+        $publicationEntity->expects('getDocument')->withNoArgs()->andReturn($document);
+        $document->shouldReceive('getId')->withNoArgs()->once()->andReturn($previousDocId);
+        $publicationEntity->shouldReceive('getPublicationNo')->withNoArgs()->once()->andReturn($publicationNo);
+        $publicationEntity->shouldReceive('getId')->withNoArgs()->once()->andReturn($id);
 
         $generatedDocResult = new Result();
         $generatedDocResult->addId('document', $generatedDocId);
@@ -77,6 +87,6 @@ final class CreatePoliceDocumentTest extends AbstractCommandHandlerTestCase
             'document' => $generatedDocId,
         ];
 
-        $this->assertEquals($expected, $result->getIds());
+        $this->assertSame($expected, $result->getIds());
     }
 }

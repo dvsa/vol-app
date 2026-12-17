@@ -53,7 +53,9 @@ final class OrganisationAvailableLicencesTest extends QueryHandlerTestCase
         $query->shouldReceive('getIrhpPermitStock')->once()->withNoArgs()->andReturn($stockId);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getIrhpPermitType->getId')->once()->andReturn(999);
+        $irhpPermitType = m::mock(IrhpPermitType::class);
+        $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->shouldReceive('getId')->withNoArgs()->once()->andReturn(999);
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('fetchById')
             ->once()
@@ -76,7 +78,9 @@ final class OrganisationAvailableLicencesTest extends QueryHandlerTestCase
         $query->shouldReceive('getIrhpPermitStock')->once()->withNoArgs()->andReturn($stockId);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getIrhpPermitType->getId')->once()->withNoArgs()->andReturn($permitTypeId);
+        $irhpPermitTypeMock = m::mock(IrhpPermitType::class);
+        $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitTypeMock);
+        $irhpPermitTypeMock->shouldReceive('getId')->once()->withNoArgs()->andReturn($permitTypeId);
         $irhpPermitStock->shouldReceive('hasOpenWindow')->once()->withNoArgs()->andReturn($hasOpenWindow);
 
         $this->repoMap['IrhpPermitStock']->shouldReceive('fetchById')
@@ -125,7 +129,7 @@ final class OrganisationAvailableLicencesTest extends QueryHandlerTestCase
             'selectedLicence' => null,
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
     }
 
     public static function dpHandleQueryProvider(): \Iterator
@@ -175,11 +179,11 @@ final class OrganisationAvailableLicencesTest extends QueryHandlerTestCase
             ->withNoArgs()
             ->once()
             ->andReturn(true);
-        $irhpPermitType->shouldReceive('isBilateral')->withNoArgs()->andReturn($isBilateral);
+        $irhpPermitType->expects('isBilateral')->withNoArgs()->andReturn($isBilateral);
 
         $this->repoMap['IrhpPermitType']
             ->shouldReceive('fetchById')
-            ->with($permitTypeId)
+            ->with($permitTypeId)->twice()
             ->andReturn($irhpPermitType);
 
         $expected = [
@@ -193,7 +197,7 @@ final class OrganisationAvailableLicencesTest extends QueryHandlerTestCase
             'selectedLicence' => null,
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
     }
 
     public function testHandleQueryMultiStockNoStockIdOrWindow(): void
@@ -224,11 +228,11 @@ final class OrganisationAvailableLicencesTest extends QueryHandlerTestCase
             ->withNoArgs()
             ->once()
             ->andReturn(true);
-        $irhpPermitType->shouldReceive('isBilateral')->withNoArgs()->andReturn($isBilateral);
+        $irhpPermitType->expects('isBilateral')->withNoArgs()->andReturn($isBilateral);
 
         $this->repoMap['IrhpPermitType']
             ->shouldReceive('fetchById')
-            ->with($permitTypeId)
+            ->with($permitTypeId)->twice()
             ->andReturn($irhpPermitType);
 
         $expected = [
@@ -242,6 +246,6 @@ final class OrganisationAvailableLicencesTest extends QueryHandlerTestCase
             'selectedLicence' => null,
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query));
+        $this->assertSame($expected, $this->sut->handleQuery($query));
     }
 }

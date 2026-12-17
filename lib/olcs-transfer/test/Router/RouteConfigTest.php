@@ -13,7 +13,7 @@ use Dvsa\Olcs\Transfer\Router\RouteConfig;
  */
 final class RouteConfigTest extends \PHPUnit\Framework\TestCase
 {
-    public function testGetSingleConfig()
+    public function testGetSingleConfig(): void
     {
         $config = RouteConfig::getSingleConfig();
 
@@ -27,10 +27,10 @@ final class RouteConfigTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, $config);
+        $this->assertSame($expected, $config);
     }
 
-    public function testGetSingleWithChildrenConfig()
+    public function testGetSingleWithChildrenConfig(): void
     {
         $config = RouteConfig::getSingleConfig(['foo' => 'bar']);
 
@@ -48,10 +48,10 @@ final class RouteConfigTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, $config);
+        $this->assertSame($expected, $config);
     }
 
-    public function testGetNamedSingleConfig()
+    public function testGetNamedSingleConfig(): void
     {
         $config = RouteConfig::getNamedSingleConfig('application');
 
@@ -65,10 +65,10 @@ final class RouteConfigTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, $config);
+        $this->assertSame($expected, $config);
     }
 
-    public function testGetNamedSingleWithChildrenConfig()
+    public function testGetNamedSingleWithChildrenConfig(): void
     {
         $config = RouteConfig::getNamedSingleConfig('application', ['foo' => 'bar']);
 
@@ -86,6 +86,6 @@ final class RouteConfigTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, $config);
+        $this->assertSame($expected, $config);
     }
 }

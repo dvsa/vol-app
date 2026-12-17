@@ -69,7 +69,7 @@ final class HarnessContainer
         // generic mock is rejected by the parameter type and the formatter never runs.
         $dataHelper = m::mock(\Common\Service\Helper\DataHelperService::class);
         $dataHelper->shouldReceive('fetchNestedData')->withAnyArgs()->andReturnUsing(
-            static fn($data) => $data
+            static fn(array $data) => $data
         );
         $dataHelper->shouldIgnoreMissing('');
 
@@ -112,7 +112,7 @@ final class HarnessContainer
             static fn($message) => is_string($message) ? $message : ''
         );
         $translationHelper->shouldReceive('translateReplace')->withAnyArgs()->andReturnUsing(
-            static fn($key, $args) => implode(' ', array_map(
+            static fn(string $key, array $args) => implode(' ', array_map(
                 static fn(mixed $arg): string => is_scalar($arg) || $arg instanceof \Stringable ? (string)$arg : '',
                 is_array($args) ? $args : []
             ))

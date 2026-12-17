@@ -27,9 +27,9 @@ final class DiscSequenceEntityTest extends EntityTester
         $entity->setRPrefix('AB');
         $entity->setSnPrefix('CD');
         $entity->setSiPrefix('EF');
-        $this->assertEquals('AB', $entity->getDiscPrefix('ltyp_r'));
-        $this->assertEquals('CD', $entity->getDiscPrefix('ltyp_sn'));
-        $this->assertEquals('EF', $entity->getDiscPrefix('ltyp_si'));
+        $this->assertSame('AB', $entity->getDiscPrefix('ltyp_r'));
+        $this->assertSame('CD', $entity->getDiscPrefix('ltyp_sn'));
+        $this->assertSame('EF', $entity->getDiscPrefix('ltyp_si'));
     }
 
     public function testSetAndGetDiscNumber(): void
@@ -38,8 +38,8 @@ final class DiscSequenceEntityTest extends EntityTester
         $entity->setDiscStartNumber('ltyp_r', 1);
         $entity->setDiscStartNumber('ltyp_sn', 2);
         $entity->setDiscStartNumber('ltyp_si', 3);
-        $this->assertEquals(1, $entity->getDiscNumber('ltyp_r'));
-        $this->assertEquals(2, $entity->getDiscNumber('ltyp_sn'));
-        $this->assertEquals(3, $entity->getDiscNumber('ltyp_si'));
+        $this->assertSame(1, $entity->getDiscNumber('ltyp_r'));
+        $this->assertSame(2, $entity->getDiscNumber('ltyp_sn'));
+        $this->assertSame(3, $entity->getDiscNumber('ltyp_si'));
     }
 }

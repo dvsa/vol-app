@@ -18,11 +18,12 @@ use Mockery as m;
 use Laminas\EventManager\EventManagerInterface;
 use Laminas\Navigation\Navigation;
 use Laminas\Navigation\Page\AbstractPage;
+use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
+use Laminas\Http\Response;
 
 final class BusRegActionTest extends MockeryTestCase
 {
-    /** @var  BusRegAction */
-    private $sut;
+    private BusRegAction $sut;
 
     public function setUp(): void
     {
@@ -33,7 +34,7 @@ final class BusRegActionTest extends MockeryTestCase
 
     public function setupMockBusReg(mixed $id, mixed $data): void
     {
-        $mockAnnotationBuilder = m::mock();
+        $mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
         $mockQueryService = m::mock();
 
         $mockAnnotationBuilder->shouldReceive('createQuery')->once()->andReturnUsing(
@@ -60,12 +61,13 @@ final class BusRegActionTest extends MockeryTestCase
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'busRegId',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onBusRegAction';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -113,7 +115,7 @@ final class BusRegActionTest extends MockeryTestCase
                 ->andReturnSelf()
                 ->getMock();
             $buttonMocks[$buttonId] = $buttonMock;
-            $mockSidebar->shouldReceive('findOneBy')
+            $mockSidebar->expects('findOneBy')
                 ->with('id', $buttonId)
                 ->andReturn($buttonMock);
         }
@@ -121,7 +123,8 @@ final class BusRegActionTest extends MockeryTestCase
         $buttonMocks['bus-registration-decisions-grant']
             ->shouldReceive('setClass')
             ->once()
-            ->with(new IsString());
+            ->with(new IsString())
+            ->andReturnNull();
 
         $routeParam = new RouteParam();
         $routeParam->setValue($id);
@@ -141,10 +144,10 @@ final class BusRegActionTest extends MockeryTestCase
         $mockQueryService = m::mock();
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
-        $mockSl->shouldReceive('get')->with('right-sidebar')->andReturn($mockSidebar);
-        $mockSl->shouldReceive('get')->with('TransferAnnotationBuilder')->andReturn($mockTransferAnnotationBuilder);
-        $mockSl->shouldReceive('get')->with('QueryService')->andReturn($mockQueryService);
+        $mockSl->expects('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
+        $mockSl->expects('get')->with('right-sidebar')->andReturn($mockSidebar);
+        $mockSl->expects('get')->with('TransferAnnotationBuilder')->andReturn($mockTransferAnnotationBuilder);
+        $mockSl->expects('get')->with('QueryService')->andReturn($mockQueryService);
 
         $service = $this->sut->__invoke($mockSl, BusRegAction::class);
 
@@ -165,7 +168,7 @@ final class BusRegActionTest extends MockeryTestCase
 
         $event = new Event(null, $routeParam);
 
-        $mockAnnotationBuilder = m::mock();
+        $mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
         $mockQueryService = m::mock();
 
         $mockAnnotationBuilder->shouldReceive('createQuery')->once()->andReturnUsing(
@@ -175,7 +178,7 @@ final class BusRegActionTest extends MockeryTestCase
             }
         );
 
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
         $mockResult->shouldReceive('isOk')->with()->once()->andReturn(false);
 
         $mockQueryService->shouldReceive('send')->with('QUERY')->once()->andReturn($mockResult);
@@ -196,7 +199,7 @@ final class BusRegActionTest extends MockeryTestCase
     {
         $method = new \ReflectionMethod($this->sut, 'shouldOpenGrantButtonInModal');
 
-        $this->assertEquals($expected, $method->invoke($this->sut, $data));
+        $this->assertSame($expected, $method->invoke($this->sut, $data));
     }
 
     public static function shouldOpenGrantButtonInModalProvider(): \Iterator

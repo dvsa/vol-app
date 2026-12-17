@@ -11,21 +11,22 @@ use Dvsa\Olcs\Api\Service\Permits\AnswersSummary\AnswersSummaryRowsAdderInterfac
 use Dvsa\Olcs\Api\Service\Permits\AnswersSummary\IpaAnswersSummaryGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpApplication;
 
 /**
  * IpaAnswersSummaryGeneratorTest
  */
 final class IpaAnswersSummaryGeneratorTest extends MockeryTestCase
 {
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $answersSummary;
+    private AnswersSummary&m\MockInterface $answersSummary;
 
-    private $defaultAnswersSummaryRowsAdder;
+    private AnswersSummaryRowsAdderInterface&m\MockInterface $defaultAnswersSummaryRowsAdder;
 
-    private $answersSummaryGenerator;
+    private IpaAnswersSummaryGenerator $answersSummaryGenerator;
 
-    private $customRowsAdderForType2;
+    private AnswersSummaryRowsAdderInterface&m\MockInterface $customRowsAdderForType2;
 
     #[\Override]
     public function setUp(): void
@@ -57,13 +58,18 @@ final class IpaAnswersSummaryGeneratorTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpSnapshot')]
     public function testGenerateWithDefaultRowsAdder(mixed $isSnapshot): void
     {
-        $this->irhpPermitApplication->shouldReceive('getIrhpApplication->getIrhpPermitType->getId')
+        $irhpApplication = m::mock(IrhpApplication::class);
+        $this->irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $irhpPermitType = m::mock();
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')
             ->withNoArgs()
             ->andReturn(4);
 
         $this->defaultAnswersSummaryRowsAdder->shouldReceive('addRows')
             ->with($this->answersSummary, $this->irhpPermitApplication, $isSnapshot)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertSame(
             $this->answersSummary,
@@ -74,7 +80,11 @@ final class IpaAnswersSummaryGeneratorTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpSnapshot')]
     public function testGenerateWithCustomRowsAdder(mixed $isSnapshot): void
     {
-        $this->irhpPermitApplication->shouldReceive('getIrhpApplication->getIrhpPermitType->getId')
+        $irhpApplication = m::mock(IrhpApplication::class);
+        $this->irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $irhpPermitType = m::mock();
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')
             ->withNoArgs()
             ->andReturn(2);
 
@@ -83,7 +93,8 @@ final class IpaAnswersSummaryGeneratorTest extends MockeryTestCase
 
         $this->customRowsAdderForType2->shouldReceive('addRows')
             ->with($this->answersSummary, $this->irhpPermitApplication, $isSnapshot)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertSame(
             $this->answersSummary,

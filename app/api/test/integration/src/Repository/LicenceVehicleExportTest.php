@@ -14,7 +14,7 @@ use Dvsa\OlcsTest\Integration\IntegrationTestCase;
  * was swapped for toIterable() (VOL-7445): unit tests mock the query builder so
  * the DQL (including the MAX(gds.id) correlated subquery join) never executes.
  */
-class LicenceVehicleExportTest extends IntegrationTestCase
+final class LicenceVehicleExportTest extends IntegrationTestCase
 {
     public function testFetchForExportExecutesAndStreamsRows(): void
     {

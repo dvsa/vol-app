@@ -24,8 +24,8 @@ use Symfony\Component\Console\Tester\CommandTester;
 final class DataRetentionCommandTest extends TestCase
 {
     public $mockQueryHandlerManager;
-    private $command;
-    private $commandTester;
+    private DataRetentionCommand $command;
+    private CommandTester $commandTester;
     private $mockCommandHandlerManager;
 
     protected function setUp(): void
@@ -92,6 +92,6 @@ final class DataRetentionCommandTest extends TestCase
     public function testNoOption(): void
     {
         $this->commandTester->execute([]);
-        $this->assertEquals(Command::FAILURE, $this->commandTester->getStatusCode());
+        $this->assertSame(Command::FAILURE, $this->commandTester->getStatusCode());
     }
 }

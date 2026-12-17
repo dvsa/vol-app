@@ -15,6 +15,7 @@ use Olcs\Service\Data\PresidingTc;
 use Mockery as m;
 use Dvsa\Olcs\Transfer\Query\Cases\PresidingTc\GetList as Qry;
 use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
+use Common\Service\Cqrs\Response;
 
 /**
  * PresidingTc data service test
@@ -23,8 +24,7 @@ use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
  */
 final class PresidingTcTest extends AbstractDataServiceTestCase
 {
-    /** @var PresidingTc */
-    private $sut;
+    private PresidingTc $sut;
 
     protected function setUp(): void
     {
@@ -49,25 +49,25 @@ final class PresidingTcTest extends AbstractDataServiceTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
-                    $this->assertEquals($params['sort'], $dto->getSort());
-                    $this->assertEquals($params['order'], $dto->getOrder());
+                function (Qry $dto) use ($params) {
+                    $this->assertSame($params['sort'], $dto->getSort());
+                    $this->assertSame($params['order'], $dto->getOrder());
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->twice()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchUserListData([]));
+        $this->assertSame($results['results'], $this->sut->fetchUserListData([]));
     }
 
     /**
@@ -82,8 +82,8 @@ final class PresidingTcTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();

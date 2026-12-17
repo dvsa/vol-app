@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 
 final class GetPlaceholderTest extends TestCase
 {
-    protected $container;
+    private $container;
 
     public function setUp(): void
     {
@@ -19,35 +19,35 @@ final class GetPlaceholderTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('asStringProvider')]
-    public function testAsString($value, $expected)
+    public function testAsString($value, $expected): void
     {
         $this->container->method('getValue')->willReturn($value);
 
-        $this->assertEquals($expected, $this->getService()->asString());
+        $this->assertSame($expected, $this->getService()->asString());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('asViewProvider')]
-    public function testAsView($value, $expected)
+    public function testAsView($value, $expected): void
     {
         $this->container->method('getValue')->willReturn($value);
 
-        $this->assertEquals($expected, $this->getService()->asView());
+        $this->assertSame($expected, $this->getService()->asView());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('asObjectProvider')]
-    public function testAsObject($value, $expected)
+    public function testAsObject($value, $expected): void
     {
         $this->container->method('getValue')->willReturn($value);
 
-        $this->assertEquals($expected, $this->getService()->asObject());
+        $this->assertSame($expected, $this->getService()->asObject());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('asBoolProvider')]
-    public function testAsBool($value, $expected)
+    public function testAsBool($value, $expected): void
     {
         $this->container->method('getValue')->willReturn($value);
 
-        $this->assertEquals($expected, $this->getService()->asBool());
+        $this->assertSame($expected, $this->getService()->asBool());
     }
 
     public static function asStringProvider(): \Iterator
@@ -136,7 +136,7 @@ final class GetPlaceholderTest extends TestCase
         ];
     }
 
-    protected function getService(): GetPlaceholder
+    private function getService(): GetPlaceholder
     {
         return new GetPlaceholder($this->container);
     }

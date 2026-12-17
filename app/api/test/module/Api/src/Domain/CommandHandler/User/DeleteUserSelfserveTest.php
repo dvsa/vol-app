@@ -10,7 +10,7 @@ use Dvsa\Olcs\Api\Domain\Repository;
 use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 use Dvsa\Olcs\Api\Entity\User\Permission;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
-use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Exception\DeleteUserException;
 use Dvsa\Olcs\Transfer\Command\User\DeleteUserSelfserve as Cmd;
 use Dvsa\Olcs\Transfer\Result\Auth\DeleteUserResult;
@@ -27,14 +27,13 @@ final class DeleteUserSelfserveTest extends AbstractCommandHandlerTestCase
 
     /** @var  DeleteUserSelfserve */
     protected $sut;
-    /** @var  m\MockInterface */
-    private $mockAuth;
+    private AuthorizationService&m\MockInterface $mockAuth;
 
-    private $adapter;
+    private IdentityProviderAdapterInterface&m\MockInterface $adapter;
 
     public function setUp(): void
     {
-        $this->adapter = m::mock(CognitoAdapter::class);
+        $this->adapter = m::mock(IdentityProviderAdapterInterface::class);
         $this->sut = new DeleteUserSelfserve($this->adapter);
         $this->mockRepo('User', Repository\User::class);
         $this->mockRepo('OrganisationUser', Repository\OrganisationUser::class);
@@ -49,7 +48,9 @@ final class DeleteUserSelfserveTest extends AbstractCommandHandlerTestCase
 
         $adminUserEntity = new UserEntity(9999, UserEntity::USER_TYPE_OPERATOR)
             ->setId(self::ADMIN_USER_ID);
-        $this->mockAuth->shouldReceive('getIdentity->getUser')->once()->andReturn($adminUserEntity);
+        $identity = m::mock();
+        $this->mockAuth->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->once()->andReturn($adminUserEntity);
 
         parent::setUp();
     }
@@ -74,10 +75,10 @@ final class DeleteUserSelfserveTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['User']
             ->shouldReceive('fetchUsingId')->once()->andReturn($userEntity)
-            ->shouldReceive('delete')->once();
+            ->shouldReceive('delete')->once()->andReturnNull();
 
         $this->repoMap['OrganisationUser']
-            ->shouldReceive('deleteByUserId')->with(self::USER_ID)->once();
+            ->shouldReceive('deleteByUserId')->with(self::USER_ID)->once()->andReturnNull();
 
         $this->expectedUserCacheClear([self::USER_ID]);
         $result = $this->sut->handleCommand($command);
@@ -91,7 +92,7 @@ final class DeleteUserSelfserveTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithOrganisation(): void
@@ -116,10 +117,10 @@ final class DeleteUserSelfserveTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['User']
             ->shouldReceive('fetchUsingId')->once()->andReturn($userEntity)
-            ->shouldReceive('delete')->once();
+            ->shouldReceive('delete')->once()->andReturnNull();
 
         $this->repoMap['OrganisationUser']
-            ->shouldReceive('deleteByUserId')->with(self::USER_ID)->once();
+            ->shouldReceive('deleteByUserId')->with(self::USER_ID)->once()->andReturnNull();
 
         $this->expectedOrganisationCacheClear($organisation);
         $result = $this->sut->handleCommand($command);
@@ -133,7 +134,7 @@ final class DeleteUserSelfserveTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandLastOperatorAdminInternalCanManage(): void
@@ -161,10 +162,10 @@ final class DeleteUserSelfserveTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['User']
             ->shouldReceive('fetchUsingId')->once()->andReturn($userEntity)
-            ->shouldReceive('delete')->once();
+            ->shouldReceive('delete')->once()->andReturnNull();
 
         $this->repoMap['OrganisationUser']
-            ->shouldReceive('deleteByUserId')->with(self::USER_ID)->once();
+            ->shouldReceive('deleteByUserId')->with(self::USER_ID)->once()->andReturnNull();
 
         $this->expectedUserCacheClear([self::USER_ID]);
         $result = $this->sut->handleCommand($command);
@@ -178,7 +179,7 @@ final class DeleteUserSelfserveTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandLastOperatorAdmin(): void
@@ -226,9 +227,9 @@ final class DeleteUserSelfserveTest extends AbstractCommandHandlerTestCase
         $this->adapter->expects('deleteUser')->with(self::LOGIN_ID)->andReturn($cognitoResult);
 
         $this->repoMap['User']->expects('fetchUsingId')->with($command)->andReturn($userEntity);
-        $this->repoMap['User']->expects('delete')->with($userEntity);
+        $this->repoMap['User']->expects('delete')->with($userEntity)->andReturnNull();
 
-        $this->repoMap['OrganisationUser']->expects('deleteByUserId')->with(self::USER_ID);
+        $this->repoMap['OrganisationUser']->expects('deleteByUserId')->with(self::USER_ID)->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

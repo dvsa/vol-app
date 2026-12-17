@@ -28,7 +28,7 @@ final class CorrespondenceTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $mockQry = m::mock(TransferQry\Correspondence\Correspondences::class)
-            ->shouldReceive('getOrganisation')->once()->andReturn($orgId)
+            ->shouldReceive('getOrganisation')->withNoArgs()->once()->andReturn($orgId)
             ->getMock();
 
         $this->sut->applyListJoins($qb);

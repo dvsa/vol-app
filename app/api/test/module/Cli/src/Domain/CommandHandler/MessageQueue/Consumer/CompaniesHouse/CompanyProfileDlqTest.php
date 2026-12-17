@@ -17,7 +17,7 @@ use Mockery as m;
 
 final class CompanyProfileDlqTest extends AbstractCompaniesHouseConsumerTestCase
 {
-    protected $config = [
+    private array $config = [
         'message_queue' => [
             'CompanyProfileDlq_URL' => 'company_profile_dlq_url'
         ],
@@ -40,11 +40,13 @@ final class CompanyProfileDlqTest extends AbstractCompaniesHouseConsumerTestCase
 
         $this->repoMap['MessageFailures']
             ->shouldReceive('saveOnFlush')
-            ->times(4);
+            ->times(4)
+            ->andReturnNull();
 
         $this->repoMap['MessageFailures']
-            ->shouldReceive('flushAll')
-            ->once();
+            ->shouldReceive('flushAll')->withNoArgs()
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Organisation']
             ->shouldReceive('getByCompanyOrLlpNo')
@@ -71,7 +73,7 @@ final class CompanyProfileDlqTest extends AbstractCompaniesHouseConsumerTestCase
             'Email sent'
         ];
 
-        $this->assertEquals($messages, $response->getMessages());
+        $this->assertSame($messages, $response->getMessages());
     }
 
     public function testHandleCommandRemovesDuplicateOrganisationNumbersFromEmail(): void
@@ -80,14 +82,16 @@ final class CompanyProfileDlqTest extends AbstractCompaniesHouseConsumerTestCase
 
         $this->repoMap['MessageFailures']
             ->shouldReceive('saveOnFlush')
-            ->times(2);
+            ->times(2)
+            ->andReturnNull();
 
         $this->repoMap['MessageFailures']
-            ->shouldReceive('flushAll')
-            ->once();
+            ->shouldReceive('flushAll')->withNoArgs()
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Organisation']
-            ->shouldReceive('getByCompanyOrLlpNo')
+            ->shouldReceive('getByCompanyOrLlpNo')->with('0000')
             ->andReturn([m::mock(Organisation::class)])
             ->times(2)
             ->getMock();
@@ -111,7 +115,7 @@ final class CompanyProfileDlqTest extends AbstractCompaniesHouseConsumerTestCase
             'Email sent'
         ];
 
-        $this->assertEquals($messages, $response->getMessages());
+        $this->assertSame($messages, $response->getMessages());
     }
 
     public function testHandleCommandWhenQueueIsEmpty(): void
@@ -124,11 +128,11 @@ final class CompanyProfileDlqTest extends AbstractCompaniesHouseConsumerTestCase
         $messages = ['No messages to process'];
         $flags = ['no_messages' => true];
 
-        $this->assertEquals($messages, $response->getMessages());
-        $this->assertEquals($flags, $response->getFlags());
+        $this->assertSame($messages, $response->getMessages());
+        $this->assertSame($flags, $response->getFlags());
     }
 
-    protected function getMockQueueService(): mixed
+    private function getMockQueueService(): mixed
     {
         $queueService = m::mock(Queue::class);
 
@@ -167,12 +171,13 @@ final class CompanyProfileDlqTest extends AbstractCompaniesHouseConsumerTestCase
 
         $queueService->shouldReceive('deleteMessage')
             ->with('company_profile_dlq_url', 1)
-            ->times(4);
+            ->times(4)
+            ->andReturn([]);
 
         return $queueService;
     }
 
-    protected function setUpServices(): void
+    private function setUpServices(): void
     {
         $this->mockedSmServices = [
             Queue::class => $this->getMockQueueService(),
@@ -182,7 +187,7 @@ final class CompanyProfileDlqTest extends AbstractCompaniesHouseConsumerTestCase
         $this->setupService();
     }
 
-    protected function getEmptyQueueService(): mixed
+    private function getEmptyQueueService(): mixed
     {
         $queueService = m::mock(Queue::class);
 
@@ -194,7 +199,7 @@ final class CompanyProfileDlqTest extends AbstractCompaniesHouseConsumerTestCase
         return $queueService;
     }
 
-    protected function setupServicesWithEmptyQueue(): void
+    private function setupServicesWithEmptyQueue(): void
     {
         $this->mockedSmServices = [
             Queue::class => $this->getEmptyQueueService(),
@@ -204,7 +209,7 @@ final class CompanyProfileDlqTest extends AbstractCompaniesHouseConsumerTestCase
         $this->setupService();
     }
 
-    protected function setUpServicesWithDuplicateQueueEntries(): void
+    private function setUpServicesWithDuplicateQueueEntries(): void
     {
         $this->mockedSmServices = [
             Queue::class => $this->getMockQueueServiceWithDuplicateEntries(),
@@ -214,7 +219,7 @@ final class CompanyProfileDlqTest extends AbstractCompaniesHouseConsumerTestCase
         $this->setupService();
     }
 
-    protected function getMockQueueServiceWithDuplicateEntries(): mixed
+    private function getMockQueueServiceWithDuplicateEntries(): mixed
     {
         $queueService = m::mock(Queue::class);
 
@@ -241,7 +246,8 @@ final class CompanyProfileDlqTest extends AbstractCompaniesHouseConsumerTestCase
 
         $queueService->shouldReceive('deleteMessage')
             ->with('company_profile_dlq_url', 1)
-            ->times(2);
+            ->times(2)
+            ->andReturn([]);
 
         return $queueService;
     }

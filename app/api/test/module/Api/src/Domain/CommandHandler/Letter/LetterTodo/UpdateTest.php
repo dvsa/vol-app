@@ -44,7 +44,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(array_merge(['id' => 5, 'version' => 1, 'todoKey' => 'FI01'], $data));
 
         $this->repoMap['LetterTodo']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($todo);
-        $this->repoMap['LetterTodo']->shouldReceive('save')->with($todo)->once();
+        $this->repoMap['LetterTodo']->shouldReceive('save')->with($todo)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

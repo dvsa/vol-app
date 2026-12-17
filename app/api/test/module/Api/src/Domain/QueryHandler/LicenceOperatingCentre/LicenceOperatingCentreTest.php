@@ -21,6 +21,7 @@ use Dvsa\Olcs\Transfer\Query\LicenceOperatingCentre\LicenceOperatingCentre as Qr
 use Dvsa\Olcs\Api\Entity\Licence\LicenceOperatingCentre as LicenceOperatingCentreEntity;
 use LmcRbacMvc\Identity\IdentityInterface;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * Licence Operating Centre Test
@@ -29,7 +30,7 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class LicenceOperatingCentreTest extends QueryHandlerTestCase
 {
-    protected $expectedBundle = [
+    private array $expectedBundle = [
         'operatingCentre' => [
             'address' => [
                 'countryCode'
@@ -63,15 +64,15 @@ final class LicenceOperatingCentreTest extends QueryHandlerTestCase
         $loc = m::mock(LicenceOperatingCentreEntity::class)->makePartial();
         $loc->setLicence($licence);
 
-        $loc->shouldReceive('serialize')
+        $loc->expects('serialize')
             ->with($this->expectedBundle)
             ->andReturn(['foo' => 'bar']);
 
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceOperatingCentre']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($loc);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
@@ -88,7 +89,7 @@ final class LicenceOperatingCentreTest extends QueryHandlerTestCase
             'niFlag' => 'Y',
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
     public function testHandleQueryReadOnly(): void
@@ -111,20 +112,20 @@ final class LicenceOperatingCentreTest extends QueryHandlerTestCase
         $loc = m::mock(LicenceOperatingCentreEntity::class)->makePartial();
         $loc->setLicence($licence);
 
-        $loc->shouldReceive('serialize')
+        $loc->expects('serialize')
             ->with($this->expectedBundle)
             ->andReturn(['foo' => 'bar']);
 
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceOperatingCentre']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($loc);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
         $mockedRole = m::mock(Role::class);
-        $mockedRole->shouldReceive('getRole')->andReturn(Role::ROLE_INTERNAL_LIMITED_READ_ONLY);
+        $mockedRole->expects('getRole')->withNoArgs()->andReturn(Role::ROLE_INTERNAL_LIMITED_READ_ONLY);
 
         $this->setAuthUser($mockedRole);
         $result = $this->sut->handleQuery($query);
@@ -139,21 +140,22 @@ final class LicenceOperatingCentreTest extends QueryHandlerTestCase
             'niFlag' => 'Y',
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
-    protected function setAuthUser(mixed $role = null): void
+    private function setAuthUser(mixed $role = null): void
     {
         if (is_null($role)) {
             $role = new ArrayCollection([]);
         } else {
             $role = new ArrayCollection([$role]);
         }
-        $mockedId = m::mock(IdentityInterface::class)->shouldReceive('getUser')->andReturn(
-            m::mock(User::class)->shouldReceive('getRoles')->andReturn($role)->getMock()
+        $mockedId = m::mock(IdentityInterface::class)->shouldAllowMockingMethod('getUser')->expects('getUser')->withNoArgs()->andReturn(
+            m::mock(User::class)->expects('getRoles')->withNoArgs()->andReturn($role)->getMock()
         )->getMock();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')->once()->andReturn(
-            $mockedId
-        );
+        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')
+            ->withNoArgs()->once()->andReturn(
+                $mockedId
+            );
     }
 }

@@ -9,11 +9,9 @@ use Dvsa\Olcs\Api\Entity\View\VehicleHistoryView;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Entity\View\VehicleHistoryView::class)]
 final class VehicleHistoryViewTest extends \PHPUnit\Framework\TestCase
 {
-    /** @var VehicleHistoryView */
-    protected $sut;
+    private VehicleHistoryView $sut;
 
-    /**  @var array */
-    protected $testData;
+    private array $testData;
 
     public function setUp(): void
     {
@@ -45,7 +43,7 @@ final class VehicleHistoryViewTest extends \PHPUnit\Framework\TestCase
                 $this->sut->{'set' . $methodName}($value);
             }
 
-            $this->assertEquals($value, $this->sut->{'get' . $methodName}());
+            $this->assertSame($value, $this->sut->{'get' . $methodName}());
         }
     }
 }

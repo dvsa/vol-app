@@ -35,14 +35,16 @@ final class CheckEcmtNeededFieldsetPopulatorTest extends MockeryTestCase
             ->with($form, $fieldset, $options)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $infoIconAdder = m::mock(InfoIconAdder::class);
         $infoIconAdder->shouldReceive('add')
             ->with($fieldset, 'qanda.ecmt.check-ecmt-needed.footer-annotation')
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $checkEcmtNeededFieldsetPopulator = new CheckEcmtNeededFieldsetPopulator(
             $checkboxFieldsetPopulator,

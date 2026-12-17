@@ -23,7 +23,7 @@ final class NoticePeriodTest extends TestCase
         $sut = new NoticePeriod();
         $result = $sut->filter($data);
 
-        $this->assertEquals($expected, $result['busNoticePeriod']);
+        $this->assertSame($expected, $result['busNoticePeriod']);
     }
 
     public static function provideFilter(): \Iterator

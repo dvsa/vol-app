@@ -24,7 +24,7 @@ final class GovUkAccountServiceTest extends MockeryTestCase
         ],
     ];
 
-    protected GovUkAccount $provider;
+    private GovUkAccount $provider;
 
     #[\Override]
     public function setUp(): void
@@ -55,8 +55,8 @@ final class GovUkAccountServiceTest extends MockeryTestCase
         $this->assertArrayHasKey('nbf', $payload);
         $this->assertArrayHasKey('exp', $payload);
 
-        $this->assertEquals('value_1', $payload['property_1']);
-        $this->assertEquals('value_2', $payload['property_2']);
+        $this->assertSame('value_1', $payload['property_1']);
+        $this->assertSame('value_2', $payload['property_2']);
 
         $this->assertMatchesRegularExpression('/^guka_state_[a-f0-9]{32}$/', $payload['jti']);
 
@@ -83,7 +83,7 @@ final class GovUkAccountServiceTest extends MockeryTestCase
         $this->assertArrayHasKey('jti', $payload);
         $this->assertArrayHasKey('exp', $payload);
 
-        $this->assertEquals('value_1', $payload['property_1']);
+        $this->assertSame('value_1', $payload['property_1']);
         $this->assertMatchesRegularExpression('/^guka_state_[a-f0-9]{32}$/', $payload['jti']);
         $this->assertGreaterThanOrEqual($currentTimestamp + 60, $payload['exp']);
     }
@@ -92,16 +92,16 @@ final class GovUkAccountServiceTest extends MockeryTestCase
     {
         $sut = new GovUkAccountService(self::CONFIG, $this->provider);
 
-        $this->provider->expects('setState')->andReturn('some_state');
-        $this->provider->expects('setNonce')->andReturn('some_nonce');
-        $this->provider->expects('getState')->twice()->andReturn('some_state');
-        $this->provider->expects('getNonce')->andReturn('some_nonce');
+        $this->provider->expects('setState')->with('some_state')->andReturn('some_state');
+        $this->provider->expects('setNonce')->with(null)->andReturn('some_nonce');
+        $this->provider->expects('getState')->withNoArgs()->twice()->andReturn('some_state');
+        $this->provider->expects('getNonce')->withNoArgs()->andReturn('some_nonce');
         $this->provider->expects('getAuthorizationUrl')->once()->with(
-            m::on(function ($params) {
+            m::on(function (array $params) {
                 $this->assertArrayHasKey('scope', $params);
                 $this->assertArrayHasKey('redirect_uri', $params);
-                $this->assertEquals($this->provider::DEFAULT_SCOPES, $params['scope']);
-                $this->assertEquals('logged_in_uri', $params['redirect_uri']);
+                $this->assertSame($this->provider::DEFAULT_SCOPES, $params['scope']);
+                $this->assertSame('logged_in_uri', $params['redirect_uri']);
                 return true;
             })
         )->andReturn('some_url');
@@ -118,12 +118,12 @@ final class GovUkAccountServiceTest extends MockeryTestCase
     {
         $sut = new GovUkAccountService(self::CONFIG, $this->provider);
 
-        $this->provider->expects('setState')->andReturn('some_state');
-        $this->provider->expects('setNonce')->andReturn('some_nonce');
-        $this->provider->expects('getState')->twice()->andReturn('some_state');
-        $this->provider->expects('getNonce')->andReturn('some_nonce');
+        $this->provider->expects('setState')->with('some_state')->andReturn('some_state');
+        $this->provider->expects('setNonce')->with(null)->andReturn('some_nonce');
+        $this->provider->expects('getState')->withNoArgs()->twice()->andReturn('some_state');
+        $this->provider->expects('getNonce')->withNoArgs()->andReturn('some_nonce');
         $this->provider->expects('getAuthorizationUrl')->once()->with(
-            m::on(function ($params) {
+            m::on(function (array $params) {
                 $this->assertArrayHasKey('scope', $params);
                 $this->assertArrayHasKey('redirect_uri', $params);
                 $this->assertArrayHasKey('vtr', $params);
@@ -145,7 +145,7 @@ final class GovUkAccountServiceTest extends MockeryTestCase
     {
         $result = GovUkAccountService::meetsVectorOfTrust($actual, $minimumConfidence);
 
-        $this->assertEquals($shouldPass, $result);
+        $this->assertSame($shouldPass, $result);
     }
 
     public static function dataProviderMeetsVectorOfTrust(): \Iterator
@@ -189,7 +189,7 @@ final class GovUkAccountServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpProcessNames')]
     public function testProcessNames(array $nameData, array $expectedOutput): void
     {
-        $this->assertEquals($expectedOutput, GovUkAccountService::processNames($nameData));
+        $this->assertSame($expectedOutput, GovUkAccountService::processNames($nameData));
     }
 
     public static function dpProcessNames(): \Iterator

@@ -13,6 +13,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Repository\DocTemplate as DocTemplateRepo;
 use Laminas\Http\Response\Stream;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Doc\Document;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\QueryHandler\Document\DownloadGuide::class)]
 final class DownloadGuideTest extends QueryHandlerTestCase
@@ -35,7 +36,7 @@ final class DownloadGuideTest extends QueryHandlerTestCase
     {
         $this->expectException(NotFoundException::class);
 
-        $this->sut->shouldReceive('setIsInline')->once()->with(true);
+        $this->sut->shouldReceive('setIsInline')->once()->with(true)->andReturnNull();
 
         $query = TransferQry\Document\DownloadGuide::create(
             [
@@ -53,7 +54,7 @@ final class DownloadGuideTest extends QueryHandlerTestCase
         $file = m::mock(Stream::class);
 
         $this->sut
-            ->shouldReceive('setIsInline')->once()->with(false)
+            ->shouldReceive('setIsInline')->once()->with(false)->andReturnNull()
             ->shouldReceive('download')
             ->once()
             ->with($fileName, '/guides/' . $fileName)
@@ -67,7 +68,7 @@ final class DownloadGuideTest extends QueryHandlerTestCase
         );
         $actual = $this->sut->handleQuery($query);
 
-        $this->assertEquals($file, $actual);
+        $this->assertSame($file, $actual);
     }
 
     public function testHandleQueryIsSlug(): void
@@ -78,16 +79,18 @@ final class DownloadGuideTest extends QueryHandlerTestCase
 
         $docTemplate = m::mock(DocTemplate::class);
 
-        $this->repoMap['DocTemplate']->shouldReceive('fetchByTemplateSlug')
+        $this->repoMap['DocTemplate']->expects('fetchByTemplateSlug')
             ->with($templateSlug)
             ->andReturn($docTemplate);
 
-        $docTemplate->shouldReceive('getDocument->getIdentifier')
+        $document = m::mock(Document::class);
+        $docTemplate->expects('getDocument')->withNoArgs()->andReturn($document);
+        $document->shouldReceive('getIdentifier')->withNoArgs()
             ->once()
             ->andReturn($fileName);
 
         $this->sut
-            ->shouldReceive('setIsInline')->once()->with(false)
+            ->shouldReceive('setIsInline')->once()->with(false)->andReturnNull()
             ->shouldReceive('download')
             ->once()
             ->with($fileName, '/guides/' . $fileName)
@@ -102,6 +105,6 @@ final class DownloadGuideTest extends QueryHandlerTestCase
         );
         $actual = $this->sut->handleQuery($query);
 
-        $this->assertEquals($file, $actual);
+        $this->assertSame($file, $actual);
     }
 }

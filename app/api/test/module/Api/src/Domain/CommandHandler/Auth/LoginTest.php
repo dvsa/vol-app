@@ -36,8 +36,10 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     public function handleCommandAdapterSetsUsernameAndPasswordFromCommand(): void
     {
         // Expectations
-        $this->authenticationAdapter()->expects('setIdentity')->withArgs([$testUsername = 'testUsername']);
-        $this->authenticationAdapter()->expects('setCredential')->withArgs([$testPassword = 'testPassword']);
+        $this->authenticationAdapter()->expects('setIdentity')->withArgs([$testUsername = 'testUsername'])
+            ->andReturnNull();
+        $this->authenticationAdapter()->expects('setCredential')->withArgs([$testPassword = 'testPassword'])
+            ->andReturnNull();
 
         // Execute
         $this->sut->handleCommand(\Dvsa\Olcs\Transfer\Command\Auth\Login::create([
@@ -53,13 +55,13 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     public function handleCommandUpdatesUserLastLoginAtWhenAuthenticationIsSuccessful(): void
     {
         // Expectations
-        $user = m::mock(User::class)->shouldIgnoreMissing()->byDefault();
-        $user->expects('isInternal')
+        $user = m::mock(User::class)->byDefault();
+        $user->expects('isInternal')->withNoArgs()
             ->twice()
             ->andReturn(true);
-        $user->expects('getDeletedDate')
+        $user->expects('getDeletedDate')->withNoArgs()
             ->andReturn(null);
-        $user->expects('isDisabled')
+        $user->expects('isDisabled')->withNoArgs()
             ->andReturn(false);
         $this->userRepository()
             ->expects('fetchByLoginId')
@@ -67,7 +69,8 @@ final class LoginTest extends AbstractCommandHandlerTestCase
             ->andReturns([$user]);
         $this->userRepository()
             ->expects('updateLastLogin')
-            ->withArgs([$user, m::type(\DateTime::class), $user]);
+            ->withArgs([$user, m::type(\DateTime::class), $user])
+            ->andReturnNull();
 
         // Execute
         $result = $this->sut->handleCommand(\Dvsa\Olcs\Transfer\Command\Auth\Login::create([
@@ -90,11 +93,11 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     {
         // Expectations
         $user = m::mock(User::class);
-        $user->expects('getDeletedDate')
+        $user->expects('getDeletedDate')->withNoArgs()
             ->andReturn(null);
-        $user->expects('isDisabled')
+        $user->expects('isDisabled')->withNoArgs()
             ->andReturn(false);
-        $user->expects('isInternal')
+        $user->expects('isInternal')->withNoArgs()
             ->twice()
             ->andReturn(true);
         $user->expects('setLastLoginAt')->never();
@@ -123,7 +126,7 @@ final class LoginTest extends AbstractCommandHandlerTestCase
         $this->assertInstanceOf(Result::class, $result);
         $this->assertNotNull($result->getFlag('isValid'));
         $this->assertNotNull($result->getFlag('code'));
-        $this->assertEquals(\Laminas\Authentication\Result::FAILURE, $result->getFlag('code'));
+        $this->assertSame(\Laminas\Authentication\Result::FAILURE, $result->getFlag('code'));
         $this->assertNotNull($result->getFlag('identity'));
         $this->assertNotNull($result->getFlag('messages'));
     }
@@ -154,13 +157,13 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     {
         // Expectations
         $user = m::mock(User::class);
-        $user->expects('isInternal')
+        $user->expects('isInternal')->withNoArgs()
             ->andReturn($isInternal);
-        $user->expects('getDeletedDate')
+        $user->expects('getDeletedDate')->withNoArgs()
             ->andReturn(null);
-        $user->expects('isDisabled')
+        $user->expects('isDisabled')->withNoArgs()
             ->andReturn(false);
-        $user->expects('getLoginId')
+        $user->expects('getLoginId')->withNoArgs()
             ->andReturn('testUsername');
         $this->userRepository()
             ->expects('fetchByLoginId')
@@ -177,12 +180,12 @@ final class LoginTest extends AbstractCommandHandlerTestCase
         // Assert
         $this->assertInstanceOf(Result::class, $result);
         $this->assertFalse($result->getFlag('isValid'));
-        $this->assertEquals(\Laminas\Authentication\Result::FAILURE_CREDENTIAL_INVALID, $result->getFlag('code'));
+        $this->assertSame(\Laminas\Authentication\Result::FAILURE_CREDENTIAL_INVALID, $result->getFlag('code'));
         $this->assertEmpty($result->getFlag('identity'));
 
         $userRealm = $isInternal ? 'internal' : 'selfserve';
         $expectedMessage = sprintf('User with login_id "%s" with realm "%s" is attempting to log in to realm "%s"', 'testUsername', $userRealm, $realm);
-        $this->assertEquals([$expectedMessage], $result->getFlag('messages'));
+        $this->assertSame([$expectedMessage], $result->getFlag('messages'));
     }
 
     public static function returnsExpectedResultWhenUserCannotAccessRealmProvider(): \Iterator
@@ -197,18 +200,18 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     {
         // Expectations
         $user = m::mock(User::class);
-        $user->expects('isInternal')
+        $user->expects('isInternal')->withNoArgs()
             ->twice()
             ->andReturn(false);
-        $user->expects('hasRoles')
+        $user->expects('hasRoles')->with(['operator-tc', 'operator-admin', 'operator-user', 'operator-tm'])
             ->andReturn(true);
-        $user->expects('getRelatedOrganisation')
+        $user->expects('getRelatedOrganisation')->withNoArgs()
             ->andReturn(null);
-        $user->expects('getDeletedDate')
+        $user->expects('getDeletedDate')->withNoArgs()
             ->andReturn(null);
-        $user->expects('isDisabled')
+        $user->expects('isDisabled')->withNoArgs()
             ->andReturn(false);
-        $user->expects('getLoginId')
+        $user->expects('getLoginId')->withNoArgs()
             ->andReturn('testUsername');
         $this->userRepository()
             ->expects('fetchByLoginId')
@@ -225,11 +228,11 @@ final class LoginTest extends AbstractCommandHandlerTestCase
         // Assert
         $this->assertInstanceOf(Result::class, $result);
         $this->assertFalse($result->getFlag('isValid'));
-        $this->assertEquals(\Laminas\Authentication\Result::FAILURE_CREDENTIAL_INVALID, $result->getFlag('code'));
+        $this->assertSame(\Laminas\Authentication\Result::FAILURE_CREDENTIAL_INVALID, $result->getFlag('code'));
         $this->assertEmpty($result->getFlag('identity'));
 
         $expectedMessage = sprintf('User with login_id "%s" with selfserve realm has no organisation attached', 'testUsername');
-        $this->assertEquals([$expectedMessage], $result->getFlag('messages'));
+        $this->assertSame([$expectedMessage], $result->getFlag('messages'));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('handleCommandAdapterSetsUsernameAndPasswordFromCommand')]
@@ -238,16 +241,16 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     {
         // Expectations
         $user = m::mock(User::class);
-        $user->expects('isInternal')
+        $user->expects('isInternal')->withNoArgs()
             ->twice()
             ->andReturn(false);
-        $user->expects('hasRoles')
+        $user->expects('hasRoles')->with(['operator-tc', 'operator-admin', 'operator-user', 'operator-tm'])
             ->andReturn(false);
         $user->expects('getRelatedOrganisation')
             ->never();
-        $user->expects('getDeletedDate')
+        $user->expects('getDeletedDate')->withNoArgs()
             ->andReturn(null);
-        $user->expects('isDisabled')
+        $user->expects('isDisabled')->withNoArgs()
             ->andReturn(false);
         $this->userRepository()
             ->expects('fetchByLoginId')
@@ -255,7 +258,8 @@ final class LoginTest extends AbstractCommandHandlerTestCase
             ->andReturns([$user]);
         $this->userRepository()
             ->expects('updateLastLogin')
-            ->withArgs([$user, m::type(\DateTime::class), $user]);
+            ->withArgs([$user, m::type(\DateTime::class), $user])
+            ->andReturnNull();
 
         // Execute
         $result = $this->sut->handleCommand(\Dvsa\Olcs\Transfer\Command\Auth\Login::create([
@@ -267,7 +271,7 @@ final class LoginTest extends AbstractCommandHandlerTestCase
         // Assert
         $this->assertInstanceOf(Result::class, $result);
         $this->assertTrue($result->getFlag('isValid'));
-        $this->assertEquals(\Laminas\Authentication\Result::SUCCESS, $result->getFlag('code'));
+        $this->assertSame(\Laminas\Authentication\Result::SUCCESS, $result->getFlag('code'));
         $this->assertNotEmpty($result->getFlag('identity'));
     }
 
@@ -290,11 +294,11 @@ final class LoginTest extends AbstractCommandHandlerTestCase
         // Assert
         $this->assertInstanceOf(Result::class, $result);
         $this->assertFalse($result->getFlag('isValid'));
-        $this->assertEquals(\Laminas\Authentication\Result::FAILURE_IDENTITY_NOT_FOUND, $result->getFlag('code'));
+        $this->assertSame(\Laminas\Authentication\Result::FAILURE_IDENTITY_NOT_FOUND, $result->getFlag('code'));
         $this->assertEmpty($result->getFlag('identity'));
 
         $expectedMessage = sprintf('User with login_id "%s" does not exist in the database.', 'testUsername');
-        $this->assertEquals([$expectedMessage], $result->getFlag('messages'));
+        $this->assertSame([$expectedMessage], $result->getFlag('messages'));
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -302,9 +306,9 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     {
         // Expectations
         $user = m::mock(User::class);
-        $user->expects('getDeletedDate')
+        $user->expects('getDeletedDate')->withNoArgs()
             ->andReturn(new \DateTime());
-        $user->expects('getLoginId')
+        $user->expects('getLoginId')->withNoArgs()
             ->andReturn('testUsername');
         $this->userRepository()
             ->expects('fetchByLoginId')
@@ -321,11 +325,11 @@ final class LoginTest extends AbstractCommandHandlerTestCase
         // Assert
         $this->assertInstanceOf(Result::class, $result);
         $this->assertFalse($result->getFlag('isValid'));
-        $this->assertEquals(\Laminas\Authentication\Result::FAILURE_IDENTITY_NOT_FOUND, $result->getFlag('code'));
+        $this->assertSame(\Laminas\Authentication\Result::FAILURE_IDENTITY_NOT_FOUND, $result->getFlag('code'));
         $this->assertEmpty($result->getFlag('identity'));
 
         $expectedMessage = sprintf('User with login_id "%s" has been soft-deleted', 'testUsername');
-        $this->assertEquals([$expectedMessage], $result->getFlag('messages'));
+        $this->assertSame([$expectedMessage], $result->getFlag('messages'));
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -333,11 +337,11 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     {
         // Expectations
         $user = m::mock(User::class);
-        $user->expects('getDeletedDate')
+        $user->expects('getDeletedDate')->withNoArgs()
             ->andReturn(null);
-        $user->expects('isDisabled')
+        $user->expects('isDisabled')->withNoArgs()
             ->andReturn(true);
-        $user->expects('getLoginId')
+        $user->expects('getLoginId')->withNoArgs()
             ->andReturn('testUsername');
         $this->userRepository()
             ->expects('fetchByLoginId')
@@ -354,11 +358,11 @@ final class LoginTest extends AbstractCommandHandlerTestCase
         // Assert
         $this->assertInstanceOf(Result::class, $result);
         $this->assertFalse($result->getFlag('isValid'));
-        $this->assertEquals(-5, $result->getFlag('code'));
+        $this->assertSame(-5, $result->getFlag('code'));
         $this->assertEmpty($result->getFlag('identity'));
 
         $expectedMessage = sprintf('User with login_id "%s" is disabled', 'testUsername');
-        $this->assertEquals([$expectedMessage], $result->getFlag('messages'));
+        $this->assertSame([$expectedMessage], $result->getFlag('messages'));
     }
 
     public function setUp(): void
@@ -369,7 +373,7 @@ final class LoginTest extends AbstractCommandHandlerTestCase
         parent::setUp();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new Login($this->authenticationService(), $this->authenticationAdapter());
     }
@@ -384,14 +388,13 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     /**
      * @return UserRepo|m\MockInterface
      */
-    protected function userRepository(): m\MockInterface
+    private function userRepository(): m\MockInterface
     {
         if (!array_key_exists('User', $this->repoMap)) {
             $repoMock = m::mock(UserRepo::class);
             $mockUser = m::mock(User::class)->shouldIgnoreMissing();
             $mockUser->allows('isDisabled')->andReturn(false)->byDefault();
             $repoMock->allows('fetchByLoginId')->andReturns([$mockUser])->byDefault();
-            $repoMock->shouldIgnoreMissing();
             $this->repoMap['User'] = $repoMock;
         }
 
@@ -401,11 +404,10 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     /**
      * @return AuthenticationServiceInterface|m\LegacyMockInterface|m\MockInterface
      */
-    protected function authenticationService(): AuthenticationServiceInterface
+    private function authenticationService(): AuthenticationServiceInterface
     {
         if (!$this->serviceManager->has(AuthenticationServiceInterface::class)) {
             $authenticationService = m::mock(AuthenticationServiceInterface::class);
-            $authenticationService->shouldIgnoreMissing();
             $authenticationService->allows('authenticate')->andReturns(new \Laminas\Authentication\Result(1, true))->byDefault();
             $this->serviceManager->setService(AuthenticationServiceInterface::class, $authenticationService);
         }
@@ -416,15 +418,12 @@ final class LoginTest extends AbstractCommandHandlerTestCase
     /**
      * @return ValidatableAdapterInterface|m\LegacyMockInterface|m\MockInterface
      */
-    protected function authenticationAdapter(string $adapterClass = ValidatableAdapterInterface::class): ValidatableAdapterInterface
+    private function authenticationAdapter(string $adapterClass = ValidatableAdapterInterface::class): ValidatableAdapterInterface
     {
         if (!$this->serviceManager->has($adapterClass)) {
             $adapter = m::mock($adapterClass);
-            $adapter->shouldIgnoreMissing();
-            $adapter->allows('isValid')->andReturns(true)->byDefault();
-            $adapter->allows('code')->andReturns(1)->byDefault();
-            $adapter->allows('identity')->andReturns('user')->byDefault();
-            $adapter->allows('getMessages')->andReturns(['Authentication was successful'])->byDefault();
+            $adapter->shouldReceive('setIdentity')->zeroOrMoreTimes()->andReturnNull()->byDefault();
+            $adapter->shouldReceive('setCredential')->zeroOrMoreTimes()->andReturnNull()->byDefault();
             $this->serviceManager->setService($adapterClass, $adapter);
         }
 

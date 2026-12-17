@@ -53,17 +53,18 @@ final class VariationLvaServiceTest extends MockeryTestCase
     {
         $licenceId = 123;
 
-        $this->urlHelper->shouldReceive('fromRoute')
+        $this->urlHelper->expects('fromRoute')
             ->with('lva-licence/variation', ['licence' => 123, 'redirectRoute' => null])
             ->andReturn('URL');
 
-        $this->translationHelper->shouldReceive('translateReplace')
+        $this->translationHelper->expects('translateReplace')
             ->with('variation-message', ['URL'])
             ->andReturn('translated-message');
 
         $this->guidanceHelper->shouldReceive('append')
             ->with('translated-message')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->addVariationMessage($licenceId);
     }

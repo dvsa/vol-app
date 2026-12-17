@@ -60,7 +60,7 @@ final class TaskControllerTest extends MockeryTestCase
         $response = m::mock(Response::class);
         $response->shouldReceive('getResult')->once()->withNoArgs()->andReturn($result);
 
-        $this->sut->shouldReceive('handleQuery')
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->once()
             ->with(m::on(
                 static fn(mixed $query): bool => $query instanceof SearchViewList
@@ -93,7 +93,7 @@ final class TaskControllerTest extends MockeryTestCase
         $redirect = m::mock(Redirect::class);
         $redirect->shouldReceive('toRouteAjax')->once()->with($route, $params)->andReturn($response);
 
-        $this->sut->shouldReceive('redirect')->once()->withNoArgs()->andReturn($redirect);
+        $this->sut->shouldAllowMockingMethod('redirect')->shouldReceive('redirect')->once()->withNoArgs()->andReturn($redirect);
 
         return $response;
     }

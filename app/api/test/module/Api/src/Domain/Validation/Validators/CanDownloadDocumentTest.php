@@ -11,6 +11,9 @@ use Dvsa\Olcs\Api\Entity;
 use Dvsa\Olcs\Api\Entity\User\Permission;
 use LmcRbacMvc\Identity\IdentityInterface;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Api\Entity\System\Category;
+use Dvsa\Olcs\Api\Entity\System\SubCategory;
 
 final class CanDownloadDocumentTest extends AbstractValidatorsTestCase
 {
@@ -53,10 +56,10 @@ final class CanDownloadDocumentTest extends AbstractValidatorsTestCase
         $this->document(attachedToMessage: false);
 
         $this->mockRepo(Repository\Correspondence::class)
-            ->shouldReceive('fetchList')
+            ->expects('fetchList')
             ->andReturn(new ArrayCollection([]));
         $this->mockRepo(Repository\TxcInbox::class)
-            ->shouldReceive('fetchLinkedToDocument')
+            ->shouldAllowMockingMethod('fetchLinkedToDocument')->expects('fetchLinkedToDocument')
             ->with(self::DOCUMENT_ID)
             ->andReturn([]);
 
@@ -84,12 +87,18 @@ final class CanDownloadDocumentTest extends AbstractValidatorsTestCase
         $document->allows('getIsExternal')->andReturn(false);
         $document->allows('getMessagingMessage')
             ->andReturn($attachedToMessage ? m::mock(Entity\Messaging\MessagingMessage::class) : null);
-        $document->allows('getCreatedBy->getId')->andReturn($createdBy);
-        $document->allows('getCategory->getId')->andReturn(100);
-        $document->allows('getSubCategory->getId')->andReturn(1000);
+        $createdByMock = m::mock(User::class);
+        $document->shouldReceive('getCreatedBy')->withNoArgs()->zeroOrMoreTimes()->andReturn($createdByMock);
+        $createdByMock->allows('getId')->andReturn($createdBy);
+        $category = m::mock(Category::class);
+        $document->shouldReceive('getCategory')->withNoArgs()->zeroOrMoreTimes()->andReturn($category);
+        $category->allows('getId')->andReturn(100);
+        $subCategory = m::mock(SubCategory::class);
+        $document->shouldReceive('getSubCategory')->withNoArgs()->zeroOrMoreTimes()->andReturn($subCategory);
+        $subCategory->allows('getId')->andReturn(1000);
         $document->allows('getDescription')->andReturn('Description');
 
-        $this->mockRepo(Repository\Document::class)->shouldReceive('fetchById')->andReturn($document);
+        $this->mockRepo(Repository\Document::class)->shouldReceive('fetchById')->with('123')->andReturn($document);
 
         return $document;
     }
@@ -100,21 +109,20 @@ final class CanDownloadDocumentTest extends AbstractValidatorsTestCase
         $organisation->allows('getId')->andReturn(567890);
 
         $identity = m::mock(IdentityInterface::class);
-        $identity->allows('getUser->getOrganisationUsers')->andReturn(new ArrayCollection([$organisation]));
-        $identity->allows('getUser->getRelatedOrganisation')->andReturn($organisation);
-        $identity->allows('getUser->isSystemUser')->andReturn(false);
-        $identity->allows('getUser->getId')->andReturn(self::USER_ID);
-        $identity->allows('getUser->getLocalAuthority')->andReturn(null);
-        $identity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
-        $identity->allows('getUser->hasRoles')
+        $user = m::mock(User::class);
+        $identity->shouldAllowMockingMethod('getUser')->allows('getUser')->andReturn($user);
+        $user->allows('getOrganisationUsers')->andReturn(new ArrayCollection([$organisation]));
+        $user->allows('getRelatedOrganisation')->andReturn($organisation);
+        $user->allows('isSystemUser')->andReturn(false);
+        $user->allows('getId')->andReturn(self::USER_ID);
+        $user->allows('getLocalAuthority')->andReturn(null);
+        $user->allows('hasRoles')->andReturn(false)->byDefault();
+        $user->allows('hasRoles')
             ->with([Entity\User\Role::ROLE_OPERATOR_TM])
             ->andReturn($transportManager);
 
-        $this->auth->allows('isGranted')->with(Permission::TRANSPORT_MANAGER, null)->andReturn($transportManager);
         $this->auth->allows('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn($internal);
         $this->auth->allows('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(!$internal);
-        $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)->andReturn(false);
-        $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)->andReturn(false);
         $this->auth->allows('getIdentity')->andReturn($identity);
     }
 }

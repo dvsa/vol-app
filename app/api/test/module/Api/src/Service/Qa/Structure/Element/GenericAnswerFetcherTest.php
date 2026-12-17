@@ -30,13 +30,13 @@ final class GenericAnswerFetcherTest extends MockeryTestCase
         $applicationStep = m::mock(ApplicationStepEntity::class);
 
         $namedAnswerFetcher = m::mock(NamedAnswerFetcher::class);
-        $namedAnswerFetcher->shouldReceive('fetch')
+        $namedAnswerFetcher->expects('fetch')
             ->with($applicationStep, $postData, 'qaElement')
             ->andReturn($answer);
 
         $genericAnswerFetcher = new GenericAnswerFetcher($namedAnswerFetcher);
 
-        $this->assertEquals(
+        $this->assertSame(
             $answer,
             $genericAnswerFetcher->fetch($applicationStep, $postData)
         );

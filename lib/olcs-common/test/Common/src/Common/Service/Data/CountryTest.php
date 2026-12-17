@@ -8,6 +8,7 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\Country;
 use Mockery as m;
 use Dvsa\Olcs\Transfer\Query\ContactDetail\CountryList as Qry;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class Country Test
@@ -15,8 +16,7 @@ use Dvsa\Olcs\Transfer\Query\ContactDetail\CountryList as Qry;
  */
 final class CountryTest extends AbstractDataServiceTestCase
 {
-    /** @var Country */
-    private $sut;
+    private Country $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -30,7 +30,7 @@ final class CountryTest extends AbstractDataServiceTestCase
         $source = self::getSingleSource();
         $expected = self::getSingleExpected();
 
-        $this->assertEquals($expected, $this->sut->formatData($source));
+        $this->assertSame($expected, $this->sut->formatData($source));
     }
 
     /**
@@ -42,7 +42,7 @@ final class CountryTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('Country', $input);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions($category));
+        $this->assertSame($expected, $this->sut->fetchListOptions($category));
     }
 
     /**
@@ -94,25 +94,25 @@ final class CountryTest extends AbstractDataServiceTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
-                    $this->assertEquals($params['sort'], $dto->getSort());
-                    $this->assertEquals($params['order'], $dto->getOrder());
+                function (Qry $dto) use ($params) {
+                    $this->assertSame($params['sort'], $dto->getSort());
+                    $this->assertSame($params['order'], $dto->getOrder());
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->twice()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData());
     }
 
     public function testFetchListDataWithException(): void
@@ -124,8 +124,8 @@ final class CountryTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
@@ -138,7 +138,7 @@ final class CountryTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleExpected()
+    private static function getSingleExpected()
     {
         return [
             'val-1' => 'Value 1',
@@ -153,7 +153,7 @@ final class CountryTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleSource()
+    private static function getSingleSource()
     {
         return [
             [

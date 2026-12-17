@@ -20,12 +20,12 @@ final class ImmutableArrayObjectTest extends MockeryTestCase
         $sut = new ImmutableArrayObject($data);
 
         $sut->offsetSet(888, 999);
-        $this->assertEquals('0', $sut->offsetGet(888));
+        $this->assertSame('0', $sut->offsetGet(888));
 
         $sut->offsetUnset(777);
-        $this->assertEquals('1', $sut->offsetGet(777));
+        $this->assertSame('1', $sut->offsetGet(777));
 
         $sut->exchangeArray([666 => 'NEW VAL']);
-        $this->assertEquals($data, $sut->getArrayCopy());
+        $this->assertSame($data, $sut->getArrayCopy());
     }
 }

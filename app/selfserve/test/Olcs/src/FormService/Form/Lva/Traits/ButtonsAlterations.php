@@ -6,6 +6,8 @@ namespace OlcsTest\FormService\Form\Lva\Traits;
 
 use Laminas\Form\ElementInterface;
 use Mockery as m;
+use Laminas\Form\FieldsetInterface;
+use Laminas\Form\Element;
 
 /**
  * Buttons alterations
@@ -17,32 +19,36 @@ trait ButtonsAlterations
     protected function mockAlterButtons(m\MockInterface $form, m\MockInterface $formHelper, ?m\MockInterface $formActions = null): void
     {
         if ($formActions === null) {
-            $formActions = m::mock(ElementInterface::class);
+            $formActions = m::mock(FieldsetInterface::class);
         }
         $formActions
-            ->shouldReceive('get')
+            ->shouldAllowMockingMethod('get')->shouldReceive('get')
             ->with('saveAndContinue')
             ->andReturn(
                 m::mock(ElementInterface::class)
                     ->shouldReceive('setLabel')
                     ->with('lva.external.save_and_continue.button')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('get')
-            ->with('save')
+            ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
+            ->with('save')->times(3)
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(Element::class)
                     ->shouldReceive('setLabel')
                     ->with('lva.external.save_and_return.link')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('removeAttribute')
                     ->with('class')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('setAttribute')
                     ->with('class', 'govuk-button govuk-button--secondary')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->getMock();
@@ -55,6 +61,7 @@ trait ButtonsAlterations
         $formHelper->shouldReceive('remove')
             ->with($form, 'form-actions->cancel')
             ->once()
+            ->andReturnNull()
             ->getMock();
     }
 }

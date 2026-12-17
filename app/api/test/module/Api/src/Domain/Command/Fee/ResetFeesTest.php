@@ -33,6 +33,6 @@ final class ResetFeesTest extends MockeryTestCase
 
         $command = ResetFees::create($data);
 
-        $this->assertEquals([$fee1, $fee2], $command->getFees());
+        $this->assertSame([$fee1, $fee2], $command->getFees());
     }
 }

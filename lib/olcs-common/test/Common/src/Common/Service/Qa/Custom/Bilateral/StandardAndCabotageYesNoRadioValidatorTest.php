@@ -64,7 +64,8 @@ final class StandardAndCabotageYesNoRadioValidatorTest extends MockeryTestCase
 
         $this->yesContentElement->shouldReceive('setMessages')
             ->with(['qanda.bilaterals.standard-and-cabotage.not-selected-message'])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertFalse(
             $this->yesNoRadioValidator->isValid($value, $context)

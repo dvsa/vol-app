@@ -50,11 +50,11 @@ final class InterimTest extends QueryHandlerTestCase
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
-        $application->shouldReceive('getFees')
+        $application->expects('getFees')->withNoArgs()
             ->andReturn([]);
         $application->setInterimStatus($statusObj);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($application);
 
@@ -62,10 +62,10 @@ final class InterimTest extends QueryHandlerTestCase
 
         $data = $result->serialize();
 
-        $this->assertEquals($isInterimRequested, $data['isInterimRequested']);
-        $this->assertEquals($isInterimInforce, $data['isInterimInforce']);
-        $this->assertEquals($canSetStatus, $data['canSetStatus']);
-        $this->assertEquals($canUpdatedInterim, $data['canUpdateInterim']);
+        $this->assertSame($isInterimRequested, $data['isInterimRequested']);
+        $this->assertSame($isInterimInforce, $data['isInterimInforce']);
+        $this->assertSame($canSetStatus, $data['canSetStatus']);
+        $this->assertSame($canUpdatedInterim, $data['canUpdateInterim']);
     }
 
     public function testHandleQueryBundleKeepsOperatingCentresAddedOrUpdatedAndVehiclesNotRemovedWhenTheListsAreLoaded(): void
@@ -76,8 +76,8 @@ final class InterimTest extends QueryHandlerTestCase
         $updated = $this->operatingCentre('U');
         $deleted = $this->operatingCentre('D');
 
-        $notRemoved = new LicenceVehicle(m::mock(Licence::class)->shouldIgnoreMissing(), new Vehicle());
-        $removed = new LicenceVehicle(m::mock(Licence::class)->shouldIgnoreMissing(), new Vehicle());
+        $notRemoved = new LicenceVehicle(m::mock(Licence::class), new Vehicle());
+        $removed = new LicenceVehicle(m::mock(Licence::class), new Vehicle());
         $removed->setRemovalDate('2026-01-02T03:04:05+0000');
 
         $ocs = null;
@@ -100,7 +100,7 @@ final class InterimTest extends QueryHandlerTestCase
                 }
             );
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($application);
 

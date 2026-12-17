@@ -12,7 +12,7 @@ use Dvsa\OlcsTest\Api\Entity\Abstracts\EntityTester;
  *
  * Initially auto-generated but won't be overridden
  */
-class RetrievalLinkEntityTest extends EntityTester
+final class RetrievalLinkEntityTest extends EntityTester
 {
     /**
      * Define the entity to test

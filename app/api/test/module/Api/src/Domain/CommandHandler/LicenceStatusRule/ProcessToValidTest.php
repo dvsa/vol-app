@@ -108,8 +108,9 @@ final class ProcessToValidTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->repoMap['LicenceStatusRule']->shouldReceive('fetchToValid')->once()->andReturn($licenceStatueRules);
-        $this->repoMap['LicenceStatusRule']->shouldReceive('save')->with(m::type(LicenceStatusRule::class))->once();
-        $this->repoMap['LicenceVehicle']->shouldReceive('clearVehicleSection26')->with(46)->once()->andReturn(23);
+        $this->repoMap['LicenceStatusRule']->shouldReceive('save')->with(m::type(LicenceStatusRule::class))->once()
+            ->andReturnNull();
+        $this->repoMap['LicenceVehicle']->shouldAllowMockingMethod('clearVehicleSection26')->shouldReceive('clearVehicleSection26')->with(46)->once()->andReturn(23);
 
         $result = $this->sut->handleCommand($command);
 
@@ -138,7 +139,7 @@ final class ProcessToValidTest extends AbstractCommandHandlerTestCase
      *
      * @return LicenceStatusRule
      */
-    protected function createLicenceStatusRule(mixed $licenceStatus): mixed
+    private function createLicenceStatusRule(mixed $licenceStatus): mixed
     {
         $licence = new \Dvsa\Olcs\Api\Entity\Licence\Licence(
             m::mock(\Dvsa\Olcs\Api\Entity\Organisation\Organisation::class),

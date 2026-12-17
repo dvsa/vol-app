@@ -31,7 +31,7 @@ final class TradingNameEntityTest extends EntityTester
         $data = $entity->jsonSerialize();
 
         $this->assertSame($organisation, $entity->getOrganisation());
-        $this->assertEquals('Foo', $data['name']);
+        $this->assertSame('Foo', $data['name']);
         $this->assertNull($data['organisation']);
         $this->assertNull($data['licence']);
     }

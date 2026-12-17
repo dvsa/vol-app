@@ -14,10 +14,10 @@ final class VrmTest extends TestCase
      * @param $expected
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('filterProvider')]
-    public function testFilter(string $value, string $expected)
+    public function testFilter(string $value, string $expected): void
     {
         $sut = new Vrm();
-        $this->assertEquals($expected, $sut->filter($value));
+        $this->assertSame($expected, $sut->filter($value));
     }
 
     public static function filterProvider(): \Iterator

@@ -12,6 +12,7 @@ use Dvsa\Olcs\Transfer\Query\Application\PsvVehicles as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use Doctrine\ORM\Query;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Psv Vehicles Test
@@ -41,35 +42,35 @@ final class PsvVehiclesTest extends QueryHandlerTestCase
         $mockQb = m::mock(\Doctrine\ORM\QueryBuilder::class);
         /** @var Entity\Application\Application|m\MockInterface $application */
         $application = m::mock(Entity\Application\Application::class);
-        $application->shouldReceive('serialize')
+        $application->expects('serialize')
             ->with([])
             ->andReturn(['foo' => 'bar'])
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(111)
             ->once()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getId')
+                m::mock(Licence::class)
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(222)
                 ->once()
                 ->getMock()
             )
             ->once()
-            ->shouldReceive('getTotAuthVehicles')
+            ->shouldReceive('getTotAuthVehicles')->withNoArgs()
             ->andReturn(0)
             ->once()
-            ->shouldReceive('getActiveLicenceVehiclesCount')
+            ->shouldReceive('getActiveLicenceVehiclesCount')->withNoArgs()
             ->andReturn(1)
             ->once()
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($application);
 
         $mockList = m::mock()
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with(['vehicle'])
             ->andReturn(['foo' => 'bar'])
             ->once()
             ->getMock();

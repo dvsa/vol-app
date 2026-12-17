@@ -90,7 +90,7 @@ final class DocumentsTest extends QueryHandlerTestCase
             ->with(SubCategory::DOC_SUB_CATEGORY_LARGE_PSV_EVIDENCE_DIGITAL)
             ->andReturn($this->subCategoryReferences[SubCategory::DOC_SUB_CATEGORY_LARGE_PSV_EVIDENCE_DIGITAL]);
 
-        $this->assertEquals(
+        $this->assertSame(
             $bundledDocuments,
             $this->sut->handleQuery($query)
         );

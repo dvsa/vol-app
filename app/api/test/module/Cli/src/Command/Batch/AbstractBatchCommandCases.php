@@ -90,7 +90,7 @@ abstract class AbstractBatchCommandCases extends TestCase
 
         $this->executeCommand();
 
-        $this->assertEquals(Command::FAILURE, $this->commandTester->getStatusCode());
+        $this->assertSame(Command::FAILURE, $this->commandTester->getStatusCode());
     }
 
     public function testExecuteHandlesNotFoundException(): void
@@ -100,6 +100,6 @@ abstract class AbstractBatchCommandCases extends TestCase
 
         $this->executeCommand();
 
-        $this->assertEquals(Command::FAILURE, $this->commandTester->getStatusCode());
+        $this->assertSame(Command::FAILURE, $this->commandTester->getStatusCode());
     }
 }

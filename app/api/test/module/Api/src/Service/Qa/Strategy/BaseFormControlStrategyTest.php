@@ -26,19 +26,19 @@ use RuntimeException;
  */
 final class BaseFormControlStrategyTest extends MockeryTestCase
 {
-    private $frontendType;
+    private string $frontendType;
 
-    private $elementGenerator;
+    private ElementGeneratorInterface&m\MockInterface $elementGenerator;
 
-    private $answerSaver;
+    private AnswerSaverInterface&m\MockInterface $answerSaver;
 
-    private $answerClearer;
+    private AnswerClearerInterface&m\MockInterface $answerClearer;
 
-    private $questionTextGenerator;
+    private QuestionTextGeneratorInterface&m\MockInterface $questionTextGenerator;
 
-    private $answerSummaryProvider;
+    private AnswerSummaryProviderInterface&m\MockInterface $answerSummaryProvider;
 
-    private $baseFormControlStrategy;
+    private BaseFormControlStrategy $baseFormControlStrategy;
 
     #[\Override]
     public function setUp(): void
@@ -67,7 +67,7 @@ final class BaseFormControlStrategyTest extends MockeryTestCase
 
     public function testGetFrontendType(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             $this->frontendType,
             $this->baseFormControlStrategy->getFrontendType()
         );
@@ -78,16 +78,16 @@ final class BaseFormControlStrategyTest extends MockeryTestCase
         $qaEntity = m::mock(QaEntityInterface::class);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->shouldReceive('getQaEntity')
+        $elementGeneratorContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($qaEntity);
 
         $element = m::mock(ElementInterface::class);
 
-        $this->elementGenerator->shouldReceive('supports')
+        $this->elementGenerator->expects('supports')
             ->with($qaEntity)
             ->andReturn(true);
-        $this->elementGenerator->shouldReceive('generate')
+        $this->elementGenerator->expects('generate')
             ->with($elementGeneratorContext)
             ->andReturn($element);
 
@@ -105,11 +105,11 @@ final class BaseFormControlStrategyTest extends MockeryTestCase
         $qaEntity = m::mock(QaEntityInterface::class);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->shouldReceive('getQaEntity')
+        $elementGeneratorContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($qaEntity);
 
-        $this->elementGenerator->shouldReceive('supports')
+        $this->elementGenerator->expects('supports')
             ->with($qaEntity)
             ->andReturn(false);
 
@@ -122,7 +122,7 @@ final class BaseFormControlStrategyTest extends MockeryTestCase
         $qaEntity = m::mock(QaEntityInterface::class);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($qaEntity);
 
@@ -132,7 +132,7 @@ final class BaseFormControlStrategyTest extends MockeryTestCase
             ]
         ];
 
-        $this->answerSaver->shouldReceive('supports')
+        $this->answerSaver->expects('supports')
             ->with($qaEntity)
             ->andReturnTrue();
         $this->answerSaver->shouldReceive('save')
@@ -140,7 +140,7 @@ final class BaseFormControlStrategyTest extends MockeryTestCase
             ->once()
             ->andReturn($inDestinationName);
 
-        $this->assertEquals(
+        $this->assertSame(
             $outDestinationName,
             $this->baseFormControlStrategy->saveFormData($qaContext, $postData)
         );
@@ -160,7 +160,7 @@ final class BaseFormControlStrategyTest extends MockeryTestCase
         $qaEntity = m::mock(QaEntityInterface::class);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($qaEntity);
 
@@ -170,7 +170,7 @@ final class BaseFormControlStrategyTest extends MockeryTestCase
             ]
         ];
 
-        $this->answerSaver->shouldReceive('supports')
+        $this->answerSaver->expects('supports')
             ->with($qaEntity)
             ->andReturnFalse();
 
@@ -182,16 +182,17 @@ final class BaseFormControlStrategyTest extends MockeryTestCase
         $qaEntity = m::mock(QaEntityInterface::class);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($qaEntity);
 
-        $this->answerClearer->shouldReceive('supports')
+        $this->answerClearer->expects('supports')
             ->with($qaEntity)
             ->andReturnTrue();
         $this->answerClearer->shouldReceive('clear')
             ->with($qaContext)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->baseFormControlStrategy->clearAnswer($qaContext);
     }
@@ -204,11 +205,11 @@ final class BaseFormControlStrategyTest extends MockeryTestCase
         $qaEntity = m::mock(QaEntityInterface::class);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($qaEntity);
 
-        $this->answerClearer->shouldReceive('supports')
+        $this->answerClearer->expects('supports')
             ->with($qaEntity)
             ->andReturnFalse();
 
@@ -220,16 +221,16 @@ final class BaseFormControlStrategyTest extends MockeryTestCase
         $qaEntity = m::mock(QaEntityInterface::class);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($qaEntity);
 
         $questionText = m::mock(QuestionText::class);
 
-        $this->questionTextGenerator->shouldReceive('supports')
+        $this->questionTextGenerator->expects('supports')
             ->with($qaEntity)
             ->andReturnTrue();
-        $this->questionTextGenerator->shouldReceive('generate')
+        $this->questionTextGenerator->expects('generate')
             ->with($qaContext)
             ->andReturn($questionText);
 
@@ -247,11 +248,11 @@ final class BaseFormControlStrategyTest extends MockeryTestCase
         $qaEntity = m::mock(QaEntityInterface::class);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($qaEntity);
 
-        $this->questionTextGenerator->shouldReceive('supports')
+        $this->questionTextGenerator->expects('supports')
             ->with($qaEntity)
             ->andReturnFalse();
 

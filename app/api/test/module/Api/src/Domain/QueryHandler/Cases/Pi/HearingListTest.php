@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Domain\Repository\PiHearing as PiHearingRepo;
 use Dvsa\Olcs\Transfer\Query\Cases\Impounding\ImpoundingList as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Doctrine\ORM\Query;
 
 /**
  * HearingList Test
@@ -37,18 +38,18 @@ final class HearingListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')->with(['pi', 'venue'])->once()->andReturn('foo');
 
-        $this->repoMap['PiHearing']->shouldReceive('fetchList')
-            ->with($query, m::type('integer'))
+        $this->repoMap['PiHearing']->expects('fetchList')
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult]);
 
-        $this->repoMap['PiHearing']->shouldReceive('fetchCount')
+        $this->repoMap['PiHearing']->expects('fetchCount')
             ->with($query)
             ->andReturn($count);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals($result['count'], $count);
-        $this->assertEquals($result['result'], ['foo']);
+        $this->assertSame($result['count'], $count);
+        $this->assertSame($result['result'], ['foo']);
     }
 }

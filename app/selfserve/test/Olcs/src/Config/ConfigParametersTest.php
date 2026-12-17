@@ -21,7 +21,7 @@ use PHPUnit\Framework\TestCase;
  * modules sets static state (e.g. Common\Module's date formats) that would leak into other tests.
  */
 #[RunTestsInSeparateProcesses]
-class ConfigParametersTest extends TestCase
+final class ConfigParametersTest extends TestCase
 {
     public function testMergeListenerResolvesEveryPlaceholder(): void
     {

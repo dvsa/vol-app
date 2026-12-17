@@ -8,6 +8,7 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\Role;
 use Dvsa\Olcs\Transfer\Query\User\RoleList as Qry;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class RoleService
@@ -17,8 +18,7 @@ use Mockery as m;
  */
 final class RoleTest extends AbstractDataServiceTestCase
 {
-    /** @var Role */
-    private $sut;
+    private Role $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -36,7 +36,7 @@ final class RoleTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('Role', $input);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(''));
+        $this->assertSame($expected, $this->sut->fetchListOptions(''));
     }
 
     /**
@@ -53,7 +53,7 @@ final class RoleTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleExpected()
+    private static function getSingleExpected()
     {
         return [
             'role1' => 'role1desc',
@@ -64,7 +64,7 @@ final class RoleTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleSource()
+    private static function getSingleSource()
     {
         return [
             ['id' => 1, 'role' => 'role1', 'description' => 'role1desc'],
@@ -81,18 +81,18 @@ final class RoleTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->twice()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData());
     }
 
     public function testFetchListDataWithException(): void
@@ -104,8 +104,8 @@ final class RoleTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();

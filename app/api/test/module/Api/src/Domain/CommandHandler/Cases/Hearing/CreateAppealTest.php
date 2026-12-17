@@ -107,25 +107,25 @@ final class CreateAppealTest extends AbstractCommandHandlerTestCase
                 'Appeal created'
             ]
         ];
-        $this->assertEquals($expectedResult, $result->toArray());
+        $this->assertSame($expectedResult, $result->toArray());
 
-        $this->assertEquals(99, $savedAppeal->getId());
-        $this->assertEquals($data['appealNo'], $savedAppeal->getAppealNo());
+        $this->assertSame(99, $savedAppeal->getId());
+        $this->assertSame($data['appealNo'], $savedAppeal->getAppealNo());
         $this->assertSame($this->references[Cases::class][24], $savedAppeal->getCase());
         $this->assertSame($data['deadlineDate'], $savedAppeal->getDeadlineDate()->format('Y-m-d'));
         $this->assertSame($data['appealDate'], $savedAppeal->getAppealDate()->format('Y-m-d'));
         $this->assertSame($this->refData['appeal_r_lic_non_pi'], $savedAppeal->getReason());
-        $this->assertEquals($data['outlineGround'], $savedAppeal->getOutlineGround());
+        $this->assertSame($data['outlineGround'], $savedAppeal->getOutlineGround());
         $this->assertSame($data['hearingDate'], $savedAppeal->getHearingDate()->format('Y-m-d'));
         $this->assertSame($data['decisionDate'], $savedAppeal->getDecisionDate()->format('Y-m-d'));
         $this->assertSame($data['papersDueDate'], $savedAppeal->getPapersDueDate()->format('Y-m-d'));
         $this->assertSame($data['papersDueTcDate'], $savedAppeal->getPapersDueTcDate()->format('Y-m-d'));
         $this->assertSame($data['papersSentDate'], $savedAppeal->getPapersSentDate()->format('Y-m-d'));
         $this->assertSame($data['papersSentTcDate'], $savedAppeal->getPapersSentTcDate()->format('Y-m-d'));
-        $this->assertEquals($data['comment'], $savedAppeal->getComment());
+        $this->assertSame($data['comment'], $savedAppeal->getComment());
         $this->assertSame($this->refData['appeal_o_dis'], $savedAppeal->getOutcome());
         $this->assertSame($data['withdrawnDate'], $savedAppeal->getWithdrawnDate()->format('Y-m-d'));
-        $this->assertEquals($data['dvsaNotified'], $savedAppeal->getDvsaNotified());
+        $this->assertSame($data['dvsaNotified'], $savedAppeal->getDvsaNotified());
     }
 
     public function testHandleCommandWithoutOptional(): void
@@ -171,10 +171,10 @@ final class CreateAppealTest extends AbstractCommandHandlerTestCase
                 'Appeal created'
             ]
         ];
-        $this->assertEquals($expectedResult, $result->toArray());
+        $this->assertSame($expectedResult, $result->toArray());
 
-        $this->assertEquals(99, $savedAppeal->getId());
-        $this->assertEquals($data['appealNo'], $savedAppeal->getAppealNo());
+        $this->assertSame(99, $savedAppeal->getId());
+        $this->assertSame($data['appealNo'], $savedAppeal->getAppealNo());
         $this->assertSame($this->references[Cases::class][24], $savedAppeal->getCase());
         $this->assertNull($savedAppeal->getDeadlineDate());
         $this->assertSame($data['appealDate'], $savedAppeal->getAppealDate()->format('Y-m-d'));
@@ -189,7 +189,7 @@ final class CreateAppealTest extends AbstractCommandHandlerTestCase
         $this->assertNull($savedAppeal->getComment());
         $this->assertNull($savedAppeal->getOutcome());
         $this->assertNull($savedAppeal->getWithdrawnDate());
-        $this->assertEquals($data['dvsaNotified'], $savedAppeal->getDvsaNotified());
+        $this->assertSame($data['dvsaNotified'], $savedAppeal->getDvsaNotified());
     }
 
     public function testHandleCommandExistingAppeal(): void

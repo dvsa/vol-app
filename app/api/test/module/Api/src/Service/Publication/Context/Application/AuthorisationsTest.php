@@ -19,16 +19,13 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class AuthorisationsTest extends MockeryTestCase
 {
-    /**
-     * @var Authorisations
-     */
-    private $sut;
+    private Authorisations $sut;
 
-    private $application;
+    private Application&m\MockInterface $application;
 
-    private $publicationLink;
+    private PublicationLink&m\MockInterface $publicationLink;
 
-    private $context;
+    private ArrayObject $context;
 
     public function setUp(): void
     {
@@ -39,7 +36,7 @@ final class AuthorisationsTest extends MockeryTestCase
         $this->application = m::mock(Application::class);
 
         $this->publicationLink = m::mock(PublicationLink::class);
-        $this->publicationLink->shouldReceive('getApplication')
+        $this->publicationLink->expects('getApplication')
             ->withNoArgs()
             ->andReturn($this->application);
 
@@ -52,7 +49,7 @@ final class AuthorisationsTest extends MockeryTestCase
     public function testSetContextWhenTotAuthLgvVehiclesNumeric(mixed $totAuthLgvVehicles, mixed $expectedAuthorisationText): void
     {
         $this->application->shouldReceive('getTotAuthLgvVehicles')
-            ->withNoArgs()
+            ->withNoArgs()->twice()
             ->andReturn($totAuthLgvVehicles);
 
         $this->assertSame(
@@ -72,7 +69,7 @@ final class AuthorisationsTest extends MockeryTestCase
 
     public function testDoNothingWhenTotAuthLgvVehiclesNull(): void
     {
-        $this->application->shouldReceive('getTotAuthLgvVehicles')
+        $this->application->expects('getTotAuthLgvVehicles')
             ->withNoArgs()
             ->andReturnNull();
 

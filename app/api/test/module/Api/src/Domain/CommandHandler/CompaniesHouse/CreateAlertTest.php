@@ -78,8 +78,8 @@ final class CreateAlertTest extends AbstractCommandHandlerTestCase
 
         // assertions
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals(['companiesHouseAlert69' => 69, 'companiesHouseAlert70' => 70], $result->getIds());
-        $this->assertEquals(
+        $this->assertSame(['companiesHouseAlert69' => 69, 'companiesHouseAlert70' => 70], $result->getIds());
+        $this->assertSame(
             [
                 'Alert created: ["reason_foo","reason_bar"]',
                 'Alert created: ["reason_foo","reason_bar"]'
@@ -87,10 +87,10 @@ final class CreateAlertTest extends AbstractCommandHandlerTestCase
             $result->getMessages()
         );
 
-        $this->assertEquals($companyNumber, $alert->getCompanyOrLlpNo());
+        $this->assertSame($companyNumber, $alert->getCompanyOrLlpNo());
         $this->assertCount(2, $alert->getReasons());
-        $this->assertEquals('reason_foo', $alert->getReasons()[0]->getReasonType()->getId());
-        $this->assertEquals('reason_bar', $alert->getReasons()[1]->getReasonType()->getId());
+        $this->assertSame('reason_foo', $alert->getReasons()[0]->getReasonType()->getId());
+        $this->assertSame('reason_bar', $alert->getReasons()[1]->getReasonType()->getId());
     }
 
     public function testHandleCommandNoOrganisation(): void
@@ -115,7 +115,7 @@ final class CreateAlertTest extends AbstractCommandHandlerTestCase
 
         // assertions
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals(
+        $this->assertSame(
             ['Organisation(s) not found for company 01234567, no alert created'],
             $result->getMessages()
         );

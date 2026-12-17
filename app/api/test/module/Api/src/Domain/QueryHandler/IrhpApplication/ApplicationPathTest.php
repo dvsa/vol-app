@@ -11,10 +11,11 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpApplication as IrhpApplicationEntity;
 use Dvsa\Olcs\Api\Entity\Generic\ApplicationPath as ApplicationPathEntity;
 use Dvsa\Olcs\Api\Entity\Generic\ApplicationStep as ApplicationStepEntity;
 use Dvsa\Olcs\Api\Service\Qa\Element\FormFragment;
-use Dvsa\Olcs\Api\Service\Qa\Element\FormFragmentGenerator;
 use Dvsa\Olcs\Transfer\Query\IrhpApplication\ApplicationPath as ApplicationPathQry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Service\Qa\Structure\FormFragmentGenerator;
+use Doctrine\Common\Collections\ArrayCollection;
 
 final class ApplicationPathTest extends QueryHandlerTestCase
 {
@@ -25,7 +26,7 @@ final class ApplicationPathTest extends QueryHandlerTestCase
         $this->mockRepo('IrhpApplication', IrhpApplicationRepo::class);
 
         $this->mockedSmServices = [
-            'QaFormFragmentGenerator' => m::mock(SelfservePageGenerator::class),
+            'QaFormFragmentGenerator' => m::mock(FormFragmentGenerator::class),
         ];
 
         parent::setUp();
@@ -52,20 +53,22 @@ final class ApplicationPathTest extends QueryHandlerTestCase
         ];
 
         $applicationPathEntity = m::mock(ApplicationPathEntity::class);
-        $applicationPathEntity->shouldReceive('getApplicationSteps->getValues')
+        $applicationSteps = m::mock(ArrayCollection::class);
+        $applicationPathEntity->expects('getApplicationSteps')->withNoArgs()->andReturn($applicationSteps);
+        $applicationSteps->expects('getValues')->withNoArgs()
             ->andReturn($applicationStepEntities);
 
         $irhpApplicationEntity = m::mock(IrhpApplicationEntity::class);
-        $irhpApplicationEntity->shouldReceive('getActiveApplicationPath')
+        $irhpApplicationEntity->expects('getActiveApplicationPath')->withNoArgs()
             ->andReturn($applicationPathEntity);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrhpApplication']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($irhpApplicationEntity);
 
-        $formFragment = m::mock(FormFragment::class);
+        $formFragment = m::mock(\Dvsa\Olcs\Api\Service\Qa\Structure\FormFragment::class);
         $formFragmentRepresentation = ['formFragmentRepresentation'];
-        $formFragment->shouldReceive('getRepresentation')
+        $formFragment->expects('getRepresentation')->withNoArgs()
             ->andReturn($formFragmentRepresentation);
 
         $this->mockedSmServices['QaFormFragmentGenerator']->shouldReceive('generate')
@@ -73,7 +76,7 @@ final class ApplicationPathTest extends QueryHandlerTestCase
             ->once()
             ->andReturn($formFragment);
 
-        $this->assertEquals(
+        $this->assertSame(
             $formFragmentRepresentation,
             $this->sut->handleQuery($query)
         );

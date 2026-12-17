@@ -15,8 +15,8 @@ final class FileContentTest extends \PHPUnit\Framework\TestCase
 
         $fileContent = new FileContent('foo.pdf', $mimeType);
 
-        $this->assertEquals('foo.pdf', $fileContent->getFileName());
-        $this->assertEquals($mimeType, $fileContent->getMimeType());
+        $this->assertSame('foo.pdf', $fileContent->getFileName());
+        $this->assertSame($mimeType, $fileContent->getMimeType());
         $this->assertSame('foo.pdf', (string)$fileContent);
     }
 }

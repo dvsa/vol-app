@@ -45,7 +45,7 @@ final class RemoveLicenceStatusRulesForLicenceTest extends AbstractCommandHandle
     public function testHandleCommand(): void
     {
         $data = [
-            'licence' => m::mock(Licence::class)->shouldReceive('getId')->getMock()
+            'licence' => m::mock(Licence::class)
         ];
 
         $command = Cmd::create($data);
@@ -53,7 +53,8 @@ final class RemoveLicenceStatusRulesForLicenceTest extends AbstractCommandHandle
         $this->repoMap['Licence']
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(LicenceEntity::class));
+            ->with(m::type(LicenceEntity::class))
+            ->andReturnNull();
 
         $this->repoMap['LicenceStatusRule']
             ->shouldReceive('fetchForLicence')
@@ -61,16 +62,17 @@ final class RemoveLicenceStatusRulesForLicenceTest extends AbstractCommandHandle
             ->andReturn(
                 [
                     m::mock(LicenceStatusRule::class)
-                        ->shouldReceive('getId')
+                        ->shouldReceive('getId')->withNoArgs()
                         ->once()
                         ->andReturn(1)
-                        ->shouldReceive('getLicence')
+                        ->shouldReceive('getLicence')->withNoArgs()
                         ->once()
                         ->andReturn(
                             m::mock(LicenceEntity::class)
                                 ->shouldReceive('setDecisions')
                                 ->once()
-                                ->with(m::type(ArrayCollection::class))->getMock()
+                                ->with(m::type(ArrayCollection::class))
+                                ->andReturnNull()->getMock()
                         )->getMock()
                 ]
             );
@@ -86,6 +88,6 @@ final class RemoveLicenceStatusRulesForLicenceTest extends AbstractCommandHandle
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

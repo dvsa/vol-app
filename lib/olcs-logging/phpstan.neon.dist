@@ -5,3 +5,4 @@ parameters:
     - test
 includes:
   - vendor/phpstan/phpstan-mockery/extension.neon
+  - ../../tools/phpstan/mockery-rules.php

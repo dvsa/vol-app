@@ -11,6 +11,7 @@ use Olcs\Service\Cookie\CookieReader;
 use Olcs\Service\Cookie\CookieState;
 use Laminas\Http\Header\Cookie;
 use Laminas\Mvc\MvcEvent;
+use Laminas\Router\RouteMatch;
 
 final class BannerVisibilityProviderTest extends MockeryTestCase
 {
@@ -33,7 +34,9 @@ final class BannerVisibilityProviderTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpFalseOnExemptRoute')]
     public function testFalseOnExemptRoute(string $routeName): void
     {
-        $this->mvcEvent->shouldReceive('getRouteMatch->getMatchedRouteName')
+        $routeMatch = m::mock(RouteMatch::class);
+        $this->mvcEvent->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
+        $routeMatch->expects('getMatchedRouteName')
             ->withNoArgs()
             ->andReturn($routeName);
 
@@ -57,24 +60,28 @@ final class BannerVisibilityProviderTest extends MockeryTestCase
     {
         $cookie = m::mock(Cookie::class);
 
-        $this->mvcEvent->shouldReceive('getRouteMatch->getMatchedRouteName')
+        $routeMatch = m::mock(RouteMatch::class);
+        $this->mvcEvent->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
+        $routeMatch->expects('getMatchedRouteName')
             ->withNoArgs()
             ->andReturn('route66');
 
-        $this->mvcEvent->shouldReceive('getRequest->getCookie')
+        $request = m::mock();
+        $this->mvcEvent->expects('getRequest')->withNoArgs()->andReturn($request);
+        $request->expects('getCookie')
             ->withNoArgs()
             ->andReturn($cookie);
 
         $cookieState = m::mock(CookieState::class);
-        $cookieState->shouldReceive('isValid')
+        $cookieState->expects('isValid')
             ->withNoArgs()
             ->andReturn($cookieStateIsValid);
 
-        $this->cookieReader->shouldReceive('getState')
+        $this->cookieReader->expects('getState')
             ->with($cookie)
             ->andReturn($cookieState);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->shouldDisplay($this->mvcEvent)
         );

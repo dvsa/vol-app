@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\Vehicle\UpdateSection26 as CommandHandle
 use Dvsa\Olcs\Transfer\Command\Vehicle\UpdateSection26 as Cmd;
 use Dvsa\Olcs\Api\Domain\Command\Result;
 use Dvsa\Olcs\Api\Entity\Vehicle\Vehicle;
+use Dvsa\Olcs\Db\Service\Search\Search;
 
 /**
  * UpdateSection26Test
@@ -24,7 +25,7 @@ final class UpdateSection26Test extends AbstractCommandHandlerTestCase
         $this->mockRepo('Vehicle', \Dvsa\Olcs\Api\Domain\Repository\Vehicle::class);
 
         $this->mockedSmServices = [
-            'Elasticsearch\Search' => m::mock()
+            'Elasticsearch\Search' => m::mock(Search::class)
         ];
 
         parent::setUp();
@@ -61,9 +62,9 @@ final class UpdateSection26Test extends AbstractCommandHandlerTestCase
         $this->repoMap['Vehicle']->shouldReceive('fetchById')->with(222)->once()->andReturn($vehicle222);
         $this->repoMap['Vehicle']->shouldReceive('fetchById')->with(333)->once()->andReturn($vehicle333);
 
-        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle111)->once();
-        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle222)->once();
-        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle333)->once();
+        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle111)->once()->andReturnNull();
+        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle222)->once()->andReturnNull();
+        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle333)->once()->andReturnNull();
 
         $this->mockedSmServices['Elasticsearch\Search']->shouldReceive('updateVehicleSection26')->
             with($data['ids'], true)->once()->andReturn(true);
@@ -82,7 +83,7 @@ final class UpdateSection26Test extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandN(): void
@@ -106,9 +107,9 @@ final class UpdateSection26Test extends AbstractCommandHandlerTestCase
         $this->repoMap['Vehicle']->shouldReceive('fetchById')->with(222)->once()->andReturn($vehicle222);
         $this->repoMap['Vehicle']->shouldReceive('fetchById')->with(333)->once()->andReturn($vehicle333);
 
-        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle111)->once();
-        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle222)->once();
-        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle333)->once();
+        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle111)->once()->andReturnNull();
+        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle222)->once()->andReturnNull();
+        $this->repoMap['Vehicle']->shouldReceive('save')->with($vehicle333)->once()->andReturnNull();
 
         $this->mockedSmServices['Elasticsearch\Search']->shouldReceive('updateVehicleSection26')->
             with($data['ids'], false)->once()->andReturn(false);
@@ -127,6 +128,6 @@ final class UpdateSection26Test extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

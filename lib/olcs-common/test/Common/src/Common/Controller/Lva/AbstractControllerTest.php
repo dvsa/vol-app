@@ -18,7 +18,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-class AbstractControllerTest extends MockeryTestCase
+final class AbstractControllerTest extends MockeryTestCase
 {
     #[DataProvider('dispatchProvider')]
     public function testToggleGateIsOptInAndCannotBeSkipped(
@@ -30,19 +30,19 @@ class AbstractControllerTest extends MockeryTestCase
         $event = $this->createEvent($sut, $skipPreDispatch);
 
         if ($toggleAware) {
-            $sut->shouldReceive('featuresEnabled')->with([], $event)->once()->andReturn($enabled);
+            $sut->shouldAllowMockingMethod('featuresEnabled')->shouldReceive('featuresEnabled')->with([], $event)->once()->andReturn($enabled);
         } else {
-            $sut->shouldNotReceive('featuresEnabled');
+            $sut->shouldAllowMockingMethod('featuresEnabled')->shouldNotReceive('featuresEnabled');
         }
 
         $allowed = !$toggleAware || $enabled;
         if ($allowed) {
             $view = new ViewModel();
-            $sut->shouldReceive('maybeTranslateForNi')->once();
-            $sut->shouldReceive('indexAction')->once()->andReturn($view);
+            $sut->shouldReceive('maybeTranslateForNi')->withNoArgs()->once()->andReturnNull();
+            $sut->shouldReceive('indexAction')->withNoArgs()->once()->andReturn($view);
             $sut->shouldNotReceive('notFoundAction');
             if (!$skipPreDispatch) {
-                $sut->shouldReceive('preDispatch')->once()->andReturnNull();
+                $sut->shouldReceive('preDispatch')->withNoArgs()->once()->andReturnNull();
             } else {
                 $sut->shouldNotReceive('preDispatch');
             }
@@ -87,9 +87,9 @@ class AbstractControllerTest extends MockeryTestCase
         $event = $this->createEvent($sut, false);
         $redirect = new Response();
         $redirect->setStatusCode(302);
-        $sut->shouldReceive('featuresEnabled')->with([], $event)->once()->andReturnTrue();
-        $sut->shouldReceive('maybeTranslateForNi')->once();
-        $sut->shouldReceive('preDispatch')->once()->andReturn($redirect);
+        $sut->shouldAllowMockingMethod('featuresEnabled')->shouldReceive('featuresEnabled')->with([], $event)->once()->andReturnTrue();
+        $sut->shouldReceive('maybeTranslateForNi')->withNoArgs()->once()->andReturnNull();
+        $sut->shouldReceive('preDispatch')->withNoArgs()->once()->andReturn($redirect);
         $sut->shouldNotReceive('indexAction');
 
         self::assertSame($redirect, $sut->onDispatch($event));
@@ -99,7 +99,7 @@ class AbstractControllerTest extends MockeryTestCase
     public function testMissingRouteMatchStillThrows(): void
     {
         $sut = $this->createController(true);
-        $sut->shouldNotReceive('featuresEnabled');
+        $sut->shouldAllowMockingMethod('featuresEnabled')->shouldNotReceive('featuresEnabled');
 
         $this->expectException(DomainException::class);
         $sut->onDispatch(new MvcEvent());

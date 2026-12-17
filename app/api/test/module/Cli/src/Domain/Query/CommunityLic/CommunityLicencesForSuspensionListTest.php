@@ -19,6 +19,6 @@ final class CommunityLicencesForSuspensionListTest extends \PHPUnit\Framework\Te
             'date' => 'foo'
         ];
         $command = CommunityLicencesForSuspensionList::create($params);
-        $this->assertEquals('foo', $command->getDate());
+        $this->assertSame('foo', $command->getDate());
     }
 }

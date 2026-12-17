@@ -6,6 +6,7 @@ namespace Dvsa\OlcsTest\Api\Domain\CommandHandler\Auth;
 
 use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\RefreshTokens;
 use Dvsa\Olcs\Api\Domain\Repository\User;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\AuthenticationServiceInterface;
 use Dvsa\Olcs\Transfer\Command\Auth\RefreshTokens as RefreshTokenCommand;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
@@ -51,7 +52,7 @@ final class RefreshTokenTest extends AbstractCommandHandlerTestCase
         $this->setUpSut();
 
         $adapter = $this->adapter();
-        $adapter->shouldReceive('refreshToken')
+        $adapter->expects('refreshToken')
             ->with($this->token, $this->username)
             ->andReturn(new Result(1, $this->identity(), [], []));
 
@@ -82,7 +83,7 @@ final class RefreshTokenTest extends AbstractCommandHandlerTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new RefreshTokens($this->adapter());
 
@@ -100,13 +101,12 @@ final class RefreshTokenTest extends AbstractCommandHandlerTestCase
     }
 
     /**
-     * @return ValidatableAdapterInterface|m\LegacyMockInterface|m\MockInterface
+     * @return IdentityProviderAdapterInterface|m\LegacyMockInterface|m\MockInterface
      */
-    protected function adapter(): ValidatableAdapterInterface
+    private function adapter(): IdentityProviderAdapterInterface
     {
         if (!$this->serviceManager->has(ValidatableAdapterInterface::class)) {
-            $adapter = m::mock(ValidatableAdapterInterface::class);
-            $adapter->shouldIgnoreMissing();
+            $adapter = m::mock(IdentityProviderAdapterInterface::class);
             $this->serviceManager->setService(ValidatableAdapterInterface::class, $adapter);
         }
 
@@ -116,18 +116,14 @@ final class RefreshTokenTest extends AbstractCommandHandlerTestCase
     /**
      * @return m\MockInterface|AuthorizationService
      */
-    protected function authService(): m\MockInterface
+    private function authService(): m\MockInterface
     {
         if (! $this->serviceManager()->has(AuthorizationService::class)) {
             $instance = $this->setUpMockService(AuthorizationService::class);
 
             $mockUser = m::mock(\Dvsa\Olcs\Api\Entity\User\User::class);
-            $mockUser->allows('getLoginId')->withNoArgs()->andReturn($this->username);
 
             $identity = m::mock(IdentityInterface::class);
-            $identity->allows('getUser')->withNoArgs()->andReturn($mockUser);
-
-            $instance->allows('getIdentity')->withNoArgs()->andReturn($identity);
 
             $this->serviceManager()->setService(AuthorizationService::class, $instance);
         }
@@ -137,7 +133,7 @@ final class RefreshTokenTest extends AbstractCommandHandlerTestCase
     /**
      * @return MockInterface|User
      */
-    protected function userRepository(): mixed
+    private function userRepository(): mixed
     {
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('User')) {

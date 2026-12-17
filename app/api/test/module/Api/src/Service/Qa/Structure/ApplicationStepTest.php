@@ -25,13 +25,13 @@ final class ApplicationStepTest extends MockeryTestCase
 
     public const string SLUG = 'slug';
 
-    private $elementRepresentation;
+    private array $elementRepresentation;
 
-    private $validatorListRepresentation;
+    private array $validatorListRepresentation;
 
-    private $element;
+    private ElementInterface&m\MockInterface $element;
 
-    private $validatorList;
+    private ValidatorList&m\MockInterface $validatorList;
 
     #[\Override]
     public function setUp(): void
@@ -40,11 +40,11 @@ final class ApplicationStepTest extends MockeryTestCase
         $this->validatorListRepresentation = ['validatorListRepresentation'];
 
         $this->element = m::mock(ElementInterface::class);
-        $this->element->shouldReceive('getRepresentation')
+        $this->element->shouldReceive('getRepresentation')->withNoArgs()
             ->andReturn($this->elementRepresentation);
 
         $this->validatorList = m::mock(ValidatorList::class);
-        $this->validatorList->shouldReceive('getRepresentation')
+        $this->validatorList->shouldReceive('getRepresentation')->withNoArgs()
             ->andReturn($this->validatorListRepresentation);
     }
 
@@ -71,7 +71,7 @@ final class ApplicationStepTest extends MockeryTestCase
             $this->validatorList
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $applicationStep->getRepresentation()
         );

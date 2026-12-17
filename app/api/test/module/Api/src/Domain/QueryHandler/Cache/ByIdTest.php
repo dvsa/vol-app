@@ -26,10 +26,12 @@ final class ByIdTest extends QueryHandlerTestCase
         $this->sut = m::mock(Handler::class)->makePartial()->shouldAllowMockingProtectedMethods();
 
         $mockUser = m::mock(User::class);
-        $mockUser->expects('isAnonymous')->andReturnTrue();
+        $mockUser->expects('isAnonymous')->withNoArgs()->andReturnTrue();
 
         $authService = m::mock(AuthorizationService::class);
-        $authService->expects('getIdentity->getUser')->andReturn($mockUser);
+        $identity = m::mock();
+        $authService->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()->andReturn($mockUser);
 
         $this->mockedSmServices = [
             CacheEncryption::class => m::mock(CacheEncryption::class),
@@ -56,8 +58,8 @@ final class ByIdTest extends QueryHandlerTestCase
 
         $queryHandler->expects('handleQuery')
             ->with(m::type(TranslationKeyQry::class))
-            ->andReturnUsing(function ($childQuery) use ($cacheId, $uniqueId, $cacheValue) {
-                $this->assertEquals($uniqueId, $childQuery->getUniqueId());
+            ->andReturnUsing(function (TranslationKeyQry $childQuery) use ($cacheId, $uniqueId, $cacheValue) {
+                $this->assertSame($uniqueId, $childQuery->getUniqueId());
 
                 return $cacheValue;
             });
@@ -73,10 +75,11 @@ final class ByIdTest extends QueryHandlerTestCase
 
         $this->mockedSmServices[CacheEncryption::class]
             ->expects('setCustomItem')
-            ->with($cacheId, $cacheValue, $uniqueId);
+            ->with($cacheId, $cacheValue, $uniqueId)
+            ->andReturn(false);
 
         $query = ByIdQry::create($queryParams);
-        $this->assertEquals($cacheValue, $this->sut->handleQuery($query));
+        $this->assertSame($cacheValue, $this->sut->handleQuery($query));
     }
 
     public static function shouldRegenProvider(): \Iterator
@@ -108,7 +111,7 @@ final class ByIdTest extends QueryHandlerTestCase
             ->andReturn($cacheValue);
 
         $query = ByIdQry::create($queryParams);
-        $this->assertEquals($cacheValue, $this->sut->handleQuery($query));
+        $this->assertSame($cacheValue, $this->sut->handleQuery($query));
     }
 
     public function testHandleQueryNoPermission(): void

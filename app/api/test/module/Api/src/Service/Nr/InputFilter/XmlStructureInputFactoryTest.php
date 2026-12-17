@@ -33,18 +33,18 @@ final class XmlStructureInputFactoryTest extends TestCase
         ];
 
         $mockXsdValidator = m::mock(\Laminas\Validator\AbstractValidator::class);
-        $mockXsdValidator->shouldReceive('setXsd')->once()->with($xmlNs . $erruVersion);
-        $mockXsdValidator->shouldReceive('setMaxErrors')->once()->with($maxSchemaErrors);
-        $mockXsdValidator->shouldReceive('setXmlMessageExclude')->once()->with($xmlExclude);
+        $mockXsdValidator->shouldAllowMockingMethod('setXsd')->shouldReceive('setXsd')->once()->with($xmlNs . $erruVersion)->andReturnNull();
+        $mockXsdValidator->shouldAllowMockingMethod('setMaxErrors')->shouldReceive('setMaxErrors')->once()->with($maxSchemaErrors)->andReturnNull();
+        $mockXsdValidator->shouldAllowMockingMethod('setXmlMessageExclude')->shouldReceive('setXmlMessageExclude')->once()->with($xmlExclude)->andReturnNull();
 
         $mockFilter = m::mock(\Laminas\Filter\AbstractFilter::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('FilterManager')->andReturnSelf();
-        $mockSl->shouldReceive('get')->with('ValidatorManager')->andReturnSelf();
+        $mockSl->expects('get')->with('FilterManager')->andReturnSelf();
+        $mockSl->expects('get')->with('ValidatorManager')->andReturnSelf();
         $mockSl->shouldReceive('get')->with('config')->once()->andReturn($config);
-        $mockSl->shouldReceive('get')->with(ParseXmlString::class)->andReturn($mockFilter);
-        $mockSl->shouldReceive('get')->with(Xsd::class)->andReturn($mockXsdValidator);
+        $mockSl->expects('get')->with(ParseXmlString::class)->andReturn($mockFilter);
+        $mockSl->expects('get')->with(Xsd::class)->andReturn($mockXsdValidator);
 
         $sut = new XmlStructureInputFactory();
         $service = $sut->__invoke($mockSl, Input::class);

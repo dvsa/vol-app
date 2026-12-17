@@ -15,7 +15,7 @@ use Mockery as m;
 
 final class EmailTest extends AbstractCommandHandlerTestCase
 {
-    private $mockFileUploader;
+    private ContentStoreFileUploader&m\MockInterface $mockFileUploader;
 
     public function setUp(): void
     {
@@ -89,12 +89,12 @@ final class EmailTest extends AbstractCommandHandlerTestCase
 
         $command = m::mock(CommandInterface::class);
 
-        $command->shouldReceive('getDocumentIdentifier')
+        $command->shouldAllowMockingMethod('getDocumentIdentifier')->shouldReceive('getDocumentIdentifier')
             ->once()
             ->withNoArgs()
             ->andReturn($documentIdentifier);
 
-        $command->shouldReceive('getTemplateName')
+        $command->shouldAllowMockingMethod('getTemplateName')->shouldReceive('getTemplateName')
             ->once()
             ->withNoArgs()
             ->andReturn('template-name');
@@ -109,6 +109,6 @@ final class EmailTest extends AbstractCommandHandlerTestCase
             'Processing completed successfully',
         ];
 
-        $this->assertEquals($expectedMessages, $result->getMessages());
+        $this->assertSame($expectedMessages, $result->getMessages());
     }
 }

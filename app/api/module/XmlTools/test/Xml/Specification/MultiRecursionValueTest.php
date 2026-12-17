@@ -13,7 +13,7 @@ use Mockery as m;
  * Class MultiRecursionValueTest
  * @package OlcsTest\XmlTools\Xml\Specification
  */
-class MultiRecursionValueTest extends TestCase
+final class MultiRecursionValueTest extends TestCase
 {
     public function testApply(): void
     {
@@ -36,6 +36,6 @@ class MultiRecursionValueTest extends TestCase
 
         $result = $multiRecursionValue->apply($element);
 
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 }

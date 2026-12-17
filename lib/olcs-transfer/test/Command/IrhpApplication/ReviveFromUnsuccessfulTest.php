@@ -11,12 +11,12 @@ use Dvsa\Olcs\Transfer\Command\IrhpApplication\ReviveFromUnsuccessful;
  */
 final class ReviveFromUnsuccessfulTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = ['id' => 116];
 
         $command = ReviveFromUnsuccessful::create($data);
 
-        $this->assertEquals(116, $command->getId());
+        $this->assertSame(116, $command->getId());
     }
 }

@@ -42,11 +42,11 @@ final class TrafficAreaListTest extends QueryHandlerTestCase
         $this->expectedUserDataCacheCall($userData);
 
         $trafficArea = m::mock(TrafficAreaEntity::class);
-        $trafficArea->shouldReceive('serialize')->once()->andReturn('SERIALIZED');
+        $trafficArea->shouldReceive('serialize')->with([])->once()->andReturn('SERIALIZED');
 
-        $this->repoMap['TrafficArea']->shouldReceive('fetchList')
+        $this->repoMap['TrafficArea']->expects('fetchList')
             ->with($query, \Doctrine\ORM\Query::HYDRATE_OBJECT)->andReturn([$trafficArea]);
-        $this->repoMap['TrafficArea']->shouldReceive('fetchCount')->with($query)->andReturn('COUNT');
+        $this->repoMap['TrafficArea']->expects('fetchCount')->with($query)->andReturn('COUNT');
 
         $result = $this->sut->handleQuery($query);
 

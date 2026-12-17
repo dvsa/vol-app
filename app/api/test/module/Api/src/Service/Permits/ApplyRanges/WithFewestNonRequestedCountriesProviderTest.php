@@ -32,7 +32,7 @@ final class WithFewestNonRequestedCountriesProviderTest extends MockeryTestCase
         $applicationCountryIds = ['GR', 'IT'];
 
         $restrictedCountryIdsProvider = m::mock(RestrictedCountryIdsProvider::class);
-        $restrictedCountryIdsProvider->shouldReceive('getIds')
+        $restrictedCountryIdsProvider->expects('getIds')->withNoArgs()
             ->andReturn(['AT', 'GR', 'HU', 'IT', 'RU']);
 
         $withFewestNonRequestedCountriesProvider = new WithFewestNonRequestedCountriesProvider(
@@ -41,7 +41,7 @@ final class WithFewestNonRequestedCountriesProviderTest extends MockeryTestCase
 
         $expectedRanges = [$range2, $range8];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRanges,
             $withFewestNonRequestedCountriesProvider->getRanges($applicationCountryIds, $ranges)
         );

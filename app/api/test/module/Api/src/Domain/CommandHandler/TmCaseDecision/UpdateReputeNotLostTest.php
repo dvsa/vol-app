@@ -62,7 +62,8 @@ final class UpdateReputeNotLostTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['TmCaseDecision']->shouldReceive('save')
             ->once()
-            ->with(m::type(TmCaseDecisionEntity::class));
+            ->with(m::type(TmCaseDecisionEntity::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -75,7 +76,7 @@ final class UpdateReputeNotLostTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandThrowsIncorrectActionException(): void

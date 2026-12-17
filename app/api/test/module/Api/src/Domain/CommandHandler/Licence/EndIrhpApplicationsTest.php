@@ -23,6 +23,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpApplication\CancelApplication;
 use Dvsa\Olcs\Transfer\Command\IrhpApplication\Withdraw;
 use Dvsa\Olcs\Api\Domain\Command\Licence\EndIrhpApplications as Command;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * EndIrhpApplicationsTest
@@ -47,28 +48,34 @@ final class EndIrhpApplicationsTest extends AbstractCommandHandlerTestCase
 
         $irhpApplicationNotYetSubmittedId = 22;
         $irhpApplicationNotYetSubmitted = m::mock(IrhpApplication::class);
-        $irhpApplicationNotYetSubmitted->shouldReceive('getId')
+        $irhpApplicationNotYetSubmitted->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplicationNotYetSubmittedId);
-        $irhpApplicationNotYetSubmitted->shouldReceive('getStatus->getId')
+        $status = m::mock(RefData::class);
+        $irhpApplicationNotYetSubmitted->expects('getStatus')->withNoArgs()->andReturn($status);
+        $status->expects('getId')
             ->withNoArgs()
             ->andReturn(IrhpInterface::STATUS_NOT_YET_SUBMITTED);
 
         $irhpApplicationUnderConsiderationId = 45;
         $irhpApplicationUnderConsideration = m::mock(IrhpApplication::class);
-        $irhpApplicationUnderConsideration->shouldReceive('getId')
+        $irhpApplicationUnderConsideration->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplicationUnderConsiderationId);
-        $irhpApplicationUnderConsideration->shouldReceive('getStatus->getId')
+        $statusMock = m::mock(RefData::class);
+        $irhpApplicationUnderConsideration->expects('getStatus')->withNoArgs()->andReturn($statusMock);
+        $statusMock->expects('getId')
             ->withNoArgs()
             ->andReturn(IrhpInterface::STATUS_UNDER_CONSIDERATION);
 
         $irhpApplicationAwaitingFeeId = 83;
         $irhpApplicationAwaitingFee = m::mock(IrhpApplication::class);
-        $irhpApplicationAwaitingFee->shouldReceive('getId')
+        $irhpApplicationAwaitingFee->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplicationAwaitingFeeId);
-        $irhpApplicationAwaitingFee->shouldReceive('getStatus->getId')
+        $statusMock2 = m::mock(RefData::class);
+        $irhpApplicationAwaitingFee->expects('getStatus')->withNoArgs()->andReturn($statusMock2);
+        $statusMock2->expects('getId')
             ->withNoArgs()
             ->andReturn(IrhpInterface::STATUS_AWAITING_FEE);
 
@@ -77,11 +84,11 @@ final class EndIrhpApplicationsTest extends AbstractCommandHandlerTestCase
         );
 
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('getOngoingIrhpApplications')
+        $licence->expects('getOngoingIrhpApplications')
             ->withNoArgs()
             ->andReturn($ongoingIrhpApplications);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with($licenceId)
             ->andReturn($licence);
 
@@ -117,7 +124,7 @@ final class EndIrhpApplicationsTest extends AbstractCommandHandlerTestCase
         );
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['Cleared IRHP applications for licence 52'],
             $result->getMessages()
         );

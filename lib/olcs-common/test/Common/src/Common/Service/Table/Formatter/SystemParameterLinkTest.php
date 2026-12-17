@@ -46,7 +46,7 @@ final class SystemParameterLinkTest extends TestCase
         ];
 
         $this->urlHelper
-                    ->shouldReceive('fromRoute')
+                    ->expects('fromRoute')
                     ->with(
                         'admin-dashboard/admin-system-parameters',
                         [
@@ -56,7 +56,7 @@ final class SystemParameterLinkTest extends TestCase
                     )
                     ->andReturn('SYSTEM_PARAMETER_EDIT_URL');
 
-        $this->assertEquals(
+        $this->assertSame(
             '<a href="SYSTEM_PARAMETER_EDIT_URL" class="govuk-link js-modal-ajax">1</a>',
             $this->sut->format($data, [])
         );

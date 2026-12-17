@@ -30,13 +30,11 @@ abstract class AbstractCallEntityMethodTestCase extends AbstractCommandHandlerTe
         $entityId = 43;
 
         $entity = m::mock($this->entityClass);
-        $entity->shouldReceive('getId')
+        $entity->expects('getId')
             ->withNoArgs()
             ->andReturn($entityId);
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
-            ->andReturn($entityId);
 
         $this->repoMap[$this->repoServiceName]->shouldReceive('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
@@ -47,22 +45,24 @@ abstract class AbstractCallEntityMethodTestCase extends AbstractCommandHandlerTe
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap[$this->repoServiceName]->shouldReceive('save')
             ->with($entity)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [$this->repoServiceName . ' updated'],
             $result->getMessages()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $entityId,
             $result->getId($this->repoServiceName)
         );

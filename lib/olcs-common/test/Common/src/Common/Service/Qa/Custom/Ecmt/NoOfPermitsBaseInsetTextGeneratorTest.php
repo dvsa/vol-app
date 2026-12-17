@@ -48,20 +48,20 @@ final class NoOfPermitsBaseInsetTextGeneratorTest extends MockeryTestCase
             'issueFee' => $issueFee
         ];
 
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with('qanda.ecmt.number-of-permits.inset.base')
             ->andReturn('Formatted base text. Application fee %s, issue fee %s');
 
-        $this->currencyFormatter->shouldReceive('__invoke')
+        $this->currencyFormatter->expects('__invoke')
             ->with($applicationFee)
             ->andReturn('£10');
-        $this->currencyFormatter->shouldReceive('__invoke')
+        $this->currencyFormatter->expects('__invoke')
             ->with($issueFee)
             ->andReturn('£17');
 
         $expected = '<div class="container">Formatted base text. Application fee £10, issue fee £17</div>';
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->noOfPermitsBaseInsetTextGenerator->generate($options, self::FORMAT)
         );
@@ -76,7 +76,7 @@ final class NoOfPermitsBaseInsetTextGeneratorTest extends MockeryTestCase
 
         $expected = '';
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->noOfPermitsBaseInsetTextGenerator->generate($options, self::FORMAT)
         );

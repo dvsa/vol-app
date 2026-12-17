@@ -15,7 +15,6 @@ use Mockery as m;
 use Dvsa\Olcs\Api\Domain\CommandHandler\DvsaReports\GetRedirect as GetRedirectHandler;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Transfer\Command\DvsaReports\GetRedirect as GetRedirectCmd;
-use Mockery\LegacyMockInterface;
 use Mockery\MockInterface;
 use LmcRbacMvc\Service\AuthorizationService;
 use ReflectionClass;
@@ -25,12 +24,9 @@ use ReflectionClass;
  */
 final class GetRedirectTest extends AbstractCommandHandlerTestCase
 {
-    /**
-     * @var Client|(Client&LegacyMockInterface)|(Client&MockInterface)|LegacyMockInterface|MockInterface
-     */
-    protected $mockHttpClient;
+    private Client&MockInterface $mockHttpClient;
 
-    protected $config = [
+    private array $config = [
         'top-report-link' => [
             'targetUrl' => 'apiurl',
             'apiKey' => '123',
@@ -109,7 +105,7 @@ final class GetRedirectTest extends AbstractCommandHandlerTestCase
 
         $apiResponse = m::mock(Response::class);
         $this->mockHttpClient->shouldReceive('send')->once()->withNoArgs()->andReturn($apiResponse);
-        $apiResponse->shouldReceive('getContent')->once()->andReturn('{"redirectUrl": "somenewurl"}');
+        $apiResponse->shouldReceive('getContent')->withNoArgs()->once()->andReturn('{"redirectUrl": "somenewurl"}');
 
         $result = $this->sut->handleCommand($command);
 
@@ -118,6 +114,6 @@ final class GetRedirectTest extends AbstractCommandHandlerTestCase
             'messages' => ["somenewurl"]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

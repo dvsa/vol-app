@@ -47,9 +47,9 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $tma2->setApplication($application);
 
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchById')->with(863)->once()->andReturn($tma1);
-        $this->repoMap['TransportManagerApplication']->shouldReceive('delete')->with($tma1)->once();
+        $this->repoMap['TransportManagerApplication']->shouldReceive('delete')->with($tma1)->once()->andReturnNull();
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchById')->with(234)->once()->andReturn($tma2);
-        $this->repoMap['TransportManagerApplication']->shouldReceive('delete')->with($tma2)->once();
+        $this->repoMap['TransportManagerApplication']->shouldReceive('delete')->with($tma2)->once()->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion::class,

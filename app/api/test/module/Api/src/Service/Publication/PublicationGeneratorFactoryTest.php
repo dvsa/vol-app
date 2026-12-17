@@ -19,9 +19,9 @@ final class PublicationGeneratorFactoryTest extends MockeryTestCase
     {
         /** @var  \Laminas\ServiceManager\ServiceLocatorInterface $mockSl */
         $mockSl = m::mock(ContainerInterface::class)
-            ->shouldReceive('get')
+            ->shouldReceive('get')->times(3)
             ->andReturnUsing(
-                function ($class) {
+                function (string $class) {
                     $map = [
                         ContextPluginManager::class => m::mock(ContextPluginManager::class),
                         ProcessPluginManager::class => m::mock(ProcessPluginManager::class),

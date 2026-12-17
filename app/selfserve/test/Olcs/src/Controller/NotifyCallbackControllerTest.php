@@ -28,8 +28,8 @@ final class NotifyCallbackControllerTest extends MockeryTestCase
     private const string TOKEN = 'a-long-secret-token';
     private const string BODY = '{"id": "740e5834-3a29-46b4-9a6f-16142fde533a", "status": "delivered", "completed_at": "2026-11-11T12:00:00.000000Z", "sent_at": "2026-11-11T11:59:00.000000Z", "reference": "dev-sms-555"}';
 
-    private $commandSender;
-    private $logger;
+    private CommandSender&m\MockInterface $commandSender;
+    private LoggerInterface&m\MockInterface $logger;
 
     public function setUp(): void
     {
@@ -67,7 +67,7 @@ final class NotifyCallbackControllerTest extends MockeryTestCase
     {
         return $this->commandSender->shouldReceive('send')
             ->once()
-            ->with(m::on(fn($command) => $command instanceof UpdateDeliveryStatus
+            ->with(m::on(fn(UpdateDeliveryStatus $command) => $command instanceof UpdateDeliveryStatus
                 && $command->getToken() === self::TOKEN
                 && $command->getId() === '740e5834-3a29-46b4-9a6f-16142fde533a'
                 && $command->getStatus() === 'delivered'
@@ -79,7 +79,7 @@ final class NotifyCallbackControllerTest extends MockeryTestCase
     private function apiResponse(bool $ok)
     {
         $response = m::mock(CqrsResponse::class);
-        $response->shouldReceive('isOk')->once()->andReturn($ok);
+        $response->shouldReceive('isOk')->withNoArgs()->once()->andReturn($ok);
 
         return $response;
     }
@@ -95,7 +95,7 @@ final class NotifyCallbackControllerTest extends MockeryTestCase
     public function testApiExceptionIs500(\Throwable $exception): void
     {
         $this->expectSend()->andThrow($exception);
-        $this->logger->shouldReceive('warning')->once()->with(m::type('string'), m::type('array'));
+        $this->logger->shouldReceive('warning')->once()->with(m::type('string'), [])->andReturnNull();
 
         $this->assertSame(500, $this->dispatch('Bearer ' . self::TOKEN)->getStatusCode());
     }
@@ -112,7 +112,7 @@ final class NotifyCallbackControllerTest extends MockeryTestCase
     public function testApiRejectingTheTokenIs401(): void
     {
         $this->expectSend()->andThrow(new AccessDeniedException('403'));
-        $this->logger->shouldReceive('warning')->once()->with(m::type('string'), m::type('array'));
+        $this->logger->shouldReceive('warning')->once()->with('Notify callback rejected by the API, missing or wrong token', [])->andReturnNull();
 
         $this->assertSame(401, $this->dispatch('Bearer ' . self::TOKEN)->getStatusCode());
     }
@@ -128,7 +128,7 @@ final class NotifyCallbackControllerTest extends MockeryTestCase
     public function testMissingBearerHeaderIs401(?string $authorization): void
     {
         $this->commandSender->shouldReceive('send')->never();
-        $this->logger->shouldReceive('warning')->once()->with(m::type('string'), m::type('array'));
+        $this->logger->shouldReceive('warning')->once()->with('Notify callback rejected, no bearer token', [])->andReturnNull();
 
         $this->assertSame(401, $this->dispatch($authorization)->getStatusCode());
     }

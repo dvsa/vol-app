@@ -42,14 +42,18 @@ final class OrganisationUnprocessedListTest extends QueryHandlerTestCase
 
         $organisationId = 1245;
         $organisation = m::mock(OrganisationEntity::class);
-        $organisation->shouldReceive('getId')->andReturn($organisationId);
+        $organisation->expects('getId')->withNoArgs()->andReturn($organisationId);
 
         $identity = m::mock(IdentityInterface::class);
-        $identity->shouldReceive('getUser->getOrganisationUsers->isEmpty')->once()->andReturn(false);
-        $identity->shouldReceive('getUser->getRelatedOrganisation')->once()->andReturn($organisation);
+        $user = m::mock();
+        $identity->shouldAllowMockingMethod('getUser')->shouldReceive('getUser')->withNoArgs()->twice()->andReturn($user);
+        $organisationUsers = m::mock();
+        $user->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
+        $organisationUsers->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(false);
+        $user->shouldReceive('getRelatedOrganisation')->withNoArgs()->once()->andReturn($organisation);
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($identity);
 
@@ -60,10 +64,10 @@ final class OrganisationUnprocessedListTest extends QueryHandlerTestCase
         $document2->setId(2);
 
         $ebsrSub1 = m::mock(EbsrSubmissionEntity::class);
-        $ebsrSub1->shouldReceive('getDocument')->once()->andReturn($document1);
+        $ebsrSub1->shouldReceive('getDocument')->withNoArgs()->once()->andReturn($document1);
 
         $ebsrSub2 = m::mock(EbsrSubmissionEntity::class);
-        $ebsrSub2->shouldReceive('getDocument')->once()->andReturn($document2);
+        $ebsrSub2->shouldReceive('getDocument')->withNoArgs()->once()->andReturn($document2);
 
         $searchResults = [
             0 => $ebsrSub1,
@@ -77,11 +81,11 @@ final class OrganisationUnprocessedListTest extends QueryHandlerTestCase
 
         $expectedQueryResult = new ResultList($expectedDocuments, [])->serialize();
 
-        $this->repoMap['EbsrSubmission']->shouldReceive('fetchForOrganisationByStatus')
+        $this->repoMap['EbsrSubmission']->expects('fetchForOrganisationByStatus')
             ->with($organisationId, EbsrSubmissionEntity::UPLOADED_STATUS)
             ->andReturn($searchResults);
 
-        $this->assertEquals($expectedQueryResult, $this->sut->handleQuery($query));
+        $this->assertSame($expectedQueryResult, $this->sut->handleQuery($query));
     }
 
     /**
@@ -94,10 +98,14 @@ final class OrganisationUnprocessedListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $identity = m::mock(IdentityInterface::class);
-        $identity->shouldReceive('getUser->getOrganisationUsers->isEmpty')->once()->andReturn(true);
+        $user = m::mock();
+        $identity->shouldAllowMockingMethod('getUser')->expects('getUser')->withNoArgs()->andReturn($user);
+        $organisationUsers = m::mock();
+        $user->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
+        $organisationUsers->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(true);
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($identity);
 

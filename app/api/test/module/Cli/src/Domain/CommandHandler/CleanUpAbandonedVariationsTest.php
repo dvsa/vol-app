@@ -42,25 +42,25 @@ final class CleanUpAbandonedVariationsTest extends AbstractCommandHandlerTestCas
     {
 
         $mockVariation1 = m::mock(ApplicationEntity::class);
-        $mockVariation1->shouldReceive('getId')->andReturn(1);
+        $mockVariation1->shouldReceive('getId')->withNoArgs()->times(3)->andReturn(1);
 
         $mockVariation2 = m::mock(ApplicationEntity::class);
-        $mockVariation2->shouldReceive('getId')->andReturn(2);
+        $mockVariation2->shouldReceive('getId')->withNoArgs()->times(3)->andReturn(2);
 
         $mockVariation3 = m::mock(ApplicationEntity::class);
-        $mockVariation3->shouldReceive('getId')->andReturn(3);
+        $mockVariation3->shouldReceive('getId')->withNoArgs()->times(3)->andReturn(3);
 
         $this->repoMap['Application']->shouldReceive('fetchAbandonedVariations')
             ->once()->andReturn([$mockVariation1, $mockVariation2, $mockVariation3]);
 
         $this->commandHandler->shouldReceive('handleCommand')
             ->times(3)
-            ->with(m::type(DeleteVariation::class), false);
+            ->with(m::type(DeleteVariation::class), false)
+            ->andReturnNull();
 
         $response = $this->sut->handleCommand(Command::create([]));
 
         $deleteCommand = m::mock(DeleteVariation::class);
-        $deleteCommand->shouldReceive('handleCommand');
 
         $expected = [
             'id' => [
@@ -73,6 +73,6 @@ final class CleanUpAbandonedVariationsTest extends AbstractCommandHandlerTestCas
             ]
         ];
 
-        $this->assertEquals($expected, $response->toArray());
+        $this->assertSame($expected, $response->toArray());
     }
 }

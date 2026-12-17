@@ -18,13 +18,13 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class ModifiedAnswerUpdaterTest extends MockeryTestCase
 {
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $genericAnswerWriter;
+    private GenericAnswerWriter&m\MockInterface $genericAnswerWriter;
 
-    private $applicationAnswersClearer;
+    private ApplicationAnswersClearer&m\MockInterface $applicationAnswersClearer;
 
-    private $modifiedAnswerUpdater;
+    private ModifiedAnswerUpdater $modifiedAnswerUpdater;
 
     #[\Override]
     public function setUp(): void
@@ -47,11 +47,13 @@ final class ModifiedAnswerUpdaterTest extends MockeryTestCase
 
         $this->applicationAnswersClearer->shouldReceive('clearAfterApplicationStep')
             ->with($this->qaContext)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->genericAnswerWriter->shouldReceive('write')
             ->with($this->qaContext, $newAnswer)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->modifiedAnswerUpdater->update($this->qaContext, 'old_answer', $newAnswer);
     }
@@ -63,7 +65,8 @@ final class ModifiedAnswerUpdaterTest extends MockeryTestCase
 
         $this->genericAnswerWriter->shouldReceive('write')
             ->with($this->qaContext, $newAnswer)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->modifiedAnswerUpdater->update($this->qaContext, $oldAnswer, $newAnswer);
     }

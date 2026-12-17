@@ -60,13 +60,12 @@ final class CasesEntityTest extends EntityTester
         $incorrectLicenceId = 99;
 
         $postedLicence = m::mock(LicenceEntity::class);
-        $postedLicence->shouldReceive('getId')->andReturn($incorrectLicenceId);
 
         $applicationLicence = m::mock(LicenceEntity::class);
-        $applicationLicence->shouldReceive('getId')->andReturn($correctLicenceId);
+        $applicationLicence->expects('getId')->withNoArgs()->andReturn($correctLicenceId);
         $application = m::mock(ApplicationEntity::class);
-        $application->shouldReceive('canCreateCase')->andReturn(true);
-        $application->shouldReceive('getLicence')->andReturn($applicationLicence);
+        $application->expects('canCreateCase')->withNoArgs()->andReturn(true);
+        $application->expects('getLicence')->withNoArgs()->andReturn($applicationLicence);
         $transportManager = null;
 
         $sut = new Entity(
@@ -81,14 +80,14 @@ final class CasesEntityTest extends EntityTester
             $description
         );
 
-        $this->assertEquals($caseType, $sut->getCaseType());
-        $this->assertEquals($categorys, $sut->getCategorys());
-        $this->assertEquals($outcomes, $sut->getOutcomes());
-        $this->assertEquals($ecmsNo, $sut->getEcmsNo());
-        $this->assertEquals($description, $sut->getDescription());
-        $this->assertEquals($correctLicenceId, $sut->getLicence()->getId());
-        $this->assertEquals($application, $sut->getApplication());
-        $this->assertEquals($transportManager, $sut->getTransportManager());
+        $this->assertSame($caseType, $sut->getCaseType());
+        $this->assertSame($categorys, $sut->getCategorys());
+        $this->assertSame($outcomes, $sut->getOutcomes());
+        $this->assertSame($ecmsNo, $sut->getEcmsNo());
+        $this->assertSame($description, $sut->getDescription());
+        $this->assertSame($correctLicenceId, $sut->getLicence()->getId());
+        $this->assertSame($application, $sut->getApplication());
+        $this->assertSame($transportManager, $sut->getTransportManager());
     }
 
     /**
@@ -106,7 +105,7 @@ final class CasesEntityTest extends EntityTester
         $description = 'description';
         $postedLicence = m::mock(LicenceEntity::class);
         $application = m::mock(ApplicationEntity::class);
-        $application->shouldReceive('canCreateCase')->andReturn(false);
+        $application->expects('canCreateCase')->withNoArgs()->andReturn(false);
         $transportManager = null;
 
         $sut = new Entity(
@@ -144,11 +143,11 @@ final class CasesEntityTest extends EntityTester
             $description
         );
 
-        $this->assertEquals($caseType, $this->entity->getCaseType());
-        $this->assertEquals($categorys, $this->entity->getCategorys());
-        $this->assertEquals($outcomes, $this->entity->getOutcomes());
-        $this->assertEquals($ecmsNo, $this->entity->getEcmsNo());
-        $this->assertEquals($description, $this->entity->getDescription());
+        $this->assertSame($caseType, $this->entity->getCaseType());
+        $this->assertSame($categorys, $this->entity->getCategorys());
+        $this->assertSame($outcomes, $this->entity->getOutcomes());
+        $this->assertSame($ecmsNo, $this->entity->getEcmsNo());
+        $this->assertSame($description, $this->entity->getDescription());
         ;
     }
 
@@ -163,7 +162,7 @@ final class CasesEntityTest extends EntityTester
             $annualTestHistory
         );
 
-        $this->assertEquals($annualTestHistory, $this->entity->getAnnualTestHistory());
+        $this->assertSame($annualTestHistory, $this->entity->getAnnualTestHistory());
     }
 
     /**
@@ -177,7 +176,7 @@ final class CasesEntityTest extends EntityTester
             $convictionNote
         );
 
-        $this->assertEquals($convictionNote, $this->entity->getConvictionNote());
+        $this->assertSame($convictionNote, $this->entity->getConvictionNote());
     }
 
     /**
@@ -191,7 +190,7 @@ final class CasesEntityTest extends EntityTester
             $prohibitionNote
         );
 
-        $this->assertEquals($prohibitionNote, $this->entity->getProhibitionNote());
+        $this->assertSame($prohibitionNote, $this->entity->getProhibitionNote());
     }
 
     public function testIsOpen(): void
@@ -332,7 +331,7 @@ final class CasesEntityTest extends EntityTester
 
         $this->entity->reopen();
 
-        $this->assertEquals(null, $this->entity->getClosedDate());
+        $this->assertSame(null, $this->entity->getClosedDate());
     }
 
     public function testReopenThrowsException(): void
@@ -350,7 +349,7 @@ final class CasesEntityTest extends EntityTester
         $sut->setErruRequest($createErruRequest());
         $sut->setClosedDate($closedDate);
 
-        $this->assertEquals($expectedResult, $sut->canAddSi());
+        $this->assertSame($expectedResult, $sut->canAddSi());
     }
 
     /**
@@ -386,7 +385,7 @@ final class CasesEntityTest extends EntityTester
         $sut->setErruRequest($createErruRequest());
         $sut->setClosedDate($closedDate);
 
-        $this->assertEquals($expectedResult, $sut->canSendMsiResponse());
+        $this->assertSame($expectedResult, $sut->canSendMsiResponse());
     }
 
     /**
@@ -418,7 +417,7 @@ final class CasesEntityTest extends EntityTester
     private static function createErruRequest(bool $canModify): ErruRequestEntity
     {
         $erruRequest = m::mock(ErruRequestEntity::class);
-        $erruRequest->shouldReceive('canModify')->andReturn($canModify);
+        $erruRequest->shouldReceive('canModify')->withNoArgs()->andReturn($canModify);
 
         return $erruRequest;
     }
@@ -426,7 +425,7 @@ final class CasesEntityTest extends EntityTester
     private static function createSi(bool $responseSet): SeriousInfringement
     {
         $si = m::mock(SeriousInfringement::class);
-        $si->shouldReceive('responseSet')->andReturn($responseSet);
+        $si->shouldReceive('responseSet')->withNoArgs()->andReturn($responseSet);
 
         return $si;
     }
@@ -435,11 +434,11 @@ final class CasesEntityTest extends EntityTester
     {
         //first infringement has no requested penalties
         $siEntity1 = m::mock(SeriousInfringement::class);
-        $siEntity1->expects('hasRequestedPenalties')->andReturnFalse();
+        $siEntity1->expects('hasRequestedPenalties')->withNoArgs()->andReturnFalse();
 
         //second infringement is checked and has penalties
         $siEntity2 = m::mock(SeriousInfringement::class);
-        $siEntity2->expects('hasRequestedPenalties')->andReturnTrue();
+        $siEntity2->expects('hasRequestedPenalties')->withNoArgs()->andReturnTrue();
 
         //third infringement doesn't need to be checked
         $siEntity3 = m::mock(SeriousInfringement::class);
@@ -453,11 +452,11 @@ final class CasesEntityTest extends EntityTester
     {
         //first infringement has no requested penalties
         $siEntity1 = m::mock(SeriousInfringement::class);
-        $siEntity1->expects('hasRequestedPenalties')->andReturnFalse();
+        $siEntity1->expects('hasRequestedPenalties')->withNoArgs()->andReturnFalse();
 
         //second infringement also has no requested penalties
         $siEntity2 = m::mock(SeriousInfringement::class);
-        $siEntity2->expects('hasRequestedPenalties')->andReturnFalse();
+        $siEntity2->expects('hasRequestedPenalties')->withNoArgs()->andReturnFalse();
 
         $this->entity->setSeriousInfringements(new ArrayCollection([$siEntity1, $siEntity2]));
         $this->assertFalse($this->entity->hasErruRequestedPenalties());
@@ -477,9 +476,9 @@ final class CasesEntityTest extends EntityTester
         /** @var Entity | m\MockInterface $sut */
         $sut = m::mock(Entity::class)->makePartial();
         $sut
-            ->shouldReceive('canClose')->once()->andReturn('unit_CanClose')
-            ->shouldReceive('canSendMsiResponse')->once()->andReturn('unit_CanSendMsi')
-            ->shouldReceive('hasErruRequestedPenalties')->once()->andReturnFalse();
+            ->shouldReceive('canClose')->withNoArgs()->once()->andReturn('unit_CanClose')
+            ->shouldReceive('canSendMsiResponse')->withNoArgs()->once()->andReturn('unit_CanSendMsi')
+            ->shouldReceive('hasErruRequestedPenalties')->withNoArgs()->once()->andReturnFalse();
 
         $expected = [
             'isClosed' => false,
@@ -498,7 +497,7 @@ final class CasesEntityTest extends EntityTester
     {
         $this->entity->setId(111);
 
-        $this->assertEquals(111, $this->entity->getContextValue());
+        $this->assertSame(111, $this->entity->getContextValue());
     }
 
     /**
@@ -507,16 +506,16 @@ final class CasesEntityTest extends EntityTester
     public function testGetNoteType(): void
     {
         // check default
-        $this->assertEquals(NoteEntity::NOTE_TYPE_CASE, $this->entity->getNoteType());
+        $this->assertSame(NoteEntity::NOTE_TYPE_CASE, $this->entity->getNoteType());
 
         $this->entity->setCaseType(Entity::LICENCE_CASE_TYPE);
-        $this->assertEquals(NoteEntity::NOTE_TYPE_LICENCE, $this->entity->getNoteType());
+        $this->assertSame(NoteEntity::NOTE_TYPE_LICENCE, $this->entity->getNoteType());
 
         $this->entity->setCaseType(Entity::APP_CASE_TYPE);
-        $this->assertEquals(NoteEntity::NOTE_TYPE_APPLICATION, $this->entity->getNoteType());
+        $this->assertSame(NoteEntity::NOTE_TYPE_APPLICATION, $this->entity->getNoteType());
 
         $this->entity->setCaseType(Entity::TM_CASE_TYPE);
-        $this->assertEquals(NoteEntity::NOTE_TYPE_TRANSPORT_MANAGER, $this->entity->getNoteType());
+        $this->assertSame(NoteEntity::NOTE_TYPE_TRANSPORT_MANAGER, $this->entity->getNoteType());
     }
 
     /**
@@ -534,19 +533,19 @@ final class CasesEntityTest extends EntityTester
         $this->assertNull($this->entity->getRelatedOrganisation());
 
         // test TransportManager case type
-        $mockTm->shouldReceive('getRelatedOrganisation')->once()->andReturn($mockOrganisation1);
+        $mockTm->shouldReceive('getRelatedOrganisation')->withNoArgs()->once()->andReturn($mockOrganisation1);
         $this->entity->setTransportManager($mockTm);
-        $this->assertEquals($mockOrganisation1, $this->entity->getRelatedOrganisation());
+        $this->assertSame($mockOrganisation1, $this->entity->getRelatedOrganisation());
 
         // test Licence case type
-        $mockLicence->shouldReceive('getRelatedOrganisation')->once()->andReturn($mockOrganisation2);
+        $mockLicence->shouldReceive('getRelatedOrganisation')->withNoArgs()->once()->andReturn($mockOrganisation2);
         $this->entity->setLicence($mockLicence);
-        $this->assertEquals($mockOrganisation2, $this->entity->getRelatedOrganisation());
+        $this->assertSame($mockOrganisation2, $this->entity->getRelatedOrganisation());
 
         // test application case type
-        $mockApplication->shouldReceive('getRelatedOrganisation')->once()->andReturn($mockOrganisation3);
+        $mockApplication->shouldReceive('getRelatedOrganisation')->withNoArgs()->once()->andReturn($mockOrganisation3);
         $this->entity->setApplication($mockApplication);
-        $this->assertEquals($mockOrganisation3, $this->entity->getRelatedOrganisation());
+        $this->assertSame($mockOrganisation3, $this->entity->getRelatedOrganisation());
     }
 
     public function testHasStayType(): void
@@ -557,17 +556,15 @@ final class CasesEntityTest extends EntityTester
         $incorrectLicenceId = 99;
 
         $postedLicence = m::mock(LicenceEntity::class);
-        $postedLicence->shouldReceive('getId')->andReturn($incorrectLicenceId);
 
         $applicationLicence = m::mock(LicenceEntity::class);
-        $applicationLicence->shouldReceive('getId')->andReturn($correctLicenceId);
         $application = m::mock(ApplicationEntity::class);
-        $application->shouldReceive('canCreateCase')->andReturn(true);
-        $application->shouldReceive('getLicence')->andReturn($applicationLicence);
 
         $sut = m::mock(Entity::class)->makePartial();
 
-        $sut->shouldReceive('getStays->matching')
+        $stays = m::mock();
+        $sut->expects('getStays')->withNoArgs()->andReturn($stays);
+        $stays->expects('matching')
             ->with(m::type(Criteria::class))
             ->andReturnUsing(
                 function (Criteria $criteria) use ($stayType) {
@@ -575,12 +572,12 @@ final class CasesEntityTest extends EntityTester
                     /** @var \Doctrine\Common\Collections\Expr\Comparison $expr */
                     $expr = $criteria->getWhereExpression();
 
-                    $this->assertEquals('stayType', $expr->getField());
-                    $this->assertEquals('=', $expr->getOperator());
-                    $this->assertEquals($stayType, $expr->getValue()->getValue());
+                    $this->assertSame('stayType', $expr->getField());
+                    $this->assertSame('=', $expr->getOperator());
+                    $this->assertSame($stayType, $expr->getValue()->getValue());
 
                     $collection = m::mock();
-                    $collection->shouldReceive('isEmpty')
+                    $collection->expects('isEmpty')->withNoArgs()
                         ->andReturn(false);
 
                     return $collection;
@@ -675,13 +672,11 @@ final class CasesEntityTest extends EntityTester
         $incorrectLicenceId = 99;
 
         $postedLicence = m::mock(LicenceEntity::class);
-        $postedLicence->shouldReceive('getId')->andReturn($incorrectLicenceId);
 
         $applicationLicence = m::mock(LicenceEntity::class);
-        $applicationLicence->shouldReceive('getId')->andReturn($correctLicenceId);
         $application = m::mock(ApplicationEntity::class);
-        $application->shouldReceive('canCreateCase')->andReturn(true);
-        $application->shouldReceive('getLicence')->andReturn($applicationLicence);
+        $application->expects('canCreateCase')->withNoArgs()->andReturn(true);
+        $application->expects('getLicence')->withNoArgs()->andReturn($applicationLicence);
         $transportManager = null;
 
         $sut = new Entity(
@@ -713,13 +708,11 @@ final class CasesEntityTest extends EntityTester
         $incorrectLicenceId = 99;
 
         $postedLicence = m::mock(LicenceEntity::class);
-        $postedLicence->shouldReceive('getId')->andReturn($incorrectLicenceId);
 
         $applicationLicence = m::mock(LicenceEntity::class);
-        $applicationLicence->shouldReceive('getId')->andReturn($correctLicenceId);
         $application = m::mock(ApplicationEntity::class);
-        $application->shouldReceive('canCreateCase')->andReturn(true);
-        $application->shouldReceive('getLicence')->andReturn($applicationLicence);
+        $application->expects('canCreateCase')->withNoArgs()->andReturn(true);
+        $application->expects('getLicence')->withNoArgs()->andReturn($applicationLicence);
         $transportManager = null;
 
         $sut = new Entity(

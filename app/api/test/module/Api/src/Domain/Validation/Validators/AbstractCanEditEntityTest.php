@@ -12,10 +12,7 @@ use Dvsa\Olcs\Api\Entity\User\Permission;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\Validation\Validators\AbstractCanEditEntity::class)]
 final class AbstractCanEditEntityTest extends MockeryTestCase
 {
-    /**
-     * @var AbstractCanEditEntity|m\Mock
-     */
-    protected $sut;
+    private AbstractCanEditEntity&m\MockInterface $sut;
 
     #[\Override]
     public function setUp(): void
@@ -43,7 +40,7 @@ final class AbstractCanEditEntityTest extends MockeryTestCase
         $this->sut->shouldReceive('isGranted')->with(Permission::INTERNAL_EDIT)->once()->andReturn(false);
         $this->sut->shouldReceive('isSystemUser')->with()->once()->andReturn(false);
         $this->sut->shouldReceive('getEntity')->with(111)->once()->andReturn('E');
-        $this->sut->shouldReceive('isOwner')->with('E')->once()->andReturn(true);
+        $this->sut->shouldAllowMockingMethod('isOwner')->shouldReceive('isOwner')->with('E')->once()->andReturn(true);
 
         $this->assertTrue($this->sut->isValid(111));
     }

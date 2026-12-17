@@ -19,14 +19,11 @@ use Laminas\View\Helper\Placeholder\Container;
 
 final class CookieListenerTest extends MockeryTestCase
 {
-    /**
-     * @var CookieListener
-     */
-    protected $sut;
+    private CookieListener $sut;
 
-    protected $cookieReader;
+    private CookieReader&m\MockInterface $cookieReader;
 
-    protected $placeholder;
+    private Placeholder&m\MockInterface $placeholder;
 
     #[\Override]
     public function setUp(): void
@@ -43,12 +40,13 @@ final class CookieListenerTest extends MockeryTestCase
         $em->expects('attach')
             ->with(
                 MvcEvent::EVENT_ROUTE,
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onRoute';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($em);
     }
@@ -58,7 +56,7 @@ final class CookieListenerTest extends MockeryTestCase
         $request = m::mock();
 
         $event = m::mock(MvcEvent::class);
-        $event->shouldReceive('getRequest')->andReturn($request);
+        $event->expects('getRequest')->withNoArgs()->andReturn($request);
 
         $this->cookieReader->shouldReceive('getState')->never();
         $this->placeholder->shouldReceive('getContainer')->with('cookieAnalytics')->never();
@@ -73,10 +71,10 @@ final class CookieListenerTest extends MockeryTestCase
         $cookie = m::mock(Cookie::class);
 
         $request = m::mock(Request::class);
-        $request->shouldReceive('getCookie')->andReturn($cookie);
+        $request->expects('getCookie')->withNoArgs()->andReturn($cookie);
 
         $event = m::mock(MvcEvent::class);
-        $event->shouldReceive('getRequest')->andReturn($request);
+        $event->expects('getRequest')->withNoArgs()->andReturn($request);
 
         $cookieState = m::mock(CookieState::class);
         $cookieState->shouldReceive('isActive')->with(Preferences::KEY_ANALYTICS)->once()->andReturn($isActive);
@@ -84,7 +82,7 @@ final class CookieListenerTest extends MockeryTestCase
         $this->cookieReader->shouldReceive('getState')->once()->andReturn($cookieState);
 
         $container = m::mock(Container::class);
-        $container->shouldReceive('set')->with($isActive)->once();
+        $container->shouldReceive('set')->with($isActive)->once()->andReturnNull();
 
         $this->placeholder->shouldReceive('getContainer')->with('cookieAnalytics')->once()->andReturn($container);
 
