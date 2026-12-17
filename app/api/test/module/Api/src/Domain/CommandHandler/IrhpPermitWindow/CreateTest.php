@@ -45,7 +45,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('findOverlappingWindowsByType')
+            ->shouldReceive('findOverlappingWindowsByType')->with(1, $this->today, $this->tomorrow, null)
             ->once()
             ->andReturn([]);
 
@@ -54,7 +54,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
 
         $this->repoMap['IrhpPermitStock']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($command->getIrhpPermitStock())
             ->andReturn($irhpPermitStock);
 
@@ -70,7 +70,8 @@ final class CreateTest extends AbstractCommandHandlerTestCase
 
         $this->sut->shouldReceive('validateStockRanges')
             ->with($irhpPermitStock)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -79,7 +80,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             'messages' => ["IRHP Permit Window '1' created"]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**

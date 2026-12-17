@@ -31,16 +31,16 @@ final class PermitUsageIsValidHandlerTest extends MockeryTestCase
         ];
 
         $qaForm = m::mock(QaForm::class);
-        $qaForm->shouldReceive('getQuestionFieldsetData')
+        $qaForm->expects('getQuestionFieldsetData')
             ->withNoArgs()
             ->andReturn($questionFieldsetData);
-        $qaForm->shouldReceive('getApplicationStep')
+        $qaForm->expects('getApplicationStep')
             ->withNoArgs()
             ->andReturn($applicationStep);
 
         $permitUsageIsValidHandler = new PermitUsageIsValidHandler();
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedIsValid,
             $permitUsageIsValidHandler->isValid($qaForm)
         );

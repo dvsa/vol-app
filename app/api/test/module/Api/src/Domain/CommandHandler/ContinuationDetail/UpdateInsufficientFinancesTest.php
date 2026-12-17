@@ -38,13 +38,13 @@ final class UpdateInsufficientFinancesTest extends AbstractCommandHandlerTestCas
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchById')->with(3, Query::HYDRATE_OBJECT, 7)->once()
             ->andReturn($continuationDetail);
 
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
         $this->assertSame($data['financialEvidenceUploaded'], $continuationDetail->getFinancialEvidenceUploaded());
 
-        $this->assertEquals(['ContinuationDetail insufficient finances updated'], $result->getMessages());
-        $this->assertEquals(['continuationDetail' => 154], $result->getIds());
+        $this->assertSame(['ContinuationDetail insufficient finances updated'], $result->getMessages());
+        $this->assertSame(['continuationDetail' => 154], $result->getIds());
     }
 }

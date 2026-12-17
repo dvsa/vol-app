@@ -28,7 +28,7 @@ final class RestrictedCountriesTest extends MockeryTestCase
         ];
 
         $restrictedCountry1 = m::mock(RestrictedCountry::class);
-        $restrictedCountry1->shouldReceive('getRepresentation')
+        $restrictedCountry1->expects('getRepresentation')->withNoArgs()
             ->andReturn($restrictedCountry1Representation);
 
         $restrictedCountry2Representation = [
@@ -38,7 +38,7 @@ final class RestrictedCountriesTest extends MockeryTestCase
         ];
 
         $restrictedCountry2 = m::mock(RestrictedCountry::class);
-        $restrictedCountry2->shouldReceive('getRepresentation')
+        $restrictedCountry2->expects('getRepresentation')->withNoArgs()
             ->andReturn($restrictedCountry2Representation);
 
         $expectedRepresentation = [
@@ -54,7 +54,7 @@ final class RestrictedCountriesTest extends MockeryTestCase
         $restrictedCountries->addRestrictedCountry($restrictedCountry1);
         $restrictedCountries->addRestrictedCountry($restrictedCountry2);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $restrictedCountries->getRepresentation()
         );

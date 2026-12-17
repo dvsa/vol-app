@@ -127,7 +127,7 @@ final class UnlicensedOperatorBusinessDetailsTest extends TestCase
                 ],
             ];
 
-        $this->assertEquals($expected, $output);
+        $this->assertSame($expected, $output);
     }
 
     public function testMapFromForm(): void
@@ -235,9 +235,9 @@ final class UnlicensedOperatorBusinessDetailsTest extends TestCase
         $formErrors = null;
         $form = m::mock(\Laminas\Form\FormInterface::class);
         $form
-            ->shouldReceive('setMessages')
+            ->expects('setMessages')
             ->andReturnUsing(
-                function ($messages) use (&$formErrors) {
+                function (array $messages) use (&$formErrors) {
                     $formErrors = $messages;
                 }
             );

@@ -117,7 +117,7 @@ final class UpdateTrafficAreaTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Licence']->shouldReceive('fetchUsingId')
             ->with($command, \Doctrine\ORM\Query::HYDRATE_OBJECT, 4324)->once()->andReturn($licence);
 
-        $this->repoMap['Licence']->shouldReceive('save')->once();
+        $this->repoMap['Licence']->shouldReceive('save')->once()->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Application\GenerateLicenceNumber::class,

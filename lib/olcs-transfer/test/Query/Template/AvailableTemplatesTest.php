@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class AvailableTemplatesTest extends TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'page' => null,

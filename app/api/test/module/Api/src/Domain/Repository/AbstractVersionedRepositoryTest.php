@@ -54,7 +54,7 @@ final class AbstractVersionedRepositoryTest extends RepositoryTestCase
     public function testFetchByIdNotFound(string $repositoryClass): void
     {
         $this->setUpRealSut($repositoryClass, true);
-        $this->createRealQb()->stubbedQuery()->expects('getResult')->andReturn([]);
+        $this->createRealQb()->stubbedQuery()->expects('getResult')->with(1)->andReturn([]);
 
         $this->expectException(NotFoundException::class);
         $this->expectExceptionMessage('Entity not found');
@@ -93,8 +93,8 @@ final class AbstractVersionedRepositoryTest extends RepositoryTestCase
     public function testSaveMakesANewVersionWhenAFieldIsClearedBackToEmpty(): void
     {
         $this->setUpSut(LetterIssue::class);
-        $this->em->shouldReceive('persist');
-        $this->em->shouldReceive('flush')->once();
+        $this->em->shouldReceive('persist')->twice()->andReturnNull();
+        $this->em->shouldReceive('flush')->withNoArgs()->once()->andReturnNull();
 
         $goodsVersion = new LetterIssueVersion();
         $goodsVersion->setHeading('Adverts');

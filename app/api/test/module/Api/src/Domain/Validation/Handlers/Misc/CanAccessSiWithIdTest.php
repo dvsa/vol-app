@@ -10,7 +10,7 @@ use Dvsa\Olcs\Api\Entity\User\Permission;
 use Dvsa\Olcs\Transfer\Query\Cases\Si\Si as SiQuery;
 use Mockery as m;
 
-class CanAccessSiWithIdTest extends AbstractHandlerTestCase
+final class CanAccessSiWithIdTest extends AbstractHandlerTestCase
 {
     protected $sut;
 
@@ -24,7 +24,7 @@ class CanAccessSiWithIdTest extends AbstractHandlerTestCase
     public function testIsValidInternalNoContext(): void
     {
         $dto = m::mock(SiQuery::class);
-        $dto->shouldReceive('getCase')->once()->andReturn(null);
+        $dto->shouldReceive('getCase')->withNoArgs()->once()->andReturn(null);
 
         $this->setIsGranted(Permission::INTERNAL_USER, true);
 
@@ -34,7 +34,7 @@ class CanAccessSiWithIdTest extends AbstractHandlerTestCase
     public function testIsNotValidNotInternalUser(): void
     {
         $dto = m::mock(SiQuery::class);
-        $dto->shouldReceive('getCase')->once()->andReturn(null);
+        $dto->shouldReceive('getCase')->withNoArgs()->once()->andReturn(null);
 
         $this->setIsGranted(Permission::INTERNAL_USER, false);
 
@@ -44,8 +44,8 @@ class CanAccessSiWithIdTest extends AbstractHandlerTestCase
     public function testIsValidWhenSiBelongsToCase(): void
     {
         $dto = m::mock(SiQuery::class);
-        $dto->shouldReceive('getId')->andReturn(1);
-        $dto->shouldReceive('getCase')->once()->andReturn(2);
+        $dto->expects('getId')->withNoArgs()->andReturn(1);
+        $dto->shouldReceive('getCase')->withNoArgs()->once()->andReturn(2);
 
         $this->setIsGranted(Permission::INTERNAL_USER, true);
         $this->setIsValid('seriousInfringementBelongsToCase', [1, 2], true);
@@ -56,8 +56,8 @@ class CanAccessSiWithIdTest extends AbstractHandlerTestCase
     public function testIsNotValidWhenSiDoesNotBelongToCase(): void
     {
         $dto = m::mock(SiQuery::class);
-        $dto->shouldReceive('getId')->andReturn(1);
-        $dto->shouldReceive('getCase')->once()->andReturn(2);
+        $dto->expects('getId')->withNoArgs()->andReturn(1);
+        $dto->shouldReceive('getCase')->withNoArgs()->once()->andReturn(2);
 
         $this->setIsValid('seriousInfringementBelongsToCase', [1, 2], false);
 

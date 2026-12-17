@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Permits\QueueReport;
  */
 final class QueueReportTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $id = 'cert_roadworthiness';
         $startDate = '2021-12-25';
@@ -25,8 +25,8 @@ final class QueueReportTest extends \PHPUnit\Framework\TestCase
 
         $command = QueueReport::create($data);
 
-        $this->assertEquals($id, $command->getId());
-        $this->assertEquals($startDate, $command->getStartDate());
-        $this->assertEquals($endDate, $command->getEndDate());
+        $this->assertSame($id, $command->getId());
+        $this->assertSame($startDate, $command->getStartDate());
+        $this->assertSame($endDate, $command->getEndDate());
     }
 }

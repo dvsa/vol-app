@@ -56,7 +56,7 @@ final class UpdateTrailerTest extends AbstractCommandHandlerTestCase
         $reflectionProperty->setValue($command, $trailerNo);
 
         $trailer = m::mock(Trailer::class);
-        $trailer->shouldReceive('getId')
+        $trailer->expects('getId')
             ->withNoArgs()
             ->andReturn($trailerId);
 
@@ -70,17 +70,20 @@ final class UpdateTrailerTest extends AbstractCommandHandlerTestCase
             ->with($trailerNo)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $trailer->shouldReceive('setIsLongerSemiTrailer')
             ->with($expectedIsLongerSemiTrailer)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['Trailer']->shouldReceive('save')
             ->with($trailer)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -93,7 +96,7 @@ final class UpdateTrailerTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function dpIsLongerSemiTrailer(): \Iterator

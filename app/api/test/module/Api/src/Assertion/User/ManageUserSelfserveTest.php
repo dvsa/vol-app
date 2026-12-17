@@ -10,15 +10,17 @@ use Dvsa\Olcs\Api\Entity\User\User;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
+use Dvsa\Olcs\Api\Entity\Bus\LocalAuthority;
 
 /**
  * Check whether the current user can manage a user via selfserve
  */
 final class ManageUserSelfserveTest extends MockeryTestCase
 {
-    protected Sut $sut;
+    private Sut $sut;
 
-    protected $auth;
+    private AuthorizationService&m\MockInterface $auth;
 
     #[\Override]
     public function setUp(): void
@@ -29,7 +31,7 @@ final class ManageUserSelfserveTest extends MockeryTestCase
 
     public function testAssertWithoutContext(): void
     {
-        $this->assertEquals(true, $this->sut->assert($this->auth));
+        $this->assertSame(true, $this->sut->assert($this->auth));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('getAssertForPartnerDataProvider')]
@@ -42,21 +44,35 @@ final class ManageUserSelfserveTest extends MockeryTestCase
         mixed $expected
     ): void {
         $currentUser = m::mock(User::class);
-        $currentUser->shouldReceive('getUserType')->andReturn($currentUserType);
-        $currentUser->shouldReceive('getPartnerContactDetails->getId')->andReturn($currentUserEntityId);
+        $currentUser->shouldReceive('getUserType')->withNoArgs()->andReturn($currentUserType);
+        $partnerContactDetails = m::mock(ContactDetails::class);
+        $currentUser
+            ->shouldReceive('getPartnerContactDetails')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($partnerContactDetails);
+        $partnerContactDetails->shouldReceive('getId')->withNoArgs()->andReturn($currentUserEntityId);
 
         $user = m::mock(User::class);
-        $user->shouldReceive('getUserType')->andReturn($userType);
-        $user->shouldReceive('getPartnerContactDetails->getId')->andReturn($userEntityId);
+        $user->shouldReceive('getUserType')->withNoArgs()->andReturn($userType);
+        $partnerContactDetailsMock = m::mock(ContactDetails::class);
+        $user
+            ->shouldReceive('getPartnerContactDetails')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($partnerContactDetailsMock);
+        $partnerContactDetailsMock->shouldReceive('getId')->withNoArgs()->andReturn($userEntityId);
 
-        $this->auth->shouldReceive('getIdentity->getUser')->andReturn($currentUser);
+        $identity = m::mock();
+        $this->auth->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()->andReturn($currentUser);
 
         $this->auth->shouldReceive('isGranted')
             ->once()
             ->with(Permission::PARTNER_ADMIN)
             ->andReturn($isGranted);
 
-        $this->assertEquals($expected, $this->sut->assert($this->auth, $user));
+        $this->assertSame($expected, $this->sut->assert($this->auth, $user));
     }
 
     public static function getAssertForPartnerDataProvider(): \Iterator
@@ -77,21 +93,27 @@ final class ManageUserSelfserveTest extends MockeryTestCase
         mixed $expected
     ): void {
         $currentUser = m::mock(User::class);
-        $currentUser->shouldReceive('getUserType')->andReturn($currentUserType);
-        $currentUser->shouldReceive('getLocalAuthority->getId')->andReturn($currentUserEntityId);
+        $currentUser->shouldReceive('getUserType')->withNoArgs()->andReturn($currentUserType);
+        $localAuthority = m::mock(LocalAuthority::class);
+        $currentUser->shouldReceive('getLocalAuthority')->withNoArgs()->zeroOrMoreTimes()->andReturn($localAuthority);
+        $localAuthority->shouldReceive('getId')->withNoArgs()->andReturn($currentUserEntityId);
 
         $user = m::mock(User::class);
-        $user->shouldReceive('getUserType')->andReturn($userType);
-        $user->shouldReceive('getLocalAuthority->getId')->andReturn($userEntityId);
+        $user->shouldReceive('getUserType')->withNoArgs()->andReturn($userType);
+        $localAuthorityMock = m::mock(LocalAuthority::class);
+        $user->shouldReceive('getLocalAuthority')->withNoArgs()->zeroOrMoreTimes()->andReturn($localAuthorityMock);
+        $localAuthorityMock->shouldReceive('getId')->withNoArgs()->andReturn($userEntityId);
 
-        $this->auth->shouldReceive('getIdentity->getUser')->andReturn($currentUser);
+        $identity = m::mock();
+        $this->auth->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()->andReturn($currentUser);
 
         $this->auth->shouldReceive('isGranted')
             ->once()
             ->with(Permission::LOCAL_AUTHORITY_ADMIN)
             ->andReturn($isGranted);
 
-        $this->assertEquals($expected, $this->sut->assert($this->auth, $user));
+        $this->assertSame($expected, $this->sut->assert($this->auth, $user));
     }
 
     public static function getAssertForLocalAuthorityDataProvider(): \Iterator
@@ -125,7 +147,7 @@ final class ManageUserSelfserveTest extends MockeryTestCase
             ->with(Permission::CAN_READ_USER_SELFSERVE, $user)
             ->andReturn($canRead);
 
-        $this->assertEquals($canRead, $this->sut->assert($this->auth, $user));
+        $this->assertSame($canRead, $this->sut->assert($this->auth, $user));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpCanRead')]
@@ -141,7 +163,7 @@ final class ManageUserSelfserveTest extends MockeryTestCase
             ->with(Permission::CAN_READ_USER_SELFSERVE, $user)
             ->andReturn($canRead);
 
-        $this->assertEquals($canRead, $this->sut->assert($this->auth, $user));
+        $this->assertSame($canRead, $this->sut->assert($this->auth, $user));
     }
 
     public static function dpCanRead(): \Iterator

@@ -40,15 +40,15 @@ final class ApplicationBundleTest extends QueryHandlerTestCase
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
-        $application->shouldReceive('serialize')
+        $application->expects('serialize')
             ->with(['foo' => ['bar']])
             ->andReturn(['id' => 111]);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($application);
 
-        $this->assertEquals(['id' => 111], $this->sut->handleQuery($query));
+        $this->assertSame(['id' => 111], $this->sut->handleQuery($query));
     }
 
     public function testHandleQueryNotFound(): void
@@ -58,7 +58,7 @@ final class ApplicationBundleTest extends QueryHandlerTestCase
         $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($query)->once()
             ->andThrow(NotFoundException::class);
 
-        $this->assertEquals(null, $this->sut->handleQuery($query));
+        $this->assertSame(null, $this->sut->handleQuery($query));
     }
 
     public function testHandleQueryForCase(): void
@@ -67,7 +67,7 @@ final class ApplicationBundleTest extends QueryHandlerTestCase
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
-        $application->shouldReceive('serialize')
+        $application->expects('serialize')
             ->with(['foo' => ['bar']])
             ->andReturn(['id' => 111]);
 
@@ -77,7 +77,7 @@ final class ApplicationBundleTest extends QueryHandlerTestCase
         $this->repoMap['Cases']->shouldReceive('fetchById')->with(111)->once()
             ->andReturn($case);
 
-        $this->assertEquals(['id' => 111], $this->sut->handleQuery($query));
+        $this->assertSame(['id' => 111], $this->sut->handleQuery($query));
     }
 
     public function testHandleQueryForCaseNotFound(): void
@@ -87,13 +87,13 @@ final class ApplicationBundleTest extends QueryHandlerTestCase
         $this->repoMap['Cases']->shouldReceive('fetchById')->with(111)->once()
             ->andThrow(NotFoundException::class);
 
-        $this->assertEquals(null, $this->sut->handleQuery($query));
+        $this->assertSame(null, $this->sut->handleQuery($query));
     }
 
     public function testHandleQueryNoParams(): void
     {
         $query = Qry::create([]);
 
-        $this->assertEquals(null, $this->sut->handleQuery($query));
+        $this->assertSame(null, $this->sut->handleQuery($query));
     }
 }

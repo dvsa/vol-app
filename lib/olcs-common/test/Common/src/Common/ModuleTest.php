@@ -10,6 +10,8 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\Mvc\Application;
 use Laminas\Validator\Csrf;
+use Laminas\Uri\Http;
+use Laminas\Http\Headers;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\Module::class)]
 final class ModuleTest extends MockeryTestCase
@@ -49,16 +51,16 @@ final class ModuleTest extends MockeryTestCase
         $this->mockSm->shouldReceive('get')->with('config')->andReturn(self::$cfg);
 
         $this->mockApp = m::mock(Application::class);
-        $this->mockApp->shouldReceive('getServiceManager')->andReturn($this->mockSm);
+        $this->mockApp->shouldReceive('getServiceManager')->withNoArgs()->andReturn($this->mockSm);
 
         $this->mockEvent = m::mock(\Laminas\Mvc\MvcEvent::class);
         $this->mockEvent
-            ->shouldReceive('getRequest')->andReturn($this->mockReq);
+            ->expects('getRequest')->withNoArgs()->andReturn($this->mockReq);
     }
 
     public function testValidateCsrfTokenNotPost(): void
     {
-        $this->mockReq->shouldReceive('isPost')->andReturn(false);
+        $this->mockReq->expects('isPost')->withNoArgs()->andReturn(false);
 
         $this->mockEvent->shouldReceive('getApplication')->never();
 
@@ -68,19 +70,21 @@ final class ModuleTest extends MockeryTestCase
     public function testValidateCsrfTokenWitelisted(): void
     {
         $this->mockReq
-            ->shouldReceive('isPost')->andReturn(true)
+            ->expects('isPost')->withNoArgs()->andReturn(true)
             ->shouldReceive('getPost')->never();
-        $this->mockReq->shouldReceive('getUri->getPath')->andReturn('unit_whitelisted_path');
+        $uri = m::mock(Http::class);
+        $this->mockReq->expects('getUri')->withNoArgs()->andReturn($uri);
+        $uri->expects('getPath')->withNoArgs()->andReturn('unit_whitelisted_path');
 
-        $this->mockEvent->shouldReceive('getApplication')->once()->andReturn($this->mockApp);
+        $this->mockEvent->shouldReceive('getApplication')->withNoArgs()->once()->andReturn($this->mockApp);
 
         $this->assertNull($this->sut->validateCsrfToken($this->mockEvent));
     }
 
     public function testValidateCsrfTokenEmptyPost(): void
     {
-        $this->mockReq->shouldReceive('isPost')->andReturn(false);
-        $this->mockReq->shouldReceive('getPost->count')->never();
+        $this->mockReq->expects('isPost')->withNoArgs()->andReturn(false);
+        $this->mockReq->shouldNotReceive('getPost');
 
         $this->mockEvent->shouldReceive('getApplication')->never();
 
@@ -93,16 +97,18 @@ final class ModuleTest extends MockeryTestCase
         $hash = $validator->getHash();
 
         $mockParams = m::mock(\Laminas\Stdlib\Parameters::class)
-            ->shouldReceive('count')->andReturn(1)
+            ->expects('count')->withNoArgs()->andReturn(1)
             ->getMock();
 
-        $this->mockReq->shouldReceive('getUri->getPath')->andReturn('unit_NOT_whitelisted_path');
+        $uri = m::mock(Http::class);
+        $this->mockReq->expects('getUri')->withNoArgs()->andReturn($uri);
+        $uri->expects('getPath')->withNoArgs()->andReturn('unit_NOT_whitelisted_path');
         $this->mockReq
-            ->shouldReceive('isPost')->once()->andReturn(true)
+            ->shouldReceive('isPost')->withNoArgs()->once()->andReturn(true)
             ->shouldReceive('getPost')->once()->withNoArgs()->andReturn($mockParams)
             ->shouldReceive('getPost')->once()->with('security')->andReturn($hash);
 
-        $this->mockEvent->shouldReceive('getApplication')->once()->andReturn($this->mockApp);
+        $this->mockEvent->shouldReceive('getApplication')->withNoArgs()->once()->andReturn($this->mockApp);
 
         $this->assertNull($this->sut->validateCsrfToken($this->mockEvent));
     }
@@ -110,25 +116,31 @@ final class ModuleTest extends MockeryTestCase
     public function testValidateCsrfTokenNotValid(): void
     {
         $mockFlashHlp = m::mock(\Common\Service\Helper\FlashMessengerHelperService::class);
-        $mockFlashHlp->shouldReceive('addErrorMessage')->once()->with('csrf-message');
-        $this->mockSm->shouldReceive('get')->with('Helper\FlashMessenger')->andReturn($mockFlashHlp);
+        $mockFlashHlp->shouldReceive('addErrorMessage')->once()->with('csrf-message')->andReturnNull();
+        $this->mockSm->expects('get')->with('Helper\FlashMessenger')->andReturn($mockFlashHlp);
 
         $mockParams = m::mock(\Laminas\Stdlib\Parameters::class)
-            ->shouldReceive('count')->andReturn(1)
+            ->expects('count')->withNoArgs()->andReturn(1)
             ->getMock();
 
-        $this->mockReq->shouldReceive('getUri->getPath')->andReturn('unit_NOT_whitelisted_host');
+        $uri = m::mock(Http::class);
+        $this->mockReq->expects('getUri')->withNoArgs()->andReturn($uri);
+        $uri->expects('getPath')->withNoArgs()->andReturn('unit_NOT_whitelisted_host');
         $this->mockReq
-            ->shouldReceive('isPost')->once()->andReturn(true)
+            ->shouldReceive('isPost')->withNoArgs()->once()->andReturn(true)
             ->shouldReceive('getPost')->once()->withNoArgs()->andReturn($mockParams)
             ->shouldReceive('getPost')->once()->with('security')->andReturn('NOT VALID HASH')
-            ->shouldReceive('setMethod')->once()->with(\Laminas\Http\Request::METHOD_GET);
+            ->shouldReceive('setMethod')->once()->with(\Laminas\Http\Request::METHOD_GET)->andReturnNull();
 
-        $this->mockEvent->shouldReceive('getApplication')->once()->andReturn($this->mockApp);
-        $this->mockEvent
-            ->shouldReceive('getResponse->getHeaders->addHeaderLine')
+        $this->mockEvent->shouldReceive('getApplication')->withNoArgs()->once()->andReturn($this->mockApp);
+        $response = m::mock();
+        $this->mockEvent->expects('getResponse')->withNoArgs()->andReturn($response);
+        $headers = m::mock(Headers::class);
+        $response->expects('getHeaders')->withNoArgs()->andReturn($headers);
+        $headers->shouldReceive('addHeaderLine')
             ->once()
-            ->with('X-CSRF-error', '1');
+            ->with('X-CSRF-error', '1')
+            ->andReturnNull();
 
         $this->assertNull($this->sut->validateCsrfToken($this->mockEvent));
     }

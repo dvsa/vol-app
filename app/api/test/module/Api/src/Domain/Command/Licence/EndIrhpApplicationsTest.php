@@ -25,9 +25,9 @@ final class EndIrhpApplicationsTest extends TestCase
             ]
         );
 
-        $this->assertEquals($id, $sut->getId());
-        $this->assertEquals($reason, $sut->getReason());
-        $this->assertEquals([
+        $this->assertSame($id, $sut->getId());
+        $this->assertSame($reason, $sut->getReason());
+        $this->assertSame([
             'id' => $id,
             'reason' => $reason,
         ], $sut->getArrayCopy());

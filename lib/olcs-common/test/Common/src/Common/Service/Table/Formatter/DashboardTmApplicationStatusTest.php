@@ -47,6 +47,6 @@ final class DashboardTmApplicationStatusTest extends MockeryTestCase
         $column = [];
         $expected = 'HTML';
 
-        $this->assertEquals($expected, $this->sut->format($data, $column));
+        $this->assertSame($expected, $this->sut->format($data, $column));
     }
 }

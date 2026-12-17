@@ -31,10 +31,10 @@ final class ProcessRequestMapTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals($id, $command->getId());
-        $this->assertEquals($user, $command->getUser());
-        $this->assertEquals($scale, $command->getScale());
-        $this->assertEquals($licence, $command->getLicence());
-        $this->assertEquals($regNo, $command->getRegNo());
+        $this->assertSame($id, $command->getId());
+        $this->assertSame($user, $command->getUser());
+        $this->assertSame($scale, $command->getScale());
+        $this->assertSame($licence, $command->getLicence());
+        $this->assertSame($regNo, $command->getRegNo());
     }
 }

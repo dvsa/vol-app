@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Cases as CasesRepo;
 use Dvsa\Olcs\Api\Domain\Repository\Licence as LicenceRepo;
 use Dvsa\Olcs\Transfer\Query\Cases\ByLicence as Qry;
 use Mockery as m;
+use Doctrine\ORM\Query;
 
 /**
  * ByLicence Test
@@ -36,32 +37,33 @@ final class ByLicenceTest extends QueryHandlerTestCase
         $query = Qry::create(['licence' => $licenceId]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')->with([])->once()->andReturn('foo');
 
         $licence = m::mock();
         $organisation = m::mock();
-        $organisation->shouldReceive('serialize')->once()->andReturn('foo');
+        $organisation->shouldReceive('serialize')->withNoArgs()->once()->andReturn('foo');
 
         $licence
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->withNoArgs()
             ->once()
-            ->shouldReceive('getOrganisation')
+            ->andReturnNull()
+            ->shouldReceive('getOrganisation')->withNoArgs()->once()
             ->andReturn($organisation);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with($licenceId)
             ->andReturn($licence);
 
-        $this->repoMap['Cases']->shouldReceive('fetchList')
-            ->with($query, m::type('integer'))
+        $this->repoMap['Cases']->expects('fetchList')
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult]);
 
-        $this->repoMap['Cases']->shouldReceive('fetchCount')
+        $this->repoMap['Cases']->expects('fetchCount')
             ->with($query)
             ->andReturn(2);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(2, $result['count']);
-        $this->assertEquals($result['result'], ['foo']);
+        $this->assertSame(2, $result['count']);
+        $this->assertSame($result['result'], ['foo']);
     }
 }

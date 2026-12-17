@@ -20,7 +20,7 @@ final class NotPopulatedStringToZeroTest extends \PHPUnit\Framework\TestCase
     public function testFilter($input, $output): void
     {
         $sut = new NotPopulatedStringToZero();
-        $this->assertEquals($output, $sut->filter($input));
+        $this->assertSame($output, $sut->filter($input));
     }
 
     /**

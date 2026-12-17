@@ -16,12 +16,12 @@ use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Cli\Domain\CommandHandler\DataDvaNiExport::class)]
 final class DataDvaNiExportTest extends AbstractCommandHandlerTestCase
 {
-    public $mockDbalResult;
+    public Result&m\MockInterface $mockDbalResult;
     /**
      * @var DataDvaNiExport
      */
     protected $sut;
-    private $mockS3client;
+    private S3Client&m\MockInterface $mockS3client;
     private $tempDir;
 
     public function setUp(): void
@@ -118,11 +118,11 @@ final class DataDvaNiExportTest extends AbstractCommandHandlerTestCase
         $this->mockDbalResult->expects('fetchAssociative')->withNoArgs()->andReturnFalse();
 
         $this->repoMap['DataDvaNi']
-            ->shouldReceive('fetchNiOperatorLicences')
+            ->shouldReceive('fetchNiOperatorLicences')->withNoArgs()
             ->once()
             ->andReturn($this->mockDbalResult);
 
-        $this->mockS3client->shouldReceive('putObject')->once()->andReturn([]);
+        $this->mockS3client->shouldAllowMockingMethod('putObject')->shouldReceive('putObject')->once()->andReturn([]);
 
         //  call & check
         $actual = $this->sut->handleCommand($cmd);

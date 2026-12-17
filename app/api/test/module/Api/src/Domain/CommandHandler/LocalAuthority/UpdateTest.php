@@ -40,8 +40,9 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $entity = m::mock(LocalAuthorityEntity::class);
         $entity->shouldReceive('update')
             ->once()
-            ->with($description, $emailAddress);
-        $entity->shouldReceive('getId')
+            ->with($description, $emailAddress)
+            ->andReturnSelf();
+        $entity->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn($id);
 
@@ -54,7 +55,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['LocalAuthority']
             ->shouldReceive('save')
             ->once()
-            ->with(m::type(LocalAuthorityEntity::class));
+            ->with(m::type(LocalAuthorityEntity::class))
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -63,6 +65,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'messages' => ["Local Authority '" . $id . "' updated"]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

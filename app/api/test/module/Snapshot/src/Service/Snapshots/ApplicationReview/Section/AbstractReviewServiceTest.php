@@ -12,7 +12,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
 
 final class AbstractReviewServiceTest extends MockeryTestCase
 {
-    private $sut;
+    private AbstractReviewServiceStub $sut;
 
     #[\Override]
     public function setUp(): void
@@ -20,7 +20,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -29,7 +29,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
 
     public function testGetHeaderTranslationKey(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'review-section-name',
             $this->sut->getHeaderTranslationKey([], 'section-name')
         );

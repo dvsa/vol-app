@@ -80,52 +80,47 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = UpdateCommand::create($data);
 
         $this->repoMap['NonPi']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($id, \Doctrine\Orm\Query::HYDRATE_OBJECT, $version)
             ->andReturn(
                 m::mock(NonPiEntity::class)
-                    ->shouldReceive('setHearingType')
+                    ->expects('setHearingType')->with(null)
                     ->andReturn(
                         m::mock(Entity\System\RefData::class)
-                            ->shouldReceive('getId')
-                            ->andReturn('non_pi_type_off_proc')
-                            ->getMock()
                     )
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()->once()
                     ->andReturn($id)
                     ->shouldReceive('setCase')
-                    ->with(m::type(Entity\Cases\Cases::class))
+                    ->with(m::type(Entity\Cases\Cases::class))->once()->andReturnNull()
                     ->shouldReceive('setVenue')
-                    ->with(m::type(Entity\Venue::class))
+                    ->with(m::type(Entity\Venue::class))->once()->andReturnNull()
                     ->shouldReceive('setVenueOther')
-                    ->with(null)
+                    ->with(null)->once()->andReturnNull()
                     ->shouldReceive('setPresidingStaffName')
-                    ->with('Ed')
+                    ->with('Ed')->once()->andReturnNull()
                     ->shouldReceive('processDate')
                     ->with($agreedByTcDate)
                     ->once()
                     ->andReturn($agreedByTcDateTime)
                     ->shouldReceive('setAgreedByTcDate')
-                    ->with($agreedByTcDateTime)
+                    ->with($agreedByTcDateTime)->once()->andReturnNull()
                     ->shouldReceive('processDate')
                     ->with($hearingDate, \DateTime::ISO8601, false)
                     ->once()
                     ->andReturn($hearingDateTime)
                     ->shouldReceive('setHearingDate')
-                    ->with($hearingDateTime)
+                    ->with($hearingDateTime)->once()->andReturnNull()
                     ->shouldReceive('setWitnessCount')
-                    ->with($outputWitnesses)
-                    ->shouldReceive('setOutcome')
+                    ->with($outputWitnesses)->once()->andReturnNull()
+                    ->shouldReceive('setOutcome')->with(null)->once()
                     ->andReturn(
                         m::mock(Entity\System\RefData::class)
-                            ->shouldReceive('getId')
-                            ->andReturn('non_pio_nfa')
-                            ->getMock()
                     )
                     ->getMock()
             )
             ->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -138,7 +133,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expectedResult, $result->toArray());
+        $this->assertSame($expectedResult, $result->toArray());
     }
 
     /**

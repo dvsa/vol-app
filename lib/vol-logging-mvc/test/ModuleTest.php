@@ -15,6 +15,7 @@ use Olcs\Logging\Mvc\Listener\LogRequest;
 use Olcs\Logging\Mvc\Module;
 use Psr\Container\ContainerInterface;
 use Psr\Log\NullLogger;
+use Laminas\Mvc\ApplicationInterface;
 
 final class ModuleTest extends MockeryTestCase
 {
@@ -53,7 +54,9 @@ final class ModuleTest extends MockeryTestCase
         $logger->expects('pushProcessor')->with($hideCredentials)->andReturnSelf();
 
         $event = m::mock(MvcEvent::class);
-        $event->shouldReceive('getApplication->getServiceManager')->withNoArgs()->andReturn($container);
+        $application = m::mock(ApplicationInterface::class);
+        $event->expects('getApplication')->withNoArgs()->andReturn($application);
+        $application->expects('getServiceManager')->withNoArgs()->andReturn($container);
 
         new Module()->onBootstrap($event);
 

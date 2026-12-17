@@ -26,13 +26,14 @@ final class AvailableTypesTest extends TestCase
             ->with('type')
             ->once()
             ->andReturnSelf()
-            ->shouldReceive('setValueOptions')
+            ->getMock()->shouldAllowMockingMethod('setValueOptions')->shouldReceive('setValueOptions')
             ->with($expectedValueOptions)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $availableTypes = new AvailableTypes();
 
-        $this->assertEquals($expected, $availableTypes->mapForFormOptions($data, $mockForm));
+        $this->assertSame($expected, $availableTypes->mapForFormOptions($data, $mockForm));
     }
 
     /**

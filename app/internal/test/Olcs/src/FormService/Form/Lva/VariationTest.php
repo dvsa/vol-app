@@ -19,7 +19,7 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class VariationTest extends MockeryTestCase
 {
-    protected $sut;
+    private Variation $sut;
 
     #[\Override]
     public function setUp(): void
@@ -34,17 +34,17 @@ final class VariationTest extends MockeryTestCase
         $form = m::mock(Form::class);
         $formActions = m::mock(Fieldset::class);
 
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->shouldReceive('has')->with('form-actions')->times(3)->andReturn(true);
+        $form->shouldReceive('get')->with('form-actions')->times(4)->andReturn($formActions);
 
         $mockSave = m::mock(ElementInterface::class);
-        $mockSave->shouldReceive('setLabel')->once()->with('internal.save.button');
-        $mockSave->shouldReceive('setAttribute')->once()->with('class', 'govuk-button');
+        $mockSave->shouldReceive('setLabel')->once()->with('internal.save.button')->andReturnNull();
+        $mockSave->shouldReceive('setAttribute')->once()->with('class', 'govuk-button')->andReturnNull();
 
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('get')->with('save')->andReturn($mockSave);
-        $formActions->shouldReceive('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
+        $formActions->shouldReceive('has')->with('save')->twice()->andReturn(true);
+        $formActions->shouldReceive('get')->with('save')->twice()->andReturn($mockSave);
+        $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
 
         $this->sut->alterForm($form);
     }

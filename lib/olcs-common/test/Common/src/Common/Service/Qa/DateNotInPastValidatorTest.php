@@ -14,6 +14,7 @@ use Common\Service\Qa\DateNotInPastValidator;
 use Common\Service\Qa\DateTimeFactory;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use DateTime;
 
 /**
  * Date Not In Past validator Test
@@ -30,7 +31,9 @@ final class DateNotInPastValidatorTest extends MockeryTestCase
         $options = [];
 
         $dateTimeFactory = m::mock(DateTimeFactory::class);
-        $dateTimeFactory->shouldReceive('create->format')
+        $create = m::mock(DateTime::class);
+        $dateTimeFactory->expects('create')->withNoArgs()->andReturn($create);
+        $create->expects('format')
             ->with('Y-m-d')
             ->andReturn('2019-11-27');
 
@@ -69,7 +72,7 @@ final class DateNotInPastValidatorTest extends MockeryTestCase
             DateNotInPastValidator::ERR_DATE_IN_PAST => 'Date is in the past'
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $this->dateNotInPastValidator->getMessages()
         );

@@ -13,15 +13,9 @@ use Dvsa\Olcs\Api\Entity\View\ViTnmView;
  */
 final class ViTnmViewTest extends \PHPUnit\Framework\TestCase
 {
-    /**
-     * @var ViTnmView
-     */
-    protected $entity;
+    private ViTnmView $entity;
 
-    /**
-     * @var array
-     */
-    protected $testData;
+    private array $testData;
 
     public function setUp(): void
     {
@@ -47,7 +41,7 @@ final class ViTnmViewTest extends \PHPUnit\Framework\TestCase
     {
         foreach ($this->testData as $property => $value) {
             $getter = 'get' . ucfirst((string) $property);
-            $this->assertEquals($value, $this->entity->$getter());
+            $this->assertSame($value, $this->entity->$getter());
         }
     }
 }

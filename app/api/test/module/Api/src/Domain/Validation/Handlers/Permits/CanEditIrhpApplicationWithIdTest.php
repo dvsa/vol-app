@@ -30,7 +30,7 @@ final class CanEditIrhpApplicationWithIdTest extends AbstractHandlerTestCase
         /** @var CommandInterface $dto */
         $id = 111;
         $dto = m::mock(CommandInterface::class);
-        $dto->shouldReceive('getId')->andReturn($id);
+        $dto->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn($id);
 
         $this->setIsValid('canEditIrhpApplicationWithId', [$id], $canEdit);
 

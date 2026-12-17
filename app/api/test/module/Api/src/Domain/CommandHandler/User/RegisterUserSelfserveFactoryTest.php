@@ -8,6 +8,7 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\User\RegisterUserSelfserve;
 use Dvsa\Olcs\Api\Domain\CommandHandler\User\RegisterUserSelfserveFactory;
 use Dvsa\Olcs\Api\Domain\Repository\User;
 use Dvsa\Olcs\Api\Domain\RepositoryServiceManager;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\MocksAbstractCommandHandlerServicesTrait;
 use Dvsa\OlcsTest\MocksServicesTrait;
@@ -26,10 +27,7 @@ final class RegisterUserSelfserveFactoryTest extends MockeryTestCase
     use MocksServicesTrait;
     use MocksAbstractCommandHandlerServicesTrait;
 
-    /**
-     * @var RegisterUserSelfserveFactory
-     */
-    protected $sut;
+    private RegisterUserSelfserveFactory $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void
@@ -61,7 +59,7 @@ final class RegisterUserSelfserveFactoryTest extends MockeryTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new RegisterUserSelfserveFactory();
     }
@@ -70,7 +68,7 @@ final class RegisterUserSelfserveFactoryTest extends MockeryTestCase
     {
         $this->setUpAbstractCommandHandlerServices();
         $serviceManager->setService(AuthorizationService::class, $this->setUpMockService(AuthorizationService::class));
-        $serviceManager->setService(ValidatableAdapterInterface::class, $this->setUpMockService(ValidatableAdapterInterface::class));
+        $serviceManager->setService(ValidatableAdapterInterface::class, $this->setUpMockService(IdentityProviderAdapterInterface::class));
         $serviceManager->setService(PasswordService::class, $this->setUpMockService(PasswordService::class));
         $this->setupRespositories();
     }

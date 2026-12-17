@@ -34,7 +34,7 @@ final class ConfirmedUpdatedCountriesTest extends TestCase
 
         $confirmedUpdatedCountries = new ConfirmedUpdatedCountries();
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $confirmedUpdatedCountries->mapFromForm($data)
         );

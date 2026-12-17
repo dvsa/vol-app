@@ -81,18 +81,18 @@ final class CreateTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['Queue created'], $result->getMessages());
-        $this->assertEquals(1, $result->getId('queue'));
-        $this->assertEquals(1, $savedQueue->getId());
-        $this->assertEquals(
+        $this->assertSame(['Queue created'], $result->getMessages());
+        $this->assertSame(1, $result->getId('queue'));
+        $this->assertSame(1, $savedQueue->getId());
+        $this->assertSame(
             $savedQueue->getType(),
             $this->refData[QueueEntity::TYPE_CONT_CHECKLIST]
         );
-        $this->assertEquals(
+        $this->assertSame(
             $savedQueue->getStatus(),
             $this->refData[QueueEntity::STATUS_QUEUED]
         );
-        $this->assertEquals(
+        $this->assertSame(
             '{"foo":"bar"}',
             $savedQueue->getOptions()
         );
@@ -102,13 +102,10 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         );
     }
 
-    protected function mockAuthService(): void
+    private function mockAuthService(): void
     {
         /** @var User $mockUser */
         $mockUser = m::mock(UserEntity::class)->makePartial();
         $mockUser->setId(1);
-
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
-            ->andReturn($mockUser);
     }
 }

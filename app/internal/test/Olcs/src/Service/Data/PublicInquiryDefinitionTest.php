@@ -12,13 +12,12 @@ use Olcs\Service\Data\PublicInquiryDefinition;
  */
 final class PublicInquiryDefinitionTest extends AbstractPublicInquiryDataTestCase
 {
-    private $definitions = [
+    private array $definitions = [
         ['id' => 12, 'piDefinitionCategory' => 'Category A', 'description' => 'Description 1'],
         ['id' => 15, 'piDefinitionCategory' => 'Category C', 'description' => 'Description 2'],
     ];
 
-    /** @var PublicInquiryDefinition */
-    private $sut;
+    private PublicInquiryDefinition $sut;
 
     protected function setUp(): void
     {
@@ -29,7 +28,7 @@ final class PublicInquiryDefinitionTest extends AbstractPublicInquiryDataTestCas
 
     public function testFetchListOptionsWithGroups(): void
     {
-        $this->licenceDataService->shouldReceive('getId')
+        $this->licenceDataService->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturnNull()
             ->shouldReceive('fetchLicenceData')

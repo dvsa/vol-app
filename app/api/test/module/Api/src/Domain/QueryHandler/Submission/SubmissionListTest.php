@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface;
 use Dvsa\Olcs\Api\Domain\Repository\Submission as SubmissionRepo;
 use Dvsa\Olcs\Transfer\Query\Submission\SubmissionList as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
+use Doctrine\ORM\Query;
 
 /**
  * SubmissionList Test
@@ -41,16 +42,16 @@ final class SubmissionListTest extends QueryHandlerTestCase
         $mockResult = m::mock();
         $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
 
-        $this->repoMap['Submission']->shouldReceive('fetchList')
-            ->with($query, m::type('integer'))
+        $this->repoMap['Submission']->expects('fetchList')
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult]);
 
-        $this->repoMap['Submission']->shouldReceive('fetchCount')
+        $this->repoMap['Submission']->expects('fetchCount')
             ->with($query)
             ->andReturn(2);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(2, $result['count']);
-        $this->assertEquals($result['result'], ['foo']);
+        $this->assertSame(2, $result['count']);
+        $this->assertSame($result['result'], ['foo']);
     }
 }

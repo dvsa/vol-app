@@ -42,7 +42,7 @@ final class UpdateUserLastLoginAtTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['User']->shouldReceive('save')
             ->once()
-            ->with(m::on(function ($user) {
+            ->with(m::on(function (UserEntity $user) {
                 if ($user->getId() !== self::USER_ID) {
                     return false;
                 }
@@ -50,7 +50,8 @@ final class UpdateUserLastLoginAtTest extends AbstractCommandHandlerTestCase
                     return false;
                 }
                 return true;
-            }));
+            }))
+            ->andReturnNull();
 
         $command = Cmd::create([
             'secureToken' => 'test'
@@ -66,7 +67,7 @@ final class UpdateUserLastLoginAtTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expectedResult, $result->toArray());
+        $this->assertSame($expectedResult, $result->toArray());
     }
 
     private function getMockIdentity(): m\MockInterface
@@ -77,7 +78,7 @@ final class UpdateUserLastLoginAtTest extends AbstractCommandHandlerTestCase
         $mockUser->setLastLoginAt(null);
 
         return m::mock(Identity::class)
-            ->shouldReceive('getUser')
+            ->expects('getUser')->withNoArgs()
             ->andReturn($mockUser)
             ->getMock();
     }

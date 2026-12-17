@@ -20,7 +20,7 @@ final class DynamicBookmarkTest extends MockeryTestCase
             'bar' => 1,
         ];
 
-        $this->assertEquals('foo', $sut->validateDataAndGetQuery($data));
+        $this->assertSame('foo', $sut->validateDataAndGetQuery($data));
     }
 
     public function testValidateDataAndGetQueryThrowException(): void

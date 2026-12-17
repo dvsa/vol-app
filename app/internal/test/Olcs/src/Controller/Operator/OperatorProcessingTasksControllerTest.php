@@ -11,13 +11,14 @@ namespace OlcsTest\Controller\Operator;
 use Olcs\Controller\Operator\OperatorProcessingTasksController as Sut;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Common\Service\Table\TableBuilder;
 
 /**
  * Operator tasks controller tests
  */
 final class OperatorProcessingTasksControllerTest extends MockeryTestCase
 {
-    protected $sut;
+    private Sut&m\MockInterface $sut;
 
     public function setUp(): void
     {
@@ -46,7 +47,7 @@ final class OperatorProcessingTasksControllerTest extends MockeryTestCase
             ->with('organisation')
             ->andReturn($organisationId)
             ->getMock();
-        $this->sut->shouldReceive('params')->andReturn($mockParams);
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')->withNoArgs()->andReturn($mockParams);
 
         $this->sut->shouldReceive('mapTaskFilters')->once()
             ->with(
@@ -59,31 +60,34 @@ final class OperatorProcessingTasksControllerTest extends MockeryTestCase
             ->andReturn($filters);
 
         // mock table
-        $mockTable =  m::mock()
+        $mockTable =  m::mock(TableBuilder::class)
             ->shouldReceive('removeColumn')
             ->once()
             ->with('name')
+            ->andReturnNull()
             ->shouldReceive('removeColumn')
             ->once()
             ->with('link')
+            ->andReturnNull()
             ->getMock();
         $this->sut->shouldReceive('getTaskTable')->once()->with($filters)->andReturn($mockTable);
 
         // mock form
         $mockForm =  m::mock();
 
-        $this->sut->shouldReceive('getTaskForm')->with($filters)->andReturn($mockForm);
+        $this->sut->expects('getTaskForm')->with($filters)->andReturn($mockForm);
 
-        $this->sut->shouldReceive('setTableFilters')->with($mockForm);
+        $this->sut->expects('setTableFilters')->with($mockForm)->andReturnNull();
 
-        $this->sut->shouldReceive('loadScripts')
-            ->with(['tasks', 'table-actions', 'forms/filter']);
+        $this->sut->expects('loadScripts')
+            ->with(['tasks', 'table-actions', 'forms/filter'])
+            ->andReturnNull();
 
         $this->sut->shouldReceive('renderView')->once()->andReturn('view');
 
         $result = $this->sut->indexAction();
 
-        $this->assertEquals('view', $result);
+        $this->assertSame('view', $result);
     }
 
     /**
@@ -96,6 +100,6 @@ final class OperatorProcessingTasksControllerTest extends MockeryTestCase
 
         $result = $this->sut->indexAction();
 
-        $this->assertEquals('redir', $result);
+        $this->assertSame('redir', $result);
     }
 }

@@ -131,11 +131,11 @@ final class UpdateCountriesTest extends AbstractCommandHandlerTestCase
         $countries = ['DE', 'FR', 'NL'];
 
         $window1 = m::mock(IrhpPermitWindow::class);
-        $window1->shouldReceive('getId')
+        $window1->expects('getId')->withNoArgs()
             ->andReturn(101);
 
         $window2 = m::mock(IrhpPermitWindow::class);
-        $window2->shouldReceive('getId')
+        $window2->expects('getId')->withNoArgs()
             ->andReturn(102);
 
         $existingIrhpPermitApplications = [];
@@ -153,13 +153,15 @@ final class UpdateCountriesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('resetCheckAnswersAndDeclaration')
             ->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setCountrys')
-            ->withArgs(fn($arg) => $arg instanceof ArrayCollection
+            ->withArgs(fn(ArrayCollection $arg) => $arg instanceof ArrayCollection
                 && $arg->count() == 3
                 && $arg->contains($this->references[Country::class]['DE'])
                 && $arg->contains($this->references[Country::class]['FR'])
                 && $arg->contains($this->references[Country::class]['NL']))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
             ->with($id)
@@ -168,9 +170,11 @@ final class UpdateCountriesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('saveOnFlush')
             ->with($irhpApplication)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('flushAll')
             ->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindowsByCountry')
             ->with(
@@ -193,8 +197,8 @@ final class UpdateCountriesTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($id, $result->getId('irhpApplication'));
-        $this->assertEquals(
+        $this->assertSame($id, $result->getId('irhpApplication'));
+        $this->assertSame(
             [
                 'Countries updated for IRHP application'
             ],
@@ -208,27 +212,27 @@ final class UpdateCountriesTest extends AbstractCommandHandlerTestCase
         $countries = ['DE', 'FR', 'NL'];
 
         $window1 = m::mock(IrhpPermitWindow::class);
-        $window1->shouldReceive('getId')
+        $window1->expects('getId')->withNoArgs()
             ->andReturn(101);
 
         $window2 = m::mock(IrhpPermitWindow::class);
-        $window2->shouldReceive('getId')
+        $window2->shouldReceive('getId')->withNoArgs()->times(3)
             ->andReturn(102);
 
         $window3 = m::mock(IrhpPermitWindow::class);
-        $window3->shouldReceive('getId')
+        $window3->expects('getId')->withNoArgs()
             ->andReturn(103);
 
         $irhpPermitApp2 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApp2->shouldReceive('getId')
+        $irhpPermitApp2->expects('getId')->withNoArgs()
             ->andReturn(202)
-            ->shouldReceive('getIrhpPermitWindow')
+            ->shouldReceive('getIrhpPermitWindow')->withNoArgs()->once()
             ->andReturn($window2);
 
         $irhpPermitApp3 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApp3->shouldReceive('getId')
+        $irhpPermitApp3->expects('getId')->withNoArgs()
             ->andReturn(203)
-            ->shouldReceive('getIrhpPermitWindow')
+            ->shouldReceive('getIrhpPermitWindow')->withNoArgs()->once()
             ->andReturn($window3);
 
         $existingIrhpPermitApplications = [$irhpPermitApp2, $irhpPermitApp3];
@@ -246,13 +250,15 @@ final class UpdateCountriesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('resetCheckAnswersAndDeclaration')
             ->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setCountrys')
-            ->withArgs(fn($arg) => $arg instanceof ArrayCollection
+            ->withArgs(fn(ArrayCollection $arg) => $arg instanceof ArrayCollection
                 && $arg->count() == 3
                 && $arg->contains($this->references[Country::class]['DE'])
                 && $arg->contains($this->references[Country::class]['FR'])
                 && $arg->contains($this->references[Country::class]['NL']))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
             ->with($id)
@@ -261,9 +267,11 @@ final class UpdateCountriesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('saveOnFlush')
             ->with($irhpApplication)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('flushAll')
             ->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindowsByCountry')
             ->with(
@@ -289,11 +297,13 @@ final class UpdateCountriesTest extends AbstractCommandHandlerTestCase
             ->andReturn($irhpPermitApp3)
             ->shouldReceive('deleteOnFlush')
             ->with($irhpPermitApp3)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices['QaApplicationAnswersClearer']->shouldReceive('clear')
             ->with($irhpPermitApp3)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $command = UpdateCountriesCmd::create(
             [
@@ -304,8 +314,8 @@ final class UpdateCountriesTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($id, $result->getId('irhpApplication'));
-        $this->assertEquals(
+        $this->assertSame($id, $result->getId('irhpApplication'));
+        $this->assertSame(
             [
                 'Countries updated for IRHP application'
             ],

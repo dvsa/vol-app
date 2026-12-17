@@ -19,6 +19,8 @@ use Dvsa\Olcs\Api\Domain\Repository\Document as DocumentRepo;
 use Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Api\Rbac\Identity;
 
 /**
  * Documents Test
@@ -42,7 +44,7 @@ final class DocumentsTest extends QueryHandlerTestCase
         $query = Query::create(['id' => 1]);
 
         $mockDocument = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->andReturn('foo')
             ->once()
             ->getMock();
@@ -54,11 +56,12 @@ final class DocumentsTest extends QueryHandlerTestCase
             ->andReturn([$mockDocument])
             ->getMock();
 
-        $mockedId = m::mock(IdentityInterface::class)->shouldReceive('getUser')->andReturn(
-            m::mock(User::class)->shouldReceive('getRoles')->andReturn(new ArrayCollection([]))->getMock()
+        $mockedId = m::mock(Identity::class)->expects('getUser')->withNoArgs()->andReturn(
+            m::mock(User::class)->expects('getRoles')->withNoArgs()->andReturn(new ArrayCollection([]))->getMock()
         )->getMock();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')->andReturn($mockedId);
+        $this->mockedSmServices[AuthorizationService::class]->expects('getIdentity')
+            ->withNoArgs()->andReturn($mockedId);
 
         $this->assertSame(
             [
@@ -74,12 +77,14 @@ final class DocumentsTest extends QueryHandlerTestCase
         $query = Query::create(['id' => 1]);
 
         $mockedRole = m::mock(Role::class);
-        $mockedRole->shouldReceive('getRole')->andReturn(Role::ROLE_INTERNAL_LIMITED_READ_ONLY);
-        $mockedId = m::mock(IdentityInterface::class)->shouldReceive('getUser')->andReturn(
-            m::mock(User::class)->shouldReceive('getRoles')->andReturn(new ArrayCollection([$mockedRole]))->getMock()
+        $mockedRole->expects('getRole')->withNoArgs()->andReturn(Role::ROLE_INTERNAL_LIMITED_READ_ONLY);
+        $mockedId = m::mock(Identity::class)->expects('getUser')->withNoArgs()->andReturn(
+            m::mock(User::class)->expects('getRoles')
+                ->withNoArgs()->andReturn(new ArrayCollection([$mockedRole]))->getMock()
         )->getMock();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')->andReturn($mockedId);
+        $this->mockedSmServices[AuthorizationService::class]->expects('getIdentity')
+            ->withNoArgs()->andReturn($mockedId);
 
         $this->assertSame(
             [

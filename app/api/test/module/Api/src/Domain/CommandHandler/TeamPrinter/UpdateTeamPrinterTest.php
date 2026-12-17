@@ -72,20 +72,24 @@ final class UpdateTeamPrinterTest extends AbstractCommandHandlerTestCase
         );
 
         $mockTeamPrinter = m::mock(TeamEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(1)
-            ->shouldReceive('setTeam')
+            ->getMock()->shouldAllowMockingMethod('setTeam')->shouldReceive('setTeam')
             ->with($this->references[TeamEntity::class][1])
             ->once()
-            ->shouldReceive('setPrinter')
+            ->andReturnNull()
+            ->getMock()->shouldAllowMockingMethod('setPrinter')->shouldReceive('setPrinter')
             ->with($this->references[PrinterEntity::class][2])
             ->once()
-            ->shouldReceive('setUser')
+            ->andReturnNull()
+            ->getMock()->shouldAllowMockingMethod('setUser')->shouldReceive('setUser')
             ->with($this->references[UserEntity::class][3])
             ->once()
-            ->shouldReceive('setSubCategory')
+            ->andReturnNull()
+            ->getMock()->shouldAllowMockingMethod('setSubCategory')->shouldReceive('setSubCategory')
             ->with($this->references[SubCategoryEntity::class][4])
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['TeamPrinter']
@@ -93,18 +97,19 @@ final class UpdateTeamPrinterTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn([$mockTeamPrinter])
             ->shouldReceive('fetchById')
-            ->with(1, \Doctrine\ORM\Query::HYDRATE_OBJECT, 2)
+            ->with(1, \Doctrine\ORM\Query::HYDRATE_OBJECT, 2)->once()
             ->andReturn($mockTeamPrinter)
             ->shouldReceive('save')
             ->with($mockTeamPrinter)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);
 
         $res = $result->toArray();
-        $this->assertEquals(1, $res['id']['team']);
-        $this->assertEquals(['Printer exception updated successfully'], $res['messages']);
+        $this->assertSame(1, $res['id']['team']);
+        $this->assertSame(['Printer exception updated successfully'], $res['messages']);
     }
 
     public function testHandleCommandWithNoUserAndSubCategory(): void
@@ -121,20 +126,24 @@ final class UpdateTeamPrinterTest extends AbstractCommandHandlerTestCase
         );
 
         $mockTeamPrinter = m::mock(TeamEntity::class)
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(1)
-            ->shouldReceive('setTeam')
+            ->getMock()->shouldAllowMockingMethod('setTeam')->shouldReceive('setTeam')
             ->with($this->references[TeamEntity::class][1])
             ->once()
-            ->shouldReceive('setPrinter')
+            ->andReturnNull()
+            ->getMock()->shouldAllowMockingMethod('setPrinter')->shouldReceive('setPrinter')
             ->with($this->references[PrinterEntity::class][2])
             ->once()
-            ->shouldReceive('setUser')
+            ->andReturnNull()
+            ->getMock()->shouldAllowMockingMethod('setUser')->shouldReceive('setUser')
             ->with(null)
             ->once()
-            ->shouldReceive('setSubCategory')
+            ->andReturnNull()
+            ->getMock()->shouldAllowMockingMethod('setSubCategory')->shouldReceive('setSubCategory')
             ->with(null)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['TeamPrinter']
@@ -142,18 +151,19 @@ final class UpdateTeamPrinterTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn([])
             ->shouldReceive('fetchById')
-            ->with(1, \Doctrine\ORM\Query::HYDRATE_OBJECT, 2)
+            ->with(1, \Doctrine\ORM\Query::HYDRATE_OBJECT, 2)->once()
             ->andReturn($mockTeamPrinter)
             ->shouldReceive('save')
             ->with($mockTeamPrinter)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);
 
         $res = $result->toArray();
-        $this->assertEquals(1, $res['id']['team']);
-        $this->assertEquals(['Printer exception updated successfully'], $res['messages']);
+        $this->assertSame(1, $res['id']['team']);
+        $this->assertSame(['Printer exception updated successfully'], $res['messages']);
     }
 
     public function testHandleCommandWithVaidationException(): void
@@ -172,7 +182,7 @@ final class UpdateTeamPrinterTest extends AbstractCommandHandlerTestCase
         );
 
         $mockTeamPrinter = m::mock()
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(2)
             ->getMock();
 

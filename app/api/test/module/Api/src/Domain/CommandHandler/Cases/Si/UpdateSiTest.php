@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Entity\Si\SiCategoryType as SiCategoryTypeEntity;
 use Dvsa\Olcs\Transfer\Command\Cases\Si\UpdateSi as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Cases\Cases;
 
 /**
  * UpdateSi Test
@@ -73,7 +74,9 @@ final class UpdateSiTest extends AbstractCommandHandlerTestCase
 
         $si = m::mock(SiEntity::class)->makePartial();
         $si->setId($id);
-        $si->shouldReceive('getCase->isErru')->once()->andReturn(false);
+        $case = m::mock(Cases::class);
+        $si->expects('getCase')->withNoArgs()->andReturn($case);
+        $case->shouldReceive('isErru')->withNoArgs()->once()->andReturn(false);
 
         $savedSi = null;
 
@@ -103,7 +106,7 @@ final class UpdateSiTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(\DateTime::class, $savedSi->getCheckDate());
         $this->assertSame($checkDate, $savedSi->getCheckDate()->format('Y-m-d'));
@@ -121,8 +124,8 @@ final class UpdateSiTest extends AbstractCommandHandlerTestCase
             $this->references[CountryEntity::class][$memberStateCode],
             $savedSi->getMemberStateCode()
         );
-        $this->assertEquals($notificationNumber, $savedSi->getNotificationNumber());
-        $this->assertEquals($reason, $savedSi->getReason());
+        $this->assertSame($notificationNumber, $savedSi->getNotificationNumber());
+        $this->assertSame($reason, $savedSi->getReason());
     }
 
     public function testHandleCommandThrowsErruException(): void
@@ -133,10 +136,12 @@ final class UpdateSiTest extends AbstractCommandHandlerTestCase
         $version = 1;
 
         $si = m::mock(SiEntity::class);
-        $si->shouldReceive('getCase->isErru')->once()->andReturn(true);
+        $case = m::mock(Cases::class);
+        $si->expects('getCase')->withNoArgs()->andReturn($case);
+        $case->shouldReceive('isErru')->withNoArgs()->once()->andReturn(true);
 
         $this->repoMap['SeriousInfringement']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->andReturn($si);
 
         $data = [

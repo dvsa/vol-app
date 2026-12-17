@@ -214,8 +214,8 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
         $this->expectedOrganisationCacheClearSideEffect(1);
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(1, $result->getIds()['organisation']);
-        $this->assertEquals('Organisation created successfully', $result->getMessages()[0]);
+        $this->assertSame(1, $result->getIds()['organisation']);
+        $this->assertSame('Organisation created successfully', $result->getMessages()[0]);
     }
 
     public function testHandleCommandUpdatePartnershipOrOther(): void
@@ -245,12 +245,13 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($mockOrganisation)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedOrganisationCacheClearSideEffect(1);
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(1, $result->getIds()['organisation']);
-        $this->assertEquals('Organisation updated successfully', $result->getMessages()[0]);
+        $this->assertSame(1, $result->getIds()['organisation']);
+        $this->assertSame('Organisation updated successfully', $result->getMessages()[0]);
     }
 
     public function testHandleCommandUpdateSoleTrader(): void
@@ -279,7 +280,8 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($mockOrganisation)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         /** @var m\MockInterface|PersonEntity $mockPerson */
         $mockPerson = m::mock(PersonEntity::class)->makePartial();
@@ -291,12 +293,13 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($mockPerson)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedOrganisationCacheClearSideEffect(1);
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(1, $result->getIds()['organisation']);
-        $this->assertEquals('Organisation updated successfully', $result->getMessages()[0]);
+        $this->assertSame(1, $result->getIds()['organisation']);
+        $this->assertSame('Organisation updated successfully', $result->getMessages()[0]);
     }
 
     public function testHandleCommandCreateSoleTrader(): void
@@ -325,24 +328,27 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($mockOrganisation)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Person']
             ->shouldReceive('save')
             ->with(m::type(PersonEntity::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['OrganisationPerson']
             ->shouldReceive('save')
             ->with(m::type(OrganisationPersonEntity::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedOrganisationCacheClearSideEffect(1);
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(1, $result->getIds()['organisation']);
-        $this->assertEquals('Organisation updated successfully', $result->getMessages()[0]);
+        $this->assertSame(1, $result->getIds()['organisation']);
+        $this->assertSame('Organisation updated successfully', $result->getMessages()[0]);
     }
 
     public function testHandleCommandUpdateIrfo(): void
@@ -368,12 +374,13 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($mockOrganisation)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedOrganisationCacheClearSideEffect(1);
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(1, $result->getIds()['organisation']);
-        $this->assertEquals('Organisation updated successfully', $result->getMessages()[0]);
+        $this->assertSame(1, $result->getIds()['organisation']);
+        $this->assertSame('Organisation updated successfully', $result->getMessages()[0]);
     }
 
     public function testHandleCommandUpdateFromRcToSoleTrader(): void
@@ -403,7 +410,8 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($mockOrganisation)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         /** @var m\MockInterface|PersonEntity $mockPerson */
         $mockPerson = m::mock(PersonEntity::class)->makePartial();
@@ -415,7 +423,8 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('save')
             ->with($mockPerson)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = new Result();
         $data = [
@@ -427,7 +436,7 @@ final class SaveOperatorTest extends AbstractCommandHandlerTestCase
         $this->expectedOrganisationCacheClearSideEffect(1);
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(1, $result->getIds()['organisation']);
-        $this->assertEquals('Organisation updated successfully', $result->getMessages()[0]);
+        $this->assertSame(1, $result->getIds()['organisation']);
+        $this->assertSame('Organisation updated successfully', $result->getMessages()[0]);
     }
 }

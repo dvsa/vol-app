@@ -12,9 +12,9 @@ use Mockery as m;
 
 final class SearchControllerTest extends m\Adapter\Phpunit\MockeryTestCase
 {
-    protected $mockSearchService;
+    private Search&m\MockInterface $mockSearchService;
 
-    protected $sut;
+    private SearchController $sut;
 
     #[\Override]
     public function setUp(): void
@@ -25,9 +25,9 @@ final class SearchControllerTest extends m\Adapter\Phpunit\MockeryTestCase
     public function testGetList(): void
     {
         $mockParams = m::mock(Params::class);
-        $mockParams->expects('__invoke')->twice()->andReturnSelf();
-        $mockParams->shouldReceive('fromRoute')->andReturn([]);
-        $mockParams->shouldReceive('fromQuery')->andReturn(
+        $mockParams->expects('__invoke')->withNoArgs()->twice()->andReturnSelf();
+        $mockParams->expects('fromRoute')->withNoArgs()->andReturn([]);
+        $mockParams->expects('fromQuery')->withNoArgs()->andReturn(
             [
                 'q' => 'test',
                 'index' => 'application',
@@ -39,16 +39,16 @@ final class SearchControllerTest extends m\Adapter\Phpunit\MockeryTestCase
         );
 
         $mockPluginManager = m::mock(PluginManager::class);
-        $mockPluginManager->expects('setController')->times(3);
+        $mockPluginManager->expects('setController')->times(3)->andReturnNull();
         $mockPluginManager->expects('get')->with('params', null)->times(2)->andReturn($mockParams);
 
-        $this->mockSearchService->shouldReceive('search')->with('test', ['application'], 1, 10)->andReturn('resultSet');
-        $this->mockSearchService->shouldReceive('setSort')->with('someField');
-        $this->mockSearchService->shouldReceive('setOrder')->with('desc');
+        $this->mockSearchService->expects('search')->with('test', ['application'], 1, 10)->andReturn('resultSet');
+        $this->mockSearchService->expects('setSort')->with('someField')->andReturnNull();
+        $this->mockSearchService->expects('setOrder')->with('desc')->andReturnNull();
 
         $this->sut->setPluginManager($mockPluginManager);
 
-        $this->assertEquals(
+        $this->assertSame(
             '{"Response":{"Code":200,"Message":"OK","Summary":"Results found","Data":"resultSet"}}',
             $this->sut->getList()->getContent()
         );

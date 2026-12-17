@@ -7,6 +7,7 @@ namespace CommonTest\Common\FormService\Form\Lva;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\GenericVehiclesVehicle;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Generic Vehicles Vehicle Test
@@ -15,9 +16,9 @@ use Common\FormService\Form\Lva\GenericVehiclesVehicle;
  */
 final class GenericVehiclesVehicleTest extends MockeryTestCase
 {
-    protected $sut;
+    private GenericVehiclesVehicle $sut;
 
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void
@@ -48,12 +49,13 @@ final class GenericVehiclesVehicleTest extends MockeryTestCase
             'canAddAnother' => false
         ];
 
-        $mockForm->shouldReceive('get')
+        $mockForm->expects('get')
             ->with('form-actions')
             ->andReturn(
                 m::mock()
-                ->shouldReceive('remove')
+                ->expects('remove')
                 ->with('addAnother')
+                ->andReturnNull()
                 ->getMock()
             );
 
@@ -69,15 +71,17 @@ final class GenericVehiclesVehicleTest extends MockeryTestCase
             'canAddAnother' => false
         ];
 
-        $this->formHelper->shouldReceive('disableElement')
-            ->with($mockForm, 'data->vrm');
+        $this->formHelper->expects('disableElement')
+            ->with($mockForm, 'data->vrm')
+            ->andReturnNull();
 
-        $mockForm->shouldReceive('get')
+        $mockForm->expects('get')
             ->with('form-actions')
             ->andReturn(
                 m::mock()
-                ->shouldReceive('remove')
+                ->expects('remove')
                 ->with('addAnother')
+                ->andReturnNull()
                 ->getMock()
             );
 

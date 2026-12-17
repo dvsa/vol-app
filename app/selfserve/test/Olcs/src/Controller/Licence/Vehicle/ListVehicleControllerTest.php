@@ -74,60 +74,27 @@ final class ListVehicleControllerTest extends MockeryTestCase
     ];
     protected const string A_URL = 'A URL';
 
-    /**
-     * @var ListVehicleController|null
-     */
-    protected $sut;
+    private ListVehicleController $sut;
 
-    /**
-     * @var HandleCommand
-     */
-    protected $commandHandlerMock;
+    private HandleCommand&MockInterface $commandHandlerMock;
 
-    /**
-     * @var HandleQuery
-     */
-    protected $queryHandlerMock;
+    private HandleQuery&MockInterface $queryHandlerMock;
 
-    /**
-     * @var TranslationHelperService
-     */
-    protected $translatorMock;
+    private TranslationHelperService&MockInterface $translatorMock;
 
-    /**
-     * @var Url
-     */
-    protected $urlHelperMock;
+    private Url&MockInterface $urlHelperMock;
 
-    /**
-     * @var ResponseHelperService
-     */
-    protected $responseHelperMock;
+    private ResponseHelperService&MockInterface $responseHelperMock;
 
-    /**
-     * @var TableFactory
-     */
-    protected $tableFactoryMock;
+    private TableFactory&MockInterface $tableFactoryMock;
 
-    /**
-     * @var FormHelperService
-     */
-    protected $formHelperMock;
+    private FormHelperService&MockInterface $formHelperMock;
 
-    /**
-     * @var FlashMessengerHelperService
-     */
-    protected $flashMessengerMock;
+    private FlashMessengerHelperService&MockInterface $flashMessengerMock;
 
-    /**
-     * @var Redirect
-     */
-    protected $redirectHelperMock;
+    private Redirect&MockInterface $redirectHelperMock;
 
-    /**
-     * @var ServiceLocatorInterface
-     */
-    protected $serviceLocatorMock;
+    private ServiceLocatorInterface&MockInterface $serviceLocatorMock;
 
     #[Test]
     public function indexActionIsCallable(): void
@@ -153,7 +120,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $request = $this->setUpRequest('/');
         $routeMatch = new RouteMatch([]);
 
-        $this->urlHelperMock->shouldReceive('fromRoute')->andReturn('licence/vehicle/list/GET');
+        $this->urlHelperMock->shouldReceive('fromRoute')->twice()->andReturn('licence/vehicle/list/GET');
 
         // Execute
         $result = $this->sut->indexAction($request, $routeMatch);
@@ -190,9 +157,8 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $licenceData = $this->setUpDefaultLicenceData();
         $licenceQueryMatcher = IsInstanceOf::anInstanceOf(Licence::class);
         $licenceQueryResponse = m::mock(QueryResponse::class);
-        $licenceQueryResponse->shouldIgnoreMissing();
-        $licenceQueryResponse->shouldReceive('getResult')->andReturn($licenceData);
-        $this->queryHandlerMock->shouldReceive('__invoke')->with($licenceQueryMatcher)->andReturn($licenceQueryResponse);
+        $licenceQueryResponse->expects('getResult')->withNoArgs()->andReturn($licenceData);
+        $this->queryHandlerMock->expects('__invoke')->with($licenceQueryMatcher)->andReturn($licenceQueryResponse);
 
         // Execute
         $result = $this->sut->indexAction($request, $routeMatch);
@@ -231,13 +197,13 @@ final class ListVehicleControllerTest extends MockeryTestCase
         // Define Expectations
         $queryMatcher = IsArrayContainingKeyValuePair::hasKeyValuePair('format', 'csv');
         $optionsMatcher = IsArrayContainingKeyValuePair::hasKeyValuePair('query', $queryMatcher);
-        $this->urlHelperMock->shouldReceive('fromRoute')->with('licence/vehicle/list/GET', $routeParams, $optionsMatcher)->andReturn($expectedUrl);
+        $this->urlHelperMock->expects('fromRoute')->with('licence/vehicle/list/GET', $routeParams, $optionsMatcher)->andReturn($expectedUrl);
 
         // Execute
         $result = $this->sut->indexAction($request, $routeMatch);
 
         // Assert
-        $this->assertEquals($expectedUrl, $result->getVariables()['exportCurrentAndRemovedCsvAction']);
+        $this->assertSame($expectedUrl, $result->getVariables()['exportCurrentAndRemovedCsvAction']);
     }
 
     #[Test]
@@ -253,13 +219,13 @@ final class ListVehicleControllerTest extends MockeryTestCase
         // Define Expectations
         $queryMatcher = IsArrayContainingKey::hasKeyInArray('includeRemoved');
         $optionsMatcher = IsArrayContainingKeyValuePair::hasKeyValuePair('query', $queryMatcher);
-        $this->urlHelperMock->shouldReceive('fromRoute')->with('licence/vehicle/list/GET', $routeParams, $optionsMatcher)->andReturn($expectedUrl);
+        $this->urlHelperMock->expects('fromRoute')->with('licence/vehicle/list/GET', $routeParams, $optionsMatcher)->andReturn($expectedUrl);
 
         // Execute
         $result = $this->sut->indexAction($request, $routeMatch);
 
         // Assert
-        $this->assertEquals($expectedUrl, $result->getVariables()['exportCurrentAndRemovedCsvAction']);
+        $this->assertSame($expectedUrl, $result->getVariables()['exportCurrentAndRemovedCsvAction']);
     }
 
     #[Test]
@@ -357,7 +323,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $title = $result->getVariable('removedVehicleTableTitle');
 
         // Assert
-        $this->assertEquals($expectedTitle, $title);
+        $this->assertSame($expectedTitle, $title);
     }
 
     #[Depends('indexActionRespondsInHtmlFormatWhenHtmlFormatIsProvided')]
@@ -441,7 +407,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $routeMatch = new RouteMatch([]);
         $this->injectRemovedVehiclesQueryResultData($this->serviceLocatorMock, ['count' => 1, 'results' => []]);
         $this->urlHelperMock
-            ->allows('fromRoute')
+            ->expects('fromRoute')
             ->with(...static::ROUTE_CONFIGURATION_FOR_LICENCE_WITH_REMOVED_VEHICLES_SHOWING_AND_FOCUSED)
             ->andReturn(static::A_URL);
 
@@ -450,7 +416,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
 
         // Assert
         $this->urlHelperMock->shouldHaveReceived('fromRoute')->withArgs(static::ROUTE_CONFIGURATION_FOR_LICENCE_WITH_REMOVED_VEHICLES_SHOWING_AND_FOCUSED);
-        $this->assertEquals(static::A_URL, $result->getVariable('toggleRemovedAction'));
+        $this->assertSame(static::A_URL, $result->getVariable('toggleRemovedAction'));
     }
 
     #[Depends('indexActionIsCallable')]
@@ -464,7 +430,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $routeMatch = new RouteMatch([]);
         $this->injectRemovedVehiclesQueryResultData($this->serviceLocatorMock, ['count' => 1, 'results' => []]);
         $this->urlHelperMock
-            ->allows('fromRoute')
+            ->expects('fromRoute')
             ->with(...static::ROUTE_CONFIGURATION_FOR_LICENCE_WITHOUT_REMOVED_VEHICLES_SHOWING)
             ->andReturn(static::A_URL);
 
@@ -473,7 +439,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
 
         // Assert
         $this->urlHelperMock->shouldHaveReceived('fromRoute')->withArgs(static::ROUTE_CONFIGURATION_FOR_LICENCE_WITHOUT_REMOVED_VEHICLES_SHOWING);
-        $this->assertEquals(static::A_URL, $result->getVariable('toggleRemovedAction'));
+        $this->assertSame(static::A_URL, $result->getVariable('toggleRemovedAction'));
     }
 
     /**
@@ -572,7 +538,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         // Assert
         $variables = (array) $result->getVariables();
         $this->assertArrayHasKey($expectedKey, $variables, sprintf('Expected result variables to have a key "%s"', $expectedKey));
-        $this->assertEquals($expectedTitle, $variables[$expectedKey], sprintf('Expected result variable "%s" to have a value of "%s"', $expectedKey, $expectedTitle));
+        $this->assertSame($expectedTitle, $variables[$expectedKey], sprintf('Expected result variable "%s" to have a value of "%s"', $expectedKey, $expectedTitle));
     }
 
     #[DataProvider('buttonTranslationKeyTypes')]
@@ -645,7 +611,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $request = $this->setUpRequest('foobarbaz', $input);
         $routeMatch = new RouteMatch(['licence' => 1]);
         // Define Expectations
-        $this->flashMessengerMock->shouldReceive('addErrorMessage')->withAnyArgs()->once();
+        $this->flashMessengerMock->shouldReceive('addErrorMessage')->withAnyArgs()->once()->andReturnNull();
         // Define Expectations
         $this->redirectHelperMock->shouldReceive('refresh')->withNoArgs()->andReturn($expectedResponse = new Response())->once();
 
@@ -667,7 +633,8 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $routeMatch = new RouteMatch(['licence' => 8]);
 
         // Define Expectations
-        $this->flashMessengerMock->shouldReceive('addErrorMessage')->with($expectedFlashMessage)->once();
+        $this->flashMessengerMock->shouldReceive('addErrorMessage')->with($expectedFlashMessage)->once()
+            ->andReturnNull();
         $this->redirectHelperMock->shouldReceive('refresh')->withNoArgs()->andReturn($expectedResponse = new Response())->once();
 
         // Execute
@@ -686,9 +653,9 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $baseTranslator = $this->translatorMock->getTranslator();
 
         // Define Expectations
-        $baseTranslator->shouldReceive('translate')->with($expectedFlashMessage, IsAnything::anything())->atLeast()->once()->andReturn('');
+        $baseTranslator->shouldReceive('translate')->with($expectedFlashMessage, IsAnything::anything())->once()->andReturn('');
         $this->redirectHelperMock->shouldReceive('refresh')->withNoArgs()->andReturn($expectedResponse = new Response())->once();
-        $this->flashMessengerMock->shouldReceive('addErrorMessage')->withAnyArgs()->once();
+        $this->flashMessengerMock->shouldReceive('addErrorMessage')->withAnyArgs()->once()->andReturnNull();
         // Execute
         $this->sut->indexAction($request, $routeMatch);
     }
@@ -794,13 +761,14 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $request = $this->setUpRequest('/');
         $routeMatch = new RouteMatch([]);
         $mockForm = $this->setUpForm();
-        $mockForm->shouldReceive('getData')->andReturn(['ocrsCheckbox' => $expected = 'Y']);
-        $this->formHelperMock->shouldReceive('createForm')->andReturn($mockForm);
+        $mockForm->expects('getData')->withNoArgs()->andReturn(['ocrsCheckbox' => $expected = 'Y']);
+        $this->formHelperMock->shouldReceive('createForm')
+            ->with(\Olcs\Form\Model\Form\Vehicle\OCRSOptIn::class, true, false)->twice()->andReturn($mockForm);
 
         // Define Expectations
         $this->commandHandlerMock
             ->shouldReceive('__invoke')
-            ->withArgs(fn($command) => $command instanceof UpdateVehicles && $command->getShareInfo() === $expected)
+            ->withArgs(fn(UpdateVehicles $command) => $command instanceof UpdateVehicles && $command->getShareInfo() === $expected)
             ->once()
             ->andReturn(null);
 
@@ -816,8 +784,9 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $request = $this->setUpRequest('/');
         $routeMatch = new RouteMatch([]);
         $mockForm = $this->setUpForm();
-        $mockForm->shouldReceive('isValid')->andReturnFalse();
-        $this->formHelperMock->shouldReceive('createForm')->andReturn($mockForm);
+        $mockForm->expects('isValid')->withNoArgs()->andReturnFalse();
+        $this->formHelperMock->shouldReceive('createForm')
+            ->with(\Olcs\Form\Model\Form\Vehicle\OCRSOptIn::class, true, false)->twice()->andReturn($mockForm);
 
         // Define Expectations
         $updateVehicleCommandMatcher = IsInstanceOf::anInstanceOf(UpdateVehicles::class);
@@ -860,7 +829,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $this->serviceLocatorMock = m::mock(ServiceLocatorInterface::class);
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->setUpTranslator();
         $this->setUpQueryHandler();
@@ -881,12 +850,11 @@ final class ListVehicleControllerTest extends MockeryTestCase
         );
     }
 
-    protected function setUpQueryHandler(): void
+    private function setUpQueryHandler(): void
     {
         $instance = m::mock(HandleQuery::class);
-        $this->queryHandlerMock->shouldIgnoreMissing();
         $this->queryHandlerMock->shouldReceive('__invoke')->andReturn($this->setUpQueryResponse())->byDefault();
-        $this->queryHandlerMock->shouldReceive('__invoke')->with(IsInstanceOf::anInstanceOf(Licence::class))->andReturnUsing(function ($query) {
+        $this->queryHandlerMock->shouldReceive('__invoke')->with(IsInstanceOf::anInstanceOf(Licence::class))->andReturnUsing(function (Licence $query) {
             $licenceData = $this->setUpDefaultLicenceData();
             $licenceData['id'] = $query->getId();
             return $this->setUpQueryResponse($licenceData);
@@ -907,7 +875,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         ];
     }
 
-    protected function setUpCommandHandler(): m\LegacyMockInterface
+    private function setUpCommandHandler(): m\LegacyMockInterface
     {
         $instance = m::mock(HandleCommand::class);
         $instance->shouldIgnoreMissing();
@@ -920,18 +888,16 @@ final class ListVehicleControllerTest extends MockeryTestCase
     }
 
 
-    protected function setUpTableFactory(): void
+    private function setUpTableFactory(): void
     {
         $instance = m::mock(TableFactory::class);
-        $this->tableFactoryMock->shouldIgnoreMissing();
         $this->tableFactoryMock->shouldReceive('prepareTable', 'getTableBuilder')->andReturnUsing(fn() => $this->setUpTableBuilder())->byDefault();
     }
 
-    protected function setUpQueryResponse(mixed $data = ['count' => 0, 'results' => []]): QueryResponse
+    private function setUpQueryResponse(mixed $data = ['count' => 0, 'results' => []]): QueryResponse
     {
         $response = m::mock(QueryResponse::class);
-        $response->shouldIgnoreMissing();
-        $response->shouldReceive('getResult')->andReturn($data)->byDefault();
+        $response->shouldReceive('getResult')->withNoArgs()->andReturn($data)->byDefault();
         return $response;
     }
 
@@ -942,39 +908,38 @@ final class ListVehicleControllerTest extends MockeryTestCase
     {
         $tableBuilder = m::mock(TableBuilder::class);
         $tableBuilder->shouldIgnoreMissing($tableBuilder);
-        $tableBuilder->shouldReceive('getSettings')->andReturn([])->byDefault();
-        $tableBuilder->shouldReceive('getTotal')->andReturn(0)->byDefault();
-        $tableBuilder->shouldReceive('getLimit')->andReturn(9)->byDefault();
+        $tableBuilder->expects('getSettings')->withNoArgs()->andReturn([])->byDefault();
+        $tableBuilder->shouldReceive('getTotal')->withNoArgs()->andReturn(0)->byDefault();
+        $tableBuilder->shouldReceive('getLimit')->withNoArgs()->andReturn(9)->byDefault();
         return $tableBuilder;
     }
 
-    protected function setUpTranslator(): void
+    private function setUpTranslator(): void
     {
-        $this->translatorMock->shouldIgnoreMissing('');
-        $this->translatorMock->shouldReceive('translate')->andReturnUsing(fn($val) => $val)->byDefault();
-        $this->translatorMock->shouldReceive('translateReplace')->andReturnUsing(fn($message, $params) => $message . ':' . json_encode($params))->byDefault();
+        $this->translatorMock->shouldReceive('translate')
+            ->with('licence.vehicle.table.search.title.empty')->andReturnUsing(fn(string $val) => $val)->byDefault();
+        $this->translatorMock->shouldReceive('translateReplace')->andReturnUsing(fn(string $message, array $params) => $message . ':' . json_encode($params))->byDefault();
 
         $baseTranslator = m::mock(TranslatorInterface::class);
-        $baseTranslator->shouldReceive('translate')->andReturnUsing(fn($val) => $val)->byDefault();
-        $this->translatorMock->shouldReceive('getTranslator')->andReturn($baseTranslator)->byDefault();
+        $baseTranslator->shouldReceive('translate')->andReturnUsing(fn(string $val) => $val)->byDefault();
+        $this->translatorMock->shouldReceive('getTranslator')->withNoArgs()->andReturn($baseTranslator)->byDefault();
     }
 
 
-    protected function urlHelper(): void
+    private function urlHelper(): void
     {
         $this->urlHelperMock->shouldIgnoreMissing('');
     }
 
-    protected function setUpResponseHelper(): m\LegacyMockInterface
+    private function setUpResponseHelper(): m\LegacyMockInterface
     {
         $instance = m::mock(ResponseHelperService::class);
         $instance->shouldIgnoreMissing();
         return $instance;
     }
 
-    protected function setUpFormHelper(): void
+    private function setUpFormHelper(): void
     {
-        $this->formHelperMock->shouldIgnoreMissing();
 
         $mockForm = $this->setUpForm();
         $this->formHelperMock->shouldReceive('createForm')->andReturn($mockForm)->byDefault();
@@ -985,14 +950,14 @@ final class ListVehicleControllerTest extends MockeryTestCase
         $this->formHelperMock->shouldReceive('createForm')->with(ListVehicleSearch::class, $any, $any)->andReturn($searchForm)->byDefault();
     }
 
-    protected function setUpForm(): MockInterface
+    private function setUpForm(): MockInterface
     {
         $form = m::mock(Form::class);
         $form->shouldIgnoreMissing();
-        $form->shouldReceive('get')->andReturnUsing(function () {
+        $form->shouldReceive('get')->with(ListVehicleSearch::FIELD_VEHICLE_SEARCH)->andReturnUsing(function () {
             $mockFormElement = m::mock(ElementInterface::class);
-            $mockFormElement->shouldIgnoreMissing();
-            $mockFormElement->shouldReceive('setOption')->andReturnSelf()->byDefault();
+            $mockFormElement->expects('setOption')
+                ->with('legend', 'licence.vehicle.table.search.list.legend')->andReturnSelf()->byDefault();
             return $mockFormElement;
         })->byDefault();
         $form->shouldReceive('isValid')->andReturnTrue()->byDefault();
@@ -1004,7 +969,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
      * @param null $params
      * @return MockInterface
      */
-    protected function expectTableToBePrepared(ServiceLocatorInterface $serviceLocator, string $tableName, mixed $data = null, mixed $params = null): MockInterface
+    private function expectTableToBePrepared(ServiceLocatorInterface $serviceLocator, string $tableName, mixed $data = null, mixed $params = null): MockInterface
     {
         $any = IsAnything::anything();
         $tableBuilder = $this->setUpTableBuilder();
@@ -1012,7 +977,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
         return $tableBuilder;
     }
 
-    protected function setUpFlashMessenger(): MockInterface
+    private function setUpFlashMessenger(): MockInterface
     {
         $messenger = m::mock(FlashMessengerHelperService::class);
         $messenger->shouldIgnoreMissing('');
@@ -1023,11 +988,11 @@ final class ListVehicleControllerTest extends MockeryTestCase
      * @param array|null $input
      * @return Request
      */
-    protected function setUpRequest(string $url, ?array $input = null): Request
+    private function setUpRequest(string $url, ?array $input = null): Request
     {
         $uri = m::mock(Http::class);
         $uri->shouldIgnoreMissing($uri);
-        $uri->shouldReceive('toString')->andReturn($url ?? 'foobarbaz');
+        $uri->shouldReceive('toString')->withNoArgs()->andReturn($url ?? 'foobarbaz');
 
         $request = new Request();
         $request->setUri($uri);
@@ -1036,14 +1001,14 @@ final class ListVehicleControllerTest extends MockeryTestCase
         return $request;
     }
 
-    protected function setUpRedirectHelper(): MockInterface
+    private function setUpRedirectHelper(): MockInterface
     {
         $instance = m::mock(Redirect::class);
         $instance->shouldIgnoreMissing(new Response());
         return $instance;
     }
 
-    protected function injectRemovedVehiclesQueryResultData(ServiceLocatorInterface $serviceLocator, array $queryResultData): void
+    private function injectRemovedVehiclesQueryResultData(ServiceLocatorInterface $serviceLocator, array $queryResultData): void
     {
         $removedVehiclesQueryResponse = $this->setUpQueryResponse($queryResultData);
         $this->queryHandlerMock->shouldReceive('__invoke')->withArgs(fn($query) => $query instanceof Vehicles && $query->getIncludeActive() === false)->andReturns($removedVehiclesQueryResponse)->byDefault();
@@ -1052,7 +1017,7 @@ final class ListVehicleControllerTest extends MockeryTestCase
     /**
      * @return Parameters
      */
-    protected function parametersWhichIncludeRemoved(): Parameters
+    private function parametersWhichIncludeRemoved(): Parameters
     {
         return new Parameters(['includeRemoved' => '']);
     }

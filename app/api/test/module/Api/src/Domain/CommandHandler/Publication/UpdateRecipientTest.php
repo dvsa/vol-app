@@ -63,7 +63,7 @@ final class UpdateRecipientTest extends AbstractCommandHandlerTestCase
         $recipient = m::mock(RecipientEntity::class)->makePartial();
         $recipient->setId(111);
 
-        $this->repoMap['Recipient']->shouldReceive('fetchUsingId')
+        $this->repoMap['Recipient']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($recipient);
 
@@ -90,15 +90,15 @@ final class UpdateRecipientTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame($this->references[TrafficArea::class]['B'], $savedRecipient->getTrafficAreas()[0]);
         $this->assertSame($this->references[TrafficArea::class]['C'], $savedRecipient->getTrafficAreas()[1]);
-        $this->assertEquals($data['isObjector'], $savedRecipient->getIsObjector());
-        $this->assertEquals($data['contactName'], $savedRecipient->getContactName());
-        $this->assertEquals($data['emailAddress'], $savedRecipient->getEmailAddress());
-        $this->assertEquals($data['sendAppDecision'], $savedRecipient->getSendAppDecision());
-        $this->assertEquals($data['sendNoticesProcs'], $savedRecipient->getSendNoticesProcs());
-        $this->assertEquals($data['isPolice'], $savedRecipient->getIsPolice());
+        $this->assertSame($data['isObjector'], $savedRecipient->getIsObjector());
+        $this->assertSame($data['contactName'], $savedRecipient->getContactName());
+        $this->assertSame($data['emailAddress'], $savedRecipient->getEmailAddress());
+        $this->assertSame($data['sendAppDecision'], $savedRecipient->getSendAppDecision());
+        $this->assertSame($data['sendNoticesProcs'], $savedRecipient->getSendNoticesProcs());
+        $this->assertSame($data['isPolice'], $savedRecipient->getIsPolice());
     }
 }

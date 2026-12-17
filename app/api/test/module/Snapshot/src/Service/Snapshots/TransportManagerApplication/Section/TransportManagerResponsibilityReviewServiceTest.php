@@ -10,15 +10,14 @@ use Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication\Section\TransportManagerResponsibilityReviewService;
 
 #[\PHPUnit\Framework\Attributes\CoversClass('::class')]
 final class TransportManagerResponsibilityReviewServiceTest extends MockeryTestCase
 {
-    /** @var  TransportManagerApplication\Section\TransportManagerResponsibilityReviewService */
-    protected $sut;
+    private TransportManagerResponsibilityReviewService $sut;
 
-    /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void
@@ -28,7 +27,7 @@ final class TransportManagerResponsibilityReviewServiceTest extends MockeryTestC
         $abstractReviewServiceServices = m::mock(
             TransportManagerApplication\Section\AbstractReviewServiceServices::class
         );
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -44,10 +43,10 @@ final class TransportManagerResponsibilityReviewServiceTest extends MockeryTestC
 
         $this->mockTranslator->shouldReceive('translate')
             ->andReturnUsing(
-                fn($string) => $string . '-translated'
+                fn(string $string) => $string . '-translated'
             );
 
-        $this->assertEquals($expected, $this->sut->getConfig($tma));
+        $this->assertSame($expected, $this->sut->getConfig($tma));
     }
 
     public static function provider(): array

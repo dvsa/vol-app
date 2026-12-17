@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\Permits\ReadyToPrintStock;
  */
 final class ReadyToPrintStockTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = ReadyToPrintStock::create(
             [
@@ -19,20 +19,20 @@ final class ReadyToPrintStockTest extends \PHPUnit\Framework\TestCase
                 'country' => 'DE',
             ]
         );
-        $this->assertEquals([
+        $this->assertSame([
             'irhpPermitType' => 100,
             'country' => 'DE',
         ], $sut->getArrayCopy());
     }
 
-    public function testStructureWithoutOptionals()
+    public function testStructureWithoutOptionals(): void
     {
         $sut = ReadyToPrintStock::create(
             [
                 'irhpPermitType' => 100,
             ]
         );
-        $this->assertEquals([
+        $this->assertSame([
             'irhpPermitType' => 100,
             'country' => null,
         ], $sut->getArrayCopy());

@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Command\Licence\PrintLicence;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Command\Licence\PrintLicence::class)]
 final class PrintLicenceTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 111
@@ -17,11 +17,11 @@ final class PrintLicenceTest extends \PHPUnit\Framework\TestCase
 
         $command = PrintLicence::create($data);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals(true, $command->getDispatch());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame(true, $command->getDispatch());
     }
 
-    public function testStructureDispatch()
+    public function testStructureDispatch(): void
     {
         $data = [
             'id' => 111,
@@ -30,7 +30,7 @@ final class PrintLicenceTest extends \PHPUnit\Framework\TestCase
 
         $command = PrintLicence::create($data);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals(false, $command->getDispatch());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame(false, $command->getDispatch());
     }
 }

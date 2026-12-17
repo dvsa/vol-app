@@ -30,9 +30,9 @@ final class GenerateBatchTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(true, $command->getIsBatchReprint());
-        $this->assertEquals(1, $command->getLicence());
-        $this->assertEquals([10, 20], $command->getCommunityLicenceIds());
-        $this->assertEquals(2, $command->getIdentifier());
+        $this->assertSame(true, $command->getIsBatchReprint());
+        $this->assertSame(1, $command->getLicence());
+        $this->assertSame([10, 20], $command->getCommunityLicenceIds());
+        $this->assertSame(2, $command->getIdentifier());
     }
 }

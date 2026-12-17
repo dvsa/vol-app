@@ -19,50 +19,50 @@ final class XmlTest extends TestCase
     /**
      * Test isValid when the security validator throws an exception
      */
-    public function testIsValidRuntimeException()
+    public function testIsValidRuntimeException(): void
     {
         $xmlString = 'xml string';
 
         $xmlSecurityValidator = m::mock(XmlSecurityValidator::class);
-        $xmlSecurityValidator->shouldReceive('scan')
+        $xmlSecurityValidator->expects('scan')
             ->with($xmlString, m::type(\DOMDocument::class))
             ->andThrow(RuntimeException::class);
 
         $sut = new XmlValidator();
         $sut->setSecurityValidator($xmlSecurityValidator);
 
-        $this->assertEquals(false, $sut->isValid($xmlString));
+        $this->assertSame(false, $sut->isValid($xmlString));
     }
 
     /**
      * Tests isValid when the validator returns true
      */
-    public function testIsValidWhenValid()
+    public function testIsValidWhenValid(): void
     {
         $xmlString = 'xml string';
 
         $xmlSecurityValidator = m::mock(XmlSecurityValidator::class);
-        $xmlSecurityValidator->shouldReceive('scan')->with($xmlString, m::type(\DOMDocument::class))->andReturn(true);
+        $xmlSecurityValidator->expects('scan')->with($xmlString, m::type(\DOMDocument::class))->andReturn(true);
 
         $sut = new XmlValidator();
         $sut->setSecurityValidator($xmlSecurityValidator);
 
-        $this->assertEquals($xmlString, $sut->isValid($xmlString));
+        $this->assertSame($xmlString, $sut->isValid($xmlString));
     }
 
     /**
      * Tests isValid when the string isn't valid
      */
-    public function testIsValidWhenNotValid()
+    public function testIsValidWhenNotValid(): void
     {
         $xmlString = 'xml string';
 
         $xmlSecurityValidator = m::mock(XmlSecurityValidator::class);
-        $xmlSecurityValidator->shouldReceive('scan')->with($xmlString, m::type(\DOMDocument::class))->andReturn(false);
+        $xmlSecurityValidator->expects('scan')->with($xmlString, m::type(\DOMDocument::class))->andReturn(false);
 
         $sut = new XmlValidator();
         $sut->setSecurityValidator($xmlSecurityValidator);
 
-        $this->assertEquals(false, $sut->isValid($xmlString));
+        $this->assertSame(false, $sut->isValid($xmlString));
     }
 }

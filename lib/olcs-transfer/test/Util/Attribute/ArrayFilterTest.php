@@ -12,7 +12,7 @@ use Dvsa\Olcs\Transfer\Util\Attribute\Filter;
  */
 final class ArrayFilterTest extends \PHPUnit\Framework\TestCase
 {
-    public function testIsInstanceOfFilter()
+    public function testIsInstanceOfFilter(): void
     {
         $sut = new ArrayFilter('StringTrim');
 

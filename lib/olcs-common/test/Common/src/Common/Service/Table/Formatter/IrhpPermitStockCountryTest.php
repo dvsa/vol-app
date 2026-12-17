@@ -23,7 +23,7 @@ final class IrhpPermitStockCountryTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpFormat')]
     public function testFormat($data, $expected): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             new IrhpPermitStockCountry()->format($data)
         );

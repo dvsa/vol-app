@@ -25,24 +25,24 @@ final class GracePeriodEntityTest extends EntityTester
     public function testIsActiveWhenActive(): void
     {
         $gracePeriod = m::mock(Entity::class)->makePartial();
-        $gracePeriod->shouldReceive('getStartDate')
+        $gracePeriod->shouldReceive('getStartDate')->withNoArgs()->times(6)
             ->andReturn('2015-01-01')
-            ->shouldReceive('getEndDate')
+            ->shouldReceive('getEndDate')->withNoArgs()->times(6)
             ->andReturn('2015-01-03');
 
         $this->assertTrue($gracePeriod->isActive('2015-01-02'));
 
-        $this->assertEquals(['isActive' => true], $gracePeriod->getCalculatedValues());
-        $this->assertEquals(['isActive' => true], $gracePeriod->getCalculatedBundleValues());
+        $this->assertSame(['isActive' => true], $gracePeriod->getCalculatedValues());
+        $this->assertSame(['isActive' => true], $gracePeriod->getCalculatedBundleValues());
     }
 
     public function testIsNotActiveWhenNotActive(): void
     {
         $gracePeriod = m::mock(Entity::class)->makePartial();
-        $gracePeriod->shouldReceive('getStartDate')
+        $gracePeriod->shouldReceive('getStartDate')->withNoArgs()
             ->andReturn('2015-01-01')
             ->twice()
-            ->shouldReceive('getEndDate')
+            ->shouldReceive('getEndDate')->withNoArgs()
             ->andReturn('2015-01-03')
             ->twice();
 

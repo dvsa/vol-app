@@ -8,6 +8,7 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\RefData;
 use Mockery as m;
 use Dvsa\Olcs\Transfer\Query\RefData\RefDataList as Qry;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class RefDataTest
@@ -15,8 +16,7 @@ use Dvsa\Olcs\Transfer\Query\RefData\RefDataList as Qry;
  */
 final class RefDataTest extends RefDataTestCase
 {
-    /** @var RefData */
-    private $sut;
+    private RefData $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -30,7 +30,7 @@ final class RefDataTest extends RefDataTestCase
         $source = self::getSingleSource();
         $expected = self::getSingleExpected();
 
-        $this->assertEquals($expected, $this->sut->formatData($source));
+        $this->assertSame($expected, $this->sut->formatData($source));
     }
 
     public function testFormatDataForGroups(): void
@@ -38,7 +38,7 @@ final class RefDataTest extends RefDataTestCase
         $source = self::getGroupSource();
         $expected = self::getGroupExpected();
 
-        $this->assertEquals($expected, $this->sut->formatDataForGroups($source));
+        $this->assertSame($expected, $this->sut->formatDataForGroups($source));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('provideFetchListOptions')]
@@ -46,7 +46,7 @@ final class RefDataTest extends RefDataTestCase
     {
         $this->sut->setData('test', $source);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions('test', $useGroups));
+        $this->assertSame($expected, $this->sut->fetchListOptions('test', $useGroups));
     }
 
     /**
@@ -64,7 +64,7 @@ final class RefDataTest extends RefDataTestCase
     /**
      * @return array
      */
-    protected static function getGroupExpected()
+    private static function getGroupExpected()
     {
         return [
             'parent' =>  [
@@ -92,7 +92,7 @@ final class RefDataTest extends RefDataTestCase
     /**
      * @return array
      */
-    protected static function getSingleExpected()
+    private static function getSingleExpected()
     {
         return [
             'val-1' => 'Value 1',
@@ -104,7 +104,7 @@ final class RefDataTest extends RefDataTestCase
     /**
      * @return array
      */
-    protected static function getSingleSource()
+    private static function getSingleSource()
     {
         return [
             ['id' => 'val-1', 'description' => 'Value 1'],
@@ -118,7 +118,7 @@ final class RefDataTest extends RefDataTestCase
      *
      * @psalm-return list{array{id: 'parent', description: 'Parent'}, array{id: 'val-1', description: 'Value 1', parent: array{id: 'p1', description: 'd1'}}, array{id: 'val-2', description: 'Value 2', parent: array{id: 'p2', description: 'd2'}}, array{id: 'val-3', description: 'Value 3', parent: array{id: 'p3', description: 'd3'}}}
      */
-    protected static function getGroupSource(): array
+    private static function getGroupSource(): array
     {
         return [
             ['id' => 'parent', 'description' => 'Parent'],
@@ -142,29 +142,29 @@ final class RefDataTest extends RefDataTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
-                    $this->assertEquals($params['refDataCategory'], $dto->getRefDataCategory());
-                    $this->assertEquals($params['language'], $dto->getLanguage());
+                function (Qry $dto) use ($params) {
+                    $this->assertSame($params['refDataCategory'], $dto->getRefDataCategory());
+                    $this->assertSame($params['language'], $dto->getLanguage());
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->twice()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->languagePreferenceService->shouldReceive('getPreference')
+        $this->languagePreferenceService->shouldReceive('getPreference')->withNoArgs()
             ->once()
             ->andReturn('en');
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData('cat'));
+        $this->assertSame($results['results'], $this->sut->fetchListData('cat'));
     }
 
     public function testFetchListDataWithException(): void
@@ -176,15 +176,15 @@ final class RefDataTest extends RefDataTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->languagePreferenceService->shouldReceive('getPreference')
+        $this->languagePreferenceService->shouldReceive('getPreference')->withNoArgs()
             ->once()
             ->andReturn('en');
 

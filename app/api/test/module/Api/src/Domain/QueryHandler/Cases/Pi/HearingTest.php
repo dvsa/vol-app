@@ -18,6 +18,7 @@ use Dvsa\Olcs\Api\Entity\Pi\Pi as PiEntity;
 use Dvsa\Olcs\Transfer\Query\Cases\Pi\Hearing as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Cases\Cases;
 
 /**
  * Hearing Test
@@ -42,14 +43,16 @@ final class HearingTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 1]);
 
         $mockPi = m::mock(PiEntity::class);
-        $mockPi->shouldReceive('getAgreedDate')->andReturn($agreedDate);
-        $mockPi->shouldReceive('getCase->isTm')->andReturn($isTm);
-        $mockPi->shouldReceive('flattenSlaTargetDates')->once()->andReturn(['slaTarget' => $slaTargetDate]);
+        $case = m::mock(Cases::class);
+        $mockPi->expects('getCase')->withNoArgs()->andReturn($case);
+        $case->expects('isTm')->withNoArgs()->andReturn($isTm);
+        $mockPi->shouldReceive('flattenSlaTargetDates')
+            ->withNoArgs()->once()->andReturn(['slaTarget' => $slaTargetDate]);
 
         $mockResult = m::mock(BundleSerializableInterface::class);
-        $mockResult->shouldReceive('getPi')->andReturn($mockPi);
+        $mockResult->shouldAllowMockingMethod('getPi')->shouldReceive('getPi')->withNoArgs()->twice()->andReturn($mockPi);
 
-        $this->repoMap['PiHearing']->shouldReceive('fetchUsingId')
+        $this->repoMap['PiHearing']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockResult);
 

@@ -42,13 +42,13 @@ final class CanCreateMessageWithConversationTest extends AbstractHandlerTestCase
             $mockRepo = $this->mockRepo(ConversationRepo::class);
 
             $mockConversationEntity = m::mock(MessagingConversation::class);
-            $mockConversationEntity->shouldReceive('getIsClosed')->andReturn(!$isOpen);
+            $mockConversationEntity->expects('getIsClosed')->withNoArgs()->andReturn(!$isOpen);
 
-            $mockRepo->shouldReceive('fetchById')->with($conversationId)->andReturn($mockConversationEntity);
+            $mockRepo->expects('fetchById')->with($conversationId)->andReturn($mockConversationEntity);
 
             $this->setIsValid('canAccessConversation', [$conversationId], $canAccess);
 
-            $dto->shouldReceive('getConversation')->once()->andReturn($conversationId);
+            $dto->shouldAllowMockingMethod('getConversation')->shouldReceive('getConversation')->withNoArgs()->once()->andReturn($conversationId);
 
             $this->assertSame($expected, $this->sut->isValid($dto));
         }

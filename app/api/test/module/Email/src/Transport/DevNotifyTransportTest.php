@@ -17,10 +17,8 @@ use Symfony\Component\Mime\Email as SymfonyEmail;
 
 final class DevNotifyTransportTest extends MockeryTestCase
 {
-    /** @var TransportInterface&\Mockery\MockInterface */
-    private $inner;
-    /** @var ConverterInterface&\Mockery\MockInterface */
-    private $converter;
+    private TransportInterface&m\MockInterface $inner;
+    private ConverterInterface&m\MockInterface $converter;
     private DevNotifyTransport $sut;
 
     #[\Override]
@@ -49,7 +47,7 @@ final class DevNotifyTransportTest extends MockeryTestCase
 
         // The body is rendered via NotifyChrome (Notify-style Markdown emulation + inline styles).
         $rendered = new RenderedContent(new \League\CommonMark\Node\Block\Document(), '<p>A short message</p>');
-        $this->converter->shouldReceive('convert')->with('A short message')->andReturn($rendered);
+        $this->converter->expects('convert')->with('A short message')->andReturn($rendered);
 
         $this->inner->shouldReceive('send')->once()->withArgs(function (SymfonyEmail $msg) {
             $this->assertStringContainsString('<p style=', (string) $msg->getHtmlBody()); // Notify inline styles applied
@@ -99,18 +97,18 @@ final class DevNotifyTransportTest extends MockeryTestCase
             json_encode(['markdownBody' => 'Hi', 'context' => ['licence' => 3]], JSON_THROW_ON_ERROR),
         );
 
-        $this->converter->shouldReceive('convert')->andReturn(
+        $this->converter->expects('convert')->with('Hi')->andReturn(
             new RenderedContent(new \League\CommonMark\Node\Block\Document(), '<p>Hi</p>')
         );
-        $this->inner->shouldReceive('send')->once();
+        $this->inner->shouldReceive('send')->once()->andReturnNull();
 
         $recorder->shouldReceive('recordEmail')->once()->with(
             'user@example.com',
-            m::on(fn($c) => $c['licence'] === 3),
+            m::on(fn(array $c) => $c['licence'] === 3),
             null,
             null,
             null
-        );
+        )->andReturnNull();
 
         $sut->send($email);
     }

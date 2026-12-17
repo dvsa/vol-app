@@ -7,9 +7,9 @@ use Dvsa\Olcs\Transfer\Query\IrhpPermitStock\AvailableBilateral;
 /**
  * Available Bilateral test
  */
-class AvailableBilateralTest extends \PHPUnit\Framework\TestCase
+final class AvailableBilateralTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'country' => 'NO',
@@ -18,6 +18,6 @@ class AvailableBilateralTest extends \PHPUnit\Framework\TestCase
 
         $command = AvailableBilateral::create($data);
 
-        $this->assertEquals($data['country'], $command->getCountry());
+        $this->assertSame($data['country'], $command->getCountry());
     }
 }

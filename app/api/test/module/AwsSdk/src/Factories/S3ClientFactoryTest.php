@@ -18,9 +18,9 @@ use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
  */
 final class S3ClientFactoryTest extends TestCase
 {
-    protected $sm;
+    private $sm;
 
-    protected $sut;
+    private S3ClientFactory $sut;
 
     #[\Override]
     public function setUp(): void
@@ -29,11 +29,10 @@ final class S3ClientFactoryTest extends TestCase
 
         $sm = m::mock(ServiceManager::class);
 
-        $sm->shouldReceive('setService')
+        $sm->shouldReceive('setService')->twice()
             ->andReturnUsing(
-                function ($alias, $service) use ($sm) {
+                function (string $alias, $service) use ($sm) {
                     $sm->shouldReceive('get')->with($alias)->andReturn($service);
-                    $sm->shouldReceive('has')->with($alias)->andReturn(true);
                     return $sm;
                 }
             );

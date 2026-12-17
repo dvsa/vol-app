@@ -10,7 +10,7 @@ use Dvsa\Olcs\Transfer\Command\System\PublicHoliday\Create as CreateCommand;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Command\System\PublicHoliday\Update::class)]
 final class CreateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $holidayDate = new \DateTime();
 
@@ -23,10 +23,10 @@ final class CreateTest extends \PHPUnit\Framework\TestCase
         ];
         $command = CreateCommand::create($data);
 
-        $this->assertEquals($holidayDate, $command->getHolidayDate());
-        $this->assertEquals('Y', $command->getIsEngland());
-        $this->assertEquals('N', $command->getIsWales());
-        $this->assertEquals('N', $command->getIsScotland());
-        $this->assertEquals('Y', $command->getIsIreland());
+        $this->assertSame($holidayDate, $command->getHolidayDate());
+        $this->assertSame('Y', $command->getIsEngland());
+        $this->assertSame('N', $command->getIsWales());
+        $this->assertSame('N', $command->getIsScotland());
+        $this->assertSame('Y', $command->getIsIreland());
     }
 }

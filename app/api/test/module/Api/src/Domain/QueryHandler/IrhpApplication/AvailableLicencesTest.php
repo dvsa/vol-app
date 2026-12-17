@@ -14,7 +14,10 @@ use Dvsa\Olcs\Transfer\Query\Organisation\OrganisationAvailableLicences;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
-use LmcRbacMvc\Identity\IdentityInterface;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
+use Dvsa\Olcs\Api\Rbac\Identity;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 final class AvailableLicencesTest extends QueryHandlerTestCase
 {
@@ -44,11 +47,15 @@ final class AvailableLicencesTest extends QueryHandlerTestCase
 
         $application = m::mock(IrhpApplication::class);
         $application->shouldReceive('getIrhpPermitType')->once()->withNoArgs()->andReturn($permitType);
-        $application->shouldReceive('getAssociatedStock->getId')
+        $associatedStock = m::mock(IrhpPermitStock::class);
+        $application->shouldReceive('getAssociatedStock')->withNoArgs()->zeroOrMoreTimes()->andReturn($associatedStock);
+        $associatedStock->shouldReceive('getId')
             ->times($isMultiStock ? 0 : 1)
             ->withNoArgs()
             ->andReturn($stockId);
-        $application->shouldReceive('getLicence->getId')->once()->withNoArgs()->andReturn($licenceId);
+        $licence = m::mock(Licence::class);
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getId')->once()->withNoArgs()->andReturn($licenceId);
         $application->shouldReceive('isNotYetSubmitted')->once()->withNoArgs()->andReturn($isNotYetSubmitted);
 
         $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
@@ -58,29 +65,33 @@ final class AvailableLicencesTest extends QueryHandlerTestCase
 
         $orgId = 1245;
         $organisation = m::mock(OrganisationEntity::class);
-        $organisation->shouldReceive('getId')->andReturn($orgId);
+        $organisation->expects('getId')->withNoArgs()->andReturn($orgId);
 
-        $identity = m::mock(IdentityInterface::class);
-        $identity->shouldReceive('getUser->getOrganisationUsers->isEmpty')->once()->andReturn(false);
-        $identity->shouldReceive('getUser->getRelatedOrganisation')->once()->andReturn($organisation);
+        $identity = m::mock(Identity::class);
+        $user = m::mock(User::class);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()->andReturn($user);
+        $organisationUsers = m::mock();
+        $user->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
+        $organisationUsers->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(false);
+        $user->shouldReceive('getRelatedOrganisation')->withNoArgs()->once()->andReturn($organisation);
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($identity);
 
         $queryResult = ['eligibleLicences' => ['licences']];
 
-        $this->queryHandler->shouldReceive('handleQuery')
+        $this->queryHandler->expects('handleQuery')
             ->andReturnUsing(
-                function ($organisationPermitsQry) use ($queryResult, $orgId, $permitTypeId, $stockId) {
+                function (OrganisationAvailableLicences $organisationPermitsQry) use ($queryResult, $orgId, $permitTypeId, $stockId) {
                     /** @var OrganisationAvailableLicences $organisationPermitsQry */
                     $this->assertInstanceOf(OrganisationAvailableLicences::class, $organisationPermitsQry);
                     $data = $organisationPermitsQry->getArrayCopy();
 
-                    $this->assertEquals($orgId, $data['id']);
-                    $this->assertEquals($permitTypeId, $data['irhpPermitType']);
-                    $this->assertEquals($stockId, $data['irhpPermitStock']);
+                    $this->assertSame($orgId, $data['id']);
+                    $this->assertSame($permitTypeId, $data['irhpPermitType']);
+                    $this->assertSame($stockId, $data['irhpPermitStock']);
 
                     return $queryResult;
                 }
@@ -93,7 +104,7 @@ final class AvailableLicencesTest extends QueryHandlerTestCase
 
         $expectedReturnValues = array_merge($queryResult, $additionalValues);
 
-        $this->assertEquals($expectedReturnValues, $this->sut->handleQuery($originalQuery));
+        $this->assertSame($expectedReturnValues, $this->sut->handleQuery($originalQuery));
     }
 
     public static function dpHandleQueryProvider(): \Iterator

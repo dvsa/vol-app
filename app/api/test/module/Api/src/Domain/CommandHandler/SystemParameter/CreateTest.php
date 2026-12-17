@@ -52,6 +52,6 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             'id' => ['systemParameter' => 'foo'],
             'messages' => ["System Parameter 'foo' created"]
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

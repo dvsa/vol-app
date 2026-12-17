@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Radio\RadioAnswerSummaryProvider;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use RuntimeException;
+use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Options\OptionList;
 
 /**
  * RadioAnswerSummaryProviderTest
@@ -21,13 +22,13 @@ use RuntimeException;
  */
 final class RadioAnswerSummaryProviderTest extends MockeryTestCase
 {
-    private $radioOption2;
+    private Option&m\MockInterface $radioOption2;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $element;
+    private ElementInterface&m\MockInterface $element;
 
-    private $radioAnswerSummaryProvider;
+    private RadioAnswerSummaryProvider $radioAnswerSummaryProvider;
 
     #[\Override]
     public function setUp(): void
@@ -85,7 +86,7 @@ final class RadioAnswerSummaryProviderTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'generic',
             $this->radioAnswerSummaryProvider->getTemplateName()
         );
@@ -97,11 +98,11 @@ final class RadioAnswerSummaryProviderTest extends MockeryTestCase
         $qaAnswer = 'item2Value';
         $item2Label = 'item2Label';
 
-        $this->radioOption2->shouldReceive('getLabel')
+        $this->radioOption2->expects('getLabel')
             ->withNoArgs()
             ->andReturn($item2Label);
 
-        $this->qaContext->shouldReceive('getAnswerValue')
+        $this->qaContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($qaAnswer);
 
@@ -111,7 +112,7 @@ final class RadioAnswerSummaryProviderTest extends MockeryTestCase
             $isSnapshot
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             ['answer' => $item2Label],
             $templateVariables
         );
@@ -125,7 +126,7 @@ final class RadioAnswerSummaryProviderTest extends MockeryTestCase
 
         $qaAnswer = 'item4Value';
 
-        $this->qaContext->shouldReceive('getAnswerValue')
+        $this->qaContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($qaAnswer);
 

@@ -59,7 +59,7 @@ final class CreateContinuationDetailsTest extends BaseAbstractDbQueryTestCase
         $this->connection->shouldReceive('quote')
             ->times(8)
             ->andReturnUsing(
-                function ($arg) {
+                function (string $arg) {
                     $quoted = [
                         0 => "'0'",
                         1 => "'1'",
@@ -78,7 +78,7 @@ final class CreateContinuationDetailsTest extends BaseAbstractDbQueryTestCase
                 . '(\'1\', \'0\', \'status\', \'2\', NOW(), 1)'
             )
             ->andReturn(1);
-        $this->assertEquals(1, $this->sut->executeInsert([1, 1], false, 'status', 2));
+        $this->assertSame(1, $this->sut->executeInsert([1, 1], false, 'status', 2));
     }
 
     public function testExecuteInsertException(): void
@@ -88,7 +88,7 @@ final class CreateContinuationDetailsTest extends BaseAbstractDbQueryTestCase
         $this->connection->shouldReceive('quote')
             ->times(4)
             ->andReturnUsing(
-                function ($arg) {
+                function (string $arg) {
                     $quoted = [
                         0 => "'0'",
                         1 => "'1'",

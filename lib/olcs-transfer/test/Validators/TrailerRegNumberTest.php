@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 final class TrailerRegNumberTest extends TestCase
 {
-    protected $sut;
+    private TrailerRegNumber $sut;
 
     public function setUp(): void
     {
@@ -17,9 +17,9 @@ final class TrailerRegNumberTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpIsValid')]
-    public function testIsValid($value, $isValid)
+    public function testIsValid($value, $isValid): void
     {
-        $this->assertEquals($isValid, $this->sut->isValid($value));
+        $this->assertSame($isValid, $this->sut->isValid($value));
     }
 
     public static function dpIsValid(): \Iterator

@@ -20,6 +20,6 @@ final class UploadScoringLogTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals('TEST', $sut->getLogContent());
+        $this->assertSame('TEST', $sut->getLogContent());
     }
 }

@@ -20,13 +20,13 @@ final class ContinuationSnapshotTest extends AbstractConsumerTestCase
 
     public function testGetCommandData(): void
     {
-        $mockUser = m::mock(UserEntity::class)->shouldReceive('getId')->andReturn(2)->getMock();
+        $mockUser = m::mock(UserEntity::class)->expects('getId')->withNoArgs()->andReturn(2)->getMock();
         $item = new QueueEntity();
         $item->setEntityId(69);
         $item->setCreatedBy($mockUser);
 
         $result = $this->sut->getCommandData($item);
 
-        $this->assertEquals(['id' => 69, 'user' => 2], $result);
+        $this->assertSame(['id' => 69, 'user' => 2], $result);
     }
 }

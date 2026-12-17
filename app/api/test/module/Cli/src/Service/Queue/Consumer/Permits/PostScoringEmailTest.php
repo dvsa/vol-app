@@ -30,6 +30,6 @@ final class PostScoringEmailTest extends AbstractConsumerTestCase
 
         $result = $this->sut->getCommandData($item);
 
-        $this->assertEquals(['documentIdentifier' => 'identifierXYZ123'], $result);
+        $this->assertSame(['documentIdentifier' => 'identifierXYZ123'], $result);
     }
 }

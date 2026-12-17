@@ -11,6 +11,7 @@ use Dvsa\Olcs\Api\Entity;
 use Dvsa\Olcs\Transfer\Command as TransferCmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * @author Mat Evans <mat.evans@valtech.co.uk>
@@ -29,8 +30,7 @@ final class DeleteListTest extends AbstractCommandHandlerTestCase
     /** @var CommandHandler\OrganisationPerson\DeleteList  */
     protected $sut;
 
-    /** @var  Entity\Organisation\Organisation */
-    private $mockOrg;
+    private Organisation&m\MockInterface $mockOrg;
 
     public function setUp(): void
     {
@@ -65,25 +65,26 @@ final class DeleteListTest extends AbstractCommandHandlerTestCase
     {
         $person1 = new Entity\Person\Person()->setId(self::PERSON_ID);
         $op1 = m::mock();
-        $op1->shouldReceive('getPerson')->with()->atLeast(1)->andReturn($person1)
-            ->shouldReceive('getOrganisation')->with()->atLeast(1)->andReturn($this->mockOrg);
+        $op1->expects('getPerson')->with()->atLeast(1)->andReturn($person1)
+            ->shouldReceive('getOrganisation')->with()->once()->atLeast(1)->andReturn($this->mockOrg);
 
         $person2 = new Entity\Person\Person()->setId(self::PERSON_2_ID);
         $op2 = m::mock();
-        $op2->shouldReceive('getPerson')->with()->atLeast(1)->andReturn($person2)
-            ->shouldReceive('getOrganisation')->with()->atLeast(1)->andReturn($this->mockOrg);
+        $op2->expects('getPerson')->with()->atLeast(1)->andReturn($person2)
+            ->shouldReceive('getOrganisation')->with()->once()->atLeast(1)->andReturn($this->mockOrg);
 
         $this->repoMap['OrganisationPerson']
             ->shouldReceive('fetchById')->with(self::ORG_PERSON_ID)->once()->andReturn($op1)
-            ->shouldReceive('delete')->with($op1)->once()->andReturn()
+            ->shouldReceive('delete')->with($op1)->once()->andReturnNull()
             ->shouldReceive('fetchListForPerson')->with(self::PERSON_ID)->once()->andReturn([]);
 
-        $this->repoMap['Person']->shouldReceive('delete')->with($person1)->once();
-        $this->repoMap['ApplicationOrganisationPerson']->shouldReceive('deleteForPerson')->with($person1)->once();
+        $this->repoMap['Person']->shouldReceive('delete')->with($person1)->once()->andReturnNull();
+        $this->repoMap['ApplicationOrganisationPerson']->shouldReceive('deleteForPerson')->with($person1)->once()
+            ->andReturnNull();
 
         $this->repoMap['OrganisationPerson']
             ->shouldReceive('fetchById')->with(self::ORG_PERSON_2_ID)->once()->andReturn($op2)
-            ->shouldReceive('delete')->with($op2)->once()->andReturn()
+            ->shouldReceive('delete')->with($op2)->once()->andReturnNull()
             ->shouldReceive('fetchListForPerson')->with(self::PERSON_2_ID)->once()->andReturn(['FOO']);
 
         //  check organisation name save

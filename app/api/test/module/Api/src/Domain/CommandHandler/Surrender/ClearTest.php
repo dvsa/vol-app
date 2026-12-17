@@ -33,22 +33,23 @@ final class ClearTest extends AbstractCommandHandlerTestCase
     public function testHandleCommand(): void
     {
         $surrenderEntity = m::mock(SurrenderEntity::class);
-        $surrenderEntity->shouldReceive('getId')->andReturn(1);
+        $surrenderEntity->expects('getId')->withNoArgs()->andReturn(1);
 
         foreach ($this->surrenderProperties() as $property => $value) {
             $method = 'set' . $property;
-            $surrenderEntity->shouldReceive($method)->with($value)->once();
+            $surrenderEntity->shouldReceive($method)->with($value)->once()->andReturnNull();
         }
 
         $this->repoMap['Surrender']
-            ->shouldReceive('fetchOneByLicenceId')
+            ->shouldReceive('fetchOneByLicenceId')->with(111, 1)
             ->once()
             ->andReturn($surrenderEntity);
 
         $this->repoMap['Surrender']
             ->shouldReceive('save')
             ->with($surrenderEntity)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $command = ClearCommand::create(['id' => 111]);
         $result = $this->sut->handleCommand($command);
@@ -57,7 +58,7 @@ final class ClearTest extends AbstractCommandHandlerTestCase
         $this->assertSame(['Surrender data successfully cleared'], $result->getMessages());
     }
 
-    protected function surrenderProperties(): array
+    private function surrenderProperties(): array
     {
         return [
             'CommunityLicenceDocumentInfo' => null,

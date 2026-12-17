@@ -42,6 +42,6 @@ final class Text2Test extends MockeryTestCase
         $sut->process($publicationLink, new ImmutableArrayObject($input));
 
         $expectedString = "ORG\nPartner(s): Bob Smith";
-        $this->assertEquals($expectedString, $publicationLink->getText2());
+        $this->assertSame($expectedString, $publicationLink->getText2());
     }
 }

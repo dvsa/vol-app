@@ -20,6 +20,9 @@ use Dvsa\Olcs\Api\Entity\System\SubCategory;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Laminas\I18n\Translator\Translator;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * @see RoadworthinessReportHandler
@@ -155,7 +158,7 @@ final class RoadworthinessReportTest extends AbstractCommandHandlerTestCase
         $command = RoadworthinessReportCmd::create($cmdData);
 
         $this->repoMap['IrhpApplication']
-            ->shouldReceive('fetchForRoadworthinessReport')
+            ->expects('fetchForRoadworthinessReport')
             ->with($startDate, $endDate)
             ->andReturn($irhpApplications);
 
@@ -215,7 +218,7 @@ final class RoadworthinessReportTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -256,10 +259,18 @@ final class RoadworthinessReportTest extends AbstractCommandHandlerTestCase
         $irhpApplication->expects('isCertificateOfRoadworthinessTrailer')
             ->withNoArgs()
             ->andReturn($isTrailer);
-        $irhpApplication->expects('getRelatedOrganisation->getName')
+        $relatedOrganisation = m::mock(Organisation::class);
+        $irhpApplication->expects('getRelatedOrganisation')->withNoArgs()->andReturn($relatedOrganisation);
+        $relatedOrganisation->expects('getName')
             ->withNoArgs()
             ->andReturn($operatorName);
-        $irhpApplication->expects('getLastModifiedBy->getContactDetails->getPerson->getFullName')
+        $lastModifiedBy = m::mock(User::class);
+        $irhpApplication->expects('getLastModifiedBy')->withNoArgs()->andReturn($lastModifiedBy);
+        $contactDetails = m::mock();
+        $lastModifiedBy->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails);
+        $person = m::mock();
+        $contactDetails->expects('getPerson')->withNoArgs()->andReturn($person);
+        $person->expects('getFullName')
             ->withNoArgs()
             ->andReturn($lastUpdateBy);
         $irhpApplication->expects('getDocumentsByCategoryAndSubCategory')
@@ -272,7 +283,9 @@ final class RoadworthinessReportTest extends AbstractCommandHandlerTestCase
         $irhpApplication->expects('getQuestionAnswerData')->withNoArgs()->andReturn($qaData);
         $irhpApplication->expects('getCorCertificateNumber')->withNoArgs()->andReturn($corCertNumber);
         $irhpApplication->expects('getApplicationRef')->withNoArgs()->andReturn($applicationRef);
-        $irhpApplication->expects('getStatus->getDescription')->withNoArgs()->andReturn($applicationStatus);
+        $status = m::mock(RefData::class);
+        $irhpApplication->expects('getStatus')->withNoArgs()->andReturn($status);
+        $status->expects('getDescription')->withNoArgs()->andReturn($applicationStatus);
         $irhpApplication->expects('getDateReceived')->withNoArgs()->andReturn($dateReceived);
 
         return $irhpApplication;
@@ -342,7 +355,13 @@ final class RoadworthinessReportTest extends AbstractCommandHandlerTestCase
     private function getDocument(string $issuedBy, string $issueDate): m\MockInterface
     {
         $document = m::mock(Document::class);
-        $document->expects('getCreatedBy->getContactDetails->getPerson->getFullName')
+        $createdBy = m::mock(User::class);
+        $document->expects('getCreatedBy')->withNoArgs()->andReturn($createdBy);
+        $contactDetails = m::mock();
+        $createdBy->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails);
+        $person = m::mock();
+        $contactDetails->expects('getPerson')->withNoArgs()->andReturn($person);
+        $person->expects('getFullName')
             ->withNoArgs()
             ->andReturn($issuedBy);
         $document->expects('getCreatedOn')
@@ -358,7 +377,13 @@ final class RoadworthinessReportTest extends AbstractCommandHandlerTestCase
     private function getDocumentWithMissingUser(string $issueDate): m\MockInterface
     {
         $document = m::mock(Document::class);
-        $document->expects('getCreatedBy->getContactDetails->getPerson->getFullName')
+        $createdBy = m::mock(User::class);
+        $document->expects('getCreatedBy')->withNoArgs()->andReturn($createdBy);
+        $contactDetails = m::mock();
+        $createdBy->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails);
+        $person = m::mock();
+        $contactDetails->expects('getPerson')->withNoArgs()->andReturn($person);
+        $person->expects('getFullName')
             ->withNoArgs()
             ->andThrow(EntityNotFoundException::class);
         $document->expects('getCreatedOn')

@@ -37,7 +37,7 @@ final class FinancialStandingRateTest extends QueryHandlerTestCase
         $id = 69;
 
         $mockRate = m::mock(Entity::class)
-            ->shouldReceive('serialize')
+            ->expects('serialize')->with(['goodsOrPsv', 'licenceType'])
             ->andReturn(
                 [
                     'id' => $id,
@@ -61,6 +61,6 @@ final class FinancialStandingRateTest extends QueryHandlerTestCase
             'foo' => 'bar',
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

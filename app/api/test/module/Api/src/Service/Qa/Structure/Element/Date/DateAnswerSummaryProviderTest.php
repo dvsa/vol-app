@@ -17,7 +17,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class DateAnswerSummaryProviderTest extends MockeryTestCase
 {
-    private $dateAnswerSummaryProvider;
+    private DateAnswerSummaryProvider $dateAnswerSummaryProvider;
 
     #[\Override]
     public function setUp(): void
@@ -27,7 +27,7 @@ final class DateAnswerSummaryProviderTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'generic',
             $this->dateAnswerSummaryProvider->getTemplateName()
         );
@@ -39,7 +39,7 @@ final class DateAnswerSummaryProviderTest extends MockeryTestCase
         $qaAnswer = '2020-05-02';
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getAnswerValue')
+        $qaContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($qaAnswer);
 
@@ -47,7 +47,7 @@ final class DateAnswerSummaryProviderTest extends MockeryTestCase
 
         $templateVariables = $this->dateAnswerSummaryProvider->getTemplateVariables($qaContext, $element, $isSnapshot);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['answer' => '02/05/2020'],
             $templateVariables
         );

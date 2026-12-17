@@ -71,7 +71,7 @@ final class SendTmUserCreatedTest extends AbstractCommandHandlerTestCase
         $user->setLoginId($loginId);
         $user->setContactDetails($contactDetails);
 
-        $this->repoMap['User']->shouldReceive('fetchById')
+        $this->repoMap['User']->expects('fetchById')
             ->with($userId)
             ->andReturn($user);
 
@@ -108,7 +108,8 @@ final class SendTmUserCreatedTest extends AbstractCommandHandlerTestCase
                     'url' => 'http://selfserve/' . $uriPart . '/442/transport-managers/details/' . $tmaId . '/edit-details/'
                 ],
                 'default'
-            );
+            )
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             SendEmail::class,
@@ -129,6 +130,6 @@ final class SendTmUserCreatedTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

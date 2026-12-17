@@ -59,20 +59,22 @@ final class BusFeeTypeBundleTest extends QueryHandlerTestCase
 
         /** @var m\mockInterface $ta */
         $ta = m::mock(TrafficAreaEntity::class);
-        $ta->shouldReceive('getIsScotland')->once()->andReturn($isScotland);
+        $ta->shouldReceive('getIsScotland')->withNoArgs()->once()->andReturn($isScotland);
 
         /** @var m\mockInterface $busReg */
         $busReg = m::mock(BusRegEntity::class);
-        $busReg->shouldReceive('getLicence->getLicenceType')->once()->andReturn($licenceType);
-        $busReg->shouldReceive('getLicence->getGoodsOrPsv')->once()->andReturn($goodsOrPsv);
-        $busReg->shouldReceive('getLicence->getTrafficArea')->once()->andReturn($ta);
-        $busReg->shouldReceive('getReceivedDate')->once()->andReturn($receivedDate);
+        $licence = m::mock(LicenceEntity::class);
+        $busReg->shouldReceive('getLicence')->withNoArgs()->times(3)->andReturn($licence);
+        $licence->shouldReceive('getLicenceType')->withNoArgs()->once()->andReturn($licenceType);
+        $licence->shouldReceive('getGoodsOrPsv')->withNoArgs()->once()->andReturn($goodsOrPsv);
+        $licence->shouldReceive('getTrafficArea')->withNoArgs()->once()->andReturn($ta);
+        $busReg->shouldReceive('getReceivedDate')->withNoArgs()->once()->andReturn($receivedDate);
         $busReg->shouldReceive('processDate')->with($receivedDate)->once()->andReturn($receivedDateTime);
-        $busReg->shouldReceive('getVariationNo')->once()->andReturn($variationNumber);
+        $busReg->shouldReceive('getVariationNo')->withNoArgs()->once()->andReturn($variationNumber);
 
         /** @var m\mockInterface $feeTypeEntity */
         $feeTypeEntity = m::mock(FeeTypeEntity::class);
-        $feeTypeEntity->shouldReceive('serialize')->once()->andReturn($result);
+        $feeTypeEntity->shouldReceive('serialize')->with([])->once()->andReturn($result);
 
         $this->repoMap['FeeType']->shouldReceive('fetchLatest')
             ->with(
@@ -91,7 +93,7 @@ final class BusFeeTypeBundleTest extends QueryHandlerTestCase
             ->once()
             ->andReturn($busReg);
 
-        $this->assertEquals($result, $this->sut->handleQuery($query));
+        $this->assertSame($result, $this->sut->handleQuery($query));
     }
 
     /**

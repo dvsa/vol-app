@@ -41,7 +41,8 @@ final class CeasePsvDiscsTest extends AbstractCommandHandlerTestCase
         $this->repoMap['PsvDisc']
             ->shouldReceive('ceaseDiscsForLicence')
             ->with(1)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -52,6 +53,6 @@ final class CeasePsvDiscsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

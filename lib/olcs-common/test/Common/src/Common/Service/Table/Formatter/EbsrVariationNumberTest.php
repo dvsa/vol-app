@@ -43,7 +43,7 @@ final class EbsrVariationNumberTest extends MockeryTestCase
      */
     public function testFormatWithNoVariationNumber(): void
     {
-        $this->assertEquals('', $this->sut->format([]));
+        $this->assertSame('', $this->sut->format([]));
     }
 
     /**
@@ -95,7 +95,7 @@ final class EbsrVariationNumberTest extends MockeryTestCase
 
         $statusHelper = m::mock(Status::class);
 
-        $this->viewHelperManager->shouldReceive('get')
+        $this->viewHelperManager->expects('get')
             ->with('status')
             ->andReturn($statusHelper);
 
@@ -111,7 +111,7 @@ final class EbsrVariationNumberTest extends MockeryTestCase
 
         $expected = 1234 . $statusLabel;
 
-        $this->assertEquals($expected, $this->sut->format($data, []));
+        $this->assertSame($expected, $this->sut->format($data, []));
     }
 
     /**

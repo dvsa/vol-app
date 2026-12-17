@@ -64,7 +64,8 @@ final class CallbackReplayStoreTest extends MockeryTestCase
     {
         $redis = m::mock(\Redis::class);
         $redis->shouldReceive('set')->once()->andReturnFalse();
-        $redis->shouldReceive('get')->once()->andReturn($this->stored(self::USER, null));
+        $redis->shouldReceive('get')
+            ->with('govuk-account-callback:35fae331c60c30b4ba46f88296b429996a732ba65f4fd0f3555ef040c6137498')->once()->andReturn($this->stored(self::USER, null));
 
         $claim = (new CallbackReplayStore($redis))->claim(self::CODE, self::USER);
 
@@ -78,7 +79,8 @@ final class CallbackReplayStoreTest extends MockeryTestCase
     {
         $redis = m::mock(\Redis::class);
         $redis->shouldReceive('set')->once()->andReturnFalse();
-        $redis->shouldReceive('get')->once()->andReturn($this->stored(self::USER, self::URL));
+        $redis->shouldReceive('get')
+            ->with('govuk-account-callback:35fae331c60c30b4ba46f88296b429996a732ba65f4fd0f3555ef040c6137498')->once()->andReturn($this->stored(self::USER, self::URL));
 
         $claim = (new CallbackReplayStore($redis))->claim(self::CODE, self::OTHER_USER);
 
@@ -93,7 +95,8 @@ final class CallbackReplayStoreTest extends MockeryTestCase
     {
         $redis = m::mock(\Redis::class);
         $redis->shouldReceive('set')->once()->andReturnFalse();
-        $redis->shouldReceive('get')->once()->andReturn('not-json');
+        $redis->shouldReceive('get')
+            ->with('govuk-account-callback:35fae331c60c30b4ba46f88296b429996a732ba65f4fd0f3555ef040c6137498')->once()->andReturn('not-json');
 
         $claim = (new CallbackReplayStore($redis))->claim(self::CODE, self::USER);
 
@@ -105,7 +108,8 @@ final class CallbackReplayStoreTest extends MockeryTestCase
     {
         $redis = m::mock(\Redis::class);
         $redis->shouldReceive('set')->once()->andReturnFalse();
-        $redis->shouldReceive('get')->once()->andReturnFalse();
+        $redis->shouldReceive('get')
+            ->with('govuk-account-callback:35fae331c60c30b4ba46f88296b429996a732ba65f4fd0f3555ef040c6137498')->once()->andReturnFalse();
 
         $claim = (new CallbackReplayStore($redis))->claim(self::CODE, self::USER);
 

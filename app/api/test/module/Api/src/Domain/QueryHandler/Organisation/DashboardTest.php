@@ -45,36 +45,35 @@ final class DashboardTest extends QueryHandlerTestCase
             ->makePartial()
             ->setId($organisationId);
         $mockOrganisation
-            ->shouldReceive('serialize')->once()->andReturn(['id' => $organisationId])
+            ->shouldReceive('serialize')->with([])->once()->andReturn(['id' => $organisationId])
             ->getMock();
 
         $mockLicence = m::mock(LicenceEntity::class)
             ->makePartial()
             ->setId($licenceId);
         $mockLicence
-            ->shouldReceive('serialize')->once()->andReturn(['id' => $licenceId]);
+            ->shouldReceive('serialize')
+            ->with(['licenceType', 'status', 'trafficArea', 'isExpired', 'isExpiring'])->once()->andReturn(['id' => $licenceId]);
 
         $mockApplication = m::mock(ApplicationEntity::class)
             ->makePartial()
             ->setId($applicationId);
         $mockApplication
-            ->shouldReceive('serialize')->once()->andReturn(['id' => $applicationId]);
+            ->shouldReceive('serialize')
+            ->with(['licenceType', 'status', 'licence'])->once()->andReturn(['id' => $applicationId]);
 
         $mockVariation = m::mock(ApplicationEntity::class)
             ->makePartial()
             ->setId($variationId)
             ->setIsVariation(true);
         $mockVariation
-            ->shouldReceive('getStatus->getId')
-            ->andReturn(ApplicationEntity::APPLICATION_STATUS_NOT_SUBMITTED);
-        $mockVariation
-            ->shouldReceive('serialize')->andReturn(['id' => $variationId]);
+            ->expects('serialize')->with(['licenceType', 'status', 'licence'])->andReturn(['id' => $variationId]);
 
         $licences = new ArrayCollection();
         $licences->add($mockLicence);
 
         $mockOrganisation
-            ->shouldReceive('getActiveLicences')
+            ->shouldReceive('getActiveLicences')->withNoArgs()
             ->once()
             ->andReturn($licences);
 
@@ -116,6 +115,6 @@ final class DashboardTest extends QueryHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

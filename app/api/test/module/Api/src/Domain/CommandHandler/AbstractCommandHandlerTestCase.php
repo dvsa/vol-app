@@ -105,7 +105,7 @@ abstract class AbstractCommandHandlerTestCase extends MockeryTestCase
         $sm->shouldReceive('get')->with('RepositoryServiceManager')->andReturn($this->repoManager);
         $sm->shouldReceive('get')->with('TransactionManager')->andReturn($this->mockTransationMngr);
         $sm->expects('get')->with('CommandHandlerManager')->andReturn($this->commandHandler);
-        $sm->shouldReceive('get')->with('QueryHandlerManager')->andReturn($this->queryHandler);
+        $sm->expects('get')->with('QueryHandlerManager')->andReturn($this->queryHandler);
         $sm->shouldReceive('get')->with(IdentityProviderInterface::class)->andReturn($this->identityProvider);
 
         foreach ($this->mockedSmServices as $serviceName => $service) {
@@ -117,9 +117,6 @@ abstract class AbstractCommandHandlerTestCase extends MockeryTestCase
                 ->with('User')
                 ->andReturn(
                     m::mock(\Dvsa\Olcs\Api\Domain\Repository\User::class)
-                        ->shouldReceive('fetchById')
-                        ->with(IdentityProviderInterface::SYSTEM_USER)
-                        ->getMock()
                 )
                 ->getMock();
         }
@@ -129,7 +126,7 @@ abstract class AbstractCommandHandlerTestCase extends MockeryTestCase
          * $this->mockedSmServices in the extending class
          */
         if (
-            $this->sut instanceof ToggleRequiredInterface || $this->sut instanceof ToggleAwareInterface
+            ($this->sut instanceof ToggleRequiredInterface || $this->sut instanceof ToggleAwareInterface)
             && !array_key_exists(ToggleService::class, $this->mockedSmServices)
         ) {
             $toggleService = m::mock(ToggleService::class);
@@ -144,7 +141,7 @@ abstract class AbstractCommandHandlerTestCase extends MockeryTestCase
             && !array_key_exists(CacheEncryption::class, $this->mockedSmServices)
         ) {
             $cacheEncryptionService = m::mock(CacheEncryption::class);
-            $sm->shouldReceive('get')->with(CacheEncryption::class)->andReturn($cacheEncryptionService);
+            $sm->expects('get')->with(CacheEncryption::class)->andReturn($cacheEncryptionService);
         }
 
         $this->sut->__invoke($sm, null);
@@ -166,10 +163,10 @@ abstract class AbstractCommandHandlerTestCase extends MockeryTestCase
         $this->validateMockRepoType($name, $class);
 
         $class
-            ->shouldReceive('getRefdataReference')->andReturnUsing($this->mapRefData(...))
-            ->shouldReceive('getReference')->andReturnUsing($this->mapReference(...))
-            ->shouldReceive('getCategoryReference')->andReturnUsing($this->mapCategoryReference(...))
-            ->shouldReceive('getSubCategoryReference')->andReturnUsing($this->mapSubCategoryReference(...));
+            ->shouldAllowMockingMethod('getRefdataReference')->shouldReceive('getRefdataReference')->andReturnUsing($this->mapRefData(...))
+            ->getMock()->shouldAllowMockingMethod('getReference')->shouldReceive('getReference')->andReturnUsing($this->mapReference(...))
+            ->getMock()->shouldAllowMockingMethod('getCategoryReference')->shouldReceive('getCategoryReference')->andReturnUsing($this->mapCategoryReference(...))
+            ->getMock()->shouldAllowMockingMethod('getSubCategoryReference')->shouldReceive('getSubCategoryReference')->andReturnUsing($this->mapSubCategoryReference(...));
 
         $this->repoMap[$name] = $class;
 
@@ -325,8 +322,10 @@ abstract class AbstractCommandHandlerTestCase extends MockeryTestCase
         $this->identityProvider
             ->shouldReceive('setMasqueradedAsSystemUser')
             ->with(true)
+            ->andReturnNull()
             ->shouldReceive('setMasqueradedAsSystemUser')
             ->with(false)
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedSideEffect($class, $data, $result, $times);
@@ -360,7 +359,7 @@ abstract class AbstractCommandHandlerTestCase extends MockeryTestCase
     {
         $organisationMock = m::mock(Organisation::class);
 
-        $licenceMock->expects('getOrganisation')->andReturn(
+        $licenceMock->expects('getOrganisation')->withNoArgs()->andReturn(
             $this->expectedOrganisationCacheClear($organisationMock)
         );
 
@@ -383,10 +382,14 @@ abstract class AbstractCommandHandlerTestCase extends MockeryTestCase
         $this->expectedUserCacheClear([111, 222]);
 
         $orgUser1 = m::mock(OrganisationUser::class);
-        $orgUser1->expects('getUser->getId')->withNoArgs()->andReturn(111);
+        $user = m::mock(User::class);
+        $orgUser1->expects('getUser')->withNoArgs()->andReturn($user);
+        $user->expects('getId')->withNoArgs()->andReturn(111);
 
         $orgUser2 = m::mock(OrganisationUser::class);
-        $orgUser2->expects('getUser->getId')->withNoArgs()->andReturn(222);
+        $userMock = m::mock(User::class);
+        $orgUser2->expects('getUser')->withNoArgs()->andReturn($userMock);
+        $userMock->expects('getId')->withNoArgs()->andReturn(222);
 
         $orgUsers = new ArrayCollection([$orgUser1, $orgUser2]);
 
@@ -431,14 +434,14 @@ abstract class AbstractCommandHandlerTestCase extends MockeryTestCase
         $this->expectedUserCacheClear([111, 222]);
 
         $user1 = m::mock(User::class);
-        $user1->expects('getId')->andReturn(111);
+        $user1->expects('getId')->withNoArgs()->andReturn(111);
 
         $user2 = m::mock(User::class);
-        $user2->expects('getId')->andReturn(222);
+        $user2->expects('getId')->withNoArgs()->andReturn(222);
 
         $users = new ArrayCollection([$user1, $user2]);
 
-        $entityMock->expects('getUsers')->andReturn($users);
+        $entityMock->expects('getUsers')->withNoArgs()->andReturn($users);
 
         return $entityMock;
     }

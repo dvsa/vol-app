@@ -10,10 +10,7 @@ use Olcs\View\Helper\CookieManager;
 
 final class CookieManagerTest extends MockeryTestCase
 {
-    /**
-     * @var CookieManager
-     */
-    protected $sut;
+    private CookieManager $sut;
 
     #[\Override]
     public function setUp(): void
@@ -24,6 +21,6 @@ final class CookieManagerTest extends MockeryTestCase
 
     public function testInvoke(): void
     {
-        $this->assertEquals('"TEST"', $this->sut->__invoke());
+        $this->assertSame('"TEST"', $this->sut->__invoke());
     }
 }

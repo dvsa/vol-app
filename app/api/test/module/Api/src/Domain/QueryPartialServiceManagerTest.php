@@ -12,7 +12,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 
 final class QueryPartialServiceManagerTest extends MockeryTestCase
 {
-    protected QueryPartialServiceManager $sut;
+    private QueryPartialServiceManager $sut;
 
     #[\Override]
     public function setUp(): void

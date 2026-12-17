@@ -36,11 +36,11 @@ final class CanReadUserTest extends AbstractValidatorsTestCase
         $entity = m::mock(User::class);
 
         $repo = $this->mockRepo('User');
-        $repo->shouldReceive('fetchById')->with(111)->andReturn($entity);
+        $repo->expects('fetchById')->with(111)->andReturn($entity);
 
         $this->setIsGranted(Permission::CAN_READ_USER_SELFSERVE, $canReadUser, $entity);
 
-        $this->assertEquals($expected, $this->sut->isValid(111));
+        $this->assertSame($expected, $this->sut->isValid(111));
     }
 
     public function testIsValidCanManageUser(): void
@@ -49,14 +49,14 @@ final class CanReadUserTest extends AbstractValidatorsTestCase
 
         $this->setIsValid('canManageUser', [111], true);
 
-        $this->assertEquals(true, $this->sut->isValid(111));
+        $this->assertSame(true, $this->sut->isValid(111));
     }
 
     public function testIsValidInternal(): void
     {
         $this->setIsGranted(Permission::INTERNAL_USER, true);
 
-        $this->assertEquals(true, $this->sut->isValid(111));
+        $this->assertSame(true, $this->sut->isValid(111));
     }
 
     public static function provider(): \Iterator

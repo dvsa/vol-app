@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class UpdateTemplateSourceTest extends TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $id = 'cy_GB';
         $source = '{{ var1 }} test {{ var2 }}';
@@ -24,10 +24,10 @@ final class UpdateTemplateSourceTest extends TestCase
 
         $command = UpdateTemplateSource::create($data);
 
-        $this->assertEquals($id, $command->getId());
-        $this->assertEquals($source, $command->getSource());
+        $this->assertSame($id, $command->getId());
+        $this->assertSame($source, $command->getSource());
 
-        $this->assertEquals(
+        $this->assertSame(
             $data,
             $command->getArrayCopy()
         );

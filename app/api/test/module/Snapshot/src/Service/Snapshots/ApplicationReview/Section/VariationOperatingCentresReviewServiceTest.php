@@ -29,19 +29,15 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class VariationOperatingCentresReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private VariationOperatingCentresReviewService $sut;
 
-    /** @var PsvOperatingCentreReviewService */
-    private $psvOperatingCentreReviewService;
+    private PsvOperatingCentreReviewService&m\MockInterface $psvOperatingCentreReviewService;
 
-    /** @var VariationPsvOcTotalAuthReviewService */
-    private $variationPsvOcTotalAuthReviewService;
+    private VariationPsvOcTotalAuthReviewService&m\MockInterface $variationPsvOcTotalAuthReviewService;
 
-    /** @var GoodsOperatingCentreReviewService */
-    private $goodsOperatingCentreReviewService;
+    private GoodsOperatingCentreReviewService&m\MockInterface $goodsOperatingCentreReviewService;
 
-    /** @var VariationGoodsOcTotalAuthReviewService */
-    private $variationGoodsOcTotalAuthReviewService;
+    private VariationGoodsOcTotalAuthReviewService&m\MockInterface $variationGoodsOcTotalAuthReviewService;
 
     #[\Override]
     public function setUp(): void
@@ -49,7 +45,7 @@ final class VariationOperatingCentresReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -94,11 +90,11 @@ final class VariationOperatingCentresReviewServiceTest extends MockeryTestCase
         ];
 
         // Expectations
-        $expectedTaService->shouldReceive('getConfigFromData')
+        $expectedTaService->expects('getConfigFromData')
             ->with($data)
             ->andReturn('TOTAL_AUTH_CONFIG');
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('psvProvider')]
@@ -161,24 +157,24 @@ final class VariationOperatingCentresReviewServiceTest extends MockeryTestCase
         ];
 
         // Expectations
-        $expectedTaService->shouldReceive('getConfigFromData')
+        $expectedTaService->expects('getConfigFromData')
             ->with($data)
             ->andReturn('TOTAL_AUTH_CONFIG');
 
-        $expectedOcService->shouldReceive('getConfigFromData')
+        $expectedOcService->expects('getConfigFromData')
             ->with(['action' => 'A', 'foo' => 'bar'])
             ->andReturn('foobar')
             ->shouldReceive('getConfigFromData')
-            ->with(['action' => 'A', 'foo' => 'bar1'])
+            ->with(['action' => 'A', 'foo' => 'bar1'])->once()
             ->andReturn('foobar1')
             ->shouldReceive('getConfigFromData')
-            ->with(['action' => 'U', 'foo' => 'cake'])
+            ->with(['action' => 'U', 'foo' => 'cake'])->once()
             ->andReturn('foocake')
             ->shouldReceive('getConfigFromData')
-            ->with(['action' => 'D', 'foo' => 'blah'])
+            ->with(['action' => 'D', 'foo' => 'blah'])->once()
             ->andReturn('fooblah');
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function psvProvider(): \Iterator
@@ -204,7 +200,7 @@ final class VariationOperatingCentresReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedTranslationKey,
             $this->sut->getHeaderTranslationKey($reviewData, 'section-key')
         );

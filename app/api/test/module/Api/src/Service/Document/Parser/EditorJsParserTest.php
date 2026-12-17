@@ -22,7 +22,7 @@ final class EditorJsParserTest extends TestCase
 
     public function testGetFileExtension(): void
     {
-        $this->assertEquals('json', $this->parser->getFileExtension());
+        $this->assertSame('json', $this->parser->getFileExtension());
     }
 
     public function testRenderImageThrowsException(): never
@@ -184,7 +184,7 @@ final class EditorJsParserTest extends TestCase
         $decoded = json_decode($result, true);
 
         $expected = 'Dear Joe Bloggs Transport Ltd, your licence OB1234567';
-        $this->assertEquals($expected, $decoded['blocks'][0]['data']['text']);
+        $this->assertSame($expected, $decoded['blocks'][0]['data']['text']);
     }
 
     public function testReplaceTokensInHeader(): void
@@ -208,8 +208,8 @@ final class EditorJsParserTest extends TestCase
         $result = $this->parser->replace($json, $data);
         $decoded = json_decode($result, true);
 
-        $this->assertEquals('Licence OB1234567', $decoded['blocks'][0]['data']['text']);
-        $this->assertEquals(2, $decoded['blocks'][0]['data']['level']);
+        $this->assertSame('Licence OB1234567', $decoded['blocks'][0]['data']['text']);
+        $this->assertSame(2, $decoded['blocks'][0]['data']['level']);
     }
 
     public function testReplaceTokensInList(): void
@@ -237,8 +237,8 @@ final class EditorJsParserTest extends TestCase
         $result = $this->parser->replace($json, $data);
         $decoded = json_decode($result, true);
 
-        $this->assertEquals('Operator: Joe Bloggs', $decoded['blocks'][0]['data']['items'][0]);
-        $this->assertEquals('Date: 01/01/2025', $decoded['blocks'][0]['data']['items'][1]);
+        $this->assertSame('Operator: Joe Bloggs', $decoded['blocks'][0]['data']['items'][0]);
+        $this->assertSame('Date: 01/01/2025', $decoded['blocks'][0]['data']['items'][1]);
     }
 
     public function testReplaceTokensWithSimpleStringValues(): void
@@ -255,7 +255,7 @@ final class EditorJsParserTest extends TestCase
         $result = $this->parser->replace($json, $data);
         $decoded = json_decode($result, true);
 
-        $this->assertEquals('Simple Value', $decoded['blocks'][0]['data']['text']);
+        $this->assertSame('Simple Value', $decoded['blocks'][0]['data']['text']);
     }
 
     public function testReplaceTokensConvertsNewlinesToBr(): void
@@ -273,7 +273,7 @@ final class EditorJsParserTest extends TestCase
         $result = $this->parser->replace($json, $data);
         $decoded = json_decode($result, true);
 
-        $this->assertEquals('Line 1<br>Line 2<br>Line 3', $decoded['blocks'][0]['data']['text']);
+        $this->assertSame('Line 1<br>Line 2<br>Line 3', $decoded['blocks'][0]['data']['text']);
     }
 
     public function testReplaceTokensEscapesHtmlInValues(): void
@@ -329,7 +329,7 @@ final class EditorJsParserTest extends TestCase
         $result = $this->parser->replace($json, $data);
         $decoded = json_decode($result, true);
 
-        $this->assertEquals("Line 1\nLine 2", $decoded['blocks'][0]['data']['text']);
+        $this->assertSame("Line 1\nLine 2", $decoded['blocks'][0]['data']['text']);
     }
 
     public function testReplaceTokensLeavesUnknownTokensIntact(): void
@@ -350,7 +350,7 @@ final class EditorJsParserTest extends TestCase
         $result = $this->parser->replace($json, $data);
         $decoded = json_decode($result, true);
 
-        $this->assertEquals('Replaced and [[UNKNOWN]]', $decoded['blocks'][0]['data']['text']);
+        $this->assertSame('Replaced and [[UNKNOWN]]', $decoded['blocks'][0]['data']['text']);
     }
 
     public function testReplaceHandlesInvalidJson(): void
@@ -360,7 +360,7 @@ final class EditorJsParserTest extends TestCase
         $result = $this->parser->replace($invalidJson, ['TEST_TOKEN' => 'Value']);
 
         // Should return original content unchanged
-        $this->assertEquals($invalidJson, $result);
+        $this->assertSame($invalidJson, $result);
     }
 
     public function testReplaceHandlesEmptyData(): void
@@ -375,7 +375,7 @@ final class EditorJsParserTest extends TestCase
         $decoded = json_decode($result, true);
 
         // Token should remain unchanged
-        $this->assertEquals('[[TEST_TOKEN]]', $decoded['blocks'][0]['data']['text']);
+        $this->assertSame('[[TEST_TOKEN]]', $decoded['blocks'][0]['data']['text']);
     }
 
     public function testReplacePreservesJsonStructure(): void
@@ -398,9 +398,9 @@ final class EditorJsParserTest extends TestCase
         $decoded = json_decode($result, true);
 
         // Check structure is preserved
-        $this->assertEquals(1234567890, $decoded['time']);
-        $this->assertEquals('2.28.0', $decoded['version']);
-        $this->assertEquals('test-id-123', $decoded['blocks'][0]['id']);
-        $this->assertEquals('Value', $decoded['blocks'][0]['data']['text']);
+        $this->assertSame(1234567890, $decoded['time']);
+        $this->assertSame('2.28.0', $decoded['version']);
+        $this->assertSame('test-id-123', $decoded['blocks'][0]['id']);
+        $this->assertSame('Value', $decoded['blocks'][0]['data']['text']);
     }
 }

@@ -20,17 +20,19 @@ use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails as ContactDetailsEntity;
 use Dvsa\Olcs\Api\Entity\Licence\Workshop as WorkshopEntity;
 use Dvsa\Olcs\Api\Entity\ContactDetails\Address as AddressEntity;
 use Dvsa\Olcs\Api\Entity\Cases\ConditionUndertaking as ConditionUndertakingEntity;
+use Dvsa\Olcs\Api\Entity\Cases\Cases;
+use Dvsa\Olcs\Api\Entity\Application\Application as ApplicationEntity;
 
 /**
  * CreatorTest
  */
 final class CreatorTest extends MockeryTestCase
 {
-    public $sut;
+    public Creator $sut;
 
-    private $eventHistoryRepo;
+    private EventHistoryRepo&m\MockInterface $eventHistoryRepo;
 
-    private $eventHistoryTypeRepo;
+    private EventHistoryTypeRepo&m\MockInterface $eventHistoryTypeRepo;
 
     #[\Override]
     public function setUp(): void
@@ -38,7 +40,9 @@ final class CreatorTest extends MockeryTestCase
         $user = m::mock(UserEntity::class);
 
         $authService = m::mock(AuthorizationService::class);
-        $authService->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $authService->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $identity->expects('getUser')
             ->withNoArgs()
             ->andReturn($user);
 
@@ -69,7 +73,7 @@ final class CreatorTest extends MockeryTestCase
 
         $eventHistoryTypeEntity = m::mock(EventHistoryTypeEntity::class);
 
-        $this->eventHistoryTypeRepo->expects('fetchOneByEventCode')
+        $this->eventHistoryTypeRepo->shouldAllowMockingMethod('fetchOneByEventCode')->expects('fetchOneByEventCode')
             ->with($eventHistoryType)
             ->andReturn($eventHistoryTypeEntity);
 
@@ -94,16 +98,16 @@ final class CreatorTest extends MockeryTestCase
         $eventHistoryType = EventHistoryTypeEntity::IRHP_APPLICATION_CREATED;
 
         $entity = m::mock(IrhpApplicationEntity::class);
-        $entity->shouldReceive('getId')
+        $entity->expects('getId')
             ->withNoArgs()
             ->andReturn($entityId)
             ->shouldReceive('getVersion')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($entityVersion);
 
         $eventHistoryTypeEntity = m::mock(EventHistoryTypeEntity::class);
 
-        $this->eventHistoryTypeRepo->shouldReceive('fetchOneByEventCode')
+        $this->eventHistoryTypeRepo->shouldAllowMockingMethod('fetchOneByEventCode')->expects('fetchOneByEventCode')
             ->with($eventHistoryType)
             ->andReturn($eventHistoryTypeEntity);
 
@@ -130,16 +134,16 @@ final class CreatorTest extends MockeryTestCase
         $eventData = "New:new Old:old";
 
         $entity = m::mock(UserEntity::class);
-        $entity->shouldReceive('getId')
+        $entity->expects('getId')
             ->withNoArgs()
             ->andReturn($entityId)
             ->shouldReceive('getVersion')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($entityVersion);
 
         $eventHistoryTypeEntity = m::mock(EventHistoryTypeEntity::class);
 
-        $this->eventHistoryTypeRepo->shouldReceive('fetchOneByEventCode')
+        $this->eventHistoryTypeRepo->shouldAllowMockingMethod('fetchOneByEventCode')->expects('fetchOneByEventCode')
             ->with($eventHistoryType)
             ->andReturn($eventHistoryTypeEntity);
 
@@ -170,7 +174,7 @@ final class CreatorTest extends MockeryTestCase
 
         $eventHistoryTypeEntity = m::mock(EventHistoryTypeEntity::class);
 
-        $this->eventHistoryTypeRepo->shouldReceive('fetchOneByEventCode')
+        $this->eventHistoryTypeRepo->shouldAllowMockingMethod('fetchOneByEventCode')->expects('fetchOneByEventCode')
             ->with($eventHistoryType)
             ->andReturn($eventHistoryTypeEntity);
 
@@ -184,13 +188,13 @@ final class CreatorTest extends MockeryTestCase
     {
         $licenceEntity = m::mock(LicenceEntity::class);
         $entity = m::mock(PhoneContactEntity::class);
-        $entity->expects('getId')->andReturn(10);
-        $entity->expects('getVersion')->andReturn(1);
+        $entity->expects('getId')->withNoArgs()->andReturn(10);
+        $entity->expects('getVersion')->withNoArgs()->andReturn(1);
 
         $eventHistoryTypeEntity = m::mock(EventHistoryTypeEntity::class);
         $eventHistoryType = EventHistoryTypeEntity::EVENT_CODE_CONDITION_CHANGED;
 
-        $this->eventHistoryTypeRepo->expects('fetchOneByEventCode')
+        $this->eventHistoryTypeRepo->shouldAllowMockingMethod('fetchOneByEventCode')->expects('fetchOneByEventCode')
             ->with($eventHistoryType)
             ->andReturn($eventHistoryTypeEntity);
 
@@ -208,13 +212,13 @@ final class CreatorTest extends MockeryTestCase
     {
         $licenceEntity = m::mock(LicenceEntity::class);
         $entity = m::mock(ContactDetailsEntity::class);
-        $entity->expects('getId')->andReturn(10);
-        $entity->expects('getVersion')->andReturn(1);
+        $entity->expects('getId')->withNoArgs()->andReturn(10);
+        $entity->expects('getVersion')->withNoArgs()->andReturn(1);
 
         $eventHistoryTypeEntity = m::mock(EventHistoryTypeEntity::class);
         $eventHistoryType = EventHistoryTypeEntity::EVENT_CODE_CHANGE_CORRESPONDENCE_ADDRESS;
 
-        $this->eventHistoryTypeRepo->expects('fetchOneByEventCode')
+        $this->eventHistoryTypeRepo->shouldAllowMockingMethod('fetchOneByEventCode')->expects('fetchOneByEventCode')
             ->with($eventHistoryType)
             ->andReturn($eventHistoryTypeEntity);
 
@@ -232,14 +236,14 @@ final class CreatorTest extends MockeryTestCase
     {
         $licenceEntity = m::mock(LicenceEntity::class);
         $entity = m::mock(WorkshopEntity::class);
-        $entity->expects('getId')->andReturn(123);
-        $entity->expects('getVersion')->andReturn(1);
-        $entity->expects('getLicence')->andReturn($licenceEntity);
+        $entity->expects('getId')->withNoArgs()->andReturn(123);
+        $entity->expects('getVersion')->withNoArgs()->andReturn(1);
+        $entity->expects('getLicence')->withNoArgs()->andReturn($licenceEntity);
 
         $eventHistoryTypeEntity = m::mock(EventHistoryTypeEntity::class);
         $eventHistoryType = EventHistoryTypeEntity::EVENT_CODE_ADD_SAFETY_INSPECTOR;
 
-        $this->eventHistoryTypeRepo->expects('fetchOneByEventCode')
+        $this->eventHistoryTypeRepo->shouldAllowMockingMethod('fetchOneByEventCode')->expects('fetchOneByEventCode')
             ->with($eventHistoryType)
             ->andReturn($eventHistoryTypeEntity);
 
@@ -257,13 +261,13 @@ final class CreatorTest extends MockeryTestCase
     {
         $licenceEntity = m::mock(LicenceEntity::class);
         $entity = m::mock(AddressEntity::class);
-        $entity->expects('getId')->andReturn(10);
-        $entity->expects('getVersion')->andReturn(1);
+        $entity->expects('getId')->withNoArgs()->andReturn(10);
+        $entity->expects('getVersion')->withNoArgs()->andReturn(1);
 
         $eventHistoryTypeEntity = m::mock(EventHistoryTypeEntity::class);
         $eventHistoryType = EventHistoryTypeEntity::EVENT_CODE_CHANGE_CORRESPONDENCE_ADDRESS;
 
-        $this->eventHistoryTypeRepo->expects('fetchOneByEventCode')
+        $this->eventHistoryTypeRepo->shouldAllowMockingMethod('fetchOneByEventCode')->expects('fetchOneByEventCode')
             ->with($eventHistoryType)
             ->andReturn($eventHistoryTypeEntity);
 
@@ -279,21 +283,21 @@ final class CreatorTest extends MockeryTestCase
 
     public function testCreateForConditionUndertaking(): void
     {
-        $case = m::mock(CaseEntity::class);
+        $case = m::mock(Cases::class);
         $application = m::mock(ApplicationEntity::class);
         $licence = m::mock(LicenceEntity::class);
 
         $entity = m::mock(ConditionUndertakingEntity::class);
-        $entity->expects('getId')->andReturn(101);
-        $entity->expects('getVersion')->andReturn(1);
-        $entity->expects('getCase')->andReturn($case);
-        $entity->expects('getApplication')->andReturn($application);
-        $entity->expects('getLicence')->andReturn($licence);
+        $entity->expects('getId')->withNoArgs()->andReturn(101);
+        $entity->expects('getVersion')->withNoArgs()->andReturn(1);
+        $entity->expects('getCase')->withNoArgs()->andReturn($case);
+        $entity->expects('getApplication')->withNoArgs()->andReturn($application);
+        $entity->expects('getLicence')->withNoArgs()->andReturn($licence);
 
         $eventHistoryTypeEntity = m::mock(EventHistoryTypeEntity::class);
         $eventHistoryType = 'CONDITION_EVENT';
 
-        $this->eventHistoryTypeRepo->expects('fetchOneByEventCode')
+        $this->eventHistoryTypeRepo->shouldAllowMockingMethod('fetchOneByEventCode')->expects('fetchOneByEventCode')
             ->with($eventHistoryType)
             ->andReturn($eventHistoryTypeEntity);
 

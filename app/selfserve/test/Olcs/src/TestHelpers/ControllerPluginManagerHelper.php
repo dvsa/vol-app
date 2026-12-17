@@ -6,7 +6,7 @@ namespace OlcsTest\TestHelpers;
 
 use Mockery as m;
 
-class ControllerPluginManagerHelper
+final class ControllerPluginManagerHelper
 {
     /**
      * @param $class
@@ -22,7 +22,7 @@ class ControllerPluginManagerHelper
         }
 
         $mockPlugin = m::mock($class);
-        $mockPlugin->shouldReceive('__invoke')->andReturnSelf();
+        $mockPlugin->shouldAllowMockingMethod('__invoke')->shouldReceive('__invoke')->withNoArgs()->andReturnSelf();
         return $mockPlugin;
     }
 
@@ -36,12 +36,12 @@ class ControllerPluginManagerHelper
     public function getMockPluginManager(array $plugins): m\MockInterface
     {
         $mockPluginManager = m::mock(\Laminas\Mvc\Controller\PluginManager::class);
-        $mockPluginManager->shouldReceive('setController');
+        $mockPluginManager->shouldReceive('setController')->andReturnNull();
 
         foreach ($plugins as $name => $class) {
             $mockPlugin = $this->getMockPlugin($class);
             $mockPluginManager->shouldReceive('get')->with($name, '')->andReturn($mockPlugin);
-            $mockPluginManager->shouldReceive('get')->with($name)->andReturn($mockPlugin);
+            $mockPluginManager->expects('get')->with($name)->andReturn($mockPlugin);
         }
 
         return $mockPluginManager;

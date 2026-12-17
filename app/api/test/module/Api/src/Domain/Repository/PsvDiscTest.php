@@ -109,11 +109,11 @@ final class PsvDiscTest extends RepositoryTestCase
     public function testSetIsPrintingOffAndAssignNumbers(): void
     {
         $query = m::mock();
-        $query->expects('execute')->with(['id' => 1, 'discNo' => 634]);
-        $query->expects('execute')->with(['id' => 32, 'discNo' => 635]);
+        $query->expects('execute')->with(['id' => 1, 'discNo' => 634])->andReturnNull();
+        $query->expects('execute')->with(['id' => 32, 'discNo' => 635])->andReturnNull();
 
         $this->dbQueryService->shouldReceive('get')
-            ->with('Discs\PsvDiscsSetIsPrintingOffAndDiscNo')
+            ->with('Discs\PsvDiscsSetIsPrintingOffAndDiscNo')->twice()
             ->andReturn($query);
 
         $this->sut->setIsPrintingOffAndAssignNumbers([1, 32], 634);
@@ -169,7 +169,7 @@ final class PsvDiscTest extends RepositoryTestCase
     public function testCountForLicence(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andReturn(4);
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andReturn(4);
 
         $this->assertSame(['discCount' => 4], $this->sut->countForLicence(7));
 
@@ -185,7 +185,7 @@ final class PsvDiscTest extends RepositoryTestCase
     public function testCountForLicenceNoResult(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andThrow(new NoResultException());
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andThrow(new NoResultException());
 
         $this->assertSame(['discCount' => 0], $this->sut->countForLicence(7));
     }
@@ -193,7 +193,7 @@ final class PsvDiscTest extends RepositoryTestCase
     public function testCountForLicenceRethrowsOtherExceptions(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andThrow(new \RuntimeException('boom'));
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andThrow(new \RuntimeException('boom'));
 
         $this->expectException(\RuntimeException::class);
 

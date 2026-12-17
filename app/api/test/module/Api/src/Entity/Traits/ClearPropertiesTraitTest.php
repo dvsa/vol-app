@@ -20,8 +20,8 @@ final class ClearPropertiesTraitTest extends MockeryTestCase
 
         // Test clear properties (Non collection)
         $entity->setProperty('foo');
-        $this->assertEquals('foo', $entity->getProperty());
+        $this->assertSame('foo', $entity->getProperty());
         $entity->clearProperties($properties);
-        $this->assertEquals(null, $entity->getProperty());
+        $this->assertSame(null, $entity->getProperty());
     }
 }

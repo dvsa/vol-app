@@ -35,7 +35,7 @@ final class RevokedLicencesTest extends MockeryTestCase
         );
         $this->assertInstanceOf(RevokedLicences::class, $actual);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['lva-tmverify-details-checkanswer-revokedLicences' => 'None Added'],
             $actual->sectionSerialize()
         );
@@ -62,6 +62,6 @@ final class RevokedLicencesTest extends MockeryTestCase
         );
         $this->assertInstanceOf(RevokedLicences::class, $actual);
 
-        $this->assertEquals(['lva-tmverify-details-checkanswer-revokedLicences' => '__TEST__'], $actual->sectionSerialize());
+        $this->assertSame(['lva-tmverify-details-checkanswer-revokedLicences' => '__TEST__'], $actual->sectionSerialize());
     }
 }

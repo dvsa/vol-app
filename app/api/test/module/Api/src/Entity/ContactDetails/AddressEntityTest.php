@@ -39,12 +39,12 @@ final class AddressEntityTest extends EntityTester
             $country
         );
 
-        $this->assertEquals('address 1', $address->getAddressLine1());
-        $this->assertEquals('address 2', $address->getAddressLine2());
-        $this->assertEquals('address 3', $address->getAddressLine3());
-        $this->assertEquals('address 4', $address->getAddressLine4());
-        $this->assertEquals('town', $address->getTown());
-        $this->assertEquals('postcode', $address->getPostcode());
+        $this->assertSame('address 1', $address->getAddressLine1());
+        $this->assertSame('address 2', $address->getAddressLine2());
+        $this->assertSame('address 3', $address->getAddressLine3());
+        $this->assertSame('address 4', $address->getAddressLine4());
+        $this->assertSame('town', $address->getTown());
+        $this->assertSame('postcode', $address->getPostcode());
         $this->assertSame($country, $address->getCountryCode());
 
         $address->updateAddress(
@@ -56,12 +56,12 @@ final class AddressEntityTest extends EntityTester
             'postcode1'
         );
 
-        $this->assertEquals('address 11', $address->getAddressLine1());
-        $this->assertEquals('address 22', $address->getAddressLine2());
-        $this->assertEquals('address 33', $address->getAddressLine3());
-        $this->assertEquals('address 44', $address->getAddressLine4());
-        $this->assertEquals('town 1', $address->getTown());
-        $this->assertEquals('postcode1', $address->getPostcode());
+        $this->assertSame('address 11', $address->getAddressLine1());
+        $this->assertSame('address 22', $address->getAddressLine2());
+        $this->assertSame('address 33', $address->getAddressLine3());
+        $this->assertSame('address 44', $address->getAddressLine4());
+        $this->assertSame('town 1', $address->getTown());
+        $this->assertSame('postcode1', $address->getPostcode());
         $this->assertNull($address->getCountryCode());
     }
 
@@ -75,7 +75,7 @@ final class AddressEntityTest extends EntityTester
         // check with country code
         $sut->updateAddress('address 1', 'address 2', 'address 3', 'address 4', 'unit_town', 'unit_postCode', $country);
 
-        $this->assertEquals([
+        $this->assertSame([
             'addressLine1' => 'address 1',
             'addressLine2' => 'address 2',
             'addressLine3' => 'address 3',
@@ -95,9 +95,9 @@ final class AddressEntityTest extends EntityTester
     {
         $address = new Address();
 
-        $this->assertEquals(true, $address->isEmpty());
+        $this->assertSame(true, $address->isEmpty());
 
         $address->updateAddress('address 1');
-        $this->assertEquals(false, $address->isEmpty());
+        $this->assertSame(false, $address->isEmpty());
     }
 }

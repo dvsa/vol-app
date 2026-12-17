@@ -41,10 +41,10 @@ final class EbsrSubmissionEntityTest extends EntityTester
 
         $entity = new Entity($organisation, $ebsrSubmissionStatus, $ebsrSubmissionType, $document);
 
-        $this->assertEquals($organisation, $entity->getOrganisation());
-        $this->assertEquals($document, $entity->getDocument());
-        $this->assertEquals($ebsrSubmissionStatus, $entity->getEbsrSubmissionStatus());
-        $this->assertEquals($ebsrSubmissionType, $entity->getEbsrSubmissionType());
+        $this->assertSame($organisation, $entity->getOrganisation());
+        $this->assertSame($document, $entity->getDocument());
+        $this->assertSame($ebsrSubmissionStatus, $entity->getEbsrSubmissionStatus());
+        $this->assertSame($ebsrSubmissionType, $entity->getEbsrSubmissionType());
     }
 
     /**
@@ -62,8 +62,8 @@ final class EbsrSubmissionEntityTest extends EntityTester
 
         $entity->submit($ebsrSubmissionStatus, $ebsrSubmissionType);
 
-        $this->assertEquals($ebsrSubmissionStatus, $entity->getEbsrSubmissionStatus());
-        $this->assertEquals($ebsrSubmissionType, $entity->getEbsrSubmissionType());
+        $this->assertSame($ebsrSubmissionStatus, $entity->getEbsrSubmissionStatus());
+        $this->assertSame($ebsrSubmissionType, $entity->getEbsrSubmissionType());
         $this->assertInstanceOf(\DateTime::class, $entity->getSubmittedDate());
     }
 
@@ -82,7 +82,7 @@ final class EbsrSubmissionEntityTest extends EntityTester
 
         $entity->beginValidating($ebsrSubmissionStatus);
 
-        $this->assertEquals($ebsrSubmissionStatus, $entity->getEbsrSubmissionStatus());
+        $this->assertSame($ebsrSubmissionStatus, $entity->getEbsrSubmissionStatus());
         $this->assertInstanceOf(\DateTime::class, $entity->getValidationStart());
     }
 
@@ -137,8 +137,8 @@ final class EbsrSubmissionEntityTest extends EntityTester
 
         $entity->finishValidating($ebsrSubmissionStatus, $ebsrSubmissionResult);
 
-        $this->assertEquals($ebsrSubmissionStatus, $entity->getEbsrSubmissionStatus());
-        $this->assertEquals($encodedSubmissionResult, $entity->getEbsrSubmissionResult());
+        $this->assertSame($ebsrSubmissionStatus, $entity->getEbsrSubmissionStatus());
+        $this->assertSame($encodedSubmissionResult, $entity->getEbsrSubmissionResult());
         $this->assertInstanceOf(\DateTime::class, $entity->getValidationEnd());
         $this->assertNull($entity->getProcessStart());
     }
@@ -156,10 +156,10 @@ final class EbsrSubmissionEntityTest extends EntityTester
 
         $entity->finishValidating($ebsrSubmissionStatus, $ebsrSubmissionResult);
 
-        $this->assertEquals($ebsrSubmissionStatus, $entity->getEbsrSubmissionStatus());
-        $this->assertEquals($encodedSubmissionResult, $entity->getEbsrSubmissionResult());
+        $this->assertSame($ebsrSubmissionStatus, $entity->getEbsrSubmissionStatus());
+        $this->assertSame($encodedSubmissionResult, $entity->getEbsrSubmissionResult());
         $this->assertInstanceOf(\DateTime::class, $entity->getValidationEnd());
-        $this->assertEquals($entity->getProcessStart(), $entity->getValidationEnd());
+        $this->assertSame($entity->getProcessStart(), $entity->getValidationEnd());
     }
 
     /**
@@ -173,7 +173,7 @@ final class EbsrSubmissionEntityTest extends EntityTester
 
         $entity->finishProcessing($ebsrSubmissionStatus);
 
-        $this->assertEquals($ebsrSubmissionStatus, $entity->getEbsrSubmissionStatus());
+        $this->assertSame($ebsrSubmissionStatus, $entity->getEbsrSubmissionStatus());
         $this->assertInstanceOf(\DateTime::class, $entity->getProcessEnd());
     }
 
@@ -186,12 +186,12 @@ final class EbsrSubmissionEntityTest extends EntityTester
     public function testIsFailure(mixed $submissionStatusString, mixed $expectedResult): void
     {
         $ebsrSubmissionStatus = m::mock(RefData::class);
-        $ebsrSubmissionStatus->shouldReceive('getId')->once()->andReturn($submissionStatusString);
+        $ebsrSubmissionStatus->shouldReceive('getId')->withNoArgs()->once()->andReturn($submissionStatusString);
 
         $entity = $this->instantiate(Entity::class);
         $entity->setEbsrSubmissionStatus($ebsrSubmissionStatus);
 
-        $this->assertEquals($expectedResult, $entity->isFailure());
+        $this->assertSame($expectedResult, $entity->isFailure());
     }
 
     /**
@@ -218,12 +218,12 @@ final class EbsrSubmissionEntityTest extends EntityTester
     public function testIsSubmitted(mixed $submissionStatusString, mixed $expectedResult): void
     {
         $ebsrSubmissionStatus = m::mock(RefData::class);
-        $ebsrSubmissionStatus->shouldReceive('getId')->once()->andReturn($submissionStatusString);
+        $ebsrSubmissionStatus->shouldReceive('getId')->withNoArgs()->once()->andReturn($submissionStatusString);
 
         $entity = $this->instantiate(Entity::class);
         $entity->setEbsrSubmissionStatus($ebsrSubmissionStatus);
 
-        $this->assertEquals($expectedResult, $entity->isSubmitted());
+        $this->assertSame($expectedResult, $entity->isSubmitted());
     }
 
     /**
@@ -250,12 +250,12 @@ final class EbsrSubmissionEntityTest extends EntityTester
     public function testIsSuccess(mixed $submissionStatusString, mixed $expectedResult): void
     {
         $ebsrSubmissionStatus = m::mock(RefData::class);
-        $ebsrSubmissionStatus->shouldReceive('getId')->once()->andReturn($submissionStatusString);
+        $ebsrSubmissionStatus->shouldReceive('getId')->withNoArgs()->once()->andReturn($submissionStatusString);
 
         $entity = $this->instantiate(Entity::class);
         $entity->setEbsrSubmissionStatus($ebsrSubmissionStatus);
 
-        $this->assertEquals($expectedResult, $entity->isSuccess());
+        $this->assertSame($expectedResult, $entity->isSuccess());
     }
 
     /**
@@ -282,12 +282,12 @@ final class EbsrSubmissionEntityTest extends EntityTester
     public function testIsBeingProcessed(mixed $submissionStatusString, mixed $expectedResult): void
     {
         $ebsrSubmissionStatus = m::mock(RefData::class);
-        $ebsrSubmissionStatus->shouldReceive('getId')->once()->andReturn($submissionStatusString);
+        $ebsrSubmissionStatus->shouldReceive('getId')->withNoArgs()->once()->andReturn($submissionStatusString);
 
         $entity = $this->instantiate(Entity::class);
         $entity->setEbsrSubmissionStatus($ebsrSubmissionStatus);
 
-        $this->assertEquals($expectedResult, $entity->isBeingProcessed());
+        $this->assertSame($expectedResult, $entity->isBeingProcessed());
     }
 
     /**
@@ -315,12 +315,12 @@ final class EbsrSubmissionEntityTest extends EntityTester
     public function testGetErrorsWithNoFailure(mixed $submissionStatusString): void
     {
         $ebsrSubmissionStatus = m::mock(RefData::class);
-        $ebsrSubmissionStatus->shouldReceive('getId')->once()->andReturn($submissionStatusString);
+        $ebsrSubmissionStatus->shouldReceive('getId')->withNoArgs()->once()->andReturn($submissionStatusString);
 
         $entity = $this->instantiate(Entity::class);
         $entity->setEbsrSubmissionStatus($ebsrSubmissionStatus);
 
-        $this->assertEquals([], $entity->getErrors());
+        $this->assertSame([], $entity->getErrors());
     }
 
     /**
@@ -353,12 +353,12 @@ final class EbsrSubmissionEntityTest extends EntityTester
 
         $entity = $this->instantiate(Entity::class);
         $ebsrSubmissionStatus = m::mock(RefData::class);
-        $ebsrSubmissionStatus->shouldReceive('getId')->once()->andReturn(Entity::FAILED_STATUS);
+        $ebsrSubmissionStatus->shouldReceive('getId')->withNoArgs()->once()->andReturn(Entity::FAILED_STATUS);
 
         $entity->setEbsrSubmissionStatus($ebsrSubmissionStatus);
         $entity->setEbsrSubmissionResult(json_encode($errors));
 
-        $this->assertEquals($errorArray, $entity->getErrors());
+        $this->assertSame($errorArray, $entity->getErrors());
     }
 
     /**
@@ -368,12 +368,12 @@ final class EbsrSubmissionEntityTest extends EntityTester
     {
         $entity = $this->instantiate(Entity::class);
         $ebsrSubmissionStatus = m::mock(RefData::class);
-        $ebsrSubmissionStatus->shouldReceive('getId')->once()->andReturn(Entity::FAILED_STATUS);
+        $ebsrSubmissionStatus->shouldReceive('getId')->withNoArgs()->once()->andReturn(Entity::FAILED_STATUS);
 
         $entity->setEbsrSubmissionStatus($ebsrSubmissionStatus);
         $entity->setEbsrSubmissionResult('error as a string');
 
-        $this->assertEquals([], $entity->getErrors());
+        $this->assertSame([], $entity->getErrors());
     }
 
     /**
@@ -382,17 +382,17 @@ final class EbsrSubmissionEntityTest extends EntityTester
     public function testGetCalculatedBundleValues(): void
     {
         $ebsrSubmissionStatus = m::mock(RefData::class);
-        $ebsrSubmissionStatus->shouldReceive('getId')->times(4)->andReturn(Entity::PROCESSED_STATUS);
+        $ebsrSubmissionStatus->shouldReceive('getId')->withNoArgs()->times(4)->andReturn(Entity::PROCESSED_STATUS);
 
         $entity = $this->instantiate(Entity::class);
         $entity->setEbsrSubmissionStatus($ebsrSubmissionStatus);
 
         $result = $entity->getCalculatedBundleValues();
 
-        $this->assertEquals(false, $result['isBeingProcessed']);
-        $this->assertEquals(false, $result['isFailure']);
-        $this->assertEquals(true, $result['isSuccess']);
-        $this->assertEquals([], $result['errors']);
+        $this->assertSame(false, $result['isBeingProcessed']);
+        $this->assertSame(false, $result['isFailure']);
+        $this->assertSame(true, $result['isSuccess']);
+        $this->assertSame([], $result['errors']);
     }
 
     /**
@@ -406,7 +406,7 @@ final class EbsrSubmissionEntityTest extends EntityTester
         $entity = m::mock(Entity::class)->makePartial();
         $submissionType = new RefData($status);
         $entity->setEbsrSubmissionType($submissionType);
-        $this->assertEquals($result, $entity->isDataRefresh());
+        $this->assertSame($result, $entity->isDataRefresh());
     }
 
     /**
@@ -429,6 +429,6 @@ final class EbsrSubmissionEntityTest extends EntityTester
         $entity = m::mock(Entity::class)->makePartial();
         $entity->setOrganisation($organisation);
 
-        $this->assertEquals($organisation, $entity->getRelatedOrganisation());
+        $this->assertSame($organisation, $entity->getRelatedOrganisation());
     }
 }

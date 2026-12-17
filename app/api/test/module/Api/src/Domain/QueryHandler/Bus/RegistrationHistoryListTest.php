@@ -11,6 +11,8 @@ use Dvsa\Olcs\Api\Entity\Bus\BusReg as BusEntity;
 use Dvsa\Olcs\Transfer\Query\Bus\RegistrationHistoryList as RegListQuery;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Dvsa\Olcs\Api\Domain\QueryHandlerManager;
 
 /**
  * RegistrationHistoryList Test
@@ -45,17 +47,21 @@ final class RegistrationHistoryListTest extends QueryHandlerTestCase
         $regListQuery = RegListQuery::create($regListQueryParams);
 
         $mockBusReg = m::mock(BusEntity::class);
-        $mockBusReg->shouldReceive('getRouteNo')->andReturn($routeNo);
-        $mockBusReg->shouldReceive('getLicence->getId')->andReturn(9999);
+        $mockBusReg->expects('getRouteNo')->withNoArgs()->andReturn($routeNo);
+        $licence = m::mock(Licence::class);
+        $mockBusReg->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()->andReturn(9999);
 
-        $this->repoMap['Bus']->shouldReceive('fetchUsingId')
+        $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($regListQuery)
             ->andReturn($mockBusReg);
 
-        $this->sut->shouldReceive('getQueryHandler->handleQuery')
+        $queryHandler = m::mock(QueryHandlerManager::class);
+        $this->sut->expects('getQueryHandler')->withNoArgs()->andReturn($queryHandler);
+        $queryHandler->expects('handleQuery')
             ->with(m::type(LicenceRouteNoQuery::class), false)
             ->andReturn(['foo']);
 
-        $this->assertEquals(['foo'], $this->sut->handleQuery($regListQuery));
+        $this->assertSame(['foo'], $this->sut->handleQuery($regListQuery));
     }
 }

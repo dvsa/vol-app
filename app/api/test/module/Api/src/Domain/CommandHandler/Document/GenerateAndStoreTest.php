@@ -21,6 +21,7 @@ use Mockery as m;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\Olcs\Api\Entity;
+use Dvsa\Olcs\DocumentShare\Data\Object\File;
 
 /**
  * Generate And Store Test
@@ -79,22 +80,22 @@ final class GenerateAndStoreTest extends AbstractCommandHandlerTestCase
 
         $command = \Dvsa\Olcs\Api\Domain\Command\Document\GenerateAndStore::create($data);
 
-        $mockUser = m::mock()->shouldReceive('getId')->andReturn(123)->once()->getMock();
+        $mockUser = m::mock()->shouldReceive('getId')->withNoArgs()->andReturn(123)->once()->getMock();
         $mockIdentity = m::mock()
-            ->shouldReceive('getUser')
+            ->shouldReceive('getUser')->withNoArgs()
             ->andReturn($mockUser)
             ->twice()
             ->getMock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()
             ->andReturn($mockIdentity)
             ->twice();
 
         $document = m::mock();
-        $file = m::mock();
-        $file->shouldReceive('getIdentifier')
+        $file = m::mock(File::class);
+        $file->shouldReceive('getIdentifier')->withNoArgs()->twice()
             ->andReturn(12345)
-            ->shouldReceive('getSize')
+            ->shouldReceive('getSize')->withNoArgs()->once()
             ->andReturn(100);
 
         $this->mockedSmServices['DocumentGenerator']->shouldReceive('generateFromTemplate')
@@ -145,7 +146,7 @@ final class GenerateAndStoreTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommand(): void
@@ -165,15 +166,23 @@ final class GenerateAndStoreTest extends AbstractCommandHandlerTestCase
 
         $command = \Dvsa\Olcs\Api\Domain\Command\Document\GenerateAndStore::create($data);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser->getId')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $user = m::mock();
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()->andReturn($user);
+        $user->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(123);
 
         $document = m::mock();
-        $file = m::mock();
-        $file->shouldReceive('getIdentifier')
+        $file = m::mock(File::class);
+        $file->shouldReceive('getIdentifier')->withNoArgs()->twice()
             ->andReturn(12345)
-            ->shouldReceive('getSize')
+            ->shouldReceive('getSize')->withNoArgs()->once()
             ->andReturn(100);
 
         $this->mockedSmServices['DocumentGenerator']->shouldReceive('generateFromTemplate')
@@ -222,6 +231,6 @@ final class GenerateAndStoreTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

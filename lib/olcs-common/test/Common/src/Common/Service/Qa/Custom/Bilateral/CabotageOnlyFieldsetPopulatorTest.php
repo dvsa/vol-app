@@ -37,18 +37,20 @@ final class CabotageOnlyFieldsetPopulatorTest extends MockeryTestCase
         $fieldset = m::mock(Fieldset::class);
         $fieldset->shouldReceive('setLabel')
             ->with('qanda.bilaterals.cabotage.question')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $fieldset->shouldReceive('setLabelAttributes')
             ->with(['class' => 'govuk-visually-hidden'])
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $form = m::mock(Form::class);
 
         $translator = m::mock(TranslationHelperService::class);
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->with('qanda.bilaterals.cabotage-only.no-blurb')
             ->andReturn($cabotageOnlyNoBlurb);
-        $translator->shouldReceive('translate')
+        $translator->expects('translate')
             ->with($countryName)
             ->andReturn($countryNameTranslated);
 
@@ -58,7 +60,7 @@ final class CabotageOnlyFieldsetPopulatorTest extends MockeryTestCase
         ];
 
         $standardYesNoValueOptionsGenerator = m::mock(StandardYesNoValueOptionsGenerator::class);
-        $standardYesNoValueOptionsGenerator->shouldReceive('generate')
+        $standardYesNoValueOptionsGenerator->expects('generate')
             ->withNoArgs()
             ->andReturn($standardYesNoValueOptions);
 
@@ -71,7 +73,8 @@ final class CabotageOnlyFieldsetPopulatorTest extends MockeryTestCase
                 $yesNo,
                 'qanda.bilaterals.cabotage.not-selected-message'
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $cabotageOnlyFieldsetPopulator = new CabotageOnlyFieldsetPopulator(
             $translator,

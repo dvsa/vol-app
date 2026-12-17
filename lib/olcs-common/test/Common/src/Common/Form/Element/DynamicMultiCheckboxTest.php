@@ -25,7 +25,7 @@ final class DynamicMultiCheckboxTest extends MockeryTestCase
         $sut =  new DynamicMultiCheckbox($this->pluginManager);
         $sut->setOptions(['context' => 'testing', 'use_groups' => true, 'label' => 'Testing']);
 
-        $this->assertEquals('testing', $sut->getContext());
+        $this->assertSame('testing', $sut->getContext());
         $this->assertTrue($sut->useGroups());
         $this->assertSame('Testing', $sut->getLabel());
     }
@@ -35,7 +35,7 @@ final class DynamicMultiCheckboxTest extends MockeryTestCase
         $sut =  new DynamicMultiCheckbox($this->pluginManager);
         $sut->setOptions(['category' => 'testing']);
 
-        $this->assertEquals('testing', $sut->getContext());
+        $this->assertSame('testing', $sut->getContext());
     }
 
     public function testGetValueOptions(): void
@@ -67,7 +67,7 @@ final class DynamicMultiCheckboxTest extends MockeryTestCase
         $sut = new DynamicMultiCheckbox($this->pluginManager);
         $sut->setValue($value);
 
-        $this->assertEquals($expected, $sut->getValue());
+        $this->assertSame($expected, $sut->getValue());
     }
 
     /**
@@ -91,7 +91,7 @@ final class DynamicMultiCheckboxTest extends MockeryTestCase
         $this->pluginManager->expects('get')->with($serviceName)->andReturn($mockService);
         $sut =  new DynamicMultiCheckbox($this->pluginManager);
         $sut->setServiceName($serviceName);
-        $this->assertEquals($mockService, $sut->getDataService());
+        $this->assertSame($mockService, $sut->getDataService());
     }
 
     public function testGetDataServiceThrows(): void

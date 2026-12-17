@@ -31,9 +31,9 @@ final class DashboardControllerTest extends MockeryTestCase
 {
     use ControllerTestTrait;
 
-    protected $mockDashboardProcessingService;
-    protected $mockDashboardTmApplicationsDataMapper;
-    protected $mockTableFactory;
+    private DashboardProcessingService&m\MockInterface $mockDashboardProcessingService;
+    private DashboardTmApplications&m\MockInterface $mockDashboardTmApplicationsDataMapper;
+    private TableFactory&m\MockInterface $mockTableFactory;
 
 
     #[\Override]
@@ -80,18 +80,18 @@ final class DashboardControllerTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dataProviderCorrectDashboardShown')]
     public function testCorrectDashboardShown(bool $permissionSelfserveLva, bool $permissionSelfserveTmDashboard, bool $standardView): void
     {
-        $this->sut->shouldReceive('isGranted')
+        $this->sut->shouldAllowMockingMethod('isGranted')->shouldReceive('isGranted')
             ->with(RefData::PERMISSION_SELFSERVE_LVA)
             ->andReturn($permissionSelfserveLva);
-        $this->sut->shouldReceive('isGranted')
+        $this->sut->shouldAllowMockingMethod('isGranted')->expects('isGranted')
             ->with(RefData::PERMISSION_SELFSERVE_TM_DASHBOARD)
             ->andReturn($permissionSelfserveTmDashboard);
 
         if ($standardView) {
             $this->sut->shouldReceive('transportManagerDashboardView')->never();
-            $this->sut->shouldReceive('standardDashboardView')->once();
+            $this->sut->shouldReceive('standardDashboardView')->withNoArgs()->once()->andReturnNull();
         } else {
-            $this->sut->shouldReceive('transportManagerDashboardView')->once()->with();
+            $this->sut->shouldReceive('transportManagerDashboardView')->once()->with()->andReturnNull();
             $this->sut->shouldReceive('standardDashboardView')->never();
         }
 
@@ -102,15 +102,15 @@ final class DashboardControllerTest extends MockeryTestCase
     {
         $organisationId = 45;
 
-        $this->sut->shouldReceive('isGranted')
+        $this->sut->shouldAllowMockingMethod('isGranted')->shouldReceive('isGranted')
             ->with(RefData::PERMISSION_SELFSERVE_TM_DASHBOARD)
             ->once()
             ->andReturn(true);
-        $this->sut->shouldReceive('isGranted')
+        $this->sut->shouldAllowMockingMethod('isGranted')->shouldReceive('isGranted')
             ->with(RefData::PERMISSION_SELFSERVE_LVA)
             ->once()
             ->andReturn(true);
-        $this->sut->shouldReceive('getCurrentOrganisationId')
+        $this->sut->expects('getCurrentOrganisationId')
             ->with()
             ->andReturn($organisationId);
 
@@ -133,53 +133,49 @@ final class DashboardControllerTest extends MockeryTestCase
             ->once()
             ->andReturn(['applications' => ['apps'], 'variations' => ['vars'], 'licences' => ['lics']]);
 
-        $this->sut->shouldReceive('getCurrentOrganisationId')
-            ->with()
-            ->andReturn($organisationId);
-
         $dashboardDataResponse = m::mock(QueryResponse::class);
-        $dashboardDataResponse->shouldIgnoreMissing();
-        $dashboardDataResponse->shouldReceive('getResult')->andReturn($dashboardData);
 
         $reportToggleResponse = m::mock(QueryResponse::class);
-        $reportToggleResponse->shouldIgnoreMissing();
-        $reportToggleResponse->shouldReceive('getResult')->andReturn(['isEnabled' => 1]);
+        $reportToggleResponse->expects('getResult')->withNoArgs()->andReturn(['isEnabled' => 1]);
 
-        $this->sut->shouldReceive('handleQuery')
+        $this->sut->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')
                  ->andReturn($reportToggleResponse);
 
         $view = $this->sut->indexAction();
 
         $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $view);
-        $this->assertEquals('dashboard', $view->getTemplate());
-        $this->assertEquals(['apps'], $view->getVariable('applications'));
-        $this->assertEquals(['vars'], $view->getVariable('variations'));
-        $this->assertEquals(['lics'], $view->getVariable('licences'));
+        $this->assertSame('dashboard', $view->getTemplate());
+        $this->assertSame(['apps'], $view->getVariable('applications'));
+        $this->assertSame(['vars'], $view->getVariable('variations'));
+        $this->assertSame(['lics'], $view->getVariable('licences'));
     }
 
     public function testDashboardTransportManager(): void
     {
-        $this->sut->shouldReceive('isGranted')
+        $this->sut->shouldAllowMockingMethod('isGranted')->shouldReceive('isGranted')
             ->with(RefData::PERMISSION_SELFSERVE_TM_DASHBOARD)
             ->once()
             ->andReturn(true);
-        $this->sut->shouldReceive('isGranted')
+        $this->sut->shouldAllowMockingMethod('isGranted')->shouldReceive('isGranted')
             ->with(RefData::PERMISSION_SELFSERVE_LVA)
             ->once()
             ->andReturn(false);
 
         $mockResult = m::mock();
 
-        $this->sut->shouldReceive('currentUser->getUserData')->with()->once()->andReturn(['id' => 77]);
-        $this->sut->shouldReceive('handleQuery')->once()->andReturn($mockResult);
+        $currentUser = m::mock();
+        $this->sut->shouldAllowMockingMethod('currentUser')->expects('currentUser')->withNoArgs()->andReturn($currentUser);
+        $currentUser->shouldReceive('getUserData')->with()->once()->andReturn(['id' => 77]);
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')->once()->andReturn($mockResult);
 
         $mockResult->shouldReceive('getResult')->with()->once()->andReturn(['results' => ['service data']]);
 
         $placeholder = m::mock(Placeholder::class);
         $placeholder->shouldReceive('setPlaceholder')
             ->with('pageTitle', 'dashboard.tm.title')
-            ->once();
-        $this->sut->shouldReceive('placeholder')->andReturn($placeholder);
+            ->once()
+            ->andReturnNull();
+        $this->sut->shouldAllowMockingMethod('placeholder')->expects('placeholder')->withNoArgs()->andReturn($placeholder);
 
         $this->mockDashboardTmApplicationsDataMapper->shouldReceive('map')
             ->with(['service data'])
@@ -194,7 +190,7 @@ final class DashboardControllerTest extends MockeryTestCase
         $view = $this->sut->indexAction();
 
         $this->assertInstanceOf(\Laminas\View\Model\ViewModel::class, $view);
-        $this->assertEquals('dashboard-tm', $view->getTemplate());
-        $this->assertEquals('TABLE', $view->getVariable('applicationsTable'));
+        $this->assertSame('dashboard-tm', $view->getTemplate());
+        $this->assertSame('TABLE', $view->getVariable('applicationsTable'));
     }
 }

@@ -12,17 +12,17 @@ use RuntimeException;
 
 final class GuidanceTemplateVarsAdderTest extends MockeryTestCase
 {
-    private $translateableTextHandler;
+    private TranslateableTextHandler&m\MockInterface $translateableTextHandler;
 
-    private $sut;
+    private GuidanceTemplateVarsAdder $sut;
 
-    private $templateVars;
+    private array $templateVars;
 
-    private $guidanceTranslateableText;
+    private array $guidanceTranslateableText;
 
-    private $additionalGuidanceTranslateableText;
+    private array $additionalGuidanceTranslateableText;
 
-    private $questionText;
+    private array $questionText;
 
     #[\Override]
     public function setUp(): void
@@ -81,11 +81,11 @@ final class GuidanceTemplateVarsAdderTest extends MockeryTestCase
             'guidance' => $guidanceTranslatedText
         ];
 
-        $this->translateableTextHandler->shouldReceive('translate')
+        $this->translateableTextHandler->expects('translate')
             ->with($this->guidanceTranslateableText)
             ->andReturn($guidanceTranslatedText);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedTemplateVars,
             $this->sut->add($this->templateVars, $this->questionText, 'guidance')
         );
@@ -104,11 +104,11 @@ final class GuidanceTemplateVarsAdderTest extends MockeryTestCase
             ]
         ];
 
-        $this->translateableTextHandler->shouldReceive('translate')
+        $this->translateableTextHandler->expects('translate')
             ->with($this->additionalGuidanceTranslateableText)
             ->andReturn($additionalGuidanceTranslatedText);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedTemplateVars,
             $this->sut->add($this->templateVars, $this->questionText, 'additionalGuidance')
         );
@@ -116,7 +116,7 @@ final class GuidanceTemplateVarsAdderTest extends MockeryTestCase
 
     public function testAddWithSourceArrayElementNotPresent(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             $this->templateVars,
             $this->sut->add($this->templateVars, $this->questionText, 'unknownElement')
         );

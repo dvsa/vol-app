@@ -38,9 +38,9 @@ final class ErruRequestFailureEntityTest extends EntityTester
 
         $entity = new Entity($document, $errors, $input);
 
-        $this->assertEquals($document, $entity->getDocument());
-        $this->assertEquals($errorsJson, $entity->getErrors());
-        $this->assertEquals($inputJson, $entity->getInput());
+        $this->assertSame($document, $entity->getDocument());
+        $this->assertSame($errorsJson, $entity->getErrors());
+        $this->assertSame($inputJson, $entity->getInput());
     }
 
     /**
@@ -57,8 +57,8 @@ final class ErruRequestFailureEntityTest extends EntityTester
 
         $entity = new Entity($document, $errors, $input);
 
-        $this->assertEquals($document, $entity->getDocument());
-        $this->assertEquals($errorsJson, $entity->getErrors());
+        $this->assertSame($document, $entity->getDocument());
+        $this->assertSame($errorsJson, $entity->getErrors());
         $this->assertNull($entity->getInput());
     }
 }

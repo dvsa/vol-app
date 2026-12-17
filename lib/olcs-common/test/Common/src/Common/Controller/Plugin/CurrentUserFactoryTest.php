@@ -18,7 +18,7 @@ final class CurrentUserFactoryTest extends TestCase
         $mockAuth = m::mock(AuthorizationService::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with(AuthorizationService::class)->andReturn($mockAuth);
+        $mockSl->expects('get')->with(AuthorizationService::class)->andReturn($mockAuth);
         $sut = new CurrentUserFactory();
         $service = $sut->__invoke($mockSl, CurrentUserInterface::class);
 

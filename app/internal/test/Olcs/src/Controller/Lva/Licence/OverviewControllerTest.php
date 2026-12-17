@@ -17,13 +17,16 @@ use Common\Service\Helper\FormHelperService;
 use Dvsa\Olcs\Transfer\Command\Licence\Overview as OverviewCommand;
 use Dvsa\Olcs\Transfer\Query\Licence\Overview as OverviewQuery;
 use Dvsa\Olcs\Utils\Translation\NiTextTranslation;
-use Laminas\Form\ElementInterface;
 use Laminas\Form\Form;
 use Mockery as m;
 use Olcs\Controller\Lva\Licence\OverviewController;
 use Olcs\Service\Helper\LicenceOverviewHelperService;
 use OlcsTest\Controller\Lva\AbstractLvaControllerTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\FieldsetInterface;
+use Laminas\Navigation\Navigation;
+use Laminas\Form\Element\Select;
+use Laminas\Mvc\Controller\Plugin\Redirect;
 
 /**
  * Internal Licencing Overview Controller Test
@@ -33,8 +36,8 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class OverviewControllerTest extends AbstractLvaControllerTestCase
 {
-    protected $mockLicenceOverviewHelper;
-    protected $mockFormHelper;
+    private LicenceOverviewHelperService&m\MockInterface $mockLicenceOverviewHelper;
+    private FormHelperService&m\MockInterface $mockFormHelper;
 
     public function setUp(): void
     {
@@ -44,7 +47,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
         $mockAuthService = m::mock(AuthorizationService::class);
         $this->mockLicenceOverviewHelper = m::mock(LicenceOverviewHelperService::class);
         $this->mockFormHelper = m::mock(FormHelperService::class);
-        $mockNavigation = m::mock('navigation');
+        $mockNavigation = m::mock(Navigation::class);
         $mockFlashMessenger = m::mock(FlashMessengerHelperService::class);
         $this->mockController(OverviewController::class, [
            $mockNiTextTranslationUtil,
@@ -66,7 +69,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
     {
         $licenceId = 123;
 
-        $this->sut->shouldReceive('params')
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')
             ->with('licence')
             ->andReturn($licenceId);
 
@@ -103,7 +106,8 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
             $this->mockFormHelper
                 ->shouldReceive('remove')
                 ->once()
-                ->with($form, 'details->reviewDate');
+                ->with($form, 'details->reviewDate')
+                ->andReturnNull();
         }
 
         $this->mockFormHelper->shouldReceive('createForm')
@@ -114,10 +118,10 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
         $this->mockRender();
 
         $view = $this->sut->indexAction();
-        $this->assertEquals('sections/licence/pages/overview', $view->getTemplate());
+        $this->assertSame('sections/licence/pages/overview', $view->getTemplate());
 
         foreach ($viewData as $key => $value) {
-            $this->assertEquals($value, $view->getVariable($key), "'$key' not as expected");
+            $this->assertSame($value, $view->getVariable($key), "'$key' not as expected");
         }
     }
 
@@ -200,7 +204,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
         $licenceId = 123;
         $organisationId = 234;
 
-        $this->sut->shouldReceive('params')
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')
             ->with('licence')
             ->andReturn($licenceId);
 
@@ -273,18 +277,16 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
             ->once()
             ->with($postData)
             ->andReturnSelf()
-            ->shouldReceive('getData')
+            ->shouldReceive('getData')->withNoArgs()->once()
             ->andReturn($formData);
 
-        $form->shouldReceive('isValid')
+        $form->shouldReceive('isValid')->withNoArgs()
             ->once()
             ->andReturn(true);
 
         $this->mockFormHelper
             ->shouldReceive('remove')
-            ->with($form, 'details->reviewDate')
-            ->shouldReceive('remove')
-            ->with($form, 'details->translateToWelsh');
+            ->with($form, 'details->translateToWelsh')->once()->andReturnNull();
 
         $this->mockTcAreaSelect($form);
 
@@ -306,10 +308,10 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
             ]
         );
 
-        $this->sut->shouldReceive('addSuccessMessage')->once();
-        $this->sut->shouldReceive('reload')->andReturn('REDIRECT');
+        $this->sut->shouldReceive('addSuccessMessage')->with('licence.overview.saved')->once()->andReturnNull();
+        $this->sut->expects('reload')->withNoArgs()->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     public function testIndexActionPostValidSaveFails(): void
@@ -317,7 +319,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
         $licenceId = 123;
         $organisationId = 234;
 
-        $this->sut->shouldReceive('params')
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')
             ->with('licence')
             ->andReturn($licenceId);
 
@@ -388,18 +390,16 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
             ->once()
             ->with($postData)
             ->andReturnSelf()
-            ->shouldReceive('getData')
+            ->shouldReceive('getData')->withNoArgs()->once()
             ->andReturn($formData);
 
-        $form->shouldReceive('isValid')
+        $form->shouldReceive('isValid')->withNoArgs()
             ->once()
             ->andReturn(true);
 
         $this->mockFormHelper
             ->shouldReceive('remove')
-            ->with($form, 'details->reviewDate')
-            ->shouldReceive('remove')
-            ->with($form, 'details->translateToWelsh');
+            ->with($form, 'details->translateToWelsh')->once()->andReturnNull();
 
         $this->mockTcAreaSelect($form);
 
@@ -414,7 +414,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
             false
         );
 
-        $this->sut->shouldReceive('addErrorMessage')->once();
+        $this->sut->shouldReceive('addErrorMessage')->with('licence.overview.save.failed')->once()->andReturnNull();
 
         $this->mockLicenceOverviewHelper->shouldReceive('getViewData')
             ->with($overviewData)
@@ -431,14 +431,14 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
         $this->mockRender();
 
         $view = $this->sut->indexAction();
-        $this->assertEquals('sections/licence/pages/overview', $view->getTemplate());
+        $this->assertSame('sections/licence/pages/overview', $view->getTemplate());
     }
 
     public function testIndexActionPostInvalid(): void
     {
         $licenceId = 123;
 
-        $this->sut->shouldReceive('params')
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')
             ->with('licence')
             ->andReturn($licenceId);
 
@@ -483,7 +483,7 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
             ->with($postData)
             ->andReturnSelf();
 
-        $form->shouldReceive('isValid')
+        $form->shouldReceive('isValid')->withNoArgs()
             ->once()
             ->andReturn(false);
 
@@ -502,10 +502,10 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
         $this->mockRender();
 
         $view = $this->sut->indexAction();
-        $this->assertEquals('sections/licence/pages/overview', $view->getTemplate());
+        $this->assertSame('sections/licence/pages/overview', $view->getTemplate());
     }
 
-    protected function mockTcAreaSelect(mixed $form): void
+    private function mockTcAreaSelect(mixed $form): void
     {
         $tcAreaOptions = [
             'A' => 'Traffic area A',
@@ -513,13 +513,14 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
         ];
 
         $form->shouldReceive('get')->with('details')->andReturn(
-            m::mock(ElementInterface::class)
+            m::mock(FieldsetInterface::class)
                 ->shouldReceive('get')
                     ->with('leadTcArea')
                     ->andReturn(
-                        m::mock()
+                        m::mock(Select::class)
                             ->shouldReceive('setValueOptions')
                             ->with($tcAreaOptions)
+                            ->andReturnNull()
                             ->getMock()
                     )
                 ->getMock()
@@ -542,19 +543,22 @@ final class OverviewControllerTest extends AbstractLvaControllerTestCase
             ],
         ];
 
-        $this->sut->shouldReceive('params')
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')
             ->with('licence')
             ->andReturn($licenceId);
 
-        $this->mockFormHelper->shouldReceive('createForm')
-            ->with('LicenceOverview');
+        $this->mockFormHelper->expects('createForm')
+            ->with('LicenceOverview')
+            ->andReturnNull();
 
         $this->expectQuery(OverviewQuery::class, ['id' => $licenceId], $overviewData);
 
-        $this->sut->shouldReceive('redirect->toRoute')
+        $redirect = m::mock(Redirect::class);
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->expects('toRoute')
             ->with('operator-unlicensed', ['organisation' => 1])
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 }

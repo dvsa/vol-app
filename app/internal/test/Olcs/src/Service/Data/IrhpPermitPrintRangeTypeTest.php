@@ -17,17 +17,15 @@ use Mockery as m;
  */
 final class IrhpPermitPrintRangeTypeTest extends AbstractDataServiceTestCase
 {
-    /** @var IrhpPermitPrintRangeType */
-    private $sut;
+    private IrhpPermitPrintRangeType $sut;
 
-    /** @var Response */
-    protected $response;
+    private Response&m\MockInterface $response;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->transferAnnotationBuilder->shouldReceive('createQuery')
+        $this->transferAnnotationBuilder->expects('createQuery')
             ->with(m::type(ReadyToPrintRangeType::class))
             ->andReturn($this->query);
 
@@ -52,15 +50,15 @@ final class IrhpPermitPrintRangeTypeTest extends AbstractDataServiceTestCase
         $irhpPermitStockId = 100;
         $this->sut->setIrhpPermitStock($irhpPermitStockId);
 
-        $this->response->shouldReceive('isOk')
+        $this->response->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->once()
             ->andReturn($results);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions());
-        $this->assertEquals($irhpPermitStockId, $this->sut->getIrhpPermitStock());
+        $this->assertSame($expected, $this->sut->fetchListOptions());
+        $this->assertSame($irhpPermitStockId, $this->sut->getIrhpPermitStock());
     }
 
     public static function dpTestFetchListOptions(): \Iterator
@@ -89,7 +87,7 @@ final class IrhpPermitPrintRangeTypeTest extends AbstractDataServiceTestCase
     {
         $this->expectException(DataServiceException::class);
 
-        $this->response->shouldReceive('isOk')
+        $this->response->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(false);
 

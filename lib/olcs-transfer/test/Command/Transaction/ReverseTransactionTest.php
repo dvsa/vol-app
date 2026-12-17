@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Transaction\ReverseTransaction;
  */
 final class ReverseTransactionTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 1,
@@ -23,10 +23,10 @@ final class ReverseTransactionTest extends \PHPUnit\Framework\TestCase
 
         $command = ReverseTransaction::create($data);
 
-        $this->assertEquals(1, $command->getId());
-        $this->assertEquals('foo', $command->getReason());
-        $this->assertEquals('bar', $command->getCustomerReference());
-        $this->assertEquals('cake', $command->getCustomerName());
-        $this->assertEquals('baz', $command->getAddress());
+        $this->assertSame(1, $command->getId());
+        $this->assertSame('foo', $command->getReason());
+        $this->assertSame('bar', $command->getCustomerReference());
+        $this->assertSame('cake', $command->getCustomerName());
+        $this->assertSame('baz', $command->getAddress());
     }
 }

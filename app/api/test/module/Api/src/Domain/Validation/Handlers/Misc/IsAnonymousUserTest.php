@@ -39,11 +39,11 @@ final class IsAnonymousUserTest extends AbstractHandlerTestCase
         $dto = m::mock(CommandInterface::class);
 
         $mockUser = $this->mockUser();
-        $mockUser->shouldReceive('isAnonymous')
+        $mockUser->shouldReceive('isAnonymous')->withNoArgs()
             ->andReturn($isAnonymous)
             ->once();
 
-        $this->assertEquals($isAnonymous, $this->sut->isValid($dto));
+        $this->assertSame($isAnonymous, $this->sut->isValid($dto));
     }
 
     /**

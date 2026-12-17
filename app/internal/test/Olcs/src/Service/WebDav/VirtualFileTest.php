@@ -14,6 +14,8 @@ use Mockery\MockInterface;
 use Olcs\Service\WebDav\VirtualFile;
 use Sabre\DAV\Exception\Forbidden;
 use Sabre\DAV\Exception\NotFound;
+use Dvsa\Olcs\Transfer\Command\Document\OverwriteContent;
+use Dvsa\Olcs\Transfer\Query\Document\Download;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(VirtualFile::class)]
 final class VirtualFileTest extends MockeryTestCase
@@ -97,17 +99,17 @@ final class VirtualFileTest extends MockeryTestCase
         $this->annotationBuilder
             ->shouldReceive('createCommand')
             ->once()
-            ->with(Mockery::on(function ($command) use ($content) {
+            ->with(Mockery::on(function (OverwriteContent $command) use ($content) {
                 $data = $command->getArrayCopy();
                 return $data['id'] === 99 && $data['content'] === $content;
             }))
-            ->andReturnUsing(function ($command) {
+            ->andReturnUsing(function (OverwriteContent $command) {
                 $container = Mockery::mock(\Dvsa\Olcs\Transfer\Command\CommandContainerInterface::class);
                 return $container;
             });
 
         $response = Mockery::mock(Response::class);
-        $response->shouldReceive('isOk')->andReturn(true);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
 
         $this->commandService
             ->shouldReceive('send')
@@ -132,14 +134,14 @@ final class VirtualFileTest extends MockeryTestCase
         $this->annotationBuilder
             ->shouldReceive('createCommand')
             ->once()
-            ->with(Mockery::on(function ($command) use ($content) {
+            ->with(Mockery::on(function (OverwriteContent $command) use ($content) {
                 $data = $command->getArrayCopy();
                 return $data['id'] === 99 && $data['content'] === $content;
             }))
-            ->andReturnUsing(fn($command) => Mockery::mock(\Dvsa\Olcs\Transfer\Command\CommandContainerInterface::class));
+            ->andReturnUsing(fn(OverwriteContent $command) => Mockery::mock(\Dvsa\Olcs\Transfer\Command\CommandContainerInterface::class));
 
         $response = Mockery::mock(Response::class);
-        $response->shouldReceive('isOk')->andReturn(true);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
 
         $this->commandService
             ->shouldReceive('send')
@@ -163,11 +165,11 @@ final class VirtualFileTest extends MockeryTestCase
         $this->annotationBuilder
             ->shouldReceive('createCommand')
             ->once()
-            ->andReturnUsing(fn($command) => Mockery::mock(\Dvsa\Olcs\Transfer\Command\CommandContainerInterface::class));
+            ->andReturnUsing(fn(OverwriteContent $command) => Mockery::mock(\Dvsa\Olcs\Transfer\Command\CommandContainerInterface::class));
 
         $response = Mockery::mock(Response::class);
-        $response->shouldReceive('isOk')->andReturn(false);
-        $response->shouldReceive('getStatusCode')->andReturn(500);
+        $response->expects('isOk')->withNoArgs()->andReturn(false);
+        $response->expects('getStatusCode')->withNoArgs()->andReturn(500);
 
         $this->commandService
             ->shouldReceive('send')
@@ -230,10 +232,10 @@ final class VirtualFileTest extends MockeryTestCase
         $this->annotationBuilder
             ->shouldReceive('createCommand')
             ->once()
-            ->andReturnUsing(fn($command) => Mockery::mock(\Dvsa\Olcs\Transfer\Command\CommandContainerInterface::class));
+            ->andReturnUsing(fn(OverwriteContent $command) => Mockery::mock(\Dvsa\Olcs\Transfer\Command\CommandContainerInterface::class));
 
         $response = Mockery::mock(Response::class);
-        $response->shouldReceive('isOk')->andReturn(true);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
 
         $this->commandService
             ->shouldReceive('send')
@@ -261,7 +263,7 @@ final class VirtualFileTest extends MockeryTestCase
         $this->annotationBuilder
             ->shouldReceive('createQuery')
             ->once()
-            ->andReturnUsing(fn($query) => Mockery::mock(\Dvsa\Olcs\Transfer\Query\QueryContainerInterface::class));
+            ->andReturnUsing(fn(Download $query) => Mockery::mock(\Dvsa\Olcs\Transfer\Query\QueryContainerInterface::class));
 
         $this->queryService
             ->shouldReceive('send')
@@ -282,11 +284,11 @@ final class VirtualFileTest extends MockeryTestCase
         $this->annotationBuilder
             ->shouldReceive('createQuery')
             ->once()
-            ->andReturnUsing(fn($query) => Mockery::mock(\Dvsa\Olcs\Transfer\Query\QueryContainerInterface::class));
+            ->andReturnUsing(fn(Download $query) => Mockery::mock(\Dvsa\Olcs\Transfer\Query\QueryContainerInterface::class));
 
         $response = Mockery::mock(Response::class);
-        $response->shouldReceive('isOk')->andReturn(false);
-        $response->shouldReceive('getStatusCode')->andReturn(404);
+        $response->expects('isOk')->withNoArgs()->andReturn(false);
+        $response->expects('getStatusCode')->withNoArgs()->andReturn(404);
 
         $this->queryService
             ->shouldReceive('send')

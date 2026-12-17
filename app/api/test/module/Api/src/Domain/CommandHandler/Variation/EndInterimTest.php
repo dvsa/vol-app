@@ -51,20 +51,22 @@ final class EndInterimTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $mockApplication = m::mock()
+        $mockApplication = m::mock(ApplicationEntity::class)
             ->shouldReceive('setInterimStatus')
             ->with($this->refData[ApplicationEntity::INTERIM_STATUS_ENDED])
             ->once()
+            ->andReturnNull()
             ->shouldReceive('setInterimEnd')
             ->with(m::type(DateTime::class))
             ->once()
-            ->shouldReceive('getId')
+            ->andReturnNull()
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(2)
             ->once()
             ->getMock();
 
         $mockLicence = m::mock()
-            ->shouldReceive('getApplications')
+            ->shouldReceive('getApplications')->withNoArgs()
             ->andReturn([$mockApplication])
             ->once()
             ->getMock();
@@ -78,6 +80,7 @@ final class EndInterimTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Application']->shouldReceive('save')
             ->with($mockApplication)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $expected = [
@@ -88,7 +91,7 @@ final class EndInterimTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithNoVariation(): void
@@ -112,6 +115,6 @@ final class EndInterimTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

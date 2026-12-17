@@ -37,8 +37,8 @@ final class ApplicationCompletionEntityTest extends EntityTester
         $entity->setTypeOfLicenceStatus($status);
         $entity->setOperatingCentresStatus($status);
 
-        $this->assertEquals($expected, $entity->variationSectionUpdated('operatingCentres'));
-        $this->assertEquals($expected, $entity->variationSectionUpdated('typeOfLicence'));
+        $this->assertSame($expected, $entity->variationSectionUpdated('operatingCentres'));
+        $this->assertSame($expected, $entity->variationSectionUpdated('typeOfLicence'));
     }
 
     public static function dpVariationSectionUpdated(): \Iterator
@@ -54,7 +54,7 @@ final class ApplicationCompletionEntityTest extends EntityTester
         $mockApp = m::mock(Application::class);
 
         $actual = new Entity($mockApp)->jsonSerialize();
-        $this->assertEquals(null, $actual['application']);
+        $this->assertSame(null, $actual['application']);
     }
 
     public function testIsCompleteEmpty(): void

@@ -33,7 +33,7 @@ final class TransportManagerEntityTest extends EntityTester
      */
     protected $entityClass = Entity::class;
 
-    protected function getRefData(mixed $id): mixed
+    private function getRefData(mixed $id): mixed
     {
         $refData = new RefData();
         $refData->setId($id);
@@ -47,10 +47,10 @@ final class TransportManagerEntityTest extends EntityTester
 
         $entity->updateTransportManager('tmtype', 'tmstatus', 1, 2);
 
-        $this->assertEquals('tmtype', $entity->getTmType());
-        $this->assertEquals('tmstatus', $entity->getTmStatus());
-        $this->assertEquals(1, $entity->getWorkCd());
-        $this->assertEquals(2, $entity->getHomeCd());
+        $this->assertSame('tmtype', $entity->getTmType());
+        $this->assertSame('tmstatus', $entity->getTmStatus());
+        $this->assertSame(1, $entity->getWorkCd());
+        $this->assertSame(2, $entity->getHomeCd());
     }
 
     public function testGetAssociatedOrganisationsRemoveDuplicates(): void
@@ -483,7 +483,7 @@ final class TransportManagerEntityTest extends EntityTester
         $entity = new Entity();
         $entity->setId(111);
 
-        $this->assertEquals(111, $entity->getContextValue());
+        $this->assertSame(111, $entity->getContextValue());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpNiFlag')]
@@ -545,7 +545,7 @@ final class TransportManagerEntityTest extends EntityTester
         $person->setBirthPlace($birthPlace);
 
         $contactDetails = m::mock(ContactDetails::class);
-        $contactDetails->shouldReceive('getPerson')->andReturn($person);
+        $contactDetails->expects('getPerson')->withNoArgs()->andReturn($person);
 
         $entity->setHomeCd($contactDetails);
 
@@ -610,7 +610,7 @@ final class TransportManagerEntityTest extends EntityTester
         $entity = new Entity();
         $entity->setQualifications($qualifications);
 
-        $this->assertEquals($qual3, $entity->getMostRecentQualification()->first());
+        $this->assertSame($qual3, $entity->getMostRecentQualification()->first());
     }
 
     private function createQualificationIssued(string $issuedDate, int $id): TmQualification

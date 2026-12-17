@@ -21,12 +21,9 @@ final class ApplicationPsvVehiclesTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    /**
-     * @var ApplicationPsvVehicles
-     */
-    protected $sut;
+    private ApplicationPsvVehicles $sut;
 
-    protected $fh;
+    private FormHelperService&m\MockInterface $fh;
 
     #[\Override]
     public function setUp(): void

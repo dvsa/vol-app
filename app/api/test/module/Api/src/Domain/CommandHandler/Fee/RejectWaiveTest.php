@@ -66,8 +66,12 @@ final class RejectWaiveTest extends AbstractCommandHandlerTestCase
         $fee->setId($feeId);
 
         $user = m::mock();
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
         $now = new DateTime();
 
@@ -79,7 +83,7 @@ final class RejectWaiveTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setCompletedDate')
             ->with(
                 m::on(
-                    fn($arg) => $arg == $now
+                    fn(DateTime $arg) => $arg == $now
                 )
             )
             ->once()
@@ -88,11 +92,11 @@ final class RejectWaiveTest extends AbstractCommandHandlerTestCase
             ->with($user)
             ->once()
             ->andReturnSelf()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($transactionId)
             ->getMock();
 
-        $fee->shouldReceive('getOutstandingWaiveTransaction')
+        $fee->shouldReceive('getOutstandingWaiveTransaction')->withNoArgs()
             ->once()
             ->andReturn($transaction);
 
@@ -103,20 +107,21 @@ final class RejectWaiveTest extends AbstractCommandHandlerTestCase
             ->andReturn($fee)
             ->shouldReceive('save')
             ->with($fee)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
         $this->assertInstanceOf(Result::class, $result);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'fee' => $feeId,
                 'transaction' => $transactionId,
             ],
             $result->getIds()
         );
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Fee updated',
                 'Waive transaction cancelled',
@@ -145,7 +150,7 @@ final class RejectWaiveTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($fee);
 
-        $fee->shouldReceive('getOutstandingWaiveTransaction')
+        $fee->shouldReceive('getOutstandingWaiveTransaction')->withNoArgs()
             ->once()
             ->andReturn(false);
 

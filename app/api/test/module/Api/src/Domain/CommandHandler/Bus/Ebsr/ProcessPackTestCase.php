@@ -28,7 +28,7 @@ use Dvsa\Olcs\Api\Service\Ebsr\Filter\Format\SubmissionResult as SubmissionResul
 use Laminas\InputFilter\Input;
 use Dvsa\Olcs\Api\Service\Ebsr\FileProcessorInterface;
 
-class ProcessPackTestCase extends AbstractCommandHandlerTestCase
+abstract class ProcessPackTestCase extends AbstractCommandHandlerTestCase
 {
     public $config = [
         'ebsr' => [

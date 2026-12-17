@@ -26,6 +26,7 @@ use Dvsa\Olcs\Transfer\Command\Transaction\ReverseTransaction as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * Reverse Transaction Test
@@ -34,7 +35,7 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
 {
-    protected $mockCpmsService;
+    private CpmsHelper&m\MockInterface $mockCpmsService;
 
     public function setUp(): void
     {
@@ -50,13 +51,18 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
         $this->mockRepo('Transaction', Repository\Transaction::class);
 
         /** @var UserEntity $mockUser */
-        $mockUser = m::mock(UserEntity::class)
-            ->shouldReceive('getLoginId')
+        $mockUser = m::mock(User::class)
+            ->shouldReceive('getLoginId')->withNoArgs()
             ->andReturn('bob')
             ->getMock();
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         parent::setUp();
@@ -68,10 +74,7 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
         $this->refData = [
             TransactionEntity::STATUS_COMPLETE,
             FeeEntity::STATUS_OUTSTANDING => m::mock(RefData::class)
-                ->makePartial()
-                ->shouldReceive('getDescription')
-                ->andReturn('Outstanding')
-                ->getMock(),
+                ->makePartial(),
             FeeEntity::METHOD_REVERSAL,
             FeeEntity::METHOD_CHEQUE,
             FeeEntity::METHOD_CASH,
@@ -117,40 +120,39 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
         $transaction = $this->mapReference(TransactionEntity::class, $transactionId);
         $fee = $this->mapReference(FeeEntity::class, 69);
 
-        $transaction
-            ->shouldReceive('getFeeTransactions->first->getFee')
+        $feeTransactions = m::mock(ArrayCollection::class);
+        $transaction->expects('getFeeTransactions')->withNoArgs()->andReturn($feeTransactions);
+        $first = m::mock(FeeTransactionEntity::class);
+        $feeTransactions->expects('first')->withNoArgs()->andReturn($first);
+        $first->expects('getFee')->withNoArgs()
             ->andReturn($fee);
 
         $transaction
-            ->shouldReceive('getPaymentMethod')
+            ->shouldReceive('getPaymentMethod')->withNoArgs()->twice()
             ->andReturn($this->mapRefData($paymentMethod))
-            ->shouldReceive('getReference')
+            ->shouldReceive('getReference')->withNoArgs()->once()
             ->andReturn($transactionReference)
-            ->shouldReceive('isComplete')
+            ->shouldReceive('isComplete')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('canReverse')
+            ->shouldReceive('canReverse')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('getChequePoNumber')
+            ->shouldReceive('getChequePoNumber')->withNoArgs()->once()
             ->andReturn('1234')
-            ->shouldReceive('getChequePoDate')
+            ->shouldReceive('getChequePoDate')->withNoArgs()->once()
             ->andReturn(new DateTime('2015-12-01'))
-            ->shouldReceive('getPayingInSlipNumber')
+            ->shouldReceive('getPayingInSlipNumber')->withNoArgs()->once()
             ->andReturn('2345')
-            ->shouldReceive('getPayerName')
+            ->shouldReceive('getPayerName')->withNoArgs()->once()
             ->andReturn('Bob');
-
-        $fee
-            ->shouldReceive('isBalancingFee')
-            ->andReturn(false);
 
         $ft1 = $this->mapReference(FeeTransactionEntity::class, 101);
         $ft1
-            ->shouldReceive('getFee')
+            ->expects('getFee')->withNoArgs()
             ->andReturn($fee)
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->withNoArgs()->once()
             ->andReturn('10.00');
         $transaction
-            ->shouldReceive('getFeeTransactionsForReversal')
+            ->shouldReceive('getFeeTransactionsForReversal')->withNoArgs()
             ->once()
             ->andReturn([$ft1]);
 
@@ -187,7 +189,7 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with(m::type(TransactionEntity::class))
             ->andReturnUsing(
-                function ($txn) use (&$savedTransaction) {
+                function (TransactionEntity $txn) use (&$savedTransaction) {
                     $savedTransaction = $txn;
                     $savedTransaction->setId(999);
                     return true;
@@ -215,14 +217,14 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame($this->mapRefData(TransactionEntity::TYPE_REVERSAL), $savedTransaction->getType());
         $this->assertSame($this->mapRefData(TransactionEntity::STATUS_COMPLETE), $savedTransaction->getStatus());
-        $this->assertEquals('reversal reason', $savedTransaction->getComment());
+        $this->assertSame('reversal reason', $savedTransaction->getComment());
         $this->assertEquals($now, $savedTransaction->getCompletedDate());
-        $this->assertEquals('bob', $savedTransaction->getProcessedByUser()->getLoginId());
-        $this->assertEquals('REFUND_REF_1', $savedTransaction->getReference());
+        $this->assertSame('bob', $savedTransaction->getProcessedByUser()->getLoginId());
+        $this->assertSame('REFUND_REF_1', $savedTransaction->getReference());
 
         // assert data copied from original transaction
         $this->assertSame($this->mapRefData($paymentMethod), $savedTransaction->getPaymentMethod());
@@ -259,18 +261,21 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
         $fee = $this->mapReference(FeeEntity::class, 69);
 
         $transaction
-            ->shouldReceive('getPaymentMethod')
+            ->expects('getPaymentMethod')->withNoArgs()
             ->andReturn($this->mapRefData(FeeEntity::METHOD_CHEQUE));
-        $transaction
-            ->shouldReceive('getFeeTransactions->first->getFee')
+        $feeTransactions = m::mock(ArrayCollection::class);
+        $transaction->expects('getFeeTransactions')->withNoArgs()->andReturn($feeTransactions);
+        $first = m::mock(FeeTransactionEntity::class);
+        $feeTransactions->expects('first')->withNoArgs()->andReturn($first);
+        $first->expects('getFee')->withNoArgs()
             ->andReturn($fee);
         $transaction
-            ->shouldReceive('getReference')
+            ->expects('getReference')->withNoArgs()
             ->andReturn('MY-REFERENCE');
         $transaction
-            ->shouldReceive('isComplete')
+            ->expects('isComplete')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('canReverse')
+            ->shouldReceive('canReverse')->withNoArgs()->once()
             ->andReturn(true);
         $this->repoMap['Transaction']
             ->shouldReceive('fetchUsingId')
@@ -292,7 +297,7 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
     public function testValidateIncompleteTransaction(): void
     {
         $transaction = m::mock(TransactionEntity::class)
-            ->shouldReceive('isComplete')
+            ->expects('isComplete')->withNoArgs()
             ->andReturn(false)
             ->getMock();
 
@@ -304,9 +309,9 @@ final class ReverseTransactionTest extends AbstractCommandHandlerTestCase
     public function testValidateIrreversibleTransaction(): void
     {
         $transaction = m::mock(TransactionEntity::class)
-            ->shouldReceive('isComplete')
+            ->expects('isComplete')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('canReverse')
+            ->shouldReceive('canReverse')->withNoArgs()->once()
             ->andReturn(false)
             ->getMock();
 

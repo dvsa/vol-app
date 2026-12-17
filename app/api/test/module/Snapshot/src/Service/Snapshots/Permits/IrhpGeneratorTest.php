@@ -14,6 +14,8 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\View\Model\ViewModel;
 use Laminas\View\Renderer\PhpRenderer;
+use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Class IrhpGeneratorTest
@@ -22,20 +24,11 @@ use Laminas\View\Renderer\PhpRenderer;
  */
 final class IrhpGeneratorTest extends MockeryTestCase
 {
-    /**
-     * @var IrhpGenerator
-     */
-    protected $sut;
+    private IrhpGenerator $sut;
 
-    /**
-     * @var PhpRenderer
-     */
-    protected $viewRenderer;
+    private PhpRenderer&m\MockInterface $viewRenderer;
 
-    /**
-     * @var AnswersSummaryGenerator
-     */
-    protected $answersSummaryGenerator;
+    private AnswersSummaryGenerator&m\MockInterface $answersSummaryGenerator;
 
     #[\Override]
     protected function setUp(): void
@@ -45,7 +38,7 @@ final class IrhpGeneratorTest extends MockeryTestCase
         $this->viewRenderer = m::mock(PhpRenderer::class);
 
         $abstractGeneratorServices = m::mock(AbstractGeneratorServices::class);
-        $abstractGeneratorServices->shouldReceive('getRenderer')
+        $abstractGeneratorServices->expects('getRenderer')
             ->withNoArgs()
             ->andReturn($this->viewRenderer);
 
@@ -84,7 +77,9 @@ final class IrhpGeneratorTest extends MockeryTestCase
         $html = '<html>';
 
         $irhpPermitType = m::mock(IrhpPermitType::class);
-        $irhpPermitType->shouldReceive('getName->getDescription')->once()->andReturn($permitTypeDescription);
+        $name = m::mock(RefData::class);
+        $irhpPermitType->expects('getName')->withNoArgs()->andReturn($name);
+        $name->shouldReceive('getDescription')->withNoArgs()->once()->andReturn($permitTypeDescription);
         $irhpPermitType->shouldReceive('getId')->once()->withNoArgs()->andReturn($permitTypeId);
         $irhpPermitType->shouldReceive('isCertificateOfRoadworthiness')
             ->once()
@@ -95,8 +90,11 @@ final class IrhpGeneratorTest extends MockeryTestCase
 
         $irhpApplication->shouldReceive('getIrhpPermitType')->once()->withNoArgs()->andReturn($irhpPermitType);
 
-        $irhpApplication
-            ->shouldReceive('getLicence->getOrganisation->getName')
+        $licence = m::mock(Licence::class);
+        $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $organisation = m::mock();
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->shouldReceive('getName')
             ->once()
             ->withNoArgs()
             ->andReturn($operatorName);
@@ -108,7 +106,7 @@ final class IrhpGeneratorTest extends MockeryTestCase
             ->andReturn($applicationRef);
 
         $answersSummary = m::mock(AnswersSummary::class);
-        $answersSummary->shouldReceive('getRepresentation')
+        $answersSummary->expects('getRepresentation')->withNoArgs()
             ->andReturn($answersSummaryRepresentation);
 
         $this->answersSummaryGenerator->shouldReceive('generate')
@@ -136,8 +134,8 @@ final class IrhpGeneratorTest extends MockeryTestCase
             ->with(m::type(ViewModel::class))
             ->andReturnUsing(
                 function (ViewModel $viewModel) use ($config, $template, $html) {
-                    $this->assertEquals($config, $viewModel->getVariables());
-                    $this->assertEquals($template, $viewModel->getTemplate());
+                    $this->assertSame($config, $viewModel->getVariables());
+                    $this->assertSame($template, $viewModel->getTemplate());
                     $this->assertTrue($viewModel->terminate());
 
                     return $html;

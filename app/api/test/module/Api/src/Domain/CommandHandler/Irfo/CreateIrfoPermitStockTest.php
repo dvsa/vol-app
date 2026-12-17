@@ -104,7 +104,7 @@ final class CreateIrfoPermitStockTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertCount(5, $savedIrfoPermitStocks);
 

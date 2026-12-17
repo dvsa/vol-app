@@ -12,6 +12,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication\Section\AbstractReviewServiceServices;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication\Section\TransportManagerDeclarationReviewService;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * TransportManagerDeclarationReviewServiceTest
@@ -20,10 +21,9 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class TransportManagerDeclarationReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private TransportManagerDeclarationReviewService $sut;
 
-    /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void
@@ -31,7 +31,7 @@ final class TransportManagerDeclarationReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -50,35 +50,37 @@ final class TransportManagerDeclarationReviewServiceTest extends MockeryTestCase
         $translatedResidencyClauseKey = 'translated residency clause key';
         $translatedRoleClauseKey = 'translated role clause key';
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->with($expectedResidencyClauseKey)
             ->andReturn($translatedResidencyClauseKey);
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->with($expectedRoleClauseKey)
             ->andReturn($translatedRoleClauseKey);
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->with($expectedMarkupTranslationKey)
             ->andReturn('translated and replaced [%s] [%s]');
 
         $application = m::mock(Application::class);
-        $application->shouldReceive('getNiFlag')
+        $application->expects('getNiFlag')
             ->withNoArgs()
             ->andReturn($niFlag);
-        $application->shouldReceive('getGoodsOrPsv->getId')
+        $goodsOrPsv = m::mock(RefData::class);
+        $application->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->expects('getId')
             ->withNoArgs()
             ->andReturn($goodsOrPsvId);
 
         $tma = m::mock(TransportManagerApplication::class);
-        $tma->shouldReceive('getApplication')
+        $tma->expects('getApplication')
             ->withNoArgs()
             ->andReturn($application);
-        $tma->shouldReceive('isTypeInternal')
+        $tma->expects('isTypeInternal')
             ->withNoArgs()
             ->andReturn($isTypeInternal);
 
         $expectedMarkup = 'translated and replaced [translated residency clause key] [translated role clause key]';
 
-        $this->assertEquals(['markup' => $expectedMarkup], $this->sut->getConfig($tma));
+        $this->assertSame(['markup' => $expectedMarkup], $this->sut->getConfig($tma));
     }
 
     public static function provider(): \Iterator

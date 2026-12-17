@@ -101,7 +101,7 @@ final class PrintDiscsTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockDiscSequence = m::mock()
+        $mockDiscSequence = m::mock(DiscSequence::class)
             ->shouldReceive('getDiscNumber')
             ->with($licenceType)
             ->andReturn(2)
@@ -145,7 +145,7 @@ final class PrintDiscsTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockDiscSequence = m::mock()
+        $mockDiscSequence = m::mock(DiscSequence::class)
             ->shouldReceive('getDiscNumber')
             ->with($licenceType)
             ->andReturn(1)
@@ -196,16 +196,22 @@ final class PrintDiscsTest extends AbstractCommandHandlerTestCase
             ]
         ];
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
-    protected function mockAuthService(): void
+    private function mockAuthService(): void
     {
         /** @var User $mockUser */
         $mockUser = m::mock(User::class)->makePartial();
         $mockUser->setId(1);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()
             ->andReturn($mockUser);
     }
 }

@@ -12,17 +12,16 @@ use Dvsa\Olcs\Transfer\Query\QueryInterface;
 use Dvsa\OlcsTest\Api\Service\Submission\Sections\Stub\AbstractSectionStub;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Domain\QueryHandlerManager;
+use Laminas\View\Renderer\PhpRenderer;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Service\Submission\Sections\AbstractSection::class)]
 final class AbstractSectionTest extends MockeryTestCase
 {
-    /** @var  AbstractSectionStub */
-    private $sut;
+    private AbstractSectionStub $sut;
 
-    /** @var  \Dvsa\Olcs\Api\Domain\QueryHandlerManager | m\MockInterface */
-    private $mockQueryHandler;
-    /** @var  \Laminas\View\Renderer\PhpRenderer | m\MockInterface */
-    private $mockViewRenderer;
+    private QueryHandlerManager&m\MockInterface $mockQueryHandler;
+    private PhpRenderer&m\MockInterface $mockViewRenderer;
 
     #[\Override]
     public function setUp(): void
@@ -43,7 +42,7 @@ final class AbstractSectionTest extends MockeryTestCase
             ->once()
             ->andReturn('EXPECT');
 
-        $this->assertEquals('EXPECT', $this->sut->handleQuery($query));
+        $this->assertSame('EXPECT', $this->sut->handleQuery($query));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestExtractPerson')]
@@ -97,7 +96,7 @@ final class AbstractSectionTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestFormatDate')]
     public function testFormatDate(mixed $dateTime, mixed $expect): void
     {
-        $this->assertEquals($expect, $this->sut->formatDate($dateTime));
+        $this->assertSame($expect, $this->sut->formatDate($dateTime));
     }
 
     public static function dpTestFormatDate(): \Iterator
@@ -125,14 +124,14 @@ final class AbstractSectionTest extends MockeryTestCase
     {
         $repos = ['a' => 'aRepo','b' => 'bRepo'];
         $this->sut->setRepos($repos);
-        $this->assertEquals($repos, $this->sut->getRepos());
+        $this->assertSame($repos, $this->sut->getRepos());
     }
 
     public function testGetRepo(): void
     {
         $repos = ['a' => 'aRepo','b' => 'bRepo'];
         $this->sut->setRepos($repos);
-        $this->assertEquals($repos['a'], $this->sut->getRepo('a'));
+        $this->assertSame($repos['a'], $this->sut->getRepo('a'));
     }
 
     public function testGetRepoException(): void

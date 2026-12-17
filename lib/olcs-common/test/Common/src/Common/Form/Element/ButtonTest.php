@@ -47,7 +47,7 @@ final class ButtonTest extends MockeryTestCase
         $this->setUpSut(static::A_BUTTON_NAME, static::A_BUTTON_LABEL);
 
         // Assert
-        $this->assertEquals(Button::BUTTON, $this->sut->getAttribute(static::TYPE_ATTRIBUTE));
+        $this->assertSame(Button::BUTTON, $this->sut->getAttribute(static::TYPE_ATTRIBUTE));
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -67,7 +67,7 @@ final class ButtonTest extends MockeryTestCase
         $this->setUpSut(static::A_BUTTON_NAME, static::A_BUTTON_LABEL);
 
         // Assert
-        $this->assertEquals(static::A_BUTTON_NAME, $this->sut->getName());
+        $this->assertSame(static::A_BUTTON_NAME, $this->sut->getName());
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -77,7 +77,7 @@ final class ButtonTest extends MockeryTestCase
         $this->setUpSut(static::A_BUTTON_NAME, static::A_BUTTON_LABEL);
 
         // Assert
-        $this->assertEquals(static::A_BUTTON_LABEL, $this->sut->getLabel());
+        $this->assertSame(static::A_BUTTON_LABEL, $this->sut->getLabel());
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -134,7 +134,7 @@ final class ButtonTest extends MockeryTestCase
         $this->sut->setAttribute(static::TYPE_ATTRIBUTE, $buttonType);
 
         // Assert
-        $this->assertTrue(true);
+        $this->assertSame($buttonType, $this->sut->getAttribute(static::TYPE_ATTRIBUTE));
     }
 
     protected const string A_CLASS = 'A_CLASS';
@@ -234,7 +234,7 @@ final class ButtonTest extends MockeryTestCase
         $this->sut->setSize($val);
 
         // Assert
-        $this->assertTrue(true);
+        $this->assertTrue($this->sut->getAttribute('class')->has($val));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('setSizeAcceptsValidSizes')]
@@ -261,7 +261,7 @@ final class ButtonTest extends MockeryTestCase
         $this->sut->setAttribute('class', $mockClassList);
 
         // Expect
-        $mockClassList->expects('remove')->with(Button::SIZES);
+        $mockClassList->expects('remove')->with(Button::SIZES)->andReturnSelf();
 
         // Execute
         $this->sut->setSize(Button::LARGE);
@@ -325,7 +325,7 @@ final class ButtonTest extends MockeryTestCase
         $this->sut->setAttribute('class', $mockClassList);
 
         // Expect
-        $mockClassList->expects('remove')->with(Button::THEMES);
+        $mockClassList->expects('remove')->with(Button::THEMES)->andReturnSelf();
 
         // Execute
         $this->sut->setTheme(Button::PRIMARY);

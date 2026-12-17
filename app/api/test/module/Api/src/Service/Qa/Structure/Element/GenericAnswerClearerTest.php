@@ -20,13 +20,13 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class GenericAnswerClearerTest extends MockeryTestCase
 {
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $genericAnswerProvider;
+    private GenericAnswerProvider&m\MockInterface $genericAnswerProvider;
 
-    private $answerRepo;
+    private AnswerRepository&m\MockInterface $answerRepo;
 
-    private $genericAnswerClearer;
+    private GenericAnswerClearer $genericAnswerClearer;
 
     #[\Override]
     public function setUp(): void
@@ -47,24 +47,30 @@ final class GenericAnswerClearerTest extends MockeryTestCase
     {
         $answer = m::mock(Answer::class);
 
-        $this->qaContext->shouldReceive('getQaEntity->getAnswers->remove')
+        $qaEntity = m::mock();
+        $this->qaContext->expects('getQaEntity')->withNoArgs()->andReturn($qaEntity);
+        $answers = m::mock();
+        $qaEntity->expects('getAnswers')->withNoArgs()->andReturn($answers);
+        $answers->shouldReceive('remove')
             ->with($answer)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $this->genericAnswerProvider->shouldReceive('get')
+        $this->genericAnswerProvider->expects('get')
             ->with($this->qaContext)
             ->andReturn($answer);
 
         $this->answerRepo->shouldReceive('delete')
             ->with($answer)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->genericAnswerClearer->clear($this->qaContext);
     }
 
     public function testClearDeleteNotRequired(): void
     {
-        $this->genericAnswerProvider->shouldReceive('get')
+        $this->genericAnswerProvider->expects('get')
             ->with($this->qaContext)
             ->andThrow(new NotFoundException());
 

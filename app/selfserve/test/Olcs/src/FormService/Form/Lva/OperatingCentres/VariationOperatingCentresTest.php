@@ -31,18 +31,15 @@ use LmcRbacMvc\Service\AuthorizationService;
 
 final class VariationOperatingCentresTest extends MockeryTestCase
 {
-    protected $form;
+    private Form&m\MockInterface $form;
 
-    /**
-     * @var VariationOperatingCentres
-     */
-    protected $sut;
+    private VariationOperatingCentres $sut;
 
-    protected $mockFormHelper;
+    private FormHelperService&m\MockInterface $mockFormHelper;
 
-    protected $tableBuilder;
+    private m\MockInterface $tableBuilder;
 
-    protected $translator;
+    private TranslationHelperService&m\MockInterface $translator;
 
     #[\Override]
     public function setUp(): void
@@ -56,9 +53,10 @@ final class VariationOperatingCentresTest extends MockeryTestCase
         $this->form = m::mock(Form::class);
 
         $lvaVariation = m::mock(Form::class);
-        $lvaVariation->shouldReceive('alterForm')
+        $lvaVariation->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
-            ->with($this->form);
+            ->with($this->form)
+            ->andReturnNull();
 
         $fsm->setService('lva-variation', $lvaVariation);
 
@@ -90,94 +88,97 @@ final class VariationOperatingCentresTest extends MockeryTestCase
 
         $tableElement = $this->mockPopulateFormTable([]);
 
-        $this->mockFormHelper->shouldReceive('getValidator->setMessage')
-            ->with('OperatingCentreNoOfOperatingCentres.required', 'required');
+        $this->mockFormHelper->shouldReceive('remove')
+            ->once()
+            ->with($this->form, 'dataTrafficArea')
+            ->andReturnNull();
 
         $this->mockFormHelper->shouldReceive('remove')
             ->once()
-            ->with($this->form, 'dataTrafficArea');
+            ->with($this->form, 'form-actions->cancel')
+            ->andReturnNull();
 
-        $this->mockFormHelper->shouldReceive('remove')
-            ->once()
-            ->with($this->form, 'form-actions->cancel');
-
-        $this->translator->shouldReceive('translateReplace')
+        $this->translator->expects('translateReplace')
             ->with('current-authorisation-hint', [10])
             ->andReturn('current-authorisation-hint-10')
             ->shouldReceive('translateReplace')
-            ->with('current-authorisation-hint', [11])
+            ->with('current-authorisation-hint', [11])->once()
             ->andReturn('current-authorisation-hint-11')
             ->shouldReceive('translateReplace')
-            ->with('current-authorisation-hint', [12])
+            ->with('current-authorisation-hint', [12])->once()
             ->andReturn('current-authorisation-hint-12');
 
         $totCommunityLicences = m::mock(Element::class);
 
         $data = m::mock(ElementInterface::class);
-        $data->shouldReceive('has')
+        $data->shouldAllowMockingMethod('has')->expects('has')
             ->with('totAuthLgvVehiclesFieldset')
             ->andReturn(true)
-            ->shouldReceive('has')
-            ->with('totAuthHgvVehiclesFieldset')
+            ->getMock()->shouldAllowMockingMethod('has')->shouldReceive('has')
+            ->with('totAuthHgvVehiclesFieldset')->once()
             ->andReturn(true)
-            ->shouldReceive('has')
-            ->with('totAuthTrailersFieldset')
+            ->getMock()->shouldAllowMockingMethod('has')->shouldReceive('has')
+            ->with('totAuthTrailersFieldset')->once()
             ->andReturn(true)
-            ->shouldReceive('has')
-            ->with('totCommunityLicencesFieldset')
+            ->getMock()->shouldAllowMockingMethod('has')->shouldReceive('has')
+            ->with('totCommunityLicencesFieldset')->twice()
             ->andReturn(true)
-            ->shouldReceive('get')
-            ->with('totAuthHgvVehiclesFieldset')
+            ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
+            ->with('totAuthHgvVehiclesFieldset')->once()
             ->andReturn(
-                m::mock()->shouldReceive('get')
+                m::mock()->expects('get')
                     ->with('totAuthHgvVehicles')
                     ->andReturn(
-                        m::mock()->shouldReceive('setOption')
+                        m::mock()->expects('setOption')
                         ->with('hint-below', 'current-authorisation-hint-10')
+                        ->andReturnNull()
                         ->getMock()
                     )
                     ->getMock()
             )
-            ->shouldReceive('get')
-            ->with('totAuthLgvVehiclesFieldset')
+            ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
+            ->with('totAuthLgvVehiclesFieldset')->once()
             ->andReturn(
-                m::mock()->shouldReceive('get')
+                m::mock()->expects('get')
                     ->with('totAuthLgvVehicles')
                     ->andReturn(
-                        m::mock()->shouldReceive('setOption')
+                        m::mock()->expects('setOption')
                             ->with('hint-below', 'current-authorisation-hint-11')
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->getMock()
             )
-            ->shouldReceive('get')
-            ->with('totAuthTrailersFieldset')
+            ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
+            ->with('totAuthTrailersFieldset')->once()
             ->andReturn(
-                m::mock()->shouldReceive('get')
+                m::mock()->expects('get')
                     ->with('totAuthTrailers')
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('setOption')
+                            ->expects('setOption')
                             ->with('hint-below', 'current-authorisation-hint-12')
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->getMock()
             )
-            ->shouldReceive('get')
-            ->with('totCommunityLicencesFieldset')
+            ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
+            ->with('totCommunityLicencesFieldset')->once()
             ->andReturn(
-                m::mock()->shouldReceive('get')
+                m::mock()->expects('get')
                     ->with('totCommunityLicences')
                     ->andReturn($totCommunityLicences)
                     ->getMock()
             );
 
         $this->form->shouldReceive('get')
-            ->with('data')
+            ->with('data')->times(9)
             ->andReturn($data);
 
-        $this->mockFormHelper->shouldReceive('disableElement')
-            ->with($this->form, 'data->totCommunityLicencesFieldset->totCommunityLicences');
+        $this->mockFormHelper->expects('disableElement')
+            ->with($this->form, 'data->totCommunityLicencesFieldset->totCommunityLicences')
+            ->andReturnNull();
 
         $columns = [
             'noOfVehiclesRequired' => [
@@ -194,31 +195,37 @@ final class VariationOperatingCentresTest extends MockeryTestCase
         $tableBuilder = m::mock(TableBuilder::class);
         $tableBuilder->shouldReceive('removeColumn')
             ->with('noOfComplaints')
-            ->once();
-        $tableBuilder->shouldReceive('getColumns')
+            ->once()
+            ->andReturnNull();
+        $tableBuilder->expects('getColumns')
             ->withNoArgs()
             ->andReturn($columns);
         $tableBuilder->shouldReceive('setColumns')
             ->with($expectedModifiedColumns)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $tableElement->shouldReceive('get->getTable')
-            ->withNoArgs()
+        $get = m::mock(ElementInterface::class);
+        $tableElement->shouldReceive('get')->with('table')->twice()->andReturn($get);
+        $get->shouldAllowMockingMethod('getTable')->shouldReceive('getTable')
+            ->withNoArgs()->twice()
             ->andReturn($tableBuilder);
 
-        $this->mockFormHelper->shouldReceive('lockElement')
-            ->with($totCommunityLicences, 'community-licence-changes-contact-office');
+        $this->mockFormHelper->expects('lockElement')
+            ->with($totCommunityLicences, 'community-licence-changes-contact-office')
+            ->andReturnNull();
 
-        $this->form->shouldReceive('has')
+        $this->form->expects('has')
             ->with('dataTrafficArea')
             ->andReturn(true);
 
-        $this->form->shouldReceive('get')
+        $this->form->expects('get')
             ->with('dataTrafficArea')
             ->andReturn(
                 m::mock(ElementInterface::class)
-                    ->shouldReceive('remove')
+                    ->shouldAllowMockingMethod('remove')->expects('remove')
                     ->with('enforcementArea')
+                    ->andReturnNull()
                     ->getMock()
             );
 
@@ -228,45 +235,46 @@ final class VariationOperatingCentresTest extends MockeryTestCase
         $validatorChainMock = m::mock(ValidatorChain::class);
 
         // Set up the input filter mock to return table input and rows input mocks
-        $inputFilterMock->shouldReceive('get')->with('table')->andReturn($tableInputMock);
-        $tableInputMock->shouldReceive('get')->with('rows')->andReturn($rowsInputMock);
+        $inputFilterMock->expects('get')->with('table')->andReturn($tableInputMock);
+        $tableInputMock->shouldAllowMockingMethod('get')->expects('get')->with('rows')->andReturn($rowsInputMock);
 
         // Set up the rows input mock to return the validator chain mock
-        $rowsInputMock->shouldReceive('getValidatorChain')->andReturn($validatorChainMock);
+        $rowsInputMock->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChainMock);
 
         // Mock the behavior of the validator chain
         // For simplicity, assuming no validators are initially present
-        $validatorChainMock->shouldReceive('getValidators')->andReturn([]);
+        $validatorChainMock->expects('getValidators')->withNoArgs()->andReturn([]);
 
         // Expect the attach method to be called with an instance of TableRequiredValidator
-        $validatorChainMock->shouldReceive('attach')->with(m::type(TableRequiredValidator::class));
+        $validatorChainMock->expects('attach')->with(m::type(TableRequiredValidator::class))->andReturnNull();
 
         // Mock the form to return the input filter mock
-        $this->form->shouldReceive('getInputFilter')->andReturn($inputFilterMock);
+        $this->form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilterMock);
 
         $form = $this->sut->getForm($params);
         $this->assertSame($this->form, $form);
     }
 
-    protected function mockPopulateFormTable(array $data): m\LegacyMockInterface
+    private function mockPopulateFormTable(array $data): m\LegacyMockInterface
     {
         $table = m::mock(TableBuilder::class);
         $tableElement = m::mock(Fieldset::class);
 
         $this->form->shouldReceive('has')
-            ->with('table')
+            ->with('table')->twice()
             ->andReturnTrue();
 
         $this->form->shouldReceive('get')
-            ->with('table')
+            ->with('table')->times(3)
             ->andReturn($tableElement);
 
-        $this->tableBuilder->shouldReceive('prepareTable')
+        $this->tableBuilder->expects('prepareTable')
             ->with('lva-variation-operating-centres', $data, [])
             ->andReturn($table);
 
-        $this->mockFormHelper->shouldReceive('populateFormTable')
-            ->with($tableElement, $table);
+        $this->mockFormHelper->expects('populateFormTable')
+            ->with($tableElement, $table)
+            ->andReturnNull();
 
         return $tableElement;
     }

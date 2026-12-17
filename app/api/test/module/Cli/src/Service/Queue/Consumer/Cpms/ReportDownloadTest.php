@@ -20,8 +20,7 @@ final class ReportDownloadTest extends AbstractConsumerTestCase
     /** @var ReportDownload */
     protected $sut;
 
-    /** @var m\MockInterface */
-    protected $qhm;
+    private QueryHandlerManager&m\MockInterface $qhm;
 
     #[\Override]
     protected function instantiate(): void
@@ -88,7 +87,7 @@ final class ReportDownloadTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Successfully processed message: 99 {"reference":"OLCS-1234-ABCD", "name": "FILENAME"} Download using '
             . 'reference OLCS-1234-ABCD and token secrettoken and extension csv|Report downloaded|File '
             . 'uploaded|Document created',
@@ -118,7 +117,7 @@ final class ReportDownloadTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Failed to process message: 99 {"reference":"OLCS-1234-ABCD"} ' . QueueEntity::ERR_MAX_ATTEMPTS,
             $result
         );
@@ -152,7 +151,7 @@ final class ReportDownloadTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Requeued message: 99 {"reference":"OLCS-1234-ABCD"} for retry in 60 ' . $exceptionMessage,
             $result
         );
@@ -187,7 +186,7 @@ final class ReportDownloadTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Failed to process message: 99 {"reference":"OLCS-1234-ABCD"} unknown fail',
             $result
         );
@@ -239,7 +238,7 @@ final class ReportDownloadTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Failed to process message: 99 {"reference":"OLCS-1234-ABCD", "name": "FILENAME"} backend fail',
             $result
         );
@@ -250,7 +249,7 @@ final class ReportDownloadTest extends AbstractConsumerTestCase
      * @param array $expectedDtoData
      * @param array $result to be returned by $response->getResult()
      */
-    protected function expectQuery(mixed $class, mixed $expectedDtoData, mixed $result): void
+    private function expectQuery(mixed $class, mixed $expectedDtoData, mixed $result): void
     {
         $this->qhm
             ->shouldReceive('handleQuery')
@@ -275,7 +274,7 @@ final class ReportDownloadTest extends AbstractConsumerTestCase
      * @param array $expectedDtoData
      * @param string|\Exception $exception
      */
-    protected function expectQueryException(mixed $class, mixed $expectedDtoData, mixed $exception, string $exceptionMsg = ''): void
+    private function expectQueryException(mixed $class, mixed $expectedDtoData, mixed $exception, string $exceptionMsg = ''): void
     {
         if (is_string($exception)) {
             $exception = new $exception($exceptionMsg);

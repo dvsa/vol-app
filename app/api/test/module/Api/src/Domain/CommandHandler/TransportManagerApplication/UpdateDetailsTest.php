@@ -79,14 +79,14 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchUsingId')->once()
             ->with($command, \Doctrine\ORM\Query::HYDRATE_OBJECT, 234)->andReturn($tma);
 
-        $this->repoMap['Address']->shouldReceive('save')->once();
-        $this->repoMap['ContactDetails']->shouldReceive('save')->once();
+        $this->repoMap['Address']->shouldReceive('save')->once()->andReturnNull();
+        $this->repoMap['ContactDetails']->shouldReceive('save')->once()->andReturnNull();
 
         if ($commandData['dob'] === null) {
             $this->expectException(ValidationException::class);
             $this->sut->handleCommand($command);
         } else {
-            $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once();
+            $this->repoMap['TransportManagerApplication']->shouldReceive('save')->once()->andReturnNull();
             $this->maybeDeleteAssociatedData($commandData);
             $result = $this->sut->handleCommand($command);
             $this->assertSame(['Transport Manager Application ID 863 updated'], $result->getMessages());
@@ -101,38 +101,42 @@ final class UpdateDetailsTest extends AbstractCommandHandlerTestCase
         if ($commandData['hasOtherLicences'] === 'N') {
             $otherLicence = m::mock(OtherLicence::class);
             $this->repoMap['OtherLicence']
-                ->shouldReceive('fetchForTransportManagerApplication')
+                ->expects('fetchForTransportManagerApplication')->with(863)
                 ->andReturn([$otherLicence]);
             $this->repoMap['OtherLicence']
-                ->shouldReceive('delete')
-                ->with($otherLicence);
+                ->expects('delete')
+                ->with($otherLicence)
+                ->andReturnNull();
         }
         if ($commandData['hasPreviousLicences'] === 'N') {
             $previousLicence = m::mock(OtherLicence::class);
             $this->repoMap['OtherLicence']
-                ->shouldReceive('fetchByTransportManager')
+                ->expects('fetchByTransportManager')->with(null)
                 ->andReturn([$previousLicence]);
             $this->repoMap['OtherLicence']
-                ->shouldReceive('delete')
-                ->with($previousLicence);
+                ->expects('delete')
+                ->with($previousLicence)
+                ->andReturnNull();
         }
         if ($commandData['hasOtherEmployment'] === 'N') {
             $otherEmployment = m::mock(TmEmployment::class);
             $this->repoMap['TmEmployment']
-                ->shouldReceive('fetchByTransportManager')
+                ->expects('fetchByTransportManager')->with(null)
                 ->andReturn([$otherEmployment]);
             $this->repoMap['TmEmployment']
-                ->shouldReceive('delete')
-                ->with($otherEmployment);
+                ->expects('delete')
+                ->with($otherEmployment)
+                ->andReturnNull();
         }
         if ($commandData['hasConvictions'] === 'N') {
             $previousConviction = m::mock(PreviousConviction::class);
             $this->repoMap['PreviousConviction']
-                ->shouldReceive('fetchByTransportManager')
+                ->expects('fetchByTransportManager')->with(null)
                 ->andReturn([$previousConviction]);
             $this->repoMap['PreviousConviction']
-                ->shouldReceive('delete')
-                ->with($previousConviction);
+                ->expects('delete')
+                ->with($previousConviction)
+                ->andReturnNull();
         }
     }
 

@@ -12,8 +12,8 @@ use Psr\Container\ContainerInterface;
 
 final class MessageBuilderFactoryTest extends TestCase
 {
-    protected $mockSl;
-    protected $sut;
+    private ContainerInterface&m\MockInterface $mockSl;
+    private MessageBuilderFactory $sut;
 
     #[\Override]
     public function setUp(): void

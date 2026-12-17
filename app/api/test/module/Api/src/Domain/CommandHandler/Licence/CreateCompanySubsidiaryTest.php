@@ -23,8 +23,7 @@ final class CreateCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
 
     /** @var  CreateCompanySubsidiary|m\MockInterface */
     protected $sut;
-    /** @var  m\MockInterface */
-    private $mockAuthSrv;
+    private AuthorizationService&m\MockInterface $mockAuthSrv;
 
     public function setUp(): void
     {
@@ -91,7 +90,7 @@ final class CreateCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
                     'Task created',
                 ],
             ];
-            $this->assertEquals($expected, $actual->toArray());
+            $this->assertSame($expected, $actual->toArray());
         }
     }
 
@@ -110,7 +109,7 @@ final class CreateCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
     private function mockIsGranted(mixed $permission, mixed $result): void
     {
         $this->mockAuthSrv
-            ->shouldReceive('isGranted')
+            ->expects('isGranted')
             ->with($permission, null)
             ->andReturn($result);
     }

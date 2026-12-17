@@ -103,7 +103,8 @@ final class ProcessToRevokeCurtailSuspendTest extends AbstractCommandHandlerTest
 
         $this->repoMap['LicenceStatusRule']->shouldReceive('fetchRevokeCurtailSuspend')->once()
             ->andReturn($licenceStatueRules);
-        $this->repoMap['LicenceStatusRule']->shouldReceive('save')->with(m::type(LicenceStatusRule::class))->once();
+        $this->repoMap['LicenceStatusRule']->shouldReceive('save')->with(m::type(LicenceStatusRule::class))->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Transfer\Command\Licence\SuspendLicence::class,
@@ -135,7 +136,8 @@ final class ProcessToRevokeCurtailSuspendTest extends AbstractCommandHandlerTest
 
         $this->repoMap['LicenceStatusRule']->shouldReceive('fetchRevokeCurtailSuspend')->once()
             ->andReturn($licenceStatueRules);
-        $this->repoMap['LicenceStatusRule']->shouldReceive('save')->with(m::type(LicenceStatusRule::class))->once();
+        $this->repoMap['LicenceStatusRule']->shouldReceive('save')->with(m::type(LicenceStatusRule::class))->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Transfer\Command\Licence\RevokeLicence::class,
@@ -167,7 +169,8 @@ final class ProcessToRevokeCurtailSuspendTest extends AbstractCommandHandlerTest
 
         $this->repoMap['LicenceStatusRule']->shouldReceive('fetchRevokeCurtailSuspend')->once()
             ->andReturn($licenceStatueRules);
-        $this->repoMap['LicenceStatusRule']->shouldReceive('save')->with(m::type(LicenceStatusRule::class))->once();
+        $this->repoMap['LicenceStatusRule']->shouldReceive('save')->with(m::type(LicenceStatusRule::class))->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Transfer\Command\Licence\CurtailLicence::class,
@@ -225,7 +228,7 @@ final class ProcessToRevokeCurtailSuspendTest extends AbstractCommandHandlerTest
      *
      * @return LicenceStatusRule
      */
-    protected function createLicenceStatusRule(mixed $licenceStatus, mixed $ruleStatus = Licence::LICENCE_STATUS_VALID): mixed
+    private function createLicenceStatusRule(mixed $licenceStatus, mixed $ruleStatus = Licence::LICENCE_STATUS_VALID): mixed
     {
         $licence = new \Dvsa\Olcs\Api\Entity\Licence\Licence(
             m::mock(\Dvsa\Olcs\Api\Entity\Organisation\Organisation::class),

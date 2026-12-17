@@ -28,7 +28,7 @@ final class InspectionRequestTest extends MockeryTestCase
             'general' => ['error3']
         ];
 
-        $this->assertEquals($expected, Sut::mapFromErrors($mockForm, $errors));
+        $this->assertSame($expected, Sut::mapFromErrors($mockForm, $errors));
     }
 
     public function testMapFromForm(): void
@@ -41,7 +41,7 @@ final class InspectionRequestTest extends MockeryTestCase
             'foo' => 'bar'
         ];
 
-        $this->assertEquals($expected, Sut::mapFromForm($data));
+        $this->assertSame($expected, Sut::mapFromForm($data));
     }
 
     public function testMapEnforcementAreaFromLicence(): void
@@ -50,7 +50,7 @@ final class InspectionRequestTest extends MockeryTestCase
             'enforcementArea' => ['name' => 'foo']
         ];
 
-        $this->assertEquals('foo', Sut::mapEnforcementAreaFromLicence($data));
+        $this->assertSame('foo', Sut::mapEnforcementAreaFromLicence($data));
     }
 
     public function testMapEnforcementAreaFromApplication(): void
@@ -59,7 +59,7 @@ final class InspectionRequestTest extends MockeryTestCase
             'licence' => ['enforcementArea' => ['name' => 'foo']]
         ];
 
-        $this->assertEquals('foo', Sut::mapEnforcementAreaFromApplication($data));
+        $this->assertSame('foo', Sut::mapEnforcementAreaFromApplication($data));
     }
 
     public function testMapFromResultTypeApp(): void
@@ -75,11 +75,11 @@ final class InspectionRequestTest extends MockeryTestCase
         // @note probably need to use Util\DateTime class from backend in common / internal as well
         // in future, to test DateTime fields
         $this->assertInstanceOf('\DateTime', $result['data']['requestDate']);
-        $this->assertEquals(
+        $this->assertSame(
             $result['data']['enforcementAreaName'],
             $data['application']['licence']['enforcementArea']['name']
         );
-        $this->assertEquals(
+        $this->assertSame(
             $result['data']['foo'],
             $data['foo']
         );

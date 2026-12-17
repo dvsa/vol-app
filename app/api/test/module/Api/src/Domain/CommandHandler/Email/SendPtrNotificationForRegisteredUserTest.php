@@ -38,12 +38,12 @@ final class SendPtrNotificationForRegisteredUserTest extends AbstractCommandHand
             'translateToWelsh' => 'N'
         ]);
 
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(Message::class),
             'ptr-notification-email-registered-user',
             [],
             'default'
-        );
+        )->andReturnNull();
 
         $this->expectedSideEffect(
             SendEmail::class,

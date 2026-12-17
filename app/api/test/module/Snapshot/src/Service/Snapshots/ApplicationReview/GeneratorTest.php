@@ -23,39 +23,22 @@ use Dvsa\Olcs\Api\Service\Lva\SectionAccessService;
 use Dvsa\Olcs\Utils\Translation\NiTextTranslation;
 use Laminas\View\Model\ViewModel;
 use Laminas\View\Renderer\PhpRenderer;
+use Dvsa\Olcs\Snapshot\Service\Snapshots\ApplicationReview\Section\AbstractReviewService;
 
 final class GeneratorTest extends MockeryTestCase
 {
     public $sm;
-    /**
-     * @var Generator
-     */
-    protected $sut;
+    private Generator $sut;
 
-    /**
-     * @var \Mockery\MockInterface|SectionAccessService
-     */
-    protected $sectionAccessService;
+    private SectionAccessService&m\MockInterface $sectionAccessService;
 
-    /**
-     * @var \Mockery\MockInterface|PhpRenderer
-     */
-    protected $viewRenderer;
+    private PhpRenderer&m\MockInterface $viewRenderer;
 
-    /**
-     * @var \Mockery\MockInterface|SignatureReviewService
-     */
-    protected $mockSignature;
+    private SignatureReviewService&m\MockInterface $mockSignature;
 
-    /**
-     * @var Application
-     */
-    protected $application;
+    private Application&m\MockInterface $application;
 
-    /**
-     * @var \Mockery\MockInterface|NiTextTranslation
-     */
-    protected $niTranslation;
+    private NiTextTranslation&m\MockInterface $niTranslation;
 
     #[\Override]
     public function setUp(): void
@@ -64,9 +47,9 @@ final class GeneratorTest extends MockeryTestCase
 
         $sm->shouldReceive('setService')
             ->andReturnUsing(
-                function ($alias, $service) use ($sm) {
-                    $sm->shouldReceive('get')->with($alias)->andReturn($service);
-                    $sm->shouldReceive('has')->with($alias)->andReturn(true);
+                function (string $alias, AbstractReviewService $service) use ($sm) {
+                    $sm->expects('get')->with($alias)->andReturn($service);
+                    $sm->expects('has')->with($alias)->andReturn(true);
                     return $sm;
                 }
             );
@@ -80,7 +63,7 @@ final class GeneratorTest extends MockeryTestCase
         $this->viewRenderer = m::mock(PhpRenderer::class);
 
         $abstractGeneratorServices = m::mock(AbstractGeneratorServices::class);
-        $abstractGeneratorServices->shouldReceive('getRenderer')
+        $abstractGeneratorServices->expects('getRenderer')
             ->withNoArgs()
             ->andReturn($this->viewRenderer);
 
@@ -116,11 +99,11 @@ final class GeneratorTest extends MockeryTestCase
             ]
         ];
 
-        $mockVehicles = m::mock();
-        $mockVehicles->shouldReceive('getConfigFromData')
+        $mockVehicles = m::mock(AbstractReviewService::class);
+        $mockVehicles->expects('getConfigFromData')
             ->with($expectedData)
             ->andReturn(['bar' => 'foo']);
-        $mockVehicles->shouldReceive('getHeaderTranslationKey')
+        $mockVehicles->expects('getHeaderTranslationKey')
             ->with($expectedData, 'vehicles')
             ->andReturn('review-vehicles-from-service');
 
@@ -135,9 +118,9 @@ final class GeneratorTest extends MockeryTestCase
         $this->application->setIsVariation(true);
         $this->application->setNiFlag('Y');
         $this->application->setApplicationCompletion($appCompletion);
-        $this->application->shouldReceive('isGoods')
+        $this->application->expects('isGoods')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('isSpecialRestricted')
+            ->shouldReceive('isSpecialRestricted')->withNoArgs()->once()
             ->andReturn(false)
             ->shouldReceive('serialize')
             ->once()
@@ -146,7 +129,8 @@ final class GeneratorTest extends MockeryTestCase
 
         $this->niTranslation->shouldReceive('setLocaleForNiFlag')
             ->once()
-            ->with('Y');
+            ->with('Y')
+            ->andReturnNull();
 
         $sections = [
             'vehicles' => 'bar',
@@ -154,7 +138,7 @@ final class GeneratorTest extends MockeryTestCase
             'addresses' => 'foo',
         ];
 
-        $this->sectionAccessService->shouldReceive('getAccessibleSections')
+        $this->sectionAccessService->expects('getAccessibleSections')
             ->with($this->application)
             ->andReturn($sections);
 
@@ -175,15 +159,15 @@ final class GeneratorTest extends MockeryTestCase
                         ]
                     ];
 
-                    $this->assertEquals('layout/review', $viewModel->getTemplate());
+                    $this->assertSame('layout/review', $viewModel->getTemplate());
                     $this->assertTrue($viewModel->terminate());
-                    $this->assertEquals($expected, $viewModel->getVariables());
+                    $this->assertSame($expected, $viewModel->getVariables());
 
                     return 'markup';
                 }
             );
 
-        $this->assertEquals('markup', $this->sut->generate($this->application, true));
+        $this->assertSame('markup', $this->sut->generate($this->application, true));
     }
 
     public function testGenerateApplication(): void
@@ -206,19 +190,19 @@ final class GeneratorTest extends MockeryTestCase
             ]
         ];
 
-        $mockVehicles = m::mock();
-        $mockVehicles->shouldReceive('getConfigFromData')
+        $mockVehicles = m::mock(AbstractReviewService::class);
+        $mockVehicles->expects('getConfigFromData')
             ->with($expectedData)
             ->andReturn(['bar' => 'foo']);
-        $mockVehicles->shouldReceive('getHeaderTranslationKey')
+        $mockVehicles->expects('getHeaderTranslationKey')
             ->with($expectedData, 'vehicles')
             ->andReturn('review-vehicles-from-service');
 
-        $mockPeople = m::mock();
-        $mockPeople->shouldReceive('getConfigFromData')
+        $mockPeople = m::mock(AbstractReviewService::class);
+        $mockPeople->expects('getConfigFromData')
             ->with($expectedData)
             ->andReturn(['people' => 'foo']);
-        $mockPeople->shouldReceive('getHeaderTranslationKey')
+        $mockPeople->expects('getHeaderTranslationKey')
             ->with($expectedData, 'people')
             ->andReturn('review-people-from-service');
 
@@ -227,9 +211,9 @@ final class GeneratorTest extends MockeryTestCase
 
         $this->application->setIsVariation(false);
         $this->application->setNiFlag('Y');
-        $this->application->shouldReceive('isGoods')
+        $this->application->expects('isGoods')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('isSpecialRestricted')
+            ->shouldReceive('isSpecialRestricted')->withNoArgs()->once()
             ->andReturn(false)
             ->shouldReceive('serialize')
             ->once()
@@ -246,9 +230,10 @@ final class GeneratorTest extends MockeryTestCase
 
         $this->niTranslation->shouldReceive('setLocaleForNiFlag')
             ->once()
-            ->with('Y');
+            ->with('Y')
+            ->andReturnNull();
 
-        $this->sectionAccessService->shouldReceive('getAccessibleSections')
+        $this->sectionAccessService->expects('getAccessibleSections')
             ->with($this->application)
             ->andReturn($sections);
 
@@ -277,15 +262,15 @@ final class GeneratorTest extends MockeryTestCase
                         ]
                     ];
 
-                    $this->assertEquals('layout/review', $viewModel->getTemplate());
+                    $this->assertSame('layout/review', $viewModel->getTemplate());
                     $this->assertTrue($viewModel->terminate());
-                    $this->assertEquals($expected, $viewModel->getVariables());
+                    $this->assertSame($expected, $viewModel->getVariables());
 
                     return 'markup';
                 }
             );
 
-        $this->assertEquals('markup', $this->sut->generate($this->application, true));
+        $this->assertSame('markup', $this->sut->generate($this->application, true));
     }
 
     public function testGenerateApplicationWithMappedSection(): void
@@ -308,19 +293,19 @@ final class GeneratorTest extends MockeryTestCase
             ]
         ];
 
-        $mockVehicles = m::mock();
-        $mockVehicles->shouldReceive('getConfigFromData')
+        $mockVehicles = m::mock(AbstractReviewService::class);
+        $mockVehicles->expects('getConfigFromData')
             ->with($expectedData)
             ->andReturn(['bar' => 'foo']);
-        $mockVehicles->shouldReceive('getHeaderTranslationKey')
+        $mockVehicles->expects('getHeaderTranslationKey')
             ->with($expectedData, 'vehicles')
             ->andReturn('review-vehicles-from-service');
 
-        $mockUndertakings = m::mock();
-        $mockUndertakings->shouldReceive('getConfigFromData')
+        $mockUndertakings = m::mock(AbstractReviewService::class);
+        $mockUndertakings->expects('getConfigFromData')
             ->with($expectedData)
             ->andReturn(['undertakings' => 'foo']);
-        $mockUndertakings->shouldReceive('getHeaderTranslationKey')
+        $mockUndertakings->expects('getHeaderTranslationKey')
             ->with($expectedData, 'undertakings')
             ->andReturn('review-undertakings-from-service');
 
@@ -329,9 +314,9 @@ final class GeneratorTest extends MockeryTestCase
 
         $this->application->setIsVariation(false);
         $this->application->setNiFlag('Y');
-        $this->application->shouldReceive('isGoods')
+        $this->application->expects('isGoods')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('isSpecialRestricted')
+            ->shouldReceive('isSpecialRestricted')->withNoArgs()->once()
             ->andReturn(false)
             ->shouldReceive('serialize')
             ->once()
@@ -348,9 +333,10 @@ final class GeneratorTest extends MockeryTestCase
 
         $this->niTranslation->shouldReceive('setLocaleForNiFlag')
             ->once()
-            ->with('Y');
+            ->with('Y')
+            ->andReturnNull();
 
-        $this->sectionAccessService->shouldReceive('getAccessibleSections')
+        $this->sectionAccessService->expects('getAccessibleSections')
             ->with($this->application)
             ->andReturn($sections);
 
@@ -379,39 +365,39 @@ final class GeneratorTest extends MockeryTestCase
                         ]
                     ];
 
-                    $this->assertEquals('layout/review', $viewModel->getTemplate());
+                    $this->assertSame('layout/review', $viewModel->getTemplate());
                     $this->assertTrue($viewModel->terminate());
-                    $this->assertEquals($expected, $viewModel->getVariables());
+                    $this->assertSame($expected, $viewModel->getVariables());
 
                     return 'markup';
                 }
             );
 
-        $this->assertEquals('markup', $this->sut->generate($this->application, true));
+        $this->assertSame('markup', $this->sut->generate($this->application, true));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('vehicleSectionProvider')]
     public function testGenerateApplicationBundleKeepsOnlyVehiclesNotRemovedWhenTheVehicleListIsLoaded(string $section, string $service): void
     {
-        $notRemoved = new LicenceVehicle(m::mock(Licence::class)->shouldIgnoreMissing(), new Vehicle());
+        $notRemoved = new LicenceVehicle(m::mock(Licence::class), new Vehicle());
         $notRemoved->setRemovalDate(null);
 
-        $removed = new LicenceVehicle(m::mock(Licence::class)->shouldIgnoreMissing(), new Vehicle());
+        $removed = new LicenceVehicle(m::mock(Licence::class), new Vehicle());
         $removed->setRemovalDate('2026-01-02T03:04:05+0000');
 
         $kept = null;
 
-        $mockReview = m::mock();
-        $mockReview->shouldReceive('getConfigFromData')->andReturn([]);
-        $mockReview->shouldReceive('getHeaderTranslationKey')->andReturn('header');
+        $mockReview = m::mock(AbstractReviewService::class);
+        $mockReview->expects('getConfigFromData')->andReturn([]);
+        $mockReview->expects('getHeaderTranslationKey')->andReturn('header');
 
         $this->sm->setService($service, $mockReview);
 
         $this->application->setIsVariation(false);
         $this->application->setNiFlag('Y');
-        $this->application->shouldReceive('isGoods')->andReturn(true);
-        $this->application->shouldReceive('isSpecialRestricted')->andReturn(false);
-        $this->application->shouldReceive('isOperatingSmallPsvAsPartOfLarge')->andReturn(false);
+        $this->application->expects('isGoods')->withNoArgs()->andReturn(true);
+        $this->application->expects('isSpecialRestricted')->withNoArgs()->andReturn(false);
+        $this->application->expects('isOperatingSmallPsvAsPartOfLarge')->withNoArgs()->andReturn(false);
         $this->application->shouldReceive('serialize')
             ->once()
             ->andReturnUsing(
@@ -430,15 +416,15 @@ final class GeneratorTest extends MockeryTestCase
                 }
             );
 
-        $this->niTranslation->shouldReceive('setLocaleForNiFlag')->once()->with('Y');
+        $this->niTranslation->shouldReceive('setLocaleForNiFlag')->once()->with('Y')->andReturnNull();
 
-        $this->sectionAccessService->shouldReceive('getAccessibleSections')
+        $this->sectionAccessService->expects('getAccessibleSections')
             ->with($this->application)
             ->andReturn([$section => 'bar']);
 
         $this->viewRenderer->shouldReceive('render')->once()->andReturn('markup');
 
-        $this->assertEquals('markup', $this->sut->generate($this->application, true));
+        $this->assertSame('markup', $this->sut->generate($this->application, true));
         $this->assertSame([$notRemoved], $kept);
     }
 
@@ -451,21 +437,18 @@ final class GeneratorTest extends MockeryTestCase
     private function mockSignatureSection(): void
     {
         $signatureType = m::mock(RefData::class);
-        $signatureType->shouldReceive('getId')
-            ->andReturn(RefData::SIG_PHYSICAL_SIGNATURE);
 
         $organisation = m::mock(Organisation::class);
-        $organisation->shouldReceive('getType->getId')->andReturn(Organisation::ORG_TYPE_LLP);
 
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getOrganisation')->andReturn($organisation);
-        $licence->shouldReceive('isNi')->andReturn(true);
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $licence->expects('isNi')->withNoArgs()->andReturn(true);
 
         $this->application->setSignatureType($signatureType);
         $this->application->setDigitalSignature(null);
         $this->application->setLicence($licence);
 
-        $this->mockSignature->shouldReceive('getConfigFromData')
+        $this->mockSignature->expects('getConfigFromData')
             ->with([
                 'signatureType' => $signatureType,
                 'digitalSignature' => null,

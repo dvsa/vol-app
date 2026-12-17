@@ -26,6 +26,6 @@ final class CreateForLicenceTest extends AbstractConsumerTestCase
 
         $result = $this->sut->getCommandData($item);
 
-        $this->assertEquals(['licence' => 'OB123', 'totalLicences' => 1], $result);
+        $this->assertSame(['licence' => 'OB123', 'totalLicences' => 1], $result);
     }
 }

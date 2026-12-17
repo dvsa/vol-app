@@ -11,7 +11,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\ContactDetail\CountrySelectList::class)]
 final class CountrySelectListTest extends MockeryTestCase
 {
-    public function testCountrySelectList()
+    public function testCountrySelectList(): void
     {
         $sut = CountrySelectList::create(
             [
@@ -20,7 +20,7 @@ final class CountrySelectListTest extends MockeryTestCase
             ]
         );
 
-        $this->assertEquals(1, $sut->getIsEcmtState());
-        $this->assertEquals(1, $sut->getIsEeaState());
+        $this->assertSame(1, $sut->getIsEcmtState());
+        $this->assertSame(1, $sut->getIsEeaState());
     }
 }

@@ -23,13 +23,13 @@ final class StandardAndCabotageGeneratorTest extends MockeryTestCase
         $answerValue = 'standard_and_cabotage_value';
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->shouldReceive('getAnswerValue')
+        $elementGeneratorContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($answerValue);
         $standardAndCabotage = m::mock(StandardAndCabotage::class);
 
         $standardAndCabotageFactory = m::mock(StandardAndCabotageFactory::class);
-        $standardAndCabotageFactory->shouldReceive('create')
+        $standardAndCabotageFactory->expects('create')
             ->with($answerValue)
             ->andReturn($standardAndCabotage);
 

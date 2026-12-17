@@ -37,7 +37,7 @@ final class BrNumDaysTest extends \PHPUnit\Framework\TestCase
 
         $bookmark = new BrNumDays();
         $bookmark->setData($data);
-        $this->assertEquals($expected, $bookmark->render());
+        $this->assertSame($expected, $bookmark->render());
     }
 
     /**

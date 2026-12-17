@@ -8,6 +8,7 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\SiCategoryType;
 use Dvsa\Olcs\Transfer\Query\Si\SiCategoryTypeListData as Qry;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class SiCategoryType Test
@@ -15,8 +16,7 @@ use Mockery as m;
  */
 final class SiCategoryTypeTest extends AbstractDataServiceTestCase
 {
-    /** @var SiCategoryType */
-    private $sut;
+    private SiCategoryType $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -30,7 +30,7 @@ final class SiCategoryTypeTest extends AbstractDataServiceTestCase
         $source = self::getSingleSource();
         $expected = self::getSingleExpected();
 
-        $this->assertEquals($expected, $this->sut->formatData($source));
+        $this->assertSame($expected, $this->sut->formatData($source));
     }
 
     /**
@@ -42,7 +42,7 @@ final class SiCategoryTypeTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('SiCategoryType', $input);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(''));
+        $this->assertSame($expected, $this->sut->fetchListOptions(''));
     }
 
     /**
@@ -70,25 +70,25 @@ final class SiCategoryTypeTest extends AbstractDataServiceTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
-                    $this->assertEquals($params['sort'], $dto->getSort());
-                    $this->assertEquals($params['order'], $dto->getOrder());
+                function (Qry $dto) use ($params) {
+                    $this->assertSame($params['sort'], $dto->getSort());
+                    $this->assertSame($params['order'], $dto->getOrder());
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->twice()
             ->andReturn($results)
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData());
     }
 
     public function testFetchListDataWithException(): void
@@ -100,8 +100,8 @@ final class SiCategoryTypeTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(false)
             ->getMock();
@@ -114,7 +114,7 @@ final class SiCategoryTypeTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleExpected()
+    private static function getSingleExpected()
     {
         return [
             'val-1' => 'Value 1',
@@ -126,7 +126,7 @@ final class SiCategoryTypeTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleSource()
+    private static function getSingleSource()
     {
         return [
             ['id' => 'val-1', 'description' => 'Value 1'],

@@ -13,8 +13,7 @@ use Mockery as m;
 
 final class BucketBrowserListTest extends QueryHandlerTestCase
 {
-    /** @var m\MockInterface|S3BucketBrowser */
-    private $mockBrowser;
+    private S3BucketBrowser&m\MockInterface $mockBrowser;
 
     public function setUp(): void
     {
@@ -25,8 +24,14 @@ final class BucketBrowserListTest extends QueryHandlerTestCase
             S3BucketBrowser::class => $this->mockBrowser,
             AuthorizationService::class => m::mock(AuthorizationService::class),
         ];
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser->getId')->andReturn(1);
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $user = m::mock();
+        $identity->expects('getUser')->withNoArgs()->andReturn($user);
+        $user->expects('getId')->withNoArgs()->andReturn(1);
 
         parent::setUp();
     }

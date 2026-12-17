@@ -16,6 +16,7 @@ use Dvsa\Olcs\Api\Domain\Repository\TmQualification as TmQualificationRepo;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Transfer\Command\TmQualification\Update as Cmd;
 use Dvsa\Olcs\Api\Entity\ContactDetails\Country as CountryEntity;
+use Dvsa\Olcs\Api\Entity\Tm\TmQualification;
 
 /**
  * TmQualification / Update
@@ -62,7 +63,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $mockTmQualification = m::mock(TmQualificationEntity::class)
+        $mockTmQualification = m::mock(TmQualification::class)
             ->shouldReceive('updateTmQualification')
             ->with(
                 $this->refData['qtype'],
@@ -71,7 +72,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                 $this->references[CountryEntity::class]['GB']
             )
             ->once()
-            ->shouldReceive('getId')
+            ->andReturnNull()
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($id)
             ->once()
             ->getMock();
@@ -84,10 +86,11 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockTmQualification)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(
+        $this->assertSame(
             $result->toArray(),
             [
                 'id' => [

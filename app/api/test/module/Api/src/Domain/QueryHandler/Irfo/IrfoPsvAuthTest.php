@@ -47,16 +47,16 @@ final class IrfoPsvAuthTest extends QueryHandlerTestCase
         $feeStatus = new RefData(Fee::STATUS_PAID);
         $mockApplicationFee->setFeeStatus($feeStatus);
 
-        $this->repoMap['IrfoPsvAuth']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrfoPsvAuth']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockIrfoPsvAuth);
 
-        $this->repoMap['Fee']->shouldReceive('fetchApplicationFeeByPsvAuthId')
+        $this->repoMap['Fee']->expects('fetchApplicationFeeByPsvAuthId')
             ->with($id)
             ->andReturn($mockApplicationFee);
 
         $this->repoMap['Fee']->shouldReceive('fetchFeesByIrfoPsvAuthId')
-            ->with($id, true)
+            ->with($id, true)->twice()
             ->andReturn([]);
 
         $result = $this->sut->handleQuery($query);
@@ -87,16 +87,16 @@ final class IrfoPsvAuthTest extends QueryHandlerTestCase
         $feeStatus = new RefData('feeStatus');
         $mockApplicationFee->setFeeStatus($feeStatus);
 
-        $this->repoMap['IrfoPsvAuth']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrfoPsvAuth']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockIrfoPsvAuth);
 
-        $this->repoMap['Fee']->shouldReceive('fetchApplicationFeeByPsvAuthId')
+        $this->repoMap['Fee']->expects('fetchApplicationFeeByPsvAuthId')
             ->with($id)
             ->andReturn($mockApplicationFee);
 
         $this->repoMap['Fee']->shouldReceive('fetchFeesByIrfoPsvAuthId')
-            ->with($id, true)
+            ->with($id, true)->twice()
             ->andReturn([]);
 
         $result = $this->sut->handleQuery($query);

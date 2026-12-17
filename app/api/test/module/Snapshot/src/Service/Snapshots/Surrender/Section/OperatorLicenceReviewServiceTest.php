@@ -15,8 +15,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
 
 final class OperatorLicenceReviewServiceTest extends MockeryTestCase
 {
-    /** @var OperatorLicenceReviewService review service */
-    protected $sut;
+    private OperatorLicenceReviewService $sut;
 
     #[\Override]
     public function setUp(): void
@@ -24,7 +23,7 @@ final class OperatorLicenceReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -41,12 +40,17 @@ final class OperatorLicenceReviewServiceTest extends MockeryTestCase
     ): void {
         $mockEntity = m::mock(Surrender::class);
 
-        $mockEntity->shouldReceive('getLicenceDocumentStatus->getDescription')->andReturn($args['licDocDescription']);
-        $mockEntity->shouldReceive('getLicenceDocumentStatus->getId')->andReturn($args['licDocStatus']);
-        $mockEntity->shouldReceive('getLicenceDocumentInfo')->andReturn($args['licDocInfo']);
-        $mockEntity->shouldReceive('getLicence->getLicenceType->getId')->andReturn($args['licType']);
+        $licenceDocumentStatus = m::mock(RefData::class);
+        $mockEntity
+            ->shouldReceive('getLicenceDocumentStatus')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($licenceDocumentStatus);
+        $licenceDocumentStatus->expects('getDescription')->withNoArgs()->andReturn($args['licDocDescription']);
+        $licenceDocumentStatus->expects('getId')->withNoArgs()->andReturn($args['licDocStatus']);
+        $mockEntity->shouldReceive('getLicenceDocumentInfo')->withNoArgs()->andReturn($args['licDocInfo']);
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($mockEntity));
+        $this->assertSame($expected, $this->sut->getConfigFromData($mockEntity));
     }
 
     public static function dpTestGetConfigFromData(): \Iterator

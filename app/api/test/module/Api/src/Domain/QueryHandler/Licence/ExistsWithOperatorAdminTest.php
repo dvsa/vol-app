@@ -35,7 +35,7 @@ final class ExistsWithOperatorAdminTest extends QueryHandlerTestCase
             'hasOperatorAdmin' => false,
         ];
 
-        $this->assertEquals($expectedResult, $this->sut->handleQuery($query));
+        $this->assertSame($expectedResult, $this->sut->handleQuery($query));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpHandleQuery')]
@@ -45,10 +45,10 @@ final class ExistsWithOperatorAdminTest extends QueryHandlerTestCase
         $query = Query::create(['licNo' => $licNo]);
 
         $organisation = m::mock(Organisation::class);
-        $organisation->expects('hasOperatorAdmin')->andReturn($isOperatorAdmin);
+        $organisation->expects('hasOperatorAdmin')->withNoArgs()->andReturn($isOperatorAdmin);
 
         $licence = m::mock(LicenceEntity::class);
-        $licence->expects('getOrganisation')->andReturn($organisation);
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
 
         $this->repoMap['Licence']->expects('fetchByLicNoWithoutAdditionalData')->with($licNo)->andReturn($licence);
 
@@ -57,7 +57,7 @@ final class ExistsWithOperatorAdminTest extends QueryHandlerTestCase
             'hasOperatorAdmin' => $isOperatorAdmin,
         ];
 
-        $this->assertEquals($expectedResult, $this->sut->handleQuery($query));
+        $this->assertSame($expectedResult, $this->sut->handleQuery($query));
     }
 
     public static function dpHandleQuery(): \Iterator

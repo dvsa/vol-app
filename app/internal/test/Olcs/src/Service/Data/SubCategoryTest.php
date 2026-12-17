@@ -9,14 +9,14 @@ use CommonTest\Common\Service\Data\AbstractListDataServiceTestCase;
 use Dvsa\Olcs\Transfer\Query\SubCategory\GetList as Qry;
 use Olcs\Service\Data\SubCategory;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Service\Data\SubCategory::class)]
 final class SubCategoryTest extends AbstractListDataServiceTestCase
 {
     public const int CAT_ID = 8001;
 
-    /** @var SubCategory */
-    private $sut;
+    private SubCategory $sut;
 
     protected function setUp(): void
     {
@@ -38,20 +38,20 @@ final class SubCategoryTest extends AbstractListDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function (Qry $dto) use ($params) {
-                    $this->assertEquals($params['sort'], $dto->getSort());
-                    $this->assertEquals($params['order'], $dto->getOrder());
-                    $this->assertEquals('Y', $dto->getIsScanCategory());
-                    $this->assertEquals(null, $dto->getIsDocCategory());
-                    $this->assertEquals(null, $dto->getIsTaskCategory());
-                    $this->assertEquals(self::CAT_ID, $dto->getCategory());
-                    $this->assertEquals('Y', $dto->getIsOnlyWithItems());
+                    $this->assertSame($params['sort'], $dto->getSort());
+                    $this->assertSame($params['order'], $dto->getOrder());
+                    $this->assertSame('Y', $dto->getIsScanCategory());
+                    $this->assertSame(null, $dto->getIsDocCategory());
+                    $this->assertSame(null, $dto->getIsTaskCategory());
+                    $this->assertSame(self::CAT_ID, $dto->getCategory());
+                    $this->assertSame('Y', $dto->getIsOnlyWithItems());
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')->andReturn(true)->once()
-            ->shouldReceive('getResult')->andReturn($results)->once()
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()->andReturn(true)->once()
+            ->shouldReceive('getResult')->withNoArgs()->andReturn($results)->once()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
@@ -60,7 +60,7 @@ final class SubCategoryTest extends AbstractListDataServiceTestCase
             ->setCategory(self::CAT_ID)
             ->setIsOnlyWithItems(true);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData([]));
+        $this->assertSame($results['results'], $this->sut->fetchListData([]));
     }
 
     public function testFetchListDataCache(): void
@@ -74,7 +74,7 @@ final class SubCategoryTest extends AbstractListDataServiceTestCase
         $this->sut->setCategory(self::CAT_ID);
         $this->sut->setData(self::CAT_ID, $data);
 
-        $this->assertEquals([9999 => 'EXPECTED'], $this->sut->fetchListOptions());
+        $this->assertSame([9999 => 'EXPECTED'], $this->sut->fetchListOptions());
     }
 
     public function testFetchListDataWithException(): void
@@ -86,8 +86,8 @@ final class SubCategoryTest extends AbstractListDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')->andReturn(false)->once()
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()->andReturn(false)->once()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
@@ -99,7 +99,7 @@ final class SubCategoryTest extends AbstractListDataServiceTestCase
 
     public function testFormatData(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             [
                 1 => 'foo',
                 2 => 'bar'

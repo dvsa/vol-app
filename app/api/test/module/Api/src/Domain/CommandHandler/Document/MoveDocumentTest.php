@@ -46,17 +46,18 @@ final class MoveDocumentTest extends AbstractCommandHandlerTestCase
         $this->expectedSideEffect(CopyDocumentCmd::class, $data, $copyResult);
 
         $this->repoMap['Document']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(2)
             ->andReturn('document')
             ->shouldReceive('delete')
             ->with('document')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);
         $res = $result->toArray();
-        $this->assertEquals(111, $res['id']['document111']);
-        $this->assertEquals('Document(s) moved', $res['messages'][0]);
+        $this->assertSame(111, $res['id']['document111']);
+        $this->assertSame('Document(s) moved', $res['messages'][0]);
     }
 }

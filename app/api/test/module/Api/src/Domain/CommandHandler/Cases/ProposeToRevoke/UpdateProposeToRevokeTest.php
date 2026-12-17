@@ -98,7 +98,7 @@ final class UpdateProposeToRevokeTest extends AbstractCommandHandlerTestCase
                         $savedProposeToRevoke->getAssignedCaseworker()
                     );
                     $this->assertSame($data['closedDate'], $savedProposeToRevoke->getClosedDate()->format('Y-m-d'));
-                    $this->assertEquals($data['comment'], $savedProposeToRevoke->getComment());
+                    $this->assertSame($data['comment'], $savedProposeToRevoke->getComment());
                 }
             );
 
@@ -120,6 +120,6 @@ final class UpdateProposeToRevokeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

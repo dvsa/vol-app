@@ -29,7 +29,7 @@ final class RuleAdminTest extends QueryHandlerTestCase
         $query = Query::create(['id' => 1]);
 
         $mockRuleList = m::mock();
-        $mockRuleList->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockRuleList->shouldReceive('serialize')->with([])->once()->andReturn('foo');
 
         $this->repoMap['DataRetentionRule']
             ->shouldReceive('fetchAllRules')

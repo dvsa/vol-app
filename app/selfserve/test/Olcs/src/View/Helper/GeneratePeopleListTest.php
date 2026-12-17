@@ -30,7 +30,7 @@ final class GeneratePeopleListTest extends MockeryTestCase
 
         $response = $sut($this->getTestPeopleArray(0), 'single');
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 [
                     'label' => 'single',
@@ -50,7 +50,7 @@ final class GeneratePeopleListTest extends MockeryTestCase
 
         $response = $sut($this->getTestPeopleArray(1), 'single');
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 [
                     'label' => 'single',
@@ -70,7 +70,7 @@ final class GeneratePeopleListTest extends MockeryTestCase
 
         $response = $sut($this->getTestPeopleArray(2), 'multiple');
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 [
                     'label' => 'multiple',
@@ -94,7 +94,7 @@ final class GeneratePeopleListTest extends MockeryTestCase
 
         $response = $sut->render($this->getTestPeopleArray(0), 'single');
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 [
                     'label' => 'single',
@@ -114,7 +114,7 @@ final class GeneratePeopleListTest extends MockeryTestCase
 
         $response = $sut->render($this->getTestPeopleArray(1), 'single');
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 [
                     'label' => 'single',
@@ -134,7 +134,7 @@ final class GeneratePeopleListTest extends MockeryTestCase
 
         $response = $sut->render($this->getTestPeopleArray(2), 'multiple');
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 [
                     'label' => 'multiple',

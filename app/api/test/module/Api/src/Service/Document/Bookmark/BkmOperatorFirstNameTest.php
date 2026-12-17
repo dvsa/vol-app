@@ -18,6 +18,6 @@ final class BkmOperatorFirstNameTest extends \PHPUnit\Framework\TestCase
     public function testRender(): void
     {
         $bookmark = new Sut();
-        $this->assertEquals('Sir or Madam', $bookmark->render());
+        $this->assertSame('Sir or Madam', $bookmark->render());
     }
 }

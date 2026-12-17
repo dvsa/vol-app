@@ -31,7 +31,7 @@ final class TableRequiredValidatorTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('providerIsValid')]
     public function testIsValid($value, $context, $expected): void
     {
-        $this->assertEquals($expected, $this->validator->isValid($value, $context));
+        $this->assertSame($expected, $this->validator->isValid($value, $context));
     }
 
     /**
@@ -55,7 +55,7 @@ final class TableRequiredValidatorTest extends MockeryTestCase
     {
         $validator = new TableRequiredValidator(['rowsRequired' => 2]);
 
-        $this->assertEquals(true, $validator->isValid(null, ['rows' => 2]));
-        $this->assertEquals(false, $validator->isValid(null, ['rows' => 1]));
+        $this->assertSame(true, $validator->isValid(null, ['rows' => 2]));
+        $this->assertSame(false, $validator->isValid(null, ['rows' => 1]));
     }
 }

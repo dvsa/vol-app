@@ -26,7 +26,7 @@ final class InputTest extends TestCase
         $sut->setFilterChain($mockFilterChain);
 
         $sut->setValue($value);
-        $this->assertEquals($filtered, $sut->getValue());
+        $this->assertSame($filtered, $sut->getValue());
 
         //assert only filtered once
         $sut->getValue();
@@ -48,10 +48,10 @@ final class InputTest extends TestCase
 
         $returned1 = $sut->setValue($value);
         $this->assertInstanceOf(Input::class, $returned1);
-        $this->assertEquals($filtered, $sut->getValue());
+        $this->assertSame($filtered, $sut->getValue());
 
         $returned2 = $sut->setValue($value2);
         $this->assertInstanceOf(Input::class, $returned2);
-        $this->assertEquals($filtered2, $sut->getValue());
+        $this->assertSame($filtered2, $sut->getValue());
     }
 }

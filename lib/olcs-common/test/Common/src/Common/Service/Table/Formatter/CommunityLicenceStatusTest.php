@@ -30,14 +30,14 @@ final class CommunityLicenceStatusTest extends MockeryTestCase
         $this->sut = new CommunityLicenceStatus($this->urlHelper, $router, $request);
 
         $mockRouteMatch = m::mock(\Laminas\Router\RouteMatch::class)
-            ->shouldReceive('getMatchedRouteName')
+            ->expects('getMatchedRouteName')->withNoArgs()
             ->andReturn('route')
             ->getMock();
 
-        $request->shouldReceive('getQuery')
+        $request->shouldReceive('getQuery')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('toArray')
+                    ->shouldReceive('toArray')->withNoArgs()
                     ->once()
                     ->andReturn(['foo' => 'bar'])
                     ->getMock()
@@ -45,7 +45,7 @@ final class CommunityLicenceStatusTest extends MockeryTestCase
             ->once();
 
         $router
-            ->shouldReceive('match')
+            ->expects('match')
             ->with($request)
             ->andReturn($mockRouteMatch)
             ->getMock();
@@ -58,12 +58,12 @@ final class CommunityLicenceStatusTest extends MockeryTestCase
     public function testFormat($data, $url): void
     {
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with('route', ['child_id' => $data['id'], 'action' => 'edit'], ['query' => ['foo' => 'bar']], true)
             ->andReturn('the_url')
             ->getMock();
 
-        $this->assertEquals(
+        $this->assertSame(
             $url,
             $this->sut->format($data, [])
         );

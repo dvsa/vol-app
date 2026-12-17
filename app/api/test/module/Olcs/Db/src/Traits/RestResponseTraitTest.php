@@ -73,18 +73,20 @@ final class RestResponseTraitTest extends \PHPUnit\Framework\TestCase
 
         $mockResponse->shouldReceive('setStatusCode')
             ->once()
-            ->with($expected['code']);
+            ->with($expected['code'])
+            ->andReturnNull();
 
         $mockResponse->shouldReceive('setContent')
             ->once()
-            ->with($expectedContent);
+            ->with($expectedContent)
+            ->andReturnNull();
 
-        $mockResponse->shouldReceive('getReasonPhrase')
+        $mockResponse->expects('getReasonPhrase')->withNoArgs()
             ->andReturn($expected['reasonPhrase']);
 
         $trait = m::mock(RestResponseTraitStub::class)->makePartial();
 
-        $trait->shouldReceive('getNewResponse')
+        $trait->shouldReceive('getNewResponse')->withNoArgs()
             ->once()
             ->andReturn($mockResponse);
 
@@ -94,7 +96,7 @@ final class RestResponseTraitTest extends \PHPUnit\Framework\TestCase
             3 => $trait->respond($input[0], $input[1], $input[2]),
         };
 
-        $this->assertEquals($response, $mockResponse);
+        $this->assertSame($response, $mockResponse);
     }
 
     /**

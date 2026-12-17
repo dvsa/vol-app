@@ -17,12 +17,12 @@ final class VehicleVrmTest extends MockeryTestCase
     {
         /** @var VehicleVrm $sut */
         $sut = m::mock(VehicleVrm::class)->makePartial()
-            ->shouldReceive('getName')->once()->andReturn('unit_Name')
+            ->shouldReceive('getName')->withNoArgs()->once()->andReturn('unit_Name')
             ->getMock();
 
         $actual = $sut->getInputSpecification();
 
-        $this->assertEquals('unit_Name', $actual['name']);
+        $this->assertSame('unit_Name', $actual['name']);
         $this->assertTrue($actual['required']);
 
         $notEmptyValidator = current($actual['validators']);

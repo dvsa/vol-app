@@ -15,13 +15,9 @@ use Mockery as m;
 
 final class SignatureReviewServiceTest extends MockeryTestCase
 {
-    /**
-     * @var SignatureReviewService
-     */
-    protected $sut;
+    private SignatureReviewService $sut;
 
-    /** @var TranslatorInterface */
-    protected $translator;
+    private TranslatorInterface&m\MockInterface $translator;
 
     #[\Override]
     public function setUp(): void
@@ -29,7 +25,7 @@ final class SignatureReviewServiceTest extends MockeryTestCase
         $this->translator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->translator);
 
@@ -39,24 +35,26 @@ final class SignatureReviewServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('physicalSignatureDataProvider')]
     public function testPhysicalSignature(mixed $data, mixed $expected): void
     {
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with($expected['markup'])
             ->andReturn($expected['markup'] . '-translated');
 
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with($expected['signature_address'])
             ->andReturn($expected['signature_address'] . '-translated');
 
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with('markup-application_undertakings_signature')
             ->andReturn('markup-application_undertakings_signature-translated');
 
         $signatureType = m::mock(RefData::class);
-        $signatureType->shouldReceive('getId')
+        $signatureType->expects('getId')->withNoArgs()
             ->andReturn(RefData::SIG_PHYSICAL_SIGNATURE);
 
         $organisation = m::mock(Organisation::class);
-        $organisation->shouldReceive('getType->getId')->andReturn($data['org_type']);
+        $type = m::mock(RefData::class);
+        $organisation->expects('getType')->withNoArgs()->andReturn($type);
+        $type->expects('getId')->withNoArgs()->andReturn($data['org_type']);
 
         $markup = $this->sut->getConfigFromData([
             'signatureType' => $signatureType,
@@ -69,22 +67,22 @@ final class SignatureReviewServiceTest extends MockeryTestCase
             'markup' => "markup-application_undertakings_signature-translated"
         ];
 
-        $this->assertEquals($expected, $markup);
+        $this->assertSame($expected, $markup);
     }
 
     public function testDigitalSignature(): void
     {
         $signature = m::mock(DigitalSignature::class);
-        $signature->shouldReceive('getSignatureName')->andReturn('test-name');
-        $signature->shouldReceive('getDateOfBirth')->andReturn("2019-01-29");
-        $signature->shouldReceive('getCreatedOn')->andReturn("2019-01-29");
+        $signature->expects('getSignatureName')->withNoArgs()->andReturn('test-name');
+        $signature->expects('getDateOfBirth')->withNoArgs()->andReturn("2019-01-29");
+        $signature->expects('getCreatedOn')->with(true)->andReturn("2019-01-29");
 
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with('markup-signature-digital')
             ->andReturn('%s__%s__%s__translated');
 
         $signatureType = m::mock(RefData::class);
-        $signatureType->shouldReceive('getId')
+        $signatureType->expects('getId')->withNoArgs()
             ->andReturn(RefData::SIG_DIGITAL_SIGNATURE);
 
         $markup = $this->sut->getConfigFromData([
@@ -93,7 +91,7 @@ final class SignatureReviewServiceTest extends MockeryTestCase
         ]);
         $expected = ['markup' => "test-name__29 Jan 2019__29 Jan 2019__translated"];
 
-        $this->assertEquals($expected, $markup);
+        $this->assertSame($expected, $markup);
     }
 
     public static function physicalSignatureDataProvider(): \Iterator

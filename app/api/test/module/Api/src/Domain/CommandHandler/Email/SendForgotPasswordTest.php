@@ -17,10 +17,11 @@ use Dvsa\Olcs\Email\Service\TemplateRenderer;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Laminas\I18n\Translator\LoaderPluginManager;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
 
 final class SendForgotPasswordTest extends AbstractCommandHandlerTestCase
 {
-    public $translationLoader;
+    public TranslationLoader&m\MockInterface $translationLoader;
     public function setUp(): void
     {
         $this->sut = new SendForgotPassword();
@@ -72,13 +73,15 @@ final class SendForgotPasswordTest extends AbstractCommandHandlerTestCase
 
         $user = m::mock(UserEntity::class);
         $user->expects('getId')->withNoArgs()->andReturn($userId);
-        $user->expects('getContactDetails->getEmailAddress')->andReturn($emailAddress);
-        $user->expects('getLoginId')->andReturn($loginId);
-        $user->expects('getTranslateToWelsh')->andReturn($translateToWelsh);
+        $contactDetails = m::mock(ContactDetails::class);
+        $user->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails);
+        $contactDetails->expects('getEmailAddress')->withNoArgs()->andReturn($emailAddress);
+        $user->expects('getLoginId')->withNoArgs()->andReturn($loginId);
+        $user->expects('getTranslateToWelsh')->withNoArgs()->andReturn($translateToWelsh);
 
         $userPasswordReset = m::mock(UserPasswordResetEntity::class);
-        $userPasswordReset->expects('getUser')->andReturn($user);
-        $userPasswordReset->expects('getConfirmation')->andReturn($confirmation);
+        $userPasswordReset->expects('getUser')->withNoArgs()->andReturn($user);
+        $userPasswordReset->expects('getConfirmation')->withNoArgs()->andReturn($confirmation);
 
         $this->repoMap['UserPasswordReset']->expects('fetchById')
             ->with($resetId)
@@ -95,7 +98,8 @@ final class SendForgotPasswordTest extends AbstractCommandHandlerTestCase
                     'resetUrl' => $resetUrl,
                 ],
                 'default'
-            );
+            )
+            ->andReturnNull();
 
         $emailMessage = 'Email sent';
         $emailResult = new Result();

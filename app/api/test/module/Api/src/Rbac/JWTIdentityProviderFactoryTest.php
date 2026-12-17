@@ -14,6 +14,7 @@ use Laminas\ServiceManager\ServiceManager;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\OlcsTest\MocksServicesTrait;
+use Dvsa\Olcs\Api\Domain\RepositoryServiceManager;
 
 /**
  * Class JWTIdentityProviderFactoryTest
@@ -23,10 +24,7 @@ final class JWTIdentityProviderFactoryTest extends MockeryTestCase
 {
     use MocksServicesTrait;
 
-    /**
-     * @var JWTIdentityProviderFactory
-     */
-    protected $sut;
+    private JWTIdentityProviderFactory $sut;
 
     #[\Override]
     public function setUp(): void
@@ -53,7 +51,7 @@ final class JWTIdentityProviderFactoryTest extends MockeryTestCase
 
         // Expectations
         $repositoryServiceManager = $this->repositoryServiceManager();
-        $repositoryServiceManager->expects('get')->with('User')->andReturn(m::mock(User::class));
+        $repositoryServiceManager->shouldAllowMockingMethod('get')->expects('get')->with('User')->andReturn(m::mock(User::class));
 
         // Execute
         $result = $this->sut->__invoke($this->serviceManager(), null);
@@ -62,7 +60,7 @@ final class JWTIdentityProviderFactoryTest extends MockeryTestCase
         $this->assertInstanceOf(JWTIdentityProvider::class, $result);
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new JWTIdentityProviderFactory();
     }

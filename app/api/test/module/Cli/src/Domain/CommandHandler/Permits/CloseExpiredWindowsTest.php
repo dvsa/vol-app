@@ -35,15 +35,15 @@ final class CloseExpiredWindowsTest extends AbstractCommandHandlerTestCase
         $command = CloseExpiredWindowsCmd::create($params);
 
         $w1 = m::mock(PermitWindowEntity::class);
-        $w1->shouldReceive('getId')
+        $w1->expects('getId')->withNoArgs()
             ->andReturn($w1Id);
 
         $w2 = m::mock(PermitWindowEntity::class);
-        $w2->shouldReceive('getId')
+        $w2->expects('getId')->withNoArgs()
             ->andReturn($w2Id);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('fetchWindowsToBeClosed')
+            ->expects('fetchWindowsToBeClosed')
             ->with(m::type(\DateTime::class), $params['since'])
             ->andReturn([$w1, $w2]);
 
@@ -73,7 +73,7 @@ final class CloseExpiredWindowsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWhenNoWindowsToBeClosed(): void
@@ -83,7 +83,7 @@ final class CloseExpiredWindowsTest extends AbstractCommandHandlerTestCase
         $command = CloseExpiredWindowsCmd::create($params);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('fetchWindowsToBeClosed')
+            ->expects('fetchWindowsToBeClosed')
             ->with(m::type(\DateTime::class), $params['since'])
             ->andReturn([]);
 
@@ -96,6 +96,6 @@ final class CloseExpiredWindowsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

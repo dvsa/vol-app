@@ -30,7 +30,7 @@ final class OriginalCopyTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'LICENCE',
             $bookmark->render()
         );
@@ -45,7 +45,7 @@ final class OriginalCopyTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'CERTIFIED TRUE COPY',
             $bookmark->render()
         );

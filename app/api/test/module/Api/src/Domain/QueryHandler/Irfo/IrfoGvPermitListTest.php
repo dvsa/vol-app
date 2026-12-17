@@ -40,17 +40,17 @@ final class IrfoGvPermitListTest extends QueryHandlerTestCase
             ->getMock();
 
         $this->repoMap['IrfoGvPermit']
-            ->shouldReceive('fetchList')
+            ->expects('fetchList')
             ->with($query, \Doctrine\ORM\Query::HYDRATE_OBJECT)
             ->andReturn([$entity])
             //
             ->shouldReceive('fetchCount')
-            ->with($query)
+            ->with($query)->once()
             ->andReturn(2);
 
         $actual = $this->sut->handleQuery($query);
 
-        $this->assertEquals(2, $actual['count']);
-        $this->assertEquals(['SERIALIZED'], $actual['result']);
+        $this->assertSame(2, $actual['count']);
+        $this->assertSame(['SERIALIZED'], $actual['result']);
     }
 }

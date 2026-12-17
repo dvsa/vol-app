@@ -35,13 +35,14 @@ final class GetSingleTest extends QueryHandlerTestCase
         $query = Query::create(['id' => 1066]);
 
         $mockTmEmployment = m::mock(\Dvsa\Olcs\Api\Entity\Tm\TmEmployment::class);
-        $mockTmEmployment->shouldReceive('serialize')->once()->andReturn(['foo' => 'bar']);
+        $mockTmEmployment->shouldReceive('serialize')
+            ->with(['contactDetails' => ['address' => ['countryCode']]])->once()->andReturn(['foo' => 'bar']);
 
         $this->repoMap['TmEmployment']->shouldReceive('fetchUsingId')->with($query)->once()
             ->andReturn($mockTmEmployment);
 
         $result = $this->sut->handleQuery($query)->serialize();
 
-        $this->assertEquals(['foo' => 'bar'], $result);
+        $this->assertSame(['foo' => 'bar'], $result);
     }
 }

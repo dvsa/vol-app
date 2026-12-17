@@ -41,7 +41,7 @@ final class TypeOfLicenceTest extends QueryHandlerTestCase
             ->once()
             ->with([])
             ->andReturn(['foo' => 'bar'])
-            ->shouldReceive('canBecomeSpecialRestricted')
+            ->shouldReceive('canBecomeSpecialRestricted')->withNoArgs()
             ->once()
             ->andReturn(true);
 
@@ -60,6 +60,6 @@ final class TypeOfLicenceTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

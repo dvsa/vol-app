@@ -30,7 +30,8 @@ final class GenericAnswerSaverTest extends MockeryTestCase
         $baseAnswerSaver = m::mock(BaseAnswerSaver::class);
         $baseAnswerSaver->shouldReceive('save')
             ->with($qaContext, $postData)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $genericAnswerSaver = new GenericAnswerSaver($baseAnswerSaver);
         $genericAnswerSaver->save($qaContext, $postData);

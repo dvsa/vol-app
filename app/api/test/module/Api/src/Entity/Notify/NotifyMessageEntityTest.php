@@ -16,7 +16,7 @@ use Dvsa\OlcsTest\Api\Entity\Abstracts\EntityTester;
  *
  * Initially auto-generated but won't be overridden
  */
-class NotifyMessageEntityTest extends EntityTester
+final class NotifyMessageEntityTest extends EntityTester
 {
     /**
      * Define the entity to test
@@ -53,9 +53,6 @@ class NotifyMessageEntityTest extends EntityTester
 
     public function testDatetimeTypeIsRestored(): void
     {
-        if (!Type::hasType('datetime')) {
-            $this->markTestSkipped('no datetime type registered');
-        }
         $before = Type::getType('datetime')::class;
 
         $this->testRequestedOnSurvivesTheAppDateTimeType();

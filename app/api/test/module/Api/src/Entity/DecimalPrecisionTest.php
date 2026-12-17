@@ -29,7 +29,7 @@ use PHPUnit\Framework\TestCase;
  * Needs no database: the EntityManager is built from the entity attributes alone,
  * reusing the loader written for phpstan-doctrine.
  */
-class DecimalPrecisionTest extends TestCase
+final class DecimalPrecisionTest extends TestCase
 {
     #[Group('entity-decimal-precision')]
     public function testEveryDecimalColumnDeclaresPrecisionAndScale(): void

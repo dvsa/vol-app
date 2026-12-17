@@ -55,7 +55,7 @@ final class DocumentAnalysisTest extends RepositoryTestCase
     public function testFetchByTokenReturnsNullWhenNoRowMatches(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getOneOrNullResult')->andReturnNull();
+        $qb->stubbedQuery()->expects('getOneOrNullResult')->with(1)->andReturnNull();
 
         $this->assertNull($this->sut->fetchByToken((new UuidV7())->toBinary()));
     }
@@ -67,7 +67,7 @@ final class DocumentAnalysisTest extends RepositoryTestCase
         $this->assertIsString($token);
 
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getOneOrNullResult')->andReturnNull();
+        $qb->stubbedQuery()->expects('getOneOrNullResult')->with(1)->andReturnNull();
 
         $this->sut->fetchByToken($token);
 
@@ -261,7 +261,7 @@ final class DocumentAnalysisTest extends RepositoryTestCase
     public function testRecordAssessmentStatus(): void
     {
         $user = m::mock(User::class);
-        $user->allows('getId')->andReturn(99);
+        $user->expects('getId')->withNoArgs()->andReturn(99);
 
         $qb = $this->expectEntityManagerQb();
         $qb->stubbedQuery()->expects('execute')->withNoArgs()->andReturn(1);
@@ -288,7 +288,7 @@ final class DocumentAnalysisTest extends RepositoryTestCase
     public function testRecordAssessmentStatusReturnsZeroWhenNoSuccessfulAnalysisMatches(): void
     {
         $user = m::mock(User::class);
-        $user->allows('getId')->andReturn(99);
+        $user->expects('getId')->withNoArgs()->andReturn(99);
 
         $qb = $this->expectEntityManagerQb();
         $qb->stubbedQuery()->expects('execute')->withNoArgs()->andReturn(0);
@@ -305,7 +305,7 @@ final class DocumentAnalysisTest extends RepositoryTestCase
     public function testRecordInitialAssessmentStatus(): void
     {
         $user = m::mock(User::class);
-        $user->allows('getId')->andReturn(99);
+        $user->expects('getId')->withNoArgs()->andReturn(99);
 
         $qb = $this->expectEntityManagerQb();
         $qb->stubbedQuery()->expects('execute')->withNoArgs()->andReturn(1);
@@ -335,7 +335,7 @@ final class DocumentAnalysisTest extends RepositoryTestCase
     public function testRecordInitialAssessmentStatusMatchesAPendingRow(): void
     {
         $user = m::mock(User::class);
-        $user->allows('getId')->andReturn(99);
+        $user->expects('getId')->withNoArgs()->andReturn(99);
 
         $qb = $this->expectEntityManagerQb();
         $qb->stubbedQuery()->expects('execute')->withNoArgs()->andReturn(1);
@@ -347,7 +347,7 @@ final class DocumentAnalysisTest extends RepositoryTestCase
     public function testRecordInitialAssessmentStatusReturnsZeroWhenNoSuccessfulUndecidedAnalysisMatches(): void
     {
         $user = m::mock(User::class);
-        $user->allows('getId')->andReturn(99);
+        $user->expects('getId')->withNoArgs()->andReturn(99);
 
         $qb = $this->expectEntityManagerQb();
         $qb->stubbedQuery()->expects('execute')->withNoArgs()->andReturn(0);

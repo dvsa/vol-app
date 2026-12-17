@@ -44,20 +44,20 @@ final class CloseTasksTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['ids' => [123, 321]]);
 
         $task1 = m::mock(\Dvsa\Olcs\Api\Entity\Task\Task::class);
-        $task1->shouldReceive('setIsClosed')->once()->with('Y');
+        $task1->shouldReceive('setIsClosed')->once()->with('Y')->andReturnNull();
         $task2 = m::mock(\Dvsa\Olcs\Api\Entity\Task\Task::class);
-        $task2->shouldReceive('setIsClosed')->once()->with('Y');
+        $task2->shouldReceive('setIsClosed')->once()->with('Y')->andReturnNull();
 
-        $this->repoMap['Task']->shouldReceive('fetchById')
+        $this->repoMap['Task']->expects('fetchById')
             ->with(123)
             ->andReturn($task1)
             ->shouldReceive('fetchById')
-            ->with(321)
+            ->with(321)->once()
             ->andReturn($task2)
             ->shouldReceive('save')
-            ->with($task1)
+            ->with($task1)->once()->andReturnNull()
             ->shouldReceive('save')
-            ->with($task2);
+            ->with($task2)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -68,6 +68,6 @@ final class CloseTasksTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

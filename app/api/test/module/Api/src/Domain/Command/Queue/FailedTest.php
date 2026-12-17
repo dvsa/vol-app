@@ -24,7 +24,7 @@ final class FailedTest extends \PHPUnit\Framework\TestCase
 
         $this->assertSame($item, $command->getItem());
         $this->assertSame($lastErr, $command->getLastError());
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'item' => $item,
                 'lastError' => $lastErr,
