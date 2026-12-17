@@ -8,7 +8,13 @@ $(function () {
   var resultsKey = $("#resultsKey").val();
   var translationVar = $("#translationVar").val();
   var longTextMode = $("#longTextMode").val() === "1";
-  var rows = [];
+
+  // A rejected save redraws the modal from the server, which would bring back the stored wording
+  var draft = OLCS.translationKeyDraft;
+  delete OLCS.translationKeyDraft;
+  if (draft && (draft.addedit !== addedit || draft.id !== $("#id").val())) {
+    draft = null;
+  }
 
   function showNotes(notes) {
     var list = $("#translationNotes")
@@ -65,10 +71,10 @@ $(function () {
     }
   }
 
-  function fromHtml(row, notes) {
-    var imported = EditorJsGovukFrontend.fromHtml(row[translationVar] || "");
+  function fromHtml(language, html, notes) {
+    var imported = EditorJsGovukFrontend.fromHtml(html || "");
     imported.warnings.forEach(function (warning) {
-      notes.push(row.language.isoCode + ": " + warning);
+      notes.push(language + ": " + warning);
     });
     return { blocks: imported.blocks };
   }
@@ -87,11 +93,11 @@ $(function () {
       var format = response.format || "text";
       var contents = {};
       var notes = [];
-      rows = response[resultsKey] || [];
-      rows.forEach(function (row) {
-        contents[row.language.isoCode] =
+      (response[resultsKey] || []).forEach(function (row) {
+        var language = row.language.isoCode;
+        contents[language] =
           format === "editorjs"
-            ? row.contentJson || fromHtml(row, notes)
+            ? row.contentJson || fromHtml(language, row[translationVar], notes)
             : row[translationVar];
       });
       $("#description").val(response.description || "");
@@ -107,11 +113,31 @@ $(function () {
     });
   }
 
+  function showDraft() {
+    var contents = {};
+    $.each(draft.contents, function (language, content) {
+      contents[language] =
+        draft.format === "editorjs" && content ? JSON.parse(content) : content;
+    });
+    $("#translationKey").val(draft.translationKey);
+    $("#description").val(draft.description);
+    showLanguages(draft.format, contents);
+    $("#convertTranslation").toggleClass(
+      "js-hidden",
+      !longTextMode || addedit !== "edit" || draft.format !== "text",
+    );
+    showForm();
+  }
+
   $("#convertTranslation").on("click", function () {
     var contents = {};
     var notes = [];
-    rows.forEach(function (row) {
-      contents[row.language.isoCode] = fromHtml(row, notes);
+    $(".langFields").each(function () {
+      var language = $(this).data("language");
+      var html = $("#input-" + language).val();
+      if (html && html.trim() !== "") {
+        contents[language] = fromHtml(language, html, notes);
+      }
     });
     showLanguages("editorjs", contents);
     showNotes(
@@ -158,6 +184,25 @@ $(function () {
       $(this).addClass("current");
       $(".langFields").addClass("js-hidden");
       $("#language-" + $(this).data("lang")).removeClass("js-hidden");
+    })
+    .off("submit.translationKeyModal")
+    .on("submit.translationKeyModal", "form", function () {
+      var contents = {};
+      $(".langFields").each(function () {
+        var language = $(this).data("language");
+        contents[language] = $("#input-" + language).val();
+      });
+      OLCS.translationKeyDraft = {
+        addedit: addedit,
+        id: $("#id").val(),
+        translationKey: $("#translationKey").val(),
+        description: $("#description").val(),
+        format: $("#format").val(),
+        contents: contents,
+      };
+      OLCS.eventEmitter.once("hide:modal", function () {
+        delete OLCS.translationKeyDraft;
+      });
     });
 
   $.get(jsonBaseUrl + "languages", function (result) {
@@ -178,13 +223,15 @@ $(function () {
       );
     });
     fieldset.removeClass("hidden");
-    if (addedit === "edit") {
+    if (addedit !== "edit" && longTextMode) {
+      setupExistingKeyPicker();
+    }
+    if (draft) {
+      showDraft();
+    } else if (addedit === "edit") {
       getTranslatedText();
     } else {
       showLanguages($("#format").val(), {});
-      if (longTextMode) {
-        setupExistingKeyPicker();
-      }
       showForm();
     }
   }).fail(function () {
