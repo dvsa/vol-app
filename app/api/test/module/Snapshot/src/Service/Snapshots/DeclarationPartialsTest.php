@@ -19,6 +19,7 @@ final class DeclarationPartialsTest extends TestCase
         'markup-variation-declaration-*',
         'markup-continuation-full-declaration-*',
         TransportManagerDeclarationReviewService::GB_DECLARATION,
+        TransportManagerDeclarationReviewService::NI_DECLARATION,
     ];
 
     #[DataProvider('dpDeclarations')]
@@ -29,22 +30,29 @@ final class DeclarationPartialsTest extends TestCase
         $this->assertSame($shipped, (new ConverterService())->purifyGovukHtml($shipped));
     }
 
-    public function testTheTmDeclarationShipsTheSameWordingToSelfserveAndTheSnapshot(): void
+    #[DataProvider('dpTmDeclarations')]
+    public function testTheTmDeclarationShipsTheSameWordingToSelfserveAndTheSnapshot(string $key): void
     {
         $this->assertFileEquals(
-            self::COMMON_PARTIALS . '/en_GB/' . TransportManagerDeclarationReviewService::GB_DECLARATION . '.phtml',
-            self::PARTIALS . '/en_GB/' . TransportManagerDeclarationReviewService::GB_DECLARATION . '.phtml'
+            self::COMMON_PARTIALS . '/en_GB/' . $key . '.phtml',
+            self::PARTIALS . '/en_GB/' . $key . '.phtml'
         );
     }
 
     public function testNoNiPartialSharesALongTextKey(): void
     {
-        // An NI text saved on the record would replace such a partial, and NI wording that has slots would lose them
+        // An NI page finds an NI partial before the record's English text, so an admin's edit would never show there
         foreach ([self::PARTIALS, self::COMMON_PARTIALS] as $root) {
             foreach (self::LONG_TEXT as $pattern) {
                 $this->assertSame([], glob($root . '/*_NI/' . $pattern . '.phtml'));
             }
         }
+    }
+
+    public static function dpTmDeclarations(): \Iterator
+    {
+        yield 'GB' => [TransportManagerDeclarationReviewService::GB_DECLARATION];
+        yield 'NI' => [TransportManagerDeclarationReviewService::NI_DECLARATION];
     }
 
     public static function dpDeclarations(): \Iterator

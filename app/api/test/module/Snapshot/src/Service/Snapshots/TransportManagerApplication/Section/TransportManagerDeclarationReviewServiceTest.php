@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace Dvsa\OlcsTest\Snapshot\Service\Snapshots\TransportManagerApplication\Section;
 
 use Dvsa\Olcs\Api\Entity\Application\Application;
-use Dvsa\Olcs\Api\Entity\Licence\Licence;
-use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Entity\Tm\TransportManagerApplication;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
@@ -39,56 +37,16 @@ final class TransportManagerDeclarationReviewServiceTest extends MockeryTestCase
         $this->sut = new TransportManagerDeclarationReviewService($abstractReviewServiceServices);
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('dpNi')]
-    public function testNiUsesThePartialForTheTypeWithItsClauses(
-        bool $isTypeInternal,
-        string $goodsOrPsvId,
-        string $expectedMarkupTranslationKey
-    ): void {
-        $this->mockTranslator->expects('translate')
-            ->with('tma-declaration.residency-clause.' . $goodsOrPsvId)
-            ->andReturn('residency');
-        $this->mockTranslator->expects('translate')
-            ->with('tma-declaration.role-clause.' . $goodsOrPsvId)
-            ->andReturn('role');
-        $this->mockTranslator->expects('translate')
-            ->with($expectedMarkupTranslationKey)
-            ->andReturn('translated and replaced [%s] [%s]');
-
-        $goodsOrPsv = m::mock(RefData::class);
-        $goodsOrPsv->expects('getId')->withNoArgs()->andReturn($goodsOrPsvId);
-
-        $application = m::mock(Application::class);
-        $application->expects('getNiFlag')->withNoArgs()->andReturn('Y');
-        $application->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
-
-        $tma = m::mock(TransportManagerApplication::class);
-        $tma->expects('getApplication')->withNoArgs()->andReturn($application);
-        $tma->expects('isTypeInternal')->withNoArgs()->andReturn($isTypeInternal);
-
-        $this->assertSame(
-            ['markup' => 'translated and replaced [residency] [role]'],
-            $this->sut->getConfig($tma)
-        );
-    }
-
-    public static function dpNi(): \Iterator
-    {
-        yield 'internal goods' => [true, Licence::LICENCE_CATEGORY_GOODS_VEHICLE, 'markup-tma-declaration-internal-ni'];
-        yield 'external goods' => [false, Licence::LICENCE_CATEGORY_GOODS_VEHICLE, 'markup-tma-declaration-external-ni'];
-        yield 'internal psv' => [true, Licence::LICENCE_CATEGORY_PSV, 'markup-tma-declaration-internal-ni'];
-        yield 'external psv' => [false, Licence::LICENCE_CATEGORY_PSV, 'markup-tma-declaration-external-ni'];
-    }
-
-    public function testGbUsesTheLongTextRecordAsItIsWhateverTheTypeOrCategory(): void
+    #[\PHPUnit\Framework\Attributes\DataProvider('dpRecords')]
+    public function testUsesTheLongTextRecordAsItIsWhateverTheTypeOrCategory(string $niFlag, string $key): void
     {
         $this->mockTranslator->expects('translate')
-            ->with('markup-tma-tm_declaration')
+            ->with($key)
             ->andReturn('<p class="govuk-body">Keep records for 100% of journeys</p>');
 
         // Nothing else is mocked, so asking for the type or the category would fail the test
         $application = m::mock(Application::class);
-        $application->expects('getNiFlag')->withNoArgs()->andReturn('N');
+        $application->expects('getNiFlag')->withNoArgs()->andReturn($niFlag);
 
         $tma = m::mock(TransportManagerApplication::class);
         $tma->expects('getApplication')->withNoArgs()->andReturn($application);
@@ -97,5 +55,11 @@ final class TransportManagerDeclarationReviewServiceTest extends MockeryTestCase
             ['markup' => '<p class="govuk-body">Keep records for 100% of journeys</p>'],
             $this->sut->getConfig($tma)
         );
+    }
+
+    public static function dpRecords(): \Iterator
+    {
+        yield 'GB' => ['N', 'markup-tma-tm_declaration'];
+        yield 'NI' => ['Y', 'markup-tma-tm_declaration-ni'];
     }
 }

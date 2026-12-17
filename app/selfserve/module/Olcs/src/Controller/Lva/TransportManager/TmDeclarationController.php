@@ -17,7 +17,6 @@ class TmDeclarationController extends AbstractDeclarationController
 {
     protected $declarationMarkup = 'markup-tma-tm_declaration';
 
-    // Not the GB key in the NI language: an NI text saved on the GB Long Text record would replace wording that has slots
     public const string NI_DECLARATION = 'markup-tma-tm_declaration-ni';
 
     /**
@@ -119,22 +118,5 @@ class TmDeclarationController extends AbstractDeclarationController
     protected function getDeclarationMarkup(): string
     {
         return $this->tma['application']['niFlag'] === 'Y' ? self::NI_DECLARATION : $this->declarationMarkup;
-    }
-
-    /**
-     * {@inheritdoc}
-     */
-    #[\Override]
-    protected function getTranslatedDeclarationMarkupParams(TranslationHelperService $translationHelper)
-    {
-        if ($this->tma['application']['niFlag'] !== 'Y') {
-            return [];
-        }
-
-        $translated = $translationHelper->translate(
-            'tma-tm_declaration.residency-clause.' . $this->tma['application']['goodsOrPsv']['id']
-        );
-
-        return [$translated, $translated];
     }
 }

@@ -50,13 +50,17 @@ The short "check your answers" guidance above each declaration (`markup-review-t
 
 ## Transport manager declaration
 
-The GB declaration a transport manager signs is one record, `markup-tma-tm_declaration`. The selfserve declaration page and the GB transport manager snapshot both read it, whether the transport manager is internal or external.
+The declaration a transport manager signs is one record for GB, `markup-tma-tm_declaration`, and one for Northern Ireland, `markup-tma-tm_declaration-ni`. The selfserve declaration page and the transport manager snapshot both read it, whether the transport manager is internal or external.
 
-Northern Ireland is not Long Text. Its wording has slots for the residency and role clauses, filled with `vsprintf`, so it stays as the `markup-tma-tm_declaration-ni` and `markup-tma-declaration-*-ni` partials. The page reads its own NI key, not the GB key in the NI language: an NI text saved on the GB record would otherwise replace the wording that has the slots. `DeclarationPartialsTest` fails if an NI partial shares a Long Text key. The GB record is never passed through `vsprintf`, so an admin can use a `%` in it.
+Northern Ireland has its own key because its wording is different. Like the other Northern Ireland declarations, the wording is on the record's English tab, not in the NI language of the GB record. A Northern Ireland application is always goods, so one record covers it.
 
-The same partial ships in two places because selfserve and the API each render it when no database row exists: `lib/olcs-common/Common/config/language/partials/en_GB/` and the API's snapshot partials. `DeclarationPartialsTest` fails if the two differ.
+Neither record is passed through `translateReplace`, so an admin can use a `%` in it.
 
-The older `tma-tm-declaration-*` Editable Translations entries are no longer read.
+The same partial ships in two places because selfserve and the API each render it when no database row exists: `lib/olcs-common/Common/config/language/partials/en_GB/` and the API's snapshot partials. `DeclarationPartialsTest` fails if the two differ. It also fails if an `en_NI` or `cy_NI` partial shares a Long Text key: a Northern Ireland page finds that partial before the record's English text, so an admin's edit would never show there.
+
+Both records ship in English only. The Welsh snapshot partials they replace held the old, shorter snapshot wording, so a Welsh snapshot shows the English until someone adds Welsh on the record's Welsh tab.
+
+These Editable Translations entries are no longer read: `tma-tm-declaration-*`, `tma-tm_declaration.residency-clause.*`, `tma-declaration.residency-clause.*` and `tma-declaration.role-clause.*`.
 
 ## Heading sizes
 
