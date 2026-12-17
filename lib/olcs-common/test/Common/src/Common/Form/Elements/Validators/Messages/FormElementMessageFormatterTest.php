@@ -206,7 +206,7 @@ final class FormElementMessageFormatterTest extends MockeryTestCase
 
         // Assert
         $provider = $this->sut->getReplacementFor(static::MESSAGE_KEY);
-        $this->assertEquals(static::DEFAULT_MESSAGE, call_user_func($provider));
+        $this->assertSame(static::DEFAULT_MESSAGE, call_user_func($provider));
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -339,7 +339,7 @@ prefix/suffix curly braces so that they no longer get correctly replaced.')]
         $this->sut = $this->setUpSut($this->serviceManager());
         $element = ElementBuilder::anElement()->withType(static::ELEM_TYPE)->build();
         $this->enableReplacementOfMessage(static::MESSAGE_KEY, static::DEFAULT_MESSAGE)->andReturn(static::REPLACEMENT_MESSAGE_WITHOUT_PLACEHOLDER);
-        $this->translator()->shouldReceive('translate')->with(static::DEFAULT_MESSAGE)->andReturn(static::DEFAULT_MESSAGE_TRANSLATED);
+        $this->translator()->expects('translate')->with(static::DEFAULT_MESSAGE)->andReturn(static::DEFAULT_MESSAGE_TRANSLATED);
 
         // Execute
         $formattedMessage = $this->sut->formatElementMessage($element, static::DEFAULT_MESSAGE_TRANSLATED, static::MESSAGE_KEY);
@@ -358,7 +358,7 @@ prefix/suffix curly braces so that they no longer get correctly replaced.')]
         $this->sut->enableReplacementOfMessage(static::MESSAGE_KEY, static::DEFAULT_MESSAGE);
         $this->translator()
             ->shouldReceive('translate')
-            ->with($this->replacementMessageMatching(static::MESSAGE_KEY, static::MISSING_ELEM_TYPE_REPLACEMENT))
+            ->with($this->replacementMessageMatching(static::MESSAGE_KEY, static::MISSING_ELEM_TYPE_REPLACEMENT))->twice()
             ->andReturn(static::REPLACEMENT_MESSAGE_WITHOUT_PLACEHOLDER);
 
         // Execute
@@ -378,7 +378,7 @@ prefix/suffix curly braces so that they no longer get correctly replaced.')]
         $this->sut->enableReplacementOfMessage(static::MESSAGE_KEY, static::DEFAULT_MESSAGE);
         $this->translator()
             ->shouldReceive('translate')
-            ->with(static::DEFAULT_REPLACEMENT_WHERE_ELEMENT_TYPE_DOES_NOT_HAVE_ITS_OWN_TRANSLATION)
+            ->with(static::DEFAULT_REPLACEMENT_WHERE_ELEMENT_TYPE_DOES_NOT_HAVE_ITS_OWN_TRANSLATION)->twice()
             ->andReturn(static::REPLACEMENT_MESSAGE_WITHOUT_PLACEHOLDER);
 
         // Execute
@@ -412,7 +412,7 @@ prefix/suffix curly braces so that they no longer get correctly replaced.')]
         $this->sut = $this->setUpSut($this->serviceManager());
         $element = ElementBuilder::anElement()->build();
         $this->resolveMockService($this->serviceManager(), TranslatorInterface::class)
-            ->shouldReceive('translate')
+            ->expects('translate')
             ->with(static::MESSAGE_WITHOUT_PLACEHOLDER)
             ->andReturn(static::MESSAGE_WITHOUT_PLACEHOLDER_TRANSLATED);
 
@@ -494,7 +494,7 @@ prefix/suffix curly braces so that they no longer get correctly replaced.')]
         $this->sut = $this->setUpSut($this->serviceManager());
         $this->enableReplacementOfMessage(static::MESSAGE_KEY, static::DEFAULT_MESSAGE)->andReturn(static::REPLACEMENT_MESSAGE_WITH_LABEL_PLACEHOLDER);
         $element = ElementBuilder::anElement()->withLabel(static::LABEL)->build();
-        $this->translator()->shouldReceive('translate')->with(static::LABEL)->andReturn(static::LABEL_WITH_HTML);
+        $this->translator()->shouldReceive('translate')->with(static::LABEL)->twice()->andReturn(static::LABEL_WITH_HTML);
 
         // Execute
         $formattedMessage = $this->sut->formatElementMessage($element, static::DEFAULT_MESSAGE, static::MESSAGE_KEY);
@@ -525,7 +525,7 @@ prefix/suffix curly braces so that they no longer get correctly replaced.')]
         // Setup
         $this->sut = $this->setUpSut($this->serviceManager());
         $element = ElementBuilder::anElement()->withShortLabel(static::SHORT_LABEL)->build();
-        $this->translator()->shouldReceive('translate')->with(static::UNTRANSLATED_MESSAGE)->andReturn(static::TRANSLATED_MESSAGE);
+        $this->translator()->expects('translate')->with(static::UNTRANSLATED_MESSAGE)->andReturn(static::TRANSLATED_MESSAGE);
 
         // Execute
         $formattedMessage = $this->sut->formatElementMessage($element, static::UNTRANSLATED_MESSAGE, static::MESSAGE_KEY);

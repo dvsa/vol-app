@@ -79,23 +79,24 @@ final class GrantCommunityLicenceTest extends AbstractCommandHandlerTestCase
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(222);
-        $licence->shouldReceive('canHaveCommunityLicences')
+        $licence->expects('canHaveCommunityLicences')->withNoArgs()
             ->andReturn(true);
 
-        $licence->shouldReceive('getCommunityLics')
+        $licence->expects('getCommunityLics')->withNoArgs()
             ->andReturn($communityLics);
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setLicence($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
         $this->repoMap['CommunityLic']->shouldReceive('save')
             ->once()
-            ->with($pendingRecord);
+            ->with($pendingRecord)
+            ->andReturnNull();
 
         $data = [
             'isBatchReprint' => false,
@@ -117,7 +118,7 @@ final class GrantCommunityLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame($this->refData[CommunityLic::STATUS_ACTIVE], $pendingRecord->getStatus());
         $this->assertSame(date('Y-m-d'), $pendingRecord->getSpecifiedDate()->format('Y-m-d'));
@@ -148,31 +149,34 @@ final class GrantCommunityLicenceTest extends AbstractCommandHandlerTestCase
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(222);
-        $licence->shouldReceive('canHaveCommunityLicences')
+        $licence->expects('canHaveCommunityLicences')->withNoArgs()
             ->andReturn(false);
 
-        $licence->shouldReceive('getCommunityLics')
+        $licence->expects('getCommunityLics')->withNoArgs()
             ->andReturn($communityLics);
 
         $licence->shouldReceive('setTotCommunityLicences')
             ->with(0)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setLicence($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
         $this->repoMap['CommunityLic']->shouldReceive('save')
             ->once()
-            ->with($activeRecord);
+            ->with($activeRecord)
+            ->andReturnNull();
 
         $this->repoMap['Licence']->shouldReceive('save')
             ->once()
-            ->with($licence);
+            ->with($licence)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -184,7 +188,7 @@ final class GrantCommunityLicenceTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame($this->refData[CommunityLic::STATUS_RETURNDED], $activeRecord->getStatus());
         $this->assertSame(date('Y-m-d'), $activeRecord->getExpiredDate()->format('Y-m-d'));

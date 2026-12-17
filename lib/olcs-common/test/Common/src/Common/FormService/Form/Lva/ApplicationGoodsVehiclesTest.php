@@ -7,14 +7,17 @@ namespace CommonTest\Common\FormService\Form\Lva;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\ApplicationGoodsVehicles;
+use Common\FormService\Form\Lva\Application;
+use Common\Service\Helper\FormHelperService;
+use Common\FormService\FormServiceManager;
 
 final class ApplicationGoodsVehiclesTest extends MockeryTestCase
 {
-    protected $sut;
+    private ApplicationGoodsVehicles $sut;
 
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
-    protected $formService;
+    private FormServiceManager&m\MockInterface $formService;
 
     #[\Override]
     protected function setUp(): void
@@ -38,37 +41,28 @@ final class ApplicationGoodsVehiclesTest extends MockeryTestCase
         $mockValidator = m::mock();
 
         // Expectations
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with('Lva\GoodsVehicles')
             ->andReturn($mockForm)
             ->shouldReceive('populateFormTable')
-            ->with($mockTableElement, $mockTable)
+            ->with($mockTableElement, $mockTable)->once()->andReturnNull()
             ->shouldReceive('remove')
             ->once()
-            ->with($mockForm, 'shareInfo');
+            ->with($mockForm, 'shareInfo')
+            ->andReturnNull();
 
-        $mockForm->shouldReceive('get')
+        $mockForm->expects('get')
             ->with('table')
             ->andReturn($mockTableElement);
 
-        $mockForm->shouldReceive('getInputFilter->get->get->getValidatorChain->attach')
-            ->with($mockValidator);
-
         // <<--- START SUT::alterForm
-        $mockApplication = m::mock('\Common\FormService\FormServiceInterface');
+        $mockApplication = m::mock(Application::class);
         $this->formService->setService('lva-application', $mockApplication);
 
-        $mockApplication->shouldReceive('alterForm')
-            ->with($mockForm);
+        $mockApplication->expects('alterForm')
+            ->with($mockForm)
+            ->andReturnNull();
         // <<--- END SUT::alterForm
-
-        $mockTableElement->shouldReceive('get->getValue')
-            ->andReturn(10);
-
-        $mockValidator->shouldReceive('setRows')
-            ->with([10])
-            ->shouldReceive('setCrud')
-            ->with(true);
 
         $form = $this->sut->getForm($mockTable, $isCrudPressed);
 

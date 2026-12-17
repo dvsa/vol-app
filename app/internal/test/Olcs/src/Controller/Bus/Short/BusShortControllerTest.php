@@ -15,13 +15,14 @@ use Laminas\Navigation\Navigation;
 use Olcs\Controller\Bus\Short\BusShortController as Sut;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 /**
  * Bus Short Controller Test
  */
 final class BusShortControllerTest extends MockeryTestCase
 {
-    protected $sut;
+    private $sut;
 
     #[\Override]
     public function setUp(): void
@@ -48,30 +49,31 @@ final class BusShortControllerTest extends MockeryTestCase
             ->makePartial()
             ->shouldAllowMockingProtectedMethods();
 
-        $response = m::mock();
-        $response->shouldReceive('getResult')
+        $response = m::mock(Response::class);
+        $response->shouldReceive('getResult')->withNoArgs()
             ->once()
             ->andReturn($data);
 
         $busRegId = 56;
         $params = m::mock()
-            ->shouldReceive('fromRoute')->with('busRegId')->andReturn($busRegId)
+            ->expects('fromRoute')->with('busRegId')->andReturn($busRegId)
             ->getMock();
 
         $this->sut
-            ->shouldReceive('handleQuery')
+            ->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->once()
             ->andReturn($response);
 
         $this->sut
-            ->shouldReceive('params')
+            ->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()
             ->once()
             ->andReturn($params);
 
         $mockForm = m::mock(\Laminas\Form\Form::class);
         $mockForm->shouldReceive('setOption')
             ->times($readonly ? 1 : 0)
-            ->with('readonly', true);
+            ->with('readonly', true)
+            ->andReturnNull();
 
         $result = $this->sut->alterFormForEdit($mockForm, []);
 

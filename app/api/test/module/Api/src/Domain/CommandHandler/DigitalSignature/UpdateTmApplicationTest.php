@@ -68,7 +68,7 @@ final class UpdateTmApplicationTest extends AbstractCommandHandlerTestCase
             $application->expects($updateMethod)->with(
                 $this->refData[RefData::SIG_DIGITAL_SIGNATURE],
                 $this->references[DigitalSignatureEntity::class][$digitalSignatureId]
-            );
+            )->andReturnNull();
         }
 
         $this->repoMap['TransportManagerApplication']->expects('fetchById')
@@ -76,7 +76,8 @@ final class UpdateTmApplicationTest extends AbstractCommandHandlerTestCase
             ->andReturn($application);
 
         $this->repoMap['TransportManagerApplication']->expects('save')
-            ->with(m::type(TmApplicationEntity::class));
+            ->with(m::type(TmApplicationEntity::class))
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             SubmitApplicationCmd::class,
@@ -89,7 +90,7 @@ final class UpdateTmApplicationTest extends AbstractCommandHandlerTestCase
         );
 
         $result = $this->sut->handleCommand($cmd);
-        $this->assertEquals($this->expectedResultMessages(), $result->getMessages());
+        $this->assertSame($this->expectedResultMessages(), $result->getMessages());
     }
 
     public static function dpRoleProvider(): \Iterator

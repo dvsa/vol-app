@@ -24,7 +24,7 @@ final class AddTagsTest extends \PHPUnit\Framework\TestCase
     {
         $helper = new AddTags();
         $output = $helper->__invoke($input);
-        $this->assertEquals($expected, $output);
+        $this->assertSame($expected, $output);
     }
 
     /**

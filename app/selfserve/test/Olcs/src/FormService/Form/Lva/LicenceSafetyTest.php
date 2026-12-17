@@ -8,6 +8,8 @@ use Laminas\Form\Form;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\LicenceSafety;
+use Common\FormService\FormServiceManager;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Licence Safety Test
@@ -16,11 +18,11 @@ use Olcs\FormService\Form\Lva\LicenceSafety;
  */
 final class LicenceSafetyTest extends MockeryTestCase
 {
-    protected $sut;
+    private LicenceSafety $sut;
 
-    protected $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void
@@ -44,21 +46,22 @@ final class LicenceSafetyTest extends MockeryTestCase
                 ->shouldReceive('setAttribute')
                 ->with('class', 'govuk-button')
                 ->once()
+                ->andReturnNull()
                 ->getMock()
             )
             ->once()
             ->getMock();
 
         $mockForm = m::mock();
-        $mockForm->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $mockForm->expects('get')->with('form-actions')->andReturn($formActions);
 
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with('Lva\Safety')
             ->andReturn($mockForm)
             ->shouldReceive('remove')
             ->with($mockForm, 'form-actions->cancel')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->sut->getForm();

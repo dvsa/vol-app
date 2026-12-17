@@ -39,14 +39,14 @@ final class TaskCheckboxTest extends MockeryTestCase
         $column = [];
 
         $data['description'] = 'Review application';
-        $this->tableBuilder->shouldReceive('replaceContentEscapingValues')
+        $this->tableBuilder->expects('replaceContentEscapingValues')
             ->with('{{[elements/checkbox]}}', array_merge($data, [
                 'selectionLabel' => 'Select task Review application',
                 'selectionId' => 'table-checkbox-69',
             ]))
             ->andReturn('checkbox markup');
 
-        $this->assertEquals('checkbox markup', $this->sut->format($data, $column));
+        $this->assertSame('checkbox markup', $this->sut->format($data, $column));
     }
 
     /**
@@ -84,6 +84,6 @@ final class TaskCheckboxTest extends MockeryTestCase
 
         $column = [];
 
-        $this->assertEquals('', new TaskCheckbox($this->tableBuilder)->format($data, $column));
+        $this->assertSame('', new TaskCheckbox($this->tableBuilder)->format($data, $column));
     }
 }

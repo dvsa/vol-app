@@ -18,10 +18,7 @@ final class AuthenticationServiceFactoryTest extends MockeryTestCase
 {
     use MocksServicesTrait;
 
-    /**
-     * @var AuthenticationServiceFactory
-     */
-    protected $sut;
+    private AuthenticationServiceFactory $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void
@@ -53,7 +50,7 @@ final class AuthenticationServiceFactoryTest extends MockeryTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new AuthenticationServiceFactory();
     }

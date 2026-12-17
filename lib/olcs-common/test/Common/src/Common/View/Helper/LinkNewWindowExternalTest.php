@@ -23,7 +23,7 @@ final class LinkNewWindowExternalTest extends MockeryTestCase
         $output = 'output';
 
         $view = m::mock(RendererInterface::class);
-        $view->expects('linkNewWindow')
+        $view->shouldAllowMockingMethod('linkNewWindow')->expects('linkNewWindow')
             ->with($url, $linkText, $linkClass, $hideNewTabMessage, true)
             ->andReturn($output);
 

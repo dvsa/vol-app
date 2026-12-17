@@ -40,16 +40,16 @@ final class GoodsVehiclesExportTest extends QueryHandlerTestCase
         $mockListQb = m::mock(QueryBuilder::class);
 
         $mockLicEntity = m::mock(Entity\Application\Application::class)
-            ->shouldReceive('getId')->once()->andReturn(self::LICENCE_ID)
+            ->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::LICENCE_ID)
             ->getMock();
 
         $this->repoMap['Licence']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockLicEntity);
 
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('createPaginatedVehiclesDataForLicenceQuery')
+            ->expects('createPaginatedVehiclesDataForLicenceQuery')
             ->with($query, self::LICENCE_ID)
             ->andReturn($mockListQb);
 
@@ -62,6 +62,6 @@ final class GoodsVehiclesExportTest extends QueryHandlerTestCase
         //  call & check
         $actual = $this->sut->handleQuery($query);
 
-        $this->assertEquals('EXPECT_RESULT', $actual);
+        $this->assertSame('EXPECT_RESULT', $actual);
     }
 }

@@ -21,6 +21,6 @@ final class InitialiseScopeTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(7, $sut->getStockId());
+        $this->assertSame(7, $sut->getStockId());
     }
 }

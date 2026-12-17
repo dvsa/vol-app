@@ -20,7 +20,7 @@ use Dvsa\Olcs\Api\Service\Letter\VolGrabReplacementService;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 
-class LetterInstanceGrabSnapshotterTest extends MockeryTestCase
+final class LetterInstanceGrabSnapshotterTest extends MockeryTestCase
 {
     private m\MockInterface $grabService;
 
@@ -139,7 +139,7 @@ class LetterInstanceGrabSnapshotterTest extends MockeryTestCase
     {
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(77);
-        $licence->shouldReceive('isNi')->andReturn(false);
+        $licence->expects('isNi')->withNoArgs()->andReturn(false);
 
         $version = new LetterSectionVersion();
         $version->setDefaultContent(self::paragraph('Dear [[OP_NAME_ONLY]]'));
@@ -152,7 +152,7 @@ class LetterInstanceGrabSnapshotterTest extends MockeryTestCase
 
         $this->grabService->shouldReceive('replaceGrabs')
             ->once()
-            ->with(m::type('string'), ['licence' => 77, 'isNi' => false], false)
+            ->with('{"blocks":[{"type":"paragraph","data":{"text":"Dear [[OP_NAME_ONLY]]"}}]}', ['licence' => 77, 'isNi' => false], false)
             ->andReturnUsing(fn (string $json) => $json);
 
         $this->sut->snapshot($instance);

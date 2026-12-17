@@ -13,11 +13,11 @@ use Hamcrest\Core\IsInstanceOf;
 use Mockery as m;
 use PDO;
 use PDOStatement;
+use Doctrine\DBAL\Connection;
 
 final class CheckFkIntegrityTest extends QueryHandlerTestCase
 {
-    /** @var m\MockInterface|PDO */
-    private $mockPdo;
+    private PDO&m\MockInterface $mockPdo;
 
     public function setUp(): void
     {
@@ -25,8 +25,9 @@ final class CheckFkIntegrityTest extends QueryHandlerTestCase
         $this->mockedSmServices['doctrine.entitymanager.orm_default'] = $mockDoctrineEntityManager;
 
         $this->mockPdo = m::mock(PDO::class);
-        $mockDoctrineEntityManager
-            ->shouldReceive('getConnection->getNativeConnection')
+        $connection = m::mock(Connection::class);
+        $mockDoctrineEntityManager->expects('getConnection')->withNoArgs()->andReturn($connection);
+        $connection->expects('getNativeConnection')->withNoArgs()
             ->andReturn($this->mockPdo);
 
         $this->sut = new CheckFkIntegrity();
@@ -36,7 +37,7 @@ final class CheckFkIntegrityTest extends QueryHandlerTestCase
     public function testQuery(): void
     {
         $this->queryHandler
-            ->shouldReceive('handleQuery')
+            ->expects('handleQuery')
             ->with(new IsInstanceOf(GenerateCheckFkIntegritySql::class))
             ->andReturn(
                 [
@@ -52,28 +53,31 @@ final class CheckFkIntegrityTest extends QueryHandlerTestCase
             ->with('DUMMY-CREATE-QUERY')
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturn(0);
 
         $this->mockPdo
             ->shouldReceive('exec')
             ->with('DUMMY-POPULATE-QUERY')
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturn(0);
 
         $mockStatement = m::mock(PDOStatement::class);
         $this->mockPdo
-            ->shouldReceive('prepare')
+            ->expects('prepare')
             ->with("SELECT * FROM fk_integrity_violations_tmp WHERE violations > 0")
             ->andReturn(
                 $mockStatement
             );
 
         $mockStatement
-            ->shouldReceive('execute')
+            ->shouldReceive('execute')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturn(false);
 
         $mockStatement
             ->shouldReceive('fetchAll')

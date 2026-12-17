@@ -16,18 +16,16 @@ use Olcs\Listener\RouteParam\TransportManagerMarker;
 use Olcs\Listener\RouteParams;
 use Olcs\Service\Marker\MarkerService;
 use Laminas\ServiceManager\ServiceLocatorInterface;
+use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
+use Common\Service\Cqrs\Response;
 
 final class TransportManagerMarkerTest extends MockeryTestCase
 {
-    /** @var  TransportManagerMarker */
-    protected $sut;
-    /** @var  m\MockInterface */
-    private $mockQueryService;
-    /** @var  m\MockInterface */
-    private $mockAnnotationBuilderService;
+    private TransportManagerMarker $sut;
+    private m\MockInterface $mockQueryService;
+    private AnnotationBuilder&m\MockInterface $mockAnnotationBuilderService;
 
-    /** @var m\MockInterface|MarkerService  */
-    private $mockMarkerService;
+    private MarkerService&m\MockInterface $mockMarkerService;
 
     #[\Override]
     public function setUp(): void
@@ -35,7 +33,7 @@ final class TransportManagerMarkerTest extends MockeryTestCase
         $this->sut = new TransportManagerMarker();
 
         $this->mockQueryService = m::mock();
-        $this->mockAnnotationBuilderService = m::mock();
+        $this->mockAnnotationBuilderService = m::mock(AnnotationBuilder::class);
 
         $this->sut->setAnnotationBuilderService($this->mockAnnotationBuilderService);
         $this->sut->setQueryService($this->mockQueryService);
@@ -56,30 +54,33 @@ final class TransportManagerMarkerTest extends MockeryTestCase
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'transportManager',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onTransportManagerMarker';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'licence',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onLicenceTransportManagerMarker';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'application',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onApplicationTransportManagerMarker';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -114,9 +115,9 @@ final class TransportManagerMarkerTest extends MockeryTestCase
         $this->assertInstanceOf(TransportManagerMarker::class, $obj);
     }
 
-    protected function mockQuery(mixed $expectedDtoParams, mixed $result = false, mixed $extra = null): void
+    private function mockQuery(mixed $expectedDtoParams, mixed $result = false, mixed $extra = null): void
     {
-        $mockResponse = m::mock();
+        $mockResponse = m::mock(Response::class);
 
         $this->mockAnnotationBuilderService
             ->shouldReceive('createQuery')
@@ -149,7 +150,7 @@ final class TransportManagerMarkerTest extends MockeryTestCase
     {
         $this->mockQuery(['id' => 12], 'TM');
         $this->mockMarkerService->shouldReceive('addData')
-            ->with('transportManager', ['result' => 'TM', 'results' => 'TM'])->once();
+            ->with('transportManager', ['result' => 'TM', 'results' => 'TM'])->once()->andReturnNull();
 
         $this->mockQuery(
             [
@@ -161,12 +162,14 @@ final class TransportManagerMarkerTest extends MockeryTestCase
             ],
             'TMAs'
         );
-        $this->mockMarkerService->shouldReceive('addData')->with('transportManagerApplications', 'TMAs')->once();
+        $this->mockMarkerService->shouldReceive('addData')->with('transportManagerApplications', 'TMAs')->once()
+            ->andReturnNull();
 
         $this->mockQuery(['licence' => null, 'transportManager' => 12], 'TMLs');
-        $this->mockMarkerService->shouldReceive('addData')->with('transportManagerLicences', 'TMLs')->once();
+        $this->mockMarkerService->shouldReceive('addData')->with('transportManagerLicences', 'TMLs')->once()
+            ->andReturnNull();
 
-        $this->mockMarkerService->shouldReceive('addData')->with('page', 'transportManager')->once();
+        $this->mockMarkerService->shouldReceive('addData')->with('page', 'transportManager')->once()->andReturnNull();
 
         $routeParam = new RouteParam();
         $routeParam->setValue(12);
@@ -183,8 +186,10 @@ final class TransportManagerMarkerTest extends MockeryTestCase
     public function testOnLicenceTransportManagerMarker(): void
     {
         $this->mockQuery(['licence' => 18, 'transportManager' => null], 'TMLs');
-        $this->mockMarkerService->shouldReceive('addData')->with('transportManagerLicences', 'TMLs')->once();
-        $this->mockMarkerService->shouldReceive('addData')->with('page', 'transportManagerLicence')->once();
+        $this->mockMarkerService->shouldReceive('addData')->with('transportManagerLicences', 'TMLs')->once()
+            ->andReturnNull();
+        $this->mockMarkerService->shouldReceive('addData')->with('page', 'transportManagerLicence')->once()
+            ->andReturnNull();
 
         $routeParam = new RouteParam();
         $routeParam->setValue(18);
@@ -215,13 +220,13 @@ final class TransportManagerMarkerTest extends MockeryTestCase
     public function testOnApplicationTransportManagerMarker(): void
     {
         $mockApplicationService = m::mock()
-            ->shouldReceive('getMvcEvent')
+            ->shouldReceive('getMvcEvent')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getRouteMatch')
+                ->shouldReceive('getRouteMatch')->withNoArgs()
                 ->andReturn(
                     m::mock()
-                    ->shouldReceive('getMatchedRouteName')
+                    ->shouldReceive('getMatchedRouteName')->withNoArgs()
                     ->andReturn('lva-application')
                     ->once()
                     ->getMock()
@@ -244,8 +249,10 @@ final class TransportManagerMarkerTest extends MockeryTestCase
             ],
             'TMAs'
         );
-        $this->mockMarkerService->shouldReceive('addData')->with('transportManagerApplications', 'TMAs')->once();
-        $this->mockMarkerService->shouldReceive('addData')->with('page', 'transportManagerApplication')->once();
+        $this->mockMarkerService->shouldReceive('addData')->with('transportManagerApplications', 'TMAs')->once()
+            ->andReturnNull();
+        $this->mockMarkerService->shouldReceive('addData')->with('page', 'transportManagerApplication')->once()
+            ->andReturnNull();
 
         $routeParam = new RouteParam();
         $routeParam->setValue(534);
@@ -262,13 +269,13 @@ final class TransportManagerMarkerTest extends MockeryTestCase
     public function testOnApplicationTransportManagerMarkerWithVariationRoute(): void
     {
         $mockApplicationService = m::mock()
-            ->shouldReceive('getMvcEvent')
+            ->shouldReceive('getMvcEvent')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getRouteMatch')
+                    ->shouldReceive('getRouteMatch')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getMatchedRouteName')
+                            ->shouldReceive('getMatchedRouteName')->withNoArgs()
                             ->andReturn('lva-variation')
                             ->once()
                             ->getMock()
@@ -291,12 +298,15 @@ final class TransportManagerMarkerTest extends MockeryTestCase
             ],
             'TMAs'
         );
-        $this->mockMarkerService->shouldReceive('addData')->with('transportManagerApplications', 'TMAs')->once();
+        $this->mockMarkerService->shouldReceive('addData')->with('transportManagerApplications', 'TMAs')->once()
+            ->andReturnNull();
 
         $this->mockQuery(['variation' => 534], 'TMAs1', ['requiresSiQualification' => true]);
-        $this->mockMarkerService->shouldReceive('addData')->with('transportManagersFromLicence', 'TMAs1')->once();
+        $this->mockMarkerService->shouldReceive('addData')->with('transportManagersFromLicence', 'TMAs1')->once()
+            ->andReturnNull();
 
-        $this->mockMarkerService->shouldReceive('addData')->with('page', 'transportManagerVariation')->once();
+        $this->mockMarkerService->shouldReceive('addData')->with('page', 'transportManagerVariation')->once()
+            ->andReturnNull();
 
         $routeParam = new RouteParam();
         $routeParam->setValue(534);
@@ -309,13 +319,13 @@ final class TransportManagerMarkerTest extends MockeryTestCase
     public function testOnApplicationTransportManagerMarkerWithVariationRouteNoSiRequired(): void
     {
         $mockApplicationService = m::mock()
-            ->shouldReceive('getMvcEvent')
+            ->shouldReceive('getMvcEvent')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getRouteMatch')
+                    ->shouldReceive('getRouteMatch')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getMatchedRouteName')
+                            ->shouldReceive('getMatchedRouteName')->withNoArgs()
                             ->andReturn('lva-variation')
                             ->once()
                             ->getMock()
@@ -338,11 +348,13 @@ final class TransportManagerMarkerTest extends MockeryTestCase
             ],
             'TMAs'
         );
-        $this->mockMarkerService->shouldReceive('addData')->with('transportManagerApplications', 'TMAs')->once();
+        $this->mockMarkerService->shouldReceive('addData')->with('transportManagerApplications', 'TMAs')->once()
+            ->andReturnNull();
 
         $this->mockQuery(['variation' => 534], 'TMAs1', ['requiresSiQualification' => false]);
 
-        $this->mockMarkerService->shouldReceive('addData')->with('page', 'transportManagerVariation')->once();
+        $this->mockMarkerService->shouldReceive('addData')->with('page', 'transportManagerVariation')->once()
+            ->andReturnNull();
 
         $routeParam = new RouteParam();
         $routeParam->setValue(534);
@@ -380,13 +392,13 @@ final class TransportManagerMarkerTest extends MockeryTestCase
     public function testOnApplicationTransportManagerMarkerWithVariationRouteQueryError(): void
     {
         $mockApplicationService = m::mock()
-            ->shouldReceive('getMvcEvent')
+            ->shouldReceive('getMvcEvent')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getRouteMatch')
+                    ->shouldReceive('getRouteMatch')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getMatchedRouteName')
+                            ->shouldReceive('getMatchedRouteName')->withNoArgs()
                             ->andReturn('lva-variation')
                             ->once()
                             ->getMock()
@@ -409,7 +421,8 @@ final class TransportManagerMarkerTest extends MockeryTestCase
             ],
             'TMAs'
         );
-        $this->mockMarkerService->shouldReceive('addData')->with('transportManagerApplications', 'TMAs')->once();
+        $this->mockMarkerService->shouldReceive('addData')->with('transportManagerApplications', 'TMAs')->once()
+            ->andReturnNull();
 
         $this->mockQuery(['variation' => 534], false);
 

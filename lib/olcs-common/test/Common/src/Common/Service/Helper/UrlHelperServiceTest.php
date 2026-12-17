@@ -66,7 +66,7 @@ final class UrlHelperServiceTest extends MockeryTestCase
             ->with($route, $params, $options, $reuseMatchedParams)
             ->willReturn($builtUrl);
 
-        $this->assertEquals($builtUrl, $this->sut->fromRoute($route, $params, $options, $reuseMatchedParams));
+        $this->assertSame($builtUrl, $this->sut->fromRoute($route, $params, $options, $reuseMatchedParams));
     }
 
     #[\PHPUnit\Framework\Attributes\Group('helper_service')]
@@ -81,7 +81,7 @@ final class UrlHelperServiceTest extends MockeryTestCase
             ->with($route, [], [], false)
             ->willReturn($builtUrl);
 
-        $this->assertEquals($builtUrl, $this->sut->fromRoute($route));
+        $this->assertSame($builtUrl, $this->sut->fromRoute($route));
     }
 
     public function testFromRouteWithHostWithNoMatchingKey(): void
@@ -105,8 +105,8 @@ final class UrlHelperServiceTest extends MockeryTestCase
     public function testFromRouteWithHostWithAndMatchingKey(): void
     {
         $urlMock = function ($route, $params, $options): string {
-            $this->assertEquals('a_route', $route);
-            $this->assertEquals(
+            $this->assertSame('a_route', $route);
+            $this->assertSame(
                 [
                     'use_canonical' => false
                 ],

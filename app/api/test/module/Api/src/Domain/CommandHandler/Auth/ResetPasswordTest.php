@@ -11,6 +11,7 @@ use Dvsa\Olcs\Api\Entity\EventHistory\EventHistoryType as EventHistoryTypeEntity
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 use Dvsa\Olcs\Api\Entity\User\UserPasswordReset as UserPasswordResetEntity;
 use Dvsa\Olcs\Api\Service\EventHistory\Creator as EventHistoryCreator;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Transfer\Command\Auth\ResetPassword as ResetPasswordCmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
@@ -32,7 +33,7 @@ final class ResetPasswordTest extends AbstractCommandHandlerTestCase
 
     public function setUp(): void
     {
-        $this->adapter = m::mock(ValidatableAdapterInterface::class);
+        $this->adapter = m::mock(IdentityProviderAdapterInterface::class);
         $this->eventHistoryCreator = m::mock(EventHistoryCreator::class);
 
         $this->mockRepo('UserPasswordReset', UserPasswordResetRepo::class);
@@ -51,7 +52,7 @@ final class ResetPasswordTest extends AbstractCommandHandlerTestCase
     public function testHandleCommandResetNotFound(): void
     {
         $this->repoMap['UserPasswordReset']
-            ->expects('fetchOneByConfirmation')
+            ->shouldAllowMockingMethod('fetchOneByConfirmation')->expects('fetchOneByConfirmation')
             ->with([$this->confirmationId])
             ->andThrow(new NotFoundException());
 
@@ -96,7 +97,7 @@ final class ResetPasswordTest extends AbstractCommandHandlerTestCase
     {
         $id = 111;
         $userPasswordReset = $this->passwordReset(true);
-        $userPasswordReset->expects('setSuccess')->with(true);
+        $userPasswordReset->expects('setSuccess')->with(true)->andReturnNull();
         $user = m::mock(UserEntity::class);
 
         $this->fetchReset($userPasswordReset);
@@ -114,7 +115,8 @@ final class ResetPasswordTest extends AbstractCommandHandlerTestCase
             );
 
         $this->eventHistoryCreator->expects('create')
-            ->with($user, EventHistoryTypeEntity::EVENT_CODE_PASSWORD_RESET);
+            ->with($user, EventHistoryTypeEntity::EVENT_CODE_PASSWORD_RESET)
+            ->andReturnNull();
 
         $this->adapterAttempt(true);
 
@@ -152,7 +154,7 @@ final class ResetPasswordTest extends AbstractCommandHandlerTestCase
     private function fetchReset(m\MockInterface $userPasswordReset): void
     {
         $this->repoMap['UserPasswordReset']
-            ->expects('fetchOneByConfirmation')
+            ->shouldAllowMockingMethod('fetchOneByConfirmation')->expects('fetchOneByConfirmation')
             ->with([$this->confirmationId])
             ->andReturn($userPasswordReset);
     }

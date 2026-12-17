@@ -26,11 +26,11 @@ use Dvsa\Olcs\Api\Entity\User\Role as RoleEntity;
 use Dvsa\Olcs\Api\Entity\User\Team;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 use Dvsa\Olcs\Api\Rbac\Identity;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\Olcs\Transfer\Command\User\CreateUser as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\CommandHandler\User\CreateUser as Sut;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
 
@@ -39,17 +39,14 @@ use Mockery as m;
  */
 final class CreateUserTest extends AbstractCommandHandlerTestCase
 {
-    /**
-     * @var ValidatableAdapterInterface|m\LegacyMockInterface|m\MockInterface
-     */
-    private $mockedAdapter;
+    private IdentityProviderAdapterInterface&m\MockInterface $mockedAdapter;
 
     public function setUp(): void
     {
         $mockedPasswordService = m::mock(PasswordService::class);
-        $mockedPasswordService->shouldReceive('generatePassword')->andReturn('abcdef123456');
+        $mockedPasswordService->shouldReceive('generatePassword')->withNoArgs()->andReturn('abcdef123456');
 
-        $this->mockedAdapter = m::mock(ValidatableAdapterInterface::class);
+        $this->mockedAdapter = m::mock(IdentityProviderAdapterInterface::class);
 
         $this->sut = new Sut($mockedPasswordService, $this->mockedAdapter);
         $this->mockRepo('User', User::class);
@@ -132,19 +129,27 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
-            ->andReturn(true)
-            ->shouldReceive('getIdentity->getUser->isAllowedToPerformActionOnRoles')
+            ->andReturn(true);
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $userMock = m::mock(UserEntity::class);
+        $identity->expects('getUser')->withNoArgs()->andReturn($userMock);
+        $userMock->expects('isAllowedToPerformActionOnRoles')->with([RoleEntity::ROLE_INTERNAL_CASE_WORKER])
             ->andReturn(true);
 
-        $this->mockedAdapter->shouldReceive('register')->once();
+        $this->mockedAdapter->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')->once()
+            ->andReturnNull();
 
         $this->repoMap['User']
             ->shouldReceive('populateRefDataReference')
             ->once()
             ->andReturnUsing(
-                function ($data) {
+                function (array $data) {
                     $role = m::mock(RoleEntity::class);
-                    $role->shouldReceive('getRole')
+                    $role->shouldReceive('getRole')->withNoArgs()
                         ->once()
                         ->andReturn(RoleEntity::ROLE_INTERNAL_CASE_WORKER);
 
@@ -190,14 +195,16 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
             );
 
         $this->repoMap['User']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with('login_id')
             ->andReturn([])
-            ->shouldReceive('enableSoftDeleteable')
-            ->once();
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -210,18 +217,18 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(ContactDetailsEntity::class, $savedUser->getContactDetails());
-        $this->assertEquals(
+        $this->assertSame(
             UserEntity::USER_TYPE_INTERNAL,
             $savedUser->getUserType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             ContactDetailsEntity::CONTACT_TYPE_USER,
             $savedUser->getContactDetails()->getContactType()->getId()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $data['contactDetails']['emailAddress'],
             $savedUser->getContactDetails()->getEmailAddress()
         );
@@ -277,20 +284,23 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
             ->andReturn(true)
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()->once()
             ->andReturn($this->getMockIdentity());
 
-        $this->mockedAdapter->shouldReceive('register')->once();
+        $this->mockedAdapter->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')->once()
+            ->andReturnNull();
 
         $this->repoMap['User']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with($data['loginId'])
             ->andReturn([])
-            ->shouldReceive('enableSoftDeleteable')
-            ->once();
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['User']
             ->shouldReceive('populateRefDataReference')
@@ -304,8 +314,9 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
 
         /** @var LicenceEntity $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
-        $licence->shouldReceive('getOrganisation')
-            ->once();
+        $licence->shouldReceive('getOrganisation')->withNoArgs()
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Licence']->shouldReceive('fetchByLicNo')
             ->once()
@@ -353,18 +364,18 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(ContactDetailsEntity::class, $savedUser->getContactDetails());
-        $this->assertEquals(
+        $this->assertSame(
             UserEntity::USER_TYPE_OPERATOR,
             $savedUser->getUserType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             ContactDetailsEntity::CONTACT_TYPE_USER,
             $savedUser->getContactDetails()->getContactType()->getId()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $data['contactDetails']['emailAddress'],
             $savedUser->getContactDetails()->getEmailAddress()
         );
@@ -419,20 +430,23 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
             ->andReturn(true)
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()->once()
             ->andReturn($this->getMockIdentity());
 
-        $this->mockedAdapter->shouldReceive('register')->once();
+        $this->mockedAdapter->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')->once()
+            ->andReturnNull();
 
         $this->repoMap['User']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with($data['loginId'])
             ->andReturn([])
-            ->shouldReceive('enableSoftDeleteable')
-            ->once();
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['User']
             ->shouldReceive('populateRefDataReference')
@@ -446,12 +460,13 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
 
         /** @var LicenceEntity $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
-        $licence->shouldReceive('getOrganisation')
-            ->once();
+        $licence->shouldReceive('getOrganisation')->withNoArgs()
+            ->once()
+            ->andReturnNull();
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
-        $application->shouldReceive('getLicence')
+        $application->shouldReceive('getLicence')->withNoArgs()
             ->once()
             ->andReturn($licence);
 
@@ -501,18 +516,18 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(ContactDetailsEntity::class, $savedUser->getContactDetails());
-        $this->assertEquals(
+        $this->assertSame(
             UserEntity::USER_TYPE_TRANSPORT_MANAGER,
             $savedUser->getUserType()
         );
-        $this->assertEquals(
+        $this->assertSame(
             ContactDetailsEntity::CONTACT_TYPE_USER,
             $savedUser->getContactDetails()->getContactType()->getId()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $data['contactDetails']['emailAddress'],
             $savedUser->getContactDetails()->getEmailAddress()
         );
@@ -530,9 +545,7 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
-            ->andReturn(false)
-            ->shouldReceive('getIdentity')
-            ->andReturn($this->getMockIdentity());
+            ->andReturn(false);
 
         $this->repoMap['User']
             ->shouldReceive('fetchById')
@@ -556,21 +569,21 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
-            ->andReturn(true)
-            ->shouldReceive('getIdentity')
-            ->andReturn($this->getMockIdentity());
+            ->andReturn(true);
 
         $command = Cmd::create($data);
 
         $this->repoMap['User']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with($data['loginId'])
             ->andReturn([m::mock(UserEntity::class)])
-            ->shouldReceive('enableSoftDeleteable')
-            ->once();
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
+            ->once()
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -591,18 +604,20 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
             ->andReturn(true)
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()->once()
             ->andReturn($this->getMockIdentity());
 
         $this->repoMap['User']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with($data['loginId'])
             ->andReturn([])
-            ->shouldReceive('enableSoftDeleteable')
-            ->once();
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
+            ->once()
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -663,20 +678,23 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with(PermissionEntity::CAN_MANAGE_USER_INTERNAL, null)
             ->andReturn(true)
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()->once()
             ->andReturn($this->getMockIdentity());
 
-        $this->mockedAdapter->shouldReceive('register')->once()->andThrow(ClientException::class);
+        $this->mockedAdapter->shouldReceive('register')
+            ->with('login_id', 'abcdef123456', 'test1@test.me')->once()->andThrow(ClientException::class);
 
         $this->repoMap['User']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with($data['loginId'])
             ->andReturn([])
-            ->shouldReceive('enableSoftDeleteable')
-            ->once();
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['User']
             ->shouldReceive('populateRefDataReference')
@@ -685,7 +703,8 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['User']
             ->shouldReceive('delete')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['ContactDetails']->shouldReceive('populateRefDataReference')
             ->once()
@@ -694,12 +713,13 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
 
         /** @var LicenceEntity $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
-        $licence->shouldReceive('getOrganisation')
-            ->once();
+        $licence->shouldReceive('getOrganisation')->withNoArgs()
+            ->once()
+            ->andReturnNull();
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
-        $application->shouldReceive('getLicence')
+        $application->shouldReceive('getLicence')->withNoArgs()
             ->once()
             ->andReturn($licence);
 
@@ -710,7 +730,8 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['User']->shouldReceive('save')
             ->once()
-            ->with(m::type(UserEntity::class));
+            ->with(m::type(UserEntity::class))
+            ->andReturnNull();
 
         $this->expectException(\Exception::class);
 
@@ -720,12 +741,12 @@ final class CreateUserTest extends AbstractCommandHandlerTestCase
     private function getMockIdentity(): m\MockInterface
     {
         $mockUser = m::mock(UserEntity::class)
-            ->shouldReceive('isAllowedToPerformActionOnRoles')
+            ->shouldReceive('isAllowedToPerformActionOnRoles')->with([])
             ->andReturn(true)
             ->getMock();
 
         return m::mock(Identity::class)
-            ->shouldReceive('getUser')
+            ->shouldReceive('getUser')->withNoArgs()
             ->andReturn($mockUser)
             ->getMock();
     }

@@ -128,10 +128,9 @@ class QueryContainer implements QueryContainerInterface
 
     /**
      * Get the identifier used to cache the DTO with
-     *
-     * @return string
      */
-    public function getCacheIdentifier()
+    #[\Override]
+    public function getCacheIdentifier(): string
     {
         $dtoClassName = $this->dto::class;
         $jsonData = json_encode($this->dto->getArrayCopy());

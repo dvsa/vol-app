@@ -26,7 +26,7 @@ final class CabotageOnlyTest extends MockeryTestCase
             'countryName' => $countryName,
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $cabotageOnly->getRepresentation()
         );

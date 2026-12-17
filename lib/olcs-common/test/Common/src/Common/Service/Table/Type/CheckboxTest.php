@@ -52,15 +52,15 @@ final class CheckboxTest extends MockeryTestCase
         ];
 
         $this->table
-            ->shouldReceive('getFieldset')
+            ->shouldReceive('getFieldset')->withNoArgs()->twice()
             ->andReturn($fieldset)
             ->shouldReceive('isRowDisabled')
-            ->with($data)
+            ->with($data)->once()
             ->andReturn(true);
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">'
             . '<div class="govuk-checkboxes__item"><input type="checkbox" name="table[id][]" value="7" '
             . 'class="govuk-checkboxes__input" disabled="disabled" id="table[id][7]" />'
@@ -82,12 +82,12 @@ final class CheckboxTest extends MockeryTestCase
         ];
         $column = [];
 
-        $this->table->shouldReceive('getFieldset')
+        $this->table->shouldReceive('getFieldset')->withNoArgs()->twice()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">'
             . '<div class="govuk-checkboxes__item"><input type="checkbox" name="table[id][]" value="7" '
             . 'class="govuk-checkboxes__input" id="table[id][7]" />'
@@ -114,12 +114,12 @@ final class CheckboxTest extends MockeryTestCase
             ]
         ];
 
-        $this->table->shouldReceive('getFieldset')
+        $this->table->shouldReceive('getFieldset')->withNoArgs()->twice()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">'
             . '<div class="govuk-checkboxes__item"><input type="checkbox" name="table[id][]" value="7" '
             . 'class="govuk-checkboxes__input" data-action="foo" id="table[id][7]" />'

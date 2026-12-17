@@ -18,6 +18,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\Olcs\Api\Entity\User\Permission;
+use Dvsa\Olcs\Api\Entity\Vehicle\Vehicle;
 
 /**
  * Psv Licence Vehicle Test
@@ -37,7 +38,7 @@ final class PsvLicenceVehicleTest extends QueryHandlerTestCase
 
     public function testHandleQuery(): void
     {
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true);
 
@@ -49,20 +50,20 @@ final class PsvLicenceVehicleTest extends QueryHandlerTestCase
 
         /** @var Entity\Licence\LicenceVehicle $licenceVehicle */
         $licenceVehicle = m::mock(Entity\Licence\LicenceVehicle::class)->makePartial();
-        $licenceVehicle->shouldReceive('serialize')
+        $licenceVehicle->shouldReceive('serialize')->with(['vehicle', 'licence'])
             ->once()
             ->andReturn(['foo' => 'bar'])
-            ->shouldReceive('getVehicle')
+            ->shouldReceive('getVehicle')->withNoArgs()->once()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getId')
+                m::mock(Vehicle::class)
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(1)
                 ->once()
                 ->getMock()
             )
             ->getMock();
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('fetchUsingId')
+        $this->repoMap['LicenceVehicle']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($licenceVehicle)
             ->shouldReceive('fetchByVehicleId')

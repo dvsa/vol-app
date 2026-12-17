@@ -17,11 +17,9 @@ use Mockery as m;
  */
 final class ImpoundingLegislationTest extends RefDataTestCase
 {
-    /** @var ImpoundingLegislation */
-    private $sut;
+    private ImpoundingLegislation $sut;
 
-    /** @var LicenceDataService */
-    protected $licenceDataService;
+    private LicenceDataService&m\MockInterface $licenceDataService;
 
     protected function setUp(): void
     {
@@ -40,13 +38,13 @@ final class ImpoundingLegislationTest extends RefDataTestCase
      */
     public function testFetchListOptionsNoLicence(): void
     {
-        $this->licenceDataService->shouldReceive('fetchLicenceData')
+        $this->licenceDataService->shouldReceive('fetchLicenceData')->withNoArgs()
             ->once()
             ->andReturn([]);
 
         $this->sut->setData('impound_legislation_goods_gb', $this->getSingleSource());
 
-        $this->assertEquals($this->getSingleExpected(), $this->sut->fetchListOptions([]));
+        $this->assertSame($this->getSingleExpected(), $this->sut->fetchListOptions([]));
     }
 
     /**
@@ -58,7 +56,7 @@ final class ImpoundingLegislationTest extends RefDataTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provideFetchListOptions')]
     public function testFetchListOptions(mixed $niFlag, mixed $goodsOrPsv, mixed $expectedList): void
     {
-        $this->licenceDataService->shouldReceive('fetchLicenceData')
+        $this->licenceDataService->shouldReceive('fetchLicenceData')->withNoArgs()
             ->once()
             ->andReturn(
                 [
@@ -71,7 +69,7 @@ final class ImpoundingLegislationTest extends RefDataTestCase
 
         $this->sut->setData($expectedList, $this->getSingleSource());
 
-        $this->assertEquals($this->getSingleExpected(), $this->sut->fetchListOptions([]));
+        $this->assertSame($this->getSingleExpected(), $this->sut->fetchListOptions([]));
     }
 
     /**
@@ -79,7 +77,7 @@ final class ImpoundingLegislationTest extends RefDataTestCase
      */
     public function testFetchListOptionsNoData(): void
     {
-        $this->licenceDataService->shouldReceive('fetchLicenceData')
+        $this->licenceDataService->shouldReceive('fetchLicenceData')->withNoArgs()
             ->once()
             ->andReturn(
                 [
@@ -92,7 +90,7 @@ final class ImpoundingLegislationTest extends RefDataTestCase
 
         $this->sut->setData('impound_legislation_goods_ni', '');
 
-        $this->assertEquals([], $this->sut->fetchListOptions([]));
+        $this->assertSame([], $this->sut->fetchListOptions([]));
     }
 
     /**
@@ -110,7 +108,7 @@ final class ImpoundingLegislationTest extends RefDataTestCase
     /**
      * @return array
      */
-    protected function getSingleExpected(): array
+    private function getSingleExpected(): array
     {
         $expected = [
             'val-1' => 'Value 1',
@@ -124,7 +122,7 @@ final class ImpoundingLegislationTest extends RefDataTestCase
     /**
      * @return array
      */
-    protected function getSingleSource(): array
+    private function getSingleSource(): array
     {
         $source = [
             0 => ['id' => 'val-1', 'description' => 'Value 1'],

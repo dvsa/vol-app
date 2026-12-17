@@ -17,11 +17,12 @@ use Laminas\Http\Request as HttpRequest;
 use Laminas\Http\Response as HttpResponse;
 use Laminas\Mvc\MvcEvent;
 use Laminas\Router\RouteMatch;
+use Laminas\Http\Header\ContentType;
 
 final class PayloadValidationListenerTest extends MockeryTestCase
 {
-    public $annotationBuilder;
-    public $sut;
+    public AnnotationBuilder&m\MockInterface $annotationBuilder;
+    public Sut $sut;
     public function setUp(): void
     {
         $this->annotationBuilder = m::mock(AnnotationBuilder::class);
@@ -147,7 +148,8 @@ final class PayloadValidationListenerTest extends MockeryTestCase
         $mockEventManager = m::mock(EventManagerInterface::class);
         $mockEventManager->shouldReceive('attach')
             ->once()
-            ->with(MvcEvent::EVENT_ROUTE, m::type(\Closure::class), 1);
+            ->with(MvcEvent::EVENT_ROUTE, m::type(\Closure::class), 1)
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -155,7 +157,7 @@ final class PayloadValidationListenerTest extends MockeryTestCase
     public function testOnRouteNoRequest(): void
     {
         $mockMvcEvent = m::mock(MvcEvent::class);
-        $mockMvcEvent->shouldReceive('getRequest')
+        $mockMvcEvent->shouldReceive('getRequest')->withNoArgs()
             ->once()
             ->andReturn(null);
 
@@ -169,10 +171,10 @@ final class PayloadValidationListenerTest extends MockeryTestCase
         $mockHttpRequest = m::mock(HttpRequest::class);
 
         $mockMvcEvent = m::mock(MvcEvent::class);
-        $mockMvcEvent->shouldReceive('getRequest')
+        $mockMvcEvent->shouldReceive('getRequest')->withNoArgs()
             ->once()
             ->andReturn($mockHttpRequest)
-            ->shouldReceive('getRouteMatch')
+            ->shouldReceive('getRouteMatch')->withNoArgs()
             ->once()
             ->andReturn(null);
 
@@ -192,10 +194,10 @@ final class PayloadValidationListenerTest extends MockeryTestCase
             ->andReturn(null);
 
         $mockMvcEvent = m::mock(MvcEvent::class);
-        $mockMvcEvent->shouldReceive('getRequest')
+        $mockMvcEvent->shouldReceive('getRequest')->withNoArgs()
             ->once()
             ->andReturn($mockHttpRequest)
-            ->shouldReceive('getRouteMatch')
+            ->shouldReceive('getRouteMatch')->withNoArgs()
             ->once()
             ->andReturn($mockRouteMatch);
 
@@ -217,7 +219,7 @@ final class PayloadValidationListenerTest extends MockeryTestCase
             ->with('dto', false)
             ->once()
             ->andReturn(TestQuery::class)
-            ->shouldReceive('getParams')
+            ->shouldReceive('getParams')->withNoArgs()
             ->once()
             ->andReturn($params)
             ->shouldReceive('setParam')
@@ -226,15 +228,15 @@ final class PayloadValidationListenerTest extends MockeryTestCase
             ->andReturn($params);
 
         $mockMvcEvent = m::mock(MvcEvent::class);
-        $mockMvcEvent->shouldReceive('getRequest')
+        $mockMvcEvent->shouldReceive('getRequest')->withNoArgs()
             ->once()
             ->andReturn($mockHttpRequest)
-            ->shouldReceive('getRouteMatch')
+            ->shouldReceive('getRouteMatch')->withNoArgs()
             ->once()
             ->andReturn($mockRouteMatch);
 
         $mockQuery = m::mock(QueryInterface::class);
-        $mockQuery->shouldReceive('isValid')
+        $mockQuery->shouldAllowMockingMethod('isValid')->shouldReceive('isValid')->withNoArgs()
             ->once()
             ->andReturn(true);
 
@@ -261,7 +263,7 @@ final class PayloadValidationListenerTest extends MockeryTestCase
             ->with('dto', false)
             ->once()
             ->andReturn(TestQuery::class)
-            ->shouldReceive('getParams')
+            ->shouldReceive('getParams')->withNoArgs()
             ->once()
             ->andReturn($params)
             ->shouldReceive('setParam')
@@ -270,18 +272,18 @@ final class PayloadValidationListenerTest extends MockeryTestCase
             ->andReturn($params);
 
         $mockMvcEvent = m::mock(MvcEvent::class);
-        $mockMvcEvent->shouldReceive('getRequest')
+        $mockMvcEvent->shouldReceive('getRequest')->withNoArgs()
             ->once()
             ->andReturn($mockHttpRequest)
-            ->shouldReceive('getRouteMatch')
+            ->shouldReceive('getRouteMatch')->withNoArgs()
             ->once()
             ->andReturn($mockRouteMatch);
 
         $mockQuery = m::mock(QueryInterface::class);
-        $mockQuery->shouldReceive('isValid')
+        $mockQuery->shouldAllowMockingMethod('isValid')->shouldReceive('isValid')->withNoArgs()
             ->once()
             ->andReturn(false)
-            ->shouldReceive('getMessages')
+            ->getMock()->shouldAllowMockingMethod('getMessages')->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn(['ERROR']);
 
@@ -293,9 +295,9 @@ final class PayloadValidationListenerTest extends MockeryTestCase
         $result = $this->sut->onRoute($mockMvcEvent);
 
         $this->assertInstanceOf(HttpResponse::class, $result);
-        $this->assertEquals(HttpResponse::STATUS_CODE_422, $result->getStatusCode());
-        $this->assertEquals(['Content-Type' => 'application/json'], $result->getHeaders()->toArray());
-        $this->assertEquals('["ERROR"]', $result->getContent());
+        $this->assertSame(HttpResponse::STATUS_CODE_422, $result->getStatusCode());
+        $this->assertSame(['Content-Type' => 'application/json'], $result->getHeaders()->toArray());
+        $this->assertSame('["ERROR"]', $result->getContent());
     }
 
     public function testOnRoutePostJsonNotValid(): void
@@ -303,8 +305,8 @@ final class PayloadValidationListenerTest extends MockeryTestCase
         $params = [];
         $data = ['POST_DATA'];
 
-        $mockContentType = m::mock();
-        $mockContentType->shouldReceive('getMediaType')
+        $mockContentType = m::mock(ContentType::class);
+        $mockContentType->shouldReceive('getMediaType')->withNoArgs()
             ->once()
             ->andReturn(Sut::JSON_MEDIA_TYPE);
 
@@ -314,7 +316,7 @@ final class PayloadValidationListenerTest extends MockeryTestCase
             ->once()
             ->with('content-type')
             ->andReturn($mockContentType)
-            ->shouldReceive('getContent')
+            ->shouldReceive('getContent')->withNoArgs()
             ->once()
             ->andReturn(json_encode($data));
 
@@ -323,7 +325,7 @@ final class PayloadValidationListenerTest extends MockeryTestCase
             ->with('dto', false)
             ->once()
             ->andReturn(TestCommand::class)
-            ->shouldReceive('getParams')
+            ->shouldReceive('getParams')->withNoArgs()
             ->once()
             ->andReturn($params)
             ->shouldReceive('setParam')
@@ -332,18 +334,18 @@ final class PayloadValidationListenerTest extends MockeryTestCase
             ->andReturn($params);
 
         $mockMvcEvent = m::mock(MvcEvent::class);
-        $mockMvcEvent->shouldReceive('getRequest')
+        $mockMvcEvent->shouldReceive('getRequest')->withNoArgs()
             ->once()
             ->andReturn($mockHttpRequest)
-            ->shouldReceive('getRouteMatch')
+            ->shouldReceive('getRouteMatch')->withNoArgs()
             ->once()
             ->andReturn($mockRouteMatch);
 
         $mockQuery = m::mock(CommandInterface::class);
-        $mockQuery->shouldReceive('isValid')
+        $mockQuery->shouldAllowMockingMethod('isValid')->shouldReceive('isValid')->withNoArgs()
             ->once()
             ->andReturn(false)
-            ->shouldReceive('getMessages')
+            ->getMock()->shouldAllowMockingMethod('getMessages')->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn(['ERROR']);
 
@@ -355,9 +357,9 @@ final class PayloadValidationListenerTest extends MockeryTestCase
         $result = $this->sut->onRoute($mockMvcEvent);
 
         $this->assertInstanceOf(HttpResponse::class, $result);
-        $this->assertEquals(Sut::JSON_NOT_VALID_CODE, $result->getStatusCode());
-        $this->assertEquals(['Content-Type' => 'application/json'], $result->getHeaders()->toArray());
-        $this->assertEquals('["ERROR"]', $result->getContent());
+        $this->assertSame(Sut::JSON_NOT_VALID_CODE, $result->getStatusCode());
+        $this->assertSame(['Content-Type' => 'application/json'], $result->getHeaders()->toArray());
+        $this->assertSame('["ERROR"]', $result->getContent());
     }
 
     public function testOnRoutePostXmlNotValid(): void
@@ -365,8 +367,8 @@ final class PayloadValidationListenerTest extends MockeryTestCase
         $params = [];
         $data = '<xml><some_data>POST_DATA</some_data></xml>';
 
-        $mockContentType = m::mock();
-        $mockContentType->shouldReceive('getMediaType')
+        $mockContentType = m::mock(ContentType::class);
+        $mockContentType->shouldReceive('getMediaType')->withNoArgs()
             ->once()
             ->andReturn('text/xml');
 
@@ -376,7 +378,7 @@ final class PayloadValidationListenerTest extends MockeryTestCase
             ->once()
             ->with('content-type')
             ->andReturn($mockContentType)
-            ->shouldReceive('getContent')
+            ->shouldReceive('getContent')->withNoArgs()
             ->once()
             ->andReturn($data);
 
@@ -385,7 +387,7 @@ final class PayloadValidationListenerTest extends MockeryTestCase
             ->with('dto', false)
             ->once()
             ->andReturn(TestCommand::class)
-            ->shouldReceive('getParams')
+            ->shouldReceive('getParams')->withNoArgs()
             ->once()
             ->andReturn($params)
             ->shouldReceive('setParam')
@@ -394,15 +396,15 @@ final class PayloadValidationListenerTest extends MockeryTestCase
             ->andReturn($params);
 
         $mockMvcEvent = m::mock(MvcEvent::class);
-        $mockMvcEvent->shouldReceive('getRequest')
+        $mockMvcEvent->shouldReceive('getRequest')->withNoArgs()
             ->once()
             ->andReturn($mockHttpRequest)
-            ->shouldReceive('getRouteMatch')
+            ->shouldReceive('getRouteMatch')->withNoArgs()
             ->once()
             ->andReturn($mockRouteMatch);
 
         $mockQuery = m::mock(CommandInterface::class);
-        $mockQuery->shouldReceive('isValid')
+        $mockQuery->shouldAllowMockingMethod('isValid')->shouldReceive('isValid')->withNoArgs()
             ->once()
             ->andReturn(false);
 
@@ -414,9 +416,9 @@ final class PayloadValidationListenerTest extends MockeryTestCase
         $result = $this->sut->onRoute($mockMvcEvent);
 
         $this->assertInstanceOf(HttpResponse::class, $result);
-        $this->assertEquals(Sut::XML_NOT_VALID_CODE, $result->getStatusCode());
-        $this->assertEquals([], $result->getHeaders()->toArray());
-        $this->assertEquals('', $result->getContent());
+        $this->assertSame(Sut::XML_NOT_VALID_CODE, $result->getStatusCode());
+        $this->assertSame([], $result->getHeaders()->toArray());
+        $this->assertSame('', $result->getContent());
     }
 
     public function testOnRoutePostDataNotValid(): void
@@ -425,8 +427,8 @@ final class PayloadValidationListenerTest extends MockeryTestCase
         $data = ['data'];
         $files = ['field' => 'file'];
 
-        $mockContentType = m::mock();
-        $mockContentType->shouldReceive('getMediaType')
+        $mockContentType = m::mock(ContentType::class);
+        $mockContentType->shouldReceive('getMediaType')->withNoArgs()
             ->once()
             ->andReturn('application/x-www-form-urlencoded');
 
@@ -436,10 +438,10 @@ final class PayloadValidationListenerTest extends MockeryTestCase
             ->once()
             ->with('content-type')
             ->andReturn($mockContentType)
-            ->shouldReceive('getPost')
+            ->shouldReceive('getPost')->withNoArgs()
             ->once()
             ->andReturn($data)
-            ->shouldReceive('getFiles')
+            ->shouldReceive('getFiles')->withNoArgs()
             ->once()
             ->andReturn($files);
 
@@ -448,7 +450,7 @@ final class PayloadValidationListenerTest extends MockeryTestCase
             ->with('dto', false)
             ->once()
             ->andReturn(TestCommand::class)
-            ->shouldReceive('getParams')
+            ->shouldReceive('getParams')->withNoArgs()
             ->once()
             ->andReturn($params)
             ->shouldReceive('setParam')
@@ -457,18 +459,18 @@ final class PayloadValidationListenerTest extends MockeryTestCase
             ->andReturn($params);
 
         $mockMvcEvent = m::mock(MvcEvent::class);
-        $mockMvcEvent->shouldReceive('getRequest')
+        $mockMvcEvent->shouldReceive('getRequest')->withNoArgs()
             ->once()
             ->andReturn($mockHttpRequest)
-            ->shouldReceive('getRouteMatch')
+            ->shouldReceive('getRouteMatch')->withNoArgs()
             ->once()
             ->andReturn($mockRouteMatch);
 
         $mockQuery = m::mock(CommandInterface::class);
-        $mockQuery->shouldReceive('isValid')
+        $mockQuery->shouldAllowMockingMethod('isValid')->shouldReceive('isValid')->withNoArgs()
             ->once()
             ->andReturn(false)
-            ->shouldReceive('getMessages')
+            ->getMock()->shouldAllowMockingMethod('getMessages')->shouldReceive('getMessages')->withNoArgs()
             ->once()
             ->andReturn(['ERROR']);
 
@@ -480,8 +482,8 @@ final class PayloadValidationListenerTest extends MockeryTestCase
         $result = $this->sut->onRoute($mockMvcEvent);
 
         $this->assertInstanceOf(HttpResponse::class, $result);
-        $this->assertEquals(Sut::JSON_NOT_VALID_CODE, $result->getStatusCode());
-        $this->assertEquals(['Content-Type' => 'application/json'], $result->getHeaders()->toArray());
-        $this->assertEquals('["ERROR"]', $result->getContent());
+        $this->assertSame(Sut::JSON_NOT_VALID_CODE, $result->getStatusCode());
+        $this->assertSame(['Content-Type' => 'application/json'], $result->getHeaders()->toArray());
+        $this->assertSame('["ERROR"]', $result->getContent());
     }
 }

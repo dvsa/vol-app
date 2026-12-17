@@ -12,7 +12,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class IrhpCandidatePermitTest extends MockeryTestCase
 {
-    private $sut;
+    private IrhpCandidatePermit $sut;
 
     #[\Override]
     public function setUp(): void

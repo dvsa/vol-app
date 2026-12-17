@@ -14,6 +14,6 @@ final class EscapeTest extends MockeryTestCase
     {
         $actual = Escape::html('Aa &amp; <script');
 
-        $this->assertEquals('Aa &amp;amp; &lt;script', $actual);
+        $this->assertSame('Aa &amp;amp; &lt;script', $actual);
     }
 }

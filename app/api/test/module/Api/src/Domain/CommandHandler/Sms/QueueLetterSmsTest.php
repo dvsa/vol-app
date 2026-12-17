@@ -34,8 +34,7 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
     private const string NUMBER = '+447700900123';
     private const int USER_ID = 42;
 
-    /** @var m\MockInterface */
-    private $gate;
+    private SmsGate&m\MockInterface $gate;
     /** @var m\MockInterface */
     private $docRepo;
     /** @var m\MockInterface */
@@ -43,15 +42,14 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
     /** @var m\MockInterface */
     private $messageRepo;
     private \DateTimeImmutable $now;
-    /** @var m\MockInterface */
-    private $user;
+    private User&m\MockInterface $user;
 
     public function setUp(): void
     {
         $this->now = new \DateTimeImmutable('2026-11-05 10:30:00', new \DateTimeZone('Europe/London'));
 
         $this->sut = m::mock(QueueLetterSms::class)->makePartial()->shouldAllowMockingProtectedMethods();
-        $this->sut->shouldReceive('now')->andReturnUsing(fn() => $this->now);
+        $this->sut->shouldReceive('now')->withNoArgs()->andReturnUsing(fn() => $this->now);
 
         $this->docRepo = $this->mockRepo('Document', Repository\Document::class);
         $this->templateRepo = $this->mockRepo('DocTemplate', Repository\DocTemplate::class);
@@ -64,7 +62,9 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
         $this->user->setId(self::USER_ID);
         $this->user->shouldReceive('isAnonymous')->andReturn(false)->byDefault();
         $auth = m::mock(AuthorizationService::class);
-        $auth->shouldReceive('getIdentity->getUser')->andReturn($this->user);
+        $identity = m::mock();
+        $auth->shouldReceive('getIdentity')->withNoArgs()->zeroOrMoreTimes()->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->andReturn($this->user);
         $this->mockedSmServices[AuthorizationService::class] = $auth;
 
         $this->refData = [NotifyMessage::CHANNEL_SMS, NotifyMessage::STATUS_QUEUED];
@@ -76,15 +76,16 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
 
     private function readyToText(): void
     {
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
+        $this->gate->expects('isEnabled')->withNoArgs()->andReturn(true);
         $this->document($this->licence());
-        $this->messageRepo->shouldReceive('hasSmsForRecipientBetween')->andReturn(false);
+        $this->messageRepo->expects('hasSmsForRecipientBetween')->andReturn(false);
     }
 
     private function licence(?string $number = self::NUMBER): Licence
     {
         $cd = m::mock(ContactDetails::class)->makePartial();
-        $cd->shouldReceive('getPhoneContacts')->andReturn(new \Doctrine\Common\Collections\ArrayCollection($number === null ? [] : [(new \Dvsa\Olcs\Api\Entity\ContactDetails\PhoneContact(new \Dvsa\Olcs\Api\Entity\System\RefData(\Dvsa\Olcs\Api\Entity\ContactDetails\PhoneContact::TYPE_SMS)))->setPhoneNumber($number)]));
+        $cd->shouldReceive('getPhoneContacts')
+            ->withNoArgs()->andReturn(new \Doctrine\Common\Collections\ArrayCollection($number === null ? [] : [(new \Dvsa\Olcs\Api\Entity\ContactDetails\PhoneContact(new \Dvsa\Olcs\Api\Entity\System\RefData(\Dvsa\Olcs\Api\Entity\ContactDetails\PhoneContact::TYPE_SMS)))->setPhoneNumber($number)]));
 
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(self::LIC_ID);
@@ -100,7 +101,7 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
         $document->setId(self::DOC_ID);
         $document->setDescription('A letter');
         $document->setMetadata($metadata);
-        $document->shouldReceive('getRelatedLicence')->andReturn($licence);
+        $document->shouldReceive('getRelatedLicence')->withNoArgs()->andReturn($licence);
         $this->docRepo->shouldReceive('fetchById')->with(self::DOC_ID)->andReturn($document);
 
         return $document;
@@ -108,7 +109,7 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
 
     public function testGateOffWritesNothing(): void
     {
-        $this->gate->shouldReceive('isEnabled')->andReturn(false);
+        $this->gate->expects('isEnabled')->withNoArgs()->andReturn(false);
         $this->docRepo->shouldNotReceive('fetchById');
         $this->messageRepo->shouldNotReceive('insertQueuedSms');
 
@@ -117,12 +118,12 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
 
     public function testSuppressFromOpTemplateSkipped(): void
     {
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
+        $this->gate->expects('isEnabled')->withNoArgs()->andReturn(true);
         $this->document($this->licence(), json_encode(['details' => ['documentTemplate' => 12]]));
 
         $template = m::mock(DocTemplate::class)->makePartial();
         $template->setSuppressFromOp('Y');
-        $this->templateRepo->shouldReceive('fetchById')->with(12)->andReturn($template);
+        $this->templateRepo->expects('fetchById')->with(12)->andReturn($template);
         $this->messageRepo->shouldNotReceive('insertQueuedSms');
 
         $this->sut->handleCommand(Cmd::create(['document' => self::DOC_ID]));
@@ -130,7 +131,7 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
 
     public function testNoLicenceSkipped(): void
     {
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
+        $this->gate->expects('isEnabled')->withNoArgs()->andReturn(true);
         $this->document(null);
         $this->messageRepo->shouldNotReceive('insertQueuedSms');
 
@@ -139,7 +140,7 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
 
     public function testNoSmsNumberSkipped(): void
     {
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
+        $this->gate->expects('isEnabled')->withNoArgs()->andReturn(true);
         $this->document($this->licence(null));
         $this->messageRepo->shouldNotReceive('insertQueuedSms');
 
@@ -148,7 +149,7 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
 
     public function testSameNumberAlreadyTextedTodaySkipped(): void
     {
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
+        $this->gate->expects('isEnabled')->withNoArgs()->andReturn(true);
         $this->document($this->licence());
         $this->messageRepo->shouldReceive('hasSmsForRecipientBetween')
             ->once()
@@ -161,11 +162,11 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
 
     public function testQueuesRowAndQueueItem(): void
     {
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
+        $this->gate->expects('isEnabled')->withNoArgs()->andReturn(true);
         $document = $this->document($this->licence());
         $application = m::mock(Application::class)->makePartial();
         $document->setApplication($application);
-        $this->messageRepo->shouldReceive('hasSmsForRecipientBetween')->andReturn(false);
+        $this->messageRepo->expects('hasSmsForRecipientBetween')->andReturn(false);
 
         $this->messageRepo->shouldReceive('insertQueuedSms')->once()->andReturnUsing(
             function (NotifyMessage $message, string $sendCommand, ?\DateTimeInterface $processAfter, ?int $userId): int {
@@ -198,9 +199,9 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
     public function testOutsideWindowSetsProcessAfter(): void
     {
         $this->now = new \DateTimeImmutable('2026-11-05 21:30:00', new \DateTimeZone('Europe/London'));
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
+        $this->gate->expects('isEnabled')->withNoArgs()->andReturn(true);
         $this->document($this->licence());
-        $this->messageRepo->shouldReceive('hasSmsForRecipientBetween')->andReturn(false);
+        $this->messageRepo->expects('hasSmsForRecipientBetween')->andReturn(false);
         $this->messageRepo->shouldReceive('insertQueuedSms')->once()->andReturnUsing(
             function (NotifyMessage $message, string $sendCommand, ?\DateTimeInterface $processAfter): int {
                 $this->assertNotNull($processAfter);
@@ -217,9 +218,9 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
     public function testBstWindowIsSentToQueueAsUtc(): void
     {
         $this->now = new \DateTimeImmutable('2026-07-01 21:30:00', new \DateTimeZone('Europe/London'));
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
+        $this->gate->expects('isEnabled')->withNoArgs()->andReturn(true);
         $this->document($this->licence());
-        $this->messageRepo->shouldReceive('hasSmsForRecipientBetween')->andReturn(false);
+        $this->messageRepo->expects('hasSmsForRecipientBetween')->andReturn(false);
         $this->messageRepo->shouldReceive('insertQueuedSms')->once()->andReturnUsing(
             function (NotifyMessage $message, string $sendCommand, ?\DateTimeInterface $processAfter): int {
                 $this->assertNotNull($processAfter);
@@ -240,7 +241,7 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
     public function testDedupeWindowIsTheSmsDay(string $letterAt, string $expectedStartUtc, string $expectedEndUtc): void
     {
         $this->now = new \DateTimeImmutable($letterAt, new \DateTimeZone('Europe/London'));
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
+        $this->gate->expects('isEnabled')->withNoArgs()->andReturn(true);
         $this->document($this->licence());
         $this->messageRepo->shouldReceive('hasSmsForRecipientBetween')
             ->once()
@@ -276,12 +277,12 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTwoLetters')]
     public function testTwoLettersSendExpectedNumberOfTexts(string $first, string $second, int $expectedTexts): void
     {
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
+        $this->gate->shouldReceive('isEnabled')->withNoArgs()->twice()->andReturn(true);
         $this->document($this->licence());
 
         /** @var \DateTimeInterface[] $requested */
         $requested = [];
-        $this->messageRepo->shouldReceive('hasSmsForRecipientBetween')->andReturnUsing(
+        $this->messageRepo->shouldReceive('hasSmsForRecipientBetween')->twice()->andReturnUsing(
             function (string $recipient, string $templateName, \DateTimeInterface $start, \DateTimeInterface $end) use (&$requested): bool {
                 foreach ($requested as $at) {
                     if ($at >= $start && $at < $end) {
@@ -318,9 +319,9 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
 
     public function testMissingTemplateSkipsSms(): void
     {
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
+        $this->gate->expects('isEnabled')->withNoArgs()->andReturn(true);
         $this->document($this->licence(), json_encode(['details' => ['documentTemplate' => 12]]));
-        $this->templateRepo->shouldReceive('fetchById')->with(12)->andThrow(new NotFoundException('gone'));
+        $this->templateRepo->expects('fetchById')->with(12)->andThrow(new NotFoundException('gone'));
         $this->messageRepo->shouldNotReceive('insertQueuedSms');
 
         $this->sut->handleCommand(Cmd::create(['document' => self::DOC_ID]));
@@ -328,9 +329,9 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
 
     public function testReadFailureIsLoggedAndSkipped(): void
     {
-        $this->gate->shouldReceive('isEnabled')->andReturn(true);
+        $this->gate->expects('isEnabled')->withNoArgs()->andReturn(true);
         $this->document($this->licence());
-        $this->messageRepo->shouldReceive('hasSmsForRecipientBetween')->andThrow(new \RuntimeException('db down'));
+        $this->messageRepo->expects('hasSmsForRecipientBetween')->andThrow(new \RuntimeException('db down'));
         $this->messageRepo->shouldNotReceive('insertQueuedSms');
 
         $result = $this->sut->handleCommand(Cmd::create(['document' => self::DOC_ID]));
@@ -365,7 +366,7 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
     public function testMasqueradingAsTheSystemUserIsWrittenAsTheSystemUser(): void
     {
         $this->readyToText();
-        $this->identityProvider->shouldReceive('getMasqueradedAsSystemUser')->andReturn(true);
+        $this->identityProvider->expects('getMasqueradedAsSystemUser')->withNoArgs()->andReturn(true);
         $this->messageRepo->shouldReceive('insertQueuedSms')->once()
             ->with(m::type(NotifyMessage::class), SendSms::class, null, IdentityProviderInterface::SYSTEM_USER)
             ->andReturn(self::MESSAGE_ID);
@@ -376,7 +377,7 @@ final class QueueLetterSmsTest extends AbstractCommandHandlerTestCase
     public function testAnonymousUserIsWrittenAsNoUser(): void
     {
         $this->readyToText();
-        $this->user->shouldReceive('isAnonymous')->andReturn(true);
+        $this->user->expects('isAnonymous')->withNoArgs()->andReturn(true);
         $this->messageRepo->shouldReceive('insertQueuedSms')->once()
             ->with(m::type(NotifyMessage::class), SendSms::class, null, null)
             ->andReturn(self::MESSAGE_ID);

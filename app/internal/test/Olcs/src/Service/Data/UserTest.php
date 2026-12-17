@@ -16,6 +16,7 @@ use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
 use Dvsa\Olcs\Transfer\Query\User\UserList as Qry;
 use Olcs\Service\Data\User;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 /**
  * User data service test
@@ -25,13 +26,12 @@ use Mockery as m;
  */
 final class UserTest extends AbstractDataServiceTestCase
 {
-    private $users = [
+    private array $users = [
         ['id' => 1, 'loginId' => 'Logged in user'],
         ['id' => 5, 'loginId' => 'Mr E'],
     ];
 
-    /** @var User */
-    private $sut;
+    private User $sut;
 
     protected function setUp(): void
     {
@@ -58,20 +58,20 @@ final class UserTest extends AbstractDataServiceTestCase
             ->with(m::type(Qry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params, $team) {
-                    $this->assertEquals($params['sort'], $dto->getSort());
-                    $this->assertEquals($params['order'], $dto->getOrder());
-                    $this->assertEquals($team, $dto->getTeam());
-                    $this->assertEquals(true, $dto->getIsInternal());
+                function (Qry $dto) use ($params, $team) {
+                    $this->assertSame($params['sort'], $dto->getSort());
+                    $this->assertSame($params['order'], $dto->getOrder());
+                    $this->assertSame($team, $dto->getTeam());
+                    $this->assertSame(true, $dto->getIsInternal());
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->twice()
             ->getMock();
@@ -80,7 +80,7 @@ final class UserTest extends AbstractDataServiceTestCase
 
         $this->sut->setTeam($team);
 
-        $this->assertEquals($results['results'], $this->sut->fetchUserListData(['isInternal' => true]));
+        $this->assertSame($results['results'], $this->sut->fetchUserListData(['isInternal' => true]));
     }
 
     /**
@@ -95,8 +95,8 @@ final class UserTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
@@ -113,7 +113,7 @@ final class UserTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('userlist', $this->users);
 
-        $this->assertEquals([1 => 'Logged in user', 5 => 'Mr E'], $this->sut->fetchListOptions([]));
+        $this->assertSame([1 => 'Logged in user', 5 => 'Mr E'], $this->sut->fetchListOptions([]));
     }
 
     /**
@@ -123,6 +123,6 @@ final class UserTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('userlist', false);
 
-        $this->assertEquals([], $this->sut->fetchListOptions([]));
+        $this->assertSame([], $this->sut->fetchListOptions([]));
     }
 }

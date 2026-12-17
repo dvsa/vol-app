@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpPermitStock\Create;
  */
 final class CreateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'irhpPermitType' => '1',
@@ -27,19 +27,19 @@ final class CreateTest extends \PHPUnit\Framework\TestCase
 
         $command = Create::create($data);
 
-        $this->assertEquals($data['validFrom'], $command->getValidFrom());
-        $this->assertEquals($data['validTo'], $command->getValidTo());
+        $this->assertSame($data['validFrom'], $command->getValidFrom());
+        $this->assertSame($data['validTo'], $command->getValidTo());
         $this->assertEquals($data['irhpPermitType'], $command->getIrhpPermitType());
         $this->assertEquals($data['initialStock'], $command->getInitialStock());
-        $this->assertEquals('emissions_cat_na', $command->getEmissionsCategory());
-        $this->assertEquals('app_business_process_apg', $command->getBusinessProcess());
-        $this->assertEquals(2, $command->getApplicationPathGroup());
-        $this->assertEquals('this.is.a.key', $command->getPeriodNameKey());
-        $this->assertEquals('permit_cat_hors_contingent', $command->getPermitCategory());
+        $this->assertSame('emissions_cat_na', $command->getEmissionsCategory());
+        $this->assertSame('app_business_process_apg', $command->getBusinessProcess());
+        $this->assertSame(2, $command->getApplicationPathGroup());
+        $this->assertSame('this.is.a.key', $command->getPeriodNameKey());
+        $this->assertSame('permit_cat_hors_contingent', $command->getPermitCategory());
         $this->assertFalse($command->getHiddenSs());
     }
 
-    public function testStructureWithEmissionsCategory()
+    public function testStructureWithEmissionsCategory(): void
     {
         $data = [
             'irhpPermitType' => '1',
@@ -53,12 +53,12 @@ final class CreateTest extends \PHPUnit\Framework\TestCase
 
         $command = Create::create($data);
 
-        $this->assertEquals($data['validFrom'], $command->getValidFrom());
-        $this->assertEquals($data['validTo'], $command->getValidTo());
+        $this->assertSame($data['validFrom'], $command->getValidFrom());
+        $this->assertSame($data['validTo'], $command->getValidTo());
         $this->assertEquals($data['irhpPermitType'], $command->getIrhpPermitType());
         $this->assertEquals($data['initialStock'], $command->getInitialStock());
-        $this->assertEquals('permit_cat_hors_contingent', $command->getPermitCategory());
-        $this->assertEquals('emissions_cat_euro5', $command->getEmissionsCategory());
+        $this->assertSame('permit_cat_hors_contingent', $command->getPermitCategory());
+        $this->assertSame('emissions_cat_euro5', $command->getEmissionsCategory());
         $this->assertTrue($command->getHiddenSs());
     }
 }

@@ -17,8 +17,7 @@ use Mockery as m;
  */
 final class IrhpPermitPrintCountryTest extends AbstractDataServiceTestCase
 {
-    /** @var IrhpPermitPrintCountry */
-    private $sut;
+    private IrhpPermitPrintCountry $sut;
 
     protected function setUp(): void
     {
@@ -41,10 +40,10 @@ final class IrhpPermitPrintCountryTest extends AbstractDataServiceTestCase
             );
 
         $mockResponse = m::mock(Response::class)
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->once()
             ->andReturn($results)
             ->getMock();
@@ -53,8 +52,8 @@ final class IrhpPermitPrintCountryTest extends AbstractDataServiceTestCase
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(null));
-        $this->assertEquals(RefData::IRHP_BILATERAL_PERMIT_TYPE_ID, $this->sut->getIrhpPermitType());
+        $this->assertSame($expected, $this->sut->fetchListOptions(null));
+        $this->assertSame(RefData::IRHP_BILATERAL_PERMIT_TYPE_ID, $this->sut->getIrhpPermitType());
     }
 
     public static function dpTestFetchListOptions(): \Iterator
@@ -98,7 +97,7 @@ final class IrhpPermitPrintCountryTest extends AbstractDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock(Response::class)
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(false)
             ->getMock();

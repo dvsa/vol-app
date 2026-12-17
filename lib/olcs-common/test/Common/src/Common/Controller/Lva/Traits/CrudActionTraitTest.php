@@ -7,6 +7,7 @@ namespace CommonTest\Common\Controller\Lva\Traits;
 use Common\Service\Helper\FlashMessengerHelperService;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use CommonTest\Common\Controller\Lva\Traits\Stubs\CrudActionTraitStub;
 
 /**
  * @author Rob Caiger <rob@clocal.co.uk>
@@ -14,11 +15,10 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversTrait(\Common\Controller\Lva\Traits\CrudActionTrait::class)]
 final class CrudActionTraitTest extends MockeryTestCase
 {
-    public $mockFlashMessengerHelper;
+    public FlashMessengerHelperService&m\MockInterface $mockFlashMessengerHelper;
     public const int ID = 9999;
 
-    /** @var Stubs\CrudActionTraitStub | m\MockInterface */
-    protected $sut;
+    private CrudActionTraitStub&m\MockInterface $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -38,13 +38,13 @@ final class CrudActionTraitTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('providerGetCrudAction')]
     public function testGetCrudAction($input, $expected): void
     {
-        $this->assertEquals($expected, $this->sut->callGetCrudAction($input));
+        $this->assertSame($expected, $this->sut->callGetCrudAction($input));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('providerGetActionFromCrudAction')]
     public function testGetActionFromCrudAction($input, $expected): void
     {
-        $this->assertEquals($expected, $this->sut->callGetActionFromCrudAction($input));
+        $this->assertSame($expected, $this->sut->callGetActionFromCrudAction($input));
     }
 
     /**
@@ -122,7 +122,7 @@ final class CrudActionTraitTest extends MockeryTestCase
         $childIdPrmName = $childIdPrmName ?: 'child_id';
 
         $this->sut
-            ->shouldReceive('getBaseRoute')
+            ->shouldReceive('getBaseRoute')->withNoArgs()
             ->times(
                 $route !== null
                 ? 0
@@ -132,16 +132,17 @@ final class CrudActionTraitTest extends MockeryTestCase
                     : 1
                 )
             )
-            ->andReturn($baseRoute)
-            //
-            ->shouldReceive('redirect->toRoute')
+            ->andReturn($baseRoute);
+        $redirect = m::mock();
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('toRoute')
             ->once()
             ->with($expectRoute, $expectRoutePrms, ['query' => null], true)
             ->andReturn('RESPONSE');
 
         $response = $this->sut->callHandleCrudAction($data, $rowsNotRequired, $childIdPrmName, $route);
 
-        $this->assertEquals('RESPONSE', $response);
+        $this->assertSame('RESPONSE', $response);
     }
 
     /**
@@ -237,15 +238,18 @@ final class CrudActionTraitTest extends MockeryTestCase
 
         $this->mockFlashMessengerHelper->shouldReceive('addWarningMessage')
             ->once()
-            ->with('please-select-row');
+            ->with('please-select-row')
+            ->andReturnNull();
 
-        $this->sut->shouldReceive('redirect->refresh')
+        $redirect = m::mock();
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('refresh')->withNoArgs()
             ->once()
             ->andReturn('RESPONSE');
 
         $response = $this->sut->callHandleCrudAction($data, $rowsNotRequired, $childIdParamName, $route);
 
-        $this->assertEquals('RESPONSE', $response);
+        $this->assertSame('RESPONSE', $response);
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestGetBaseRoute')]
@@ -254,7 +258,7 @@ final class CrudActionTraitTest extends MockeryTestCase
         $this->sut->baseRoute = $baseRoute;
         $this->sut->lva = $lva;
 
-        $this->assertEquals($expect, $this->sut->callGetBaseRoute());
+        $this->assertSame($expect, $this->sut->callGetBaseRoute());
     }
 
     /**

@@ -46,6 +46,9 @@ use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\Olcs\Api\Domain\Command\Task\CreateTask;
 use Dvsa\Olcs\Api\Entity\Task\Task;
 use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
+use Dvsa\Olcs\Api\Entity\Irfo\IrfoPsvAuth as PsvAuthEntity;
+use Dvsa\Olcs\Api\Entity\Irfo\IrfoGvPermit as GvPermitEntity;
+use Dvsa\Olcs\Api\Entity\User\Team;
 
 /**
  * Pay Outstanding Fees Test
@@ -54,11 +57,11 @@ use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
  */
 final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
 {
-    protected $mockCpmsService;
+    private CpmsHelper&m\MockInterface $mockCpmsService;
 
-    protected $mockFeesHelperService;
+    private FeesHelper&m\MockInterface $mockFeesHelperService;
 
-    private $cardResponse;
+    private array $cardResponse;
 
     private m\MockInterface $toggleService;
 
@@ -95,20 +98,26 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
 
         /** @var UserEntity $mockUser */
         $mockUser = m::mock(UserEntity::class)
-            ->shouldReceive('getLoginId')
+            ->shouldReceive('getLoginId')->withNoArgs()
             ->andReturn('bob')
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
-            ->shouldReceive('getTeam')
+            ->shouldReceive('getTeam')->withNoArgs()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getId')
+                m::mock(Team::class)
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(2)
                 ->getMock()
             )
             ->getMock();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         parent::setUp();
@@ -231,9 +240,9 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(PaymentEntity::STATUS_OUTSTANDING, $savedPayment->getStatus()->getId());
+        $this->assertSame(PaymentEntity::STATUS_OUTSTANDING, $savedPayment->getStatus()->getId());
     }
 
     public function testHandleCommandNoOp(): void
@@ -274,7 +283,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandDisableCardPayments(): void
@@ -307,7 +316,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testResolvePaidFees(): void
@@ -472,9 +481,9 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(PaymentEntity::STATUS_OUTSTANDING, $savedPayment->getStatus()->getId());
+        $this->assertSame(PaymentEntity::STATUS_OUTSTANDING, $savedPayment->getStatus()->getId());
     }
 
     /**
@@ -578,9 +587,9 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(PaymentEntity::STATUS_OUTSTANDING, $savedPayment->getStatus()->getId());
+        $this->assertSame(PaymentEntity::STATUS_OUTSTANDING, $savedPayment->getStatus()->getId());
     }
 
     private function expectApplication(int $applicationId, bool $isVariation, bool $hasSms): ApplicationEntity
@@ -603,7 +612,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         $application->setLicence($licence);
         $application->setIsVariation($isVariation);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')->with($applicationId)->andReturn($application);
+        $this->repoMap['Application']->expects('fetchById')->with($applicationId)->andReturn($application);
 
         return $application;
     }
@@ -621,7 +630,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
 
     public function testApplicationWithoutSmsIsRefusedBeforeCpms(): void
     {
-        $this->repoMap['SystemParameter']->shouldReceive('getDisableSelfServeCardPayments')->andReturn(false);
+        $this->repoMap['SystemParameter']->expects('getDisableSelfServeCardPayments')->withNoArgs()->andReturn(false);
         $this->expectApplication(69, false, false);
         $this->setupIsExternalUser(true);
 
@@ -645,7 +654,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
     public function testApplicationGuardPasses(bool $toggle, bool $external, bool $variation): void
     {
         $this->toggleService->shouldReceive('isEnabled')->with(FeatureToggle::SMS_NUMBER_CAPTURE)->andReturn($toggle);
-        $this->repoMap['SystemParameter']->shouldReceive('getDisableSelfServeCardPayments')->andReturn(false);
+        $this->repoMap['SystemParameter']->expects('getDisableSelfServeCardPayments')->withNoArgs()->andReturn(false);
         $this->expectApplication(69, $variation, false);
         if (!$variation) {
             $this->setupIsExternalUser($external);
@@ -690,16 +699,10 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
 
         $fee1->setApplication(
             m::mock(ApplicationEntity::class)
-                ->shouldReceive('getId')
-                ->andReturn($applicationId)
-                ->getMock()
         );
 
         $fee1->setLicence(
             m::mock(LicenceEntity::class)
-                ->shouldReceive('getId')
-                ->andReturn($licenceId)
-                ->getMock()
         );
 
         $data = [
@@ -768,12 +771,12 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             );
 
         $this->mockFeesHelperService
-            ->shouldReceive('getMinPaymentForFees')
+            ->expects('getMinPaymentForFees')
             ->with([$fee1])
             ->andReturn(0.01);
 
         $this->mockFeesHelperService
-            ->shouldReceive('allocatePayments')
+            ->expects('allocatePayments')
             ->with('100.00', [$fee1, $fee2])
             ->andReturn(
                 [
@@ -782,29 +785,21 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
                 ]
             );
 
-        $this->mockFeesHelperService
-            ->shouldReceive('getOverpaymentAmount')
-            ->with('100.00', [$fee1])
-            ->andReturn('0.01');
-
-        $this->mockFeesHelperService
-            ->shouldReceive('sortFeesByInvoiceDate')
-            ->with([$fee1])
-            ->andReturn([$fee1]);
-
         $this->repoMap['Fee']
             ->shouldReceive('save')
             ->once()
             ->with($fee1)
+            ->andReturnNull()
             ->shouldReceive('save')
             ->once()
-            ->with($fee2);
+            ->with($fee2)
+            ->andReturnNull();
 
         $savedTransaction = null;
         $this->repoMap['Transaction']
-            ->shouldReceive('save')
+            ->expects('save')
             ->andReturnUsing(
-                function ($transaction) use (&$savedTransaction, $transactionId) {
+                function (PaymentEntity $transaction) use (&$savedTransaction, $transactionId) {
                     $savedTransaction = $transaction;
                     $savedTransaction->setId($transactionId);
                     $feeTransactionId = 200;
@@ -843,17 +838,17 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
 
         $this->assertEquals($expected, $result->toArray());
 
-        $this->assertEquals(FeeEntity::STATUS_PAID, $fee1->getFeeStatus()->getId());
-        $this->assertEquals('2015-06-17', $savedTransaction->getCompletedDate()->format('Y-m-d'));
-        $this->assertEquals('OLCS-1234-CASH', $savedTransaction->getReference());
-        $this->assertEquals(FeeEntity::METHOD_CASH, $savedTransaction->getPaymentMethod()->getId());
-        $this->assertEquals('Dan', $savedTransaction->getPayerName());
-        $this->assertEquals('12345', $savedTransaction->getPayingInSlipNumber());
-        $this->assertEquals('bob', $savedTransaction->getProcessedByUser()->getLoginId());
-        $this->assertEquals('99.99', $savedTransaction->getFeeTransactions()->get(0)->getAmount());
-        $this->assertEquals('0.01', $savedTransaction->getFeeTransactions()->get(1)->getAmount());
-        $this->assertEquals(PaymentEntity::STATUS_PAID, $savedTransaction->getStatus()->getId());
-        $this->assertEquals(PaymentEntity::TYPE_PAYMENT, $savedTransaction->getType()->getId());
+        $this->assertSame(FeeEntity::STATUS_PAID, $fee1->getFeeStatus()->getId());
+        $this->assertSame('2015-06-17', $savedTransaction->getCompletedDate()->format('Y-m-d'));
+        $this->assertSame('OLCS-1234-CASH', $savedTransaction->getReference());
+        $this->assertSame(FeeEntity::METHOD_CASH, $savedTransaction->getPaymentMethod()->getId());
+        $this->assertSame('Dan', $savedTransaction->getPayerName());
+        $this->assertSame('12345', $savedTransaction->getPayingInSlipNumber());
+        $this->assertSame('bob', $savedTransaction->getProcessedByUser()->getLoginId());
+        $this->assertSame('99.99', $savedTransaction->getFeeTransactions()->get(0)->getAmount());
+        $this->assertSame('0.01', $savedTransaction->getFeeTransactions()->get(1)->getAmount());
+        $this->assertSame(PaymentEntity::STATUS_PAID, $savedTransaction->getStatus()->getId());
+        $this->assertSame(PaymentEntity::TYPE_PAYMENT, $savedTransaction->getType()->getId());
     }
 
     public function testHandleCommandChequePayment(): void
@@ -914,12 +909,12 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             );
 
         $this->mockFeesHelperService
-            ->shouldReceive('getMinPaymentForFees')
+            ->expects('getMinPaymentForFees')
             ->with($fees)
             ->andReturn(0.01);
 
         $this->mockFeesHelperService
-            ->shouldReceive('allocatePayments')
+            ->expects('allocatePayments')
             ->with('99.99', $fees)
             ->andReturn(
                 [
@@ -936,13 +931,14 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Fee']
             ->shouldReceive('save')
             ->once()
-            ->with($fee1);
+            ->with($fee1)
+            ->andReturnNull();
 
         $savedTransaction = null;
         $this->repoMap['Transaction']
-            ->shouldReceive('save')
+            ->expects('save')
             ->andReturnUsing(
-                function ($transaction) use (&$savedTransaction, $transactionId, $feeTransactionId) {
+                function (PaymentEntity $transaction) use (&$savedTransaction, $transactionId, $feeTransactionId) {
                     $savedTransaction = $transaction;
                     $savedTransaction->setId($transactionId);
                     $savedTransaction->getFeeTransactions()->forAll(
@@ -972,20 +968,20 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(FeeEntity::STATUS_PAID, $fee1->getFeeStatus()->getId());
-        $this->assertEquals('2015-06-17', $savedTransaction->getCompletedDate()->format('Y-m-d'));
-        $this->assertEquals('OLCS-1234-CHEQUE', $savedTransaction->getReference());
-        $this->assertEquals(FeeEntity::METHOD_CHEQUE, $savedTransaction->getPaymentMethod()->getId());
-        $this->assertEquals('Dan', $savedTransaction->getPayerName());
-        $this->assertEquals('12345', $savedTransaction->getPayingInSlipNumber());
-        $this->assertEquals('bob', $savedTransaction->getProcessedByUser()->getLoginId());
-        $this->assertEquals('99.99', $savedTransaction->getFeeTransactions()->first()->getAmount());
-        $this->assertEquals(PaymentEntity::STATUS_PAID, $savedTransaction->getStatus()->getId());
-        $this->assertEquals(PaymentEntity::TYPE_PAYMENT, $savedTransaction->getType()->getId());
-        $this->assertEquals('23456', $savedTransaction->getChequePoNumber());
-        $this->assertEquals('2015-06-10', $savedTransaction->getChequePoDate()->format('Y-m-d'));
+        $this->assertSame(FeeEntity::STATUS_PAID, $fee1->getFeeStatus()->getId());
+        $this->assertSame('2015-06-17', $savedTransaction->getCompletedDate()->format('Y-m-d'));
+        $this->assertSame('OLCS-1234-CHEQUE', $savedTransaction->getReference());
+        $this->assertSame(FeeEntity::METHOD_CHEQUE, $savedTransaction->getPaymentMethod()->getId());
+        $this->assertSame('Dan', $savedTransaction->getPayerName());
+        $this->assertSame('12345', $savedTransaction->getPayingInSlipNumber());
+        $this->assertSame('bob', $savedTransaction->getProcessedByUser()->getLoginId());
+        $this->assertSame('99.99', $savedTransaction->getFeeTransactions()->first()->getAmount());
+        $this->assertSame(PaymentEntity::STATUS_PAID, $savedTransaction->getStatus()->getId());
+        $this->assertSame(PaymentEntity::TYPE_PAYMENT, $savedTransaction->getType()->getId());
+        $this->assertSame('23456', $savedTransaction->getChequePoNumber());
+        $this->assertSame('2015-06-10', $savedTransaction->getChequePoDate()->format('Y-m-d'));
     }
 
     public function testHandleCommandPoPayment(): void
@@ -1045,12 +1041,12 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             );
 
         $this->mockFeesHelperService
-            ->shouldReceive('getMinPaymentForFees')
+            ->expects('getMinPaymentForFees')
             ->with($fees)
             ->andReturn(0.01);
 
         $this->mockFeesHelperService
-            ->shouldReceive('allocatePayments')
+            ->expects('allocatePayments')
             ->with('99.99', $fees)
             ->andReturn(
                 [
@@ -1067,13 +1063,14 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Fee']
             ->shouldReceive('save')
             ->once()
-            ->with($fee1);
+            ->with($fee1)
+            ->andReturnNull();
 
         $savedTransaction = null;
         $this->repoMap['Transaction']
-            ->shouldReceive('save')
+            ->expects('save')
             ->andReturnUsing(
-                function ($transaction) use (&$savedTransaction, $transactionId, $feeTransactionId) {
+                function (PaymentEntity $transaction) use (&$savedTransaction, $transactionId, $feeTransactionId) {
                     $savedTransaction = $transaction;
                     $savedTransaction->setId($transactionId);
                     $savedTransaction->getFeeTransactions()->forAll(
@@ -1103,19 +1100,19 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(FeeEntity::STATUS_PAID, $fee1->getFeeStatus()->getId());
-        $this->assertEquals('2015-06-17', $savedTransaction->getCompletedDate()->format('Y-m-d'));
-        $this->assertEquals('OLCS-1234-PO', $savedTransaction->getReference());
-        $this->assertEquals(FeeEntity::METHOD_POSTAL_ORDER, $savedTransaction->getPaymentMethod()->getId());
-        $this->assertEquals('Dan', $savedTransaction->getPayerName());
-        $this->assertEquals('12345', $savedTransaction->getPayingInSlipNumber());
-        $this->assertEquals('bob', $savedTransaction->getProcessedByUser()->getLoginId());
-        $this->assertEquals('99.99', $savedTransaction->getFeeTransactions()->first()->getAmount());
-        $this->assertEquals(PaymentEntity::STATUS_PAID, $savedTransaction->getStatus()->getId());
-        $this->assertEquals(PaymentEntity::TYPE_PAYMENT, $savedTransaction->getType()->getId());
-        $this->assertEquals('23456', $savedTransaction->getChequePoNumber());
+        $this->assertSame(FeeEntity::STATUS_PAID, $fee1->getFeeStatus()->getId());
+        $this->assertSame('2015-06-17', $savedTransaction->getCompletedDate()->format('Y-m-d'));
+        $this->assertSame('OLCS-1234-PO', $savedTransaction->getReference());
+        $this->assertSame(FeeEntity::METHOD_POSTAL_ORDER, $savedTransaction->getPaymentMethod()->getId());
+        $this->assertSame('Dan', $savedTransaction->getPayerName());
+        $this->assertSame('12345', $savedTransaction->getPayingInSlipNumber());
+        $this->assertSame('bob', $savedTransaction->getProcessedByUser()->getLoginId());
+        $this->assertSame('99.99', $savedTransaction->getFeeTransactions()->first()->getAmount());
+        $this->assertSame(PaymentEntity::STATUS_PAID, $savedTransaction->getStatus()->getId());
+        $this->assertSame(PaymentEntity::TYPE_PAYMENT, $savedTransaction->getType()->getId());
+        $this->assertSame('23456', $savedTransaction->getChequePoNumber());
     }
 
     public function testHandleCommandAmountMismatch(): void
@@ -1156,7 +1153,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ->never();
 
         $this->mockFeesHelperService
-            ->shouldReceive('getMinPaymentForFees')
+            ->expects('getMinPaymentForFees')
             ->with($fees)
             ->andReturn(99);
 
@@ -1207,7 +1204,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ->never();
 
         $this->mockFeesHelperService
-            ->shouldReceive('getMinPaymentForFees')
+            ->expects('getMinPaymentForFees')
             ->with($fees)
             ->andReturn('0.01');
 
@@ -1264,7 +1261,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ->once();
 
         $this->mockFeesHelperService
-            ->shouldReceive('allocatePayments')
+            ->expects('allocatePayments')
             ->with('99.99', $fees)
             ->andReturn(
                 [
@@ -1284,7 +1281,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ->andThrow(new \Dvsa\Olcs\Api\Service\CpmsResponseException('ohnoes', 400));
 
         $this->mockFeesHelperService
-            ->shouldReceive('getMinPaymentForFees')
+            ->expects('getMinPaymentForFees')
             ->with($fees)
             ->andReturn(0.01);
 
@@ -1302,21 +1299,21 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         $feeIds = [99];
         $fee1 = $this->getStubFee(99, 99.99);
         $fee1->setLicence(
-            m::mock(Licence::class)->shouldReceive('getId')->andReturn(22)->getMock()
+            m::mock(LicenceEntity::class)->shouldReceive('getId')->withNoArgs()->times(3)->andReturn(22)->getMock()
         );
         $fee1->setApplication(
-            m::mock(ApplicationEntity::class)->shouldReceive('getId')->andReturn(33)->getMock()
+            m::mock(ApplicationEntity::class)->shouldReceive('getId')->withNoArgs()->twice()->andReturn(33)->getMock()
         );
         $fee1->setBusReg(
-            m::mock(BusRegEntity::class)->shouldReceive('getId')->andReturn(44)->getMock()
+            m::mock(BusRegEntity::class)->expects('getId')->withNoArgs()->andReturn(44)->getMock()
         );
         if ($type === 'psv') {
             $fee1->setIrfoPsvAuth(
                 m::mock(PsvAuthEntity::class)
-                    ->shouldReceive('getOrganisation')
+                    ->expects('getOrganisation')->withNoArgs()
                     ->andReturn(
-                        m::mock()
-                        ->shouldReceive('getId')
+                        m::mock(OrganisationEntity::class)
+                        ->expects('getId')->withNoArgs()
                         ->andReturn($orgId)
                         ->getMock()
                     )
@@ -1325,10 +1322,10 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         } else {
             $fee1->setIrfoGvPermit(
                 m::mock(GvPermitEntity::class)
-                    ->shouldReceive('getOrganisation')
+                    ->expects('getOrganisation')->withNoArgs()
                     ->andReturn(
-                        m::mock()
-                        ->shouldReceive('getId')
+                        m::mock(OrganisationEntity::class)
+                        ->expects('getId')->withNoArgs()
                         ->andReturn($orgId)
                         ->getMock()
                     )
@@ -1388,12 +1385,12 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             );
 
         $this->mockFeesHelperService
-            ->shouldReceive('getMinPaymentForFees')
+            ->expects('getMinPaymentForFees')
             ->with($fees)
             ->andReturn(0.01);
 
         $this->mockFeesHelperService
-            ->shouldReceive('allocatePayments')
+            ->expects('allocatePayments')
             ->with('10.00', $fees)
             ->andReturn(
                 [
@@ -1431,9 +1428,9 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
 
         $savedTransaction = null;
         $this->repoMap['Transaction']
-            ->shouldReceive('save')
+            ->expects('save')
             ->andReturnUsing(
-                function ($transaction) use (&$savedTransaction, $transactionId, $feeTransactionId) {
+                function (PaymentEntity $transaction) use (&$savedTransaction, $transactionId, $feeTransactionId) {
                     $savedTransaction = $transaction;
                     $savedTransaction->setId($transactionId);
                     $savedTransaction->getFeeTransactions()->forAll(
@@ -1474,6 +1471,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($fee1)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         // assertions
@@ -1492,17 +1490,17 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals('2015-06-17', $savedTransaction->getCompletedDate()->format('Y-m-d'));
-        $this->assertEquals('OLCS-1234-CHEQUE', $savedTransaction->getReference());
-        $this->assertEquals(FeeEntity::METHOD_CHEQUE, $savedTransaction->getPaymentMethod()->getId());
-        $this->assertEquals('Dan', $savedTransaction->getPayerName());
-        $this->assertEquals('12345', $savedTransaction->getPayingInSlipNumber());
-        $this->assertEquals('bob', $savedTransaction->getProcessedByUser()->getLoginId());
-        $this->assertEquals('10.00', $savedTransaction->getFeeTransactions()->first()->getAmount());
-        $this->assertEquals(PaymentEntity::STATUS_PAID, $savedTransaction->getStatus()->getId());
-        $this->assertEquals(PaymentEntity::TYPE_PAYMENT, $savedTransaction->getType()->getId());
-        $this->assertEquals('23456', $savedTransaction->getChequePoNumber());
-        $this->assertEquals('2015-06-10', $savedTransaction->getChequePoDate()->format('Y-m-d'));
+        $this->assertSame('2015-06-17', $savedTransaction->getCompletedDate()->format('Y-m-d'));
+        $this->assertSame('OLCS-1234-CHEQUE', $savedTransaction->getReference());
+        $this->assertSame(FeeEntity::METHOD_CHEQUE, $savedTransaction->getPaymentMethod()->getId());
+        $this->assertSame('Dan', $savedTransaction->getPayerName());
+        $this->assertSame('12345', $savedTransaction->getPayingInSlipNumber());
+        $this->assertSame('bob', $savedTransaction->getProcessedByUser()->getLoginId());
+        $this->assertSame('10.00', $savedTransaction->getFeeTransactions()->first()->getAmount());
+        $this->assertSame(PaymentEntity::STATUS_PAID, $savedTransaction->getStatus()->getId());
+        $this->assertSame(PaymentEntity::TYPE_PAYMENT, $savedTransaction->getType()->getId());
+        $this->assertSame('23456', $savedTransaction->getChequePoNumber());
+        $this->assertSame('2015-06-10', $savedTransaction->getChequePoDate()->format('Y-m-d'));
     }
 
     public static function feeDataProvider(): \Iterator
@@ -1530,15 +1528,17 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
 
         // add an outstanding waive transaction
         $waive = m::mock(PaymentEntity::class);
-        $waive->shouldReceive('getType->getId')->andReturn(PaymentEntity::TYPE_WAIVE);
-        $waive->shouldReceive('isOutstanding')->andReturn(true);
-        $waive->shouldReceive('getId')->andReturn(123);
-        $waive->shouldReceive('getPaymentMethod')->andReturn($this->mapRefData(FeeEntity::METHOD_WAIVE));
-        $waive->shouldReceive('isPaid')->andReturn(false);
-        $waive->shouldReceive('getCreatedOn')->andReturn(new DateTime('2017-01-01'));
-        $waive->shouldReceive('isComplete')->andReturn(false);
+        $type = m::mock(RefData::class);
+        $waive->shouldReceive('getType')->withNoArgs()->twice()->andReturn($type);
+        $type->shouldReceive('getId')->withNoArgs()->twice()->andReturn(PaymentEntity::TYPE_WAIVE);
+        $waive->shouldReceive('isOutstanding')->withNoArgs()->times(4)->andReturn(true);
+        $waive->expects('getId')->withNoArgs()->andReturn(123);
+        $waive->expects('getPaymentMethod')->withNoArgs()->andReturn($this->mapRefData(FeeEntity::METHOD_WAIVE));
+        $waive->expects('isPaid')->withNoArgs()->andReturn(false);
+        $waive->expects('getCreatedOn')->withNoArgs()->andReturn(new DateTime('2017-01-01'));
+        $waive->expects('isComplete')->withNoArgs()->andReturn(false);
         $waiveFeeTransaction = m::mock(FeePaymentEntity::class)
-            ->shouldReceive('getTransaction')
+            ->shouldReceive('getTransaction')->withNoArgs()->times(8)
             ->andReturn($waive)
             ->getMock();
         $fee1->setFeeTransactions(new ArrayCollection([$waiveFeeTransaction]));
@@ -1630,9 +1630,9 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(PaymentEntity::STATUS_OUTSTANDING, $savedPayment->getStatus()->getId());
+        $this->assertSame(PaymentEntity::STATUS_OUTSTANDING, $savedPayment->getStatus()->getId());
     }
 
     public function testHandleCommandInvalidPaymentMethod(): void
@@ -1670,7 +1670,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ->once();
 
         $this->mockFeesHelperService
-            ->shouldReceive('getMinPaymentForFees')
+            ->expects('getMinPaymentForFees')
             ->with($fees)
             ->andReturn(12.35);
 
@@ -1679,7 +1679,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             100 => '23.45',
         ];
         $this->mockFeesHelperService
-            ->shouldReceive('allocatePayments')
+            ->expects('allocatePayments')
             ->with('35.79', $fees)
             ->andReturn($allocations);
 
@@ -1720,28 +1720,28 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         $transactionId = 10;
 
         $transaction = m::mock()
-            ->shouldReceive('isOutstanding')
+            ->shouldReceive('isOutstanding')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($transactionId)
             ->once()
-            ->shouldReceive('getPaymentMethod')
+            ->shouldReceive('getPaymentMethod')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(1)
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('isPaid')
+            ->shouldReceive('isPaid')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
 
-        $feeTransaction = m::mock()
-            ->shouldReceive('getTransaction')
+        $feeTransaction = m::mock(FeePaymentEntity::class)
+            ->shouldReceive('getTransaction')->withNoArgs()->times(3)
             ->andReturn($transaction)
             ->getMock();
 
@@ -1755,16 +1755,16 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         $feeTransactions->add($feeTransaction);
 
         $fee = m::mock(FeeEntity::class)
-            ->shouldReceive('hasOutstandingPayment')
+            ->shouldReceive('hasOutstandingPayment')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('hasOutstandingPaymentExcludeWaive')
+            ->shouldReceive('hasOutstandingPaymentExcludeWaive')->with(3600)
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getFeeTransactions')
+            ->shouldReceive('getFeeTransactions')->withNoArgs()
             ->andReturn($feeTransactions)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(99)
             ->once()
             ->getMock();
@@ -1772,7 +1772,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         $fees = [$fee];
 
         $this->repoMap['Transaction']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($transactionId)
             ->andReturn($transaction)
             ->getMock();
@@ -1809,7 +1809,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithCompletedFees(): void
@@ -1818,16 +1818,16 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
         $feeIds = [99];
 
         $fee = m::mock(FeeEntity::class)
-            ->shouldReceive('hasOutstandingPayment')
+            ->shouldReceive('hasOutstandingPayment')->withNoArgs()
             ->andReturn(false)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(99)
             ->once()
-            ->shouldReceive('getFeeStatus')
+            ->shouldReceive('getFeeStatus')->withNoArgs()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getId')
+                m::mock(RefData::class)
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(FeeEntity::STATUS_PAID)
                 ->once()
                 ->getMock()
@@ -1869,7 +1869,7 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithFeeIdsResolveOnly(): void
@@ -1915,6 +1915,6 @@ final class PayOutstandingFeesTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

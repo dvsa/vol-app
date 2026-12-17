@@ -82,7 +82,7 @@ final class SendTmApplicationTest extends AbstractCommandHandlerTestCase
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchUsingId')->with($command)->once()
             ->andReturn($tma);
 
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(\Dvsa\Olcs\Email\Data\Message::class),
             'transport-manager-complete-digital-form',
             [
@@ -93,7 +93,7 @@ final class SendTmApplicationTest extends AbstractCommandHandlerTestCase
                 'signInLink' => 'http://selfserve/' . $uriPart . '/442/transport-managers/details/75/edit-details/'
             ],
             'default'
-        );
+        )->andReturnNull();
 
         $result = new Result();
         $data = [
@@ -139,7 +139,7 @@ final class SendTmApplicationTest extends AbstractCommandHandlerTestCase
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchUsingId')->with($command)->once()
             ->andReturn($tma);
 
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(\Dvsa\Olcs\Email\Data\Message::class),
             'transport-manager-complete-digital-form',
             [
@@ -150,7 +150,7 @@ final class SendTmApplicationTest extends AbstractCommandHandlerTestCase
                 'signInLink' => 'http://selfserve/' . $uriPart . '/442/transport-managers/details/75/edit-details/'
             ],
             'default'
-        );
+        )->andReturnNull();
 
         $result = new Result();
         $data = [

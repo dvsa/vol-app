@@ -8,6 +8,8 @@ use Laminas\View\Model\ViewModel;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use OlcsTest\Bootstrap;
+use Laminas\Mvc\Controller\Plugin\Url;
+use Olcs\Controller\Lva\AbstractSummaryController;
 
 /**
  * AbstractSummaryControllerTest
@@ -16,10 +18,7 @@ use OlcsTest\Bootstrap;
  */
 final class AbstractSummaryControllerTest extends MockeryTestCase
 {
-    /**
-     * @var \Mockery\Mock
-     */
-    protected $sut;
+    private AbstractSummaryController&m\MockInterface $sut;
 
     #[\Override]
     public function setUp(): void
@@ -61,11 +60,11 @@ final class AbstractSummaryControllerTest extends MockeryTestCase
         ];
         $this->sut
             ->shouldReceive('getIdentifier')->with()->once()->andReturn(712)
-            ->shouldReceive('handleQuery')->once()->andReturn(
-                m::mock()->shouldReceive('getResult')->andReturn($applicationData)->getMock()
+            ->getMock()->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')->once()->andReturn(
+                m::mock()->expects('getResult')->withNoArgs()->andReturn($applicationData)->getMock()
             )
-            ->shouldReceive('render')->once()->andReturnUsing(
-                function ($view) use ($isNi) {
+            ->getMock()->shouldAllowMockingMethod('render')->shouldReceive('render')->once()->andReturnUsing(
+                function (ViewModel $view) use ($isNi) {
                     $this->assertSame(
                         [
                             'justPaid' => true,
@@ -92,8 +91,10 @@ final class AbstractSummaryControllerTest extends MockeryTestCase
                     );
                     return 'RENDERED';
                 }
-            )
-            ->shouldReceive('params->fromRoute')->with('reference')->andReturn('REF');
+            );
+        $params = m::mock(Url::class);
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')->withNoArgs()->andReturn($params);
+        $params->expects('fromRoute')->with('reference')->andReturn('REF');
 
         $this->assertSame('RENDERED', $this->sut->indexAction());
     }
@@ -130,16 +131,18 @@ final class AbstractSummaryControllerTest extends MockeryTestCase
         ];
         $this->sut
             ->shouldReceive('getIdentifier')->with()->once()->andReturn(712)
-            ->shouldReceive('handleQuery')->once()->andReturn(
-                m::mock()->shouldReceive('getResult')->andReturn($applicationData)->getMock()
+            ->getMock()->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')->once()->andReturn(
+                m::mock()->expects('getResult')->withNoArgs()->andReturn($applicationData)->getMock()
             )
-            ->shouldReceive('render')->once()->andReturnUsing(
-                function ($view) use ($expected) {
+            ->getMock()->shouldAllowMockingMethod('render')->shouldReceive('render')->once()->andReturnUsing(
+                function (ViewModel $view) use ($expected) {
                     $this->assertSame($expected, $view->getVariable('importantText'));
                     return 'RENDERED';
                 }
-            )
-            ->shouldReceive('params->fromRoute')->with('reference')->andReturn('REF');
+            );
+        $params = m::mock(Url::class);
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')->withNoArgs()->andReturn($params);
+        $params->expects('fromRoute')->with('reference')->andReturn('REF');
 
         $this->assertSame('RENDERED', $this->sut->indexAction());
     }
@@ -187,22 +190,22 @@ final class AbstractSummaryControllerTest extends MockeryTestCase
             ->makePartial()
             ->shouldAllowMockingProtectedMethods();
 
-        $sut->shouldReceive('render')
+        $sut->shouldAllowMockingMethod('render')->shouldReceive('render')
             ->once()
-            ->andReturnUsing(function ($view) use ($params) {
+            ->andReturnUsing(function (ViewModel $view) use ($params) {
                 $this->assertInstanceOf(ViewModel::class, $view);
-                $this->assertEquals('pages/auto-grant-success', $view->getTemplate());
+                $this->assertSame('pages/auto-grant-success', $view->getTemplate());
 
                 $variables = $view->getVariables();
                 $this->assertArrayHasKey('changes', $variables);
                 $this->assertCount(2, $variables['changes']);
-                $this->assertEquals($params['autoGrantChanges']['messages'], $variables['changes']);
+                $this->assertSame($params['autoGrantChanges']['messages'], $variables['changes']);
 
                 return 'RENDERED';
             });
 
         $result = $sut->renderSummary($params);
 
-        $this->assertEquals('RENDERED', $result);
+        $this->assertSame('RENDERED', $result);
     }
 }

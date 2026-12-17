@@ -30,6 +30,7 @@ use Dvsa\Olcs\Api\Service\Publication\PublicationGenerator;
 use Dvsa\Olcs\Api\Domain\Command\Result as ResultCmd;
 use Dvsa\Olcs\Api\Domain\Query\Bookmark\UnpublishedImpounding as UnpublishedImpoundingQry;
 use Dvsa\Olcs\Api\Entity\Venue as VenueEntity;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Publish Impounding Test
@@ -73,7 +74,7 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
             TrafficAreaEntity::class => [
                 'B' => m::mock(TrafficAreaEntity::class)
                     ->makePartial()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()->times(3)
                     ->andReturn('B')
                     ->getMock()
             ],
@@ -117,29 +118,29 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
         );
 
         $caseMock = m::mock(CasesEntity::class);
-        $caseMock->shouldReceive('getCaseType')->andReturn($this->refData[$caseType]);
+        $caseMock->expects('getCaseType')->withNoArgs()->andReturn($this->refData[$caseType]);
 
         $impoundingMock = m::mock(ImpoundingEntity::class);
-        $impoundingMock->shouldReceive('getCase')->andReturn($caseMock);
-        $impoundingMock->shouldReceive('getId')->andReturn($impoundingId);
-        $impoundingMock->shouldReceive('getOutcome')->andReturn(null);
+        $impoundingMock->expects('getCase')->withNoArgs()->andReturn($caseMock);
+        $impoundingMock->shouldReceive('getId')->withNoArgs()->times(6)->andReturn($impoundingId);
+        $impoundingMock->shouldReceive('getOutcome')->withNoArgs()->twice()->andReturn(null);
 
         $venueMock = m::mock(VenueEntity::class);
-        $venueMock->shouldReceive('getId')->andReturn(1);
+        $venueMock->expects('getId')->withNoArgs()->andReturn(1);
 
-        $impoundingMock->shouldReceive('getVenue')->once()->andReturn($venueMock);
-        $impoundingMock->shouldReceive('getHearingDate')->once()->andReturn(null);
-        $impoundingMock->shouldReceive('getVenueOther')->andReturn(null);
+        $impoundingMock->shouldReceive('getVenue')->withNoArgs()->once()->andReturn($venueMock);
+        $impoundingMock->shouldReceive('getHearingDate')->withNoArgs()->once()->andReturn(null);
+        $impoundingMock->expects('getVenueOther')->withNoArgs()->andReturn(null);
 
         $publicationMock = $this->getPublicationMock($publicationId);
 
         $publicationLinkMock = m::mock(PublicationLinkEntity::class)->makePartial();
 
-        $this->references[ApplicationEntity::class][1]->shouldReceive('getLicence')
+        $this->references[ApplicationEntity::class][1]->expects('getLicence')->withNoArgs()
             ->andReturn($this->references[LicenceEntity::class][7]);
 
-        $this->repoMap['Impounding']->shouldReceive('fetchUsingId')->andReturn($impoundingMock);
-        $this->repoMap['TrafficArea']->shouldReceive('fetchAll')->andReturn($allTrafficAreas);
+        $this->repoMap['Impounding']->expects('fetchUsingId')->andReturn($impoundingMock);
+        $this->repoMap['TrafficArea']->expects('fetchAll')->withNoArgs()->andReturn($allTrafficAreas);
         $this->repoMap['Publication']->shouldReceive('fetchLatestForTrafficAreaAndType')
             ->with('B', 'A&D')
             ->once()
@@ -163,13 +164,14 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['PublicationLink']
             ->shouldReceive('fetchSingleUnpublished')
-            ->with(m::type(UnpublishedImpoundingQry::class))
+            ->with(m::type(UnpublishedImpoundingQry::class))->times(5)
             ->andReturn($publicationLinkMock);
 
         $this->repoMap['PublicationLink']
             ->shouldReceive('save')
             ->withAnyArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices[PublicationGenerator::class]
             ->shouldReceive('createPublication')
@@ -211,29 +213,26 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
         );
 
         $caseMock = m::mock(CasesEntity::class);
-        $caseMock->shouldReceive('getCaseType')->andReturn($this->refData[$caseType]);
+        $caseMock->expects('getCaseType')->withNoArgs()->andReturn($this->refData[$caseType]);
 
         $impoundingMock = m::mock(ImpoundingEntity::class);
-        $impoundingMock->shouldReceive('getCase')->andReturn($caseMock);
-        $impoundingMock->shouldReceive('getId')->andReturn($impoundingId);
-        $impoundingMock->shouldReceive('getOutcome')->andReturn(null);
+        $impoundingMock->expects('getCase')->withNoArgs()->andReturn($caseMock);
+        $impoundingMock->shouldReceive('getId')->withNoArgs()->times(6)->andReturn($impoundingId);
+        $impoundingMock->shouldReceive('getOutcome')->withNoArgs()->twice()->andReturn(null);
 
         $venueMock = m::mock(VenueEntity::class);
-        $venueMock->shouldReceive('getId')->andReturn(1);
+        $venueMock->expects('getId')->withNoArgs()->andReturn(1);
 
-        $impoundingMock->shouldReceive('getVenue')->once()->andReturn($venueMock);
-        $impoundingMock->shouldReceive('getHearingDate')->once()->andReturn(null);
-        $impoundingMock->shouldReceive('getVenueOther')->andReturn(null);
+        $impoundingMock->shouldReceive('getVenue')->withNoArgs()->once()->andReturn($venueMock);
+        $impoundingMock->shouldReceive('getHearingDate')->withNoArgs()->once()->andReturn(null);
+        $impoundingMock->expects('getVenueOther')->withNoArgs()->andReturn(null);
 
         $publicationMock = $this->getPublicationMock($publicationId);
 
         $publicationLinkMock = m::mock(PublicationLinkEntity::class)->makePartial();
 
-        $this->references[ApplicationEntity::class][1]->shouldReceive('getLicence')
-            ->andReturn($this->references[LicenceEntity::class][7]);
-
-        $this->repoMap['Impounding']->shouldReceive('fetchUsingId')->andReturn($impoundingMock);
-        $this->repoMap['TrafficArea']->shouldReceive('fetchAll')->andReturn($allTrafficAreas);
+        $this->repoMap['Impounding']->expects('fetchUsingId')->andReturn($impoundingMock);
+        $this->repoMap['TrafficArea']->expects('fetchAll')->withNoArgs()->andReturn($allTrafficAreas);
         $this->repoMap['Publication']->shouldReceive('fetchLatestForTrafficAreaAndType')
             ->with('B', 'A&D')
             ->once()
@@ -257,13 +256,14 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['PublicationLink']
             ->shouldReceive('fetchSingleUnpublished')
-            ->with(m::type(UnpublishedImpoundingQry::class))
+            ->with(m::type(UnpublishedImpoundingQry::class))->times(5)
             ->andReturn($publicationLinkMock);
 
         $this->repoMap['PublicationLink']
             ->shouldReceive('save')
             ->withAnyArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices[PublicationGenerator::class]
             ->shouldReceive('createPublication')
@@ -306,31 +306,30 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
         );
 
         $caseMock = m::mock(CasesEntity::class);
-        $caseMock->shouldReceive('getCaseType')->andReturn($this->refData[$caseType]);
+        $caseMock->expects('getCaseType')->withNoArgs()->andReturn($this->refData[$caseType]);
 
         $impoundingMock = m::mock(ImpoundingEntity::class);
-        $impoundingMock->shouldReceive('getCase')->andReturn($caseMock);
-        $impoundingMock->shouldReceive('getId')->andReturn($impoundingId);
-        $impoundingMock->shouldReceive('getOutcome')->andReturn(null);
+        $impoundingMock->expects('getCase')->withNoArgs()->andReturn($caseMock);
+        $impoundingMock->shouldReceive('getId')->withNoArgs()->times(6)->andReturn($impoundingId);
+        $impoundingMock->shouldReceive('getOutcome')->withNoArgs()->twice()->andReturn(null);
 
         $venueMock = m::mock(VenueEntity::class);
-        $venueMock->shouldReceive('getId')->andReturn(1);
+        $venueMock->expects('getId')->withNoArgs()->andReturn(1);
 
-        $impoundingMock->shouldReceive('getVenue')->once()->andReturn($venueMock);
-        $impoundingMock->shouldReceive('getHearingDate')->once()->andReturn(null);
-        $impoundingMock->shouldReceive('getVenueOther')->andReturn(null);
+        $impoundingMock->shouldReceive('getVenue')->withNoArgs()->once()->andReturn($venueMock);
+        $impoundingMock->shouldReceive('getHearingDate')->withNoArgs()->once()->andReturn(null);
+        $impoundingMock->expects('getVenueOther')->withNoArgs()->andReturn(null);
 
         $publicationMock = $this->getPublicationMock($publicationId);
 
         $publicationLinkMock = m::mock(PublicationLinkEntity::class)->makePartial();
-        $publicationLinkMock->shouldReceive('getId')->andReturn(1);
-        $publicationLinkMock->shouldReceive('getPoliceDatas->clear')->times(4)->andReturnSelf();
+        $publicationLinkMock->shouldReceive('getId')->withNoArgs()->times(5)->andReturn(1);
+        $policeDatas = m::mock();
+        $publicationLinkMock->shouldReceive('getPoliceDatas')->withNoArgs()->times(4)->andReturn($policeDatas);
+        $policeDatas->shouldReceive('clear')->withNoArgs()->times(4)->andReturnSelf();
 
-        $this->references[ApplicationEntity::class][1]->shouldReceive('getLicence')
-            ->andReturn($this->references[LicenceEntity::class][7]);
-
-        $this->repoMap['Impounding']->shouldReceive('fetchUsingId')->andReturn($impoundingMock);
-        $this->repoMap['TrafficArea']->shouldReceive('fetchAll')->andReturn($allTrafficAreas);
+        $this->repoMap['Impounding']->expects('fetchUsingId')->andReturn($impoundingMock);
+        $this->repoMap['TrafficArea']->expects('fetchAll')->withNoArgs()->andReturn($allTrafficAreas);
         $this->repoMap['Publication']->shouldReceive('fetchLatestForTrafficAreaAndType')
             ->with('B', 'A&D')
             ->once()
@@ -354,18 +353,20 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['PublicationLink']
             ->shouldReceive('fetchSingleUnpublished')
-            ->with(m::type(UnpublishedImpoundingQry::class))
+            ->with(m::type(UnpublishedImpoundingQry::class))->times(5)
             ->andReturn($publicationLinkMock);
 
         $this->repoMap['PublicationLink']
             ->shouldReceive('save')
             ->withAnyArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['PublicationLink']
             ->shouldReceive('delete')
             ->with(m::type(PublicationLinkEntity::class))
-            ->times(4);
+            ->times(4)
+            ->andReturnNull();
 
         $this->mockedSmServices[PublicationGenerator::class]
             ->shouldReceive('createPublication')
@@ -388,8 +389,8 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
     private function getPublicationMock(mixed $publicationId): mixed
     {
         $publicationMock = m::mock(PublicationEntity::class);
-        $publicationMock->shouldReceive('getId')->andReturn($publicationId);
-        $publicationMock->shouldReceive('canGenerate')->andReturn(true);
+        $publicationMock->shouldReceive('getId')->withNoArgs()->times(6)->andReturn($publicationId);
+        $publicationMock->shouldReceive('canGenerate')->withNoArgs()->andReturn(true);
 
         return $publicationMock;
     }
@@ -401,9 +402,12 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
     private function getAllTrafficAreas(): array
     {
         return [
-            0 => m::mock(TrafficAreaEntity::class)->shouldReceive('getId')->andReturn('B')->getMock(),
-            1 => m::mock(TrafficAreaEntity::class)->shouldReceive('getId')->andReturn('N')->getMock(),
-            2 => m::mock(TrafficAreaEntity::class)->shouldReceive('getId')->andReturn('D')->getMock()
+            0 => m::mock(TrafficAreaEntity::class)->shouldReceive('getId')
+                ->withNoArgs()->times(3)->andReturn('B')->getMock(),
+            1 => m::mock(TrafficAreaEntity::class)->shouldReceive('getId')
+                ->withNoArgs()->times(3)->andReturn('N')->getMock(),
+            2 => m::mock(TrafficAreaEntity::class)->shouldReceive('getId')
+                ->withNoArgs()->times(4)->andReturn('D')->getMock()
         ];
     }
 
@@ -431,28 +435,28 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
         );
 
         $caseMock = m::mock(CasesEntity::class);
-        $caseMock->shouldReceive('getCaseType')->andReturn($this->refData[$caseType]);
+        $caseMock->expects('getCaseType')->withNoArgs()->andReturn($this->refData[$caseType]);
 
-        $outcomeMock = m::mock();
-        $outcomeMock->shouldReceive('getDescription')->andReturn('Withdrawn');
+        $outcomeMock = m::mock(RefData::class);
+        $outcomeMock->expects('getDescription')->withNoArgs()->andReturn('Withdrawn');
 
         $impoundingMock = m::mock(ImpoundingEntity::class);
-        $impoundingMock->shouldReceive('getCase')->andReturn($caseMock);
-        $impoundingMock->shouldReceive('getId')->andReturn($impoundingId);
-        $impoundingMock->shouldReceive('getOutcome')->andReturn($outcomeMock);
+        $impoundingMock->expects('getCase')->withNoArgs()->andReturn($caseMock);
+        $impoundingMock->shouldReceive('getId')->withNoArgs()->times(6)->andReturn($impoundingId);
+        $impoundingMock->shouldReceive('getOutcome')->withNoArgs()->twice()->andReturn($outcomeMock);
 
         $venueMock = m::mock(VenueEntity::class);
-        $venueMock->shouldReceive('getId')->andReturn(1);
+        $venueMock->expects('getId')->withNoArgs()->andReturn(1);
 
-        $impoundingMock->shouldReceive('getVenue')->once()->andReturn($venueMock);
-        $impoundingMock->shouldReceive('getHearingDate')->once()->andReturn(null);
-        $impoundingMock->shouldReceive('getVenueOther')->andReturn(null);
+        $impoundingMock->shouldReceive('getVenue')->withNoArgs()->once()->andReturn($venueMock);
+        $impoundingMock->shouldReceive('getHearingDate')->withNoArgs()->once()->andReturn(null);
+        $impoundingMock->expects('getVenueOther')->withNoArgs()->andReturn(null);
 
         $publicationMock = $this->getPublicationMock($publicationId);
         $publicationLinkMock = m::mock(PublicationLinkEntity::class)->makePartial();
 
-        $this->repoMap['Impounding']->shouldReceive('fetchUsingId')->andReturn($impoundingMock);
-        $this->repoMap['TrafficArea']->shouldReceive('fetchAll')->andReturn($allTrafficAreas);
+        $this->repoMap['Impounding']->expects('fetchUsingId')->andReturn($impoundingMock);
+        $this->repoMap['TrafficArea']->expects('fetchAll')->withNoArgs()->andReturn($allTrafficAreas);
 
         $this->repoMap['Publication']->shouldReceive('fetchLatestForTrafficAreaAndType')
             ->with('B', 'A&D')->once()->andReturn($publicationMock)
@@ -467,14 +471,15 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['PublicationLink']
             ->shouldReceive('fetchSingleUnpublished')
-            ->with(m::on(fn($query) => $query instanceof UnpublishedImpoundingQry
-                && $query->getPublicationSection() === PublicationSectionEntity::DECISION_SECTION))
+            ->with(m::on(fn(UnpublishedImpoundingQry $query) => $query instanceof UnpublishedImpoundingQry
+                && $query->getPublicationSection() === PublicationSectionEntity::DECISION_SECTION))->times(5)
             ->andReturn($publicationLinkMock);
 
         $this->repoMap['PublicationLink']
             ->shouldReceive('save')
             ->withAnyArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices[PublicationGenerator::class]
             ->shouldReceive('createPublication')
@@ -482,7 +487,7 @@ final class ImpoundingTest extends AbstractCommandHandlerTestCase
             ->with(
                 'ImpoundingLicenceDecisionPublication',
                 m::type(PublicationLinkEntity::class),
-                m::on(fn($data) => isset($data['outcome']) && $data['outcome'] === 'Withdrawn')
+                m::on(fn(array $data) => isset($data['outcome']) && $data['outcome'] === 'Withdrawn')
             )
             ->andReturn($publicationMock);
 

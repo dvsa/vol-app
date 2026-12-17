@@ -12,6 +12,8 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\QuestionText\QuestionText;
 use Dvsa\Olcs\Api\Service\Qa\Structure\QuestionText\QuestionTextGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Service\Qa\Structure\TranslateableTextParameter;
+use Dvsa\Olcs\Api\Service\Qa\Structure\FilteredTranslateableText;
 
 /**
  * EcmtRemovalNoOfPermitsGeneratorTest
@@ -29,25 +31,32 @@ final class EcmtRemovalNoOfPermitsGeneratorTest extends MockeryTestCase
         $translateableTextParameter = m::mock(TranslateableTextParameter::class);
         $translateableTextParameter->shouldReceive('setValue')
             ->with($feePerPermit)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $questionText = m::mock(QuestionText::class);
-        $questionText->shouldReceive('getGuidance->getTranslateableText->getParameter')
+        $guidance = m::mock(FilteredTranslateableText::class);
+        $questionText->expects('getGuidance')->withNoArgs()->andReturn($guidance);
+        $translateableText = m::mock();
+        $guidance->expects('getTranslateableText')->withNoArgs()->andReturn($translateableText);
+        $translateableText->expects('getParameter')
             ->with(0)
             ->andReturn($translateableTextParameter);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity->getFeePerPermit')
+        $qaEntity = m::mock();
+        $qaContext->expects('getQaEntity')->withNoArgs()->andReturn($qaEntity);
+        $qaEntity->expects('getFeePerPermit')
             ->with(null, $feeTypeEntity)
             ->andReturn($feePerPermit);
 
         $questionTextGenerator = m::mock(QuestionTextGenerator::class);
-        $questionTextGenerator->shouldReceive('generate')
+        $questionTextGenerator->expects('generate')
             ->with($qaContext)
             ->andReturn($questionText);
 
         $feeTypeRepo = m::mock(FeeTypeRepository::class);
-        $feeTypeRepo->shouldReceive('getLatestByProductReference')
+        $feeTypeRepo->expects('getLatestByProductReference')
             ->with(FeeTypeEntity::FEE_TYPE_ECMT_REMOVAL_ISSUE_PRODUCT_REF)
             ->andReturn($feeTypeEntity);
 

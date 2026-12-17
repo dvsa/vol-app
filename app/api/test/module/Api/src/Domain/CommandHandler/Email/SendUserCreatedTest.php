@@ -72,7 +72,7 @@ final class SendUserCreatedTest extends AbstractCommandHandlerTestCase
         $user->setContactDetails($contactDetails);
         $user->getOrganisationUsers()->add($organisationUser);
 
-        $this->repoMap['User']->shouldReceive('fetchById')
+        $this->repoMap['User']->expects('fetchById')
             ->with($userId)
             ->andReturn($user);
 
@@ -87,7 +87,8 @@ final class SendUserCreatedTest extends AbstractCommandHandlerTestCase
                     'url' => 'http://selfserve/'
                 ],
                 'default'
-            );
+            )
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             SendEmail::class,
@@ -108,7 +109,7 @@ final class SendUserCreatedTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandForInternalUser(): void
@@ -133,7 +134,7 @@ final class SendUserCreatedTest extends AbstractCommandHandlerTestCase
         $user->setLoginId($loginId);
         $user->setContactDetails($contactDetails);
 
-        $this->repoMap['User']->shouldReceive('fetchById')
+        $this->repoMap['User']->expects('fetchById')
             ->with($userId)
             ->andReturn($user);
 
@@ -148,7 +149,8 @@ final class SendUserCreatedTest extends AbstractCommandHandlerTestCase
                     'url' => 'http://internal/'
                 ],
                 'default'
-            );
+            )
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             SendEmail::class,
@@ -169,6 +171,6 @@ final class SendUserCreatedTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

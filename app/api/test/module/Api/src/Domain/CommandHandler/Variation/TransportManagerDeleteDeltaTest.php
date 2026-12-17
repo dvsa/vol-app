@@ -16,6 +16,7 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Repository\TransportManagerLicence as TransportManagerLicenceRepo;
 use Dvsa\Olcs\Api\Domain\Repository\TransportManagerApplication as TransportManagerApplicationRepo;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Tm\TransportManagerApplication;
 
 /**
  * TransportManagerDeleteDeltaTest
@@ -75,7 +76,7 @@ final class TransportManagerDeleteDeltaTest extends AbstractCommandHandlerTestCa
             ->with(m::type(\Dvsa\Olcs\Api\Entity\Tm\TransportManagerApplication::class))
             ->twice()
             ->andReturnUsing(
-                function ($tma) use ($application) {
+                function (TransportManagerApplication $tma) use ($application) {
                     $tma->setId(9871);
                     $this->assertSame($application, $tma->getApplication());
                     $this->assertSame('TM-1', $tma->getTransportManager());
@@ -105,7 +106,7 @@ final class TransportManagerDeleteDeltaTest extends AbstractCommandHandlerTestCa
     /**
      * @return \Dvsa\Olcs\Api\Entity\Licence\Licence
      */
-    protected function getLicence(mixed $id = null): mixed
+    private function getLicence(mixed $id = null): mixed
     {
         $organisation = new \Dvsa\Olcs\Api\Entity\Organisation\Organisation();
         $status = new \Dvsa\Olcs\Api\Entity\System\RefData();
@@ -118,7 +119,7 @@ final class TransportManagerDeleteDeltaTest extends AbstractCommandHandlerTestCa
     /**
      * @return \Dvsa\Olcs\Api\Entity\Application\Application
      */
-    protected function getApplication(mixed $licence = null): mixed
+    private function getApplication(mixed $licence = null): mixed
     {
         if ($licence === null) {
             $licence = $this->getLicence();

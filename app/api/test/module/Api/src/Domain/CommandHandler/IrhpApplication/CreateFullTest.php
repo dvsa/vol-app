@@ -110,7 +110,8 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with(m::type(IrhpApplication::class), EventHistoryTypeEntity::IRHP_APPLICATION_CREATED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('section updated');
@@ -134,7 +135,8 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['PermitsBilateralInternalApplicationUpdater']->shouldReceive('update')
             ->with(m::type(IrhpApplication::class), $command->getPermitsRequired())
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -148,7 +150,7 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandMultilateral(): void
@@ -184,7 +186,8 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with(m::type(IrhpApplication::class), EventHistoryTypeEntity::IRHP_APPLICATION_CREATED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']
             ->shouldReceive('refresh')
@@ -198,8 +201,8 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindowsByType')
             ->once()
             ->andReturnUsing(
-                function ($type, $now) use ($permitTypeId, $openWindows) {
-                    $this->assertEquals($permitTypeId, $type);
+                function (int $type, DateTime $now) use ($permitTypeId, $openWindows) {
+                    $this->assertSame($permitTypeId, $type);
 
                     $this->assertInstanceOf(DateTime::class, $now);
                     $this->assertSame(
@@ -211,7 +214,7 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['IrhpPermitApplication']->shouldReceive('save')
+        $this->repoMap['IrhpPermitApplication']->shouldReceive('save')->twice()
             ->andReturn($irhpApplication);
 
         $result2 = new Result();
@@ -234,7 +237,7 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithDeclaration(): void
@@ -260,12 +263,15 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
         $irhpApplication->shouldReceive('resetSectionCompletion')
             ->withNoArgs()
             ->times(3)
+            ->andReturnNull()
             ->shouldReceive('updateCheckAnswers')
             ->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('makeDeclaration')
             ->withNoArgs()
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->shouldReceive('createNewIrhpApplication')
             ->with(
@@ -289,7 +295,8 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with(m::type(IrhpApplication::class), EventHistoryTypeEntity::IRHP_APPLICATION_CREATED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['IrhpApplication']
             ->shouldReceive('refresh')
@@ -304,7 +311,7 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($openWindows);
 
-        $this->repoMap['IrhpPermitApplication']->shouldReceive('save')
+        $this->repoMap['IrhpPermitApplication']->shouldReceive('save')->twice()
             ->andReturn($irhpApplication);
 
         $result2 = new Result();
@@ -327,7 +334,7 @@ final class CreateFullTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandNoPermitTypeFound(): void

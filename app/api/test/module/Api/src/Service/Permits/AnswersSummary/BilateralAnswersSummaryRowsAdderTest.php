@@ -16,6 +16,8 @@ use Dvsa\Olcs\Api\Service\Permits\AnswersSummary\BilateralIpaAnswersSummaryRowsA
 use Laminas\View\Renderer\RendererInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\ContactDetails\Country;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 /**
  * BilateralAnswersSummaryRowsAdderTest
@@ -38,7 +40,8 @@ final class BilateralAnswersSummaryRowsAdderTest extends MockeryTestCase
             ->with($countryNamesAnswersSummaryRow)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpPermitApplication1CountryName = 'Hungary';
         $irhpPermitApplication1CountryNameFormatted = 'Hungary formatted';
@@ -65,7 +68,7 @@ final class BilateralAnswersSummaryRowsAdderTest extends MockeryTestCase
         ];
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
-        $irhpApplication->shouldReceive('getIrhpPermitApplicationsByCountryName')
+        $irhpApplication->expects('getIrhpPermitApplicationsByCountryName')
             ->withNoArgs()
             ->andReturn(new ArrayCollection($irhpPermitApplications));
 
@@ -118,34 +121,40 @@ final class BilateralAnswersSummaryRowsAdderTest extends MockeryTestCase
             ->with($country1AnswersSummaryRow)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $bilateralIpaAnswersSummaryRowsAdder->shouldReceive('addRows')
             ->with($answersSummary, $irhpPermitApplication1, $isSnapshot)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $answersSummary->shouldReceive('addRow')
             ->with($country2AnswersSummaryRow)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $bilateralIpaAnswersSummaryRowsAdder->shouldReceive('addRows')
             ->with($answersSummary, $irhpPermitApplication2, $isSnapshot)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $answersSummary->shouldReceive('addRow')
             ->with($country3AnswersSummaryRow)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $bilateralIpaAnswersSummaryRowsAdder->shouldReceive('addRows')
             ->with($answersSummary, $irhpPermitApplication3, $isSnapshot)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $bilateralAnswersSummaryRowsAdder = new BilateralAnswersSummaryRowsAdder(
             $answersSummaryRowFactory,
@@ -165,13 +174,21 @@ final class BilateralAnswersSummaryRowsAdderTest extends MockeryTestCase
     private function createMockIrhpPermitApplication(mixed $countryName): mixed
     {
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
-        $irhpPermitStock->shouldReceive('getCountry->getCountryDesc')
-            ->withNoArgs()
+        $country = m::mock(Country::class);
+        $irhpPermitStock->shouldReceive('getCountry')->withNoArgs()->twice()->andReturn($country);
+        $country->shouldReceive('getCountryDesc')
+            ->withNoArgs()->twice()
             ->andReturn($countryName);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication
+            ->shouldReceive('getIrhpPermitWindow')
             ->withNoArgs()
+            ->twice()
+            ->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->shouldReceive('getIrhpPermitStock')
+            ->withNoArgs()->twice()
             ->andReturn($irhpPermitStock);
 
         return $irhpPermitApplication;

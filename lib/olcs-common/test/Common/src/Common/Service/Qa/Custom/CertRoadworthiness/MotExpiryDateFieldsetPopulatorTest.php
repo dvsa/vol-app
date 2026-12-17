@@ -36,10 +36,10 @@ final class MotExpiryDateFieldsetPopulatorTest extends MockeryTestCase
     protected function setUp(): void
     {
         $this->translator = m::mock(TranslationHelperService::class);
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with('qanda.certificate-of-roadworthiness.mot-expiry-date.legend')
             ->andReturn('MOT expiry date');
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with('qanda.certificate-of-roadworthiness.mot-expiry-date.hint')
             ->andReturn('For example, 10 12 2019.');
 
@@ -55,7 +55,8 @@ final class MotExpiryDateFieldsetPopulatorTest extends MockeryTestCase
             ->with($this->fieldset, 'hint', $expectedMarkup)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->fileUploadFieldsetGenerator = m::mock(FileUploadFieldsetGenerator::class);
 
@@ -78,7 +79,8 @@ final class MotExpiryDateFieldsetPopulatorTest extends MockeryTestCase
             ->with($expectedElementSpecification)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->motExpiryDateFieldsetPopulator = new MotExpiryDateFieldsetPopulator(
             $this->translator,
@@ -104,16 +106,16 @@ final class MotExpiryDateFieldsetPopulatorTest extends MockeryTestCase
 
     public function testPopulateEnableFileUploadsTrue(): void
     {
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with('qanda.certificate-of-roadworthiness.mot-expiry-date.upload.legend')
             ->andReturn('Upload a copy of your MOT certificate');
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with('qanda.certificate-of-roadworthiness.mot-expiry-date.upload.hint')
             ->andReturn('You need to upload a scanned copy or clear photo of your latest MOT certificate.');
 
         $fileUploadFieldset = m::mock(Fieldset::class);
 
-        $this->fileUploadFieldsetGenerator->shouldReceive('generate')
+        $this->fileUploadFieldsetGenerator->expects('generate')
             ->withNoArgs()
             ->andReturn($fileUploadFieldset);
 
@@ -126,13 +128,15 @@ final class MotExpiryDateFieldsetPopulatorTest extends MockeryTestCase
             ->with($fileUploadFieldset, 'uploadHint', $expectedMarkup, 100)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->form->shouldReceive('add')
             ->with($fileUploadFieldset)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $options = [
             'enableFileUploads' => true,

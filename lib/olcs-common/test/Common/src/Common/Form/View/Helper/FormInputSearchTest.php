@@ -13,7 +13,7 @@ use Laminas\Form\Form;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
 use Laminas\Form\ElementInterface;
-use Laminas\View\Renderer\RendererInterface;
+use Laminas\View\Renderer\PhpRenderer;
 
 final class FormInputSearchTest extends TestCase
 {
@@ -33,15 +33,17 @@ final class FormInputSearchTest extends TestCase
         $returnedValue = 'string';
 
         $mockElement = m::mock(ElementInterface::class);
-        $mockView = m::mock(RendererInterface::class);
-        $mockView->shouldReceive('vars->getArrayCopy')->withNoArgs()->andReturn(['VAR' => 'FOO']);
+        $mockView = m::mock(PhpRenderer::class);
+        $vars = m::mock();
+        $mockView->expects('vars')->withNoArgs()->andReturn($vars);
+        $vars->expects('getArrayCopy')->withNoArgs()->andReturn(['VAR' => 'FOO']);
         $mockView->expects('render')
             ->with('partials/form/input-search', ['VAR' => 'FOO', 'fieldsetElement' => $mockElement])
             ->andReturn($returnedValue);
 
         $this->sut->setView($mockView);
 
-        $this->assertEquals($returnedValue, $this->sut->__invoke($mockElement));
+        $this->assertSame($returnedValue, $this->sut->__invoke($mockElement));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('searchMarkupProvider')]

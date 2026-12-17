@@ -8,6 +8,8 @@ use Dvsa\Olcs\Api\Domain\Exception\NotFoundException;
 use Dvsa\OlcsTest\Api\Entity\Abstracts\EntityTester;
 use Dvsa\Olcs\Api\Entity\Generic\ApplicationStep as Entity;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Generic\Question;
+use Dvsa\Olcs\Api\Entity\Generic\ApplicationPath;
 
 /**
  * ApplicationStep Entity Unit Tests
@@ -32,7 +34,9 @@ final class ApplicationStepEntityTest extends EntityTester
         $currentApplicationStep = m::mock(Entity::class)->makePartial();
 
         $nextApplicationStep = m::mock(Entity::class)->makePartial();
-        $nextApplicationStep->shouldReceive('getQuestion->getSlug')
+        $question = m::mock(Question::class);
+        $nextApplicationStep->expects('getQuestion')->withNoArgs()->andReturn($question);
+        $question->expects('getSlug')->withNoArgs()
             ->andReturn($nextStepSlug);
 
         $applicationStepsValues = [
@@ -41,10 +45,14 @@ final class ApplicationStepEntityTest extends EntityTester
             $nextApplicationStep
         ];
 
-        $currentApplicationStep->shouldReceive('getApplicationPath->getApplicationSteps->getValues')
+        $applicationPath = m::mock(ApplicationPath::class);
+        $currentApplicationStep->expects('getApplicationPath')->withNoArgs()->andReturn($applicationPath);
+        $applicationSteps = m::mock();
+        $applicationPath->expects('getApplicationSteps')->withNoArgs()->andReturn($applicationSteps);
+        $applicationSteps->expects('getValues')->withNoArgs()
             ->andReturn($applicationStepsValues);
 
-        $this->assertEquals(
+        $this->assertSame(
             $nextStepSlug,
             $currentApplicationStep->getNextStepSlug()
         );
@@ -61,10 +69,14 @@ final class ApplicationStepEntityTest extends EntityTester
             $currentApplicationStep
         ];
 
-        $currentApplicationStep->shouldReceive('getApplicationPath->getApplicationSteps->getValues')
+        $applicationPath = m::mock(ApplicationPath::class);
+        $currentApplicationStep->expects('getApplicationPath')->withNoArgs()->andReturn($applicationPath);
+        $applicationSteps = m::mock();
+        $applicationPath->expects('getApplicationSteps')->withNoArgs()->andReturn($applicationSteps);
+        $applicationSteps->expects('getValues')->withNoArgs()
             ->andReturn($applicationStepsValues);
 
-        $this->assertEquals(
+        $this->assertSame(
             'check-answers',
             $currentApplicationStep->getNextStepSlug()
         );
@@ -75,17 +87,19 @@ final class ApplicationStepEntityTest extends EntityTester
         $previousStepSlug = 'previous-slug';
 
         $previousApplicationStep = m::mock(Entity::class);
-        $previousApplicationStep->shouldReceive('getQuestion->getSlug')
+        $question = m::mock(Question::class);
+        $previousApplicationStep->expects('getQuestion')->withNoArgs()->andReturn($question);
+        $question->expects('getSlug')
             ->withNoArgs()
             ->andReturn($previousStepSlug);
 
         $currentApplicationStep = m::mock(Entity::class)->makePartial();
 
-        $currentApplicationStep->shouldReceive('getPreviousApplicationStep')
+        $currentApplicationStep->expects('getPreviousApplicationStep')
             ->withNoArgs()
             ->andReturn($previousApplicationStep);
 
-        $this->assertEquals(
+        $this->assertSame(
             $previousStepSlug,
             $currentApplicationStep->getPreviousStepSlug()
         );
@@ -95,7 +109,7 @@ final class ApplicationStepEntityTest extends EntityTester
     {
         $currentApplicationStep = m::mock(Entity::class)->makePartial();
 
-        $currentApplicationStep->shouldReceive('getPreviousApplicationStep')
+        $currentApplicationStep->expects('getPreviousApplicationStep')
             ->withNoArgs()
             ->andThrow(new NotFoundException());
 
@@ -118,7 +132,11 @@ final class ApplicationStepEntityTest extends EntityTester
             $nextApplicationStep
         ];
 
-        $currentApplicationStep->shouldReceive('getApplicationPath->getApplicationSteps->getValues')
+        $applicationPath = m::mock(ApplicationPath::class);
+        $currentApplicationStep->expects('getApplicationPath')->withNoArgs()->andReturn($applicationPath);
+        $applicationSteps = m::mock();
+        $applicationPath->expects('getApplicationSteps')->withNoArgs()->andReturn($applicationSteps);
+        $applicationSteps->expects('getValues')->withNoArgs()
             ->andReturn($applicationStepsValues);
 
         $this->assertSame(
@@ -141,7 +159,11 @@ final class ApplicationStepEntityTest extends EntityTester
             $nextApplicationStep
         ];
 
-        $currentApplicationStep->shouldReceive('getApplicationPath->getApplicationSteps->getValues')
+        $applicationPath = m::mock(ApplicationPath::class);
+        $currentApplicationStep->expects('getApplicationPath')->withNoArgs()->andReturn($applicationPath);
+        $applicationSteps = m::mock();
+        $applicationPath->expects('getApplicationSteps')->withNoArgs()->andReturn($applicationSteps);
+        $applicationSteps->expects('getValues')->withNoArgs()
             ->andReturn($applicationStepsValues);
 
         $currentApplicationStep->getPreviousApplicationStep();
@@ -152,7 +174,7 @@ final class ApplicationStepEntityTest extends EntityTester
         $applicationStep = m::mock(Entity::class)->makePartial();
         $applicationStep->setId(345);
 
-        $this->assertEquals(
+        $this->assertSame(
             'fieldset345',
             $applicationStep->getFieldsetName()
         );
@@ -166,10 +188,12 @@ final class ApplicationStepEntityTest extends EntityTester
         ];
 
         $applicationStep = m::mock(Entity::class)->makePartial();
-        $applicationStep->shouldReceive('getQuestion->getDecodedOptionSource')
+        $question = m::mock(Question::class);
+        $applicationStep->expects('getQuestion')->withNoArgs()->andReturn($question);
+        $question->expects('getDecodedOptionSource')->withNoArgs()
             ->andReturn($decodedOptionSource);
 
-        $this->assertEquals(
+        $this->assertSame(
             $decodedOptionSource,
             $applicationStep->getDecodedOptionSource()
         );

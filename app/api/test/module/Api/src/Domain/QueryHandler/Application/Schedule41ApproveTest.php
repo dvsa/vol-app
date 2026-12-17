@@ -9,6 +9,7 @@ use Dvsa\Olcs\Transfer\Query\Application\Schedule41Approve as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use Dvsa\Olcs\Api\Entity\Application\Application as ApplicationEntity;
+use Dvsa\Olcs\Api\Service\FeesHelperService;
 
 /**
  * Schedule41ApproveTest
@@ -23,7 +24,7 @@ final class Schedule41ApproveTest extends QueryHandlerTestCase
         $this->mockRepo('Application', \Dvsa\Olcs\Api\Domain\Repository\Application::class);
 
         $this->mockedSmServices = [
-            'FeesHelperService' => m::mock(),
+            'FeesHelperService' => m::mock(FeesHelperService::class),
         ];
 
         parent::setUp();
@@ -47,10 +48,10 @@ final class Schedule41ApproveTest extends QueryHandlerTestCase
         $applicationCompletion->setTransportManagersStatus(2);
         $application->setApplicationCompletion($applicationCompletion);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($query)->andReturn($application);
+        $this->repoMap['Application']->expects('fetchUsingId')->with($query)->andReturn($application);
 
         $this->mockedSmServices['FeesHelperService']->shouldReceive('getOutstandingFeesForApplication')
-            ->with(510)->once()->andReturn();
+            ->with(510)->once()->andReturnNull();
 
         $application->shouldReceive('serialize')->with([])->once()
             ->andReturn(['SERIALIZED']);
@@ -77,7 +78,7 @@ final class Schedule41ApproveTest extends QueryHandlerTestCase
         $applicationCompletion = new \Dvsa\Olcs\Api\Entity\Application\ApplicationCompletion($application);
         $application->setApplicationCompletion($applicationCompletion);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($query)->andReturn($application);
+        $this->repoMap['Application']->expects('fetchUsingId')->with($query)->andReturn($application);
 
         $this->mockedSmServices['FeesHelperService']->shouldReceive('getOutstandingFeesForApplication')
             ->with(510)->once()->andReturn('ERROR');
@@ -111,7 +112,7 @@ final class Schedule41ApproveTest extends QueryHandlerTestCase
         $applicationCompletion = new \Dvsa\Olcs\Api\Entity\Application\ApplicationCompletion($application);
         $application->setApplicationCompletion($applicationCompletion);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($query)->andReturn($application);
+        $this->repoMap['Application']->expects('fetchUsingId')->with($query)->andReturn($application);
 
         $this->mockedSmServices['FeesHelperService']->shouldReceive('getOutstandingFeesForApplication')
             ->with(510)->once()->andReturn('ERROR');

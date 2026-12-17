@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Service\Permits\Bilateral\Common\StandardAndCabotageUpdater;
 use Dvsa\Olcs\Api\Service\Qa\QaContext;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
 
 /**
  * StandardAndCabotageUpdaterTest
@@ -23,14 +24,17 @@ final class StandardAndCabotageUpdaterTest extends MockeryTestCase
         $newCabotage = 'new_cabotage_selection';
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity->getBilateralCabotageSelection')
+        $qaEntity = m::mock(IrhpPermitApplication::class);
+        $qaContext->expects('getQaEntity')->withNoArgs()->andReturn($qaEntity);
+        $qaEntity->expects('getBilateralCabotageSelection')
             ->withNoArgs()
             ->andReturn($oldCabotage);
 
         $modifiedAnswerUpdater = m::mock(ModifiedAnswerUpdater::class);
         $modifiedAnswerUpdater->shouldReceive('update')
             ->with($qaContext, $oldCabotage, $newCabotage)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $permitUsageUpdater = new StandardAndCabotageUpdater($modifiedAnswerUpdater);
         $permitUsageUpdater->update($qaContext, $newCabotage);

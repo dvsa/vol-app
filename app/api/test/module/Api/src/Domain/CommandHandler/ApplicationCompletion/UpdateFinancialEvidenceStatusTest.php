@@ -55,7 +55,7 @@ final class UpdateFinancialEvidenceStatusTest extends AbstractUpdateStatusTestCa
         );
 
         $this->application
-            ->shouldReceive('getFinancialEvidenceUploaded')
+            ->expects('getFinancialEvidenceUploaded')->withNoArgs()
             ->andReturn('2');
 
         $this->expectStatusChange(

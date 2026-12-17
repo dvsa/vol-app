@@ -23,17 +23,17 @@ final class NoOfPermitsConditionalUpdaterTest extends MockeryTestCase
         IrhpPermitApplication::BILATERAL_MOROCCO_REQUIRED => null,
     ];
 
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $noOfPermitsUpdater;
+    private NoOfPermitsUpdater&m\MockInterface $noOfPermitsUpdater;
 
-    private $noOfPermitsConditionalUpdater;
+    private NoOfPermitsConditionalUpdater $noOfPermitsConditionalUpdater;
 
     #[\Override]
     public function setUp(): void
     {
         $this->irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $this->irhpPermitApplication->shouldReceive('getBilateralRequired')
+        $this->irhpPermitApplication->expects('getBilateralRequired')
             ->withNoArgs()
             ->andReturn(self::EXISTING_BILATERAL_REQUIRED);
 
@@ -47,7 +47,8 @@ final class NoOfPermitsConditionalUpdaterTest extends MockeryTestCase
     {
         $this->noOfPermitsUpdater->shouldReceive('update')
             ->with($this->irhpPermitApplication, $updatedAnswers)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->noOfPermitsConditionalUpdater->update($this->irhpPermitApplication, $updatedAnswers);
     }

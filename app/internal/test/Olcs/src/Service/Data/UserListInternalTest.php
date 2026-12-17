@@ -9,6 +9,7 @@ use CommonTest\Common\Service\Data\AbstractListDataServiceTestCase;
 use Dvsa\Olcs\Transfer\Query\User\UserListInternal as Qry;
 use Olcs\Service\Data\UserListInternal;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 /**
  * @author Shaun Lizzio <shaun@lizzio.co.uk>
@@ -16,7 +17,7 @@ use Mockery as m;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Service\Data\UserListInternal::class)]
 final class UserListInternalTest extends AbstractListDataServiceTestCase
 {
-    private $userList = [
+    private array $userList = [
         [
             'id' => 5,
             'team' => [
@@ -67,8 +68,7 @@ final class UserListInternalTest extends AbstractListDataServiceTestCase
         ],
     ];
 
-    /** @var UserListInternal */
-    private $sut;
+    private UserListInternal $sut;
 
     protected function setUp(): void
     {
@@ -95,27 +95,27 @@ final class UserListInternalTest extends AbstractListDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function (Qry $dto) use ($params) {
-                    $this->assertEquals($params['sort'], $dto->getSort());
-                    $this->assertEquals($params['order'], $dto->getOrder());
-                    $this->assertEquals($params['team'], $dto->getTeam());
-                    $this->assertEquals($params['excludeLimitedReadOnly'], $dto->getExcludeLimitedReadOnly());
+                    $this->assertSame($params['sort'], $dto->getSort());
+                    $this->assertSame($params['order'], $dto->getOrder());
+                    $this->assertSame($params['team'], $dto->getTeam());
+                    $this->assertSame($params['excludeLimitedReadOnly'], $dto->getExcludeLimitedReadOnly());
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')->andReturn(true)->once()
-            ->shouldReceive('getResult')->andReturn($results)->once()
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()->andReturn(true)->once()
+            ->shouldReceive('getResult')->withNoArgs()->andReturn($results)->once()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
         $this->sut->setTeamId(1);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData());
 
         // test cached results
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData());
     }
 
     /**
@@ -130,8 +130,8 @@ final class UserListInternalTest extends AbstractListDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
@@ -149,7 +149,7 @@ final class UserListInternalTest extends AbstractListDataServiceTestCase
         $this->sut->setData('userlist', $this->userList);
 
         // tests formatGroups is called to give the array structure below
-        $this->assertEquals(
+        $this->assertSame(
             [
                 4 => [
                     'label' => 'admin',
@@ -196,7 +196,7 @@ final class UserListInternalTest extends AbstractListDataServiceTestCase
     {
         $this->sut->setData('userlist', false);
 
-        $this->assertEquals([], $this->sut->fetchListOptions([]));
+        $this->assertSame([], $this->sut->fetchListOptions([]));
     }
 
     /**
@@ -205,7 +205,7 @@ final class UserListInternalTest extends AbstractListDataServiceTestCase
     public function testSetTeamId(): void
     {
         $this->sut->setTeamId(1);
-        $this->assertEquals(1, $this->sut->getTeamId());
+        $this->assertSame(1, $this->sut->getTeamId());
     }
 
     public function testExcludeLimitedReadOnly(): void

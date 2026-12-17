@@ -17,6 +17,7 @@ use Dvsa\Olcs\Transfer\Query\ContinuationDetail\GetList as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use Dvsa\Olcs\Api\Domain\QueryHandler\ResultList;
+use Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface;
 
 /**
  * Continuation details - get list test
@@ -80,16 +81,16 @@ final class GetListTest extends QueryHandlerTestCase
             ->once()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getYear')
+                ->shouldReceive('getYear')->withNoArgs()
                 ->andReturn('2017')
                 ->once()
-                ->shouldReceive('getMonth')
+                ->shouldReceive('getMonth')->withNoArgs()
                 ->andReturn('1')
                 ->once()
-                ->shouldReceive('getTrafficArea')
+                ->shouldReceive('getTrafficArea')->withNoArgs()
                 ->andReturn(
                     m::mock()
-                    ->shouldReceive('getName')
+                    ->shouldReceive('getName')->withNoArgs()
                     ->andReturn('East of England')
                     ->once()
                     ->getMock()

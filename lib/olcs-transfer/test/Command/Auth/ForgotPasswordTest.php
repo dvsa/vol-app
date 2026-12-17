@@ -23,7 +23,7 @@ final class ForgotPasswordTest extends \PHPUnit\Framework\TestCase
 
         $command = ForgotPassword::create($data);
 
-        $this->assertEquals($username, $command->getUsername());
-        $this->assertEquals($realm, $command->getRealm());
+        $this->assertSame($username, $command->getUsername());
+        $this->assertSame($realm, $command->getRealm());
     }
 }

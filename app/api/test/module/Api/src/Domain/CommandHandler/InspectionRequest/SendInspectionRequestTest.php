@@ -37,7 +37,7 @@ use Dvsa\Olcs\Api\Domain\QueryHandler\Result as QueryResult;
  */
 final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
 {
-    private $stubLicenceData = [
+    private array $stubLicenceData = [
         'id' => 77,
         'licNo' => 'OB1234567',
         'licenceType' => [
@@ -148,7 +148,7 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
         'niFlag' => 'N',
     ];
 
-    private $stubApplicationData = [
+    private array $stubApplicationData = [
         'id' => 9876,
         'licenceType' => [
             'id' => 'ltyp_si'
@@ -214,7 +214,7 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
         parent::setUp();
     }
 
-    protected function mockAuthService(): void
+    private function mockAuthService(): void
     {
         $mockContactDetails = m::mock(ContactDetails::class)->makePartial();
         $mockContactDetails->setEmailAddress('terry@example.com');
@@ -230,7 +230,13 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
         $mockUser->setLoginId('terry');
         $mockUser->setContactDetails($mockContactDetails);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()
             ->andReturn($mockUser);
     }
 
@@ -377,19 +383,19 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
             'applicationOperatingCentres' => [],
         ];
 
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(\Dvsa\Olcs\Email\Data\Message::class),
             'inspection-request',
             $expected,
             'blank'
-        );
+        )->andReturnNull();
 
         $mockQryResult = m::mock(QueryResult::class);
         $this->queryHandler->shouldReceive('handleQuery')->once()->andReturn($mockQryResult);
-        $mockQryResult->shouldReceive('isEmpty')->once()->andReturn(false);
+        $mockQryResult->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(false);
         $resultObj = m::mock(QueryResult::class);
-        $mockQryResult->shouldReceive('getObject')->once()->andReturn($resultObj);
-        $resultObj->shouldReceive('getParamValue')->once()->andReturn('im-an-address@email.com');
+        $mockQryResult->shouldReceive('getObject')->withNoArgs()->once()->andReturn($resultObj);
+        $resultObj->shouldAllowMockingMethod('getParamValue')->shouldReceive('getParamValue')->withNoArgs()->once()->andReturn('im-an-address@email.com');
 
         $result = new Result();
         $data = [
@@ -432,28 +438,29 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
         $this->mockAuthService();
 
         $this->repoMap['InspectionRequest']
-            ->shouldReceive('fetchForInspectionRequest')->with($id)->andReturn($inspectionRequest)
-            ->shouldReceive('fetchLicenceOperatingCentreCount')->with($id)->andReturn(6);
-        $this->repoMap['Workshop']->shouldReceive('fetchForLicence')->with(77, Query::HYDRATE_ARRAY)
+            ->expects('fetchForInspectionRequest')->with($id)->andReturn($inspectionRequest)
+            ->shouldReceive('fetchLicenceOperatingCentreCount')->with($id)->once()->andReturn(6);
+        $this->repoMap['Workshop']->expects('fetchForLicence')->with(77, Query::HYDRATE_ARRAY)
             ->andReturn($licence['workshops']);
-        $this->repoMap['Licence']->shouldReceive('fetchByOrganisationId')->with(1)
+        $this->repoMap['Licence']->expects('fetchByOrganisationId')->with(1)
             ->andReturn($licence['organisation']['licences']);
-        $this->repoMap['TransportManagerLicence']->shouldReceive('fetchWithContactDetailsByLicence')->with(77)
+        $this->repoMap['TransportManagerLicence']->expects('fetchWithContactDetailsByLicence')->with(77)
             ->andReturn([['forename' => 'Bob', 'familyName' => 'Smith']]);
 
         $captured = null;
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')
-            ->with(m::type(\Dvsa\Olcs\Email\Data\Message::class), 'inspection-request', m::on(function ($vars) use (&$captured) {
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')
+            ->with(m::type(\Dvsa\Olcs\Email\Data\Message::class), 'inspection-request', m::on(function (array $vars) use (&$captured) {
                 $captured = $vars['contactPhoneNumbers'];
                 return true;
-            }), 'blank');
+            }), 'blank')
+            ->andReturnNull();
 
         $mockQryResult = m::mock(QueryResult::class);
-        $this->queryHandler->shouldReceive('handleQuery')->andReturn($mockQryResult);
-        $mockQryResult->shouldReceive('isEmpty')->andReturn(false);
+        $this->queryHandler->expects('handleQuery')->andReturn($mockQryResult);
+        $mockQryResult->expects('isEmpty')->withNoArgs()->andReturn(false);
         $resultObj = m::mock(QueryResult::class);
-        $mockQryResult->shouldReceive('getObject')->andReturn($resultObj);
-        $resultObj->shouldReceive('getParamValue')->andReturn('im-an-address@email.com');
+        $mockQryResult->expects('getObject')->withNoArgs()->andReturn($resultObj);
+        $resultObj->shouldAllowMockingMethod('getParamValue')->expects('getParamValue')->withNoArgs()->andReturn('im-an-address@email.com');
 
         $this->expectedSideEffect(SendEmail::class, [
             'to' => 'im-an-address@email.com',
@@ -651,12 +658,12 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(\Dvsa\Olcs\Email\Data\Message::class),
             'inspection-request',
             $expected,
             'blank'
-        );
+        )->andReturnNull();
 
         $result = new Result();
         $data = [
@@ -669,10 +676,10 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
 
         $mockQryResult = m::mock(QueryResult::class);
         $this->queryHandler->shouldReceive('handleQuery')->once()->andReturn($mockQryResult);
-        $mockQryResult->shouldReceive('isEmpty')->once()->andReturn(false);
+        $mockQryResult->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(false);
         $resultObj = m::mock(QueryResult::class);
-        $mockQryResult->shouldReceive('getObject')->once()->andReturn($resultObj);
-        $resultObj->shouldReceive('getParamValue')->once()->andReturn('im-another-address@email.com');
+        $mockQryResult->shouldReceive('getObject')->withNoArgs()->once()->andReturn($resultObj);
+        $resultObj->shouldAllowMockingMethod('getParamValue')->shouldReceive('getParamValue')->withNoArgs()->once()->andReturn('im-another-address@email.com');
 
         $result = $this->sut->handleCommand($command);
 
@@ -718,7 +725,7 @@ final class SendInspectionRequestTest extends AbstractCommandHandlerTestCase
     {
         $mockQryResult = m::mock(QueryResult::class);
         $this->queryHandler->shouldReceive('handleQuery')->once()->andReturn($mockQryResult);
-        $mockQryResult->shouldReceive('isEmpty')->once()->andReturn(true);
+        $mockQryResult->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(true);
 
         $inspectionRequestId = 189781;
         $inspectionRequest = [

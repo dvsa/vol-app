@@ -38,7 +38,8 @@ final class DateSelectTest extends MockeryTestCase
 
         $this->dateSelect->shouldReceive('callParentSetValue')
             ->with($expectedArray)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->dateSelect->setValue($value);
     }
@@ -48,7 +49,8 @@ final class DateSelectTest extends MockeryTestCase
     {
         $this->dateSelect->shouldReceive('callParentSetValue')
             ->with($value)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->dateSelect->setValue($value);
     }
@@ -115,7 +117,7 @@ final class DateSelectTest extends MockeryTestCase
 
         $this->dateSelect->setName($name);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedSpecification,
             $this->dateSelect->getInputSpecification()
         );

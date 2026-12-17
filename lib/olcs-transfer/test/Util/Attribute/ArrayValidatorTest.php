@@ -12,7 +12,7 @@ use Dvsa\Olcs\Transfer\Util\Attribute\Validator;
  */
 final class ArrayValidatorTest extends \PHPUnit\Framework\TestCase
 {
-    public function testIsInstanceOfValidator()
+    public function testIsInstanceOfValidator(): void
     {
         $sut = new ArrayValidator('NotEmpty');
 

@@ -43,7 +43,7 @@ final class PsvVehiclesTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, PsvVehicles::mapFromResult($data));
+        $this->assertSame($expected, PsvVehicles::mapFromResult($data));
     }
 
     public function testMapFromResultPreservesUnansweredAndNoAnswers(): void
@@ -86,11 +86,13 @@ final class PsvVehiclesTest extends MockeryTestCase
 
         $form->shouldReceive('setMessages')
             ->once()
-            ->with($expectedFormMessages);
+            ->with($expectedFormMessages)
+            ->andReturnNull();
 
         $fm->shouldReceive('addCurrentErrorMessage')
             ->once()
-            ->with('bar');
+            ->with('bar')
+            ->andReturnNull();
 
         PsvVehicles::mapFormErrors($form, $messages, $fm);
     }

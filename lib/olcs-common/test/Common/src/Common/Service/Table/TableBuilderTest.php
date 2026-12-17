@@ -214,7 +214,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $config = $table->getConfigFromFile('sample');
 
-        $this->assertEquals(['foo' => 'bar'], $config);
+        $this->assertSame(['foo' => 'bar'], $config);
     }
 
     /**
@@ -237,13 +237,13 @@ final class TableBuilderTest extends MockeryTestCase
     {
         $table = m::mock(TableBuilder::class)->makePartial();
 
-        $table->expects('loadConfig')->with('test');
-        $table->expects('loadData')->with([]);
-        $table->expects('loadParams')->with([]);
-        $table->expects('setupAction')->withNoArgs();
+        $table->expects('loadConfig')->with('test')->andReturnNull();
+        $table->expects('loadData')->with([])->andReturnNull();
+        $table->expects('loadParams')->with([])->andReturnNull();
+        $table->expects('setupAction')->withNoArgs()->andReturnNull();
         $table->expects('render')->withNoArgs()->andReturn('SomeHTML');
 
-        $this->assertEquals('SomeHTML', $table->buildTable('test'));
+        $this->assertSame('SomeHTML', $table->buildTable('test'));
     }
 
     /**
@@ -253,12 +253,12 @@ final class TableBuilderTest extends MockeryTestCase
     {
         $table = m::mock(TableBuilder::class)->makePartial();
 
-        $table->expects('loadConfig')->with('test');
-        $table->expects('loadData')->with([]);
-        $table->expects('loadParams')->with([]);
-        $table->expects('setupAction')->withNoArgs();
+        $table->expects('loadConfig')->with('test')->andReturnNull();
+        $table->expects('loadData')->with([])->andReturnNull();
+        $table->expects('loadParams')->with([])->andReturnNull();
+        $table->expects('setupAction')->withNoArgs()->andReturnNull();
 
-        $this->assertEquals($table, $table->buildTable('test', [], [], false));
+        $this->assertSame($table, $table->buildTable('test', [], [], false));
     }
 
     /**
@@ -289,13 +289,13 @@ final class TableBuilderTest extends MockeryTestCase
 
         $this->assertTrue($table->loadConfig('test'));
 
-        $this->assertEquals(null, $table->getSetting('paginate'));
+        $this->assertSame(null, $table->getSetting('paginate'));
 
-        $this->assertEquals('default', $table->getSetting('paginate', 'default'));
+        $this->assertSame('default', $table->getSetting('paginate', 'default'));
 
-        $this->assertEquals(['class' => TableBuilder::CLASS_TABLE], $table->getAttributes());
-        $this->assertEquals([], $table->getColumns());
-        $this->assertEquals(['hidden' => 'default'], $table->getVariables());
+        $this->assertSame(['class' => TableBuilder::CLASS_TABLE], $table->getAttributes());
+        $this->assertSame([], $table->getColumns());
+        $this->assertSame(['hidden' => 'default'], $table->getVariables());
     }
 
     /**
@@ -326,7 +326,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $this->assertTrue($table->loadConfig('test'));
 
-        $this->assertEquals($paginate, $table->getSetting('paginate'));
+        $this->assertSame($paginate, $table->getSetting('paginate'));
     }
 
     /**
@@ -357,7 +357,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $this->assertTrue($table->loadConfig('test'));
 
-        $this->assertEquals($paginate, $table->getSetting('paginate'));
+        $this->assertSame($paginate, $table->getSetting('paginate'));
     }
 
     /**
@@ -392,7 +392,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $this->assertTrue($table->loadConfig('test'));
 
-        $this->assertEquals($paginate, $table->getSetting('paginate'));
+        $this->assertSame($paginate, $table->getSetting('paginate'));
     }
 
     /**
@@ -406,10 +406,10 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->loadData($data);
 
-        $this->assertEquals([], $table->getRows());
+        $this->assertSame([], $table->getRows());
         $this->assertFalse($table->hasRows());
 
-        $this->assertEquals(0, $table->getTotal());
+        $this->assertSame(0, $table->getTotal());
     }
 
     /**
@@ -426,10 +426,10 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->loadData($data);
 
-        $this->assertEquals($data, $table->getRows());
+        $this->assertSame($data, $table->getRows());
         $this->assertTrue($table->hasRows());
 
-        $this->assertEquals(2, $table->getTotal());
+        $this->assertSame(2, $table->getTotal());
     }
 
     /**
@@ -448,11 +448,11 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->loadData($data);
 
-        $this->assertEquals($data, $table->getRows());
+        $this->assertSame($data, $table->getRows());
         $this->assertTrue($table->hasRows());
 
-        $this->assertEquals(1, $table->getTotal());
-        $this->assertEquals(self::TRANSLATED . 'Thing', $table->getVariable('title'));
+        $this->assertSame(1, $table->getTotal());
+        $this->assertSame(self::TRANSLATED . 'Thing', $table->getVariable('title'));
     }
 
     /**
@@ -474,9 +474,9 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->loadData($data);
 
-        $this->assertEquals($rows, $table->getRows());
+        $this->assertSame($rows, $table->getRows());
 
-        $this->assertEquals(10, $table->getTotal());
+        $this->assertSame(10, $table->getTotal());
     }
 
     /**
@@ -512,9 +512,9 @@ final class TableBuilderTest extends MockeryTestCase
 
         $this->assertSame($url, $table->getUrl());
 
-        $this->assertEquals(10, $table->getLimit());
-        $this->assertEquals('', $table->getSort());
-        $this->assertEquals('ASC', $table->getOrder());
+        $this->assertSame(10, $table->getLimit());
+        $this->assertSame('', $table->getSort());
+        $this->assertSame('ASC', $table->getOrder());
         $this->assertEquals($expected, $table->getVariables());
     }
 
@@ -562,9 +562,9 @@ final class TableBuilderTest extends MockeryTestCase
 
         $this->assertSame($url, $table->getUrl());
 
-        $this->assertEquals(10, $table->getLimit());
-        $this->assertEquals('', $table->getSort());
-        $this->assertEquals('ASC', $table->getOrder());
+        $this->assertSame(10, $table->getLimit());
+        $this->assertSame('', $table->getSort());
+        $this->assertSame('ASC', $table->getOrder());
         $this->assertEquals($expectedVariables, $table->getVariables());
     }
 
@@ -689,7 +689,7 @@ final class TableBuilderTest extends MockeryTestCase
             ->method('getContentHelper')
             ->willReturn($mockContentHelper);
 
-        $this->assertEquals('MORE HTML', $table->render());
+        $this->assertSame('MORE HTML', $table->render());
     }
 
     /**
@@ -699,7 +699,7 @@ final class TableBuilderTest extends MockeryTestCase
     {
         $table = $this->getConcreteTableBuilder();
 
-        $this->assertEquals('', $table->renderTableFooter());
+        $this->assertSame('', $table->renderTableFooter());
     }
 
     /**
@@ -740,7 +740,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->setFooter($footer);
 
-        $this->assertEquals('{{[elements/tableFooter]}}', $table->renderTableFooter());
+        $this->assertSame('{{[elements/tableFooter]}}', $table->renderTableFooter());
     }
 
     /**
@@ -792,8 +792,8 @@ final class TableBuilderTest extends MockeryTestCase
         $table->renderTable();
 
         $csrfElm = $table->getCsrfElement();
-        $this->assertEquals('security', $csrfElm->getName());
-        $this->assertEquals([
+        $this->assertSame('security', $csrfElm->getName());
+        $this->assertSame([
             'csrf_options' => [
                 'timeout' => 9999,
             ],
@@ -920,7 +920,7 @@ final class TableBuilderTest extends MockeryTestCase
             ->method('getContentHelper')
             ->willReturn($mockContentHelper);
 
-        $this->assertEquals($name, $table->renderLayout($name));
+        $this->assertSame($name, $table->renderLayout($name));
     }
 
     /**
@@ -932,7 +932,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->setType(TableBuilder::TYPE_CRUD);
 
-        $this->assertEquals('', $table->renderTotal());
+        $this->assertSame('', $table->renderTotal());
     }
 
     /**
@@ -963,7 +963,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->setTotal($total);
 
-        $this->assertEquals($expectedTotal, $table->renderTotal());
+        $this->assertSame($expectedTotal, $table->renderTotal());
     }
 
     /**
@@ -994,7 +994,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->setTotal($total);
 
-        $this->assertEquals($expectedTotal, $table->renderTotal());
+        $this->assertSame($expectedTotal, $table->renderTotal());
     }
 
     /**
@@ -1021,7 +1021,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->setTotal($total);
 
-        $this->assertEquals($expectedTotal, $table->renderTotal());
+        $this->assertSame($expectedTotal, $table->renderTotal());
     }
 
     /**
@@ -1041,7 +1041,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->setTotal($total);
 
-        $this->assertEquals($expectedTotal, $table->renderTotal());
+        $this->assertSame($expectedTotal, $table->renderTotal());
     }
 
     /**
@@ -1053,7 +1053,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->setType(TableBuilder::TYPE_PAGINATE);
 
-        $this->assertEquals('', $table->renderActions());
+        $this->assertSame('', $table->renderActions());
     }
 
     /**
@@ -1071,7 +1071,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->setSettings($settings);
 
-        $this->assertEquals('', $table->renderActions());
+        $this->assertSame('', $table->renderActions());
     }
 
     public function testTrimActionsHaveRows(): void
@@ -1095,7 +1095,7 @@ final class TableBuilderTest extends MockeryTestCase
             ->times(2)
             ->with('{{[elements/actionButton]}}', m::any())
             ->andReturnUsing(
-                static fn($content, $details) => $details['name']
+                static fn(string $content, array $details) => $details['name']
             );
         $mockContentHelper
             ->shouldReceive('replaceContent')
@@ -1105,7 +1105,8 @@ final class TableBuilderTest extends MockeryTestCase
                 [
                     'content' => 'action_1action_2',
                 ]
-            );
+            )
+            ->andReturnNull();
 
         $table = $this->getMockTableBuilder(['getContentHelper']);
         $table
@@ -1139,10 +1140,10 @@ final class TableBuilderTest extends MockeryTestCase
 
         $mockContentHelper = m::mock(\Common\Service\Table\ContentHelper::class);
         $mockContentHelper
-            ->shouldReceive('replaceContent')
+            ->expects('replaceContent')
             ->with('{{[elements/actionButton]}}', m::any())
             ->andReturnUsing(
-                static fn($content, $details) => $details['name']
+                static fn(string $content, array $details) => $details['name']
             );
         $mockContentHelper
             ->shouldReceive('replaceContent')
@@ -1152,7 +1153,8 @@ final class TableBuilderTest extends MockeryTestCase
                 [
                     'content' => 'action_3',
                 ]
-            );
+            )
+            ->andReturnNull();
 
         $table = $this->getMockTableBuilder(['getContentHelper', 'isInternalReadOnly']);
         $table
@@ -1191,9 +1193,9 @@ final class TableBuilderTest extends MockeryTestCase
         $mockContentHelper = m::mock(\Common\Service\Table\ContentHelper::class);
         $mockContentHelper
             ->shouldReceive('replaceContent')
-            ->with('{{[elements/actionButton]}}', m::any())
+            ->with('{{[elements/actionButton]}}', m::any())->twice()
             ->andReturnUsing(
-                static fn($content, $details) => $details['name']
+                static fn(string $content, array $details) => $details['name']
             );
         $mockContentHelper
             ->shouldReceive('replaceContent')
@@ -1203,7 +1205,8 @@ final class TableBuilderTest extends MockeryTestCase
                 [
                     'content' => 'action_2action_3',
                 ]
-            );
+            )
+            ->andReturnNull();
 
         $table = $this->getMockTableBuilder(['getContentHelper', 'isInternalReadOnly']);
         $table
@@ -1291,7 +1294,7 @@ final class TableBuilderTest extends MockeryTestCase
             ->method('getContentHelper')
             ->willReturn($mockContentHelper);
 
-        $this->assertEquals(['content' => 'EXPECTED'], $table->renderActions());
+        $this->assertSame(['content' => 'EXPECTED'], $table->renderActions());
     }
 
     /**
@@ -1340,7 +1343,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->setSettings($settings);
 
-        $this->assertEquals(['content' => 'DROPDOWN'], $table->renderActions());
+        $this->assertSame(['content' => 'DROPDOWN'], $table->renderActions());
     }
 
     /**
@@ -1389,7 +1392,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->setSettings($settings);
 
-        $this->assertEquals(['content' => 'BUTTONS'], $table->renderActions());
+        $this->assertSame(['content' => 'BUTTONS'], $table->renderActions());
     }
 
     /**
@@ -1435,7 +1438,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->setSettings($settings);
 
-        $this->assertEquals(['content' => 'DROPDOWN'], $table->renderActions());
+        $this->assertSame(['content' => 'DROPDOWN'], $table->renderActions());
     }
 
     /**
@@ -1514,7 +1517,7 @@ final class TableBuilderTest extends MockeryTestCase
             ->method('getContentHelper')
             ->willReturn($mockContentHelper);
 
-        $this->assertEquals('content', $table->renderDropdownActions($actions));
+        $this->assertSame('content', $table->renderDropdownActions($actions));
     }
 
     /**
@@ -1534,10 +1537,12 @@ final class TableBuilderTest extends MockeryTestCase
         $mockContentHelper = m::mock(ContentHelper::class);
 
         $mockContentHelper->expects('replaceContent')
-            ->with('{{[elements/actionButton]}}', ['foo1' => 'bar1']);
+            ->with('{{[elements/actionButton]}}', ['foo1' => 'bar1'])
+            ->andReturnNull();
 
         $mockContentHelper->expects('replaceContent')
-            ->with('{{[elements/actionButton]}}', ['foo2' => 'bar2']);
+            ->with('{{[elements/actionButton]}}', ['foo2' => 'bar2'])
+            ->andReturnNull();
 
         $table = $this->getMockTableBuilder(['getContentHelper']);
 
@@ -1574,17 +1579,18 @@ final class TableBuilderTest extends MockeryTestCase
             ->times(4)
             ->with('{{[elements/actionButton]}}', m::any())
             ->andReturnUsing(
-                static fn($content, $details) => key($details) . '-' . current($details)
+                static fn(string $content, array $details) => key($details) . '-' . current($details)
             );
         $mockContentHelper
-            ->shouldReceive('replaceContent')
+            ->expects('replaceContent')
             ->with(
                 '{{[elements/moreActions]}}',
                 [
                     'content' => 'action_3-unit_1|action_4-unit_2|',
                     'label' => self::TRANSLATED . 'table_button_more_actions',
                 ]
-            );
+            )
+            ->andReturnNull();
 
         $table = $this->getMockTableBuilder(['getContentHelper']);
 
@@ -1604,7 +1610,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->setType(TableBuilder::TYPE_CRUD);
 
-        $this->assertEquals('', $table->renderFooter());
+        $this->assertSame('', $table->renderFooter());
     }
 
     /**
@@ -1655,7 +1661,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->setSettings($settings);
 
-        $this->assertEquals('', $table->renderLimitOptions());
+        $this->assertSame('', $table->renderLimitOptions());
     }
 
     /**
@@ -1681,21 +1687,24 @@ final class TableBuilderTest extends MockeryTestCase
             ->andReturn('10');
 
         $mockContentHelper->expects('replaceContent')
-            ->with('{{[elements/limitOption]}}', ['class' => PaginationHelper::CLASS_PAGINATION_ITEM_CURRENT, 'option' => '10']);
+            ->with('{{[elements/limitOption]}}', ['class' => PaginationHelper::CLASS_PAGINATION_ITEM_CURRENT, 'option' => '10'])
+            ->andReturnNull();
 
         $mockContentHelper->expects('replaceContent')
             ->with('{{[elements/limitLink]}}', ['option' => '20', 'link' => ''])
             ->andReturn('20');
 
         $mockContentHelper->expects('replaceContent')
-            ->with('{{[elements/limitOption]}}', ['class' => '', 'option' => '20']);
+            ->with('{{[elements/limitOption]}}', ['class' => '', 'option' => '20'])
+            ->andReturnNull();
 
         $mockContentHelper->expects('replaceContent')
             ->with('{{[elements/limitLink]}}', ['option' => '30', 'link' => ''])
             ->andReturn('30');
 
         $mockContentHelper->expects('replaceContent')
-            ->with('{{[elements/limitOption]}}', ['class' => '', 'option' => '30']);
+            ->with('{{[elements/limitOption]}}', ['class' => '', 'option' => '30'])
+            ->andReturnNull();
 
         $mockUrl = $this->createPartialMock(Url::class, ['fromRoute']);
 
@@ -1713,7 +1722,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->setLimit(10);
 
-        $this->assertEquals('', $table->renderLimitOptions());
+        $this->assertSame('', $table->renderLimitOptions());
     }
 
     /**
@@ -1739,21 +1748,24 @@ final class TableBuilderTest extends MockeryTestCase
             ->andReturn('10');
 
         $mockContentHelper->expects('replaceContent')
-            ->with('{{[elements/limitOption]}}', ['class' => PaginationHelper::CLASS_PAGINATION_ITEM_CURRENT, 'option' => '10']);
+            ->with('{{[elements/limitOption]}}', ['class' => PaginationHelper::CLASS_PAGINATION_ITEM_CURRENT, 'option' => '10'])
+            ->andReturnNull();
 
         $mockContentHelper->expects('replaceContent')
             ->with('{{[elements/limitLink]}}', ['option' => '20', 'link' => '?foo=bar&page=1&limit=30'])
             ->andReturn('20');
 
         $mockContentHelper->expects('replaceContent')
-            ->with('{{[elements/limitOption]}}', ['class' => '', 'option' => '20']);
+            ->with('{{[elements/limitOption]}}', ['class' => '', 'option' => '20'])
+            ->andReturnNull();
 
         $mockContentHelper->expects('replaceContent')
             ->with('{{[elements/limitLink]}}', ['option' => '30', 'link' => '?foo=bar&page=1&limit=30'])
             ->andReturn('30');
 
         $mockContentHelper->expects('replaceContent')
-            ->with('{{[elements/limitOption]}}', ['class' => '', 'option' => '30']);
+            ->with('{{[elements/limitOption]}}', ['class' => '', 'option' => '30'])
+            ->andReturnNull();
 
         $mockQuery = [
             'foo' => 'bar',
@@ -1784,7 +1796,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->setLimit(10);
 
-        $this->assertEquals('', $table->renderLimitOptions());
+        $this->assertSame('', $table->renderLimitOptions());
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('renderPageOptionsIsDefined')]
@@ -1808,7 +1820,7 @@ final class TableBuilderTest extends MockeryTestCase
             ->method('getPaginationHelper')
             ->willReturn($mockPaginationHelper);
 
-        $this->assertEquals('', $table->renderPageOptions());
+        $this->assertSame('', $table->renderPageOptions());
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('renderPageOptionsIsDefined')]
@@ -1924,7 +1936,7 @@ final class TableBuilderTest extends MockeryTestCase
             ->method('getContentHelper')
             ->willReturn($mockContentHelper);
 
-        $this->assertEquals(
+        $this->assertSame(
             $paginationLinkPrevious . $expectedListsMarkup . $paginationLinkNext,
             $table->renderPageOptions()
         );
@@ -2032,7 +2044,7 @@ final class TableBuilderTest extends MockeryTestCase
         $table->setSort('foo');
         $table->setOrder('ASC');
 
-        $this->assertEquals(
+        $this->assertSame(
             '[generatedFoo]',
             $table->renderHeaderColumn($column, '{{[elements/foo]}}')
         );
@@ -2096,7 +2108,7 @@ final class TableBuilderTest extends MockeryTestCase
         $table->setSort('foo');
         $table->setOrder('DESC');
 
-        $this->assertEquals(
+        $this->assertSame(
             '[generatedFoo]',
             $table->renderHeaderColumn($column, '{{[elements/foo]}}')
         );
@@ -2158,7 +2170,7 @@ final class TableBuilderTest extends MockeryTestCase
         $table->setSort('bar');
         $table->setOrder('DESC');
 
-        $this->assertEquals(
+        $this->assertSame(
             '[generatedFoo]',
             $table->renderHeaderColumn($column, '{{[elements/foo]}}')
         );
@@ -2210,7 +2222,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $response = $table->renderHeaderColumn($column);
 
-        $this->assertEquals(null, $response);
+        $this->assertSame(null, $response);
     }
 
 
@@ -2298,7 +2310,7 @@ final class TableBuilderTest extends MockeryTestCase
             ->method('getUrl')
             ->willReturn($mockUrl);
 
-        $this->assertEquals(
+        $this->assertSame(
             '[generatedTh]',
             $table->renderHeaderColumn($column)
         );
@@ -2318,7 +2330,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $response = $table->renderBodyColumn([], $column);
 
-        $this->assertEquals(null, $response);
+        $this->assertSame(null, $response);
     }
 
     /**
@@ -2334,7 +2346,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $response = $table->renderHeaderColumn($column);
 
-        $this->assertEquals(null, $response);
+        $this->assertSame(null, $response);
     }
 
     /**
@@ -2350,7 +2362,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $response = $table->renderBodyColumn([], $column);
 
-        $this->assertEquals(null, $response);
+        $this->assertSame(null, $response);
     }
 
     /**
@@ -2389,7 +2401,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $response = $table->renderHeaderColumn($column);
 
-        $this->assertEquals(null, $response);
+        $this->assertSame(null, $response);
     }
 
     /**
@@ -2427,7 +2439,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $response = $table->renderBodyColumn([], $column);
 
-        $this->assertEquals(null, $response);
+        $this->assertSame(null, $response);
     }
 
     /**
@@ -2763,10 +2775,9 @@ final class TableBuilderTest extends MockeryTestCase
             ->method('getContentHelper')
             ->willReturn($mockContentHelper);
 
-        $this->mockFormatterPluginManager->shouldReceive('has')->with(Date::class)->andReturn(true);
+        $this->mockFormatterPluginManager->expects('has')->with(Date::class)->andReturn(true);
         $mockDateFormatter = m::mock(Date::class)->makePartial();
-        $mockDateFormatter->shouldReceive('format')->with(date('Y-m-d'))->andReturn(date('d/m/Y'));
-        $this->mockFormatterPluginManager->shouldReceive('get')->with(Date::class)->andReturn($mockDateFormatter);
+        $this->mockFormatterPluginManager->expects('get')->with(Date::class)->andReturn($mockDateFormatter);
 
         $table->renderBodyColumn($row, $column);
     }
@@ -2805,10 +2816,9 @@ final class TableBuilderTest extends MockeryTestCase
             ->method('getContentHelper')
             ->willReturn($mockContentHelper);
 
-        $this->mockFormatterPluginManager->shouldReceive('has')->with(Date::class)->andReturn(true);
+        $this->mockFormatterPluginManager->expects('has')->with(Date::class)->andReturn(true);
         $mockDateFormatter = m::mock(Date::class)->makePartial();
-        $mockDateFormatter->shouldReceive('format')->with(date('Y-m-d'))->andReturn(date('d/m/Y'));
-        $this->mockFormatterPluginManager->shouldReceive('get')->with(Date::class)->andReturn($mockDateFormatter);
+        $this->mockFormatterPluginManager->expects('get')->with(Date::class)->andReturn($mockDateFormatter);
 
         $table->renderBodyColumn($row, $column);
     }
@@ -3087,7 +3097,7 @@ final class TableBuilderTest extends MockeryTestCase
             ->method('getRows')
             ->willReturn(['foo' => 'bar']);
 
-        $this->assertEquals('', $table->renderExtraRows());
+        $this->assertSame('', $table->renderExtraRows());
     }
 
     /**
@@ -3137,7 +3147,7 @@ final class TableBuilderTest extends MockeryTestCase
             ->method('getContentHelper')
             ->willReturn($mockContentHelper);
 
-        $this->assertEquals('CONTENT', $table->renderExtraRows());
+        $this->assertSame('CONTENT', $table->renderExtraRows());
     }
 
     /**
@@ -3186,7 +3196,7 @@ final class TableBuilderTest extends MockeryTestCase
             ->method('getContentHelper')
             ->willReturn($mockContentHelper);
 
-        $this->assertEquals('CONTENT', $table->renderExtraRows());
+        $this->assertSame('CONTENT', $table->renderExtraRows());
     }
 
     /**
@@ -3202,13 +3212,13 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->setActionFieldName($actionName);
 
-        $this->assertEquals($actionName, $table->getActionFieldName());
+        $this->assertSame($actionName, $table->getActionFieldName());
 
         $table->setFieldset($fieldset);
 
-        $this->assertEquals($fieldset, $table->getFieldset());
+        $this->assertSame($fieldset, $table->getFieldset());
 
-        $this->assertEquals($fieldset . '[' . $actionName . ']', $table->getActionFieldName());
+        $this->assertSame($fieldset . '[' . $actionName . ']', $table->getActionFieldName());
     }
 
     /**
@@ -3220,7 +3230,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->setFooter(['Foo' => 'Bar']);
 
-        $this->assertEquals(['Foo' => 'Bar'], $table->getFooter());
+        $this->assertSame(['Foo' => 'Bar'], $table->getFooter());
     }
 
     /**
@@ -3237,11 +3247,11 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->setVariables($vars);
 
-        $this->assertEquals('bar', $table->getVariable('foo'));
+        $this->assertSame('bar', $table->getVariable('foo'));
 
         $table->setVariable('foo', 'cake');
 
-        $this->assertEquals('cake', $table->getVariable('foo'));
+        $this->assertSame('cake', $table->getVariable('foo'));
     }
 
     /**
@@ -3291,7 +3301,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->setSettings(['Foo' => 'Bar']);
 
-        $this->assertEquals(['Foo' => 'Bar'], $table->getSettings());
+        $this->assertSame(['Foo' => 'Bar'], $table->getSettings());
     }
 
     public function testIsRowDisabled(): void
@@ -3301,9 +3311,6 @@ final class TableBuilderTest extends MockeryTestCase
         $row = [];
 
         $mockAuthService = m::mock(Permission::class);
-        $mockAuthService->shouldReceive('isGranted')
-            ->with(m::type('string'))
-            ->andReturn(true);
         $mockTranslatorService = m::mock(Translator::class);
 
         // Setup
@@ -3333,9 +3340,6 @@ final class TableBuilderTest extends MockeryTestCase
         ];
 
         $mockAuthService = m::mock(Permission::class);
-        $mockAuthService->shouldReceive('isGranted')
-            ->with(m::type('string'))
-            ->andReturn(true);
         $mockTranslatorService = m::mock(Translator::class);
 
         // Setup
@@ -3350,7 +3354,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $sut->setSettings($settings);
 
-        $this->assertEquals($disabled, $sut->isRowDisabled($row));
+        $this->assertSame($disabled, $sut->isRowDisabled($row));
     }
 
     /**
@@ -3381,13 +3385,16 @@ final class TableBuilderTest extends MockeryTestCase
         $table->setSettings($tableConfig);
 
         $table->expects('removeAction')
-            ->with('foo');
+            ->with('foo')
+            ->andReturnNull();
 
         $table->expects('removeAction')
-            ->with('bar');
+            ->with('bar')
+            ->andReturnNull();
 
         $table->expects('removeColumn')
-            ->with('actionLinks');
+            ->with('actionLinks')
+            ->andReturnNull();
 
         $table->removeActions();
     }
@@ -3416,7 +3423,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $table->disableAction('foo');
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'foo' => ['disabled' => 'disabled'],
                 'bar' => [],
@@ -3438,12 +3445,9 @@ final class TableBuilderTest extends MockeryTestCase
             ]
         ];
         $mockAuthService = m::mock(Permission::class);
-        $mockAuthService->shouldReceive('isGranted')
-            ->with(m::type('string'))
-            ->andReturn(true);
 
         $mockTranslator = m::mock(Translator::class);
-        $mockTranslator->shouldReceive('translate')
+        $mockTranslator->expects('translate')
             ->with($message)
             ->andReturn($message);
 
@@ -3457,7 +3461,7 @@ final class TableBuilderTest extends MockeryTestCase
         );
 
         $sut->setEmptyMessage($message);
-        $this->assertEquals($message, $sut->getEmptyMessage());
+        $this->assertSame($message, $sut->getEmptyMessage());
     }
 
     public function testAddAction(): void
@@ -3486,7 +3490,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $settings = $table->getSetting('crud');
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'actions' => [
                     'foo' => [],
@@ -3523,12 +3527,9 @@ final class TableBuilderTest extends MockeryTestCase
         ];
 
         $mockTranslator = m::mock(Translator::class);
-        $mockTranslator->shouldReceive('translate')
-            ->with(m::type('string'))
-            ->andReturn('foo');
 
         $mockPermissionService = m::mock(Permission::class);
-        $mockPermissionService->shouldReceive('isInternalReadOnly')
+        $mockPermissionService->expects('isInternalReadOnly')
             ->withNoArgs()
             ->andReturnTrue()
             ->getMock();
@@ -3543,7 +3544,7 @@ final class TableBuilderTest extends MockeryTestCase
         );
 
         $sut->loadConfig($tableConfig);
-        $this->assertEquals(
+        $this->assertSame(
             [
                 ['bar'],
                 [
@@ -3560,7 +3561,7 @@ final class TableBuilderTest extends MockeryTestCase
         $table = $this->getConcreteTableBuilder();
 
         $table->setSetting('collapseAt', 2);
-        $this->assertEquals(2, $table->getSetting('collapseAt'));
+        $this->assertSame(2, $table->getSetting('collapseAt'));
     }
 
     public function testGetAction(): void
@@ -3571,7 +3572,7 @@ final class TableBuilderTest extends MockeryTestCase
 
         $action = ['foo', 'bar'];
         $table->addAction('add', $action);
-        $this->assertEquals($table->getAction('add'), $action);
+        $this->assertSame($table->getAction('add'), $action);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -3687,7 +3688,7 @@ final class TableBuilderTest extends MockeryTestCase
         $queryWithLimitMatcher = IsArrayContainingKey::hasKeyInArray($urlParameterName);
         $optionsMatcher = IsArrayContainingKeyValuePair::hasKeyValuePair('query', $queryWithLimitMatcher);
         $any = IsAnything::anything();
-        $table->getUrl()->shouldReceive('fromRoute')->once()->with($any, $any, $optionsMatcher, $any);
+        $table->getUrl()->shouldReceive('fromRoute')->once()->with($any, $any, $optionsMatcher, $any)->andReturnNull();
 
         // Execute
         $table->renderLimitOptions();
@@ -3718,7 +3719,7 @@ final class TableBuilderTest extends MockeryTestCase
         $any = IsAnything::anything();
 
         // Define Expectations
-        $table->getUrl()->shouldReceive('fromRoute')->once()->with($any, $any, $optionsMatcher, $any);
+        $table->getUrl()->shouldReceive('fromRoute')->once()->with($any, $any, $optionsMatcher, $any)->andReturnNull();
 
         // Execute
         $table->renderLimitOptions();
@@ -3748,7 +3749,8 @@ final class TableBuilderTest extends MockeryTestCase
         $any = IsAnything::anything();
 
         // Define Expectations
-        $table->getUrl()->shouldReceive('fromRoute')->atLeast()->once()->with($any, $any, $optionsMatcher, $any);
+        $table->getUrl()->shouldReceive('fromRoute')->times(7)->with($any, $any, $optionsMatcher, $any)
+            ->andReturnNull();
 
         // Execute
         $table->renderPageOptions();
@@ -3769,7 +3771,8 @@ final class TableBuilderTest extends MockeryTestCase
         $any = IsAnything::anything();
 
         // Define Expectations
-        $table->getUrl()->shouldReceive('fromRoute')->atLeast()->once()->with($any, $any, $optionsMatcher, $any);
+        $table->getUrl()->shouldReceive('fromRoute')->times(7)->with($any, $any, $optionsMatcher, $any)
+            ->andReturnNull();
 
         // Execute
         $table->renderPageOptions();
@@ -3806,7 +3809,8 @@ final class TableBuilderTest extends MockeryTestCase
         $any = IsAnything::anything();
 
         // Define Expectations
-        $table->getUrl()->shouldReceive('fromRoute')->atLeast()->once()->with($any, $any, $optionsMatcher, $any);
+        $table->getUrl()->shouldReceive('fromRoute')->once()->with($any, $any, $optionsMatcher, $any)
+            ->andReturnNull();
 
         // Execute
         $table->renderHeaderColumn(['sort' => 'foo']);
@@ -3836,7 +3840,8 @@ final class TableBuilderTest extends MockeryTestCase
         $any = IsAnything::anything();
 
         // Define Expectations
-        $table->getUrl()->shouldReceive('fromRoute')->atLeast()->once()->with($any, $any, $optionsMatcher, $any);
+        $table->getUrl()->shouldReceive('fromRoute')->once()->with($any, $any, $optionsMatcher, $any)
+            ->andReturnNull();
 
         // Execute
         $table->renderHeaderColumn(['sort' => 'foo']);
@@ -3847,7 +3852,6 @@ final class TableBuilderTest extends MockeryTestCase
         $sut = $this->getConcreteTableBuilder();
 
         $urlPlugin = m::mock(Url::class);
-        $urlPlugin->shouldIgnoreMissing('');
 
         $sut->loadParams(['url' => $urlPlugin]);
         return $sut;

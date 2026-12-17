@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Queue as QueueRepo;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Transfer\Command\PsvDisc\ConfirmPrinting as Cmd;
 use Dvsa\Olcs\Api\Domain\Exception\RuntimeException;
+use Dvsa\Olcs\Api\Entity\System\DiscSequence;
 
 /**
  * Confirm printing
@@ -52,7 +53,7 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockQueue = m::mock()
-            ->shouldReceive('getOptions')
+            ->shouldReceive('getOptions')->withNoArgs()
             ->andReturn($options)
             ->once()
             ->getMock();
@@ -62,30 +63,35 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
             ->with($queueId)
             ->once()
             ->andReturn($mockQueue)
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
-            ->shouldReceive('enableSoftDeleteable')
+            ->andReturnNull()
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['PsvDisc']
-            ->shouldReceive('setIsPrintingOffAndAssignNumbers')
+            ->expects('setIsPrintingOffAndAssignNumbers')
             ->with([1, 2, 3], $startNumber)
+            ->andReturnNull()
             ->getMock();
 
-        $mockDiscSequence = m::mock()
+        $mockDiscSequence = m::mock(DiscSequence::class)
             ->shouldReceive('setDiscStartNumber')
             ->with($licenceType, $endNumber + 1)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['DiscSequence']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($discSequence)
             ->andReturn($mockDiscSequence)
             ->shouldReceive('save')
             ->with($mockDiscSequence)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);
@@ -96,7 +102,7 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithSetPrintingOff(): void
@@ -120,7 +126,7 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockQueue = m::mock()
-            ->shouldReceive('getOptions')
+            ->shouldReceive('getOptions')->withNoArgs()
             ->andReturn($options)
             ->once()
             ->getMock();
@@ -130,15 +136,18 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
             ->with($queueId)
             ->once()
             ->andReturn($mockQueue)
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
-            ->shouldReceive('enableSoftDeleteable')
+            ->andReturnNull()
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['PsvDisc']
-            ->shouldReceive('setIsPrintingOff')
+            ->expects('setIsPrintingOff')
             ->with([1, 2, 3])
+            ->andReturnNull()
             ->getMock();
 
         $result = $this->sut->handleCommand($command);
@@ -149,7 +158,7 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithException(): void
@@ -176,7 +185,7 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockQueue = m::mock()
-            ->shouldReceive('getOptions')
+            ->shouldReceive('getOptions')->withNoArgs()
             ->andReturn($options)
             ->once()
             ->getMock();
@@ -186,8 +195,9 @@ final class ConfirmPrintingTest extends AbstractCommandHandlerTestCase
             ->with($queueId)
             ->once()
             ->andReturn($mockQueue)
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->sut->handleCommand($command);

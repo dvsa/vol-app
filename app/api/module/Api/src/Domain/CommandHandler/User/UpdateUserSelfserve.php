@@ -15,10 +15,10 @@ use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 use Dvsa\Olcs\Api\Entity\User\User;
 use Dvsa\Olcs\Api\Service\EventHistory\Creator as EventHistoryCreator;
 use Dvsa\Olcs\Api\Entity\EventHistory\EventHistoryType as EventHistoryTypeEntity;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Doctrine\ORM\Query;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 
 final class UpdateUserSelfserve extends AbstractUserCommandHandler implements
     TransactionedInterface,
@@ -39,7 +39,7 @@ final class UpdateUserSelfserve extends AbstractUserCommandHandler implements
      */
     private string $provider;
 
-    public function __construct(private ValidatableAdapterInterface $authAdapter, private PasswordService $passwordService, private EventHistoryCreator $eventHistoryCreator)
+    public function __construct(private IdentityProviderAdapterInterface $authAdapter, private PasswordService $passwordService, private EventHistoryCreator $eventHistoryCreator)
     {
     }
 

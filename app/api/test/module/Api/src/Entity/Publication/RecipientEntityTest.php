@@ -38,11 +38,11 @@ final class RecipientEntityTest extends EntityTester
 
         $this->entity->update($isObjector, $contactName, $emailAddress, $sendAppDecision, $sendNoticesProcs);
 
-        $this->assertEquals($isObjector, $this->entity->getIsObjector());
-        $this->assertEquals($contactName, $this->entity->getContactName());
-        $this->assertEquals($emailAddress, $this->entity->getEmailAddress());
-        $this->assertEquals($sendAppDecision, $this->entity->getSendAppDecision());
-        $this->assertEquals($sendNoticesProcs, $this->entity->getSendNoticesProcs());
+        $this->assertSame($isObjector, $this->entity->getIsObjector());
+        $this->assertSame($contactName, $this->entity->getContactName());
+        $this->assertSame($emailAddress, $this->entity->getEmailAddress());
+        $this->assertSame($sendAppDecision, $this->entity->getSendAppDecision());
+        $this->assertSame($sendNoticesProcs, $this->entity->getSendNoticesProcs());
     }
 
     public function testUpdateWithInvalidSubscriptionDetails(): void

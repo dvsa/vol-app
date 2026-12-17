@@ -34,7 +34,7 @@ final class PanelTest extends MockeryTestCase
         $sut = new Panel()
             ->setView($this->mockView);
 
-        $this->assertEquals($expect, $sut->__invoke($params['type'], $params['title'], $params['body']));
+        $this->assertSame($expect, $sut->__invoke($params['type'], $params['title'], $params['body']));
     }
 
     /**

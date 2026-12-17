@@ -33,7 +33,7 @@ final class InterimUnlinkedTmTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals('N/A', $bookmark->render());
+        $this->assertSame('N/A', $bookmark->render());
     }
 
     public function testRenderWithNoTms(): void
@@ -48,7 +48,7 @@ final class InterimUnlinkedTmTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals('None added as part of this application', $bookmark->render());
+        $this->assertSame('None added as part of this application', $bookmark->render());
     }
 
     public function testRenderWithTms(): void
@@ -83,6 +83,6 @@ final class InterimUnlinkedTmTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals("A Person\nB Person", $bookmark->render());
+        $this->assertSame("A Person\nB Person", $bookmark->render());
     }
 }

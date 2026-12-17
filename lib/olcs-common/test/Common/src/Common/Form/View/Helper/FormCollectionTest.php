@@ -930,11 +930,9 @@ final class FormCollectionTest extends MockeryTestCase
     public function testReadOnly(): void
     {
         $mockElement = m::mock(\Laminas\Form\ElementInterface::class);
-        $mockElement->shouldReceive('getOption')->with('hint')->andReturnNull();
-        $mockElement->shouldReceive('getOption')->with('remove_if_readonly')->andReturnNull();
 
         $mockHelper = m::mock(\Common\Form\View\Helper\Readonly\FormRow::class);
-        $mockHelper->shouldReceive('__invoke')->with($mockElement)->andReturn('element');
+        $mockHelper->expects('__invoke')->with($mockElement)->andReturn('element');
 
         $mockFieldsetHlpr = m::mock(\Common\Form\View\Helper\Readonly\FormFieldset::class)->makePartial();
 
@@ -942,22 +940,20 @@ final class FormCollectionTest extends MockeryTestCase
         $iterator->insert($mockElement);
 
         $mockFieldset = m::mock(\Laminas\Form\FieldsetInterface::class);
-        $mockFieldset->shouldReceive('getMessages')->andReturn([]);
+        $mockFieldset->expects('getMessages')->withNoArgs()->andReturn([]);
         $mockFieldset->shouldReceive('getAttribute')->with('class')->andReturn('unit_CssClass');
         $mockFieldset->shouldReceive('getAttribute')->with('id')->andReturn('unit-test');
-        $mockFieldset->shouldReceive('getAttributes')->andReturn([]);
-        $mockFieldset->shouldReceive('getIterator')->andReturn($iterator);
-        $mockFieldset->shouldReceive('getOption')->with('readonly')->andReturn(true);
-        $mockFieldset->shouldReceive('getOption')->with('hint')->andReturnNull();
+        $mockFieldset->expects('getAttributes')->withNoArgs()->andReturn([]);
+        $mockFieldset->expects('getIterator')->withNoArgs()->andReturn($iterator);
+        $mockFieldset->expects('getOption')->with('readonly')->andReturn(true);
+        $mockFieldset->expects('getOption')->with('hint')->andReturnNull();
         $mockFieldset->shouldReceive('getOption')->with('hintClass')->andReturnNull()->once();
-        $mockFieldset->shouldReceive('getOption')->with('hintFormat')->andReturnNull();
-        $mockFieldset->shouldReceive('getOption')->with('remove_if_readonly')->andReturnNull();
+        $mockFieldset->expects('getOption')->with('remove_if_readonly')->andReturnNull();
 
         /** @var \Laminas\View\Renderer\PhpRenderer | m\MockInterface $mockView */
         $mockView = m::mock(\Laminas\View\Renderer\PhpRenderer::class);
-        $mockView->shouldReceive('formCollection')->andReturn($mockHelper);
-        $mockView->shouldReceive('plugin')->with('readonlyformrow')->andReturn($mockHelper);
-        $mockView->shouldReceive('plugin')->with(FormFieldset::class)->andReturn($mockFieldsetHlpr);
+        $mockView->expects('plugin')->with('readonlyformrow')->andReturn($mockHelper);
+        $mockView->expects('plugin')->with(FormFieldset::class)->andReturn($mockFieldsetHlpr);
 
         $sut = new FormCollectionViewHelper();
         $sut->setView($mockView);
@@ -970,7 +966,7 @@ final class FormCollectionTest extends MockeryTestCase
     {
         $viewHelper = $this->prepareViewHelper();
 
-        $this->assertEquals('', $viewHelper(new FileUploadList('files'), true));
+        $this->assertSame('', $viewHelper(new FileUploadList('files'), true));
     }
 
     public function testRenderForFileUploadListElement(): void
@@ -995,14 +991,14 @@ final class FormCollectionTest extends MockeryTestCase
         /** @var \Laminas\View\Renderer\PhpRenderer | m\MockInterface $mockView */
         $mockView = m::mock($viewHelper->getView())->makePartial();
         $mockView
-            ->shouldReceive('translate')->andReturnUsing(
-                static fn($arg) => '_TRANSL_' . $arg
+            ->shouldAllowMockingMethod('translate')->shouldReceive('translate')->twice()->andReturnUsing(
+                static fn(string $arg) => '_TRANSL_' . $arg
             );
         $viewHelper->setView($mockView);
 
         $actual = $viewHelper($this->element, true);
 
-        $this->assertEquals('<div class="help__text">' .
+        $this->assertSame('<div class="help__text">' .
         '<h3 class="file__heading">_TRANSL_common.file-upload.table.col.FileName</h3>' .
         '<ul title="unit_attr1" data-group="files" aria-describedby="files-hint">' .
         '<p id="files-hint" class="hint govuk-hint">_TRANSL_@unit_hint@</p>' .
@@ -1055,13 +1051,13 @@ final class FormCollectionTest extends MockeryTestCase
     {
         $mockView = m::mock(PhpRenderer::class);
         $mockView->shouldReceive('plugin')->with('formrow')->once()->andReturn(
-            m::mock(Helper\AbstractHelper::class)->shouldReceive('render')->getMock()
+            m::mock(Helper\AbstractHelper::class)
         );
         $mockView->shouldReceive('plugin')->with('escapehtml')->once()->andReturn(
-            m::mock(Helper\AbstractHelper::class)->shouldReceive('render')->getMock()
+            m::mock(Helper\AbstractHelper::class)
         );
         $mockView->shouldReceive('plugin')->with('escapehtmlattr')->once()->andReturn(
-            m::mock(Helper\AbstractHelper::class)->shouldReceive('render')->getMock()
+            m::mock(Helper\AbstractHelper::class)
         );
         $mockView->shouldReceive('plugin')->with('formRadioHorizontal')->once()->andReturn(
             static fn() => "formRadioHorizontal MARKUP"

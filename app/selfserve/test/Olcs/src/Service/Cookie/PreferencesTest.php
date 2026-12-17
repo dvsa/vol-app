@@ -19,7 +19,7 @@ final class PreferencesTest extends MockeryTestCase
             Preferences::KEY_SETTINGS => false
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $sut->asArray()
         );
@@ -78,7 +78,7 @@ final class PreferencesTest extends MockeryTestCase
     {
         $sut = new Preferences($preferencesArray);
 
-        $this->assertEquals(
+        $this->assertSame(
             $preferencesArray,
             $sut->asArray()
         );

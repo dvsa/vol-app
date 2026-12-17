@@ -6,9 +6,9 @@ namespace Dvsa\OlcsTest\Transfer\Command\Messaging\Conversation;
 
 use PHPUnit\Framework\TestCase;
 
-class CloseTest extends TestCase
+final class CloseTest extends TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 111,
@@ -16,6 +16,6 @@ class CloseTest extends TestCase
 
         $command = \Dvsa\Olcs\Transfer\Command\Messaging\Conversation\Close::create($data);
 
-        $this->assertEquals(111, $command->getId());
+        $this->assertSame(111, $command->getId());
     }
 }

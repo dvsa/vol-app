@@ -16,7 +16,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * Doctrine ORM 3 rejects a null hydration mode, which the unit tests never see
  * because the query is mocked.
  */
-class VersionedRepositoryFetchByIdTest extends IntegrationTestCase
+final class VersionedRepositoryFetchByIdTest extends IntegrationTestCase
 {
     public static function repositories(): array
     {

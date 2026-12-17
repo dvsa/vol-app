@@ -454,7 +454,7 @@ final class FormRowTest extends MockeryTestCase
         $result = $this->sut->__invoke($element);
 
         // Assert
-        $this->assertEquals('<label for="security">Label</label>', $result);
+        $this->assertSame('<label for="security">Label</label>', $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
@@ -498,7 +498,7 @@ final class FormRowTest extends MockeryTestCase
         $result = $this->sut->__invoke($element);
 
         // Assert
-        $this->assertEquals('<label for="test">Label</label>', $result);
+        $this->assertSame('<label for="test">Label</label>', $result);
     }
 
     public function renderRadioProvider(): array
@@ -522,7 +522,7 @@ final class FormRowTest extends MockeryTestCase
         $markup = $this->sut->__invoke($element);
 
         // Assert
-        $this->assertEquals(
+        $this->assertSame(
             '<fieldset class="fieldset--primary" aria-describedby="test-hint"><legend>Label</legend>'
             . '<p id="test-hint" class="hint govuk-hint">Hint</p></fieldset>',
             $markup
@@ -563,7 +563,7 @@ final class FormRowTest extends MockeryTestCase
         $result = $this->sut->__invoke($element);
 
         // Assert
-        $this->assertEquals('<div class="field read-only "><p>Foo<br><b>Bar</b></p></div>', $result);
+        $this->assertSame('<div class="field read-only "><p>Foo<br><b>Bar</b></p></div>', $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
@@ -586,7 +586,7 @@ final class FormRowTest extends MockeryTestCase
         $result = $this->sut->__invoke($element);
 
         // Assert
-        $this->assertEquals(
+        $this->assertSame(
             '<div class="field "><fieldset class="date" aria-describedby="test-hint"><legend>Foo unit_LabelSfx</legend>'
             . '<p id="test-hint" class="hint govuk-hint">Hint</p></fieldset></div>',
             $result
@@ -614,7 +614,7 @@ final class FormRowTest extends MockeryTestCase
         $result = $this->sut->__invoke($element);
 
         // Assert
-        $this->assertEquals('<div class="field "><fieldset class="user"><legend>Foo</legend></fieldset></div>', $result);
+        $this->assertSame('<div class="field "><fieldset class="user"><legend>Foo</legend></fieldset></div>', $result);
     }
 
     public function testDateErrorUsesFieldsetLabelAndRestoresIt(): void
@@ -817,7 +817,7 @@ final class FormRowTest extends MockeryTestCase
         $result = $this->sut->__invoke($element);
 
         // Assert
-        $this->assertEquals(
+        $this->assertSame(
             '<div class="field "><fieldset class="date" aria-describedby="test-hint"><legend>Foo</legend>'
             . '<p id="test-hint" class="hint govuk-hint">Hint</p></fieldset></div>',
             $result
@@ -846,7 +846,7 @@ final class FormRowTest extends MockeryTestCase
         $result = $this->sut->__invoke($element);
 
         // Assert
-        $this->assertEquals('<div class=""><label for="files">Label</label></div>', $result);
+        $this->assertSame('<div class=""><label for="files">Label</label></div>', $result);
     }
 
     public function testAttachFilesButtonErrorHasVisibleValidationWrapper(): void
@@ -912,7 +912,7 @@ final class FormRowTest extends MockeryTestCase
         $result = $this->sut->__invoke($element);
 
         // Assert
-        $this->assertEquals(static::AN_EMPTY_FIELD, $result);
+        $this->assertSame(static::AN_EMPTY_FIELD, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
@@ -928,7 +928,7 @@ final class FormRowTest extends MockeryTestCase
         $result = $this->sut->__invoke($element);
 
         // Assert
-        $this->assertEquals(static::AN_EMPTY_STRING, $result);
+        $this->assertSame(static::AN_EMPTY_STRING, $result);
     }
 
     private function setUpElement(string $type = 'Text', array $options = [], array $attributes = ['class' => 'class']): Element

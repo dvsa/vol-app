@@ -18,6 +18,6 @@ final class RightHandNavigationFactoryTest extends TestCase
     {
         $sut = new RightHandNavigationFactory();
 
-        $this->assertEquals('right-sidebar', $sut->getName());
+        $this->assertSame('right-sidebar', $sut->getName());
     }
 }

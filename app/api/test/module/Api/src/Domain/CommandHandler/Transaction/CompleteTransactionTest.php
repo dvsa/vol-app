@@ -25,6 +25,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpApplication\SubmitApplication as SubmitIrhpAp
 use Dvsa\Olcs\Transfer\Command\Transaction\CompleteTransaction as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpApplication;
 
 /**
  * Complete Transaction Test
@@ -34,7 +35,7 @@ use Mockery as m;
  */
 final class CompleteTransactionTest extends AbstractCommandHandlerTestCase
 {
-    protected $mockCpmsService;
+    private CpmsHelper&m\MockInterface $mockCpmsService;
 
     public function setUp(): void
     {
@@ -73,22 +74,22 @@ final class CompleteTransactionTest extends AbstractCommandHandlerTestCase
         $fee1 = m::mock(Fee::class);
         $fee2 = m::mock(Fee::class);
 
-        $fee1->shouldReceive('getIrhpApplication')
+        $fee1->expects('getIrhpApplication')->withNoArgs()
             ->andReturn([]);
-        $fee2->shouldReceive('getIrhpApplication')
+        $fee2->expects('getIrhpApplication')->withNoArgs()
             ->andReturn([]);
 
         $payment = m::mock(PaymentEntity::class)->makePartial();
         $payment->setId($paymentId);
         $payment->setReference($guid);
         $payment
-            ->shouldReceive('getStatus')
+            ->shouldReceive('getStatus')->withNoArgs()
             ->times(3)
             ->andReturn(
                 $this->refData[PaymentEntity::STATUS_OUTSTANDING],
                 $this->refData[PaymentEntity::STATUS_PAID]
             )
-            ->shouldReceive('getFees')
+            ->shouldReceive('getFees')->withNoArgs()
             ->once()
             ->andReturn([$fee1, $fee2]);
 
@@ -104,7 +105,8 @@ final class CompleteTransactionTest extends AbstractCommandHandlerTestCase
         $this->mockCpmsService
             ->shouldReceive('handleResponse')
             ->once()
-            ->with($guid, $cpmsData, $fee1);
+            ->with($guid, $cpmsData, $fee1)
+            ->andReturnNull();
 
         $resolveResult = new Result();
         $resolveResult
@@ -147,7 +149,7 @@ final class CompleteTransactionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandIrhpApplicationCanBeSubmitted(): void
@@ -169,27 +171,27 @@ final class CompleteTransactionTest extends AbstractCommandHandlerTestCase
 
         $irhpApplication = m::mock(IrhpApplication::class);
 
-        $fee1->shouldReceive('getIrhpApplication')
+        $fee1->shouldReceive('getIrhpApplication')->withNoArgs()->twice()
             ->andReturn($irhpApplication);
-        $fee2->shouldReceive('getIrhpApplication')
+        $fee2->expects('getIrhpApplication')->withNoArgs()
             ->andReturn([]);
 
-        $irhpApplication->shouldReceive('canBeSubmitted')
+        $irhpApplication->expects('canBeSubmitted')->withNoArgs()
             ->andReturn(true);
 
-        $irhpApplication->shouldReceive('getId')
+        $irhpApplication->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $payment = m::mock(PaymentEntity::class)->makePartial();
         $payment->setId($paymentId);
         $payment->setReference($guid);
         $payment
-            ->shouldReceive('getStatus')
+            ->shouldReceive('getStatus')->withNoArgs()->times(3)
             ->andReturn(
                 $this->refData[PaymentEntity::STATUS_OUTSTANDING],
                 $this->refData[PaymentEntity::STATUS_PAID]
             )
-            ->shouldReceive('getFees')
+            ->shouldReceive('getFees')->withNoArgs()
             ->once()
             ->andReturn([$fee1, $fee2]);
 
@@ -205,7 +207,8 @@ final class CompleteTransactionTest extends AbstractCommandHandlerTestCase
         $this->mockCpmsService
             ->shouldReceive('handleResponse')
             ->once()
-            ->with($guid, $cpmsData, $fee1);
+            ->with($guid, $cpmsData, $fee1)
+            ->andReturnNull();
 
         $resolveResult = new Result();
         $resolveResult
@@ -247,7 +250,7 @@ final class CompleteTransactionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandIrhpApplicationIsAwaitingFee(): void
@@ -269,29 +272,29 @@ final class CompleteTransactionTest extends AbstractCommandHandlerTestCase
 
         $irhpApplication = m::mock(IrhpApplication::class);
 
-        $fee1->shouldReceive('getIrhpApplication')
+        $fee1->shouldReceive('getIrhpApplication')->withNoArgs()->twice()
             ->andReturn($irhpApplication);
-        $fee2->shouldReceive('getIrhpApplication')
+        $fee2->expects('getIrhpApplication')->withNoArgs()
             ->andReturn([]);
 
-        $irhpApplication->shouldReceive('canBeSubmitted')
+        $irhpApplication->expects('canBeSubmitted')->withNoArgs()
             ->andReturn(false);
-        $irhpApplication->shouldReceive('isAwaitingFee')
+        $irhpApplication->expects('isAwaitingFee')->withNoArgs()
             ->andReturn(true);
 
-        $irhpApplication->shouldReceive('getId')
+        $irhpApplication->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $payment = m::mock(PaymentEntity::class)->makePartial();
         $payment->setId($paymentId);
         $payment->setReference($guid);
         $payment
-            ->shouldReceive('getStatus')
+            ->shouldReceive('getStatus')->withNoArgs()->times(3)
             ->andReturn(
                 $this->refData[PaymentEntity::STATUS_OUTSTANDING],
                 $this->refData[PaymentEntity::STATUS_PAID]
             )
-            ->shouldReceive('getFees')
+            ->shouldReceive('getFees')->withNoArgs()
             ->once()
             ->andReturn([$fee1, $fee2]);
 
@@ -307,7 +310,8 @@ final class CompleteTransactionTest extends AbstractCommandHandlerTestCase
         $this->mockCpmsService
             ->shouldReceive('handleResponse')
             ->once()
-            ->with($guid, $cpmsData, $fee1);
+            ->with($guid, $cpmsData, $fee1)
+            ->andReturnNull();
 
         $resolveResult = new Result();
         $resolveResult
@@ -349,7 +353,7 @@ final class CompleteTransactionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandInvalidPaymentStatus(): void

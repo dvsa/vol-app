@@ -27,7 +27,7 @@ final class CountryEntityTest extends EntityTester
         $entity = new Entity();
         $entity->setId($countryId);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedIsMorocco,
             $entity->isMorocco()
         );

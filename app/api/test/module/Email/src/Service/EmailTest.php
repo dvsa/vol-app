@@ -18,10 +18,7 @@ use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 final class EmailTest extends MockeryTestCase
 {
-    /**
-     * @var Email
-     */
-    private $sut;
+    private Email $sut;
 
     #[\Override]
     public function setUp(): void
@@ -38,7 +35,7 @@ final class EmailTest extends MockeryTestCase
         $config = [];
 
         $sm = m::mock(ContainerInterface::class);
-        $sm->shouldReceive('get')->with('config')->andReturn($config);
+        $sm->expects('get')->with('config')->andReturn($config);
 
         $this->sut->__invoke($sm, Email::class);
     }
@@ -62,8 +59,8 @@ final class EmailTest extends MockeryTestCase
         ];
 
         $sm = m::mock(ContainerInterface::class);
-        $sm->shouldReceive('get')->with('config')->andReturn($config);
-        $sm->shouldReceive('get')
+        $sm->expects('get')->with('config')->andReturn($config);
+        $sm->expects('get')
             ->with(GovUkNotifyTransportFactory::class)
             ->andReturn(new GovUkNotifyTransportFactory(
                 [],
@@ -84,8 +81,8 @@ final class EmailTest extends MockeryTestCase
     private function invokeWithDsn(string $dsn): void
     {
         $sm = m::mock(ContainerInterface::class);
-        $sm->shouldReceive('get')->with('config')->andReturn(['mail' => ['dsn' => $dsn]]);
-        $sm->shouldReceive('get')
+        $sm->expects('get')->with('config')->andReturn(['mail' => ['dsn' => $dsn]]);
+        $sm->expects('get')
             ->with(GovUkNotifyTransportFactory::class)
             ->andReturn(new GovUkNotifyTransportFactory(
                 [],
@@ -157,28 +154,28 @@ final class EmailTest extends MockeryTestCase
                     // Verify from address
                     $from = $email->getFrom();
                     $this->assertCount(1, $from);
-                    $this->assertEquals('foo@bar.com', $from[0]->getAddress());
+                    $this->assertSame('foo@bar.com', $from[0]->getAddress());
 
                     // Verify to address
                     $to = $email->getTo();
                     $this->assertCount(1, $to);
-                    $this->assertEquals('bar@foo.com', $to[0]->getAddress());
+                    $this->assertSame('bar@foo.com', $to[0]->getAddress());
 
                     // Verify cc address
                     $cc = $email->getCc();
                     $this->assertCount(1, $cc);
-                    $this->assertEquals('cc@foo.com', $cc[0]->getAddress());
+                    $this->assertSame('cc@foo.com', $cc[0]->getAddress());
 
                     // Verify bcc address
                     $bcc = $email->getBcc();
                     $this->assertCount(1, $bcc);
-                    $this->assertEquals('bcc@foo.com', $bcc[0]->getAddress());
+                    $this->assertSame('bcc@foo.com', $bcc[0]->getAddress());
 
                     // Verify subject
                     $this->assertSame('Subject', $email->getSubject());
 
                     // Verify body
-                    $this->assertEquals('This is the content', $email->getTextBody());
+                    $this->assertSame('This is the content', $email->getTextBody());
                 }
             );
 
@@ -214,12 +211,12 @@ final class EmailTest extends MockeryTestCase
                     // Verify from address
                     $from = $email->getFrom();
                     $this->assertCount(1, $from);
-                    $this->assertEquals('foo@bar.com', $from[0]->getAddress());
+                    $this->assertSame('foo@bar.com', $from[0]->getAddress());
 
                     // Verify to address
                     $to = $email->getTo();
                     $this->assertCount(1, $to);
-                    $this->assertEquals('bar@foo.com', $to[0]->getAddress());
+                    $this->assertSame('bar@foo.com', $to[0]->getAddress());
 
                     // Verify cc addresses (invalid-email should be filtered out)
                     $cc = $email->getCc();
@@ -237,18 +234,18 @@ final class EmailTest extends MockeryTestCase
                     $this->assertContains('bcc3@foo.com', $bccAddresses);
 
                     // Verify plain and html body
-                    $this->assertEquals('plain content', $email->getTextBody());
-                    $this->assertEquals('html content', $email->getHtmlBody());
+                    $this->assertSame('plain content', $email->getTextBody());
+                    $this->assertSame('html content', $email->getHtmlBody());
 
                     // Verify attachments
                     $attachments = $email->getAttachments();
                     $this->assertCount(2, $attachments);
 
-                    $this->assertEquals('docFilename', $attachments[0]->getFilename());
-                    $this->assertEquals('docContent', $attachments[0]->getBody());
+                    $this->assertSame('docFilename', $attachments[0]->getFilename());
+                    $this->assertSame('docContent', $attachments[0]->getBody());
 
-                    $this->assertEquals('docFilename2', $attachments[1]->getFilename());
-                    $this->assertEquals('docContent2', $attachments[1]->getBody());
+                    $this->assertSame('docFilename2', $attachments[1]->getFilename());
+                    $this->assertSame('docContent2', $attachments[1]->getBody());
                 }
             );
 
@@ -297,18 +294,18 @@ final class EmailTest extends MockeryTestCase
                     $this->assertSame('msg subject', $email->getSubject());
 
                     // Verify plain and html body
-                    $this->assertEquals('plain content', $email->getTextBody());
-                    $this->assertEquals('html content', $email->getHtmlBody());
+                    $this->assertSame('plain content', $email->getTextBody());
+                    $this->assertSame('html content', $email->getHtmlBody());
 
                     // Verify from address
                     $from = $email->getFrom();
                     $this->assertCount(1, $from);
-                    $this->assertEquals('foo@bar.com', $from[0]->getAddress());
+                    $this->assertSame('foo@bar.com', $from[0]->getAddress());
 
                     // Verify to address
                     $to = $email->getTo();
                     $this->assertCount(1, $to);
-                    $this->assertEquals('bar@foo.com', $to[0]->getAddress());
+                    $this->assertSame('bar@foo.com', $to[0]->getAddress());
 
                     // Verify cc addresses (invalid-email should be filtered out)
                     $cc = $email->getCc();

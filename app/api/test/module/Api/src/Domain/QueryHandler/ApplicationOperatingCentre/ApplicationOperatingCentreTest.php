@@ -15,8 +15,10 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Dvsa\Olcs\Transfer\Query\ApplicationOperatingCentre\ApplicationOperatingCentre as Qry;
 use Dvsa\Olcs\Api\Entity\Application\ApplicationOperatingCentre as ApplicationOperatingCentreEntity;
 use Dvsa\Olcs\Api\Domain\Repository;
-use LmcRbacMvc\Identity\IdentityInterface;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Rbac\Identity;
+use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Application Operating Centre Test
@@ -25,7 +27,7 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
 {
-    protected $expectedBundle = [
+    private array $expectedBundle = [
         'operatingCentre' => [
             'address' => [
                 'countryCode'
@@ -54,15 +56,17 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
         $application->setLicence($licence);
-        $application->shouldReceive('isPsv')
+        $application->expects('isPsv')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('isNew')
+            ->shouldReceive('isNew')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('isVariation')
+            ->shouldReceive('isVariation')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getNiFlag')
-            ->andReturn('Y')
-            ->shouldReceive('getAppliedVia->getId')
+            ->shouldReceive('getNiFlag')->withNoArgs()->once()
+            ->andReturn('Y');
+        $appliedVia = m::mock(RefData::class);
+        $application->expects('getAppliedVia')->withNoArgs()->andReturn($appliedVia);
+        $appliedVia->shouldReceive('getId')->withNoArgs()
             ->andReturn('foo')
             ->once()
             ->getMock();
@@ -72,11 +76,11 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
         $aoc->setApplication($application);
         $aoc->setAction('D');
 
-        $aoc->shouldReceive('serialize')
+        $aoc->expects('serialize')
             ->with($this->expectedBundle)
             ->andReturn(['foo' => 'bar']);
 
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('fetchUsingId')
+        $this->repoMap['ApplicationOperatingCentre']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($aoc);
 
@@ -95,7 +99,7 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
             'appliedVia' => 'foo'
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
     public function testHandleQueryWithUpdated(): void
@@ -108,15 +112,17 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
         $application->setLicence($licence);
-        $application->shouldReceive('isPsv')
+        $application->expects('isPsv')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('isNew')
+            ->shouldReceive('isNew')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('isVariation')
+            ->shouldReceive('isVariation')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getNiFlag')
-            ->andReturn('Y')
-            ->shouldReceive('getAppliedVia->getId')
+            ->shouldReceive('getNiFlag')->withNoArgs()->once()
+            ->andReturn('Y');
+        $appliedVia = m::mock(RefData::class);
+        $application->expects('getAppliedVia')->withNoArgs()->andReturn($appliedVia);
+        $appliedVia->shouldReceive('getId')->withNoArgs()
             ->andReturn('foo')
             ->once()
             ->getMock();
@@ -126,7 +132,7 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
         $aoc->setApplication($application);
         $aoc->setAction('U');
 
-        $aoc->shouldReceive('serialize')
+        $aoc->expects('serialize')
             ->with($this->expectedBundle)
             ->andReturn(['foo' => 'bar']);
 
@@ -135,11 +141,11 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
         $loc->setNoOfVehiclesRequired(10);
         $loc->setNoOfTrailersRequired(9);
 
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('fetchUsingId')
+        $this->repoMap['ApplicationOperatingCentre']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($aoc)
             ->shouldReceive('findCorrespondingLoc')
-            ->with($aoc, $licence)
+            ->with($aoc, $licence)->twice()
             ->andReturn($loc);
 
         $this->setAuthUser();
@@ -156,7 +162,7 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
             'appliedVia' => 'foo'
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
     public function testHandleQueryReadOnlyUser(): void
@@ -170,7 +176,7 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
         ];
 
         $mockedRole = m::mock(Role::class);
-        $mockedRole->shouldReceive('getRole')->andReturn(Role::ROLE_INTERNAL_LIMITED_READ_ONLY);
+        $mockedRole->expects('getRole')->withNoArgs()->andReturn(Role::ROLE_INTERNAL_LIMITED_READ_ONLY);
 
         $query = Qry::create(['id' => 111]);
 
@@ -180,15 +186,17 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
         $application->setLicence($licence);
-        $application->shouldReceive('isPsv')
+        $application->expects('isPsv')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('isNew')
+            ->shouldReceive('isNew')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('isVariation')
+            ->shouldReceive('isVariation')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getNiFlag')
-            ->andReturn('Y')
-            ->shouldReceive('getAppliedVia->getId')
+            ->shouldReceive('getNiFlag')->withNoArgs()->once()
+            ->andReturn('Y');
+        $appliedVia = m::mock(RefData::class);
+        $application->expects('getAppliedVia')->withNoArgs()->andReturn($appliedVia);
+        $appliedVia->shouldReceive('getId')->withNoArgs()
             ->andReturn('foo')
             ->once()
             ->getMock();
@@ -198,7 +206,7 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
 
         $aoc->setApplication($application);
         $aoc->setAction('U');
-        $aoc->shouldReceive('serialize')
+        $aoc->expects('serialize')
             ->with($this->expectedBundle)
             ->andReturn(['foo' => 'bar']);
 
@@ -207,11 +215,11 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
         $loc->setNoOfVehiclesRequired(10);
         $loc->setNoOfTrailersRequired(9);
 
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('fetchUsingId')
+        $this->repoMap['ApplicationOperatingCentre']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($aoc)
             ->shouldReceive('findCorrespondingLoc')
-            ->with($aoc, $licence)
+            ->with($aoc, $licence)->twice()
             ->andReturn($loc);
 
         $this->setAuthUser($mockedRole);
@@ -226,22 +234,23 @@ final class ApplicationOperatingCentreTest extends QueryHandlerTestCase
             'niFlag' => 'Y',
             'appliedVia' => 'foo'
         ];
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
-    protected function setAuthUser(mixed $role = null): void
+    private function setAuthUser(mixed $role = null): void
     {
         if (is_null($role)) {
             $role = new ArrayCollection([]);
         } else {
             $role = new ArrayCollection([$role]);
         }
-        $mockedId = m::mock(IdentityInterface::class)->shouldReceive('getUser')->andReturn(
-            m::mock(User::class)->shouldReceive('getRoles')->andReturn($role)->getMock()
+        $mockedId = m::mock(Identity::class)->expects('getUser')->withNoArgs()->andReturn(
+            m::mock(User::class)->expects('getRoles')->withNoArgs()->andReturn($role)->getMock()
         )->getMock();
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')->once()->andReturn(
-            $mockedId
-        );
+        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity')
+            ->withNoArgs()->once()->andReturn(
+                $mockedId
+            );
     }
 }

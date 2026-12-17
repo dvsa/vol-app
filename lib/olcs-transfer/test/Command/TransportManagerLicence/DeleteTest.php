@@ -12,12 +12,12 @@ final class DeleteTest extends \PHPUnit\Framework\TestCase
     {
         $command = Delete::create(['yesNo' => 1]);
         $command->setYesNo(0);
-        $this->assertEquals(0, $command->getYesNo());
+        $this->assertSame(0, $command->getYesNo());
     }
 
     public function testGetYesNo(): void
     {
         $command = Delete::create(['yesNo' => 1]);
-        $this->assertEquals(1, $command->getYesNo());
+        $this->assertSame(1, $command->getYesNo());
     }
 }

@@ -67,7 +67,7 @@ final class ScriptFactoryTest extends \PHPUnit\Framework\TestCase
             $jsArray[] = $item->source;
         }
 
-        $this->assertEquals(
+        $this->assertSame(
             $jsArray,
             [
                 "alert(\"I am a dummy fixture!\");\n"
@@ -97,7 +97,7 @@ final class ScriptFactoryTest extends \PHPUnit\Framework\TestCase
             $jsArray[] = $item->source;
         }
 
-        $this->assertEquals(
+        $this->assertSame(
             $jsArray,
             [
                 "alert(\"I am a dummy fixture!\");\n",

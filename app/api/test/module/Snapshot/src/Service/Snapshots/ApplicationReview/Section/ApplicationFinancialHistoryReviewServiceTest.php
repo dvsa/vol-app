@@ -25,10 +25,9 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class ApplicationFinancialHistoryReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private ApplicationFinancialHistoryReviewService $sut;
 
-    /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void
@@ -36,7 +35,7 @@ final class ApplicationFinancialHistoryReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -46,12 +45,12 @@ final class ApplicationFinancialHistoryReviewServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('providerGetConfigFromData')]
     public function testGetConfigFromData(mixed $data, mixed $expected): void
     {
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->shouldReceive('translate')->with('application-review-financial-history-evidence-send')
             ->andReturnUsing(
-                fn($string) => $string . '-translated'
+                fn(string $string) => $string . '-translated'
             );
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function providerGetConfigFromData(): \Iterator

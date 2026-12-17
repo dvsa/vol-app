@@ -17,13 +17,11 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
 use Laminas\View\Helper\Url;
 use Laminas\View\Model\ViewModel;
+use Common\Service\Cqrs\Response;
 
 final class CasesFurnitureTest extends MockeryTestCase
 {
-    /**
-     * @var CasesFurniture
-     */
-    protected $sut;
+    private CasesFurniture $sut;
 
     #[\Override]
     public function setUp(): void
@@ -35,7 +33,7 @@ final class CasesFurnitureTest extends MockeryTestCase
     {
         $mockQuerySender  = m::mock(QuerySender::class);
 
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
         $mockResult->shouldReceive('isOk')->with()->once()->andReturn(true);
         $mockResult->shouldReceive('getResult')->with()->once()->andReturn($data);
 
@@ -55,7 +53,8 @@ final class CasesFurnitureTest extends MockeryTestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onCase';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -97,12 +96,13 @@ final class CasesFurnitureTest extends MockeryTestCase
             ->shouldReceive('getContainer')->once()
             ->with('status')
             ->andReturn(
-                m::mock()->shouldReceive('set')->once()->getMock()
+                m::mock()->shouldReceive('set')->with(['colour' => 'Orange', 'value' => 'Open'])->once()
+                    ->andReturnNull()->getMock()
             )
             ->shouldReceive('getContainer')->once()
             ->with('horizontalNavigationId')
             ->andReturn(
-                m::mock()->shouldReceive('set')->once()->with('case')->getMock()
+                m::mock()->shouldReceive('set')->once()->with('case')->andReturnNull()->getMock()
             )
             ->shouldReceive('getContainer')->once()
             ->with('right')
@@ -111,7 +111,7 @@ final class CasesFurnitureTest extends MockeryTestCase
                     ->with(m::type(ViewModel::class))
                     ->andReturnUsing(
                         function ($view) {
-                            $this->assertEquals('sections/cases/partials/right', $view->getTemplate());
+                            $this->assertSame('sections/cases/partials/right', $view->getTemplate());
                         }
                     )
                     ->getMock()
@@ -121,6 +121,7 @@ final class CasesFurnitureTest extends MockeryTestCase
             ->andReturn(
                 m::mock()->shouldReceive('set')->once()
                     ->with('<a class="govuk-link" href="tm">Bob Smith</a> / <a class="govuk-link" href="lic">AB12345</a> / <a class="govuk-link" href="app">100</a> / Case 69')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->getMock();
@@ -157,9 +158,9 @@ final class CasesFurnitureTest extends MockeryTestCase
         $mockCommandSender = m::mock(CommandSender::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
-        $mockSl->shouldReceive('get')->with('QuerySender')->andReturn($mockQuerySender);
-        $mockSl->shouldReceive('get')->with('CommandSender')->andReturn($mockCommandSender);
+        $mockSl->expects('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
+        $mockSl->expects('get')->with('QuerySender')->andReturn($mockQuerySender);
+        $mockSl->expects('get')->with('CommandSender')->andReturn($mockCommandSender);
 
         $service = $this->sut->__invoke($mockSl, CasesFurniture::class);
 
@@ -182,7 +183,7 @@ final class CasesFurnitureTest extends MockeryTestCase
 
         $mockQuerySender  = m::mock(QuerySender::class);
 
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
         $mockResult->shouldReceive('isOk')->with()->once()->andReturn(false);
 
         $mockQuerySender->shouldReceive('send')->once()->andReturn($mockResult);
@@ -197,7 +198,7 @@ final class CasesFurnitureTest extends MockeryTestCase
     {
         $method = new \ReflectionMethod($this->sut, 'getStatusArray');
 
-        $this->assertEquals($expected, $method->invoke($this->sut, $case));
+        $this->assertSame($expected, $method->invoke($this->sut, $case));
     }
 
     public static function getStatusArrayProvider(): \Iterator

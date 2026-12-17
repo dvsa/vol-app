@@ -19,21 +19,18 @@ use Laminas\Validator\ValidatorPluginManager;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\VariationFinancialEvidence;
+use Common\Service\Helper\FormHelperService;
 
 final class VariationFinancialEvidenceTest extends MockeryTestCase
 {
-    public $validatorPluginManager;
-    /** @var  VariationFinancialEvidence */
-    protected $sut;
+    public ValidatorPluginManager&m\MockInterface $validatorPluginManager;
+    private VariationFinancialEvidence $sut;
 
-    /** @var  m\MockInterface|\Common\Service\Helper\FormHelperService */
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
-    /** @var  m\MockInterface */
-    protected $urlHelper;
+    private UrlHelperService&m\MockInterface $urlHelper;
 
-    /** @var  m\MockInterface */
-    protected $translator;
+    private TranslationHelperService&m\MockInterface $translator;
 
     #[\Override]
     protected function setUp(): void
@@ -50,7 +47,6 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
         $sm->setService('Helper\Url', $this->urlHelper);
         $sm->setService('Helper\Translation', $this->translator);
 
-        $fsm->shouldReceive('getServiceLocator')->andReturn($sm);
         $this->sut = new VariationFinancialEvidence(
             $this->formHelper,
             $authService,
@@ -79,11 +75,11 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
         /** @var \Laminas\Http\Request $request */
         $request = m::mock(\Laminas\Http\Request::class);
 
-        $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
+        $formActions = m::mock(FieldsetInterface::class);
+        $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
 
-        $uploadNowRadioElement = m::mock(ElementInterface::class);
+        $uploadNowRadioElement = m::mock(\Laminas\Form\Element\Radio::class);
         $uploadNowRadioElement->expects('setName')->with('uploadNow');
         $uploadNowRadioElement->expects('getValueOptions')->andReturn([
             RefData::AD_UPLOAD_NOW => 'lva-financial-evidence-upload-now.yes',
@@ -95,7 +91,7 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
         $uploadNowRadioElement->expects('setOption')->with('single-radio', false);
         $uploadNowRadioElement->expects('setAttribute')->with('required', true);
 
-        $uploadLaterRadioElement = m::mock(ElementInterface::class);
+        $uploadLaterRadioElement = m::mock(\Laminas\Form\Element\Radio::class);
         $uploadLaterRadioElement->expects('getValueOptions')->andReturn([
             RefData::AD_UPLOAD_LATER => 'lva-financial-evidence-upload-now.later',
         ]);
@@ -107,7 +103,7 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
         $evidenceFieldset->expects('setOption')->with('hint', 'BAR');
 
         $validateIfValidator = m::mock(ValidateIf::class);
-        $validateIfValidator->expects('setOptions')->with(m::type('array'));
+        $validateIfValidator->expects('setOptions')->with(m::type('array'))->andReturnNull();
 
         $requiredChoiceValidator = m::mock(NotEmpty::class);
         $requiredChoiceValidator->expects('setOptions')->with(m::type('array'));
@@ -122,12 +118,16 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
             ->once();
 
         $fileCountInput = m::mock(InputInterface::class);
-        $fileCountInput->expects('getValidatorChain->attach')->with($validateIfValidator);
+        $validatorChain = m::mock();
+        $fileCountInput->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChain);
+        $validatorChain->expects('attach')->with($validateIfValidator)->andReturnNull();
 
         $uploadNowInput = m::mock(\Laminas\InputFilter\Input::class);
         $uploadNowInput->expects('setRequired')->with(false);
         $uploadNowInput->expects('setContinueIfEmpty')->with(true);
-        $uploadNowInput->expects('getValidatorChain->attach')->with($requiredChoiceValidator);
+        $uploadNowValidatorChain = m::mock(\Laminas\Validator\ValidatorChain::class);
+        $uploadNowInput->expects('getValidatorChain')->withNoArgs()->andReturn($uploadNowValidatorChain);
+        $uploadNowValidatorChain->expects('attach')->with($requiredChoiceValidator);
 
         $evidenceInputFilter = m::mock(InputFilterInterface::class);
         $evidenceInputFilter->expects('get')->with('uploadedFileCount')->andReturn($fileCountInput);
@@ -149,12 +149,13 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
         ->with('form-actions')
         ->andReturn($formActions);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('Lva\FinancialEvidence', $request)
             ->andReturn($mockForm)
             ->shouldReceive('remove')
             ->with($mockForm, 'evidence->uploadNow')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $form = $this->sut->getForm($request);

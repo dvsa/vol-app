@@ -26,7 +26,7 @@ final class FormDateSelectTest extends MockeryTestCase
 
         $translator = m::mock(Translator::class);
         $translator->shouldReceive('translate')->andReturnUsing(
-            static fn($key) => 'translated-' . $key
+            static fn(string $key) => 'translated-' . $key
         );
 
         $container = m::mock(ContainerInterface::class);

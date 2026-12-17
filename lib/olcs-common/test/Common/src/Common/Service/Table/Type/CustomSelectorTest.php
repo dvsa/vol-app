@@ -43,12 +43,12 @@ final class CustomSelectorTest extends MockeryTestCase
         ];
         $column = ['name' => 'someName', 'data-field' => 'someDataKey'];
 
-        $this->table->shouldReceive('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="table[someName]" value="someDataValue"  />',
             $response
         );
@@ -87,15 +87,15 @@ final class CustomSelectorTest extends MockeryTestCase
         ];
 
         $this->table
-            ->shouldReceive('getFieldset')
+            ->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset)
             ->shouldReceive('isRowDisabled')
-            ->with($data)
+            ->with($data)->once()
             ->andReturn(true);
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="table[someName]" value="someDataValue" disabled="disabled" />',
             $response
         );
@@ -115,12 +115,12 @@ final class CustomSelectorTest extends MockeryTestCase
             'data-field' => 'someDataKey'
         ];
 
-        $this->table->shouldReceive('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="someName" value="someDataValue"  />',
             $response
         );
@@ -140,12 +140,12 @@ final class CustomSelectorTest extends MockeryTestCase
             ]
         ];
 
-        $this->table->shouldReceive('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="id" value="7" data-action="blap" />',
             $response
         );
@@ -168,12 +168,12 @@ final class CustomSelectorTest extends MockeryTestCase
             ]
         ];
 
-        $this->table->shouldReceive('getFieldset')
+        $this->table->expects('getFieldset')->withNoArgs()
             ->andReturn($fieldset);
 
         $response = $this->sut->render($data, $column);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<input type="radio" name="id" value="7" data-action="blap" />',
             $response
         );

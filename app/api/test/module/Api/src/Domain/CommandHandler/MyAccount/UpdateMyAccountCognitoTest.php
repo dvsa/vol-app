@@ -6,6 +6,7 @@ namespace Dvsa\OlcsTest\Api\Domain\CommandHandler\MyAccount;
 
 use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
 use Dvsa\Olcs\Api\Rbac\JWTIdentityProvider;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Transfer\Service\CacheEncryption;
 use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use Mockery as m;
@@ -52,7 +53,7 @@ final class UpdateMyAccountCognitoTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices = [
             CacheEncryption::class => m::mock(CacheEncryption::class),
             AuthorizationService::class => m::mock(AuthorizationService::class),
-            ValidatableAdapterInterface::class => m::mock(ValidatableAdapterInterface::class),
+            ValidatableAdapterInterface::class => m::mock(IdentityProviderAdapterInterface::class),
             'config' => $mockConfig
         ];
 
@@ -126,7 +127,8 @@ final class UpdateMyAccountCognitoTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices[ValidatableAdapterInterface::class]->shouldReceive('changeAttribute')
             ->with('login_id', 'email', 'test1@test.me')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         /** @var UserEntity $user */
         $user = m::mock(UserEntity::class)->makePartial();
@@ -138,7 +140,12 @@ final class UpdateMyAccountCognitoTest extends AbstractCommandHandlerTestCase
         $property = $reflectionClass->getProperty('userType');
         $property->setValue($user, \Dvsa\Olcs\Api\Entity\User\User::USER_TYPE_INTERNAL);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         $this->repoMap['User']->shouldReceive('fetchById')
@@ -178,10 +185,10 @@ final class UpdateMyAccountCognitoTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(ContactDetailsEntity::class, $savedUser->getContactDetails());
-        $this->assertEquals(
+        $this->assertSame(
             $data['contactDetails']['emailAddress'],
             $savedUser->getContactDetails()->getEmailAddress()
         );

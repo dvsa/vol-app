@@ -13,7 +13,7 @@ final class PublicHolidayAreaTest extends TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestFormat')]
     public function testFormat($data, $expect): void
     {
-        $this->assertEquals($expect, new PublicHolidayArea()->format($data));
+        $this->assertSame($expect, new PublicHolidayArea()->format($data));
     }
 
     /**

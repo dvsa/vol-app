@@ -34,46 +34,22 @@ use Olcs\Session\LicenceVehicleManagement;
 
 final class SwitchBoardControllerTest extends MockeryTestCase
 {
-    public $sut;
-    /**
-     * @var FlashMessengerInterface
-     */
-    private $flashMessengerMock;
+    public SwitchBoardController $sut;
+    private FlashMessengerInterface&MockInterface $flashMessengerMock;
 
-    /**
-     * @var FormHelperService
-     */
-    private $formHelperMock;
+    private FormHelperService&MockInterface $formHelperMock;
 
-    /**
-     * @var HandleQuery
-     */
-    private $queryHandlerMock;
+    private HandleQuery&MockInterface $queryHandlerMock;
 
-    /**
-     * @var Redirect
-     */
-    private $redirectHelperMock;
+    private Redirect&MockInterface $redirectHelperMock;
 
-    /**
-     * @var ResponseHelperService
-     */
-    private $responseHelperMock;
+    private ResponseHelperService&MockInterface $responseHelperMock;
 
-    /**
-     * @var LicenceVehicleManagement
-     */
-    private $sessionMock;
+    private LicenceVehicleManagement $sessionMock;
 
-    /**
-     * @var Url
-     */
-    private $urlHelperMock;
+    private Url&MockInterface $urlHelperMock;
 
-    /**
-     * @var FormValidator
-     */
-    private $formValidatorMock;
+    private FormValidator&MockInterface $formValidatorMock;
 
     protected const array VEHICLES_ROUTE = ['lva-licence/vehicles', [], [], true];
     protected const string A_DECISION_VALUE = 'A_DECISION_VALUE';
@@ -97,9 +73,9 @@ final class SwitchBoardControllerTest extends MockeryTestCase
         $this->setUpSut();
         $routeMatch = new RouteMatch([]);
         // Define Expectations
-        $this->flashMessengerMock->shouldReceive('hasMessages')->withAnyArgs();
-        $this->flashMessengerMock->shouldReceive('getMessages')->withAnyArgs();
-        $this->urlHelperMock->shouldReceive('fromRoute')->withAnyArgs();
+        $this->flashMessengerMock->expects('hasMessages')->withAnyArgs()->andReturn(false);
+        $this->flashMessengerMock->expects('getMessages')->withAnyArgs()->andReturn([]);
+        $this->urlHelperMock->expects('fromRoute')->withAnyArgs()->andReturnNull();
         // Execute
         $result = $this->sut->indexAction(new Request(), $routeMatch);
 
@@ -115,9 +91,9 @@ final class SwitchBoardControllerTest extends MockeryTestCase
         $routeMatch = new RouteMatch([]);
 
         // Define Expectations
-        $this->flashMessengerMock->shouldReceive('hasMessages')->withAnyArgs();
-        $this->urlHelperMock->shouldReceive('fromRoute')->withAnyArgs();
-        $this->flashMessengerMock->shouldReceive('getMessages')
+        $this->flashMessengerMock->expects('hasMessages')->withAnyArgs()->andReturn(false);
+        $this->urlHelperMock->expects('fromRoute')->withAnyArgs()->andReturnNull();
+        $this->flashMessengerMock->expects('getMessages')
             ->with('panel')
             ->andReturn(['title']);
 
@@ -146,9 +122,9 @@ final class SwitchBoardControllerTest extends MockeryTestCase
         $routeMatch = new RouteMatch([]);
 
         // Define Expectations
-        $this->flashMessengerMock->shouldReceive('hasMessages')->withAnyArgs();
-        $this->urlHelperMock->shouldReceive('fromRoute')->withAnyArgs();
-        $this->flashMessengerMock->shouldReceive('getMessages')
+        $this->flashMessengerMock->expects('hasMessages')->withAnyArgs()->andReturn(false);
+        $this->urlHelperMock->expects('fromRoute')->withAnyArgs()->andReturnNull();
+        $this->flashMessengerMock->expects('getMessages')
             ->with('panel')
             ->andReturn(['title', 'body']);
 
@@ -174,9 +150,9 @@ final class SwitchBoardControllerTest extends MockeryTestCase
         $expectedUrl = 'licence/overview/link';
 
         // Define Expectations
-        $this->flashMessengerMock->shouldReceive('hasMessages')->withAnyArgs();
-        $this->flashMessengerMock->shouldReceive('getMessages')->withAnyArgs();
-        $this->urlHelperMock->shouldReceive('fromRoute')
+        $this->flashMessengerMock->expects('hasMessages')->withAnyArgs()->andReturn(false);
+        $this->flashMessengerMock->expects('getMessages')->withAnyArgs()->andReturn([]);
+        $this->urlHelperMock->expects('fromRoute')
             ->with(SwitchBoardController::ROUTE_LICENCE_OVERVIEW, [], [], true)
             ->andReturn($expectedUrl);
 
@@ -195,9 +171,9 @@ final class SwitchBoardControllerTest extends MockeryTestCase
         $routeMatch = new RouteMatch([]);
 
         // Define Expectations
-        $this->flashMessengerMock->shouldReceive('hasMessages')->withAnyArgs();
-        $this->flashMessengerMock->shouldReceive('getMessages')->withAnyArgs();
-        $this->urlHelperMock->shouldReceive('fromRoute')->withAnyArgs();
+        $this->flashMessengerMock->expects('hasMessages')->withAnyArgs()->andReturn(false);
+        $this->flashMessengerMock->expects('getMessages')->withAnyArgs()->andReturn([]);
+        $this->urlHelperMock->expects('fromRoute')->withAnyArgs()->andReturnNull();
         // Execute
         $result = $this->sut->indexAction(new Request(), $routeMatch);
         // Assert
@@ -216,14 +192,14 @@ final class SwitchBoardControllerTest extends MockeryTestCase
         $routeMatch = new RouteMatch([]);
 
         // Define expectations
-        $this->flashMessengerMock->shouldReceive('hasMessages')->withAnyArgs();
-        $this->flashMessengerMock->shouldReceive('getMessages')->withAnyArgs();
-        $this->urlHelperMock->shouldReceive('fromRoute')->withAnyArgs();
+        $this->flashMessengerMock->expects('hasMessages')->withAnyArgs()->andReturn(false);
+        $this->flashMessengerMock->expects('getMessages')->withAnyArgs()->andReturn([]);
+        $this->urlHelperMock->expects('fromRoute')->withAnyArgs()->andReturnNull();
         $licenceData = $this->setUpDefaultLicenceData();
         $licenceData['activeVehicleCount'] = 0;
         $licenceData['totalVehicleCount'] = 0;
 
-        $this->queryHandlerMock->shouldReceive('__invoke')
+        $this->queryHandlerMock->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Licence::class))
             ->andReturn($this->setUpQueryResponse($licenceData));
 
@@ -249,13 +225,13 @@ final class SwitchBoardControllerTest extends MockeryTestCase
         $routeMatch = new RouteMatch([]);
 
         // Define expectations
-        $this->flashMessengerMock->shouldReceive('hasMessages')->withAnyArgs();
-        $this->flashMessengerMock->shouldReceive('getMessages')->withAnyArgs();
-        $this->urlHelperMock->shouldReceive('fromRoute')->withAnyArgs();
+        $this->flashMessengerMock->expects('hasMessages')->withAnyArgs()->andReturn(false);
+        $this->flashMessengerMock->expects('getMessages')->withAnyArgs()->andReturn([]);
+        $this->urlHelperMock->expects('fromRoute')->withAnyArgs()->andReturnNull();
         $licenceData = $this->setUpDefaultLicenceData();
         $licenceData['isMlh'] = false;
 
-        $this->queryHandlerMock->shouldReceive('__invoke')
+        $this->queryHandlerMock->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Licence::class))
             ->andReturn($this->setUpQueryResponse($licenceData));
 
@@ -277,14 +253,14 @@ final class SwitchBoardControllerTest extends MockeryTestCase
         $routeMatch = new RouteMatch([]);
 
         // Define expectations
-        $this->flashMessengerMock->shouldReceive('hasMessages')->withAnyArgs();
-        $this->flashMessengerMock->shouldReceive('getMessages')->withAnyArgs();
-        $this->urlHelperMock->shouldReceive('fromRoute')->withAnyArgs();
+        $this->flashMessengerMock->expects('hasMessages')->withAnyArgs()->andReturn(false);
+        $this->flashMessengerMock->expects('getMessages')->withAnyArgs()->andReturn([]);
+        $this->urlHelperMock->expects('fromRoute')->withAnyArgs()->andReturnNull();
         $licenceData = $this->setUpDefaultLicenceData();
         $licenceData['activeVehicleCount'] = 0;
         $licenceData['totalVehicleCount'] = 1;
 
-        $this->queryHandlerMock->shouldReceive('__invoke')
+        $this->queryHandlerMock->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Licence::class))
             ->andReturn($this->setUpQueryResponse($licenceData));
 
@@ -306,14 +282,14 @@ final class SwitchBoardControllerTest extends MockeryTestCase
         $routeMatch = new RouteMatch([]);
 
         // Define expectations
-        $this->flashMessengerMock->shouldReceive('hasMessages')->withAnyArgs();
-        $this->flashMessengerMock->shouldReceive('getMessages')->withAnyArgs();
-        $this->urlHelperMock->shouldReceive('fromRoute')->withAnyArgs();
+        $this->flashMessengerMock->expects('hasMessages')->withAnyArgs()->andReturn(false);
+        $this->flashMessengerMock->expects('getMessages')->withAnyArgs()->andReturn([]);
+        $this->urlHelperMock->expects('fromRoute')->withAnyArgs()->andReturnNull();
         $licenceData = $this->setUpDefaultLicenceData();
         $licenceData['activeVehicleCount'] = 1;
         $licenceData['totalVehicleCount'] = 1;
 
-        $this->queryHandlerMock->shouldReceive('__invoke')
+        $this->queryHandlerMock->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Licence::class))
             ->andReturn($this->setUpQueryResponse($licenceData));
 
@@ -332,7 +308,7 @@ final class SwitchBoardControllerTest extends MockeryTestCase
     {
         // Setup
         $this->setUpSut();
-        $this->formValidatorMock->allows('isValid')->andReturnUsing(function ($form) {
+        $this->formValidatorMock->shouldReceive('isValid')->twice()->andReturnUsing(function (Form $form) {
             $form->isValid();
             return false;
         });
@@ -341,10 +317,7 @@ final class SwitchBoardControllerTest extends MockeryTestCase
 
         $routeMatch = new RouteMatch([]);
         // Define expectations
-        $this->flashMessengerMock->shouldReceive('hasMessages')->withAnyArgs();
-        $this->flashMessengerMock->shouldReceive('addMessage')->withAnyArgs();
-        $this->flashMessengerMock->shouldReceive('addMessages')->withAnyArgs();
-        $this->flashMessengerMock->shouldReceive('getMessages')->withAnyArgs();
+        $this->flashMessengerMock->expects('addMessage')->withAnyArgs()->andReturnSelf();
 
         // Expect
         $this->redirectHelperMock->expects('toRoute')->with(...static::VEHICLES_ROUTE)->andReturn($expectedResponse);
@@ -374,7 +347,7 @@ final class SwitchBoardControllerTest extends MockeryTestCase
         $licenceData['activeVehicleCount'] = $activeVehicleCount;
         $licenceData['totalVehicleCount'] = 1;
 
-        $this->queryHandlerMock->shouldReceive('__invoke')
+        $this->queryHandlerMock->expects('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Licence::class))
             ->andReturn($this->setUpQueryResponse($licenceData));
 
@@ -472,7 +445,7 @@ final class SwitchBoardControllerTest extends MockeryTestCase
         $this->formValidatorMock  = m::mock(FormValidator::class);
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         // Create a mock container (similar to a service manager)
         $this->formHelper();
@@ -491,17 +464,17 @@ final class SwitchBoardControllerTest extends MockeryTestCase
         );
     }
 
-    protected function formValidator(): void
+    private function formValidator(): void
     {
-        $this->formValidatorMock->allows('isValid')->andReturnUsing(function ($form) {
+        $this->formValidatorMock->allows('isValid')->andReturnUsing(function (Form $form) {
             $form->isValid();
             return true;
         })->byDefault();
     }
 
-    protected function formHelper(): void
+    private function formHelper(): void
     {
-        $this->formHelperMock->shouldReceive('createForm')->andReturnUsing(function () {
+        $this->formHelperMock->shouldReceive('createForm')->with(SwitchBoard::class)->andReturnUsing(function () {
             $annotationBuilder = new AttributeBuilder();
             return $annotationBuilder->createForm(SwitchBoard::class);
         })->byDefault();
@@ -510,7 +483,7 @@ final class SwitchBoardControllerTest extends MockeryTestCase
     /**
      * @return array
      */
-    protected function setUpDefaultLicenceData(): array
+    private function setUpDefaultLicenceData(): array
     {
         return [
             'id' => 1,
@@ -521,7 +494,7 @@ final class SwitchBoardControllerTest extends MockeryTestCase
         ];
     }
 
-    protected function setupQueryHandler(): void
+    private function setupQueryHandler(): void
     {
         $this->queryHandlerMock->shouldReceive('__invoke')
             ->with(IsInstanceOf::anInstanceOf(Licence::class))
@@ -534,7 +507,7 @@ final class SwitchBoardControllerTest extends MockeryTestCase
     /**
      * @param mixed $data
      */
-    protected function setUpQueryResponse(array $data): QueryResponse
+    private function setUpQueryResponse(array $data): QueryResponse
     {
         $response = new QueryResponse(new Response());
         $response->setResult($data);
@@ -544,7 +517,7 @@ final class SwitchBoardControllerTest extends MockeryTestCase
     /**
      * @return Request
      */
-    protected function setUpDecisionRequest(string $value): Request
+    private function setUpDecisionRequest(string $value): Request
     {
         $request = new Request();
         $request->setMethod(Request::METHOD_POST);

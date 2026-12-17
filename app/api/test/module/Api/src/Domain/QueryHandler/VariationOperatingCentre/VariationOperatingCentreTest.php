@@ -18,6 +18,7 @@ use Dvsa\Olcs\Transfer\Query\ApplicationOperatingCentre\ApplicationOperatingCent
 use Dvsa\Olcs\Transfer\Query\LicenceOperatingCentre\LicenceOperatingCentre;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\OlcsTest\Api\Entity\User as UserEntity;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * Variation Operating Centre Test
@@ -31,15 +32,10 @@ final class VariationOperatingCentreTest extends QueryHandlerTestCase
         $this->sut = new VariationOperatingCentre();
 
         /** @var UserEntity $currentUser */
-        $currentUser = m::mock(UserEntity::class)->makePartial();
-        $currentUser->shouldReceive('isAnonymous')->andReturn(false);
+        $currentUser = m::mock(User::class)->makePartial();
         $this->mockedSmServices = [
-            AuthorizationService::class => m::mock(AuthorizationService::class)
-                ->shouldReceive('isGranted')->andReturn(false)->getMock(),
+            AuthorizationService::class => m::mock(AuthorizationService::class),
         ];
-
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
-            ->andReturn($currentUser);
 
         parent::setUp();
     }
@@ -51,23 +47,24 @@ final class VariationOperatingCentreTest extends QueryHandlerTestCase
         $response = m::mock();
         $response->shouldReceive('setValue')
             ->once()
-            ->with('canUpdateAddress', false);
+            ->with('canUpdateAddress', false)
+            ->andReturnNull();
         $response->shouldReceive('serialize')->with()->once()->andReturn(['action' => 'U']);
 
-        $this->queryHandler->shouldReceive('handleQuery')
+        $this->queryHandler->expects('handleQuery')
             ->andReturnUsing(
-                function ($dto) use ($response) {
+                function (ApplicationOperatingCentre $dto) use ($response) {
 
                     $this->assertInstanceOf(ApplicationOperatingCentre::class, $dto);
                     $data = $dto->getArrayCopy();
 
-                    $this->assertEquals(111, $data['id']);
+                    $this->assertSame(111, $data['id']);
 
                     return $response;
                 }
             );
 
-        $this->assertEquals($response, $this->sut->handleQuery($query));
+        $this->assertSame($response, $this->sut->handleQuery($query));
     }
 
     public function testHandleQueryAddedOperatingCentre(): void
@@ -77,23 +74,24 @@ final class VariationOperatingCentreTest extends QueryHandlerTestCase
         $response = m::mock();
         $response->shouldReceive('setValue')
             ->once()
-            ->with('canUpdateAddress', true);
+            ->with('canUpdateAddress', true)
+            ->andReturnNull();
         $response->shouldReceive('serialize')->with()->once()->andReturn(['action' => 'A']);
 
-        $this->queryHandler->shouldReceive('handleQuery')
+        $this->queryHandler->expects('handleQuery')
             ->andReturnUsing(
-                function ($dto) use ($response) {
+                function (ApplicationOperatingCentre $dto) use ($response) {
 
                     $this->assertInstanceOf(ApplicationOperatingCentre::class, $dto);
                     $data = $dto->getArrayCopy();
 
-                    $this->assertEquals(111, $data['id']);
+                    $this->assertSame(111, $data['id']);
 
                     return $response;
                 }
             );
 
-        $this->assertEquals($response, $this->sut->handleQuery($query));
+        $this->assertSame($response, $this->sut->handleQuery($query));
     }
 
     public function testHandleQueryLicence(): void
@@ -103,22 +101,23 @@ final class VariationOperatingCentreTest extends QueryHandlerTestCase
         $response = m::mock();
         $response->shouldReceive('setValue')
             ->once()
-            ->with('canUpdateAddress', false);
+            ->with('canUpdateAddress', false)
+            ->andReturnNull();
 
-        $this->queryHandler->shouldReceive('handleQuery')
+        $this->queryHandler->expects('handleQuery')
             ->andReturnUsing(
-                function ($dto) use ($response) {
+                function (LicenceOperatingCentre $dto) use ($response) {
 
                     $this->assertInstanceOf(LicenceOperatingCentre::class, $dto);
                     $data = $dto->getArrayCopy();
 
-                    $this->assertEquals(111, $data['id']);
+                    $this->assertSame(111, $data['id']);
 
                     return $response;
                 }
             );
 
-        $this->assertEquals($response, $this->sut->handleQuery($query));
+        $this->assertSame($response, $this->sut->handleQuery($query));
     }
 
     public function testHandleQueryNeither(): void

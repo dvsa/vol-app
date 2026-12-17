@@ -82,7 +82,7 @@ final class PrintPermitsTest extends AbstractCommandHandlerTestCase
         $command = PrintPermitsCmd::create($cmdData);
 
         $this->repoMap['Queue']
-            ->shouldReceive('isItemInQueue')
+            ->expects('isItemInQueue')
             ->with(
                 [Queue::TYPE_PERMIT_GENERATE, Queue::TYPE_PERMIT_PRINT],
                 [Queue::STATUS_QUEUED, Queue::STATUS_PROCESSING]
@@ -105,7 +105,7 @@ final class PrintPermitsTest extends AbstractCommandHandlerTestCase
         $command = PrintPermitsCmd::create($cmdData);
 
         $this->repoMap['Queue']
-            ->shouldReceive('isItemInQueue')
+            ->expects('isItemInQueue')
             ->with(
                 [Queue::TYPE_PERMIT_GENERATE, Queue::TYPE_PERMIT_PRINT],
                 [Queue::STATUS_QUEUED, Queue::STATUS_PROCESSING]
@@ -116,7 +116,12 @@ final class PrintPermitsTest extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(User::class)->makePartial();
         $mockUser->setId($userId);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         $data = [
@@ -155,6 +160,6 @@ final class PrintPermitsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

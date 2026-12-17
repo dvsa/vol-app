@@ -17,17 +17,17 @@ use RuntimeException;
  */
 final class ValidatorListTest extends MockeryTestCase
 {
-    private $validator1Rule;
+    private string $validator1Rule;
 
-    private $validator2Rule;
+    private string $validator2Rule;
 
-    private $nonExistentRule;
+    private string $nonExistentRule;
 
-    private $validator1;
+    private Validator&m\MockInterface $validator1;
 
-    private $validator2;
+    private Validator&m\MockInterface $validator2;
 
-    private $validatorList;
+    private ValidatorList $validatorList;
 
     #[\Override]
     public function setUp(): void
@@ -51,9 +51,6 @@ final class ValidatorListTest extends MockeryTestCase
 
         $this->validator2 = m::mock(Validator::class);
         $this->validator2->shouldReceive('hasRule')
-            ->with($this->validator1Rule)
-            ->andReturn(false);
-        $this->validator2->shouldReceive('hasRule')
             ->with($this->validator2Rule)
             ->andReturn(true);
         $this->validator2->shouldReceive('hasRule')
@@ -71,10 +68,10 @@ final class ValidatorListTest extends MockeryTestCase
 
         $validator2Representation = ['validator2Representation'];
 
-        $this->validator1->shouldReceive('getRepresentation')
+        $this->validator1->expects('getRepresentation')->withNoArgs()
             ->andReturn($validator1Representation);
 
-        $this->validator2->shouldReceive('getRepresentation')
+        $this->validator2->expects('getRepresentation')->withNoArgs()
             ->andReturn($validator2Representation);
 
         $expectedRepresentation = [
@@ -82,7 +79,7 @@ final class ValidatorListTest extends MockeryTestCase
             $validator2Representation
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $this->validatorList->getRepresentation()
         );

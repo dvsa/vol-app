@@ -141,7 +141,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
             function (LicenceEntity $saveLicence) {
                 $this->assertEquals(new \DateTime('2020-07-17'), $saveLicence->getExpiryDate());
                 $this->assertEquals(new \DateTime('2020-12-04'), $saveLicence->getReviewDate());
-                $this->assertEquals(434, $saveLicence->getTotAuthVehicles());
+                $this->assertSame(434, $saveLicence->getTotAuthVehicles());
             }
         );
 
@@ -201,7 +201,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
             function (LicenceEntity $saveLicence) {
                 $this->assertEquals(new \DateTime('2020-07-17'), $saveLicence->getExpiryDate());
                 $this->assertEquals(new \DateTime('2020-12-04'), $saveLicence->getReviewDate());
-                $this->assertEquals(434, $saveLicence->getTotAuthVehicles());
+                $this->assertSame(434, $saveLicence->getTotAuthVehicles());
             }
         );
 
@@ -421,7 +421,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
             function (LicenceEntity $saveLicence) {
                 $this->assertEquals(new \DateTime('2020-07-17'), $saveLicence->getExpiryDate());
                 $this->assertEquals(new \DateTime('2020-12-04'), $saveLicence->getReviewDate());
-                $this->assertEquals(434, $saveLicence->getTotAuthVehicles());
+                $this->assertSame(434, $saveLicence->getTotAuthVehicles());
             }
         );
 
@@ -466,7 +466,8 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
             }
         );
 
-        $this->mockedSmServices['FinancialStandingHelperService']->shouldReceive('getFinanceCalculationForOrganisation')
+        $this->mockedSmServices['FinancialStandingHelperService']->expects('getFinanceCalculationForOrganisation')
+            ->with(9999)
             ->andReturn(0);
 
         $this->expectedOrganisationCacheClear($licence->getOrganisation());
@@ -511,7 +512,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchForLicence')->with(717)->once()
             ->andReturn([$continuationDetail]);
 
-        $this->repoMap['Licence']->shouldReceive('save')->with($licence)->once();
+        $this->repoMap['Licence']->shouldReceive('save')->with($licence)->once()->andReturnNull();
 
         $this->expectedSideEffect(
             CeasePsvDiscs::class,
@@ -525,7 +526,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
         );
         $this->expectedSideEffect(\Dvsa\Olcs\Transfer\Command\Licence\PrintLicence::class, ['id' => 717], new Result());
 
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once()->andReturnNull();
 
         $this->expectedSideEffect(
             CreateQueueCmd::class,
@@ -537,7 +538,8 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
             new Result()
         );
 
-        $this->mockedSmServices['FinancialStandingHelperService']->shouldReceive('getFinanceCalculationForOrganisation')
+        $this->mockedSmServices['FinancialStandingHelperService']->expects('getFinanceCalculationForOrganisation')
+            ->with(9999)
             ->andReturn(10);
 
         $this->expectedSideEffect(
@@ -586,11 +588,11 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchForLicence')->with(717)->once()
             ->andReturn([$continuationDetail]);
 
-        $this->repoMap['Licence']->shouldReceive('save')->with($licence)->once();
+        $this->repoMap['Licence']->shouldReceive('save')->with($licence)->once()->andReturnNull();
 
         $this->expectedSideEffect(\Dvsa\Olcs\Transfer\Command\Licence\PrintLicence::class, ['id' => 717], new Result());
 
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once()->andReturnNull();
 
         $this->expectedSideEffect(
             CreateQueueCmd::class,
@@ -601,9 +603,6 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
             ],
             new Result()
         );
-
-        $this->mockedSmServices['FinancialStandingHelperService']->shouldReceive('getFinanceCalculationForOrganisation')
-            ->andReturn(10);
 
         $this->expectedSideEffect(
             CreateTaskCmd::class,
@@ -640,11 +639,11 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchForLicence')->with(717)->once()
             ->andReturn([$continuationDetail]);
 
-        $this->repoMap['Licence']->shouldReceive('save')->with($licence)->once();
+        $this->repoMap['Licence']->shouldReceive('save')->with($licence)->once()->andReturnNull();
 
         $this->expectedSideEffect(\Dvsa\Olcs\Transfer\Command\Licence\PrintLicence::class, ['id' => 717], new Result());
 
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once()->andReturnNull();
 
         $this->expectedSideEffect(
             CreateQueueCmd::class,
@@ -656,7 +655,8 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
             new Result()
         );
 
-        $this->mockedSmServices['FinancialStandingHelperService']->shouldReceive('getFinanceCalculationForOrganisation')
+        $this->mockedSmServices['FinancialStandingHelperService']->expects('getFinanceCalculationForOrganisation')
+            ->with(9999)
             ->andReturn(10);
 
         $this->expectedSideEffect(
@@ -706,11 +706,11 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchForLicence')->with(717)->once()
             ->andReturn([$continuationDetail]);
 
-        $this->repoMap['Licence']->shouldReceive('save')->with($licence)->once();
+        $this->repoMap['Licence']->shouldReceive('save')->with($licence)->once()->andReturnNull();
 
         $this->expectedSideEffect(\Dvsa\Olcs\Transfer\Command\Licence\PrintLicence::class, ['id' => 717], new Result());
 
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once()->andReturnNull();
 
         $this->expectedSideEffect(
             CreateQueueCmd::class,
@@ -721,9 +721,6 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
             ],
             new Result()
         );
-
-        $this->mockedSmServices['FinancialStandingHelperService']->shouldReceive('getFinanceCalculationForOrganisation')
-            ->andReturn(10);
 
         $this->expectedSideEffect(
             CreateTaskCmd::class,
@@ -755,7 +752,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
         $this->licenceRepository()->expects('save')->withArgs(function (Licence $licence) use ($expectedNumber) {
             $this->assertSame($expectedNumber, $licence->getTotAuthVehicles());
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -779,7 +776,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
         $this->licenceRepository()->expects('save')->withArgs(function (Licence $licence) use ($expectedNumber) {
             $this->assertSame($expectedNumber, $licence->getTotAuthHgvVehicles());
             return true;
-        });
+        })->andReturnNull();
 
         // Execute
         $this->sut->handleCommand($command);
@@ -791,7 +788,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new CommandHandler();
 
@@ -811,14 +808,13 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
     /**
      * @return m\MockInterface|\Dvsa\Olcs\Api\Domain\Repository\Licence
      */
-    protected function licenceRepository(): m\MockInterface
+    private function licenceRepository(): m\MockInterface
     {
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('Licence')) {
             $instance = $this->setUpMockService(LicenceRepo::class);
 
             // Inject default licence instance
-            $instance->allows('fetchUsingId')->andReturnUsing(fn($id) => $this->licenceForGoodsLicence($id))->byDefault();
 
             $repositoryServiceManager->setService('Licence', $instance);
         }
@@ -828,14 +824,13 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
     /**
      * @return ContinuationDetailRepo
      */
-    protected function continuationDetailRepository(): ContinuationDetailRepo
+    private function continuationDetailRepository(): ContinuationDetailRepo
     {
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('ContinuationDetail')) {
             $instance = $this->setUpMockService(ContinuationDetailRepo::class);
 
             // Inject default entity
-            $instance->allows('fetchForLicence')->andReturnUsing(fn() => [])->byDefault();
 
             $repositoryServiceManager->setService('ContinuationDetail', $instance);
         }
@@ -849,7 +844,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
                 case Licence::class:
                     assert(is_callable($entity->getId(...)));
                     $this->licenceRepository()
-                        ->allows('fetchById')
+                        ->expects('fetchById')
                         ->withArgs(fn($licenceId) => $licenceId === $entity->getId())
                         ->andReturn($entity)
                         ->byDefault();
@@ -859,7 +854,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
                     if (null !== ($licence = $entity->getLicence())) {
                         assert(is_callable($licence->getId(...)));
                         $this->continuationDetailRepository()
-                            ->allows('fetchForLicence')
+                            ->expects('fetchForLicence')
                             ->withArgs(fn($licenceId) => $licenceId === $licence->getId())
                             ->andReturn([$entity])
                             ->byDefault();
@@ -875,7 +870,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
     /**
      * @return ContinuationDetail
      */
-    protected function continuationDetailForLicence(Licence $licence): ContinuationDetail
+    private function continuationDetailForLicence(Licence $licence): ContinuationDetail
     {
         $instance = new ContinuationDetail();
         $instance->setLicence($licence);
@@ -885,7 +880,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
     /**
      * @return Licence
      */
-    protected function licenceForPsv(mixed $id): Licence
+    private function licenceForPsv(mixed $id): Licence
     {
         $instance = new Licence($this->organisation(), new RefData(Licence::LICENCE_STATUS_VALID));
         $instance->setId($id);
@@ -896,7 +891,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
     /**
      * @return Organisation
      */
-    protected function organisation(): Organisation
+    private function organisation(): Organisation
     {
         return new Organisation();
     }
@@ -911,7 +906,7 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
         $this->mockRepo('ContinuationDetail', \Dvsa\Olcs\Api\Domain\Repository\ContinuationDetail::class);
         $this->mockRepo('GoodsDisc', \Dvsa\Olcs\Api\Domain\Repository\GoodsDisc::class);
 
-        $this->mockedSmServices['FinancialStandingHelperService'] = m::mock();
+        $this->mockedSmServices['FinancialStandingHelperService'] = m::mock(FinancialStandingHelperService::class);
         $this->mockedSmServices[CacheEncryption::class] = m::mock(CacheEncryption::class);
 
         parent::setUp();
@@ -942,7 +937,6 @@ final class ContinueLicenceTest extends AbstractCommandHandlerTestCase
     private function getGoodsLicence(mixed $licenceId, mixed $type = LicenceEntity::LICENCE_TYPE_STANDARD_NATIONAL): mixed
     {
         $organisation = m::mock(Organisation::class);
-        $organisation->shouldReceive('getId')->withNoArgs()->andReturn(9999);
         $licence = new LicenceEntity($organisation, new RefData());
         $licence->setId($licenceId);
         $licence->setLicenceType($this->refData[$type]);

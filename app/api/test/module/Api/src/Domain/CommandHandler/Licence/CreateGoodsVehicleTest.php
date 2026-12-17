@@ -60,10 +60,10 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var LicenceEntity $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
-        $licence->shouldReceive('getRemainingSpaces')
+        $licence->expects('getRemainingSpaces')->withNoArgs()
             ->andReturn(0);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($licence);
 
@@ -88,10 +88,10 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
 
         /** @var LicenceEntity $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
-        $licence->shouldReceive('getRemainingSpaces')
+        $licence->expects('getRemainingSpaces')->withNoArgs()
             ->andReturn(1);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($licence);
 
@@ -131,6 +131,6 @@ final class CreateGoodsVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

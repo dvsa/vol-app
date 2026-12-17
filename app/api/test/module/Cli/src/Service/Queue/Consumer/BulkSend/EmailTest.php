@@ -32,7 +32,7 @@ final class EmailTest extends AbstractConsumerTestCase
 
         $result = $this->sut->getCommandData($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'documentIdentifier' => 'documents/Report/bulk_send/licences.csv',
                 'user' => 41,

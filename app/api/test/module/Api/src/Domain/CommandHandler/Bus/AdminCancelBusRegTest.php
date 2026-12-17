@@ -57,15 +57,17 @@ final class AdminCancelBusRegTest extends AbstractCommandHandlerTestCase
         $busReg = m::mock(BusRegEntity::class);
         $busReg->shouldReceive('cancelByAdmin')
             ->once()
-            ->shouldReceive('getId')
+            ->andReturnNull()
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($id);
 
-        $this->repoMap['Bus']->shouldReceive('fetchUsingId')
+        $this->repoMap['Bus']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($busReg)
             ->shouldReceive('save')
             ->with(m::type(BusRegEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

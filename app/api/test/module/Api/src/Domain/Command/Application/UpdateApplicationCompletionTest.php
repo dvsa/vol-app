@@ -23,8 +23,8 @@ final class UpdateApplicationCompletionTest extends \PHPUnit\Framework\TestCase
     {
         $command = UpdateApplicationCompletion::create(['id' => 111, 'foo' => 'bar', 'section' => 'foo_section']);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals('foo_section', $command->getSection());
-        $this->assertEquals(['id' => 111, 'section' => 'foo_section', 'data' => []], $command->getArrayCopy());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame('foo_section', $command->getSection());
+        $this->assertSame(['id' => 111, 'section' => 'foo_section', 'data' => []], $command->getArrayCopy());
     }
 }

@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Service\Qa\QaContext;
 use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Custom\Bilateral\ClientReturnCodeHandler;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpApplication;
 
 /**
  * ClientReturnCodeHandlerTest
@@ -20,13 +21,13 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class ClientReturnCodeHandlerTest extends MockeryTestCase
 {
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $qaContext;
+    private QaContext&m\MockInterface $qaContext;
 
-    private $applicationCountryRemover;
+    private ApplicationCountryRemover&m\MockInterface $applicationCountryRemover;
 
-    private $clientReturnCodeHandler;
+    private ClientReturnCodeHandler $clientReturnCodeHandler;
 
     #[\Override]
     public function setUp(): void
@@ -34,7 +35,7 @@ final class ClientReturnCodeHandlerTest extends MockeryTestCase
         $this->irhpPermitApplication = m::mock(IrhpPermitApplication::class);
 
         $this->qaContext = m::mock(QaContext::class);
-        $this->qaContext->shouldReceive('getQaEntity')
+        $this->qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($this->irhpPermitApplication);
 
@@ -49,11 +50,13 @@ final class ClientReturnCodeHandlerTest extends MockeryTestCase
 
         $countries = new ArrayCollection([$country1]);
 
-        $this->irhpPermitApplication->shouldReceive('getIrhpApplication->getCountrys')
+        $irhpApplication = m::mock(IrhpApplication::class);
+        $this->irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $irhpApplication->expects('getCountrys')
             ->withNoArgs()
             ->andReturn($countries);
 
-        $this->assertEquals(
+        $this->assertSame(
             ClientReturnCodeHandler::FRONTEND_DESTINATION_CANCEL,
             $this->clientReturnCodeHandler->handle($this->qaContext)
         );
@@ -67,15 +70,18 @@ final class ClientReturnCodeHandlerTest extends MockeryTestCase
 
         $countries = new ArrayCollection([$country1, $country2, $country3]);
 
-        $this->irhpPermitApplication->shouldReceive('getIrhpApplication->getCountrys')
+        $irhpApplication = m::mock(IrhpApplication::class);
+        $this->irhpPermitApplication->expects('getIrhpApplication')->withNoArgs()->andReturn($irhpApplication);
+        $irhpApplication->expects('getCountrys')
             ->withNoArgs()
             ->andReturn($countries);
 
         $this->applicationCountryRemover->shouldReceive('remove')
             ->with($this->irhpPermitApplication)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             ClientReturnCodeHandler::FRONTEND_DESTINATION_OVERVIEW,
             $this->clientReturnCodeHandler->handle($this->qaContext)
         );

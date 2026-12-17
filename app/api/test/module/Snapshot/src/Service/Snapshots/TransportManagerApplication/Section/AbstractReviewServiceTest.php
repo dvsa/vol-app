@@ -14,15 +14,14 @@ use Dvsa\OlcsTest\Snapshot\Service\Snapshots\TransportManagerApplication\Section
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication\Section\AbstractReviewService::class)]
 final class AbstractReviewServiceTest extends MockeryTestCase
 {
-    /** @var AbstractReviewServiceStub */
-    private $sut;
+    private AbstractReviewServiceStub $sut;
 
-    /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void
@@ -30,7 +29,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -40,17 +39,19 @@ final class AbstractReviewServiceTest extends MockeryTestCase
     public function testFormatPersonFullName(): void
     {
         $person = m::mock(Person::class);
-        $person->shouldReceive('getTitle->getDescription')
+        $title = m::mock(RefData::class);
+        $person->shouldReceive('getTitle')->withNoArgs()->twice()->andReturn($title);
+        $title->expects('getDescription')
             ->withNoArgs()
             ->andReturn('Mr');
-        $person->shouldReceive('getForename')
+        $person->expects('getForename')
             ->withNoArgs()
             ->andReturn('John');
-        $person->shouldReceive('getFamilyName')
+        $person->expects('getFamilyName')
             ->withNoArgs()
             ->andReturn('Smith');
 
-        $this->assertEquals(
+        $this->assertSame(
             'Mr John Smith',
             $this->sut->formatPersonFullName($person)
         );
@@ -59,7 +60,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpFormatDate')]
     public function testFormatDate(mixed $expected, mixed $date): void
     {
-        $this->assertEquals($expected, $this->sut->formatDate($date));
+        $this->assertSame($expected, $this->sut->formatDate($date));
     }
 
     public static function dpFormatDate(): \Iterator
@@ -84,7 +85,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
 
         $expected = 'DVSA, Hillcrest House, 386 Harehills Lane, Harehills, Leeds, LS9 6NF, UK';
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->formatFullAddress($address)
         );
@@ -99,7 +100,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
 
         $expected = 'DVSA, Leeds';
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->formatShortAddress($address)
         );
@@ -151,11 +152,11 @@ final class AbstractReviewServiceTest extends MockeryTestCase
         $translationKey = 'translation.key';
         $translated = 'translated';
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->with($translationKey)
             ->andReturn($translated);
 
-        $this->assertEquals(
+        $this->assertSame(
             $translated,
             $this->sut->translate($translationKey)
         );
@@ -169,11 +170,11 @@ final class AbstractReviewServiceTest extends MockeryTestCase
 
         $expected = 'the fox jumped over the brown hare';
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->with($translationKey)
             ->andReturn($translated);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->translateReplace($translationKey, $arguments)
         );
@@ -182,7 +183,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpFormatYesNo')]
     public function testFormatYesNo(mixed $value, mixed $expected): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->formatYesNo($value)
         );

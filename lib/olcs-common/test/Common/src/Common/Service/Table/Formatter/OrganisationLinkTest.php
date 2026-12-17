@@ -47,7 +47,7 @@ final class OrganisationLinkTest extends TestCase
         ];
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with(
                 'operator/business-details',
                 [
@@ -56,7 +56,7 @@ final class OrganisationLinkTest extends TestCase
             )
             ->andReturn('ORGANISATION_URL');
 
-        $this->assertEquals(
+        $this->assertSame(
             '<a class="govuk-link" href="ORGANISATION_URL">Foobar Ltd.</a>',
             $this->sut->format($data, [])
         );

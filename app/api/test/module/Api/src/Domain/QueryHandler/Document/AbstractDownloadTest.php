@@ -79,8 +79,8 @@ final class AbstractDownloadTest extends QueryHandlerTestCase
         $actual = $this->sut->download($identifier, $path, $chosenFileName);
 
         $this->assertInstanceOf(\Laminas\Http\Response\Stream::class, $actual);
-        $this->assertEquals($tmpFilePath, $actual->getStreamName());
-        $this->assertEquals($expectContent, $actual->getBody());
+        $this->assertSame($tmpFilePath, $actual->getStreamName());
+        $this->assertSame($expectContent, $actual->getBody());
 
         // Compared as serialised headers rather than via toArray(): Laminas parses
         // Content-Security-Policy into a directive structure, so toArray() does not show what
@@ -156,9 +156,9 @@ final class AbstractDownloadTest extends QueryHandlerTestCase
         $tmpFilePath = vfsStream::newFile('stream')->withContent('content')->at($vfs)->url();
 
         $mockFile = m::mock(ContentStoreFile::class)
-            ->shouldReceive('getResource')->withNoArgs()->andReturn($tmpFilePath)
-            ->shouldReceive('getSize')->withNoArgs()->andReturn('7')
-            ->shouldReceive('getMimeType')->withNoArgs()->andReturn($mimeType)
+            ->expects('getResource')->withNoArgs()->andReturn($tmpFilePath)
+            ->shouldReceive('getSize')->withNoArgs()->once()->andReturn('7')
+            ->shouldReceive('getMimeType')->withNoArgs()->once()->andReturn($mimeType)
             ->getMock();
 
         $this->mockedSmServices['FileUploader']

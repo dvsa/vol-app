@@ -27,14 +27,15 @@ final class AddressFormatterInitializerTest extends MockeryTestCase
         $formatAddress = m::mock(FormatAddress::class);
 
         $container = m::mock(ContainerInterface::class);
-        $container->shouldReceive('get')
+        $container->expects('get')
             ->with('AddressFormatter')
             ->andReturn($formatAddress);
 
         $instance = m::mock(AddressFormatterAwareInterface::class);
         $instance->shouldReceive('setAddressFormatter')
             ->with($formatAddress)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertSame(
             $instance,
@@ -47,7 +48,7 @@ final class AddressFormatterInitializerTest extends MockeryTestCase
         $container = m::mock(ContainerInterface::class);
 
         $instance = m::mock(stdClass::class);
-        $instance->shouldReceive('setAddressFormatter')
+        $instance->shouldAllowMockingMethod('setAddressFormatter')->shouldReceive('setAddressFormatter')
             ->never();
 
         $this->assertSame(
@@ -61,14 +62,15 @@ final class AddressFormatterInitializerTest extends MockeryTestCase
         $formatAddress = m::mock(FormatAddress::class);
 
         $container = m::mock(ContainerInterface::class);
-        $container->shouldReceive('get')
+        $container->expects('get')
             ->with('AddressFormatter')
             ->andReturn($formatAddress);
 
         $instance = m::mock(AddressFormatterAwareInterface::class);
         $instance->shouldReceive('setAddressFormatter')
             ->with($formatAddress)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertSame(
             $instance,
@@ -81,7 +83,7 @@ final class AddressFormatterInitializerTest extends MockeryTestCase
         $container = m::mock(ContainerInterface::class);
 
         $instance = m::mock(stdClass::class);
-        $instance->shouldReceive('setAddressFormatter')
+        $instance->shouldAllowMockingMethod('setAddressFormatter')->shouldReceive('setAddressFormatter')
             ->never();
 
         $this->assertSame(

@@ -105,12 +105,10 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 99)
-            ->shouldReceive('isMiscellaneous')
+            ->expects('isMiscellaneous')->withNoArgs()
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')
-            ->andReturn(false)
-            ->shouldReceive('getDescription')
-            ->andReturn('some fee type');
+            ->shouldReceive('isAdjustment')->withNoArgs()->once()
+            ->andReturn(false);
 
         /** @var FeeEntity $savedFee */
         $savedFee = null;
@@ -138,9 +136,9 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('Some fee', $savedFee->getDescription());
+        $this->assertSame('Some fee', $savedFee->getDescription());
         $this->assertSame('2015-01-01', $savedFee->getInvoicedDate()->format('Y-m-d'));
         $this->assertSame($this->references[Licence::class][33], $savedFee->getLicence());
         $this->assertSame($this->references[Application::class][22], $savedFee->getApplication());
@@ -165,13 +163,13 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 99)
-            ->shouldReceive('isMiscellaneous')
+            ->expects('isMiscellaneous')->withNoArgs()
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')
+            ->shouldReceive('isAdjustment')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getDescription')
+            ->shouldReceive('getDescription')->withNoArgs()->once()
             ->andReturn('some fee type')
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->withNoArgs()->once()
             ->andReturn(123.45);
 
         $this->mapReference(Application::class, 22)
@@ -203,7 +201,7 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame('2015-01-01', $savedFee->getInvoicedDate()->format('Y-m-d'));
         $this->assertSame($this->references[Licence::class][33], $savedFee->getLicence());
@@ -224,13 +222,13 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 99)
-            ->shouldReceive('isMiscellaneous')
+            ->expects('isMiscellaneous')->withNoArgs()
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')
+            ->shouldReceive('isAdjustment')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getDescription')
+            ->shouldReceive('getDescription')->withNoArgs()->once()
             ->andReturn('some fee type')
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->withNoArgs()->once()
             ->andReturn('123.45');
 
         $this->mapReference(BusReg::class, 44)
@@ -262,13 +260,13 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('some fee type', $savedFee->getDescription());
+        $this->assertSame('some fee type', $savedFee->getDescription());
         $this->assertSame('2015-01-01', $savedFee->getInvoicedDate()->format('Y-m-d'));
         $this->assertSame($this->references[Licence::class][33], $savedFee->getLicence());
         $this->assertSame($this->references[BusReg::class][44], $savedFee->getBusReg());
-        $this->assertEquals('123.45', $savedFee->getNetAmount());
+        $this->assertSame('123.45', $savedFee->getNetAmount());
         $this->assertEquals('123.45', $savedFee->getGrossAmount());
         $this->assertEquals(0, $savedFee->getVatAmount());
         $this->assertSame($this->refData[FeeEntity::STATUS_OUTSTANDING], $savedFee->getFeeStatus());
@@ -285,13 +283,13 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 99)
-            ->shouldReceive('isMiscellaneous')
+            ->expects('isMiscellaneous')->withNoArgs()
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')
+            ->shouldReceive('isAdjustment')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getDescription')
+            ->shouldReceive('getDescription')->withNoArgs()->once()
             ->andReturn('some fee type')
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->withNoArgs()->once()
             ->andReturn('123.45');
 
         /** @var FeeEntity $savedFee */
@@ -320,17 +318,17 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('some fee type', $savedFee->getDescription());
+        $this->assertSame('some fee type', $savedFee->getDescription());
         $this->assertSame('2015-01-01', $savedFee->getInvoicedDate()->format('Y-m-d'));
         $this->assertSame($this->references[IrfoGvPermit::class][55], $savedFee->getIrfoGvPermit());
-        $this->assertEquals('123.45', $savedFee->getNetAmount());
+        $this->assertSame('123.45', $savedFee->getNetAmount());
         $this->assertEquals('123.45', $savedFee->getGrossAmount());
         $this->assertEquals(0, $savedFee->getVatAmount());
         $this->assertSame($this->refData[FeeEntity::STATUS_OUTSTANDING], $savedFee->getFeeStatus());
         $this->assertSame($this->references[FeeType::class][99], $savedFee->getFeeType());
-        $this->assertEquals('Y', $savedFee->getIrfoFeeExempt());
+        $this->assertSame('Y', $savedFee->getIrfoFeeExempt());
     }
 
     public function testHandleCommandForIrfoPsvAuthFee(): void
@@ -342,13 +340,13 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 99)
-            ->shouldReceive('isMiscellaneous')
+            ->expects('isMiscellaneous')->withNoArgs()
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')
+            ->shouldReceive('isAdjustment')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getDescription')
+            ->shouldReceive('getDescription')->withNoArgs()->once()
             ->andReturn('some fee type')
-            ->shouldReceive('getAmount')
+            ->shouldReceive('getAmount')->withNoArgs()->once()
             ->andReturn('123.45');
 
         /** @var FeeEntity $savedFee */
@@ -377,12 +375,12 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('some fee type', $savedFee->getDescription());
+        $this->assertSame('some fee type', $savedFee->getDescription());
         $this->assertSame('2015-01-01', $savedFee->getInvoicedDate()->format('Y-m-d'));
         $this->assertSame($this->references[IrfoPsvAuth::class][66], $savedFee->getIrfoPsvAuth());
-        $this->assertEquals('123.45', $savedFee->getNetAmount());
+        $this->assertSame('123.45', $savedFee->getNetAmount());
         $this->assertEquals('123.45', $savedFee->getGrossAmount());
         $this->assertEquals(0, $savedFee->getVatAmount());
         $this->assertSame($this->refData[FeeEntity::STATUS_OUTSTANDING], $savedFee->getFeeStatus());
@@ -398,9 +396,9 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 101)
-            ->shouldReceive('isMiscellaneous')
+            ->expects('isMiscellaneous')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('getDescription')
+            ->shouldReceive('getDescription')->withNoArgs()->once()
             ->andReturn('some fee type');
 
         /** @var FeeEntity $savedFee */
@@ -429,11 +427,11 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('some fee type', $savedFee->getDescription());
+        $this->assertSame('some fee type', $savedFee->getDescription());
         $this->assertSame('2015-01-01', $savedFee->getInvoicedDate()->format('Y-m-d'));
-        $this->assertEquals('123.45', $savedFee->getNetAmount());
+        $this->assertSame('123.45', $savedFee->getNetAmount());
         $this->assertEquals('123.45', $savedFee->getGrossAmount());
         $this->assertEquals(0, $savedFee->getVatAmount());
         $this->assertSame($this->refData[FeeEntity::STATUS_OUTSTANDING], $savedFee->getFeeStatus());
@@ -443,7 +441,7 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
     public function testValidateMiscFeeType(): void
     {
         $feeType = m::mock(FeeType::class)
-            ->shouldReceive('isMiscellaneous')
+            ->shouldReceive('isMiscellaneous')->withNoArgs()
             ->once()
             ->andReturn(true)
             ->getMock();
@@ -456,10 +454,10 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
     public function testValidateAdjustmentFeeType(): void
     {
         $feeType = m::mock(FeeType::class)
-            ->shouldReceive('isMiscellaneous')
+            ->shouldReceive('isMiscellaneous')->withNoArgs()
             ->once()
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')
+            ->shouldReceive('isAdjustment')->withNoArgs()
             ->once()
             ->andReturn(true)
             ->getMock();
@@ -472,10 +470,10 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
     public function testValidateNoLinkedEntity(): void
     {
         $feeType = m::mock(FeeType::class)
-            ->shouldReceive('isMiscellaneous')
+            ->shouldReceive('isMiscellaneous')->withNoArgs()
             ->once()
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')
+            ->shouldReceive('isAdjustment')->withNoArgs()
             ->once()
             ->andReturn(false)
             ->getMock();
@@ -490,10 +488,10 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
     public function testValidateIrfoBoth(): void
     {
         $feeType = m::mock(FeeType::class)
-            ->shouldReceive('isMiscellaneous')
+            ->shouldReceive('isMiscellaneous')->withNoArgs()
             ->once()
             ->andReturn(false)
-            ->shouldReceive('isAdjustment')
+            ->shouldReceive('isAdjustment')->withNoArgs()
             ->once()
             ->andReturn(false)
             ->getMock();
@@ -525,9 +523,9 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->mapReference(FeeType::class, 101)
-            ->shouldReceive('isMiscellaneous')
+            ->expects('isMiscellaneous')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('getDescription')
+            ->shouldReceive('getDescription')->withNoArgs()->once()
             ->andReturn('some fee type');
 
         /** @var FeeEntity $savedFee */
@@ -570,11 +568,11 @@ final class CreateFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('some fee type', $savedFee->getDescription());
+        $this->assertSame('some fee type', $savedFee->getDescription());
         $this->assertSame('2015-01-01', $savedFee->getInvoicedDate()->format('Y-m-d'));
-        $this->assertEquals($amount, $savedFee->getNetAmount());
+        $this->assertSame($amount, $savedFee->getNetAmount());
         $this->assertEquals($amount, $savedFee->getGrossAmount());
         $this->assertEquals(0, $savedFee->getVatAmount());
         $this->assertSame($this->refData[$status], $savedFee->getFeeStatus());

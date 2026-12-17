@@ -11,7 +11,7 @@ use Mockery as m;
 /**
  * RefDataTestCase
  */
-class RefDataTestCase extends AbstractListDataServiceTestCase
+abstract class RefDataTestCase extends AbstractListDataServiceTestCase
 {
     /** @var  RefDataServices */
     protected $refDataServices;

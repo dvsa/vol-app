@@ -11,7 +11,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Service\Sms\SmsNumber;
 use PHPUnit\Framework\TestCase;
 
-class SmsNumberTest extends TestCase
+final class SmsNumberTest extends TestCase
 {
     private function licenceWith(array $numbersByType): Licence
     {

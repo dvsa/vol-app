@@ -5,7 +5,7 @@ namespace CommonTest\Common\Controller\Lva\Stubs;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 use Psr\Container\ContainerInterface;
 
-class ControllerWithFactoryStub implements FactoryInterface
+final class ControllerWithFactoryStub implements FactoryInterface
 {
     /**
      * @param $requestedName

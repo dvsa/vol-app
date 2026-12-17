@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Fee\ApproveWaive;
  */
 final class ApproveWaiveTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'id' => 111,
@@ -21,8 +21,8 @@ final class ApproveWaiveTest extends \PHPUnit\Framework\TestCase
 
         $command = ApproveWaive::create($data);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals(1, $command->getVersion());
-        $this->assertEquals('foo', $command->getWaiveReason());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame(1, $command->getVersion());
+        $this->assertSame('foo', $command->getWaiveReason());
     }
 }

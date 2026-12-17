@@ -22,6 +22,7 @@ final class OperatorTransferTest extends MockeryTestCase
             ->shouldReceive('setMessages')
             ->with($expected)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->assertNull(Sut::mapFromErrors($mockForm, $messages));

@@ -30,6 +30,6 @@ final class ExistingRegNoTest extends TestCase
         ];
 
         $result = $sut->filter($value);
-        $this->assertEquals($expected, $result['existingRegNo']);
+        $this->assertSame($expected, $result['existingRegNo']);
     }
 }

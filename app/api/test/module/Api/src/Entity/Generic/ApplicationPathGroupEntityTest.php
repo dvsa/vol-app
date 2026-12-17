@@ -30,7 +30,7 @@ final class ApplicationPathGroupEntityTest extends EntityTester
         $sut = new Entity();
         $sut->setApplicationPaths($applicationPaths);
 
-        $this->assertEquals($expected, $sut->getActiveApplicationPath($dateToCheck));
+        $this->assertSame($expected, $sut->getActiveApplicationPath($dateToCheck));
     }
 
     public static function dpGetActiveApplicationPath(): array
@@ -91,7 +91,7 @@ final class ApplicationPathGroupEntityTest extends EntityTester
         $sut = new Entity();
         $sut->setId($applicationPathGroupId);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $sut->isBilateralCabotageOnly()
         );
@@ -110,7 +110,7 @@ final class ApplicationPathGroupEntityTest extends EntityTester
         $sut = new Entity();
         $sut->setId($applicationPathGroupId);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $sut->isBilateralStandardOnly()
         );
@@ -129,7 +129,7 @@ final class ApplicationPathGroupEntityTest extends EntityTester
         $sut = new Entity();
         $sut->setId($applicationPathGroupId);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $sut->isBilateralStandardAndCabotage()
         );

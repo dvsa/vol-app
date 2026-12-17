@@ -43,7 +43,7 @@ final class EmploymentHistoryTest extends MockeryTestCase
             'address' => 'ADD',
         ];
 
-        $this->assertEquals($expected, Sut::mapFromResult($data));
+        $this->assertSame($expected, Sut::mapFromResult($data));
     }
 
     public function testMapFromForm(): void
@@ -72,7 +72,7 @@ final class EmploymentHistoryTest extends MockeryTestCase
             'transportManager' => 'TM',
         ];
 
-        $this->assertEquals($expected, Sut::mapFromForm($data));
+        $this->assertSame($expected, Sut::mapFromForm($data));
     }
 
     public function testMapFromErrors(): void
@@ -81,6 +81,6 @@ final class EmploymentHistoryTest extends MockeryTestCase
 
         $errors = ['ERROR'];
 
-        $this->assertEquals($errors, Sut::mapFromErrors($mockForm, $errors));
+        $this->assertSame($errors, Sut::mapFromErrors($mockForm, $errors));
     }
 }

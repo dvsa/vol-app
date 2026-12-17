@@ -20,7 +20,7 @@ final class VersionFactoryTest extends TestCase
         $versionFactory = new VersionFactory();
         $version = ($versionFactory)($serviceManager, VersionFactory::class);
 
-        $this->assertEquals('Not specified', $version->__invoke());
+        $this->assertSame('Not specified', $version->__invoke());
     }
 
     public function testFactoryWithInvalidVersionWillReturnNotSpecified(): void
@@ -32,7 +32,7 @@ final class VersionFactoryTest extends TestCase
         $versionFactory = new VersionFactory();
         $version = ($versionFactory)($serviceManager, VersionFactory::class);
 
-        $this->assertEquals('Not specified', $version->__invoke());
+        $this->assertSame('Not specified', $version->__invoke());
     }
 
     public function testFactoryWithVersionNumber(): void
@@ -45,6 +45,6 @@ final class VersionFactoryTest extends TestCase
         $versionFactory = new VersionFactory();
         $version = ($versionFactory)($serviceManager, VersionFactory::class);
 
-        $this->assertEquals('1.123.111', $version->__invoke());
+        $this->assertSame('1.123.111', $version->__invoke());
     }
 }

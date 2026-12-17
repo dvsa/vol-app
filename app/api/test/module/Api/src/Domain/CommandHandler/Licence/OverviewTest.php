@@ -73,14 +73,15 @@ final class OverviewTest extends AbstractCommandHandlerTestCase
         $licence->setOrganisation($organisation);
 
         $this->repoMap['Licence']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $version)
             ->andReturn($licence);
 
         $this->repoMap['Licence']
             ->shouldReceive('save')
             ->with($licence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedLicenceCacheClearSideEffect($licenceId);
         $result = $this->sut->handleCommand($command);
@@ -94,12 +95,12 @@ final class OverviewTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame('2015-06-10', $licence->getReviewDate()->format('Y-m-d'));
         $this->assertSame('2016-01-02', $licence->getExpiryDate()->format('Y-m-d'));
-        $this->assertEquals('Y', $licence->getTranslateToWelsh());
-        $this->assertEquals(
+        $this->assertSame('Y', $licence->getTranslateToWelsh());
+        $this->assertSame(
             $this->mapReference(TrafficAreaEntity::class, 'B'),
             $licence->getOrganisation()->getLeadTcArea()
         );

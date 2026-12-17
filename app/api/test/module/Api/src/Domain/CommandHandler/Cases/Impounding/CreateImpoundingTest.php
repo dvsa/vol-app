@@ -24,6 +24,7 @@ use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea as TrafficAreaEntity;
 use Dvsa\Olcs\Api\Entity\Pi\Pi as PiEntity;
 use Dvsa\Olcs\Api\Domain\Command\Publication\Impounding as PublishImpoundingCmd;
 use Dvsa\Olcs\Api\Domain\Command\Result;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Create Impounding Test
@@ -123,7 +124,7 @@ final class CreateImpoundingTest extends AbstractCommandHandlerTestCase
         $this->assertTrue(property_exists($result, 'messages'));
         $this->assertContains('Impounding created', $result->getMessages());
 
-        $this->assertEquals('vrm1', $imp->getVrm());
+        $this->assertSame('vrm1', $imp->getVrm());
     }
 
     /**
@@ -143,18 +144,20 @@ final class CreateImpoundingTest extends AbstractCommandHandlerTestCase
             ]
         );
 
-        $this->references[CasesEntity::class][24]->shouldReceive('getCaseType')
+        $this->references[CasesEntity::class][24]->shouldReceive('getCaseType')->withNoArgs()->twice()
             ->andReturn($this->refData[CasesEntity::LICENCE_CASE_TYPE])
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()->twice()
             ->andReturn($this->references[LicenceEntity::class][7]);
 
-        $this->references[TrafficAreaEntity::class]['B']->shouldReceive('getId')
+        $this->references[TrafficAreaEntity::class]['B']->expects('getId')->withNoArgs()
             ->andReturn('B');
 
-        $this->references[LicenceEntity::class][7]->shouldReceive('getTrafficArea')
+        $this->references[LicenceEntity::class][7]->expects('getTrafficArea')->withNoArgs()
             ->andReturn($this->references[TrafficAreaEntity::class]['B']);
 
-        $this->references[LicenceEntity::class][7]->shouldReceive('getGoodsOrPsv->getId')
+        $goodsOrPsv = m::mock(RefData::class);
+        $this->references[LicenceEntity::class][7]->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->expects('getId')->withNoArgs()
             ->andReturn($licType);
 
         /** @var ImpoundingEntity $imp */
@@ -203,23 +206,25 @@ final class CreateImpoundingTest extends AbstractCommandHandlerTestCase
             ]
         );
 
-        $this->references[ApplicationEntity::class][1]->shouldReceive('getLicence')
+        $this->references[ApplicationEntity::class][1]->expects('getLicence')->withNoArgs()
             ->andReturn($this->references[LicenceEntity::class][7]);
 
-        $this->references[CasesEntity::class][24]->shouldReceive('getCaseType')
+        $this->references[CasesEntity::class][24]->shouldReceive('getCaseType')->withNoArgs()->twice()
             ->andReturn($this->refData[CasesEntity::APP_CASE_TYPE])
-            ->shouldReceive('getApplication')
+            ->shouldReceive('getApplication')->withNoArgs()->twice()
             ->andReturn($this->references[ApplicationEntity::class][1])
-            ->shouldReceive('getPublicInquiry')
+            ->shouldReceive('getPublicInquiry')->withNoArgs()->twice()
             ->andReturn($this->references[PiEntity::class][77]);
 
-        $this->references[TrafficAreaEntity::class]['B']->shouldReceive('getId')
+        $this->references[TrafficAreaEntity::class]['B']->expects('getId')->withNoArgs()
             ->andReturn('B');
 
-        $this->references[LicenceEntity::class][7]->shouldReceive('getTrafficArea')
+        $this->references[LicenceEntity::class][7]->expects('getTrafficArea')->withNoArgs()
             ->andReturn($this->references[TrafficAreaEntity::class]['B']);
 
-        $this->references[ApplicationEntity::class][1]->shouldReceive('getGoodsOrPsv->getId')
+        $goodsOrPsv = m::mock(RefData::class);
+        $this->references[ApplicationEntity::class][1]->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->expects('getId')->withNoArgs()
             ->andReturn($licType);
 
         /** @var ImpoundingEntity $imp */

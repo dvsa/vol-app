@@ -12,20 +12,22 @@ use Dvsa\Olcs\Transfer\Query\MyAccount\MyAccount as ItemDto;
 use Dvsa\Olcs\Transfer\Command\MyAccount\UpdateMyAccountSelfserve as UpdateDto;
 use Dvsa\Olcs\Utils\Translation\NiTextTranslation;
 use Laminas\Form\Element;
-use Laminas\Form\ElementInterface;
 use Laminas\Http\Request;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
 use Olcs\Controller\MyDetailsController as Sut;
 use ReflectionClass;
 use LmcRbacMvc\Service\AuthorizationService;
+use Common\Service\Cqrs\Response;
+use Laminas\Form\FieldsetInterface;
+use Laminas\Mvc\Controller\Plugin\Params;
 
 final class MyDetailsControllerTest extends TestCase
 {
-    public $mockflashMessengerHelper;
-    public $mockscriptFactory;
-    public $mockformHelper;
-    protected $sut;
+    public FlashMessengerHelperService&m\MockInterface $mockflashMessengerHelper;
+    public ScriptFactory&m\MockInterface $mockscriptFactory;
+    public FormHelperService&m\MockInterface $mockformHelper;
+    private Sut&m\MockInterface $sut;
 
     #[\Override]
     public function setUp(): void
@@ -90,22 +92,22 @@ final class MyDetailsControllerTest extends TestCase
         ];
 
         $mockRequest = m::mock(Request::class);
-        $mockRequest->shouldReceive('isPost')->andReturn(false);
-        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(false);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
-        $response = m::mock('stdClass');
-        $response->shouldReceive('isOk')->andReturn(true);
-        $response->shouldReceive('getResult')->andReturn($rawEditData);
-        $this->sut->shouldReceive('handleQuery')->with(m::type(ItemDto::class))->andReturn($response);
+        $response = m::mock(Response::class);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getResult')->withNoArgs()->andReturn($rawEditData);
+        $this->sut->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')->with(m::type(ItemDto::class))->andReturn($response);
 
-        $mockFieldSet = m::mock(ElementInterface::class);
+        $mockFieldSet = m::mock(FieldsetInterface::class);
         $mockElementForename = m::mock(Element::class);
         $mockFieldSet->shouldReceive('get')->with('forename')->once()->andReturn($mockElementForename);
         $mockElementFamilyName = m::mock(Element::class);
         $mockFieldSet->shouldReceive('get')->with('familyName')->once()->andReturn($mockElementFamilyName);
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setData')->with($formattedData)->once();
+        $mockForm->shouldReceive('setData')->with($formattedData)->once()->andReturnNull();
         $mockForm->shouldReceive('get')->with('main')->andReturn($mockFieldSet)->once();
 
         $this->mockformHelper
@@ -116,16 +118,19 @@ final class MyDetailsControllerTest extends TestCase
         $this->mockformHelper
             ->shouldReceive('lockElement')
             ->with($mockElementForename, 'name-change.locked.tooltip.message')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->mockformHelper
             ->shouldReceive('lockElement')
             ->with($mockElementFamilyName, 'name-change.locked.tooltip.message')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockscriptFactory
             ->shouldReceive('loadFile')
             ->with('my-details')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $view = $this->sut->editAction();
 
@@ -135,14 +140,14 @@ final class MyDetailsControllerTest extends TestCase
     public function testEditActionForGetWithError(): void
     {
         $mockRequest = m::mock(Request::class);
-        $mockRequest->shouldReceive('isPost')->andReturn(false);
-        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(false);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
-        $response = m::mock('stdClass');
-        $response->shouldReceive('isOk')->andReturn(false);
-        $this->sut->shouldReceive('handleQuery')->with(m::type(ItemDto::class))->andReturn($response);
+        $response = m::mock(\stdClass::class);
+        $response->shouldAllowMockingMethod('isOk')->expects('isOk')->withNoArgs()->andReturn(false);
+        $this->sut->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')->with(m::type(ItemDto::class))->andReturn($response);
 
-        $mockFieldSet = m::mock(ElementInterface::class);
+        $mockFieldSet = m::mock(FieldsetInterface::class);
         $mockElementForename = m::mock(Element::class);
         $mockFieldSet->shouldReceive('get')->with('forename')->once()->andReturn($mockElementForename);
         $mockElementFamilyName = m::mock(Element::class);
@@ -160,21 +165,25 @@ final class MyDetailsControllerTest extends TestCase
         $this->mockformHelper
             ->shouldReceive('lockElement')
             ->with($mockElementForename, 'name-change.locked.tooltip.message')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->mockformHelper
             ->shouldReceive('lockElement')
             ->with($mockElementFamilyName, 'name-change.locked.tooltip.message')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockflashMessengerHelper
             ->shouldReceive('addErrorMessage')
             ->once()
-            ->with('unknown-error');
+            ->with('unknown-error')
+            ->andReturnNull();
 
         $this->mockscriptFactory
             ->shouldReceive('loadFile')
             ->with('my-details')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $view = $this->sut->editAction();
 
@@ -215,18 +224,18 @@ final class MyDetailsControllerTest extends TestCase
         ];
 
         $mockRequest = m::mock(Request::class);
-        $mockRequest->shouldReceive('isPost')->andReturn(true);
-        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
-        $response = m::mock('stdClass');
-        $response->shouldReceive('isOk')->andReturn(true);
-        $response->shouldReceive('getResult')->andReturn($rawEditData);
-        $this->sut->shouldReceive('handleQuery')->with(m::type(ItemDto::class))->andReturn($response);
+        $response = m::mock(Response::class);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getResult')->withNoArgs()->andReturn($rawEditData);
+        $this->sut->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')->with(m::type(ItemDto::class))->andReturn($response);
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setData')->twice()->with($postData);
-        $mockForm->shouldReceive('isValid')->once()->andReturn(true);
-        $mockForm->shouldReceive('getData')->once()->andReturn($postData);
+        $mockForm->shouldReceive('setData')->twice()->with($postData)->andReturnNull();
+        $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($postData);
 
         $this->mockformHelper
             ->shouldReceive('createFormWithRequest')
@@ -236,25 +245,28 @@ final class MyDetailsControllerTest extends TestCase
 
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
 
-        $mockParams = m::mock();
-        $mockParams->shouldReceive('fromPost')->once()->andReturn($postData);
-        $this->sut->shouldReceive('params')->once()->andReturn($mockParams);
+        $mockParams = m::mock(Params::class);
+        $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
-        $response = m::mock('stdClass');
-        $response->shouldReceive('isOk')->andReturn(true);
-        $this->sut->shouldReceive('handleCommand')->with(m::type(UpdateDto::class))->andReturn($response);
+        $response = m::mock(\stdClass::class);
+        $response->shouldAllowMockingMethod('isOk')->expects('isOk')->withNoArgs()->andReturn(true);
+        $this->sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')->with(m::type(UpdateDto::class))->andReturn($response);
 
         $this->mockflashMessengerHelper
             ->shouldReceive('addSuccessMessage')
             ->once()
-            ->with('generic.updated.success');
+            ->with('generic.updated.success')
+            ->andReturnNull();
 
-        $this->sut->shouldReceive('redirect->toRoute')
+        $redirect = m::mock();
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('toRoute')
             ->with('your-account', ['action' => 'edit'], [], false)
             ->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->editAction());
+        $this->assertSame('REDIRECT', $this->sut->editAction());
     }
 
     public function testEditActionForPostWithError(): void
@@ -290,25 +302,25 @@ final class MyDetailsControllerTest extends TestCase
             ]
         ];
 
-        $mockRequest = m::mock();
-        $mockRequest->shouldReceive('isPost')->andReturn(true);
-        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+        $mockRequest = m::mock(Request::class);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
-        $response = m::mock('stdClass');
-        $response->shouldReceive('isOk')->andReturn(true);
-        $response->shouldReceive('getResult')->andReturn($rawEditData);
-        $this->sut->shouldReceive('handleQuery')->with(m::type(ItemDto::class))->andReturn($response);
+        $response = m::mock(Response::class);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getResult')->withNoArgs()->andReturn($rawEditData);
+        $this->sut->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')->with(m::type(ItemDto::class))->andReturn($response);
 
-        $mockFieldSet = m::mock(ElementInterface::class);
+        $mockFieldSet = m::mock(FieldsetInterface::class);
         $mockElementForename = m::mock(Element::class);
         $mockFieldSet->shouldReceive('get')->with('forename')->once()->andReturn($mockElementForename);
         $mockElementFamilyName = m::mock(Element::class);
         $mockFieldSet->shouldReceive('get')->with('familyName')->once()->andReturn($mockElementFamilyName);
 
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockForm->shouldReceive('setData')->twice()->with($postData);
-        $mockForm->shouldReceive('isValid')->once()->andReturn(true);
-        $mockForm->shouldReceive('getData')->once()->andReturn($postData);
+        $mockForm->shouldReceive('setData')->twice()->with($postData)->andReturnNull();
+        $mockForm->shouldReceive('isValid')->withNoArgs()->once()->andReturn(true);
+        $mockForm->shouldReceive('getData')->withNoArgs()->once()->andReturn($postData);
         $mockForm->shouldReceive('get')->with('main')->andReturn($mockFieldSet)->once();
 
         $this->mockformHelper
@@ -319,32 +331,36 @@ final class MyDetailsControllerTest extends TestCase
         $this->mockformHelper
             ->shouldReceive('lockElement')
             ->with($mockElementForename, 'name-change.locked.tooltip.message')
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->mockformHelper
             ->shouldReceive('lockElement')
             ->with($mockElementFamilyName, 'name-change.locked.tooltip.message')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(false);
 
         $this->mockflashMessengerHelper
             ->shouldReceive('addErrorMessage')
             ->once()
-            ->with('unknown-error');
+            ->with('unknown-error')
+            ->andReturnNull();
 
-        $mockParams = m::mock();
-        $mockParams->shouldReceive('fromPost')->once()->andReturn($postData);
-        $this->sut->shouldReceive('params')->once()->andReturn($mockParams);
+        $mockParams = m::mock(Params::class);
+        $mockParams->shouldReceive('fromPost')->withNoArgs()->once()->andReturn($postData);
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->once()->andReturn($mockParams);
 
-        $response = m::mock('stdClass');
-        $response->shouldReceive('isOk')->andReturn(false);
+        $response = m::mock(\stdClass::class);
+        $response->shouldAllowMockingMethod('isOk')->expects('isOk')->withNoArgs()->andReturn(false);
 
-        $this->sut->shouldReceive('handleCommand')->with(m::type(UpdateDto::class))->andReturn($response);
+        $this->sut->shouldAllowMockingMethod('handleCommand')->expects('handleCommand')->with(m::type(UpdateDto::class))->andReturn($response);
 
         $this->mockscriptFactory
             ->shouldReceive('loadFile')
             ->with('my-details')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $view = $this->sut->editAction();
 
@@ -385,16 +401,16 @@ final class MyDetailsControllerTest extends TestCase
         ];
 
         $mockRequest = m::mock(Request::class);
-        $mockRequest->shouldReceive('isPost')->andReturn(true);
-        $this->sut->shouldReceive('getRequest')->andReturn($mockRequest);
+        $mockRequest->expects('isPost')->withNoArgs()->andReturn(true);
+        $this->sut->shouldReceive('getRequest')->withNoArgs()->twice()->andReturn($mockRequest);
 
-        $response = m::mock('stdClass');
-        $response->shouldReceive('isOk')->andReturn(true);
-        $response->shouldReceive('getResult')->andReturn($rawEditData);
-        $this->sut->shouldReceive('handleQuery')->with(m::type(ItemDto::class))->andReturn($response);
+        $response = m::mock(Response::class);
+        $response->expects('isOk')->withNoArgs()->andReturn(true);
+        $response->expects('getResult')->withNoArgs()->andReturn($rawEditData);
+        $this->sut->shouldAllowMockingMethod('handleQuery')->expects('handleQuery')->with(m::type(ItemDto::class))->andReturn($response);
 
         $mockForm = m::mock(Form::class);
-        $mockForm->shouldReceive('setData')->once()->with($responseData);
+        $mockForm->shouldReceive('setData')->once()->with($responseData)->andReturnNull();
 
         $this->mockformHelper
             ->shouldReceive('createFormWithRequest')
@@ -404,11 +420,13 @@ final class MyDetailsControllerTest extends TestCase
 
         $this->sut->shouldReceive('isButtonPressed')->with('cancel')->once()->andReturn(true);
 
-        $this->sut->shouldReceive('redirect->toRoute')
+        $redirect = m::mock();
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->shouldReceive('toRoute')
             ->with('your-account', ['action' => 'edit'], [], false)
             ->once()
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->editAction());
+        $this->assertSame('REDIRECT', $this->sut->editAction());
     }
 }

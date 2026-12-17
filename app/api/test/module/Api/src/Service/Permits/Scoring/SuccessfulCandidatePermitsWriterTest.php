@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Service\Permits\Scoring\SuccessfulCandidatePermitsWriter;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpCandidatePermit;
 
 /**
  * SuccessfulCandidatePermitsWriterTest
@@ -51,42 +52,46 @@ final class SuccessfulCandidatePermitsWriterTest extends MockeryTestCase
             ->with($euro6RefData)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $candidatePermit2Entity = m::mock(IrhpCandidatePermit::class);
         $candidatePermit2Entity->shouldReceive('markAsSuccessful')
             ->with($euro5RefData)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $candidatePermit3Entity = m::mock(IrhpCandidatePermit::class);
         $candidatePermit3Entity->shouldReceive('markAsSuccessful')
             ->with($euro6RefData)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $irhpCandidatePermitRepo = m::mock(IrhpCandidatePermitRepository::class);
-        $irhpCandidatePermitRepo->shouldReceive('fetchById')
+        $irhpCandidatePermitRepo->expects('fetchById')
             ->with($candidatePermit1Id)
             ->andReturn($candidatePermit1Entity);
-        $irhpCandidatePermitRepo->shouldReceive('fetchById')
+        $irhpCandidatePermitRepo->expects('fetchById')
             ->with($candidatePermit2Id)
             ->andReturn($candidatePermit2Entity);
-        $irhpCandidatePermitRepo->shouldReceive('fetchById')
+        $irhpCandidatePermitRepo->expects('fetchById')
             ->with($candidatePermit3Id)
             ->andReturn($candidatePermit3Entity);
-        $irhpCandidatePermitRepo->shouldReceive('getRefDataReference')
+        $irhpCandidatePermitRepo->shouldAllowMockingMethod('getRefDataReference')->expects('getRefDataReference')
             ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($euro5RefData);
         $irhpCandidatePermitRepo->shouldReceive('getRefDataReference')
-            ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)
+            ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)->twice()
             ->andReturn($euro6RefData);
-        $irhpCandidatePermitRepo->shouldReceive('flushAll')
+        $irhpCandidatePermitRepo->shouldReceive('flushAll')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $successfulCandidatePermitsWriter = new SuccessfulCandidatePermitsWriter($irhpCandidatePermitRepo);
         $successfulCandidatePermitsWriter->write($candidatePermits);

@@ -16,6 +16,8 @@ use Dvsa\Olcs\Api\Service\Permits\AnswersSummary\BilateralIpaAnswersSummaryRowsA
 use Laminas\View\Renderer\RendererInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\ContactDetails\Country;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 /**
  * BilateralIpaAnswersSummaryRowsAdderTest
@@ -34,21 +36,26 @@ final class BilateralIpaAnswersSummaryRowsAdderTest extends MockeryTestCase
         $answersSummary = m::mock(AnswersSummary::class);
         $answersSummary->shouldReceive('addRow')
             ->with($periodAnswersSummaryRow)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $irhpPermitStock = m::mock(IrhpPermitStockEntity::class);
-        $irhpPermitStock->shouldReceive('getPeriodNameKey')
+        $irhpPermitStock->expects('getPeriodNameKey')
             ->withNoArgs()
-            ->andReturn($periodNameKey)
-            ->shouldReceive('getCountry->getId')
+            ->andReturn($periodNameKey);
+        $country = m::mock(Country::class);
+        $irhpPermitStock->expects('getCountry')->withNoArgs()->andReturn($country);
+        $country->expects('getId')
             ->withNoArgs()
             ->andReturn($countryId);
-        $irhpPermitStock->shouldReceive('getBilateralAnswerSummaryLabelKey')
+        $irhpPermitStock->expects('getBilateralAnswerSummaryLabelKey')
             ->with($isMultiStock)
             ->andReturn($answerSummaryLabelKey);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->expects('getIrhpPermitStock')
             ->withNoArgs()
             ->andReturn($irhpPermitStock);
 
@@ -71,7 +78,8 @@ final class BilateralIpaAnswersSummaryRowsAdderTest extends MockeryTestCase
         $answersSummaryRowsAdderInterface = m::mock(AnswersSummaryRowsAdderInterface::class);
         $answersSummaryRowsAdderInterface->shouldReceive('addRows')
             ->with($answersSummary, $irhpPermitApplication, $isSnapshot)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $irhpPermitStockRepository = m::mock(IrhpPermitStockRepository::class);
         $irhpPermitStockRepository->shouldReceive('fetchOpenBilateralStocksByCountry')

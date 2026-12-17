@@ -21,6 +21,7 @@ use Dvsa\Olcs\Api\Domain\Command\Schedule41\CreateS4 as CreateC4Cmd;
 use Dvsa\Olcs\Api\Domain\Command\LicenceOperatingCentre\AssociateS4 as AssociateS4Cmd;
 use Dvsa\Olcs\Api\Domain\Command\ApplicationOperatingCentre\CreateApplicationOperatingCentre as CreateAocCmd;
 use Dvsa\Olcs\Api\Domain\Command\Cases\ConditionUndertaking\CreateConditionUndertaking as CreateCuCmd;
+use Dvsa\Olcs\Api\Entity\OperatingCentre\OperatingCentre;
 
 /**
  * Schedule41 Test
@@ -29,9 +30,9 @@ use Dvsa\Olcs\Api\Domain\Command\Cases\ConditionUndertaking\CreateConditionUnder
  */
 final class Schedule41Test extends AbstractCommandHandlerTestCase
 {
-    protected $application;
-    protected $licence;
-    protected $loc;
+    private ApplicationEntity&m\MockInterface $application;
+    private LicenceEntity&m\MockInterface $licence;
+    private LicenceOperatingCentreEntity&m\MockInterface $loc;
 
     public function setUp(): void
     {
@@ -102,7 +103,7 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
         $conditionUndertakings = new ArrayCollection();
 
         $cu1 = m::mock()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturnNull()
             ->once()
             ->getMock();
@@ -111,42 +112,42 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
         $cuTypeId = 5;
         $cuNotes = 'CUNOTES';
         $cu2 = m::mock()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn('LIC')
             ->once()
-            ->shouldReceive('getConditionType')
+            ->shouldReceive('getConditionType')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn($cuTypeId)
                 ->once()
                 ->getMock()
             )
             ->once()
-            ->shouldReceive('getNotes')
+            ->shouldReceive('getNotes')->withNoArgs()
             ->andReturn($cuNotes)
             ->once()
             ->getMock();
         $conditionUndertakings->add($cu2);
 
         $locId = 9;
-        $operatingCentre = m::mock()
-            ->shouldReceive('getConditionUndertakings')
+        $operatingCentre = m::mock(OperatingCentre::class)
+            ->shouldReceive('getConditionUndertakings')->withNoArgs()
             ->andReturn($conditionUndertakings)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($locId)
             ->once()
             ->getMock();
 
         $this->loc
-            ->shouldReceive('getOperatingCentre')
+            ->shouldReceive('getOperatingCentre')->withNoArgs()
             ->andReturn($operatingCentre)
             ->times(3)
             ->getMock();
 
-        $this->loc->shouldReceive('getNoOfVehiclesRequired')->andReturn(1)->once()->getMock();
-        $this->loc->shouldReceive('getNoOfTrailersRequired')->andReturn(2)->once()->getMock();
+        $this->loc->shouldReceive('getNoOfVehiclesRequired')->withNoArgs()->andReturn(1)->once()->getMock();
+        $this->loc->shouldReceive('getNoOfTrailersRequired')->withNoArgs()->andReturn(2)->once()->getMock();
         $createAocData = [
             'application' => $this->application,
             's4' => $newS4Id,
@@ -159,7 +160,7 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
         $this->expectedSideEffect(CreateAocCmd::class, $createAocData, $result2);
 
         $this->application
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($appId)
             ->once()
             ->getMock();
@@ -197,6 +198,6 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

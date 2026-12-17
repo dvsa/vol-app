@@ -64,7 +64,7 @@ final class UpdateUnlicensedTest extends AbstractCommandHandlerTestCase
             ],
             TrafficAreaEntity::class => [
                 'N' => m::mock(TrafficAreaEntity::class)->makePartial()
-                ->shouldReceive('getIsNi')
+                ->expects('getIsNi')->withNoArgs()
                 ->andReturn(true)
                 ->getMock(),
             ],
@@ -128,12 +128,13 @@ final class UpdateUnlicensedTest extends AbstractCommandHandlerTestCase
         $licence = $this->mapReference(LicenceEntity::class, 7);
         $this->repoMap['Licence']->shouldReceive('save')
             ->with($licence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedLicenceCacheClearSideEffect(7);
 
         $this->repoMap['ContactDetails']
-            ->shouldReceive('populateRefDataReference')
+            ->expects('populateRefDataReference')
             ->with($contactDetailsData)
             ->andReturn($contactDetailsData);
 
@@ -143,26 +144,26 @@ final class UpdateUnlicensedTest extends AbstractCommandHandlerTestCase
         // assertions...
 
         // assert response details
-        $this->assertEquals(7, $result->getIds()['licence']);
-        $this->assertEquals(1, $result->getIds()['organisation']);
-        $this->assertEquals(10, $result->getIds()['contactDetails']);
-        $this->assertEquals(['Updated'], $result->getMessages());
+        $this->assertSame(7, $result->getIds()['licence']);
+        $this->assertSame(1, $result->getIds()['organisation']);
+        $this->assertSame(10, $result->getIds()['contactDetails']);
+        $this->assertSame(['Updated'], $result->getMessages());
 
         // assert organisation record properties
-        $this->assertEquals('name', $licence->getOrganisation()->getName());
+        $this->assertSame('name', $licence->getOrganisation()->getName());
 
         // assert licence record properties
         $this->assertTrue($licence->isPsv());
-        $this->assertEquals('N', $licence->getTrafficArea()->getId());
-        $this->assertEquals('Y', $licence->getNiFlag());
+        $this->assertSame('N', $licence->getTrafficArea()->getId());
+        $this->assertSame('Y', $licence->getNiFlag());
 
         // assert contact details record properties
-        $this->assertEquals(
+        $this->assertSame(
             ContactDetailsEntity::CONTACT_TYPE_CORRESPONDENCE_ADDRESS,
             $licence->getCorrespondenceCd()->getContactType()->getId()
         );
-        $this->assertEquals('foo@bar.com', $licence->getCorrespondenceCd()->getEmailAddress());
-        $this->assertEquals(
+        $this->assertSame('foo@bar.com', $licence->getCorrespondenceCd()->getEmailAddress());
+        $this->assertSame(
             [
                 'addressLine1' => 'al1',
                 'addressLine2' => 'al2',

@@ -29,6 +29,6 @@ final class CommunityLicWithdrawalReasonEntityTest extends EntityTester
         $type = 'type';
         $sut = new Entity($withdrawal, $type);
         $this->assertSame($withdrawal, $sut->getCommunityLicWithdrawal());
-        $this->assertEquals($type, $sut->getType());
+        $this->assertSame($type, $sut->getType());
     }
 }

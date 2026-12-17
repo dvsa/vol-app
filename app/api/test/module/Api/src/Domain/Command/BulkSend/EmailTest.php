@@ -24,8 +24,8 @@ final class EmailTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(291, $command->getUser());
-        $this->assertEquals('gv-ni-standard', $command->getTemplateName());
-        $this->assertEquals('/some/path/doc.rtf', $command->getDocumentIdentifier());
+        $this->assertSame(291, $command->getUser());
+        $this->assertSame('gv-ni-standard', $command->getTemplateName());
+        $this->assertSame('/some/path/doc.rtf', $command->getDocumentIdentifier());
     }
 }

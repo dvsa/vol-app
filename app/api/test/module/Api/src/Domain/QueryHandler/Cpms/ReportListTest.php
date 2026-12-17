@@ -24,7 +24,7 @@ use Mockery as m;
  */
 final class ReportListTest extends QueryHandlerTestCase
 {
-    protected $mockCpmsService;
+    private CpmsHelper&m\MockInterface $mockCpmsService;
 
     public function setUp(): void
     {
@@ -58,7 +58,7 @@ final class ReportListTest extends QueryHandlerTestCase
         ];
 
         $this->mockCpmsService
-            ->shouldReceive('getReportList')
+            ->shouldReceive('getReportList')->withNoArgs()
             ->once()
             ->andReturn($data);
 
@@ -80,6 +80,6 @@ final class ReportListTest extends QueryHandlerTestCase
             'count' => 2,
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

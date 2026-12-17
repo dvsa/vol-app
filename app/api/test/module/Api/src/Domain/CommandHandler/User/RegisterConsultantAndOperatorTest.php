@@ -14,6 +14,7 @@ use Dvsa\Olcs\Transfer\Command\User\RegisterUserSelfserve as RegisterUserSelfSer
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Command\Result;
 use Mockery as m;
+use Doctrine\Common\Collections\ArrayCollection;
 
 final class RegisterConsultantAndOperatorTest extends AbstractCommandHandlerTestCase
 {
@@ -52,15 +53,17 @@ final class RegisterConsultantAndOperatorTest extends AbstractCommandHandlerTest
 
         $organisationId = 200;
         $organisation = m::mock();
-        $organisation->shouldReceive('getId')->andReturn($organisationId);
+        $organisation->expects('getId')->withNoArgs()->andReturn($organisationId);
 
         $organisationUser = m::mock();
-        $organisationUser->shouldReceive('getOrganisation')->andReturn($organisation);
+        $organisationUser->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
 
         $user = m::mock(UserEntity::class)->makePartial();
-        $user->shouldReceive('getOrganisationUsers->first')->andReturn($organisationUser);
+        $organisationUsers = m::mock(ArrayCollection::class);
+        $user->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
+        $organisationUsers->expects('first')->withNoArgs()->andReturn($organisationUser);
 
-        $this->repoMap['User']->shouldReceive('fetchById')->with(100)->andReturn($user);
+        $this->repoMap['User']->expects('fetchById')->with(100)->andReturn($user);
 
         // The consultant is linked to the operator's just-created organisation via the internal,
         // routeless RegisterUserSelfserveByOrganisation command (VOL-7370), not the public command.
@@ -70,19 +73,19 @@ final class RegisterConsultantAndOperatorTest extends AbstractCommandHandlerTest
         $consultantResult->addId('user', 101)->addMessage('User created successfully');
 
         $consultant = m::mock(UserEntity::class)->makePartial();
-        $this->repoMap['User']->shouldReceive('fetchById')->with(101)->andReturn($consultant);
+        $this->repoMap['User']->expects('fetchById')->with(101)->andReturn($consultant);
 
         $consultant->shouldReceive('setRoles')
             ->with(m::type(\Doctrine\Common\Collections\ArrayCollection::class))
             ->once()
             ->andReturnSelf();
 
-        $consultant->expects('agreeTermsAndConditions')->withNoArgs();
+        $consultant->expects('agreeTermsAndConditions')->withNoArgs()->andReturnSelf();
 
-        $this->repoMap['User']->shouldReceive('save')->with($consultant);
+        $this->repoMap['User']->expects('save')->with($consultant)->andReturnNull();
 
         $mockRole = m::mock(Role::class);
-        $this->repoMap['Role']->shouldReceive('fetchByRole')->with(Role::ROLE_OPERATOR_TC)->andReturn($mockRole);
+        $this->repoMap['Role']->expects('fetchByRole')->with(Role::ROLE_OPERATOR_TC)->andReturn($mockRole);
 
         $this->expectedSideEffect(
             RegisterUserSelfServeByOrganisationCommand::class,
@@ -91,6 +94,6 @@ final class RegisterConsultantAndOperatorTest extends AbstractCommandHandlerTest
         );
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals(['User created successfully', 'User created successfully'], $result->getMessages());
+        $this->assertSame(['User created successfully', 'User created successfully'], $result->getMessages());
     }
 }

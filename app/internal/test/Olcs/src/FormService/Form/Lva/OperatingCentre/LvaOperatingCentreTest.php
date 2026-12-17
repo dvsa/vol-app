@@ -14,6 +14,9 @@ use Laminas\Validator\Identical as ValidatorIdentical;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\OperatingCentre\LvaOperatingCentre;
+use Laminas\Form\FieldsetInterface;
+use Laminas\Form\Element\MultiCheckbox;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Lva Operating Centre Test
@@ -23,9 +26,9 @@ use Olcs\FormService\Form\Lva\OperatingCentre\LvaOperatingCentre;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class LvaOperatingCentreTest extends MockeryTestCase
 {
-    protected $sut;
+    private LvaOperatingCentre $sut;
 
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void
@@ -42,7 +45,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
             ->shouldReceive('get')
             ->with('address')
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('postcode')
                     ->andReturn(
@@ -50,6 +53,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                             ->shouldReceive('setOption')
                             ->with('shouldEscapeMessages', false)
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()
@@ -57,19 +61,20 @@ final class LvaOperatingCentreTest extends MockeryTestCase
             )
             ->once()
             ->shouldReceive('get')
-            ->with('advertisements')
+            ->with('advertisements')->once()
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('radio')
                     ->andReturn(
-                        m::mock(ElementInterface::class)
-                        ->shouldReceive('getValueOptions')
+                        m::mock(MultiCheckbox::class)
+                        ->shouldReceive('getValueOptions')->withNoArgs()
                         ->andReturn(['foo' => 'bar', OperatingCentreMapper::VALUE_OPTION_AD_UPLOAD_LATER => 'cake'])
                         ->twice()
                         ->shouldReceive('setValueOptions')
                         ->with(['foo' => 'bar'])
                         ->once()
+                        ->andReturnNull()
                         ->shouldReceive('setValueOptions')
                         ->with([
                             'foo' => 'bar',
@@ -77,18 +82,20 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                             'adSendByPost' => 'No (operator to post)'
                         ])
                         ->once()
+                        ->andReturnNull()
                         ->getMock()
                     )
                     ->twice()
                     ->shouldReceive('setLabel')
                     ->with('application_operating-centres_authorisation-sub-action.advertisements.adPlaced')
                     ->once()
+                    ->andReturnNull()
                 ->getMock()
             )
             ->shouldReceive('get')
-            ->with('advertDetails')
+            ->with('advertDetails')->twice()
             ->andReturn(
-                m::mock(ElementInterface::class)
+                m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
                     ->with('guidance')
                     ->andReturn(
@@ -96,6 +103,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                             ->shouldReceive('setValue')
                             ->with('lva-operating-centre-newspaper-advert')
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()
@@ -106,6 +114,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                             ->shouldReceive('setLabel')
                             ->with('')
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()
@@ -117,12 +126,15 @@ final class LvaOperatingCentreTest extends MockeryTestCase
             ->shouldReceive('removeValidator')
             ->with($form, 'advertDetails->permission->permission', ValidatorIdentical::class)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('removeValidator')
             ->with($form, 'advertisements->uploadedFileCount', \Common\Validator\ValidateIf::class)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('remove')
             ->with($form, 'advertisements->adPlacedLaterContent')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $addressInputFilter = m::mock(InputFilterInterface::class);
@@ -132,9 +144,10 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                 ->with('postcode')
                 ->andReturn(
                     m::mock(InputFilterInterface::class)
-                        ->shouldReceive('setRequired')
+                        ->shouldAllowMockingMethod('setRequired')->shouldReceive('setRequired')
                         ->with(false)
                         ->once()
+                        ->andReturnNull()
                         ->getMock()
                 )
                 ->once();
@@ -142,15 +155,10 @@ final class LvaOperatingCentreTest extends MockeryTestCase
         $postcodeSearchInputFilter = $this->createMock(BaseInputFilter::class);
         $postcodeSearchInputFilter->method('getInputs')->willReturn([]);
 
-        $addressInputFilter
-            ->shouldReceive('get')
-            ->with('searchPostcode')
-            ->andReturn($postcodeSearchInputFilter);
-
-        $form->shouldReceive('getInputFilter')
+        $form->expects('getInputFilter')->withNoArgs()
             ->andReturn(
                 m::mock(InputFilterInterface::class)
-                    ->shouldReceive('get')
+                    ->expects('get')
                     ->with('address')
                     ->andReturn($addressInputFilter)
                     ->getMock()

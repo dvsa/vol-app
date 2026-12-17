@@ -26,13 +26,11 @@ use Laminas\Navigation\Navigation;
 use Laminas\Navigation\Page\Mvc as NavigationPage;
 use Laminas\View\Helper\Placeholder;
 use Laminas\View\HelperPluginManager;
+use Common\Service\Cqrs\Response;
 
 final class IrhpPermitAdminFurnitureTest extends TestCase
 {
-    /**
-     * @var IrhpPermitAdminFurniture
-     */
-    protected $sut;
+    private IrhpPermitAdminFurniture $sut;
 
     #[\Override]
     public function setUp(): void
@@ -46,22 +44,23 @@ final class IrhpPermitAdminFurnitureTest extends TestCase
         $mockEventManager->shouldReceive('attach')->once()
             ->with(
                 RouteParams::EVENT_PARAM . 'stockId',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onIrhpPermitAdminFurniture';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
 
-    protected function onIrhpPermitAdminSetup(mixed $irhpPermitStockData): void
+    private function onIrhpPermitAdminSetup(mixed $irhpPermitStockData): void
     {
         $mockQuerySender = m::mock(QuerySender::class);
         $this->sut->setQuerySender($mockQuerySender);
 
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
 
         $mockViewHelperManager = m::mock(\Laminas\View\HelperPluginManager::class);
         $this->sut->setViewHelperManager($mockViewHelperManager);
@@ -278,10 +277,10 @@ final class IrhpPermitAdminFurnitureTest extends TestCase
         $mockNavigation = m::mock(Navigation::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
-        $mockSl->shouldReceive('get')->with('QuerySender')->andReturn($mockQuerySender);
-        $mockSl->shouldReceive('get')->with('CommandSender')->andReturn($mockCommandSender);
-        $mockSl->shouldReceive('get')->with('navigation')->andReturn($mockNavigation);
+        $mockSl->expects('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
+        $mockSl->expects('get')->with('QuerySender')->andReturn($mockQuerySender);
+        $mockSl->expects('get')->with('CommandSender')->andReturn($mockCommandSender);
+        $mockSl->expects('get')->with('navigation')->andReturn($mockNavigation);
 
         $sut = new IrhpPermitAdminFurniture();
         $service = $sut->__invoke($mockSl, IrhpPermitAdminFurniture::class);
@@ -296,10 +295,10 @@ final class IrhpPermitAdminFurnitureTest extends TestCase
     private function getViewHelperManager(mixed $subTitle): void
     {
         $titleContainer = m::mock(Placeholder\Container::class);
-        $titleContainer->expects('set')->with('Permits');
+        $titleContainer->expects('set')->with('Permits')->andReturnNull();
 
         $subTitleContainer = m::mock(Placeholder\Container::class);
-        $subTitleContainer->expects('set')->with($subTitle);
+        $subTitleContainer->expects('set')->with($subTitle)->andReturnNull();
 
         $mockPlaceholder = m::mock(Placeholder::class);
         $mockPlaceholder->expects('getContainer')->with('pageTitle')->andReturn($titleContainer);
@@ -314,13 +313,13 @@ final class IrhpPermitAdminFurnitureTest extends TestCase
     private function getMockNavigation(): void
     {
         $sectorsPage = m::mock(NavigationPage::class);
-        $sectorsPage->expects('setVisible')->with(false);
+        $sectorsPage->expects('setVisible')->with(false)->andReturnNull();
 
         $scoringPage = m::mock(NavigationPage::class);
-        $scoringPage->expects('setVisible')->with(false);
+        $scoringPage->expects('setVisible')->with(false)->andReturnNull();
 
         $jurisdictionPage = m::mock(NavigationPage::class);
-        $jurisdictionPage->expects('setVisible')->with(false);
+        $jurisdictionPage->expects('setVisible')->with(false)->andReturnNull();
 
         $mockNavigation = m::mock(Navigation::class);
         $mockNavigation->expects('findOneBy')

@@ -36,7 +36,7 @@ final class DataRetentionRuleIsEnabledTest extends \PHPUnit\Framework\TestCase
             "retentionPeriod" => "60"
         ];
 
-        $this->assertEquals('No', new \Common\Service\Table\Formatter\DataRetentionRuleIsEnabled()->format($data));
+        $this->assertSame('No', new \Common\Service\Table\Formatter\DataRetentionRuleIsEnabled()->format($data));
     }
 
     public function testIsEnabledtrue(): void
@@ -66,6 +66,6 @@ final class DataRetentionRuleIsEnabledTest extends \PHPUnit\Framework\TestCase
             "retentionPeriod" => "60"
         ];
 
-        $this->assertEquals('Yes', new \Common\Service\Table\Formatter\DataRetentionRuleIsEnabled()->format($data));
+        $this->assertSame('Yes', new \Common\Service\Table\Formatter\DataRetentionRuleIsEnabled()->format($data));
     }
 }

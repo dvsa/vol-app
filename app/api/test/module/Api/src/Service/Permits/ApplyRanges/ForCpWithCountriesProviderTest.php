@@ -21,25 +21,25 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class ForCpWithCountriesProviderTest extends MockeryTestCase
 {
-    private $result;
+    private Result $result;
 
-    private $applicationCountryIds;
+    private array $applicationCountryIds;
 
-    private $range1;
+    private array $range1;
 
-    private $range2;
+    private array $range2;
 
-    private $range3;
+    private array $range3;
 
-    private $ranges;
+    private array $ranges;
 
-    private $restrictedWithMostMatchingCountriesProvider;
+    private RestrictedWithMostMatchingCountriesProvider&m\MockInterface $restrictedWithMostMatchingCountriesProvider;
 
-    private $forCpWithCountriesAndNoMatchingRangesProvider;
+    private ForCpWithCountriesAndNoMatchingRangesProvider&m\MockInterface $forCpWithCountriesAndNoMatchingRangesProvider;
 
-    private $forCpWithCountriesAndMultipleMatchingRangesProvider;
+    private ForCpWithCountriesAndMultipleMatchingRangesProvider&m\MockInterface $forCpWithCountriesAndMultipleMatchingRangesProvider;
 
-    private $forCpWithCountriesProvider;
+    private ForCpWithCountriesProvider $forCpWithCountriesProvider;
 
     #[\Override]
     public function setUp(): void
@@ -56,7 +56,7 @@ final class ForCpWithCountriesProviderTest extends MockeryTestCase
         ];
 
         $range2Entity = m::mock(IrhpPermitRange::class);
-        $range2Entity->shouldReceive('getId')
+        $range2Entity->shouldReceive('getId')->withNoArgs()
             ->andReturn(45);
 
         $this->range2 = [
@@ -114,9 +114,9 @@ final class ForCpWithCountriesProviderTest extends MockeryTestCase
             $this->applicationCountryIds
         );
 
-        $this->assertEquals($this->range1, $result);
+        $this->assertSame($this->range1, $result);
 
-        $this->assertEquals([], $this->result->getMessages());
+        $this->assertSame([], $this->result->getMessages());
     }
 
     public function testOneMatchingRange(): void
@@ -134,13 +134,13 @@ final class ForCpWithCountriesProviderTest extends MockeryTestCase
             $this->applicationCountryIds
         );
 
-        $this->assertEquals($this->range2, $result);
+        $this->assertSame($this->range2, $result);
 
         $expectedMessages = [
             '    - range 45 with countries IT, RU has the most matching countries'
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $this->result->getMessages()
         );
@@ -166,8 +166,8 @@ final class ForCpWithCountriesProviderTest extends MockeryTestCase
             $this->applicationCountryIds
         );
 
-        $this->assertEquals($this->range3, $result);
+        $this->assertSame($this->range3, $result);
 
-        $this->assertEquals([], $this->result->getMessages());
+        $this->assertSame([], $this->result->getMessages());
     }
 }

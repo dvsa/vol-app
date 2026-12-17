@@ -16,6 +16,7 @@ use Dvsa\Olcs\Utils\Translation\TranslatorDelegator;
 use Laminas\Mvc\Application;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Laminas\Mvc\MvcEvent;
 
 /**
  * TmApplicationManagerType Formatter Test
@@ -61,13 +62,13 @@ final class TmApplicationManagerTypeTest extends MockeryTestCase
         ];
 
         $this->application
-            ->shouldReceive('getMvcEvent')
+            ->expects('getMvcEvent')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getRouteMatch')
+                m::mock(MvcEvent::class)
+                    ->expects('getRouteMatch')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getParam')
+                            ->expects('getParam')
                             ->with('transportManager')
                             ->andReturn(1)
                             ->getMock()
@@ -76,18 +77,18 @@ final class TmApplicationManagerTypeTest extends MockeryTestCase
             );
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with(null, $routeParams)
             ->andReturn('url');
 
         if ($data['action'] !== '') {
-            $this->translator->shouldReceive('translate')
+            $this->translator->expects('translate')
                 ->with($message)
                 ->andReturn($status)
                 ->getMock();
         }
 
-        $this->assertEquals($expected, $this->sut->format($data, []));
+        $this->assertSame($expected, $this->sut->format($data, []));
     }
 
     /**

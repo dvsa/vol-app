@@ -11,14 +11,14 @@ use Dvsa\Olcs\Transfer\Query\Permits\ReadyToPrintCountry;
  */
 final class ReadyToPrintCountryTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = ReadyToPrintCountry::create(
             [
                 'irhpPermitType' => 100,
             ]
         );
-        $this->assertEquals([
+        $this->assertSame([
             'irhpPermitType' => 100,
         ], $sut->getArrayCopy());
     }

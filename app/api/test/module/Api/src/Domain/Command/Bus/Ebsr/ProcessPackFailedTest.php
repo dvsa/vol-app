@@ -25,7 +25,7 @@ final class ProcessPackFailedTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals($id, $command->getId());
-        $this->assertEquals($organisation, $command->getOrganisation());
+        $this->assertSame($id, $command->getId());
+        $this->assertSame($organisation, $command->getOrganisation());
     }
 }

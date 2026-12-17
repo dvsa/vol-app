@@ -12,7 +12,7 @@ use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder as TransferAnnotationBu
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 
-class AbstractDataServiceTestCase extends MockeryTestCase
+abstract class AbstractDataServiceTestCase extends MockeryTestCase
 {
     /** @var  m\MockInterface */
     protected $query;

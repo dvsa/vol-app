@@ -15,9 +15,9 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class EbsrListTest extends MockeryTestCase
 {
-    protected $sut;
+    private Sut $sut;
 
-    protected $auth;
+    private AuthorizationService&m\MockInterface $auth;
 
     #[\Override]
     public function setUp(): void
@@ -33,12 +33,12 @@ final class EbsrListTest extends MockeryTestCase
         bool $expected
     ): void {
         $currentUser = m::mock(User::class)->makePartial();
-        $currentUser->shouldReceive('getUserType')->andReturn($userType);
-        $currentUser->shouldReceive('getUserData')->andReturn($userData);
+        $currentUser->expects('getUserType')->withNoArgs()->andReturn($userType);
+        $currentUser->shouldReceive('getUserData')->withNoArgs()->andReturn($userData);
 
-        $this->auth->shouldReceive('getIdentity')->andReturn($currentUser);
+        $this->auth->expects('getIdentity')->withNoArgs()->andReturn($currentUser);
 
-        $this->assertEquals($expected, $this->sut->assert($this->auth));
+        $this->assertSame($expected, $this->sut->assert($this->auth));
     }
 
     /**

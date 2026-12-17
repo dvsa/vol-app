@@ -22,26 +22,26 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class CandidatePermitsCreatorTest extends MockeryTestCase
 {
-    private $requiredEuro5 = 2;
-    private $requiredEuro6 = 3;
+    private int $requiredEuro5 = 2;
+    private int $requiredEuro6 = 3;
 
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $euro5EmissionsCategoryRefData;
-    private $euro6EmissionsCategoryRefData;
+    private RefData&m\MockInterface $euro5EmissionsCategoryRefData;
+    private RefData&m\MockInterface $euro6EmissionsCategoryRefData;
 
-    private $euro5CandidatePermit1;
-    private $euro5CandidatePermit2;
+    private IrhpCandidatePermit&m\MockInterface $euro5CandidatePermit1;
+    private IrhpCandidatePermit&m\MockInterface $euro5CandidatePermit2;
 
-    private $euro6CandidatePermit1;
-    private $euro6CandidatePermit2;
-    private $euro6CandidatePermit3;
+    private IrhpCandidatePermit&m\MockInterface $euro6CandidatePermit1;
+    private IrhpCandidatePermit&m\MockInterface $euro6CandidatePermit2;
+    private IrhpCandidatePermit&m\MockInterface $euro6CandidatePermit3;
 
-    private $irhpCandidatePermitRepo;
+    private IrhpCandidatePermitRepository&m\MockInterface $irhpCandidatePermitRepo;
 
-    private $systemParameterRepo;
+    private SystemParameterRepository&m\MockInterface $systemParameterRepo;
 
-    private $irhpCandidatePermitFactory;
+    private IrhpCandidatePermitFactory&m\MockInterface $irhpCandidatePermitFactory;
 
     #[\Override]
     public function setUp(): void
@@ -60,26 +60,31 @@ final class CandidatePermitsCreatorTest extends MockeryTestCase
 
         $this->irhpCandidatePermitRepo = m::mock(IrhpCandidatePermitRepository::class);
         $this->irhpCandidatePermitRepo->shouldReceive('getRefdataReference')
-            ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
+            ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)->twice()
             ->andReturn($this->euro5EmissionsCategoryRefData);
         $this->irhpCandidatePermitRepo->shouldReceive('getRefdataReference')
-            ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)
+            ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)->times(3)
             ->andReturn($this->euro6EmissionsCategoryRefData);
         $this->irhpCandidatePermitRepo->shouldReceive('save')
             ->with($this->euro5CandidatePermit1)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->irhpCandidatePermitRepo->shouldReceive('save')
             ->with($this->euro5CandidatePermit2)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->irhpCandidatePermitRepo->shouldReceive('save')
             ->with($this->euro6CandidatePermit1)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->irhpCandidatePermitRepo->shouldReceive('save')
             ->with($this->euro6CandidatePermit2)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->irhpCandidatePermitRepo->shouldReceive('save')
             ->with($this->euro6CandidatePermit3)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->systemParameterRepo = m::mock(SystemParameterRepository::class);
 
@@ -92,14 +97,14 @@ final class CandidatePermitsCreatorTest extends MockeryTestCase
         $applicationScore = 20;
 
         $this->irhpPermitApplication->shouldReceive('getPermitIntensityOfUse')
-            ->with(null)
+            ->with(null)->twice()
             ->andReturn($intensityOfUse);
         $this->irhpPermitApplication->shouldReceive('getPermitApplicationScore')
-            ->with(null)
+            ->with(null)->twice()
             ->andReturn($applicationScore);
 
         $this->systemParameterRepo->shouldReceive('fetchValue')
-            ->with(SystemParameter::USE_ALT_ECMT_IOU_ALGORITHM)
+            ->with(SystemParameter::USE_ALT_ECMT_IOU_ALGORITHM)->twice()
             ->andReturn(0);
 
         $this->irhpCandidatePermitFactory->shouldReceive('create')
@@ -138,21 +143,21 @@ final class CandidatePermitsCreatorTest extends MockeryTestCase
         $euro6IntensityOfUse = 50;
         $euro6ApplicationScore = 40;
 
-        $this->irhpPermitApplication->shouldReceive('getPermitIntensityOfUse')
+        $this->irhpPermitApplication->expects('getPermitIntensityOfUse')
             ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($euro5IntensityOfUse);
-        $this->irhpPermitApplication->shouldReceive('getPermitApplicationScore')
+        $this->irhpPermitApplication->expects('getPermitApplicationScore')
             ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($euro5ApplicationScore);
-        $this->irhpPermitApplication->shouldReceive('getPermitIntensityOfUse')
+        $this->irhpPermitApplication->expects('getPermitIntensityOfUse')
             ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)
             ->andReturn($euro6IntensityOfUse);
-        $this->irhpPermitApplication->shouldReceive('getPermitApplicationScore')
+        $this->irhpPermitApplication->expects('getPermitApplicationScore')
             ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)
             ->andReturn($euro6ApplicationScore);
 
         $this->systemParameterRepo->shouldReceive('fetchValue')
-            ->with(SystemParameter::USE_ALT_ECMT_IOU_ALGORITHM)
+            ->with(SystemParameter::USE_ALT_ECMT_IOU_ALGORITHM)->twice()
             ->andReturn(1);
 
         $this->irhpCandidatePermitFactory->shouldReceive('create')

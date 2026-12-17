@@ -45,33 +45,37 @@ final class PeopleLvaServiceTest extends MockeryTestCase
         $mockTitleElement = m::Mock(Element::class);
 
         $fieldset = m::mock(FieldsetInterface::class);
-        $fieldset->shouldReceive('has')
+        $fieldset->expects('has')
             ->with('title')
             ->andReturn(true);
-        $fieldset->shouldReceive('has')
+        $fieldset->shouldReceive('has')->times(5)
             ->andReturn(false);
-        $fieldset->shouldReceive('get')
+        $fieldset->expects('get')
             ->with('title')
             ->andReturn($mockTitleElement);
 
         /** @var Form|m\Mock $form */
         $form = m::mock(Form::class);
-        $form->shouldReceive('get')
+        $form->expects('get')
             ->with('data')
             ->andReturn($fieldset);
         $form->shouldReceive('setAttribute')
             ->with('locked', true)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->formHelper->shouldReceive('lockElement')
             ->with($mockTitleElement, 'people.org_t_rc.title.locked')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('disableElement')
             ->with($form, 'data->title')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('remove')
             ->with($form, 'form-actions->submit')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->lockPersonForm($form, 'org_t_rc');
     }
@@ -82,11 +86,13 @@ final class PeopleLvaServiceTest extends MockeryTestCase
         $form = m::mock(Form::class);
 
         $table = m::mock(TableBuilder::class);
-        $table->shouldReceive('removeActions')
-            ->once();
+        $table->shouldReceive('removeActions')->withNoArgs()
+            ->once()
+            ->andReturnNull();
         $table->shouldReceive('removeColumn')
             ->with('select')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->lockPartnershipForm($form, $table);
     }
@@ -96,14 +102,16 @@ final class PeopleLvaServiceTest extends MockeryTestCase
         /** @var Form|m\Mock $form */
         $form = m::mock(Form::class);
 
-        $table = m::mock();
-        $table->shouldReceive('removeActions')
-            ->once();
+        $table = m::mock(TableBuilder::class);
+        $table->shouldReceive('removeActions')->withNoArgs()
+            ->once()
+            ->andReturnNull();
         $table->shouldReceive('removeColumn')
-            ->with('select')->once();
+            ->with('select')->once()->andReturnNull();
         $table->shouldReceive('removeColumn')
             ->with('actionLinks')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->lockOrganisationForm($form, $table);
     }

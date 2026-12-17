@@ -75,7 +75,7 @@ final class CreateWorkshopTest extends AbstractCommandHandlerTestCase
         /** @var ContactDetailsEntity $contactDetails */
         $contactDetails = m::mock(ContactDetailsEntity::class)->makePartial();
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(111)
             ->andReturn($licence);
 
@@ -96,16 +96,16 @@ final class CreateWorkshopTest extends AbstractCommandHandlerTestCase
         $result1->addMessage('Address created');
         $this->expectedSideEffect(SaveAddress::class, $expectedData, $result1);
 
-        $this->repoMap['ContactDetails']->shouldReceive('fetchById')
+        $this->repoMap['ContactDetails']->expects('fetchById')
             ->with(123)
             ->andReturn($contactDetails)
             ->shouldReceive('save')
-            ->with($contactDetails);
+            ->with($contactDetails)->once()->andReturnNull();
 
         /** @var WorkshopEntity $savedWorkshop */
         $savedWorkshop = null;
 
-        $this->repoMap['Workshop']->shouldReceive('save')
+        $this->repoMap['Workshop']->expects('save')
             ->with(m::type(WorkshopEntity::class))
             ->andReturnUsing(
                 function (WorkshopEntity $workshop) use (&$savedWorkshop) {
@@ -116,13 +116,16 @@ final class CreateWorkshopTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with(m::type(WorkshopEntity::class), EventHistoryTypeEntity::EVENT_CODE_ADD_SAFETY_INSPECTOR)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($contactDetails, EventHistoryTypeEntity::EVENT_CODE_ADD_SAFETY_INSPECTOR, null, $licence)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($contactDetails->getAddress(), EventHistoryTypeEntity::EVENT_CODE_ADD_SAFETY_INSPECTOR, null, $licence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -140,10 +143,10 @@ final class CreateWorkshopTest extends AbstractCommandHandlerTestCase
         $this->assertEquals($expected, $result->toArray());
 
         $this->assertInstanceOf(WorkshopEntity::class, $savedWorkshop);
-        $this->assertEquals('Y', $savedWorkshop->getIsExternal());
+        $this->assertSame('Y', $savedWorkshop->getIsExternal());
         $this->assertSame($licence, $savedWorkshop->getLicence());
         $this->assertSame($contactDetails, $savedWorkshop->getContactDetails());
 
-        $this->assertEquals('Some name', $contactDetails->getFao());
+        $this->assertSame('Some name', $contactDetails->getFao());
     }
 }

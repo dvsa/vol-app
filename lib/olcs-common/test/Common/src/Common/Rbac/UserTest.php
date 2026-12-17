@@ -27,7 +27,7 @@ final class UserTest extends TestCase
     public function testIsLocalAuthority($userType, $isLocalAuthority): void
     {
         $this->sut->setUserType($userType);
-        $this->assertEquals($isLocalAuthority, $this->sut->isLocalAuthority());
+        $this->assertSame($isLocalAuthority, $this->sut->isLocalAuthority());
     }
 
     /**
@@ -50,7 +50,7 @@ final class UserTest extends TestCase
     public function testIsNotIdentified($userType, $isNotIdentified): void
     {
         $this->sut->setUserType($userType);
-        $this->assertEquals($isNotIdentified, $this->sut->isNotIdentified());
+        $this->assertSame($isNotIdentified, $this->sut->isNotIdentified());
     }
 
     /**
@@ -81,7 +81,7 @@ final class UserTest extends TestCase
     {
         $roles = [RefData::ROLE_INTERNAL_CASE_WORKER];
         $this->sut->setRoles($roles);
-        $this->assertEquals($roles, $this->sut->getRoles());
+        $this->assertSame($roles, $this->sut->getRoles());
         $this->assertTrue($this->sut->hasRole(RefData::ROLE_INTERNAL_CASE_WORKER));
     }
 
@@ -89,7 +89,7 @@ final class UserTest extends TestCase
     {
         $roles = [RefData::ROLE_INTERNAL_CASE_WORKER];
         $this->sut->setRoles($roles);
-        $this->assertEquals($roles, $this->sut->getRoles());
+        $this->assertSame($roles, $this->sut->getRoles());
         $this->assertFalse($this->sut->hasRole(RefData::ROLE_INTERNAL_ADMIN));
     }
 

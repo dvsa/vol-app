@@ -23,26 +23,18 @@ use Olcs\FormService\Form\Lva\People\SoleTrader\ApplicationSoleTrader as Sut;
 use OlcsTest\FormService\Form\Lva\Traits\ButtonsAlterations;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\Element;
 
 final class ApplicationSoleTraderTest extends MockeryTestCase
 {
     use ButtonsAlterations;
     use AutocompleteAssertions;
 
-    /**
-     * @var ApplicationSoleTrader
-     */
-    protected $sut;
+    private ApplicationSoleTrader $sut;
 
-    /**
-     * @var FormHelperService|m
-     */
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
-    /**
-     * @var PeopleLvaService|(PeopleLvaService&m\LegacyMockInterface)|(PeopleLvaService&m\MockInterface)|m\LegacyMockInterface|m\MockInterface
-     */
-    private $peopleLvaService;
+    private PeopleLvaService&m\MockInterface $peopleLvaService;
 
     #[\Override]
     public function setUp(): void
@@ -63,8 +55,8 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
         $params['canModify'] = true;
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('has')->with('disqualify')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('disqualify');
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('disqualify')->andReturn(true);
+        $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('disqualify')->andReturnNull();
 
         $form = m::mock(Form::class);
         if ($params['location'] === 'external') {
@@ -72,8 +64,8 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
             $form->shouldReceive('get')->with('data')->andReturn($person);
         }
 
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->expects('has')->with('form-actions')->andReturn(true);
+        $form->shouldReceive('get')->with('form-actions')->times(5)->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\SoleTrader')
@@ -98,21 +90,21 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
         ];
 
         $formActions = m::mock(ElementInterface::class)
-            ->shouldReceive('get')
+            ->shouldAllowMockingMethod('get')->expects('get')
             ->with('disqualify')
             ->andReturn(
                 m::mock()
                     ->shouldReceive('setValue')
                     ->with('foo')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->getMock();
 
-        $form = m::mock();
+        $form = m::mock(Form::class);
 
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->shouldReceive('get')->with('form-actions')->times(5)->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\SoleTrader')
@@ -135,33 +127,36 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
         ];
 
         $formActions = m::mock(ElementInterface::class)
-            ->shouldReceive('get')
+            ->shouldAllowMockingMethod('get')->expects('get')
             ->with('disqualify')
             ->andReturn(
                 m::mock()
                     ->shouldReceive('setValue')
                     ->with('foo')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->getMock();
 
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('cancel');
-        $formActions->shouldReceive('get')
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('cancel')->andReturn(true);
+        $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
+        $formActions->shouldAllowMockingMethod('get')->shouldReceive('get')
             ->with('save')
             ->andReturn(
-                m::mock()
+                m::mock(Element::class)
                     ->shouldReceive('setLabel')
                     ->with('lva.external.return.link')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('removeAttribute')
                     ->with('class')
                     ->once()
+                    ->andReturnNull()
                     ->shouldReceive('setAttribute')
                     ->with('class', 'govuk-button govuk-button--secondary')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->times(3)
@@ -169,8 +164,8 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
 
         $form = m::mock(\Common\Form\Form::class);
 
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->expects('has')->with('form-actions')->andReturn(true);
+        $form->shouldReceive('get')->with('form-actions')->times(5)->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\SoleTrader')
@@ -178,7 +173,8 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
 
         $this->peopleLvaService->shouldReceive('lockPersonForm')
             ->once()
-            ->with($form, 'bar');
+            ->with($form, 'bar')
+            ->andReturnNull();
 
         $this->sut->getForm($params);
     }

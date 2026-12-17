@@ -11,11 +11,11 @@ use Dvsa\Olcs\Transfer\Query\Application\Overview;
  */
 final class OverviewTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $command = Overview::create(['id' => 111, 'foo' => 'bar', 'validateAppCompletion' => true]);
 
-        $this->assertEquals(111, $command->getId());
+        $this->assertSame(111, $command->getId());
         $this->assertTrue($command->getValidateAppCompletion());
     }
 }

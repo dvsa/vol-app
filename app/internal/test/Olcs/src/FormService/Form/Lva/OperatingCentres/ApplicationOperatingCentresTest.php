@@ -24,16 +24,13 @@ use Common\RefData;
  */
 final class ApplicationOperatingCentresTest extends MockeryTestCase
 {
-    protected $form;
+    private Form&m\MockInterface $form;
 
-    /**
-     * @var ApplicationOperatingCentres
-     */
-    protected $sut;
+    private ApplicationOperatingCentres $sut;
 
-    protected $mockFormHelper;
+    private FormHelperService&m\MockInterface $mockFormHelper;
 
-    protected $tableBuilder;
+    private TableBuilder&m\MockInterface $tableBuilder;
 
     #[\Override]
     public function setUp(): void
@@ -46,15 +43,14 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
             ->willReturnMap([['Table', $this->tableBuilder]]);
 
         $fsm = m::mock(FormServiceManager::class)->makePartial();
-        $fsm->shouldReceive('getServiceLocator')
-            ->andReturn($serviceManager);
 
         $this->form = m::mock(Form::class);
 
         $lvaApplication = m::mock(\Common\Form\Form::class);
-        $lvaApplication->shouldReceive('alterForm')
+        $lvaApplication->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
-            ->with($this->form);
+            ->with($this->form)
+            ->andReturnNull();
 
         $fsm->setService('lva-application', $lvaApplication);
 
@@ -76,8 +72,8 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
             'isPsv' => false,
             'trafficArea' => null,
             'niFlag' => null,
-            'possibleTrafficAreas' => 'POSSIBLE_TRAFFIC_AREAS',
-            'possibleEnforcementAreas' => 'POSSIBLE_ENFORCEMENT_AREAS',
+            'possibleTrafficAreas' => ['T' => 'Traffic area'],
+            'possibleEnforcementAreas' => ['E' => 'Enforcement area'],
             'licenceType' => ['id' => RefData::LICENCE_TYPE_STANDARD_INTERNATIONAL],
             'vehicleType' => ['id' => RefData::APP_VEHICLE_TYPE_MIXED],
             'totAuthLgvVehicles' => 0,
@@ -85,13 +81,16 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
 
         $this->mockPopulateFormTable([]);
 
-        $mockTaElement = m::mock(ElementInterface::class);
+        $mockTaElement = m::mock(Fieldset::class);
         $this->form->shouldReceive('get')->with('dataTrafficArea')->once()->andReturn($mockTaElement);
 
-        $mockTaElement->shouldReceive('get->setValueOptions')->with('POSSIBLE_TRAFFIC_AREAS')->once();
-        $mockTaElement->shouldReceive('remove')->with('trafficAreaSet')->once();
+        $get = m::mock(\Laminas\Form\Element\Select::class);
+        $mockTaElement->shouldReceive('get')->with('trafficArea')->once()->andReturn($get);
+        $mockTaElement->shouldReceive('get')->with('enforcementArea')->once()->andReturn($get);
+        $get->shouldReceive('setValueOptions')->with(['T' => 'Traffic area'])->once()->andReturnSelf();
+        $mockTaElement->shouldReceive('remove')->with('trafficAreaSet')->once()->andReturnNull();
 
-        $mockTaElement->shouldReceive('get->setValueOptions')->with('POSSIBLE_ENFORCEMENT_AREAS')->once();
+        $get->shouldReceive('setValueOptions')->with(['E' => 'Enforcement area'])->once()->andReturnSelf();
 
         $form = $this->sut->getForm($params);
         $this->assertSame($this->form, $form);
@@ -134,7 +133,7 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
         $this->assertSame($this->form, $this->sut->getForm($params));
     }
 
-    protected function mockPopulateFormTable(mixed $data): m\MockInterface
+    private function mockPopulateFormTable(mixed $data): m\MockInterface
     {
         $columns = [
             'noOfVehiclesRequired' => [
@@ -146,8 +145,9 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
         $table->shouldReceive('removeAction')
             ->with('schedule41')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('getColumns')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($columns)
             ->shouldReceive('setColumns')
             ->with(
@@ -157,32 +157,34 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
                     ]
                 ]
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $tableElement = m::mock(Table::class);
-        $tableElement->shouldReceive('getTable')
+        $tableElement->expects('getTable')
             ->withNoArgs()
             ->andReturn($table);
 
         $fieldset = m::mock(Fieldset::class);
-        $fieldset->shouldReceive('get')
+        $fieldset->expects('get')
             ->with('table')
             ->andReturn($tableElement);
 
-        $this->form->shouldReceive('has')
+        $this->form->expects('has')
             ->with('table')
             ->andReturnTrue();
 
         $this->form->shouldReceive('get')
-            ->with('table')
+            ->with('table')->twice()
             ->andReturn($fieldset);
 
-        $this->tableBuilder->shouldReceive('prepareTable')
+        $this->tableBuilder->expects('prepareTable')
             ->with('lva-operating-centres', $data, [])
             ->andReturn($table);
 
-        $this->mockFormHelper->shouldReceive('populateFormTable')
-            ->with($fieldset, $table);
+        $this->mockFormHelper->expects('populateFormTable')
+            ->with($fieldset, $table)
+            ->andReturnNull();
 
         return $tableElement;
     }

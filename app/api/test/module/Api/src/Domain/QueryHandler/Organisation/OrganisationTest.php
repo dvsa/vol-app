@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Organisation as OrganisationRepo;
 use Dvsa\Olcs\Api\Domain\Repository\TrafficArea as TrafficAreaRepo;
 use Dvsa\Olcs\Transfer\Query\Organisation\Organisation as Qry;
 use Mockery as m;
+use Doctrine\Common\Collections\ArrayCollection;
 
 final class OrganisationTest extends QueryHandlerTestCase
 {
@@ -27,16 +28,18 @@ final class OrganisationTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockOrganisation = m::mock(\Dvsa\Olcs\Api\Entity\Organisation\Organisation::class)->makePartial();
-        $mockOrganisation->shouldReceive('serialize')->andReturn(['foo' => 'bar']);
-        $mockOrganisation->shouldReceive('getDisqualifications->count')->andReturn(2);
-        $mockOrganisation->shouldReceive('getAllowedOperatorLocation')->andReturn('GB')->once();
+        $mockOrganisation->expects('serialize')->with(['disqualifications'])->andReturn(['foo' => 'bar']);
+        $disqualifications = m::mock(ArrayCollection::class);
+        $mockOrganisation->expects('getDisqualifications')->withNoArgs()->andReturn($disqualifications);
+        $disqualifications->expects('count')->withNoArgs()->andReturn(2);
+        $mockOrganisation->shouldReceive('getAllowedOperatorLocation')->withNoArgs()->andReturn('GB')->once();
         $mockOrganisation->expects('hasOperatorAdmin')->withNoArgs()->andReturnTrue();
 
         $mockTa = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(1)
-            ->shouldReceive('getName')
+            ->shouldReceive('getName')->withNoArgs()
             ->once()
             ->andReturn('foo')
             ->getMock();
@@ -47,7 +50,7 @@ final class OrganisationTest extends QueryHandlerTestCase
             ->andReturn([$mockTa])
             ->once();
 
-        $this->repoMap['Organisation']->shouldReceive('fetchUsingId')
+        $this->repoMap['Organisation']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockOrganisation);
 
@@ -67,16 +70,18 @@ final class OrganisationTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockOrganisation = m::mock(\Dvsa\Olcs\Api\Entity\Organisation\Organisation::class)->makePartial();
-        $mockOrganisation->shouldReceive('serialize')->andReturn(['foo' => 'bar']);
-        $mockOrganisation->shouldReceive('getDisqualifications->count')->andReturn(0);
-        $mockOrganisation->shouldReceive('getAllowedOperatorLocation')->andReturn('GB')->once();
+        $mockOrganisation->expects('serialize')->with(['disqualifications'])->andReturn(['foo' => 'bar']);
+        $disqualifications = m::mock(ArrayCollection::class);
+        $mockOrganisation->expects('getDisqualifications')->withNoArgs()->andReturn($disqualifications);
+        $disqualifications->expects('count')->withNoArgs()->andReturn(0);
+        $mockOrganisation->shouldReceive('getAllowedOperatorLocation')->withNoArgs()->andReturn('GB')->once();
         $mockOrganisation->expects('hasOperatorAdmin')->withNoArgs()->andReturnFalse();
 
         $mockTa = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(1)
-            ->shouldReceive('getName')
+            ->shouldReceive('getName')->withNoArgs()
             ->once()
             ->andReturn('foo')
             ->getMock();
@@ -87,7 +92,7 @@ final class OrganisationTest extends QueryHandlerTestCase
             ->andReturn([$mockTa])
             ->once();
 
-        $this->repoMap['Organisation']->shouldReceive('fetchUsingId')
+        $this->repoMap['Organisation']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockOrganisation);
 

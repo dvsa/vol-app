@@ -39,23 +39,23 @@ final class DownloadTest extends QueryHandlerTestCase
     public function testReturnsPresignedUrlWhenStoreSupportsIt(): void
     {
         $document = m::mock(DocumentEntity::class);
-        $document->shouldReceive('getIdentifier')->andReturn('documents/x.rtf');
+        $document->expects('getIdentifier')->withNoArgs()->andReturn('documents/x.rtf');
 
         $link = m::mock(RetrievalLinkEntity::class);
-        $link->shouldReceive('getToken')->andReturn('tok');
-        $link->shouldReceive('getRevokedAt')->with(true)->andReturn(null);
-        $link->shouldReceive('getExpiresAt')->with(true)->andReturn(new \DateTime('+1 day'));
-        $link->shouldReceive('getGateMode')->andReturn('none');
-        $link->shouldReceive('getSourceContext')->andReturn('publication:1');
+        $link->expects('getToken')->withNoArgs()->andReturn('tok');
+        $link->expects('getRevokedAt')->with(true)->andReturn(null);
+        $link->expects('getExpiresAt')->with(true)->andReturn(new \DateTime('+1 day'));
+        $link->expects('getGateMode')->withNoArgs()->andReturn('none');
+        $link->expects('getSourceContext')->withNoArgs()->andReturn('publication:1');
 
         $member = m::mock(MemberEntity::class);
-        $member->shouldReceive('getRetrievalLink')->andReturn($link);
-        $member->shouldReceive('getMemberRef')->andReturn('mref');
-        $member->shouldReceive('getDisplayFilename')->andReturn('pub.rtf');
-        $member->shouldReceive('getDocument')->andReturn($document);
+        $member->expects('getRetrievalLink')->withNoArgs()->andReturn($link);
+        $member->expects('getMemberRef')->withNoArgs()->andReturn('mref');
+        $member->shouldReceive('getDisplayFilename')->withNoArgs()->twice()->andReturn('pub.rtf');
+        $member->expects('getDocument')->withNoArgs()->andReturn($document);
 
         $this->repoMap['RetrievalLinkDocument']->shouldReceive('fetchByMemberRef')->with('mref')->once()->andReturn($member);
-        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once();
+        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once()->andReturnNull();
         $this->mockedSmServices['FileUploader']->shouldReceive('presignedGetUrl')
             ->with('documents/x.rtf', 300)->once()->andReturn('https://s3.example/presigned');
 

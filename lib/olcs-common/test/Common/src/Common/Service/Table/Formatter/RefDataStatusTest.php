@@ -71,14 +71,14 @@ final class RefDataStatusTest extends MockeryTestCase
             ->andReturn($outputStatus);
 
         //this is our status helper
-        $this->viewHelperManager->shouldReceive('get')
+        $this->viewHelperManager->shouldReceive('get')->with('status')
             ->once()
             ->andReturn($statusHelper);
 
         $this->translator
-            ->shouldReceive('translate')
+            ->expects('translate')->with('start description')
             ->andReturn($description);
 
-        $this->assertEquals($outputStatus, $this->sut->format($data, $column));
+        $this->assertSame($outputStatus, $this->sut->format($data, $column));
     }
 }

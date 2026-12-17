@@ -42,7 +42,7 @@ final class GoodsVehiclesVehicleTest extends MockeryTestCase
 
         // Mock the VehicleDiscNo
         $mockVehicleDiscNo = m::mock(VehicleDiscNo::class);
-        $mockVehicleDiscNo->shouldReceive('format')
+        $mockVehicleDiscNo->expects('format')
             ->with([
                 'bar' => 'foo',
                 'version' => 1,
@@ -68,7 +68,7 @@ final class GoodsVehiclesVehicleTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $output);
+        $this->assertSame($expected, $output);
     }
 
     public function testMapFromErrors(): void
@@ -103,8 +103,9 @@ final class GoodsVehiclesVehicleTest extends MockeryTestCase
             ->shouldReceive('setMessages')
             ->with($formMessages)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->assertEquals($expected, GoodsVehiclesVehicle::mapFromErrors($errors, $mockForm));
+        $this->assertSame($expected, GoodsVehiclesVehicle::mapFromErrors($errors, $mockForm));
     }
 }

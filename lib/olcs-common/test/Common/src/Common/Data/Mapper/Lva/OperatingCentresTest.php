@@ -33,7 +33,7 @@ final class OperatingCentresTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestMapFromResult')]
     public function testMapFromResult($result, $expected): void
     {
-        $this->assertEquals($expected, OperatingCentres::mapFromResult($result));
+        $this->assertSame($expected, OperatingCentres::mapFromResult($result));
     }
 
     /**
@@ -144,7 +144,7 @@ final class OperatingCentresTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpMapFromForm')]
     public function testMapFromForm($formData, $expected): void
     {
-        $this->assertEquals($expected, OperatingCentres::mapFromForm($formData));
+        $this->assertSame($expected, OperatingCentres::mapFromForm($formData));
     }
 
     /**
@@ -246,9 +246,9 @@ final class OperatingCentresTest extends MockeryTestCase
         ];
 
         $form = m::mock(\Laminas\Form\Form::class);
-        $form->shouldReceive('setMessages')->once()->with($expectedMessages);
+        $form->shouldReceive('setMessages')->once()->with($expectedMessages)->andReturnNull();
 
-        $this->mockFlashMsg->shouldReceive('addCurrentErrorMessage')->once()->with('unit_ERR_MSG');
+        $this->mockFlashMsg->shouldReceive('addCurrentErrorMessage')->once()->with('unit_ERR_MSG')->andReturnNull();
 
         OperatingCentres::mapFormErrors($form, $errors, $this->mockFlashMsg, $this->mockTranslator, self::LOCATION);
     }
@@ -280,10 +280,10 @@ final class OperatingCentresTest extends MockeryTestCase
     public function testMapApiErrors(): void
     {
         $this->mockTranslator
-            ->shouldReceive('translateReplace')
+            ->shouldReceive('translateReplace')->times(3)
             ->andReturnUsing(
-                static function ($key, $args) {
-                    static::assertEquals(key($args) . '_' . self::LOCATION, $key);
+                static function (string $key, array $args) {
+                    static::assertSame(key($args) . '_' . self::LOCATION, $key);
                     return self::TRANSL . current($args);
                 }
             );
@@ -302,12 +302,13 @@ final class OperatingCentresTest extends MockeryTestCase
         ];
 
         $this->mockFlashMsg
-            ->shouldReceive('addCurrentErrorMessage')->once()->with('unit_FLD_ERR_MSG')
-            ->shouldReceive('addCurrentErrorMessage')->once()->with('unit_DETACH_ERR_MSG')
-            ->shouldReceive('addCurrentErrorMessage')->once()->with('MESSAGE')
-            ->shouldReceive('addCurrentErrorMessage')->once()->with(self::TRANSL . 'unit_TA_GOODS_msg')
-            ->shouldReceive('addCurrentErrorMessage')->once()->with(self::TRANSL . 'unit_TA_PSV_msg')
-            ->shouldReceive('addCurrentErrorMessage')->once()->with(self::TRANSL . 'unit_TA_PSV_RS_msg');
+            ->shouldReceive('addCurrentErrorMessage')->once()->with('unit_FLD_ERR_MSG')->andReturnNull()
+            ->shouldReceive('addCurrentErrorMessage')->once()->with('unit_DETACH_ERR_MSG')->andReturnNull()
+            ->shouldReceive('addCurrentErrorMessage')->once()->with('MESSAGE')->andReturnNull()
+            ->shouldReceive('addCurrentErrorMessage')->once()->with(self::TRANSL . 'unit_TA_GOODS_msg')->andReturnNull()
+            ->shouldReceive('addCurrentErrorMessage')->once()->with(self::TRANSL . 'unit_TA_PSV_msg')->andReturnNull()
+            ->shouldReceive('addCurrentErrorMessage')->once()->with(self::TRANSL . 'unit_TA_PSV_RS_msg')
+            ->andReturnNull();
 
         OperatingCentres::mapApiErrors(self::LOCATION, $errors, $this->mockFlashMsg, $this->mockTranslator);
     }

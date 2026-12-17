@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Entity\Template\Template as Entity;
 use Dvsa\Olcs\Api\Entity\Template\TemplateTestData;
 use Mockery as m;
 use RuntimeException;
+use Dvsa\Olcs\Api\Entity\System\Category;
 
 /**
  * Template Entity Unit Tests
@@ -34,13 +35,13 @@ final class TemplateEntityTest extends EntityTester
         ];
 
         $templateTestData = m::mock(TemplateTestData::class);
-        $templateTestData->shouldReceive('getDecodedJson')
+        $templateTestData->expects('getDecodedJson')->withNoArgs()
             ->andReturn($decodedJson);
 
         $template = m::mock(Entity::class)->makePartial();
         $template->setTemplateTestData($templateTestData);
 
-        $this->assertEquals(
+        $this->assertSame(
             $decodedJson,
             $template->getDecodedTestData()
         );
@@ -56,7 +57,7 @@ final class TemplateEntityTest extends EntityTester
         $template->setCategoryName($categoryName);
         $template->setCategory($createLinkedCategoryEntity());
 
-        $this->assertEquals($expectedCategoryName, $template->getComputedCategoryName());
+        $this->assertSame($expectedCategoryName, $template->getComputedCategoryName());
     }
 
     public static function dpTestGetComputedCategoryName(): array
@@ -66,7 +67,7 @@ final class TemplateEntityTest extends EntityTester
 
         $createLinkedCategoryEntity = static function () use ($linkedCategoryName) {
             $linkedCategoryEntity = m::mock(Category::class);
-            $linkedCategoryEntity->shouldReceive('getDescription')
+            $linkedCategoryEntity->shouldReceive('getDescription')->withNoArgs()
                 ->andReturn($linkedCategoryName);
 
             return $linkedCategoryEntity;

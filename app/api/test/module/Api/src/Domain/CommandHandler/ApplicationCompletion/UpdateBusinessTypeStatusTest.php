@@ -24,10 +24,7 @@ use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
  */
 final class UpdateBusinessTypeStatusTest extends AbstractUpdateStatusTestCase
 {
-    /**
-     * @var Organisation
-     */
-    protected $organisation;
+    private Organisation&m\MockInterface $organisation;
 
     protected $section = 'BusinessType';
 

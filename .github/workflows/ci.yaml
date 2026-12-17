@@ -87,8 +87,10 @@ jobs:
         id: changed-lib-files
         with:
           dir_names: true
+          # every package's phpstan script runs the Mockery rules in tools/phpstan
           files: |
             lib/**
+            tools/phpstan/**
           # since_last_remote_commit: true
       - uses: tj-actions/changed-files@v47
         id: changed-asset-files

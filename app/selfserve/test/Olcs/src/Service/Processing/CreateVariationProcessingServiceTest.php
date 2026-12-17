@@ -15,6 +15,7 @@ use Laminas\Form\Element;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Service\Processing\CreateVariationProcessingService;
+use Common\Service\Cqrs\Response;
 
 /**
  * Create Variation Processing Service Test
@@ -23,16 +24,13 @@ use Olcs\Service\Processing\CreateVariationProcessingService;
  */
 final class CreateVariationProcessingServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private CreateVariationProcessingService $sut;
 
-    /** @var  m\MockInterface */
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
-    /** @var  m\MockInterface */
-    protected $annotationBuilder;
+    private AnnotationBuilder&m\MockInterface $annotationBuilder;
 
-    /** @var  m\MockInterface */
-    protected $commandService;
+    private CommandService&m\MockInterface $commandService;
 
     #[\Override]
     public function setUp(): void
@@ -52,7 +50,7 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
     {
         $form = m::mock(\Laminas\Form\Form::class);
 
-        $this->assertEquals([], $this->sut->getDataFromForm($form));
+        $this->assertSame([], $this->sut->getDataFromForm($form));
     }
 
     public function testCreateVariation(): void
@@ -62,10 +60,10 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
 
         $result = ['id' => ['application' => 111]];
 
-        $response = m::mock();
-        $response->shouldReceive('isOk')
+        $response = m::mock(Response::class);
+        $response->expects('isOk')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()->once()
             ->andReturn($result);
 
         $commandContainer = m::mock(CommandContainerInterface::class);
@@ -77,8 +75,8 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
                 function (CommandInterface $command) use ($commandContainer) {
                     $data = $command->getArrayCopy();
 
-                    $this->assertEquals(123, $data['id']);
-                    $this->assertEquals('bar', $data['licenceType']);
+                    $this->assertSame(123, $data['id']);
+                    $this->assertSame('bar', $data['licenceType']);
 
                     return $commandContainer;
                 }
@@ -89,7 +87,7 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
             ->once()
             ->andReturn($response);
 
-        $this->assertEquals(111, $this->sut->createVariation($licenceId, $data));
+        $this->assertSame(111, $this->sut->createVariation($licenceId, $data));
     }
 
     public function testGetForm(): void
@@ -101,23 +99,24 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
         $mockForm = m::mock(Form::class);
 
         // Expectations
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('GenericConfirmation', $mockRequest)
             ->andReturn($mockForm);
 
-        $mockRequest->shouldReceive('isPost')
+        $mockRequest->expects('isPost')->withNoArgs()
             ->andReturn(false);
 
-        $mockForm->shouldReceive('get')
+        $mockForm->expects('get')
             ->with('form-actions')
             ->andReturn(
                 m::mock(Element::class)
-                ->shouldReceive('get')
+                ->shouldAllowMockingMethod('get')->expects('get')
                 ->with('submit')
                 ->andReturn(
                     m::mock()
-                    ->shouldReceive('setLabel')
+                    ->expects('setLabel')
                     ->with('save.continue.button')
+                    ->andReturnNull()
                     ->getMock()
                 )->getMock()
             );
@@ -135,27 +134,29 @@ final class CreateVariationProcessingServiceTest extends MockeryTestCase
         $mockForm = m::mock(Form::class);
 
         // Expectations
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('GenericConfirmation', $mockRequest)
             ->andReturn($mockForm);
 
-        $mockRequest->shouldReceive('isPost')
+        $mockRequest->expects('isPost')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('getPost')
+            ->shouldReceive('getPost')->withNoArgs()->once()
             ->andReturn($postData);
 
-        $mockForm->shouldReceive('setData')
+        $mockForm->expects('setData')
             ->with($postData)
+            ->andReturnNull()
             ->shouldReceive('get')
-            ->with('form-actions')
+            ->with('form-actions')->once()
             ->andReturn(
                 m::mock(Element::class)
-                ->shouldReceive('get')
+                ->shouldAllowMockingMethod('get')->expects('get')
                 ->with('submit')
                 ->andReturn(
                     m::mock()
-                    ->shouldReceive('setLabel')
+                    ->expects('setLabel')
                     ->with('save.continue.button')
+                    ->andReturnNull()
                     ->getMock()
                 )->getMock()
             );

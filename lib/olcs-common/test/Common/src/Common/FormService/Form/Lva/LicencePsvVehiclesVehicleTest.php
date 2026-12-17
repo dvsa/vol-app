@@ -7,6 +7,12 @@ namespace CommonTest\Common\FormService\Form\Lva;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\LicencePsvVehiclesVehicle;
+use Laminas\Form\FieldsetInterface;
+use Common\FormService\Form\Lva\GenericVehiclesVehicle;
+use Laminas\Form\Element\DateTimeSelect;
+use Laminas\Form\Element\DateSelect;
+use Common\Service\Helper\FormHelperService;
+use Common\FormService\FormServiceManager;
 
 /**
  * Licence Psv Vehicles Vehicle Test
@@ -15,11 +21,11 @@ use Common\FormService\Form\Lva\LicencePsvVehiclesVehicle;
  */
 final class LicencePsvVehiclesVehicleTest extends MockeryTestCase
 {
-    protected $sut;
+    private LicencePsvVehiclesVehicle $sut;
 
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
-    protected $formService;
+    private FormServiceManager&m\MockInterface $formService;
 
     #[\Override]
     protected function setUp(): void
@@ -41,51 +47,52 @@ final class LicencePsvVehiclesVehicleTest extends MockeryTestCase
 
         // Mocks
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockPsvVehiclesVehicle = m::mock('\Common\FormService\FormServiceInterface');
-        $mockGenericVehiclesVehicle = m::mock('\Common\FormService\FormServiceInterface');
+        $mockPsvVehiclesVehicle = m::mock();
+        $mockGenericVehiclesVehicle = m::mock(GenericVehiclesVehicle::class);
 
         $this->formService->setService('lva-psv-vehicles-vehicle', $mockPsvVehiclesVehicle);
         $this->formService->setService('lva-generic-vehicles-vehicle', $mockGenericVehiclesVehicle);
 
         $mockPsvVehiclesVehicle->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $mockGenericVehiclesVehicle->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm, $params);
+            ->with($mockForm, $params)
+            ->andReturnNull();
 
         // <<-- START SUT::alterForm
 
-        $mockLicenceVehicle = m::mock(\Laminas\Form\ElementInterface::class);
-        $mockSpecifiedDate = m::mock();
+        $mockLicenceVehicle = m::mock(FieldsetInterface::class);
+        $mockSpecifiedDate = m::mock(DateTimeSelect::class);
 
         // Expectations
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('Lva\PsvVehiclesVehicle', $mockRequest)
             ->andReturn($mockForm)
             ->shouldReceive('remove')
-            ->with($mockForm, 'licence-vehicle->discNo')
+            ->with($mockForm, 'licence-vehicle->discNo')->once()->andReturnNull()
             ->shouldReceive('enableDateTimeElement')
             ->with($mockSpecifiedDate)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $mockForm->shouldReceive('get')
+        $mockForm->expects('get')
             ->with('licence-vehicle')
             ->andReturn($mockLicenceVehicle);
 
-        $mockLicenceVehicle->shouldReceive('get')
+        $mockLicenceVehicle->expects('get')
             ->with('specifiedDate')
             ->andReturn($mockSpecifiedDate);
 
-        $this->formHelper->shouldReceive('enableDateElement')
-            ->with($mockSpecifiedDate);
-
         // <<-- END SUT::alterForm
 
-        $this->formHelper->shouldReceive('remove')
-            ->with($mockForm, 'vehicle-history-table');
+        $this->formHelper->expects('remove')
+            ->with($mockForm, 'vehicle-history-table')
+            ->andReturnNull();
 
         $form = $this->sut->getForm($mockRequest, $params);
 
@@ -103,8 +110,8 @@ final class LicencePsvVehiclesVehicleTest extends MockeryTestCase
 
         // Mocks
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockPsvVehiclesVehicle = m::mock('\Common\FormService\FormServiceInterface');
-        $mockGenericVehiclesVehicle = m::mock('\Common\FormService\FormServiceInterface');
+        $mockPsvVehiclesVehicle = m::mock();
+        $mockGenericVehiclesVehicle = m::mock(GenericVehiclesVehicle::class);
 
         $this->formService->setService('lva-psv-vehicles-vehicle', $mockPsvVehiclesVehicle);
         $this->formService->setService('lva-generic-vehicles-vehicle', $mockGenericVehiclesVehicle);
@@ -113,41 +120,42 @@ final class LicencePsvVehiclesVehicleTest extends MockeryTestCase
 
         $mockPsvVehiclesVehicle->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $mockGenericVehiclesVehicle->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm, $params);
+            ->with($mockForm, $params)
+            ->andReturnNull();
 
         // <<-- START SUT::alterForm
 
-        $mockLicenceVehicle = m::mock(\Laminas\Form\ElementInterface::class);
-        $mockSpecifiedDate = m::mock();
+        $mockLicenceVehicle = m::mock(FieldsetInterface::class);
+        $mockSpecifiedDate = m::mock(DateTimeSelect::class);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('Lva\PsvVehiclesVehicle', $mockRequest)
             ->andReturn($mockForm)
             ->shouldReceive('remove')
-            ->with($mockForm, 'licence-vehicle->discNo')
+            ->with($mockForm, 'licence-vehicle->discNo')->once()->andReturnNull()
             ->shouldReceive('enableDateTimeElement')
             ->with($mockSpecifiedDate)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockForm->shouldReceive('get')
-            ->with('licence-vehicle')
+            ->with('licence-vehicle')->twice()
             ->andReturn($mockLicenceVehicle);
 
         $mockSpecifiedDate->shouldReceive('setShouldCreateEmptyOption')
             ->with(false)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $mockLicenceVehicle->shouldReceive('get')
-            ->with('specifiedDate')
+            ->with('specifiedDate')->twice()
             ->andReturn($mockSpecifiedDate);
-
-        $this->formHelper->shouldReceive('enableDateElement')
-            ->with($mockSpecifiedDate);
 
         // <<-- END SUT::alterForm
 
@@ -167,8 +175,8 @@ final class LicencePsvVehiclesVehicleTest extends MockeryTestCase
 
         // Mocks
         $mockForm = m::mock(\Common\Form\Form::class);
-        $mockPsvVehiclesVehicle = m::mock('\Common\FormService\FormServiceInterface');
-        $mockGenericVehiclesVehicle = m::mock('\Common\FormService\FormServiceInterface');
+        $mockPsvVehiclesVehicle = m::mock();
+        $mockGenericVehiclesVehicle = m::mock(GenericVehiclesVehicle::class);
 
         $this->formService->setService('lva-psv-vehicles-vehicle', $mockPsvVehiclesVehicle);
         $this->formService->setService('lva-generic-vehicles-vehicle', $mockGenericVehiclesVehicle);
@@ -176,70 +184,73 @@ final class LicencePsvVehiclesVehicleTest extends MockeryTestCase
         // Expectations
         $mockPsvVehiclesVehicle->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $mockGenericVehiclesVehicle->shouldReceive('alterForm')
             ->once()
-            ->with($mockForm, $params);
+            ->with($mockForm, $params)
+            ->andReturnNull();
 
         // <<-- START SUT::alterForm
 
-        $mockLicenceVehicle = m::mock(\Laminas\Form\ElementInterface::class);
-        $mockSpecifiedDate = m::mock();
-        $mockRemovalDate = m::mock();
+        $mockLicenceVehicle = m::mock(FieldsetInterface::class);
+        $mockSpecifiedDate = m::mock(DateTimeSelect::class);
+        $mockRemovalDate = m::mock(DateSelect::class);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('Lva\PsvVehiclesVehicle', $mockRequest)
             ->andReturn($mockForm)
             ->shouldReceive('remove')
-            ->with($mockForm, 'licence-vehicle->discNo')
+            ->with($mockForm, 'licence-vehicle->discNo')->once()->andReturnNull()
             ->shouldReceive('enableDateTimeElement')
             ->with($mockSpecifiedDate)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $mockForm->shouldReceive('get')
-            ->with('licence-vehicle')
+            ->with('licence-vehicle')->times(5)
             ->andReturn($mockLicenceVehicle);
 
         $mockSpecifiedDate->shouldReceive('setShouldCreateEmptyOption')
             ->with(false)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $mockRemovalDate->shouldReceive('setShouldCreateEmptyOption')
             ->with(false)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $mockLicenceVehicle->shouldReceive('get')
-            ->with('specifiedDate')
+            ->with('specifiedDate')->twice()
             ->andReturn($mockSpecifiedDate)
             ->shouldReceive('get')
-            ->with('removalDate')
+            ->with('removalDate')->twice()
             ->andReturn($mockRemovalDate);
-
-        $this->formHelper->shouldReceive('enableDateElement')
-            ->with($mockSpecifiedDate);
 
         // <<-- END SUT::alterForm
 
-        $mockData = m::mock(\Laminas\Form\ElementInterface::class);
+        $mockData = m::mock(FieldsetInterface::class);
 
-        $mockForm->shouldReceive('get')
+        $mockForm->expects('get')
             ->with('data')
             ->andReturn($mockData);
 
-        $mockData->shouldReceive('has')
+        $mockData->expects('has')
             ->with('makeModel')
             ->andReturn(true);
 
-        $this->formHelper->shouldReceive('disableElement')
+        $this->formHelper->expects('disableElement')
             ->with($mockForm, 'data->vrm')
+            ->andReturnNull()
             ->shouldReceive('disableElement')
-            ->with($mockForm, 'data->makeModel')
+            ->with($mockForm, 'data->makeModel')->once()->andReturnNull()
             ->shouldReceive('disableElements')
-            ->with($mockLicenceVehicle)
+            ->with($mockLicenceVehicle)->once()->andReturnNull()
             ->shouldReceive('enableDateElement')
-            ->with($mockRemovalDate);
+            ->with($mockRemovalDate)->once()->andReturnNull();
 
         $form = $this->sut->getForm($mockRequest, $params);
 

@@ -9,6 +9,7 @@ use Common\Service\Helper\FormHelperService;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\FieldsetInterface;
 
 /**
  * Taxi Phv Test
@@ -17,15 +18,9 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class TaxiPhvTest extends MockeryTestCase
 {
-    /**
-     * @var TaxiPhv
-     */
-    private $sut;
+    private TaxiPhv $sut;
 
-    /**
-     * @var FormHelperService
-     */
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void
@@ -38,16 +33,14 @@ final class TaxiPhvTest extends MockeryTestCase
 
     public function testGetForm(): void
     {
-        $formActions = m::mock(\Laminas\Form\ElementInterface::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
+        $formActions = m::mock(FieldsetInterface::class);
+        $formActions->expects('has')->with('cancel')->andReturn(true);
 
-        $formActions->shouldReceive('remove')->with('save');
-        $formActions->shouldReceive('remove')->with('cancel');
+        $formActions->expects('remove')->with('cancel')->andReturnNull();
 
         $form = m::mock(\Common\Form\Form::class);
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->expects('has')->with('form-actions')->andReturn(true);
+        $form->expects('get')->with('form-actions')->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()->with('Lva\TaxiPhv')
             ->andReturn($form);

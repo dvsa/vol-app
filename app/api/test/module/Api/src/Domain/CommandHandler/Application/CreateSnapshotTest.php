@@ -54,7 +54,7 @@ final class CreateSnapshotTest extends AbstractCommandHandlerTestCase
     ): void {
         $isInternal = !$isExternal;
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('isGranted')
+            ->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn($isInternal);
         $command = Cmd::create(['id' => 111, 'event' => $event]);
@@ -67,18 +67,18 @@ final class CreateSnapshotTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->setIsVariation($isVariation);
         $application->setLicence($licence);
-        $application->shouldReceive('isGoods')
+        $application->expects('isGoods')->withNoArgs()
             ->andReturn($isGoods)
-            ->shouldReceive('isRealUpgrade')
+            ->shouldReceive('isRealUpgrade')->withNoArgs()
             ->andReturn($isRealUpgrade)
-            ->shouldReceive('isSpecialRestricted')
+            ->shouldReceive('isSpecialRestricted')->withNoArgs()
             ->andReturn($isSpecialRestricted);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->mockedSmServices['ReviewSnapshot']->shouldReceive('generate')
+        $this->mockedSmServices['ReviewSnapshot']->expects('generate')
             ->with($application, $isInternal)
             ->andReturn('<markup>');
 
@@ -117,13 +117,13 @@ final class CreateSnapshotTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithoutEvent(): void
     {
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('isGranted')
+            ->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(false);
         $this->expectException(ValidationException::class);
@@ -139,18 +139,16 @@ final class CreateSnapshotTest extends AbstractCommandHandlerTestCase
         $application->setId(111);
         $application->setIsVariation(true);
         $application->setLicence($licence);
-        $application->shouldReceive('isGoods')
+        $application->expects('isGoods')->withNoArgs()
             ->andReturn(true)
-            ->shouldReceive('isRealUpgrade')
-            ->andReturn(true)
-            ->shouldReceive('isSpecialRestricted')
-            ->andReturn(false);
+            ->shouldReceive('isRealUpgrade')->withNoArgs()->once()
+            ->andReturn(true);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
-        $this->mockedSmServices['ReviewSnapshot']->shouldReceive('generate')
+        $this->mockedSmServices['ReviewSnapshot']->expects('generate')
             ->with($application, false)
             ->andReturn('<markup>');
 

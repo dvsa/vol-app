@@ -19,6 +19,7 @@ use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
+use Dvsa\Olcs\Api\Service\FeesHelperService;
 
 /**
  * Reset Fees Test
@@ -29,7 +30,7 @@ final class ResetFeesTest extends AbstractCommandHandlerTestCase
 {
     public function setUp(): void
     {
-        $mockFeesHelperService = m::mock(FeesHelper::class);
+        $mockFeesHelperService = m::mock(FeesHelperService::class);
         $this->mockedSmServices = [
             AuthorizationService::class => m::mock(AuthorizationService::class)->makePartial(),
         ];
@@ -38,14 +39,7 @@ final class ResetFeesTest extends AbstractCommandHandlerTestCase
         $this->mockRepo('Fee', Repository\FeeType::class);
 
         /** @var UserEntity $mockUser */
-        $mockUser = m::mock(UserEntity::class)
-            ->shouldReceive('getLoginId')
-            ->andReturn('bob')
-            ->getMock();
-
-        $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
-            ->andReturn($mockUser);
+        $mockUser = m::mock(UserEntity::class);
 
         parent::setUp();
     }
@@ -62,11 +56,11 @@ final class ResetFeesTest extends AbstractCommandHandlerTestCase
 
         $this->refData = [
             FeeEntity::STATUS_OUTSTANDING => m::mock(RefData::class)
-                ->shouldReceive('getDescription')
+                ->expects('getDescription')->withNoArgs()
                 ->andReturn('Outstanding')
                 ->getMock(),
             FeeEntity::STATUS_CANCELLED => m::mock(RefData::class)
-                ->shouldReceive('getDescription')
+                ->expects('getDescription')->withNoArgs()
                 ->andReturn('Cancelled')
                 ->getMock(),
         ];
@@ -82,8 +76,8 @@ final class ResetFeesTest extends AbstractCommandHandlerTestCase
             'fees' => [$fee1, $fee2],
         ];
 
-        $fee1->shouldReceive('isBalancingFee')->andReturn(false);
-        $fee2->shouldReceive('isBalancingFee')->andReturn(true);
+        $fee1->expects('isBalancingFee')->withNoArgs()->andReturn(false);
+        $fee2->expects('isBalancingFee')->withNoArgs()->andReturn(true);
 
         $command = Cmd::create($data);
 
@@ -91,9 +85,11 @@ final class ResetFeesTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->once()
             ->with($fee1)
+            ->andReturnNull()
             ->shouldReceive('save')
             ->once()
-            ->with($fee2);
+            ->with($fee2)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -105,6 +101,6 @@ final class ResetFeesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

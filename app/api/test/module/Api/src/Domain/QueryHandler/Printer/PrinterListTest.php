@@ -37,7 +37,7 @@ final class PrinterListTest extends QueryHandlerTestCase
         $query = Query::create(['id' => 1]);
 
         $mockPrinter = m::mock();
-        $mockPrinter->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockPrinter->shouldReceive('serialize')->with([])->once()->andReturn('foo');
 
         $this->repoMap['Printer']
             ->shouldReceive('fetchList')

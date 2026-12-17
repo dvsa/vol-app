@@ -96,7 +96,7 @@ final class CreateProposeToRevokeTest extends AbstractCommandHandlerTestCase
                         $savedProposeToRevoke->getPtrAgreedDate()->format('Y-m-d')
                     );
                     $this->assertSame($data['closedDate'], $savedProposeToRevoke->getClosedDate()->format('Y-m-d'));
-                    $this->assertEquals($data['comment'], $savedProposeToRevoke->getComment());
+                    $this->assertSame($data['comment'], $savedProposeToRevoke->getComment());
                 }
             );
 
@@ -119,6 +119,6 @@ final class CreateProposeToRevokeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

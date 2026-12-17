@@ -15,7 +15,7 @@ final class AddressTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testFormat(mixed $data, mixed $column, mixed $expected): void
     {
-        $this->assertEquals($expected, Address::format($data, $column));
+        $this->assertSame($expected, Address::format($data, $column));
     }
 
     /**

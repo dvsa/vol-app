@@ -25,12 +25,12 @@ final class PhoneRequiredTest extends MockeryTestCase
     {
         /** @var PhoneRequired $sut */
         $sut = m::mock(PhoneRequired::class)->makePartial()
-            ->shouldReceive('getName')->once()->andReturn('unit_Name')
+            ->shouldReceive('getName')->withNoArgs()->once()->andReturn('unit_Name')
             ->getMock();
 
         $actual = $sut->getInputSpecification();
 
-        $this->assertEquals('unit_Name', $actual['name']);
+        $this->assertSame('unit_Name', $actual['name']);
         $this->assertTrue($actual['required']);
         $this->assertSame([
             \Laminas\Validator\NotEmpty::class,

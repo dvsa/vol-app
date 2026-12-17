@@ -25,19 +25,19 @@ final class DateSelectTest extends \PHPUnit\Framework\TestCase
 
         $spec = $this->sut->getInputSpecification();
 
-        $this->assertEquals('foo', $spec['name']);
-        $this->assertEquals(null, $spec['required']);
+        $this->assertSame('foo', $spec['name']);
+        $this->assertSame(null, $spec['required']);
         $this->assertCount(1, $spec['validators']);
         $this->assertCount(1, $spec['filters']);
 
         $validator = $spec['validators'][0];
 
         $this->assertInstanceOf(\Laminas\Validator\Date::class, $validator);
-        $this->assertEquals('Y-m-d', $validator->getFormat());
+        $this->assertSame('Y-m-d', $validator->getFormat());
 
         $validatorMessageTemplates = $validator->getMessageTemplates();
         $this->assertArrayHasKey(DateValidator::FALSEFORMAT, $validatorMessageTemplates);
-        $this->assertEquals(
+        $this->assertSame(
             "The input does not fit the date format 'DD MM YYYY'",
             $validatorMessageTemplates[DateValidator::FALSEFORMAT]
         );
@@ -46,11 +46,11 @@ final class DateSelectTest extends \PHPUnit\Framework\TestCase
         $this->assertNull($spec['filters'][0]['options']['callback']('foo'));
         $this->assertNull($spec['filters'][0]['options']['callback'](['year' => '2015']));
         $this->assertNull($spec['filters'][0]['options']['callback'](['year' => '2015', 'month' => '02']));
-        $this->assertEquals(
+        $this->assertSame(
             '2015-02-01',
             $spec['filters'][0]['options']['callback'](['year' => '2015', 'month' => '02', 'day' => '01'])
         );
-        $this->assertEquals('date-hint', $this->sut->getOption('hint'));
+        $this->assertSame('date-hint', $this->sut->getOption('hint'));
     }
 
     public function testSetOptionsMinAndMaxYear(): void
@@ -64,8 +64,8 @@ final class DateSelectTest extends \PHPUnit\Framework\TestCase
 
         $this->sut->setOptions($options);
 
-        $this->assertEquals(($year + 5), $this->sut->getMaxYear());
-        $this->assertEquals(($year - 5), $this->sut->getMinYear());
+        $this->assertSame(($year + 5), $this->sut->getMaxYear());
+        $this->assertSame(($year - 5), $this->sut->getMinYear());
     }
 
     public function testSetOptionsMaxYear(): void
@@ -78,7 +78,7 @@ final class DateSelectTest extends \PHPUnit\Framework\TestCase
 
         $this->sut->setOptions($options);
 
-        $this->assertEquals(($year + 5), $this->sut->getMaxYear());
+        $this->assertSame(($year + 5), $this->sut->getMaxYear());
         $this->assertEquals($year, $this->sut->getMinYear());
     }
 
@@ -93,7 +93,7 @@ final class DateSelectTest extends \PHPUnit\Framework\TestCase
         $this->sut->setOptions($options);
 
         $this->assertEquals($year, $this->sut->getMaxYear());
-        $this->assertEquals(($year - 5), $this->sut->getMinYear());
+        $this->assertSame(($year - 5), $this->sut->getMinYear());
     }
 
     public function testSetOptionsDefaultDateNow(): void
@@ -105,8 +105,8 @@ final class DateSelectTest extends \PHPUnit\Framework\TestCase
 
         $this->sut->setOptions($options);
 
-        $this->assertEquals(date('Y-m-d'), $this->sut->getValue());
-        $this->assertEquals('unit_Hint', $this->sut->getOption('hint'));
+        $this->assertSame(date('Y-m-d'), $this->sut->getValue());
+        $this->assertSame('unit_Hint', $this->sut->getOption('hint'));
     }
 
     public function testSetOptionsDefaultDate(): void
@@ -117,6 +117,6 @@ final class DateSelectTest extends \PHPUnit\Framework\TestCase
 
         $this->sut->setOptions($options);
 
-        $this->assertEquals(date('Y-m-d', strtotime('+3 months')), $this->sut->getValue());
+        $this->assertSame(date('Y-m-d', strtotime('+3 months')), $this->sut->getValue());
     }
 }

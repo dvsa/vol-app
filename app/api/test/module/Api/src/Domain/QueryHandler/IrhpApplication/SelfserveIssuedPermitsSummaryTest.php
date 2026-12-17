@@ -30,11 +30,11 @@ final class SelfserveIssuedPermitsSummaryTest extends QueryHandlerTestCase
             'row3',
         ];
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchSelfserveIssuedPermitsSummary')
+        $this->repoMap['IrhpApplication']->expects('fetchSelfserveIssuedPermitsSummary')
             ->with($organisationId)
             ->andReturn($rows);
 
         $result = $this->sut->handleQuery(SelfserveIssuedPermitsSummaryQry::create(['organisation' => $organisationId]));
-        $this->assertEquals($rows, $result);
+        $this->assertSame($rows, $result);
     }
 }

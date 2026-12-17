@@ -47,14 +47,14 @@ final class CognitoAdapterTest extends MockeryTestCase
     {
         // Setup
         $mockToken = m::mock(\Dvsa\Contracts\Auth\AccessTokenInterface::class);
-        $mockToken->shouldReceive('getIdToken')->andReturn('idToken');
-        $mockToken->shouldReceive('getToken')->andReturn('accessToken');
-        $mockToken->shouldReceive('getRefreshToken')->andReturn('refreshToken');
+        $mockToken->shouldReceive('getIdToken')->withNoArgs()->twice()->andReturn('idToken');
+        $mockToken->shouldReceive('getToken')->withNoArgs()->twice()->andReturn('accessToken');
+        $mockToken->expects('getRefreshToken')->withNoArgs()->andReturn('refreshToken');
 
         $mockClient = m::mock(Client::class);
-        $mockClient->shouldReceive('authenticate')->andReturn($mockToken);
-        $mockClient->shouldReceive('decodeToken')->andReturn([]);
-        $mockClient->shouldReceive('getResourceOwner')
+        $mockClient->expects('authenticate')->with('identity', 'credential')->andReturn($mockToken);
+        $mockClient->shouldReceive('decodeToken')->twice()->andReturn([]);
+        $mockClient->expects('getResourceOwner')
             ->andReturn(m::mock(ResourceOwnerInterface::class));
 
         $sut = new CognitoAdapter($mockClient);
@@ -65,7 +65,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $result = $sut->authenticate();
 
         // Assert
-        $this->assertEquals(Result::SUCCESS, $result->getCode());
+        $this->assertSame(Result::SUCCESS, $result->getCode());
         $this->assertArrayHasKey('Token', $result->getIdentity());
         $this->assertArrayHasKey('AccessToken', $result->getIdentity());
         $this->assertArrayHasKey('IdToken', $result->getIdentity());
@@ -77,7 +77,7 @@ final class CognitoAdapterTest extends MockeryTestCase
     {
         // Setup
         $mockClient = m::mock(Client::class);
-        $mockClient->shouldReceive('authenticate')->andThrow(InvalidTokenException::class);
+        $mockClient->expects('authenticate')->with('identity', 'credential')->andThrow(InvalidTokenException::class);
 
         $sut = new CognitoAdapter($mockClient);
         $sut->setIdentity('identity');
@@ -87,7 +87,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $result = $sut->authenticate();
 
         // Assert
-        $this->assertEquals(Result::FAILURE, $result->getCode());
+        $this->assertSame(Result::FAILURE, $result->getCode());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('authenticateCognitoIdentityProviderExceptionDataProvider')]
@@ -99,10 +99,11 @@ final class CognitoAdapterTest extends MockeryTestCase
     ): void {
         // Setup
         $previousException = m::mock(CognitoIdentityProviderException::class);
-        $previousException->expects('getAwsErrorCode')->andReturn($awsErrorCode);
+        $previousException->expects('getAwsErrorCode')->withNoArgs()->andReturn($awsErrorCode);
 
         $mockClient = m::mock(Client::class);
-        $mockClient->shouldReceive('authenticate')->andThrow(new ClientException($awsErrorMessage, 0, $previousException));
+        $mockClient->expects('authenticate')
+            ->with('identity', 'credential')->andThrow(new ClientException($awsErrorMessage, 0, $previousException));
 
         $sut = new CognitoAdapter($mockClient);
         $sut->setIdentity('identity');
@@ -112,7 +113,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $result = $sut->authenticate();
 
         // Assert
-        $this->assertEquals($expectedResultCode, $result->getCode());
+        $this->assertSame($expectedResultCode, $result->getCode());
     }
 
     public static function authenticateCognitoIdentityProviderExceptionDataProvider(): \Iterator
@@ -144,7 +145,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $exception->setSession('session');
 
         $mockClient = m::mock(Client::class);
-        $mockClient->shouldReceive('authenticate')->andThrow($exception);
+        $mockClient->expects('authenticate')->with('identity', 'credential')->andThrow($exception);
 
         $sut = new CognitoAdapter($mockClient);
         $sut->setIdentity('identity');
@@ -154,7 +155,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $result = $sut->authenticate();
 
         // Assert
-        $this->assertEquals(CognitoAdapter::SUCCESS_WITH_CHALLENGE, $result->getCode());
+        $this->assertSame(CognitoAdapter::SUCCESS_WITH_CHALLENGE, $result->getCode());
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -162,20 +163,23 @@ final class CognitoAdapterTest extends MockeryTestCase
     {
         // Setup
         $mockToken = m::mock(\Dvsa\Contracts\Auth\AccessTokenInterface::class);
-        $mockToken->shouldReceive('getIdToken')->andReturn('idToken');
-        $mockToken->shouldReceive('getToken')->andReturn('accessToken');
-        $mockToken->shouldReceive('getRefreshToken')->andReturn('refreshToken');
+        $mockToken->shouldReceive('getIdToken')->withNoArgs()->twice()->andReturn('idToken');
+        $mockToken->shouldReceive('getToken')->withNoArgs()->twice()->andReturn('accessToken');
+        $mockToken->expects('getRefreshToken')->withNoArgs()->andReturn('refreshToken');
 
         $mockClient = m::mock(Client::class);
-        $mockClient->shouldReceive('responseToAuthChallenge')->andReturn($mockToken);
-        $mockClient->shouldReceive('decodeToken')->andReturn([]);
-        $mockClient->shouldReceive('getResourceOwner')
+        $mockClient->expects('responseToAuthChallenge')->andReturn($mockToken);
+        $mockClient->shouldReceive('decodeToken')->twice()->andReturn([]);
+        $mockClient->expects('getResourceOwner')
             ->andReturn(m::mock(ResourceOwnerInterface::class));
 
         $previousException = m::mock(AwsException::class);
-        $previousException->expects('getAwsErrorCode')->andReturn(CognitoAdapter::EXCEPTION_NOT_AUTHORIZED);
-        $previousException->expects('getAwsErrorMessage')->andReturn(CognitoAdapter::MESSAGE_INCORRECT_USERNAME_OR_PASSWORD);
-        $mockClient->shouldReceive('authenticate')->andThrow(new ClientException('', 0, $previousException));
+        $previousException->expects('getAwsErrorCode')
+            ->withNoArgs()->andReturn(CognitoAdapter::EXCEPTION_NOT_AUTHORIZED);
+        $previousException->expects('getAwsErrorMessage')
+            ->withNoArgs()->andReturn(CognitoAdapter::MESSAGE_INCORRECT_USERNAME_OR_PASSWORD);
+        $mockClient->expects('authenticate')
+            ->with('username', 'newPassword')->andThrow(new ClientException('', 0, $previousException));
 
         $sut = new CognitoAdapter($mockClient);
 
@@ -195,13 +199,16 @@ final class CognitoAdapterTest extends MockeryTestCase
     {
         // Setup
         $mockClient = m::mock(Client::class);
-        $mockClient->shouldReceive('responseToAuthChallenge')
+        $mockClient->expects('responseToAuthChallenge')
             ->andThrow(InvalidTokenException::class);
 
         $previousException = m::mock(AwsException::class);
-        $previousException->expects('getAwsErrorCode')->andReturn(CognitoAdapter::EXCEPTION_NOT_AUTHORIZED);
-        $previousException->expects('getAwsErrorMessage')->andReturn(CognitoAdapter::MESSAGE_INCORRECT_USERNAME_OR_PASSWORD);
-        $mockClient->shouldReceive('authenticate')->andThrow(new ClientException('', 0, $previousException));
+        $previousException->expects('getAwsErrorCode')
+            ->withNoArgs()->andReturn(CognitoAdapter::EXCEPTION_NOT_AUTHORIZED);
+        $previousException->expects('getAwsErrorMessage')
+            ->withNoArgs()->andReturn(CognitoAdapter::MESSAGE_INCORRECT_USERNAME_OR_PASSWORD);
+        $mockClient->expects('authenticate')
+            ->with('username', 'newPassword')->andThrow(new ClientException('', 0, $previousException));
 
         $sut = new CognitoAdapter($mockClient);
 
@@ -222,12 +229,15 @@ final class CognitoAdapterTest extends MockeryTestCase
         $exception->setSession('session');
 
         $mockClient = m::mock(Client::class);
-        $mockClient->shouldReceive('responseToAuthChallenge')->andThrow($exception);
+        $mockClient->expects('responseToAuthChallenge')->andThrow($exception);
 
         $previousException = m::mock(AwsException::class);
-        $previousException->expects('getAwsErrorCode')->andReturn(CognitoAdapter::EXCEPTION_NOT_AUTHORIZED);
-        $previousException->expects('getAwsErrorMessage')->andReturn(CognitoAdapter::MESSAGE_INCORRECT_USERNAME_OR_PASSWORD);
-        $mockClient->shouldReceive('authenticate')->andThrow(new ClientException('', 0, $previousException));
+        $previousException->expects('getAwsErrorCode')
+            ->withNoArgs()->andReturn(CognitoAdapter::EXCEPTION_NOT_AUTHORIZED);
+        $previousException->expects('getAwsErrorMessage')
+            ->withNoArgs()->andReturn(CognitoAdapter::MESSAGE_INCORRECT_USERNAME_OR_PASSWORD);
+        $mockClient->expects('authenticate')
+            ->with('username', 'newPassword')->andThrow(new ClientException('', 0, $previousException));
 
         $sut = new CognitoAdapter($mockClient);
 
@@ -244,16 +254,19 @@ final class CognitoAdapterTest extends MockeryTestCase
     {
         // Setup
         $previousException = m::mock(AwsException::class);
-        $previousException->expects('getAwsErrorCode')->andReturn($awsErrorCode);
+        $previousException->expects('getAwsErrorCode')->withNoArgs()->andReturn($awsErrorCode);
 
         $mockClient = m::mock(Client::class);
-        $mockClient->shouldReceive('responseToAuthChallenge')
+        $mockClient->expects('responseToAuthChallenge')
             ->andThrow(new ClientException('null', 0, $previousException));
 
         $previousException = m::mock(AwsException::class);
-        $previousException->expects('getAwsErrorCode')->andReturn(CognitoAdapter::EXCEPTION_NOT_AUTHORIZED);
-        $previousException->expects('getAwsErrorMessage')->andReturn(CognitoAdapter::MESSAGE_INCORRECT_USERNAME_OR_PASSWORD);
-        $mockClient->shouldReceive('authenticate')->andThrow(new ClientException('', 0, $previousException));
+        $previousException->expects('getAwsErrorCode')
+            ->withNoArgs()->andReturn(CognitoAdapter::EXCEPTION_NOT_AUTHORIZED);
+        $previousException->expects('getAwsErrorMessage')
+            ->withNoArgs()->andReturn(CognitoAdapter::MESSAGE_INCORRECT_USERNAME_OR_PASSWORD);
+        $mockClient->expects('authenticate')
+            ->with('username', 'newPassword')->andThrow(new ClientException('', 0, $previousException));
 
         $sut = new CognitoAdapter($mockClient);
 
@@ -281,7 +294,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $exception->setSession('session');
 
         $mockClient = m::mock(Client::class);
-        $mockClient->shouldReceive('authenticate')->andThrow($exception);
+        $mockClient->expects('authenticate')->with('username', 'newPassword')->andThrow($exception);
 
         $sut = new CognitoAdapter($mockClient);
 
@@ -297,10 +310,12 @@ final class CognitoAdapterTest extends MockeryTestCase
     public function changedExpiredPasswordReturnsGeneralFailureResultWhenAuthenticateThrowsClientError(): void
     {
         // Setup
-        $exception = new ClientException('', 0, m::mock(AwsException::class)->shouldIgnoreMissing());
+        $awsException = m::mock(AwsException::class);
+        $awsException->expects('getAwsErrorCode')->withNoArgs()->andReturnNull();
+        $exception = new ClientException('', 0, $awsException);
 
         $mockClient = m::mock(Client::class);
-        $mockClient->shouldReceive('authenticate')->andThrow($exception);
+        $mockClient->expects('authenticate')->with('username', 'newPassword')->andThrow($exception);
 
         $sut = new CognitoAdapter($mockClient);
 
@@ -318,15 +333,16 @@ final class CognitoAdapterTest extends MockeryTestCase
     {
         // Setup
         $previousException = m::mock(AwsException::class);
-        $previousException->expects('getAwsErrorCode')->andReturn($awsErrorCode);
+        $previousException->expects('getAwsErrorCode')->withNoArgs()->andReturn($awsErrorCode);
 
         $identifier = 'identifier';
         $previousPassword = 'previous password';
         $newPassword = 'new password';
 
         $mockClient = m::mock(Client::class);
-        $mockClient->shouldReceive('authenticate');
-        $mockClient->shouldReceive('changePassword')
+        $mockClient->expects('authenticate')->with('identifier', 'previous password')
+            ->andReturn(m::mock(AccessTokenInterface::class));
+        $mockClient->expects('changePassword')->with('identifier', 'new password', true)
             ->andThrow(new ClientException('null', 0, $previousException));
 
         $sut = new CognitoAdapter($mockClient);
@@ -350,15 +366,15 @@ final class CognitoAdapterTest extends MockeryTestCase
     {
         // Setup
         $previousException = m::mock(AwsException::class);
-        $previousException->expects('getAwsErrorCode')->andReturn($awsErrorCode);
-        $previousException->expects('getAwsErrorMessage')->andReturn($awsErrorMessage);
+        $previousException->expects('getAwsErrorCode')->withNoArgs()->andReturn($awsErrorCode);
+        $previousException->expects('getAwsErrorMessage')->withNoArgs()->andReturn($awsErrorMessage);
 
         $identifier = 'identifier';
         $previousPassword = 'previous password';
         $newPassword = 'new password';
 
         $mockClient = m::mock(Client::class);
-        $mockClient->shouldReceive('authenticate')
+        $mockClient->expects('authenticate')->with('identifier', 'previous password')
             ->andThrow(new ClientException('null', 0, $previousException));
         $mockClient->shouldNotReceive('changePassword');
 
@@ -378,7 +394,8 @@ final class CognitoAdapterTest extends MockeryTestCase
         $newPassword = 'previous password';
 
         $mockClient = m::mock(Client::class);
-        $mockClient->expects('authenticate');
+        $mockClient->expects('authenticate')->with('identifier', 'previous password')
+            ->andReturn(m::mock(AccessTokenInterface::class));
 
         $sut = new CognitoAdapter($mockClient);
 
@@ -415,7 +432,8 @@ final class CognitoAdapterTest extends MockeryTestCase
         $newPassword = 'new password';
 
         $mockClient = m::mock(Client::class);
-        $mockClient->expects('authenticate');
+        $mockClient->expects('authenticate')->with('identifier', 'previous password')
+            ->andReturn(m::mock(AccessTokenInterface::class));
         $mockClient->expects('changePassword')
             ->with($identifier, $newPassword, true)
             ->andReturnTrue();
@@ -437,7 +455,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $newPassword = 'new password';
 
         $mockClient = m::mock(Client::class);
-        $mockClient->shouldReceive('authenticate')
+        $mockClient->expects('authenticate')->with('identifier', 'previous password')
             ->andThrow(new ChallengeException('null', 0));
         $mockClient->expects('changePassword')
             ->with($identifier, $newPassword, true)
@@ -457,7 +475,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $this->expectException(ClientException::class);
 
         $mockClient = m::mock(Client::class);
-        $mockClient->shouldReceive('register')
+        $mockClient->expects('register')->with('identifier', 'password', ['email' => 'email'])
             ->andThrow(ClientException::class);
 
         $sut = new CognitoAdapter($mockClient);
@@ -469,16 +487,16 @@ final class CognitoAdapterTest extends MockeryTestCase
     {
         // Setup
         $mockToken = m::mock(\Dvsa\Contracts\Auth\AccessTokenInterface::class);
-        $mockToken->shouldReceive('getIdToken')->andReturn('newIdToken');
-        $mockToken->shouldReceive('getToken')->andReturn('newAccessToken');
-        $mockToken->shouldReceive('getRefreshToken')->andReturn('newRefreshToken');
+        $mockToken->shouldReceive('getIdToken')->withNoArgs()->twice()->andReturn('newIdToken');
+        $mockToken->shouldReceive('getToken')->withNoArgs()->twice()->andReturn('newAccessToken');
+        $mockToken->expects('getRefreshToken')->withNoArgs()->andReturn('newRefreshToken');
 
         $mockClient = m::mock(Client::class);
-        $mockClient->shouldReceive('refreshTokens')
+        $mockClient->expects('refreshTokens')
             ->with('refreshToken', 'username')
             ->andReturn($mockToken);
-        $mockClient->shouldReceive('decodeToken')->andReturn([]);
-        $mockClient->shouldReceive('getResourceOwner')
+        $mockClient->shouldReceive('decodeToken')->twice()->andReturn([]);
+        $mockClient->expects('getResourceOwner')
             ->andReturn(m::mock(ResourceOwnerInterface::class));
 
         $sut = new CognitoAdapter($mockClient);
@@ -488,15 +506,15 @@ final class CognitoAdapterTest extends MockeryTestCase
         $identity = $result->getIdentity();
 
         // Assert
-        $this->assertEquals(Result::SUCCESS, $result->getCode());
+        $this->assertSame(Result::SUCCESS, $result->getCode());
         $this->assertArrayHasKey('Token', $identity);
         $this->assertInstanceOf(AccessTokenInterface::class, $identity['Token']);
         $this->assertArrayHasKey('AccessToken', $identity);
-        $this->assertEquals('newAccessToken', $identity['AccessToken']);
+        $this->assertSame('newAccessToken', $identity['AccessToken']);
         $this->assertArrayHasKey('IdToken', $identity);
-        $this->assertEquals('newIdToken', $identity['IdToken']);
+        $this->assertSame('newIdToken', $identity['IdToken']);
         $this->assertArrayHasKey('RefreshToken', $identity);
-        $this->assertEquals('newRefreshToken', $identity['RefreshToken']);
+        $this->assertSame('newRefreshToken', $identity['RefreshToken']);
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -509,7 +527,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $exception->setSession('session');
 
         $mockClient = m::mock(Client::class);
-        $mockClient->shouldReceive('refreshTokens')->andThrow($exception);
+        $mockClient->expects('refreshTokens')->with('refreshToken', 'username')->andThrow($exception);
 
         $sut = new CognitoAdapter($mockClient);
 
@@ -517,7 +535,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $result = $sut->refreshToken('refreshToken', 'username');
 
         // Assert
-        $this->assertEquals(CognitoAdapter::SUCCESS_WITH_CHALLENGE, $result->getCode());
+        $this->assertSame(CognitoAdapter::SUCCESS_WITH_CHALLENGE, $result->getCode());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('refreshTokenExceptionDataProvider')]
@@ -526,7 +544,7 @@ final class CognitoAdapterTest extends MockeryTestCase
     {
         // Setup
         $mockClient = m::mock(Client::class);
-        $mockClient->shouldReceive('refreshTokens')->andThrow($exception);
+        $mockClient->expects('refreshTokens')->with('refreshToken', 'username')->andThrow($exception);
 
         $sut = new CognitoAdapter($mockClient);
 
@@ -534,7 +552,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $result = $sut->refreshToken('refreshToken', 'username');
 
         // Assert
-        $this->assertEquals(Result::FAILURE, $result->getCode());
+        $this->assertSame(Result::FAILURE, $result->getCode());
     }
 
     public static function refreshTokenExceptionDataProvider(): \Iterator
@@ -551,7 +569,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $username = 'user4574';
 
         $mockUser = m::mock(ResourceOwnerInterface::class);
-        $mockUser->shouldReceive('getId')->andReturn($id);
+        $mockUser->expects('getId')->withNoArgs()->andReturn($id);
 
         $mockClient = m::mock(Client::class);
         $mockClient->shouldReceive('getUserByIdentifier')
@@ -566,7 +584,7 @@ final class CognitoAdapterTest extends MockeryTestCase
 
         // Assert
         $this->assertInstanceOf(ResourceOwnerInterface::class, $result);
-        $this->assertEquals($id, $result->getId());
+        $this->assertSame($id, $result->getId());
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -607,14 +625,16 @@ final class CognitoAdapterTest extends MockeryTestCase
 
         // Setup
         $previousException = m::mock(AwsException::class);
-        $previousException->expects('getAwsErrorCode')->andReturn(CognitoAdapter::EXCEPTION_USER_NOT_FOUND);
+        $previousException->expects('getAwsErrorCode')
+            ->withNoArgs()->andReturn(CognitoAdapter::EXCEPTION_USER_NOT_FOUND);
         $exception = new ClientException('null', 0, $previousException);
 
         $mockClient = m::mock(Client::class);
         $mockClient->shouldReceive('getUserByIdentifier')->with($username)->once()->andThrow($exception);
 
         $compiledAttributes = array_merge(['email' => $email], $attributes);
-        $mockClient->shouldReceive('register')->with($username, $password, $compiledAttributes)->once();
+        $mockClient->shouldReceive('register')->with($username, $password, $compiledAttributes)->once()
+            ->andReturn(m::mock(ResourceOwnerInterface::class));
 
         $sut = new CognitoAdapter($mockClient);
 
@@ -635,7 +655,7 @@ final class CognitoAdapterTest extends MockeryTestCase
 
         // Setup
         $previousException = m::mock(AwsException::class);
-        $previousException->expects('getAwsErrorCode')->andReturn('SomeOtherThing');
+        $previousException->expects('getAwsErrorCode')->withNoArgs()->andReturn('SomeOtherThing');
         $exception = new ClientException('null', 0, $previousException);
 
         $mockClient = m::mock(Client::class);
@@ -681,7 +701,8 @@ final class CognitoAdapterTest extends MockeryTestCase
 
         // Setup
         $previousException = m::mock(AwsException::class);
-        $previousException->expects('getAwsErrorCode')->andReturn(CognitoAdapter::EXCEPTION_USER_NOT_FOUND);
+        $previousException->expects('getAwsErrorCode')
+            ->withNoArgs()->andReturn(CognitoAdapter::EXCEPTION_USER_NOT_FOUND);
         $exception = new ClientException('null', 0, $previousException);
 
         $mockClient = m::mock(Client::class);
@@ -703,7 +724,7 @@ final class CognitoAdapterTest extends MockeryTestCase
 
         // Setup
         $previousException = m::mock(AwsException::class);
-        $previousException->expects('getAwsErrorCode')->andReturn('SomeOtherThing');
+        $previousException->expects('getAwsErrorCode')->withNoArgs()->andReturn('SomeOtherThing');
         $exception = new ClientException('null', 0, $previousException);
 
         $mockClient = m::mock(Client::class);
@@ -723,7 +744,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $identifier = 'user4574';
 
         $mockClient = m::mock(Client::class);
-        $mockClient->expects('deleteUser')->with($identifier);
+        $mockClient->expects('deleteUser')->with($identifier)->andReturn(false);
 
         $sut = new CognitoAdapter($mockClient);
 
@@ -741,7 +762,7 @@ final class CognitoAdapterTest extends MockeryTestCase
         $identifier = 'user4574';
 
         $awsException = m::mock(AwsException::class);
-        $awsException->expects('getAwsErrorCode')->andReturn($exceptionType);
+        $awsException->expects('getAwsErrorCode')->withNoArgs()->andReturn($exceptionType);
 
         $clientException = new ClientException('null', 0, $awsException);
 
@@ -753,8 +774,8 @@ final class CognitoAdapterTest extends MockeryTestCase
         $deleteUserResult = $sut->deleteUser($identifier);
 
         $this->assertInstanceOf(DeleteUserResult::class, $deleteUserResult);
-        $this->assertEquals($expectedCode, $deleteUserResult->getCode());
-        $this->assertEquals($expectedMessage, $deleteUserResult->getMessage());
+        $this->assertSame($expectedCode, $deleteUserResult->getCode());
+        $this->assertSame($expectedMessage, $deleteUserResult->getMessage());
     }
 
     public static function dpDeleteException(): \Iterator

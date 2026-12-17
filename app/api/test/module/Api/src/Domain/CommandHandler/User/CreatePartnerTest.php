@@ -87,15 +87,15 @@ final class CreatePartnerTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(ContactDetailsEntity::class, $savedPartner);
-        $this->assertEquals($data['description'], $savedPartner->getDescription());
-        $this->assertEquals($data['address']['addressLine1'], $savedPartner->getAddress()->getAddressLine1());
-        $this->assertEquals($data['address']['addressLine2'], $savedPartner->getAddress()->getAddressLine2());
-        $this->assertEquals($data['address']['addressLine3'], $savedPartner->getAddress()->getAddressLine3());
-        $this->assertEquals($data['address']['addressLine4'], $savedPartner->getAddress()->getAddressLine4());
-        $this->assertEquals($data['address']['town'], $savedPartner->getAddress()->getTown());
-        $this->assertEquals($data['address']['postcode'], $savedPartner->getAddress()->getPostcode());
+        $this->assertSame($data['description'], $savedPartner->getDescription());
+        $this->assertSame($data['address']['addressLine1'], $savedPartner->getAddress()->getAddressLine1());
+        $this->assertSame($data['address']['addressLine2'], $savedPartner->getAddress()->getAddressLine2());
+        $this->assertSame($data['address']['addressLine3'], $savedPartner->getAddress()->getAddressLine3());
+        $this->assertSame($data['address']['addressLine4'], $savedPartner->getAddress()->getAddressLine4());
+        $this->assertSame($data['address']['town'], $savedPartner->getAddress()->getTown());
+        $this->assertSame($data['address']['postcode'], $savedPartner->getAddress()->getPostcode());
     }
 }

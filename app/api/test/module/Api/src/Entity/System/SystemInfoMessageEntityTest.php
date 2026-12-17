@@ -24,7 +24,7 @@ final class SystemInfoMessageEntityTest extends EntityTester
     {
         $actual = $entity->getCalculatedBundleValues();
 
-        $this->assertEquals($expect, $actual);
+        $this->assertSame($expect, $actual);
     }
 
     public static function dataProviderTestCalculated(): \Iterator

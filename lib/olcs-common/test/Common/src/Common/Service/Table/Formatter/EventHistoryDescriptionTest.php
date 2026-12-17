@@ -16,6 +16,7 @@ use Laminas\Http\Request;
 use Laminas\Router\Http\TreeRouteStack;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Laminas\Router\RouteMatch;
 
 /**
  * Event history description formatter test
@@ -59,7 +60,7 @@ final class EventHistoryDescriptionTest extends MockeryTestCase
         $expectedOutput
     ): void {
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with($expectedRouteName, $expectedUrlParams, [], true)
             ->andReturn($expectedUrl)
             ->getMock();
@@ -68,15 +69,15 @@ final class EventHistoryDescriptionTest extends MockeryTestCase
             ->shouldReceive('match')
             ->with($this->request)
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getMatchedRouteName')
+                m::mock(RouteMatch::class)
+                    ->shouldReceive('getMatchedRouteName')->withNoArgs()
                     ->once()
                     ->andReturn($expectedRouteName)
                     ->getMock()
             )
             ->once();
 
-        $this->assertEquals($expectedOutput, $this->sut->format($data, []));
+        $this->assertSame($expectedOutput, $this->sut->format($data, []));
     }
 
     /**
@@ -230,8 +231,8 @@ final class EventHistoryDescriptionTest extends MockeryTestCase
             ->shouldReceive('match')
             ->with($this->request)
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getMatchedRouteName')
+                m::mock(RouteMatch::class)
+                    ->shouldReceive('getMatchedRouteName')->withNoArgs()
                     ->once()
                     ->andReturn('foo')
                     ->getMock()

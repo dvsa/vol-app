@@ -12,9 +12,9 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 
 final class VariationConditionsUndertakingsAdapterTest extends MockeryTestCase
 {
-    protected $sut;
+    private VariationConditionsUndertakingsAdapter $sut;
 
-    protected $container;
+    private ContainerInterface&m\MockInterface $container;
 
     #[\Override]
     protected function setUp(): void
@@ -25,7 +25,7 @@ final class VariationConditionsUndertakingsAdapterTest extends MockeryTestCase
 
     public function testGetTableName(): void
     {
-        $this->assertEquals('lva-variation-conditions-undertakings', $this->sut->getTableName());
+        $this->assertSame('lva-variation-conditions-undertakings', $this->sut->getTableName());
     }
 
     public function testAttachMainScripts(): void
@@ -33,8 +33,9 @@ final class VariationConditionsUndertakingsAdapterTest extends MockeryTestCase
         $mockScript = m::mock();
         $this->container->expects('get')->with(ScriptFactory::class)->andReturn($mockScript);
 
-        $mockScript->shouldReceive('loadFile')
-            ->with('lva-crud-delta');
+        $mockScript->expects('loadFile')
+            ->with('lva-crud-delta')
+            ->andReturnNull();
 
         $this->sut->attachMainScripts();
     }

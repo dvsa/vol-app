@@ -25,9 +25,9 @@ final class OneOfTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(['test', 'test2'], $sut->getFields());
-        $this->assertEquals(['provide_one' => 'Please provide at least one field'], $sut->getMessageTemplates());
-        $this->assertEquals(true, $sut->getAllowZero());
+        $this->assertSame(['test', 'test2'], $sut->getFields());
+        $this->assertSame(['provide_one' => 'Please provide at least one field'], $sut->getMessageTemplates());
+        $this->assertSame(true, $sut->getAllowZero());
     }
 
     /**
@@ -42,7 +42,7 @@ final class OneOfTest extends \PHPUnit\Framework\TestCase
     {
         $sut = new OneOf();
         $sut->setOptions($options);
-        $this->assertEquals($expected, $sut->isValid('', $context));
+        $this->assertSame($expected, $sut->isValid('', $context));
     }
 
     /**

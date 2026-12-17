@@ -25,8 +25,8 @@ final class DvlaSearchServiceFactoryTest extends TestCase
         $logger = new \Psr\Log\NullLogger();
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('config')->andReturn($config);
-        $mockSl->shouldReceive('get')->with('Logger')->andReturn($logger);
+        $mockSl->expects('get')->with('config')->andReturn($config);
+        $mockSl->expects('get')->with('Logger')->andReturn($logger);
 
         $sut = new DvlaSearchServiceFactory();
         $service = $sut->__invoke($mockSl, DvlaSearchServiceClient::class);

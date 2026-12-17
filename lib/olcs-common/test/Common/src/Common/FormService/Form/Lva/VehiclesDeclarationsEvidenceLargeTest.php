@@ -53,7 +53,7 @@ final class VehiclesDeclarationsEvidenceLargeTest extends MockeryTestCase
     {
         $request = m::mock(Request::class);
 
-        $uploadNowRadioElement = m::mock(ElementInterface::class);
+        $uploadNowRadioElement = m::mock(\Laminas\Form\Element\Radio::class);
         $uploadNowRadioElement->expects('setName')->with('uploadNow');
         $uploadNowRadioElement->expects('getValueOptions')->andReturn([
             RefData::AD_UPLOAD_NOW => 'lva-financial-evidence-upload-now.yes',
@@ -65,7 +65,7 @@ final class VehiclesDeclarationsEvidenceLargeTest extends MockeryTestCase
         $uploadNowRadioElement->expects('setOption')->with('single-radio', false);
         $uploadNowRadioElement->expects('setAttribute')->with('required', true);
 
-        $uploadLaterRadioElement = m::mock(ElementInterface::class);
+        $uploadLaterRadioElement = m::mock(\Laminas\Form\Element\Radio::class);
         $uploadLaterRadioElement->expects('getValueOptions')->andReturn([
             RefData::AD_UPLOAD_LATER => 'lva-financial-evidence-upload-now.later',
         ]);
@@ -88,7 +88,7 @@ final class VehiclesDeclarationsEvidenceLargeTest extends MockeryTestCase
                     ],
                 ],
             ],
-        ]);
+        ])->andReturnNull();
 
         $requiredChoiceValidator = m::mock(NotEmpty::class);
         $requiredChoiceValidator->expects('setOptions')->with([
@@ -107,12 +107,16 @@ final class VehiclesDeclarationsEvidenceLargeTest extends MockeryTestCase
             ->once();
 
         $fileCountInput = m::mock(InputInterface::class);
-        $fileCountInput->expects('getValidatorChain->attach')->with($validateIfValidator);
+        $fileCountValidatorChain = m::mock(ValidatorChain::class);
+        $fileCountInput->expects('getValidatorChain')->withNoArgs()->andReturn($fileCountValidatorChain);
+        $fileCountValidatorChain->expects('attach')->with($validateIfValidator);
 
-        $uploadNowInput = m::mock(InputInterface::class);
+        $uploadNowInput = m::mock(Input::class);
         $uploadNowInput->expects('setRequired')->with(false);
         $uploadNowInput->expects('setContinueIfEmpty')->with(true);
-        $uploadNowInput->expects('getValidatorChain->attach')->with($requiredChoiceValidator);
+        $uploadNowValidatorChain = m::mock(ValidatorChain::class);
+        $uploadNowInput->expects('getValidatorChain')->withNoArgs()->andReturn($uploadNowValidatorChain);
+        $uploadNowValidatorChain->expects('attach')->with($requiredChoiceValidator);
 
         $evidenceInputFilter = m::mock(InputFilterInterface::class);
         $evidenceInputFilter->expects('get')->with('uploadedFileCount')->andReturn($fileCountInput);
@@ -128,8 +132,8 @@ final class VehiclesDeclarationsEvidenceLargeTest extends MockeryTestCase
         $this->formHelper->expects('createForm')
             ->with('Lva\VehiclesDeclarationsEvidenceLarge')
             ->andReturn($form);
-        $this->formHelper->expects('remove')->with($form, 'evidence->uploadNow');
-        $this->formHelper->expects('remove')->with($form, 'evidence->evidenceStatementGuidance');
+        $this->formHelper->expects('remove')->with($form, 'evidence->uploadNow')->andReturnNull();
+        $this->formHelper->expects('remove')->with($form, 'evidence->evidenceStatementGuidance')->andReturnNull();
 
         $this->assertSame($form, $this->sut->getForm($request));
     }
