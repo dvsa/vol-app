@@ -33,6 +33,13 @@ final class UpdateTest extends \PHPUnit\Framework\TestCase
         $this->assertSame($data['translationsArray'], $command->getTranslationsArray());
     }
 
+    public function testBlankFormatIsTreatedAsNotSent(): void
+    {
+        $command = Update::create(['id' => 1, 'translationsArray' => ['en_GB' => 'abc'], 'format' => '']);
+
+        $this->assertNull($command->getFormat());
+    }
+
     public function testDescriptionAllowsUpTo512Characters(): void
     {
         $serviceManager = new ServiceManager();

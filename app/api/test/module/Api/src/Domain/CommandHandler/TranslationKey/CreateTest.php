@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Domain\Repository\TranslationKey as TranslationKeyRepo;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Transfer\Command\TranslationKey\Update as UpdateCmd;
 use Dvsa\Olcs\Transfer\Command\TranslationKey\Create as CreateCmd;
+use Dvsa\Olcs\Transfer\Command\TranslationKey\GenerateCache;
 use Dvsa\Olcs\Api\Entity\System\TranslationKey as TranslationKeyEntity;
 
 /**
@@ -84,6 +85,15 @@ final class CreateTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertSame($expected, $result->toArray());
+    }
+
+    public function testTheCacheIsRebuiltAfterTheCommit(): void
+    {
+        $cacheResult = new Result();
+        $cacheResult->addMessage('Generate cache result message');
+        $this->expectedSideEffect(GenerateCache::class, [], $cacheResult);
+
+        $this->sut->afterCommit();
     }
 
     public function testHandleCommandException(): void

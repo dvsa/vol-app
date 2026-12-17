@@ -77,6 +77,82 @@ test("existing HTML is converted in the editor and nothing changes until it is s
   expect(english.renderedHtml).toContain('<ul class="govuk-list govuk-list--bullet">');
 });
 
+test("converting uses what is in the boxes, not what was last saved", async ({ page }) => {
+  await open(page, "convert");
+
+  await page.locator("#input-en_GB").fill("<p>Edited before converting</p>");
+  await page.locator(".transKeyTab[data-lang=cy_GB] a").click();
+  await page.locator("#input-cy_GB").fill("<p>Welsh typed before converting</p>");
+  await page.locator("#convertTranslation").click();
+  await editorReady(page, "cy_GB");
+
+  const posted = await save(page);
+
+  expect(JSON.parse(posted["fields[translationsArray][en_GB]"]).renderedHtml).toBe(
+    '<p class="govuk-body">Edited before converting</p>',
+  );
+  expect(JSON.parse(posted["fields[translationsArray][cy_GB]"]).renderedHtml).toBe(
+    '<p class="govuk-body">Welsh typed before converting</p>',
+  );
+});
+
+test("a rejected save keeps what was typed", async ({ page }) => {
+  await open(page, "rich");
+  await editorReady(page, "en_GB");
+
+  await page.locator("#description").fill("A new description");
+  await page.locator("#editor-en_GB .govuk-body").click();
+  await page.keyboard.press("End");
+  await page.keyboard.type(" Always.");
+  await save(page);
+
+  await page.evaluate(() => window.redraw());
+  await editorReady(page, "en_GB");
+
+  await expect(page.locator("#description")).toHaveValue("A new description");
+  await expect(page.locator("#editor-en_GB .govuk-body")).toHaveText("I declare that the statements are true. Always.");
+  expect(await page.evaluate(() => window.requests.filter((request) => /gettext/.test(request.url)).length)).toBe(1);
+
+  const posted = await save(page);
+
+  expect(JSON.parse(posted["fields[translationsArray][en_GB]"]).renderedHtml).toBe(
+    '<p class="govuk-body">I declare that the statements are true. Always.</p>',
+  );
+  expect(JSON.parse(posted["fields[translationsArray][cy_GB]"]).renderedHtml).toContain("Rwy'n datgan");
+});
+
+test("a rejected conversion comes back converted", async ({ page }) => {
+  await open(page, "convert");
+  await page.locator("#convertTranslation").click();
+  await editorReady(page, "en_GB");
+  await save(page);
+
+  await page.evaluate(() => window.redraw());
+  await editorReady(page, "en_GB");
+
+  await expect(page.locator("#convertTranslation")).toBeHidden();
+  await expect(page.locator("#editor-en_GB h2.govuk-heading-l")).toHaveText("Your data");
+  expect((await save(page))["fields[format]"]).toBe("editorjs");
+});
+
+test("what was typed is forgotten once the modal closes", async ({ page }) => {
+  await open(page, "rich");
+  await editorReady(page, "en_GB");
+
+  await page.locator("#editor-en_GB .govuk-body").click();
+  await page.keyboard.press("End");
+  await page.keyboard.type(" Always.");
+  await save(page);
+
+  await page.evaluate(() => {
+    window.OLCS.eventEmitter.emit("hide:modal");
+    return window.redraw();
+  });
+  await editorReady(page, "en_GB");
+
+  await expect(page.locator("#editor-en_GB .govuk-body")).toHaveText("I declare that the statements are true.");
+});
+
 test("a new Long Text key starts in the editor and can find an existing markup key instead", async ({ page }) => {
   await open(page, "add");
   await editorReady(page, "en_GB");
