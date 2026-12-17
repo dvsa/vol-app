@@ -12,6 +12,7 @@ trait TranslationFormatOptional
 
     public function getFormat(): ?string
     {
-        return $this->format;
+        // Optional lets an empty string past the validator
+        return $this->format ?: null;
     }
 }
