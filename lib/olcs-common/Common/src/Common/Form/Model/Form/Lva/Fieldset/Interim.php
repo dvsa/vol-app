@@ -18,5 +18,6 @@ class Interim
     public $goodsApplicationInterim;
 
     #[Form\ComposedObject('\Common\Form\Model\Form\Lva\Fieldset\AuthorityToOperate')]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $YContent;
 }
