@@ -51,7 +51,7 @@ final class FinancialEvidenceAssessmentTab
     private const array FLAG_TAGS = [
         'pass' => [self::FLAG_PASS, 'govuk-tag--green'],
         'fail' => [self::FLAG_FAIL, 'govuk-tag--red'],
-        'skipped' => [self::FLAG_SKIPPED, 'govuk-tag--grey'],
+        'skipped' => [self::FLAG_SKIPPED, 'govuk-tag--yellow'],
     ];
 
     /** A flag a caseworker has changed is greyed out, so the change reads as the one that counts. */
