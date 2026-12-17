@@ -53,8 +53,10 @@ final class Update extends AbstractCommandHandler implements TransactionedInterf
             throw new ValidationException(['format' => 'Rich translations cannot be changed to plain text']);
         }
 
-        $translations = $this->prepareTranslations($command->getTranslationsArray(), $isRich);
+        $prepared = $this->prepareTranslations($command->getTranslationsArray(), $isRich);
+        $translations = array_values(array_filter($prepared, static fn(array $translation): bool => $translation[1] !== null));
         $languageIds = array_column($translations, 0);
+        $blankLanguageIds = array_diff(array_column($prepared, 0), $languageIds);
 
         if ($isRich && $translations === [] && $translationKey->getTranslationKeyTexts()->isEmpty()) {
             throw new ValidationException(['translationsArray' => 'At least one language is required']);
@@ -64,6 +66,14 @@ final class Update extends AbstractCommandHandler implements TransactionedInterf
             foreach ($translationKey->getTranslationKeyTexts() as $existingText) {
                 if (!in_array($existingText->getLanguage()->getId(), $languageIds, true)) {
                     throw new ValidationException(['translationsArray' => 'Every existing language must be converted before promotion']);
+                }
+            }
+        }
+
+        if ($blankLanguageIds !== []) {
+            foreach ($translationKey->getTranslationKeyTexts() as $existingText) {
+                if (in_array($existingText->getLanguage()->getId(), $blankLanguageIds, true)) {
+                    throw new ValidationException(['translationsArray' => 'A language that has wording cannot be saved blank. Use Delete Text to remove it']);
                 }
             }
         }
@@ -90,7 +100,7 @@ final class Update extends AbstractCommandHandler implements TransactionedInterf
     }
 
     /**
-     * @return list<array{int, string, ?array}> language id, translated text and EditorJS source
+     * @return list<array{int, ?string, ?array}> language id, translated text (null when left blank) and EditorJS source
      */
     private function prepareTranslations(array $translationsArray, bool $isRich): array
     {
@@ -107,9 +117,6 @@ final class Update extends AbstractCommandHandler implements TransactionedInterf
             $contentJson = null;
             if ($isRich) {
                 [$translatedText, $contentJson] = $this->prepareRichTranslation($translatedText);
-                if ($translatedText === null) {
-                    continue;
-                }
             }
 
             $prepared[] = [Language::SUPPORTED_LANGUAGES[$isoCode]['id'], $translatedText, $contentJson];
@@ -119,9 +126,6 @@ final class Update extends AbstractCommandHandler implements TransactionedInterf
     }
 
     /**
-     * The editor sends its document with the HTML the GOV.UK library rendered from it.
-     * The HTML is purified and kept as the translation, the rest is kept as its source.
-     *
      * @return array{?string, ?array} null text when the language was left blank
      */
     private function prepareRichTranslation(string $json): array
@@ -137,8 +141,16 @@ final class Update extends AbstractCommandHandler implements TransactionedInterf
             throw new ValidationException(['translationsArray' => 'Invalid EditorJS document']);
         }
 
-        $html = $this->getConverterService()->purifyGovukHtml($document['renderedHtml']);
+        $converter = $this->getConverterService();
+        $html = $converter->purifyGovukHtml($document['renderedHtml']);
         unset($document['renderedHtml']);
+
+        // The editor writes block text back into the admin page as HTML when it next opens the record
+        array_walk_recursive($document['blocks'], static function (mixed &$value) use ($converter): void {
+            if (is_string($value)) {
+                $value = $converter->purifyGovukHtml($value);
+            }
+        });
 
         $visible = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         if (preg_replace('/[\s\x{00A0}]+/u', '', $visible) === '') {

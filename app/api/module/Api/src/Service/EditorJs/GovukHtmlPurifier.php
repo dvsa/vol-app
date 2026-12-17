@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace Dvsa\Olcs\Api\Service\EditorJs;
 
-/**
- * Purifies HTML rendered by the GOV.UK EditorJS library, allowing only what that
- * library's sanitise schema says it can emit
- */
 final class GovukHtmlPurifier
 {
     // HTMLPurifier only knows HTML 4: these are the content models it needs to keep

@@ -55,9 +55,6 @@ class ConverterService
     }
 
 
-    /**
-     * Purify HTML the GOV.UK EditorJS library rendered in the browser
-     */
     public function purifyGovukHtml(string $html): string
     {
         $this->govukPurifier ??= GovukHtmlPurifier::fromSchemaFile(

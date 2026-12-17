@@ -109,7 +109,6 @@ final class EditableTranslationsControllerTest extends TestCase
 
             protected function setupAddEditForm($addEdit)
             {
-                // stop once the error has been flashed, the form isn't what's under test
                 throw new \RuntimeException('form reached');
             }
         };
