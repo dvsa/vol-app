@@ -11,6 +11,7 @@ class OperatingCentreAdvertDetails
 
     #[Form\Name('permission')]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\OperatingCentrePermission')]
-    #[Form\Options(['label' => 'lva-operating-centre-newspaper-permission'])]
+    #[Form\Attributes(['class' => 'govuk-form-group'])]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $permission;
 }

@@ -97,6 +97,43 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
         $this->assertSame($this->form, $form);
     }
 
+    public function testNorthernIrelandSetTrafficAreaHasNoSupplementaryContent(): void
+    {
+        $params = [
+            'operatingCentres' => [],
+            'canHaveSchedule41' => false,
+            'canHaveCommunityLicences' => true,
+            'isPsv' => false,
+            'trafficArea' => ['id' => RefData::NORTHERN_IRELAND_TRAFFIC_AREA_CODE, 'name' => 'Northern Ireland'],
+            'niFlag' => 'Y',
+            'possibleEnforcementAreas' => ['N' => 'Northern Ireland'],
+            'licenceType' => ['id' => RefData::LICENCE_TYPE_STANDARD_INTERNATIONAL],
+            'vehicleType' => ['id' => RefData::APP_VEHICLE_TYPE_MIXED],
+            'totAuthLgvVehicles' => 0,
+        ];
+        $this->mockPopulateFormTable([]);
+
+        $trafficAreaSet = m::mock(ElementInterface::class);
+        $trafficAreaSet->shouldReceive('setOption')->with('supplementary-content', null)->once();
+        $trafficAreaSet->shouldReceive('setValue')->with('Northern Ireland')->once();
+        $enforcementArea = m::mock(\Laminas\Form\Element\Select::class);
+        $enforcementArea->shouldReceive('setValueOptions')->with(['N' => 'Northern Ireland'])->once();
+
+        $fieldset = m::mock(Fieldset::class);
+        $fieldset->shouldReceive('get')->with('trafficAreaSet')->twice()->andReturn($trafficAreaSet);
+        $fieldset->shouldReceive('get')->with('enforcementArea')->once()->andReturn($enforcementArea);
+        $this->form->shouldReceive('get')->with('dataTrafficArea')->twice()->andReturn($fieldset);
+        $this->mockFormHelper->shouldReceive('remove')->with($this->form, 'dataTrafficArea->trafficArea')->once();
+
+        $trafficAreaFilter = m::mock(\Laminas\InputFilter\InputFilter::class);
+        $trafficAreaFilter->shouldReceive('getInputs')->once()->andReturn([]);
+        $inputFilter = m::mock(\Laminas\InputFilter\InputFilter::class);
+        $inputFilter->shouldReceive('get')->with('dataTrafficArea')->once()->andReturn($trafficAreaFilter);
+        $this->form->shouldReceive('getInputFilter')->once()->andReturn($inputFilter);
+
+        $this->assertSame($this->form, $this->sut->getForm($params));
+    }
+
     protected function mockPopulateFormTable(mixed $data): m\MockInterface
     {
         $columns = [

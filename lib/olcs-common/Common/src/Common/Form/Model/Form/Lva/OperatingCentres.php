@@ -20,6 +20,8 @@ class OperatingCentres
 
     #[Form\Name('data')]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\OperatingCentres')]
+    #[Form\Options(['wrapperElement' => 'div'])]
+    #[Form\Attributes(['class' => 'fieldset'])]
     public $data;
 
     #[Form\Name('form-actions')]

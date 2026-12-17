@@ -13,6 +13,7 @@ use Common\Form\Elements\Types\Table;
 use Common\Form\Elements\Types\TermsBox;
 use Common\Form\Elements\Types\TrafficAreaSet;
 use Common\Form\Elements\Validators\Messages\FormElementMessageFormatter;
+use Common\Form\Model\Form\Lva\Fieldset\TrafficArea;
 use Common\Form\View\Helper\FormElement;
 use Common\Form\View\Helper\FormElementErrors;
 use Common\Form\View\Helper\FormPlainText;
@@ -405,6 +406,52 @@ final class FormElementTest extends m\Adapter\Phpunit\MockeryTestCase
         );
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('trafficAreaVariants')]
+    public function testTrafficAreaSupplementaryContentIsNotAHint(
+        string $property,
+        string $type,
+        string $expectedContent
+    ): void {
+        $options = (new \ReflectionProperty(TrafficArea::class, $property))
+            ->getAttributes(\Laminas\Form\Annotation\Options::class)[0]
+            ->newInstance()
+            ->getOptions();
+        $this->prepareElement($type, array_merge(['hint' => null], $options));
+        $this->element->setValue('Eastern');
+        if ($property === 'trafficArea') {
+            $this->element->setValueOptions(['Eastern' => 'Eastern']);
+        }
+
+        $viewHelper = $this->prepareViewHelper(['markup-traffic-area-help' => '<p><a href="/guide">More</a></p>']);
+        $markup = $viewHelper($this->element, 'formCollection', '/');
+
+        $this->assertStringContainsString($expectedContent, $markup);
+        $this->assertStringNotContainsString('-hint', $markup);
+        $this->assertStringNotContainsString('aria-describedby', $markup);
+        $this->assertStringNotContainsString('class="hint', $markup);
+    }
+
+    public static function trafficAreaVariants(): array
+    {
+        return [
+            'select' => ['trafficArea', 'Select', '<p><a href="/guide">More</a></p><select'],
+            'set' => ['trafficAreaSet', TrafficAreaSet::class, '<div class="label">Eastern</div><p><a href="/guide">More</a></p>'],
+        ];
+    }
+
+    public function testSupplementaryContentDoesNotReplaceErrorDescription(): void
+    {
+        $this->prepareElement('Select', ['hint' => null, 'supplementary-content' => '<p>More</p>']);
+        $this->element->setMessages(['Message 1']);
+        $viewHelper = $this->prepareViewHelper();
+
+        $markup = $viewHelper($this->element, 'formCollection', '/');
+
+        $this->assertStringContainsString('<p>More</p>', $markup);
+        $this->assertStringContainsString('aria-describedby="test-error"', $markup);
+        $this->assertStringNotContainsString('-hint', $markup);
+    }
+
     /**
      * @outputBuffering disabled
      */
@@ -665,6 +712,7 @@ final class FormElementTest extends m\Adapter\Phpunit\MockeryTestCase
 
         $helpers = new HelperPluginManager($container);
         $helpers->setService('formtext', new Helper\FormText());
+        $helpers->setService('formselect', new Helper\FormSelect());
         $helpers->setService('formfile', new Helper\FormFile());
         $helpers->setService('translate', $translateHelper);
         $helpers->setService('form_plain_text', $plainTextService);

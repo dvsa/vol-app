@@ -89,6 +89,7 @@ final class FormCheckboxTest extends TestCase
         $renderer = $this->renderer();
         $markup = '<fieldset><legend>LGV declaration</legend>' .
             $renderer->plugin($entry)($element) . '</fieldset>';
+        self::assertSame(substr_count($markup, '<div'), substr_count($markup, '</div>'));
         $xpath = $this->xpath($markup);
 
         self::assertSame(1, $xpath->query('//fieldset')->length);

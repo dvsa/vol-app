@@ -27,6 +27,7 @@ class Addresses
 
     #[Form\Name('establishment')]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\Establishment')]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $establishment;
 
     #[Form\Name('establishment_address')]
@@ -52,6 +53,8 @@ class Addresses
 
     #[Form\Name('consultantContact')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\ContactOptional')]
+    #[Form\Options(['wrapperElement' => 'div'])]
+    #[Form\Attributes(['class' => 'fieldset'])]
     public $transportConsultantContact;
 
     #[Form\Name('form-actions')]

@@ -16,14 +16,15 @@ $submitElement = $fieldsetElement->get(AbstractInputSearch::ELEMENT_SUBMIT_NAME)
 $fieldSetName = $this->escapeHtmlAttr($fieldsetElement->getName());
 $inputName = $this->escapeHtmlAttr($inputElement->getAttribute('name'));
 $submitName = $this->escapeHtmlAttr($submitElement->getAttribute('name'));
-$error = array_values($fieldsetElement->getMessages(AbstractInputSearch::ELEMENT_INPUT_NAME))[0];
+$error = array_values($fieldsetElement->getMessages(AbstractInputSearch::ELEMENT_INPUT_NAME))[0] ?? null;
 $label = $fieldsetElement->getOption('label');
 $legend = $fieldsetElement->getOption('legend');
+$wrapper = !empty($legend) ? 'fieldset' : 'div';
 
 ?>
 
 <div class="<?php echo !empty($error) ? "validation-wrapper" : ""; ?>">
-    <fieldset class="lookup" data-group="<?php echo $fieldSetName; ?>">
+    <<?php echo $wrapper; ?> class="lookup<?php echo $wrapper === 'div' ? ' govuk-form-group' : ''; ?>" data-group="<?php echo $fieldSetName; ?>">
         <?php if (!empty($legend)) : ?>
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
             <h2 class="govuk-fieldset__heading">
@@ -49,5 +50,5 @@ $legend = $fieldsetElement->getOption('legend');
                 <?php echo $this->escapeHtml($this->translate($submitElement->getLabel())) ?>
             </button>
         </div>
-    </fieldset>
+    </<?php echo $wrapper; ?>>
 </div>

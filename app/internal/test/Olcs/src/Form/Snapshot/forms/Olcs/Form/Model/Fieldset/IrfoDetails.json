@@ -68,8 +68,7 @@
         "options": {
           "count": 1,
           "label": "Trading names",
-          "hint": "markup-trading-name-hint",
-          "hint_at_bottom": true,
+          "action-after": "markup-trading-name-hint",
           "target_element": {
             "name": "TradingNames",
             "attributes": {

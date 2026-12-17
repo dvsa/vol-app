@@ -65,7 +65,7 @@
       "spec": {
         "name": "dataTrafficArea",
         "attributes": {
-          "class": "traffic-area"
+          "class": "traffic-area govuk-!-margin-bottom-6"
         },
         "elements": [
           {
@@ -78,7 +78,10 @@
               },
               "options": {
                 "label": "application_operating-centres_authorisation.dataTrafficArea.label.new",
-                "hint": "markup-traffic-area-help",
+                "label_attributes": {
+                  "class": "legend"
+                },
+                "supplementary-content": "markup-traffic-area-help",
                 "value_options": [],
                 "empty_option": "Please Select",
                 "disable_inarray_validator": false
@@ -96,8 +99,8 @@
                 "label_attributes": {
                   "class": "legend"
                 },
-                "hint": "markup-traffic-area-help",
-                "hint-position": "below",
+                "supplementary-content": "markup-traffic-area-help",
+                "supplementary-content-position": "below",
                 "label-as-heading": true
               }
             }
@@ -121,15 +124,19 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     },
     {
       "flags": [],
       "spec": {
         "name": "data",
-        "attributes": [],
+        "attributes": {
+          "class": "fieldset"
+        },
         "elements": [
           {
             "flags": [],
@@ -161,8 +168,7 @@
                     },
                     "type": "Text",
                     "options": {
-                      "label": "application_operating-centres_authorisation.data.totAuthHgvVehicles.hgvs-label",
-                      "hint-below-class": "govuk-hint govuk-body govuk-!-font-size-16 govuk-!-margin-top-2"
+                      "label": "application_operating-centres_authorisation.data.totAuthHgvVehicles.hgvs-label"
                     }
                   }
                 }
@@ -172,6 +178,8 @@
                 "label": "application_operating-centres_authorisation.data.totAuthHgvVehiclesFieldset.hgvs-label",
                 "hint": "markup-operating-centres-authorisation",
                 "hint-position": "below",
+                "hint-wrapper-element": "div",
+                "hint-for": "totAuthHgvVehicles",
                 "wrapperElement": "div",
                 "label-as-heading": true
               },
@@ -276,7 +284,9 @@
             }
           }
         ],
-        "options": [],
+        "options": {
+          "wrapperElement": "div"
+        },
         "type": "Laminas\\Form\\Fieldset"
       }
     },

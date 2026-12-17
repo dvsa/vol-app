@@ -120,7 +120,7 @@ class FormElement extends LaminasFormElement
                 htmlspecialchars($view->translate($value), ENT_QUOTES, 'utf-8')
             );
 
-            return $this->attachHint($element, $markup);
+            return $this->attachSupplementaryContent($element, $this->attachHint($element, $markup));
         }
 
         if ($element instanceof PlainText) {
@@ -261,7 +261,24 @@ class FormElement extends LaminasFormElement
         $markup = $elementErrorsHelper->render($element) . $markup;
         $markup = $this->attachHint($element, $markup);
 
-        return $this->attachBelowHint($element, $markup);
+        $markup = $this->attachBelowHint($element, $markup);
+
+        return $this->attachSupplementaryContent($element, $markup);
+    }
+
+    private function attachSupplementaryContent(ElementInterface $element, string $markup): string
+    {
+        $content = $element->getOption('supplementary-content');
+        if (!$content) {
+            return $markup;
+        }
+
+        $content = $this->getView()->translate($content);
+        if ($element->getOption('supplementary-content-position') === 'below') {
+            return $markup . $content;
+        }
+
+        return $content . $markup;
     }
 
     /**

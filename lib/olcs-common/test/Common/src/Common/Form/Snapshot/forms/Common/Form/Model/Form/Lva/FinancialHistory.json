@@ -304,7 +304,9 @@
             "flags": [],
             "spec": {
               "name": "financialHistoryConfirmation",
-              "attributes": [],
+              "attributes": {
+                "class": "govuk-form-group"
+              },
               "elements": [
                 {
                   "flags": [],
@@ -323,22 +325,25 @@
                         "id": "insolvency"
                       },
                       "must_be_value": "Y",
-                      "error-message": "checkbox.error.insolvency-confirmation"
+                      "error-message": "checkbox.error.insolvency-confirmation",
+                      "render-form-group": false
                     },
                     "type": "\\Common\\Form\\Elements\\InputFilters\\SingleCheckbox"
                   }
                 }
               ],
               "fieldsets": [],
+              "type": "Laminas\\Form\\Fieldset",
               "options": {
-                "label": "application_previous-history_financial-history.confirmation"
-              },
-              "type": "Laminas\\Form\\Fieldset"
+                "wrapperElement": "div"
+              }
             }
           }
         ],
         "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        }
       }
     },
     {

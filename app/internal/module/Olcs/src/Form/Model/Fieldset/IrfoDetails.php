@@ -17,7 +17,7 @@ class IrfoDetails extends Base
     public $idHtml = null;
 
     #[Form\Attributes(['class' => 'add-another'])]
-    #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\TradingNames', isCollection: true, options: ['count' => 1, 'label' => 'Trading names', 'hint' => 'markup-trading-name-hint', 'hint_at_bottom' => true])]
+    #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\TradingNames', isCollection: true, options: ['count' => 1, 'label' => 'Trading names', 'action-after' => 'markup-trading-name-hint'])]
     public $tradingNames = null;
 
     #[Form\Attributes(['id' => '', 'placeholder' => '', 'class' => 'chosen-select-fixed'])]

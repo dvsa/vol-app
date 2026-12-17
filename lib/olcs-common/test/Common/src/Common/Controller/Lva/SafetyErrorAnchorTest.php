@@ -98,6 +98,9 @@ final class SafetyErrorAnchorTest extends MockeryTestCase
 
         $translator = new DummyTranslator();
         $summary = new FormErrors(new FormElementMessageFormatter($translator), $translator);
+        $view = new \Laminas\View\Renderer\PhpRenderer();
+        $view->getHelperPluginManager()->setService('addTags', new \Common\View\Helper\AddTags());
+        $summary->setView($view);
         foreach ([false, true] as $prepareFirst) {
             if ($prepareFirst) {
                 $form->prepare();

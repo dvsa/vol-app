@@ -43,6 +43,9 @@ final class CurrentDiscsErrorSummaryTest extends TestCase
 
         $translator = new Translator();
         $errors = new FormErrors(new FormElementMessageFormatter($translator), $translator);
+        $view = new \Laminas\View\Renderer\PhpRenderer();
+        $view->getHelperPluginManager()->setService('addTags', new \Common\View\Helper\AddTags());
+        $errors->setView($view);
         $summaryBefore = $errors($form);
         $form->prepare();
         $helper = new FormCheckbox(new \Laminas\Form\View\Helper\FormCheckbox());

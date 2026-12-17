@@ -141,6 +141,55 @@ final class FormCollectionTest extends MockeryTestCase
         $this->assertStringStartsWith('<div ', $markup);
     }
 
+    public function testOperatingCentresHgvHintDescribesInput(): void
+    {
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            (new \Laminas\Form\Annotation\AttributeBuilder())->getFormSpecification(
+                \Common\Form\Model\Form\Lva\Fieldset\OperatingCentres::class
+            )
+        );
+        $hgvSpec = array_values(array_filter(
+            $spec['fieldsets'],
+            static fn(array $item): bool => $item['spec']['name'] === 'totAuthHgvVehiclesFieldset'
+        ))[0]['spec'];
+        $fieldset = (new \Laminas\Form\Factory())->createFieldset($hgvSpec);
+        $data = new Fieldset('data');
+        $data->add($fieldset);
+        $form = new Form();
+        $form->add($data);
+        $form->prepare();
+
+        $helper = $this->prepareViewHelper(true);
+        $view = $helper->getView();
+        $view->getHelperPluginManager()->setService('forminput', (new Helper\FormInput())->setView($view));
+        $helper->setElementHelper((new \Common\Form\View\Helper\FormRow())->setView($view));
+
+        $input = $fieldset->get('totAuthHgvVehicles');
+        $input->setAttribute('aria-describedby', 'existing-description');
+        $hintId = $fieldset->getName() . '-hint';
+        $document = new \DOMDocument();
+        $document->loadHTML($helper($fieldset, true));
+        $xpath = new \DOMXPath($document);
+
+        self::assertSame(1, $xpath->query('//div[@data-group="data[totAuthHgvVehiclesFieldset]" and not(@aria-describedby)]')->length);
+        self::assertSame(1, $xpath->query('//div[@id="' . $hintId . '"]')->length);
+        self::assertSame(
+            'existing-description ' . $hintId,
+            $xpath->evaluate('string(//input[@id="totAuthHgvVehicles"]/@aria-describedby)')
+        );
+
+        $input->setOption('hint-below', 'Current authorisation');
+        $input->setMessages(['Invalid number']);
+        $document->loadHTML($helper($fieldset, true));
+        $xpath = new \DOMXPath($document);
+        $descriptions = explode(' ', $xpath->evaluate('string(//input[@id="totAuthHgvVehicles"]/@aria-describedby)'));
+        self::assertContains('existing-description', $descriptions);
+        self::assertSame(1, count(array_keys($descriptions, $hintId, true)));
+        self::assertContains('totAuthHgvVehicles-hint-below', $descriptions);
+        self::assertContains('totAuthHgvVehicles-error', $descriptions);
+        self::assertSame(1, $xpath->query('//div[@id="totAuthHgvVehicles-hint-below"]/following::div[@id="' . $hintId . '"]')->length);
+    }
+
     public function testTradingNameInputHasItsOwnLabelWithoutFieldsetMarkup(): void
     {
         $element = new Fieldset('tradingNames[0]', ['wrapperElement' => 'div']);
@@ -160,6 +209,43 @@ final class FormCollectionTest extends MockeryTestCase
         );
         self::assertStringNotContainsString('<fieldset', $markup);
         self::assertStringNotContainsString('<legend', $markup);
+    }
+
+    public function testBusinessDetailsTradingNamesActionIsNotAHint(): void
+    {
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            (new \Laminas\Form\Annotation\AttributeBuilder())->getFormSpecification(
+                \Common\Form\Model\Form\Lva\Fieldset\BusinessDetails::class
+            )
+        );
+        $tradingNamesSpec = array_values(array_filter(
+            $spec['fieldsets'],
+            static fn(array $item): bool => $item['spec']['name'] === 'tradingNames'
+        ))[0]['spec'];
+        $element = new Fieldset('tradingNames', $tradingNamesSpec['options']);
+        $element->setAttributes($tradingNamesSpec['attributes']);
+        $element->add(['name' => 'name', 'type' => 'Text']);
+
+        $actionMarkup = file_get_contents(
+            __DIR__ . '/../../../../../../../Common/config/language/partials/en_GB/markup-trading-name-hint.phtml'
+        );
+        $translator = m::mock(Translator::class)->makePartial();
+        $translator->shouldReceive('translate')->andReturnUsing(
+            static fn($key) => $key === 'markup-trading-name-hint'
+                ? $actionMarkup
+                : $key
+        );
+        $helper = $this->prepareViewHelper(true);
+        $helper->setTranslator($translator);
+        $helper->getView()->plugin('translate')->setTranslator($translator);
+
+        $document = new \DOMDocument();
+        $document->loadHTML($helper($element, true));
+        $xpath = new \DOMXPath($document);
+
+        self::assertSame(1, $xpath->query('//div[@class="add-another" and not(@aria-describedby)]')->length);
+        self::assertSame(1, $xpath->query('//div[@class="add-another"]/p[not(@id) and @class="hint"]/input[@type="submit" and @name="data[submit_add_trading_name]"]')->length);
+        self::assertSame(1, $xpath->query('//div[@class="add-another"]/input[@name="name"]/following-sibling::p')->length);
     }
 
     public function testSafetyTableRendersTranslatedSubtitleAfterLegend(): void
@@ -243,6 +329,12 @@ final class FormCollectionTest extends MockeryTestCase
         self::assertSame(0, $xpath->query('//fieldset[@data-group="data"]//*[@class="newspaper-advert" or @id="permission"]')->length);
         self::assertSame(1, $xpath->query('//fieldset[@data-group="data"]/following-sibling::div[@data-group="advertDetails"]//*[@class="newspaper-advert"]')->length);
         self::assertSame(1, $xpath->query('//div[@data-group="advertDetails"]//input[@id="permission"]')->length);
+        self::assertSame(0, $xpath->query('//div[@data-group="advertDetails"]//fieldset')->length);
+        self::assertSame(0, $xpath->query('//div[@data-group="advertDetails"]//legend')->length);
+        self::assertSame(1, $xpath->query('//div[@data-group="advertDetails[permission]" and @class="govuk-form-group"]')->length);
+        self::assertSame(1, $xpath->query('//div[contains(@class, "govuk-checkboxes--small")]//label[@for="permission"]')->length);
+        self::assertSame(1, $xpath->query('//input[@type="hidden" and @name="advertDetails[permission][permission]" and @value="N"]')->length);
+        self::assertSame(1, $xpath->query('//input[@type="checkbox" and @name="advertDetails[permission][permission]" and @value="Y"]')->length);
 
         $form->setData([
             'data' => ['noOfVehiclesRequired' => '1', 'noOfTrailersRequired' => '0'],
@@ -250,11 +342,97 @@ final class FormCollectionTest extends MockeryTestCase
         ]);
         self::assertFalse($form->isValid());
         self::assertNotEmpty($form->getMessages()['advertDetails']['permission']['permission']);
+        $errorMarkup = $helper($form->get('advertDetails'));
+        self::assertSame(substr_count($errorMarkup, '<div'), substr_count($errorMarkup, '</div>'));
+        $errorDocument = new \DOMDocument();
+        $errorDocument->loadHTML($errorMarkup);
+        $errorXpath = new \DOMXPath($errorDocument);
+        self::assertSame(1, $errorXpath->query('//div[@data-group="advertDetails[permission]" and @class="govuk-form-group govuk-form-group--error"]')->length);
+        self::assertSame(0, $errorXpath->query('//div[@data-group="advertDetails[permission]"]//div[contains(concat(" ", normalize-space(@class), " "), " validation-wrapper ")]')->length);
+        self::assertSame(1, $errorXpath->query('//div[@data-group="advertDetails[permission]"]//p[@id="permission-error"]')->length);
+        self::assertSame(0, $errorXpath->query('//div[@data-group="advertDetails[permission]"]//*[contains(concat(" ", normalize-space(@class), " "), " govuk-form-group ")]')->length);
+        self::assertSame(1, $errorXpath->query('//p[@id="permission-error"]/following::input[@id="permission"]')->length);
+        self::assertSame(1, $errorXpath->query('//input[@id="permission" and @aria-describedby="permission-error"]')->length);
+        self::assertSame(1, $errorXpath->query('//div[@data-group="advertDetails[permission]"]//div[contains(@class, "govuk-checkboxes--small")]')->length);
+        $summary = new \Common\Form\View\Helper\FormErrors(
+            new FormElementMessageFormatter($this->translator()),
+            $this->translator()
+        );
+        $view->getHelperPluginManager()->setService('addTags', new \Common\View\Helper\AddTags());
+        $summary->setView($view);
+        self::assertStringContainsString('href="#permission"', $summary($form));
+
         $form->setData([
             'data' => ['noOfVehiclesRequired' => '1', 'noOfTrailersRequired' => '0'],
             'advertDetails' => ['permission' => ['permission' => 'Y']],
         ]);
         self::assertTrue($form->isValid(), var_export($form->getMessages(), true));
+        $checkedDocument = new \DOMDocument();
+        $checkedDocument->loadHTML($helper($form->get('advertDetails')));
+        $checkedXpath = new \DOMXPath($checkedDocument);
+        self::assertSame(1, $checkedXpath->query('//input[@id="permission" and @checked]')->length);
+    }
+
+    public function testFinancialHistoryConfirmationRendersAsSingleCheckbox(): void
+    {
+        $builder = new \Laminas\Form\Annotation\AttributeBuilder();
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            $builder->getFormSpecification(\Common\Form\Model\Form\Lva\FinancialHistory::class)
+        );
+        $spec['fieldsets'] = array_values(array_filter(
+            $spec['fieldsets'],
+            static fn(array $item): bool => $item['spec']['name'] === 'data'
+        ));
+        $spec['elements'] = [];
+        $spec['input_filter'] = array_intersect_key($spec['input_filter'], ['data' => true]);
+        $dataSpec = &$spec['fieldsets'][0]['spec'];
+        $dataSpec['elements'] = [];
+        $dataSpec['fieldsets'] = array_values(array_filter(
+            $dataSpec['fieldsets'],
+            static fn(array $item): bool => $item['spec']['name'] === 'financialHistoryConfirmation'
+        ));
+        $form = (new \Laminas\Form\Factory())->createForm($spec);
+        $form->prepare();
+
+        $helper = $this->prepareViewHelper(true);
+        $view = $helper->getView();
+        $view->setResolver(new \Laminas\View\Resolver\TemplatePathStack([
+            'script_paths' => [__DIR__ . '/../../../../../../../Common/view'],
+        ]));
+        $view->getHelperPluginManager()->setService('forminput', (new Helper\FormInput())->setView($view));
+        $view->getHelperPluginManager()->setService('formLabel', (new Helper\FormLabel())->setView($view));
+        $view->getHelperPluginManager()->setService(
+            'formcheckbox',
+            (new \Common\Form\View\Helper\FormCheckbox(new Helper\FormCheckbox()))->setView($view)
+        );
+        $helper->setElementHelper((new \Common\Form\View\Helper\FormRow())->setView($view));
+        $markup = $helper($form->get('data'));
+
+        $document = new \DOMDocument();
+        $document->loadHTML($markup);
+        $xpath = new \DOMXPath($document);
+        self::assertSame(
+            1,
+            $xpath->query('//div[@data-group="data[financialHistoryConfirmation]" and @class="govuk-form-group"]')->length
+        );
+        self::assertSame(0, $xpath->query('//div[@data-group="data[financialHistoryConfirmation]"]//fieldset')->length);
+        self::assertSame(0, $xpath->query('//div[@data-group="data[financialHistoryConfirmation]"]//legend')->length);
+        self::assertSame(
+            1,
+            $xpath->query('//div[@data-group="data[financialHistoryConfirmation]"]//input[@type="checkbox"]')->length
+        );
+        self::assertSame(
+            1,
+            $xpath->query('//div[@data-group="data[financialHistoryConfirmation]"]//label[contains(@class, "govuk-checkboxes__label") and normalize-space(.) != ""]')->length
+        );
+        self::assertSame(
+            1,
+            $xpath->query('//div[@data-group="data[financialHistoryConfirmation]"]//div[contains(@class, "govuk-checkboxes--small")]')->length
+        );
+        self::assertSame(
+            0,
+            $xpath->query('//div[@data-group="data[financialHistoryConfirmation]"]//div[contains(@class, "govuk-form-group")]')->length
+        );
     }
 
     /**

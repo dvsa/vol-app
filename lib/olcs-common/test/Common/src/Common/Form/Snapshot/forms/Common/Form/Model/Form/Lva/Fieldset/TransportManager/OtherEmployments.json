@@ -32,7 +32,7 @@
         "name": "otherEmployment",
         "attributes": {
           "id": "otherEmployments",
-          "class": "help__text help__text--removePadding"
+          "class": "help__text help__text--removePadding fieldset"
         },
         "elements": [
           {
@@ -78,7 +78,9 @@
         ],
         "fieldsets": [],
         "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        }
       }
     }
   ],

@@ -133,7 +133,10 @@ class FormRow extends \Laminas\Form\View\Helper\FormRow
             }
         }
 
-        if ($element->getMessages() !== []) {
+        if (
+            $element->getMessages() !== []
+            && !($element instanceof Checkbox && $element->getOption('render-form-group') === false)
+        ) {
             $markup = sprintf(self::$errorClass, $markup);
         }
 

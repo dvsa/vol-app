@@ -39,7 +39,11 @@ final class CheckboxErrorMessageTest extends TestCase
             );
             $formatter = new FormElementMessageFormatter($translator);
             self::assertStringContainsString('Translated terms error', (new FormElementErrors($formatter, $translator))->render($checkbox));
-            self::assertStringContainsString('Translated terms error', (new FormErrors($formatter, $translator))->render($form));
+            $view = new \Laminas\View\Renderer\PhpRenderer();
+            $view->getHelperPluginManager()->setService('addTags', new \Common\View\Helper\AddTags());
+            $summary = new FormErrors($formatter, $translator);
+            $summary->setView($view);
+            self::assertStringContainsString('Translated terms error', $summary->render($form));
         }
 
         $form = new Form();

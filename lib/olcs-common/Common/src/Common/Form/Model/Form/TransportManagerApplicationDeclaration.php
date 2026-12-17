@@ -12,6 +12,7 @@ class TransportManagerApplicationDeclaration
     public $version;
 
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\TransportManager\ApplicationDeclaration')]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $content;
 
     #[Form\Name('form-actions')]

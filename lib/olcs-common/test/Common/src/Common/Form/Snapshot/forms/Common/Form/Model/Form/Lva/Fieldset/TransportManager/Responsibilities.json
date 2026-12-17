@@ -114,7 +114,8 @@
       "spec": {
         "name": "hoursOfWeek",
         "attributes": {
-          "id": "hoursOfWeek"
+          "id": "hoursOfWeek",
+          "class": "fieldset"
         },
         "elements": [],
         "fieldsets": [
@@ -234,7 +235,9 @@
           }
         ],
         "type": "Common\\Form\\Elements\\Types\\HoursPerWeek",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        }
       }
     },
     {
@@ -273,7 +276,7 @@
               "name": "otherLicences",
               "attributes": {
                 "id": "otherLicences",
-                "class": "help__text help__text--removePadding"
+                "class": "help__text help__text--removePadding fieldset"
               },
               "elements": [
                 {
@@ -319,7 +322,9 @@
               ],
               "fieldsets": [],
               "type": "Laminas\\Form\\Fieldset",
-              "options": []
+              "options": {
+                "wrapperElement": "div"
+              }
             }
           }
         ],

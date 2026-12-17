@@ -12,7 +12,7 @@ class OperatingCentres
     public $version;
 
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\OperatingCentresTotAuthHgvVehicles')]
-    #[Form\Options(['label' => 'application_operating-centres_authorisation.data.totAuthHgvVehiclesFieldset.hgvs-label', 'hint' => 'markup-operating-centres-authorisation', 'hint-position' => 'below', 'wrapperElement' => 'div', 'label-as-heading' => true])]
+    #[Form\Options(['label' => 'application_operating-centres_authorisation.data.totAuthHgvVehiclesFieldset.hgvs-label', 'hint' => 'markup-operating-centres-authorisation', 'hint-position' => 'below', 'hint-wrapper-element' => 'div', 'hint-for' => 'totAuthHgvVehicles', 'wrapperElement' => 'div', 'label-as-heading' => true])]
     public $totAuthHgvVehiclesFieldset;
 
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\OperatingCentresTotAuthLgvVehicles')]

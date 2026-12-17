@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace CommonTest\Form\View\Helper;
 
+use Common\Form\Elements\Types\DvlaVrmSearch;
 use Common\Form\Elements\Types\PostcodeSearch;
 use Common\Form\Elements\Types\Radio;
+use Common\Form\Elements\Types\VehicleTableSearch;
 use Common\Form\Elements\Validators\Messages\FormElementMessageFormatter;
 use Common\Form\Elements\Validators\Messages\FormElementMessageFormatterFactory;
 use Common\Form\View\Helper\FormErrorsFactory;
@@ -54,6 +56,7 @@ final class FormErrorsTest extends MockeryTestCase
         // Setup
         $serviceLocator = $this->setUpServiceLocator();
         $sut = $this->setUpSut($serviceLocator);
+        $sut->setView($this->createView());
         $form = new Form();
         $form->setMessages(['<a>some text</a>']);
 
@@ -62,6 +65,18 @@ final class FormErrorsTest extends MockeryTestCase
 
         // Assert
         $this->assertStringNotContainsString('<a>', (string) $result);
+    }
+
+    #[\PHPUnit\Framework\Attributes\Test]
+    public function invokeHidesIfApplicableInErrorMessages(): void
+    {
+        $form = new Form();
+        $form->setMessages(['adPlacedDate' => ['dateMissing' => 'Date of advert (if applicable) is required']]);
+
+        $result = $this->sut->__invoke($form);
+
+        $this->assertStringContainsString('<span class=js-hidden>(if applicable)</span>', $result);
+        $this->assertStringNotContainsString('Date of advert (if applicable)', $result);
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
@@ -107,6 +122,60 @@ final class FormErrorsTest extends MockeryTestCase
         $result = $this->sut->__invoke($form);
 
         $this->assertStringContainsString('<a href="#add">ERR_OC_V_4-translated</a>', $result);
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('inputSearchAnchorProvider')]
+    public function testInputSearchErrorLinksToRenderedInput(
+        string $searchClass,
+        bool $nested,
+        ?string $input
+    ): void {
+        $search = new $searchClass('vehicle-search');
+        $form = new Form();
+        $container = $form;
+        if ($nested) {
+            $container = new \Laminas\Form\Fieldset('fields');
+            $form->add($container);
+        }
+        $container->add($search);
+
+        if ($input === null) {
+            $search->setMessages(['search-value' => ['vrm_not_found' => 'Vehicle not found']]);
+        } else {
+            $data = ['vehicle-search' => ['search-value' => $input]];
+            $form->setData($nested ? ['fields' => $data] : $data);
+            $this->assertFalse($form->isValid());
+        }
+
+        $summaryBefore = $this->sut->__invoke($form);
+        $form->prepare();
+        $summaryAfter = $this->sut->__invoke($form);
+        $view = new \Laminas\View\Renderer\PhpRenderer();
+        $resolver = new \Laminas\View\Resolver\TemplateMapResolver([
+            'input-search' => __DIR__ . '/../../../../../../../Common/view/partials/form/input-search.phtml',
+        ]);
+        $view->setResolver($resolver);
+        $translate = new \Laminas\I18n\View\Helper\Translate();
+        $translate->setTranslator(new \CommonTest\Common\Util\DummyTranslator());
+        $view->getHelperPluginManager()->setService('translate', $translate);
+        $markup = html_entity_decode($view->render('input-search', ['fieldsetElement' => $search]), ENT_QUOTES);
+        $id = ($nested ? 'fields[vehicle-search]' : 'vehicle-search') . '[search-value]';
+
+        $this->assertStringContainsString('id="' . $id . '"', $markup);
+        $this->assertStringContainsString('href="#' . $id . '"', $summaryBefore);
+        $this->assertStringContainsString('href="#' . $id . '"', $summaryAfter);
+    }
+
+    public static function inputSearchAnchorProvider(): array
+    {
+        return [
+            'missing vehicle registration' => [DvlaVrmSearch::class, false, ''],
+            'invalid vehicle registration' => [DvlaVrmSearch::class, false, 'INVALID!'],
+            'vehicle not found' => [DvlaVrmSearch::class, false, null],
+            'nested search' => [DvlaVrmSearch::class, true, null],
+            'nested validation' => [DvlaVrmSearch::class, true, ''],
+            'vehicle table search' => [VehicleTableSearch::class, false, ''],
+        ];
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('evidenceFormProvider')]
@@ -1130,10 +1199,20 @@ final class FormErrorsTest extends MockeryTestCase
     #[\Override]
     protected function setUp(): void
     {
-        $view = m::mock(\Laminas\View\Renderer\RendererInterface::class);
+        $view = $this->createView();
         $serviceLocator = $this->setUpServiceLocator();
         $this->sut = $this->setUpSut($serviceLocator);
         $this->sut->setView($view);
+    }
+
+    private function createView(): \Laminas\View\Renderer\RendererInterface
+    {
+        $view = m::mock(\Laminas\View\Renderer\RendererInterface::class);
+        $view->shouldReceive('addTags')
+            ->andReturnUsing(static fn(string $message): string => (new \Common\View\Helper\AddTags())($message))
+            ->byDefault();
+
+        return $view;
     }
 
     protected function setUpSut(ContainerInterface $serviceLocator): FormErrors

@@ -58,7 +58,7 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
      *
      * @var string
      */
-    private static $hintFormat = '<p id="%s" class="%s">%s</p>';
+    private static $hintFormat = '<%s id="%s" class="%s">%s</%s>';
 
     private static $hintClass = 'hint govuk-hint';
 
@@ -125,7 +125,8 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
         $hintId = ($element->getAttribute('id') ?? $element->getName()) . '-hint';
         if (!empty($hint)) {
             $view = $this->getView();
-            $hint = sprintf(self::$hintFormat, $hintId, $hintClass, $view->translate($hint));
+            $wrapperElement = $element->getOption('hint-wrapper-element') ?? 'p';
+            $hint = sprintf(self::$hintFormat, $wrapperElement, $hintId, $hintClass, $view->translate($hint), $wrapperElement);
         }
 
         $attributes       = $element->getAttributes();
@@ -203,6 +204,20 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
             }
         }
 
+        $hintTarget = null;
+        if (
+            !$readOnly && !empty($hint)
+            && ($element->getOption('shouldWrap') || $this->shouldWrap)
+            && $element instanceof FieldsetInterface
+            && ($hintTargetName = $element->getOption('hint-for'))
+        ) {
+            $hintTarget = $element->get($hintTargetName);
+            $hintTarget->setAttribute('aria-describedby', AriaDescribedBy::merge(
+                $hintTarget->getAttribute('aria-describedby'),
+                $hintId
+            ));
+        }
+
         foreach ($element->getIterator() as $elementOrFieldset) {
             // Check if this element class has a bespoke view helper
             foreach ($this->classMap as $class => $helperName) {
@@ -234,6 +249,14 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
         }
 
         $fieldsetWrapper = $uploadInput ? 'div' : ($element->getOption('wrapperElement') ?: 'fieldset');
+
+        if (
+            $fieldsetWrapper === 'div'
+            && $messages !== []
+            && in_array('govuk-form-group', preg_split('/\s+/', trim((string) ($attributes['class'] ?? ''))), true)
+        ) {
+            $attributes['class'] .= ' govuk-form-group--error';
+        }
 
         // Every collection is wrapped by a fieldset if needed
         if ($element->getOption('shouldWrap') || $this->shouldWrap) {
@@ -288,7 +311,12 @@ class FormCollection extends \Laminas\Form\View\Helper\FormCollection
                 $attributes['data-group'] = $fieldsetName;
             }
 
-            if (!empty($hint) && !$uploadInput) {
+            $actionAfter = $element->getOption('action-after');
+            if ($actionAfter) {
+                $markup .=  $this->view->translate($actionAfter);
+            }
+
+            if (!empty($hint) && !$uploadInput && !$hintTarget) {
                 $attributes['aria-describedby'] = $hintId;
             }
 

@@ -16,8 +16,9 @@ class PreviousHistory
 
     #[Form\Name('convictions')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\Table')]
-    #[Form\Attributes(['id' => 'previousConvictions', 'class' => 'help__text help__text--removePadding'])]
+    #[Form\Attributes(['id' => 'previousConvictions', 'class' => 'help__text help__text--removePadding fieldset'])]
     #[Form\Flags(['priority' => -20])]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $convictions;
 
     #[Form\Options(['label' => 'transport-manager.previous-licences.form.radio.label', 'hint' => 'transport-manager.previous-licences.form.radio.hint', 'hint-class' => '', 'value_options' => ['Y' => 'Yes', 'N' => 'No'], 'label_attributes' => ['class' => 'form-control form-control--radio form-control--inline']])]
@@ -28,7 +29,8 @@ class PreviousHistory
 
     #[Form\Name('previousLicences')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\Table')]
-    #[Form\Attributes(['id' => 'previousLicences', 'class' => 'help__text help__text--removePadding'])]
+    #[Form\Attributes(['id' => 'previousLicences', 'class' => 'help__text help__text--removePadding fieldset'])]
+    #[Form\Options(['wrapperElement' => 'div'])]
     #[Form\Flags(['priority' => -40])]
     public $previousLicences;
 }

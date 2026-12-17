@@ -12,6 +12,8 @@ class TransportManagerDetails
 {
     #[Form\Name('details')]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\TransportManager\Details')]
+    #[Form\Attributes(['class' => 'fieldset'])]
+    #[Form\Options(['wrapperElement' => 'div'])]
     #[Form\Flags(['priority' => -10])]
     public $details;
 
@@ -42,12 +44,16 @@ class TransportManagerDetails
 
     #[Form\Name('otherEmployments')]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\TransportManager\OtherEmployments')]
+    #[Form\Attributes(['class' => 'table__form fieldset'])]
     #[Form\Flags(['priority' => -50])]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $otherEmployments;
 
     #[Form\Name('previousHistory')]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\TransportManager\PreviousHistory')]
+    #[Form\Attributes(['class' => 'table__form fieldset'])]
     #[Form\Flags(['priority' => -60])]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $previousHistory;
 
     #[Form\Name('form-actions')]

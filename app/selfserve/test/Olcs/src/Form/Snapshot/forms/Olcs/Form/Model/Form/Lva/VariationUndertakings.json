@@ -166,7 +166,10 @@
                       "class": "long js-interim-reason",
                       "data-container-class": "interimFee"
                     },
-                    "type": "TextArea"
+                    "type": "TextArea",
+                    "options": {
+                      "label": "interim.application.undertakings.form.textarea.label"
+                    }
                   }
                 },
                 {
@@ -184,7 +187,9 @@
               ],
               "fieldsets": [],
               "type": "Laminas\\Form\\Fieldset",
-              "options": []
+              "options": {
+                "wrapperElement": "div"
+              }
             }
           }
         ],

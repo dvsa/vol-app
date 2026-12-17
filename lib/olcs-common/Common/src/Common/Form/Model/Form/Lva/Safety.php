@@ -12,6 +12,7 @@ class Safety
 {
     #[Form\Name('licence')]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\SafetyLicence')]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $licence;
 
     #[Form\Name('table')]
@@ -22,11 +23,13 @@ class Safety
         'label-as-heading' => true,
         'subtitle' => 'safety-inspection-providers.table.subtitle',
         'shouldWrap' => true,
+        'wrapperElement' => 'div'
     ])]
     #[Form\Attributes(['id' => 'table'])]
     public $table;
 
     #[Form\Name('application')]
+    #[Form\Options(['wrapperElement' => 'div'])]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\SafetyApplication')]
     public $application;
 

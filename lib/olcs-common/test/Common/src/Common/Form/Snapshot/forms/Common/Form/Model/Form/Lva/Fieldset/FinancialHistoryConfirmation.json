@@ -19,15 +19,13 @@
             "id": "insolvency"
           },
           "must_be_value": "Y",
-          "error-message": "checkbox.error.insolvency-confirmation"
+          "error-message": "checkbox.error.insolvency-confirmation",
+          "render-form-group": false
         },
         "type": "\\Common\\Form\\Elements\\InputFilters\\SingleCheckbox"
       }
     }
   ],
   "fieldsets": [],
-  "options": {
-    "label": "application_previous-history_financial-history.confirmation"
-  },
   "input_filter": []
 }
