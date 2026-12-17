@@ -3,12 +3,6 @@ const { test, expect } = require("@playwright/test");
 const path = require("node:path");
 const url = require("node:url");
 
-/**
- * The internal app's add and edit translation key modal, used by Editable Translations and
- * Long Text. The fixture runs the real modal script, EditorJS component and GOV.UK library
- * against the modal's markup, with a stand-in for the server.
- */
-
 const FIXTURE = url.pathToFileURL(path.join(__dirname, "fixtures", "translation-key-modal-harness.html")).href;
 
 const open = async (page, scenario) => {
