@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace OlcsTest\View;
 
+use Common\Form\Elements\InputFilters\ActionButton;
 use Laminas\Form\Element;
 use Laminas\Form\Form;
+use Laminas\Form\View\Helper\FormButton;
 use Laminas\Form\View\Helper\FormElement;
+use Laminas\Form\View\Helper\FormHidden;
 use Laminas\I18n\Translator\Translator;
 use Laminas\I18n\View\Helper\Translate;
 use Laminas\View\Renderer\PhpRenderer;
@@ -28,14 +31,20 @@ final class FinancialEvidenceAssessmentViewTest extends TestCase
 
         $this->assertStringContainsString('Translated review heading', $html);
         $this->assertStringContainsString(self::EXPLANATION, $html);
+        $this->assertStringContainsString('name="security"', $html);
+        $this->assertStringContainsString('name="analysisId"', $html);
+        $this->assertStringContainsString('name="review"', $html);
+        $this->assertStringContainsString('value="accept"', $html);
         $this->assertLessThan(strpos($html, self::EXPLANATION), strpos($html, '</dl>'));
-        $this->assertLessThan(strpos($html, 'govuk-button-group'), strpos($html, self::EXPLANATION));
+        $this->assertLessThan(strpos($html, 'name="review"'), strpos($html, self::EXPLANATION));
     }
 
     public function testReviewExplanationIsNotShownForDecidedOrUnavailableAssessments(): void
     {
-        $this->assertStringNotContainsString(self::EXPLANATION, $this->renderPage(true, false));
-        $this->assertStringNotContainsString(self::EXPLANATION, $this->renderPage(false, false));
+        foreach ([$this->renderPage(true, false), $this->renderPage(false, false)] as $html) {
+            $this->assertStringNotContainsString(self::EXPLANATION, $html);
+            $this->assertStringNotContainsString('name="review"', $html);
+        }
     }
 
     public function testSkippedFlagIsYellowWhenActiveAndGreyWhenSuperseded(): void
@@ -70,7 +79,11 @@ final class FinancialEvidenceAssessmentViewTest extends TestCase
             ->willReturnCallback(static fn(string $message): string => self::TRANSLATIONS[$message] ?? $message);
         $translate->setTranslator($translator);
         $renderer->getHelperPluginManager()->setService('translate', $translate);
-        $renderer->getHelperPluginManager()->setService('formElement', new FormElement());
+        $formElement = new FormElement();
+        $formElement->setView($renderer);
+        $renderer->getHelperPluginManager()->setService('formElement', $formElement);
+        $renderer->getHelperPluginManager()->setService('formhidden', new FormHidden());
+        $renderer->getHelperPluginManager()->setService('formbutton', new FormButton());
 
         return $renderer;
     }
@@ -81,7 +94,8 @@ final class FinancialEvidenceAssessmentViewTest extends TestCase
         $form = new Form();
         $form->add(new Element\Hidden('security'));
         $form->add(new Element\Hidden('analysisId'));
-        $form->add(new Element\Submit('review'));
+        $form->add(new ActionButton('review', ['label' => 'Accept document review']));
+        $form->get('review')->setAttributes(['type' => 'submit', 'value' => 'accept']);
 
         return $renderer->render('sections/lva/financial-evidence-assessment', [
             'hasDocuments' => true,
