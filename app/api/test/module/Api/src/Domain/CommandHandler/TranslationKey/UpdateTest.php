@@ -248,6 +248,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $entity = m::mock(TranslationKeyEntity::class);
         $entity->shouldReceive('getId')->withNoArgs()->andReturn(12)->twice();
         $entity->shouldReceive('getFormat')->withNoArgs()->andReturn('editorjs')->twice();
+        $entity->expects('getTranslationKeyTexts')->withNoArgs()->andReturn(new ArrayCollection());
         $this->repoMap['TranslationKey']->expects('fetchById')->with(12)->andReturn($entity);
         $this->repoMap['TranslationKeyText']->shouldReceive('fetchByParentLanguage')->with(12, 1)->once()->andReturnNull();
         $this->expectedSideEffect(Create::class, [
@@ -261,16 +262,62 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->sut->handleCommand($command);
     }
 
-    public function testAllBlankRichSaveLeavesExistingTextAlone(): void
+    public function testBlankRichLanguageThatHasWordingIsRejected(): void
     {
-        $command = UpdateCmd::create(['id' => 12, 'format' => 'editorjs', 'translationsArray' => ['en_GB' => $this->richPayload(' ')]]);
+        $command = UpdateCmd::create(['id' => 12, 'format' => 'editorjs', 'translationsArray' => [
+            'en_GB' => $this->richPayload('Hello'),
+            'cy_GB' => $this->richPayload(' '),
+        ]]);
 
+        $language = m::mock(LanguageEntity::class);
+        $language->expects('getId')->withNoArgs()->andReturn(2);
+        $existing = m::mock(TranslationKeyTextEntity::class);
+        $existing->expects('getLanguage')->withNoArgs()->andReturn($language);
         $entity = m::mock(TranslationKeyEntity::class);
-        $entity->expects('getId')->withNoArgs()->andReturn(12);
-        $entity->shouldReceive('getFormat')->withNoArgs()->andReturn('editorjs')->twice();
-        $entity->expects('getTranslationKeyTexts')->withNoArgs()->andReturn(new ArrayCollection([m::mock(TranslationKeyTextEntity::class)]));
+        $entity->expects('getFormat')->withNoArgs()->andReturn('editorjs');
+        $entity->expects('getTranslationKeyTexts')->withNoArgs()->andReturn(new ArrayCollection([$existing]));
         $this->repoMap['TranslationKey']->expects('fetchById')->with(12)->andReturn($entity);
         $this->repoMap['TranslationKeyText']->shouldNotReceive('fetchByParentLanguage');
+
+        $this->expectException(ValidationException::class);
+        $this->expectExceptionMessage('A language that has wording cannot be saved blank. Use Delete Text to remove it');
+        $this->sut->handleCommand($command);
+    }
+
+    public function testEditorSourceIsPurifiedAsWellAsTheHtml(): void
+    {
+        $blocks = [
+            ['id' => 'aB3_-x', 'type' => 'paragraph', 'data' => ['text' => 'Fish &amp; <b>chips</b><img src="x" onerror="bad()">', 'size' => 'body']],
+            ['id' => 'cD4', 'type' => 'heading', 'data' => ['text' => 'Title<script>bad()</script>', 'level' => 2, 'size' => 'm']],
+            ['id' => 'eF5', 'type' => 'list', 'data' => ['style' => 'bullet', 'spaced' => false, 'items' => [
+                '<a href="javascript:bad()">one</a>',
+                ['content' => 'two<svg onload="bad()"></svg>', 'items' => ['<i>three</i>']],
+            ]]],
+        ];
+        $payload = base64_encode(json_encode(self::RICH_SOURCE + [
+            'blocks' => $blocks,
+            'renderedHtml' => '<p class="govuk-body">Hello</p>',
+        ], JSON_THROW_ON_ERROR));
+        $command = UpdateCmd::create(['id' => 12, 'format' => 'editorjs', 'translationsArray' => ['en_GB' => $payload]]);
+
+        $entity = m::mock(TranslationKeyEntity::class);
+        $entity->shouldReceive('getId')->withNoArgs()->andReturn(12)->twice();
+        $entity->shouldReceive('getFormat')->withNoArgs()->andReturn('editorjs')->twice();
+        $this->repoMap['TranslationKey']->expects('fetchById')->with(12)->andReturn($entity);
+        $this->repoMap['TranslationKeyText']->expects('fetchByParentLanguage')->with(12, 1)->andReturnNull();
+        $this->expectedSideEffect(Create::class, [
+            'translationKey' => 12,
+            'language' => 1,
+            'translatedText' => '<p class="govuk-body">Hello</p>',
+            'contentJson' => self::RICH_SOURCE + ['blocks' => [
+                ['id' => 'aB3_-x', 'type' => 'paragraph', 'data' => ['text' => 'Fish &amp; <b>chips</b>', 'size' => 'body']],
+                ['id' => 'cD4', 'type' => 'heading', 'data' => ['text' => 'Title', 'level' => 2, 'size' => 'm']],
+                ['id' => 'eF5', 'type' => 'list', 'data' => ['style' => 'bullet', 'spaced' => false, 'items' => [
+                    '<a>one</a>',
+                    ['content' => 'two', 'items' => ['<i>three</i>']],
+                ]]],
+            ]],
+        ], new Result());
         $this->expectedSideEffect(GenerateCache::class, [], new Result());
 
         $this->sut->handleCommand($command);
