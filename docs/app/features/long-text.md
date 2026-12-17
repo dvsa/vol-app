@@ -46,7 +46,7 @@ Selfserve, internal and every snapshot read the same record. Internal snapshots 
 
 Each record ships as an ordinary partial in `app/api/module/Snapshot/config/language/partials/<locale>/`, and a database row replaces it once an admin saves.
 
-The short "check your answers" guidance above each declaration (`markup-review-text` and similar) is not Long Text. It uses the warning style, and the Long Text editor only offers headings, paragraphs and lists.
+The short "check your answers" guidance above each declaration (`markup-review-text` and similar) is not Long Text. It has slots filled when the page is built: who must sign, and the link to that application's answers.
 
 ## Transport manager declaration
 
