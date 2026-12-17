@@ -5,6 +5,7 @@ namespace Common\Form\Model\Form\Lva\Fieldset;
 use Laminas\Form\Annotation as Form;
 
 #[Form\Name('declarations')]
+#[Form\Options(['wrapperElement' => 'div'])]
 class ApplicationDeclarationsAndUndertakings
 {
     #[Form\Attributes(['value' => 'markup-review-text'])]
