@@ -90,13 +90,19 @@ final class Update extends AbstractCommandHandler implements TransactionedInterf
 
         $this->processTranslations($translations, $translationKey);
 
-        //refresh the translation cache
-        $this->result->merge($this->handleSideEffect(GenerateCache::create([])));
-
         $this->result->addId('TranslationKey', $translationKey->getId());
         $this->result->addMessage('Translations Updated');
 
         return $this->result;
+    }
+
+    /**
+     * Run by TransactioningCommandHandler once the outermost transaction has committed. A rebuild inside
+     * the transaction publishes wording before it is committed and misses a save someone else is making
+     */
+    public function afterCommit(): void
+    {
+        $this->result->merge($this->handleSideEffect(GenerateCache::create([])));
     }
 
     /**

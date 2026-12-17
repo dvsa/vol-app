@@ -166,19 +166,23 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             1
         );
 
+        $result = $this->sut->handleCommand($command);
+
+        $this->assertSame(['id' => ['TranslationKey' => 4095], 'messages' => ['Translations Updated']], $result->toArray());
+
         $cacheResult = new Result();
         $cacheResult->addMessage('Generate cache result message');
         $this->expectedSideEffect(GenerateCache::class, [], $cacheResult);
 
-        $result = $this->sut->handleCommand($command);
+        $this->sut->afterCommit();
 
         $expected = [
             'id' => [
                 'TranslationKey' => 4095
             ],
             'messages' => [
-                'Generate cache result message',
                 'Translations Updated',
+                'Generate cache result message',
             ]
         ];
 
@@ -233,7 +237,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'translatedText' => '<p class="govuk-body">Hello</p>',
             'contentJson' => $this->richSource('Hello'),
         ], new Result());
-        $this->expectedSideEffect(GenerateCache::class, [], new Result());
 
         $this->sut->handleCommand($command);
     }
@@ -257,7 +260,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'translatedText' => '<p class="govuk-body">Hello</p>',
             'contentJson' => $this->richSource('Hello'),
         ], new Result());
-        $this->expectedSideEffect(GenerateCache::class, [], new Result());
 
         $this->sut->handleCommand($command);
     }
@@ -318,7 +320,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                 ]]],
             ]],
         ], new Result());
-        $this->expectedSideEffect(GenerateCache::class, [], new Result());
 
         $this->sut->handleCommand($command);
     }
@@ -380,7 +381,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'translatedText' => '<p class="govuk-body">Hello</p>',
             'contentJson' => $this->richSource('Hello'),
         ], new Result());
-        $this->expectedSideEffect(GenerateCache::class, [], new Result());
 
         $this->sut->handleCommand($command);
     }
@@ -442,7 +442,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'language' => 1,
             'translatedText' => 'Hello',
         ], new Result());
-        $this->expectedSideEffect(GenerateCache::class, [], new Result());
 
         $this->sut->handleCommand($command);
     }
@@ -464,7 +463,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'language' => 1,
             'translatedText' => 'Hello',
         ], new Result());
-        $this->expectedSideEffect(GenerateCache::class, [], new Result());
 
         $this->sut->handleCommand($command);
     }
@@ -485,7 +483,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'language' => 1,
             'translatedText' => 'Hello',
         ], new Result());
-        $this->expectedSideEffect(GenerateCache::class, [], new Result());
 
         $this->sut->handleCommand($command);
     }
@@ -507,7 +504,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'translatedText' => '<p class="govuk-body">Hello</p>',
             'contentJson' => $this->richSource('Hello'),
         ], new Result());
-        $this->expectedSideEffect(GenerateCache::class, [], new Result());
 
         $this->sut->handleCommand($command);
     }

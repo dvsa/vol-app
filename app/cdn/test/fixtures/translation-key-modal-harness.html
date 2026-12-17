@@ -59,6 +59,7 @@
     <script src="../../node_modules/@vitriltd/editor-js-govuk-frontend/dist/editor-js-govuk-frontend.js"></script>
     <script>
       window.OLCS = {};
+      window.asServed = document.querySelector(".modal__wrapper").innerHTML;
     </script>
     <script src="../../assets/_js/components/logger.js"></script>
     <script src="../../assets/_js/components/eventEmitter.js"></script>
@@ -103,16 +104,31 @@
       };
 
       var scenario = new URLSearchParams(window.location.search).get("scenario");
-      if (scenario === "add") {
-        $("#addedit").val("add");
-        $("#format").val("editorjs");
-      } else {
-        $("#id").val("12");
+      function serve() {
+        if (scenario === "add") {
+          $("#addedit").val("add");
+          $("#format").val("editorjs");
+        } else {
+          $("#id").val("12");
+        }
+        if (scenario === "plain") {
+          $("#longTextMode").val("0");
+          $("#jsonUrl").val("/admin/editable-translations/");
+        }
       }
-      if (scenario === "plain") {
-        $("#longTextMode").val("0");
-        $("#jsonUrl").val("/admin/editable-translations/");
-      }
+      serve();
+
+      // What a rejected save does: the server's page replaces the modal's content and its script runs again
+      window.redraw = function () {
+        $(".modal__wrapper").html(window.asServed);
+        serve();
+        return new Promise(function (resolve) {
+          var script = document.createElement("script");
+          script.src = "../../../internal/module/Admin/assets/js/inline/forms/translation-key-modal.js";
+          script.onload = resolve;
+          document.body.appendChild(script);
+        });
+      };
 
       var server = {
         "/admin/long-text/languages": { languages: { en_GB: { label: "English" }, cy_GB: { label: "Welsh" } } },
@@ -153,7 +169,7 @@
       };
 
       window.posted = null;
-      $("#translationKeyForm").on("submit", function (event) {
+      $(document).on("submit", "#translationKeyForm", function (event) {
         event.preventDefault();
         window.posted = {};
         $(this)
