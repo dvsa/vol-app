@@ -131,6 +131,12 @@ fieldset,
   margin-top: 10px;
 }
 
+.trading-names > .hint {
+  margin-top: $gutter-two-thirds;
+  margin-bottom: $gutter-two-thirds;
+  padding-top: 0;
+}
+
 .pre-selected {
   background: $grey-3;
 }
