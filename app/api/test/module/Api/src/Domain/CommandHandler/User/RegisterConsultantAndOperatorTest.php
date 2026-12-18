@@ -115,7 +115,7 @@ final class RegisterConsultantAndOperatorTest extends AbstractCommandHandlerTest
             $this->sut->handleCommand($command);
             $this->fail('Expected ValidationException');
         } catch (ValidationException $e) {
-            $this->assertEquals(['loginId' => ['ERR_USERNAME_EXISTS']], $e->getMessages());
+            $this->assertSame(['loginId' => ['ERR_USERNAME_EXISTS']], $e->getMessages());
         }
     }
 
@@ -134,19 +134,19 @@ final class RegisterConsultantAndOperatorTest extends AbstractCommandHandlerTest
             $this->sut->handleCommand($command);
             $this->fail('Expected ValidationException');
         } catch (ValidationException $e) {
-            $this->assertEquals(['operatorLoginId' => ['ERR_USERNAME_EXISTS']], $e->getMessages());
+            $this->assertSame(['operatorLoginId' => ['ERR_USERNAME_EXISTS']], $e->getMessages());
         }
     }
 
     /**
-     * @param array<string, array> $usersByLoginId existing users found for each username, in the order checked
+     * @param array<string, list<UserEntity>> $usersByLoginId existing users found for each username, in the order checked
      */
     private function expectUsernameChecks(array $usersByLoginId): void
     {
         foreach ($usersByLoginId as $loginId => $users) {
-            $this->repoMap['User']->expects('disableSoftDeleteable')->withNoArgs();
+            $this->repoMap['User']->expects('disableSoftDeleteable')->withNoArgs()->andReturnNull();
             $this->repoMap['User']->expects('fetchByLoginId')->with($loginId)->andReturn($users);
-            $this->repoMap['User']->expects('enableSoftDeleteable')->withNoArgs();
+            $this->repoMap['User']->expects('enableSoftDeleteable')->withNoArgs()->andReturnNull();
         }
     }
 }
