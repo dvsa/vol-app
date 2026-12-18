@@ -8235,16 +8235,16 @@
     },
     {
       "name": "symfony/mailer",
-      "version": "v8.1.12",
+      "version": "v8.1.15",
       "source": {
         "type": "git",
         "url": "https://github.com/symfony/mailer.git",
-        "reference": "535515ab0bdc7efbfb7161fe23c6bf7434e26b93"
+        "reference": "ea806921effd40ebd06303d16c7a237567e61424"
       },
       "dist": {
         "type": "zip",
-        "url": "https://api.github.com/repos/symfony/mailer/zipball/535515ab0bdc7efbfb7161fe23c6bf7434e26b93",
-        "reference": "535515ab0bdc7efbfb7161fe23c6bf7434e26b93",
+        "url": "https://api.github.com/repos/symfony/mailer/zipball/ea806921effd40ebd06303d16c7a237567e61424",
+        "reference": "ea806921effd40ebd06303d16c7a237567e61424",
         "shasum": ""
       },
       "require": {
@@ -8262,6 +8262,7 @@
       "require-dev": {
         "symfony/console": "^7.4|^8.0",
         "symfony/http-client": "^7.4|^8.0",
+        "symfony/http-kernel": "^7.4|^8.0",
         "symfony/messenger": "^7.4|^8.0",
         "symfony/twig-bridge": "^7.4|^8.0"
       },
@@ -8287,7 +8288,7 @@
       "description": "Helps sending emails",
       "homepage": "https://symfony.com",
       "support": {
-        "source": "https://github.com/symfony/mailer/tree/v8.1.12"
+        "source": "https://github.com/symfony/mailer/tree/v8.1.15"
       },
       "funding": [
         {
@@ -8307,20 +8308,20 @@
           "type": "tidelift"
         }
       ],
-      "time": "2026-11-24T18:01:43+00:00"
+      "time": "2026-12-15T18:49:40+00:00"
     },
     {
       "name": "symfony/mime",
-      "version": "v8.1.10",
+      "version": "v8.1.15",
       "source": {
         "type": "git",
         "url": "https://github.com/symfony/mime.git",
-        "reference": "8d1232052c9cdef170ed9608b3147bca4f61ff69"
+        "reference": "ca9fd32aa7db6c4040516e7162e7fb9cb60d92e1"
       },
       "dist": {
         "type": "zip",
-        "url": "https://api.github.com/repos/symfony/mime/zipball/8d1232052c9cdef170ed9608b3147bca4f61ff69",
-        "reference": "8d1232052c9cdef170ed9608b3147bca4f61ff69",
+        "url": "https://api.github.com/repos/symfony/mime/zipball/ca9fd32aa7db6c4040516e7162e7fb9cb60d92e1",
+        "reference": "ca9fd32aa7db6c4040516e7162e7fb9cb60d92e1",
         "shasum": ""
       },
       "require": {
@@ -8366,7 +8367,7 @@
       "homepage": "https://symfony.com",
       "keywords": ["mime", "mime-type"],
       "support": {
-        "source": "https://github.com/symfony/mime/tree/v8.1.10"
+        "source": "https://github.com/symfony/mime/tree/v8.1.15"
       },
       "funding": [
         {
@@ -8386,7 +8387,7 @@
           "type": "tidelift"
         }
       ],
-      "time": "2026-10-28T17:58:38+00:00"
+      "time": "2026-12-16T07:07:55+00:00"
     },
     {
       "name": "symfony/options-resolver",
