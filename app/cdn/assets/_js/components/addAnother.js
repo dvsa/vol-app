@@ -69,8 +69,40 @@ OLCS.addAnother = (function (document, $, undefined) {
           var lastField = targetFields.last().clone();
           var newField = updateValues(lastField);
 
-          // remove any error messages
-          $(newField).find("ul").remove();
+          var errors = newField.find("p.govuk-error-message");
+          var errorIds = errors
+            .map(function () {
+              return this.id || $(this).parent("div[id]").attr("id");
+            })
+            .get();
+          errors
+            .parent("div[id]")
+            .not(newField)
+            .filter(function () {
+              return $(this).children().length === $(this).children("p.govuk-error-message").length;
+            })
+            .remove();
+          errors.remove();
+          newField.find("ul").remove();
+          newField
+            .find("*")
+            .addBack()
+            .removeClass(
+              "validation-wrapper error__wrapper error__input input-error govuk-input--error govuk-form-group--error",
+            )
+            .removeAttr("aria-invalid aria-errormessage")
+            .filter("[aria-describedby]")
+            .each(function () {
+              var element = $(this);
+              var descriptions = (element.attr("aria-describedby").match(/\S+/g) || []).filter(function (id) {
+                return errorIds.indexOf(id) === -1;
+              });
+              if (descriptions.length) {
+                element.attr("aria-describedby", descriptions.join(" "));
+              } else {
+                element.removeAttr("aria-describedby");
+              }
+            });
 
           $(newField).insertBefore(container.find(".hint"));
 
