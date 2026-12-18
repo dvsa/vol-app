@@ -103,6 +103,20 @@ If you have [nvm](https://github.com/nvm-sh/nvm) installed, use `nvm use` to swi
     npm run refresh
     ```
 
+    A full database refresh waits up to 60 seconds for each MySQL metadata lock during the base
+    database reset. If it times out, the database may be partially reset. To clear any queued
+    refreshes and close connections holding locks:
+
+    ```bash
+    docker compose stop db
+    # Press Ctrl+C in every terminal running a refresh.
+    docker compose start db
+    ```
+
+    Stopping the database interrupts its connections but does not remove its data volume. Run one
+    full refresh afterwards. If it times out again, check for database clients or other services
+    reopening connections and holding locks before retrying.
+
     :::info AWS Configuration Sync
 
     The refresh script includes an AWS Secrets and Parameters sync step that automatically updates your local PHP configuration files with values from AWS.
