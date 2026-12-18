@@ -25,8 +25,8 @@ final class SearchDateRangeFieldsetTest extends TestCase
     {
         $range = new \Common\Data\Object\Search\Aggregations\DateRange\PublishedDateFrom();
         $service = m::mock(\Common\Service\Data\Search\Search::class);
-        $service->shouldReceive('setIndex')->with('publication')->once();
-        $service->shouldReceive('getDateRanges')->once()->andReturn([$range]);
+        $service->shouldReceive('setIndex')->with('publication')->once()->andReturnSelf();
+        $service->shouldReceive('getDateRanges')->once()->withNoArgs()->andReturn([$range]);
         $fieldset = new SearchDateRangeFieldset('dateRanges', ['index' => 'publication']);
         $fieldset->setSearchService($service);
         $fieldset->init();

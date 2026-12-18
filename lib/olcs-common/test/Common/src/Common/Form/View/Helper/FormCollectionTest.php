@@ -904,7 +904,7 @@ final class FormCollectionTest extends MockeryTestCase
             public function __construct(private readonly array $messages)
             {
             }
-
+            #[\Override]
             public function load($locale, $textDomain): \Laminas\I18n\Translator\TextDomain
             {
                 return new \Laminas\I18n\Translator\TextDomain($this->messages);

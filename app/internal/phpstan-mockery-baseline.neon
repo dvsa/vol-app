@@ -589,46 +589,10 @@ parameters:
 			path: test/Olcs/src/FormService/Form/Lva/AbstractLvaFormServiceTestCase.php
 
 		-
-			message: '#^expects\(''attach''\) has no with\(\) or withNoArgs\(\)\.$#'
-			identifier: mockery.missingWith
-			count: 1
-			path: test/Olcs/src/FormService/Form/Lva/FinancialEvidenceTest.php
-
-		-
-			message: '#^shouldReceive\(''get''\) has no with\(\) or withNoArgs\(\)\.$#'
-			identifier: mockery.missingWith
-			count: 1
-			path: test/Olcs/src/FormService/Form/Lva/FinancialEvidenceTest.php
-
-		-
 			message: '#^shouldReceive\(''alterElementLabel''\) has no with\(\) or withNoArgs\(\)\.$#'
 			identifier: mockery.missingWith
 			count: 1
 			path: test/Olcs/src/FormService/Form/Lva/LicencePsvVehiclesTest.php
-
-		-
-			message: '#^expects\(''attach''\) has no with\(\) or withNoArgs\(\)\.$#'
-			identifier: mockery.missingWith
-			count: 1
-			path: test/Olcs/src/FormService/Form/Lva/OperatingCentres/ApplicationOperatingCentresTest.php
-
-		-
-			message: '#^shouldReceive\(''get''\) has no with\(\) or withNoArgs\(\)\.$#'
-			identifier: mockery.missingWith
-			count: 2
-			path: test/Olcs/src/FormService/Form/Lva/OperatingCentres/ApplicationOperatingCentresTest.php
-
-		-
-			message: '#^expects\(''attach''\) has no with\(\) or withNoArgs\(\)\.$#'
-			identifier: mockery.missingWith
-			count: 1
-			path: test/Olcs/src/FormService/Form/Lva/VariationFinancialEvidenceTest.php
-
-		-
-			message: '#^shouldReceive\(''get''\) has no with\(\) or withNoArgs\(\)\.$#'
-			identifier: mockery.missingWith
-			count: 1
-			path: test/Olcs/src/FormService/Form/Lva/VariationFinancialEvidenceTest.php
 
 		-
 			message: '#^shouldReceive\(''bind''\) has no with\(\) or withNoArgs\(\)\.$#'

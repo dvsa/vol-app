@@ -649,27 +649,9 @@ parameters:
 			path: test/Olcs/src/FormService/Form/Lva/AbstractOverviewSubmissionTest.php
 
 		-
-			message: '#^shouldReceive\(''get''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
-			identifier: mockery.missingCount
-			count: 2
-			path: test/Olcs/src/FormService/Form/Lva/ApplicationFinancialEvidenceTest.php
-
-		-
 			message: '#^shouldReceive\(''setOptions''\) has no with\(\) or withNoArgs\(\)\.$#'
 			identifier: mockery.missingWith
 			count: 1
-			path: test/Olcs/src/FormService/Form/Lva/ApplicationFinancialEvidenceTest.php
-
-		-
-			message: '#^shouldReceive\(''setRequired''\) has no andReturn\.\.\.\(\) or andThrow\.\.\.\(\)\.$#'
-			identifier: mockery.missingReturn
-			count: 2
-			path: test/Olcs/src/FormService/Form/Lva/ApplicationFinancialEvidenceTest.php
-
-		-
-			message: '#^shouldReceive\(''setRequired''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
-			identifier: mockery.missingCount
-			count: 2
 			path: test/Olcs/src/FormService/Form/Lva/ApplicationFinancialEvidenceTest.php
 
 		-

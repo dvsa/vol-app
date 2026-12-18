@@ -16,7 +16,7 @@ final class PrinterCheckboxTest extends MockeryTestCase
         $config = require __DIR__ . '/../../../../module/Admin/src/Table/Tables/admin-printers.table.php';
         $column = $config['columns'][2];
         $table = m::mock(TableBuilder::class);
-        $table->shouldReceive('getFieldset')->andReturn(null);
+        $table->shouldReceive('getFieldset')->times(4)->withNoArgs()->andReturn(null);
         $checkbox = new Checkbox($table);
 
         $first = $checkbox->render(['id' => 7, 'printerName' => 'Office'], $column);

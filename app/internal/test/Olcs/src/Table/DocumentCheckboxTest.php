@@ -18,7 +18,7 @@ final class DocumentCheckboxTest extends MockeryTestCase
         $config = require __DIR__ . '/../../../../module/Olcs/src/Table/Tables/' . $name . '.table.php';
         $column = end($config['columns']);
         $table = m::mock(TableBuilder::class);
-        $table->shouldReceive('getFieldset')->andReturn(null);
+        $table->shouldReceive('getFieldset')->times(4)->withNoArgs()->andReturn(null);
         $checkbox = new Checkbox($table);
 
         $first = $checkbox->render(['id' => 1, 'description' => 'Letter & notice', 'filename' => 'letter.pdf'], $column);

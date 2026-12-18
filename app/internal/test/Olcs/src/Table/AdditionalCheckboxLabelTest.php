@@ -18,8 +18,10 @@ final class AdditionalCheckboxLabelTest extends MockeryTestCase
         $config = require __DIR__ . '/../../../../module/' . $module . '/src/Table/Tables/' . $tableName . '.table.php';
         $column = end($config['columns']);
         $table = m::mock(TableBuilder::class);
-        $table->shouldReceive('getFieldset')->andReturn(null);
-        $table->shouldReceive('isRowDisabled')->andReturn(false);
+        $table->shouldReceive('getFieldset')->twice()->withNoArgs()->andReturn(null);
+        if (isset($column['disableIfRowIsDisabled'])) {
+            $table->shouldReceive('isRowDisabled')->with($row)->once()->andReturn(false);
+        }
 
         $output = (new Checkbox($table))->render($row, $column);
 

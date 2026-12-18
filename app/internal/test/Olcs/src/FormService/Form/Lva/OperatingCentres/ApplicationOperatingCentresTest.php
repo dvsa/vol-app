@@ -113,22 +113,22 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
         $this->mockPopulateFormTable([]);
 
         $trafficAreaSet = m::mock(ElementInterface::class);
-        $trafficAreaSet->shouldReceive('setOption')->with('supplementary-content', null)->once();
-        $trafficAreaSet->shouldReceive('setValue')->with('Northern Ireland')->once();
+        $trafficAreaSet->shouldReceive('setOption')->with('supplementary-content', null)->once()->andReturnSelf();
+        $trafficAreaSet->shouldReceive('setValue')->with('Northern Ireland')->once()->andReturnSelf();
         $enforcementArea = m::mock(\Laminas\Form\Element\Select::class);
-        $enforcementArea->shouldReceive('setValueOptions')->with(['N' => 'Northern Ireland'])->once();
+        $enforcementArea->shouldReceive('setValueOptions')->with(['N' => 'Northern Ireland'])->once()->andReturnSelf();
 
         $fieldset = m::mock(Fieldset::class);
         $fieldset->shouldReceive('get')->with('trafficAreaSet')->twice()->andReturn($trafficAreaSet);
         $fieldset->shouldReceive('get')->with('enforcementArea')->once()->andReturn($enforcementArea);
         $this->form->shouldReceive('get')->with('dataTrafficArea')->twice()->andReturn($fieldset);
-        $this->mockFormHelper->shouldReceive('remove')->with($this->form, 'dataTrafficArea->trafficArea')->once();
+        $this->mockFormHelper->shouldReceive('remove')->with($this->form, 'dataTrafficArea->trafficArea')->once()->andReturnSelf();
 
         $trafficAreaFilter = m::mock(\Laminas\InputFilter\InputFilter::class);
-        $trafficAreaFilter->shouldReceive('getInputs')->once()->andReturn([]);
+        $trafficAreaFilter->shouldReceive('getInputs')->withNoArgs()->once()->andReturn([]);
         $inputFilter = m::mock(\Laminas\InputFilter\InputFilter::class);
         $inputFilter->shouldReceive('get')->with('dataTrafficArea')->once()->andReturn($trafficAreaFilter);
-        $this->form->shouldReceive('getInputFilter')->once()->andReturn($inputFilter);
+        $this->form->shouldReceive('getInputFilter')->withNoArgs()->once()->andReturn($inputFilter);
 
         $this->assertSame($this->form, $this->sut->getForm($params));
     }

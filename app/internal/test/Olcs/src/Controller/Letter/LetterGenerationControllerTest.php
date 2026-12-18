@@ -37,9 +37,6 @@ final class LetterGenerationControllerTest extends MockeryTestCase
     private function bareSut(): Sut
     {
         $translationHelper = m::mock(TranslationHelperService::class);
-        $translationHelper->shouldReceive('translate')->andReturnUsing(
-            static fn(string $message): string => $message
-        );
 
         return m::mock(Sut::class, [
             $translationHelper,
