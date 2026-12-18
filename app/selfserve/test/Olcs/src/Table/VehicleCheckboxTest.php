@@ -15,7 +15,7 @@ final class VehicleCheckboxTest extends MockeryTestCase
     {
         $config = require __DIR__ . '/../../../../module/Olcs/src/Table/Tables/licence-vehicles.table.php';
         $table = m::mock(TableBuilder::class);
-        $table->shouldReceive('getFieldset')->andReturn('table');
+        $table->shouldReceive('getFieldset')->twice()->withNoArgs()->andReturn('table');
 
         $output = (new Checkbox($table))->render([
             'id' => 12,

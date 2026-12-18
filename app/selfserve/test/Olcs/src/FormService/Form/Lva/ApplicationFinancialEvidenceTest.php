@@ -99,27 +99,27 @@ final class ApplicationFinancialEvidenceTest extends MockeryTestCase
             ->getMock();
 
         $uploadNowRadioElement = m::mock(\Laminas\Form\Element\Radio::class)
-            ->shouldReceive('setName')->with('uploadNow')->once()
-            ->shouldReceive('getValueOptions')->andReturn([
+            ->shouldReceive('setName')->with('uploadNow')->once()->andReturnSelf()
+            ->shouldReceive('getValueOptions')->withNoArgs()->once()->andReturn([
                 RefData::AD_UPLOAD_NOW => 'lva-financial-evidence-upload-now.yes',
             ])
             ->shouldReceive('setValueOptions')->with([
                 RefData::AD_UPLOAD_NOW => 'lva-financial-evidence-upload-now.yes',
                 RefData::AD_UPLOAD_LATER => 'lva-financial-evidence-upload-now.later',
-            ])
-            ->shouldReceive('setOption')->with('single-radio', false)->once()
-            ->shouldReceive('setAttribute')->with('required', true)->once()
+            ])->once()->andReturnSelf()
+            ->shouldReceive('setOption')->with('single-radio', false)->once()->andReturnSelf()
+            ->shouldReceive('setAttribute')->with('required', true)->once()->andReturnSelf()
             ->getMock();
         $uploadLaterRadioElement = m::mock(\Laminas\Form\Element\Radio::class)
-            ->shouldReceive('getValueOptions')->andReturn([
+            ->shouldReceive('getValueOptions')->once()->withNoArgs()->andReturn([
                 RefData::AD_UPLOAD_LATER => 'lva-financial-evidence-upload-now.later',
             ])
             ->getMock();
         $evidenceFieldset = m::mock(\Laminas\Form\Fieldset::class)
             ->shouldReceive('get')->with('uploadNowRadio')->andReturn($uploadNowRadioElement)->once()
             ->shouldReceive('get')->with('uploadLaterRadio')->andReturn($uploadLaterRadioElement)->once()
-            ->shouldReceive('remove')->with('uploadLaterRadio')->once()
-            ->shouldReceive('setOption')->with('hint', 'BAR')->once()
+            ->shouldReceive('remove')->with('uploadLaterRadio')->once()->andReturnSelf()
+            ->shouldReceive('setOption')->with('hint', 'BAR')->once()->andReturnSelf()
             ->getMock();
 
         $mockForm = m::mock(Form::class)
@@ -145,8 +145,8 @@ final class ApplicationFinancialEvidenceTest extends MockeryTestCase
         $mockInputFilter->expects('get')->with('evidence')->andReturn($mockEvidenceInputFilter);
 
         $mockEvidenceInputFilter->expects('get')->with('uploadNowRadio')->andReturn($mockUploadNowInput);
-        $mockUploadNowInput->shouldReceive('setRequired')->with(false)->once();
-        $mockUploadNowInput->shouldReceive('setContinueIfEmpty')->with(true)->once();
+        $mockUploadNowInput->shouldReceive('setRequired')->with(false)->once()->andReturnSelf();
+        $mockUploadNowInput->shouldReceive('setContinueIfEmpty')->with(true)->once()->andReturnSelf();
         $mockUploadNowInput->expects('getValidatorChain')->withNoArgs()->andReturn($mockValidatorChain);
 
         $mockEvidenceInputFilter->expects('get')->with('uploadedFileCount')->andReturn($mockUploadedFileCountInput);
@@ -162,10 +162,22 @@ final class ApplicationFinancialEvidenceTest extends MockeryTestCase
             ->with(ValidateIf::class)
             ->andReturn($mockValidateIfValidator)
             ->once();
-        $mockRequiredChoiceValidator->shouldReceive('setOptions')->once();
-        $mockValidatorChain->shouldReceive('attach')->with($mockRequiredChoiceValidator)->once();
-        $mockValidateIfValidator->shouldReceive('setOptions')->once();
-        $mockValidatorChain->shouldReceive('attach')->with($mockValidateIfValidator)->once();
+        $mockRequiredChoiceValidator->shouldReceive('setOptions')->once()->andReturnSelf();
+        $mockValidatorChain->shouldReceive('attach')->with($mockRequiredChoiceValidator)->once()->andReturnSelf();
+        $mockValidateIfValidator->shouldReceive('setOptions')->with([
+            'context_field' => 'uploadNowRadio',
+            'context_values' => ['1'],
+            'validators' => [
+                [
+                    'name' => \Common\Validator\FileUploadCount::class,
+                    'options' => [
+                        'min' => 1,
+                        'message' => 'lva-financial-evidence-upload.required',
+                    ],
+                ],
+            ],
+        ])->once()->andReturnSelf();
+        $mockValidatorChain->shouldReceive('attach')->with($mockValidateIfValidator)->once()->andReturnSelf();
 
         $this->fh->shouldReceive('createFormWithRequest')
             ->once()

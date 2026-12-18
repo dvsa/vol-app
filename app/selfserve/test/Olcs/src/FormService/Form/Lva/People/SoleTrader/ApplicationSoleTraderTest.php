@@ -61,7 +61,7 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
         $form = m::mock(Form::class);
         if ($params['location'] === 'external') {
             $person = $this->createPersonFieldset();
-            $form->shouldReceive('get')->with('data')->andReturn($person);
+            $form->shouldReceive('get')->once()->with('data')->andReturn($person);
         }
 
         $form->expects('has')->with('form-actions')->andReturn(true);

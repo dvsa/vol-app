@@ -16,7 +16,7 @@ final class FeeCheckboxTest extends MockeryTestCase
         $config = require __DIR__ . '/../../../../module/Olcs/src/Table/Tables/fees.table.php';
         $column = $config['columns'][3];
         $table = m::mock(TableBuilder::class);
-        $table->shouldReceive('getFieldset')->andReturn(null);
+        $table->shouldReceive('getFieldset')->times(4)->withNoArgs()->andReturn(null);
         $checkbox = new Checkbox($table);
 
         $first = $checkbox->render([

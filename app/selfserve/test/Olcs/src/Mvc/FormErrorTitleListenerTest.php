@@ -17,7 +17,7 @@ final class FormErrorTitleListenerTest extends MockeryTestCase
     public function testSetsPlaceholderWhenNestedFormHasMessages(): void
     {
         $form = m::mock(Form::class);
-        $form->shouldReceive('getMessages')->once()->andReturn(['field' => ['Invalid']]);
+        $form->shouldReceive('getMessages')->withNoArgs()->once()->andReturn(['field' => ['Invalid']]);
         $form->shouldNotReceive('isValid');
 
         $child = new ViewModel(['forms' => [$form]]);
@@ -36,9 +36,9 @@ final class FormErrorTitleListenerTest extends MockeryTestCase
     public function testSetsPlaceholderForValidatedFormThatCannotSucceedWithoutMessages(): void
     {
         $form = m::mock(Form::class);
-        $form->shouldReceive('getMessages')->once()->andReturn([]);
-        $form->shouldReceive('hasValidated')->once()->andReturnTrue();
-        $form->shouldReceive('isValid')->once()->andReturnFalse();
+        $form->shouldReceive('getMessages')->withNoArgs()->once()->andReturn([]);
+        $form->shouldReceive('hasValidated')->withNoArgs()->once()->andReturnTrue();
+        $form->shouldReceive('isValid')->withNoArgs()->once()->andReturnFalse();
 
         $placeholder = new Placeholder();
         $event = new MvcEvent();
@@ -52,8 +52,8 @@ final class FormErrorTitleListenerTest extends MockeryTestCase
     public function testDoesNotSetPlaceholderForUnvalidatedForm(): void
     {
         $form = m::mock(Form::class);
-        $form->shouldReceive('getMessages')->once()->andReturn([]);
-        $form->shouldReceive('hasValidated')->once()->andReturnFalse();
+        $form->shouldReceive('getMessages')->withNoArgs()->once()->andReturn([]);
+        $form->shouldReceive('hasValidated')->withNoArgs()->once()->andReturnFalse();
         $form->shouldNotReceive('isValid');
 
         $placeholder = new Placeholder();
