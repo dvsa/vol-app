@@ -222,8 +222,8 @@ class FormElement extends LaminasFormElement
 
             $element->setAttributes($attributes);
 
-            $label = $renderer->translate($element->getOption('value'));
-            $hint = $renderer->translate($element->getOption('hint'));
+            $label = $renderer->translate($element->getOption('value') ?? '');
+            $hint = $renderer->translate($element->getOption('hint') ?? '');
 
             return $errorsHelper->render($element) . sprintf(
                 self::FILE_CHOOSE_WRAPPER,
