@@ -58,7 +58,7 @@ Neither record is passed through `translateReplace`, so an admin can use a `%` i
 
 The same partial ships in two places because selfserve and the API each render it when no database row exists: `lib/olcs-common/Common/config/language/partials/en_GB/` and the API's snapshot partials. `DeclarationPartialsTest` fails if the two differ. It also fails if an `en_NI` or `cy_NI` partial shares a Long Text key: a Northern Ireland page finds that partial before the record's English text, so an admin's edit would never show there.
 
-Both records ship in English only. The Welsh snapshot partials they replace held the old, shorter snapshot wording, so a Welsh snapshot shows the English until someone adds Welsh on the record's Welsh tab.
+Both records ship in English only. The removed Welsh snapshot partials were never shown, because the API builds snapshots in English whatever the user's language.
 
 These Editable Translations entries are no longer read: `tma-tm-declaration-*`, `tma-tm_declaration.residency-clause.*`, `tma-declaration.residency-clause.*` and `tma-declaration.role-clause.*`.
 
