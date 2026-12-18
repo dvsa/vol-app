@@ -114,7 +114,7 @@ final class FinancialEvidenceAssessmentTabTest extends TestCase
         $this->assertSame([null, null], [$this->row($tab, 'lva-financial-evidence-assessment-check-bank')['flag'], $this->row($tab, 'lva-financial-evidence-assessment-check-bank-address')['flag']]);
         $this->assertSame(['PASS', 'govuk-tag--green'], $this->flagOf($tab, 'lva-financial-evidence-assessment-check-authenticity'));
         $this->assertSame(['FAIL', 'govuk-tag--red'], $this->flagOf($tab, 'lva-financial-evidence-assessment-check-name'));
-        $this->assertSame(['SKIPPED', 'govuk-tag--grey'], $this->flagOf($tab, 'lva-financial-evidence-assessment-check-statement-date'));
+        $this->assertSame(['SKIPPED', 'govuk-tag--yellow'], $this->flagOf($tab, 'lva-financial-evidence-assessment-check-statement-date'));
     }
 
     /** A flag the view does not know cannot be shown as a pass or a fail. */
@@ -124,7 +124,7 @@ final class FinancialEvidenceAssessmentTabTest extends TestCase
             'authenticity' => ['flag' => 'maybe', 'remark' => null, 'value' => null, 'checks' => []],
         ]));
 
-        $this->assertSame(['SKIPPED', 'govuk-tag--grey'], $this->flagOf($tab, 'lva-financial-evidence-assessment-check-authenticity'));
+        $this->assertSame(['SKIPPED', 'govuk-tag--yellow'], $this->flagOf($tab, 'lva-financial-evidence-assessment-check-authenticity'));
     }
 
     public function testCarriesRemarksThrough(): void
@@ -160,7 +160,7 @@ final class FinancialEvidenceAssessmentTabTest extends TestCase
         $tab = FinancialEvidenceAssessmentTab::mapFromAnalysis($analysis);
 
         $this->assertCount(8, $tab['rows']);
-        $this->assertSame(['SKIPPED', 'govuk-tag--grey'], $this->flagOf($tab, 'lva-financial-evidence-assessment-check-large-deposit'));
+        $this->assertSame(['SKIPPED', 'govuk-tag--yellow'], $this->flagOf($tab, 'lva-financial-evidence-assessment-check-large-deposit'));
         $this->assertSame('-', $this->row($tab, 'lva-financial-evidence-assessment-check-bank')['value']);
         $this->assertNull($this->row($tab, 'lva-financial-evidence-assessment-check-bank')['flag']);
     }
@@ -246,8 +246,8 @@ final class FinancialEvidenceAssessmentTabTest extends TestCase
     {
         yield 'pass' => ['PASS', 'govuk-tag--green'];
         yield 'fail' => ['FAIL', 'govuk-tag--red'];
-        yield 'skipped' => ['SKIPPED', 'govuk-tag--grey'];
-        yield 'unknown reads as skipped' => ['MAYBE', 'govuk-tag--grey'];
+        yield 'skipped' => ['SKIPPED', 'govuk-tag--yellow'];
+        yield 'unknown reads as skipped' => ['MAYBE', 'govuk-tag--yellow'];
     }
 
     #[DataProvider('flagTagProvider')]
