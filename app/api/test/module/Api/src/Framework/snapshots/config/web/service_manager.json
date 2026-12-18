@@ -255,7 +255,6 @@
     "Dvsa\\Olcs\\Api\\Service\\Nr\\MsiResponse": "Dvsa\\Olcs\\Api\\Service\\Nr\\MsiResponseFactory",
     "Dvsa\\Olcs\\Api\\Mvc\\OlcsBlameableListener": "Dvsa\\Olcs\\Api\\Mvc\\OlcsBlameableListenerFactory",
     "Dvsa\\Olcs\\Api\\Listener\\OlcsEntityListener": "Dvsa\\Olcs\\Api\\Listener\\OlcsEntityListener",
-    "Dvsa\\Olcs\\Api\\Service\\Nysiis\\NysiisRestClient": "Dvsa\\Olcs\\Api\\Service\\Nysiis\\NysiisRestClientFactory",
     "Dvsa\\Olcs\\Api\\Service\\Document\\PrintLetter": "Dvsa\\Olcs\\Api\\Service\\Document\\PrintLetter",
     "Dvsa\\Olcs\\Api\\Service\\Toggle\\ToggleService": "Dvsa\\Olcs\\Api\\Service\\Toggle\\ToggleServiceFactory",
     "TemplateDatabaseTwigLoader": "Dvsa\\Olcs\\Api\\Service\\Template\\DatabaseTwigLoaderFactory",

@@ -302,7 +302,6 @@ return [
             \Dvsa\Olcs\Api\Mvc\OlcsBlameableListener::class => \Dvsa\Olcs\Api\Mvc\OlcsBlameableListenerFactory::class,
             \Dvsa\Olcs\Api\Listener\OlcsEntityListener::class => \Dvsa\Olcs\Api\Listener\OlcsEntityListener::class,
 
-            ApiSrv\Nysiis\NysiisRestClient::class => ApiSrv\Nysiis\NysiisRestClientFactory::class,
 
             ApiSrv\Document\PrintLetter::class => ApiSrv\Document\PrintLetter::class,
             \Dvsa\Olcs\Api\Service\Toggle\ToggleService::class =>

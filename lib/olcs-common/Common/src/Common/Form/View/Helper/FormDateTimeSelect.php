@@ -108,6 +108,56 @@ class FormDateTimeSelect extends LaminasFormDateTimeSelect
     }
 
     /**
+     * Parse the date/time pattern without mangling quoted literal text
+     *
+     * Since laminas-form 3.24 (commit 2e6db0fa, laminas/laminas-form#308), the parent treats the
+     * characters a, b, v, x, z and 0 (case-insensitive) as delimiters and strips them from delimiter
+     * text. This was to fix ICU 78 patterns such as "y/M/dBh:mm:ss [z]" (laminas/laminas-form#307).
+     * They are also stripped from quoted literal text, so the en_GB pattern "d MMMM y 'at' HH:mm:ss"
+     * renders " t " between the date and time (VOL-6996).
+     *
+     * To avoid this, each quoted literal (and each '' escaped apostrophe) is swapped for a Unicode
+     * private-use character before the parent parses the pattern, then restored in the returned
+     * delimiters. Field parsing and symbol stripping are still left to the parent.
+     *
+     * Remove this override once laminas-form keeps quoted literals intact.
+     *
+     * @return array<int|string, string> Field names (day, month, ...) and numeric delimiter keys
+     */
+    #[\Override]
+    protected function parsePattern(bool $renderDelimiters = true): array
+    {
+        $original = $this->getPattern();
+        $literals = [];
+
+        $this->pattern = (string) preg_replace_callback(
+            "/''|'((?:[^']|'')+)'/",
+            static function (array $match) use (&$literals): string {
+                $placeholder = (string) \IntlChar::chr(0xE000 + count($literals));
+                // ICU uses '' for a literal apostrophe, both on its own and inside a quoted literal
+                $literals[$placeholder] = $match[0] === "''" ? "'" : str_replace("''", "'", $match[1]);
+                return "'" . $placeholder . "'";
+            },
+            $original
+        );
+
+        try {
+            $result = parent::parsePattern($renderDelimiters);
+        } finally {
+            $this->pattern = $original;
+        }
+
+        foreach ($result as $key => $value) {
+            if (is_int($key)) {
+                $result[$key] = strtr($value, $literals);
+            }
+        }
+
+        return $result;
+    }
+
+
+    /**
      * Create a key => value options for minutes
      *
      * @param  string $pattern Pattern to use for minutes
