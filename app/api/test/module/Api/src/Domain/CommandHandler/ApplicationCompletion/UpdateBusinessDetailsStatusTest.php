@@ -26,10 +26,7 @@ use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class UpdateBusinessDetailsStatusTest extends AbstractUpdateStatusTestCase
 {
-    /**
-     * @var Organisation
-     */
-    protected $organisation;
+    private Organisation&m\MockInterface $organisation;
 
     protected $section = 'BusinessDetails';
 
@@ -41,6 +38,7 @@ final class UpdateBusinessDetailsStatusTest extends AbstractUpdateStatusTestCase
         parent::setUp();
 
         $this->organisation = m::mock(Organisation::class)->makePartial();
+        $this->organisation->initCollections();
         $this->licence->setOrganisation($this->organisation);
     }
 

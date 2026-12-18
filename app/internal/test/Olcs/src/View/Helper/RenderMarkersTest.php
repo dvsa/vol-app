@@ -6,6 +6,7 @@ namespace OlcsTest\View\Helper;
 
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
+use Olcs\View\Helper\RenderMarkers;
 
 /**
  * Class RenderMarkersTest
@@ -14,10 +15,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
  */
 final class RenderMarkersTest extends TestCase
 {
-    /**
-     * @var \Olcs\View\Helper\RenderMarkers
-     */
-    private $sut;
+    private RenderMarkers $sut;
 
     #[\Override]
     public function setUp(): void

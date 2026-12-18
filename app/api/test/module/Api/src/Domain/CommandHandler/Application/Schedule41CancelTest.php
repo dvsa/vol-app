@@ -52,7 +52,7 @@ final class Schedule41CancelTest extends AbstractCommandHandlerTestCase
 
         $application = $this->getTestingApplication();
 
-        $this->repoMap['Application']->shouldReceive('fetchById')->once()->andReturn($application);
+        $this->repoMap['Application']->shouldReceive('fetchById')->with(1)->once()->andReturn($application);
 
         $s4 = new S4($application, $application->getLicence());
         $s4->setId(2309);

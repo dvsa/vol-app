@@ -9,13 +9,13 @@ use Dvsa\Olcs\Transfer\Command\ContactDetail\PhoneContact\Delete;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Command\ContactDetail\PhoneContact\Delete::class)]
 final class DeleteTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $id = 9999;
 
         /** @var Delete $command */
         $command = Delete::create(['id' => $id]);
 
-        $this->assertEquals($id, $command->getId());
+        $this->assertSame($id, $command->getId());
     }
 }

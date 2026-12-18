@@ -173,6 +173,7 @@ return [
             \Dvsa\Olcs\Api\Service\Sms\SmsGate::class => \Dvsa\Olcs\Api\Service\Sms\SmsGateFactory::class,
             \Dvsa\Olcs\Api\Service\Sms\SmsNumberCapture::class => \Dvsa\Olcs\Api\Service\Sms\SmsNumberCaptureFactory::class,
             \Dvsa\Olcs\Api\Service\Sms\SmsTransportInterface::class => \Dvsa\Olcs\Api\Service\Sms\SmsTransportFactory::class,
+            \Dvsa\Olcs\Api\Service\CompaniesHouse\CompaniesHousePeople::class => \Dvsa\Olcs\Api\Service\CompaniesHouse\CompaniesHousePeopleFactory::class,
             \Dvsa\Olcs\Api\Service\EditorJs\ConverterService::class => \Dvsa\Olcs\Api\Service\EditorJs\ConverterServiceFactory::class,
             \Dvsa\Olcs\Api\Domain\Logger\EntityAccessLogger::class => \Dvsa\Olcs\Api\Domain\Logger\EntityAccessLoggerFactory::class,
             'ConvertToPdf' => \Dvsa\Olcs\Api\Service\ConvertToPdf\ConvertToPdfFactory::class,

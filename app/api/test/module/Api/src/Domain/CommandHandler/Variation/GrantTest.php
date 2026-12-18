@@ -99,32 +99,34 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $newLicenceVehicle->setVehicle($vehicle);
         $newLicenceVehicles->add($newLicenceVehicle);
 
-        $application->shouldReceive('getCurrentInterimStatus')
+        $application->shouldReceive('getCurrentInterimStatus')->withNoArgs()
             ->andReturn(ApplicationEntity::INTERIM_STATUS_INFORCE)
             ->twice()
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->withNoArgs()
             ->andReturn(true)
             ->twice()
-            ->shouldReceive('isVariation')
+            ->shouldReceive('isVariation')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('isPublishable')
+            ->shouldReceive('isPublishable')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('isPsv')
+            ->shouldReceive('isPsv')->withNoArgs()
             ->once()
             ->andReturn(false)
-            ->shouldReceive('getLicenceVehicles')
+            ->shouldReceive('getLicenceVehicles')->withNoArgs()
             ->andReturn($newLicenceVehicles)
             ->once()
             ->shouldReceive('setGrantAuthority')
-            ->with(m::on(fn($refData) => $refData instanceof RefData && $refData->getId() === RefData::GRANT_AUTHORITY_DELEGATED))
+            ->with(m::on(fn(RefData $refData) => $refData instanceof RefData && $refData->getId() === RefData::GRANT_AUTHORITY_DELEGATED))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('save')
+            ->expects('save')
             ->with($newLicenceVehicle)
+            ->andReturnNull()
             ->getMock();
 
         $this->expectGrantSideEffectsAndAssertGranted($command, $application, $licence);
@@ -170,33 +172,35 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $newLicenceVehicle->setVehicle($vehicle);
         $newLicenceVehicles->add($newLicenceVehicle);
 
-        $application->shouldReceive('getCurrentInterimStatus')
+        $application->shouldReceive('getCurrentInterimStatus')->withNoArgs()
             ->andReturn(ApplicationEntity::INTERIM_STATUS_INFORCE)
             ->twice()
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->withNoArgs()
             ->andReturn(true)
             ->twice()
-            ->shouldReceive('isVariation')
+            ->shouldReceive('isVariation')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('isPublishable')
+            ->shouldReceive('isPublishable')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('isPsv')
+            ->shouldReceive('isPsv')->withNoArgs()
             ->once()
             ->andReturn(false)
-            ->shouldReceive('getLicenceVehicles')
+            ->shouldReceive('getLicenceVehicles')->withNoArgs()
             ->andReturn($newLicenceVehicles)
             ->once()
             ->shouldReceive('setGrantAuthority')
-            ->with(m::on(fn($refData) => $refData instanceof RefData && $refData->getId() === RefData::GRANT_AUTHORITY_DELEGATED))
+            ->with(m::on(fn(RefData $refData) => $refData instanceof RefData && $refData->getId() === RefData::GRANT_AUTHORITY_DELEGATED))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['LicenceVehicle']
             ->shouldReceive('save')
             ->with($newLicenceVehicle)
             ->times($expectRemoved ? 1 : 0)
+            ->andReturnNull()
             ->getMock();
 
         $this->expectGrantSideEffectsAndAssertGranted($command, $application, $licence);
@@ -218,15 +222,17 @@ final class GrantTest extends AbstractCommandHandlerTestCase
     {
         $this->expectedSideEffectAsSystemUser(EndInterimCmd::class, ['id' => 111], new Result());
 
-        $licence->shouldReceive('copyInformationFromApplication')
-            ->with($application);
+        $licence->expects('copyInformationFromApplication')
+            ->with($application)
+            ->andReturnNull();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('CreateSnapshot');
@@ -283,9 +289,9 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(ApplicationEntity::APPLICATION_STATUS_VALID, $application->getStatus()->getId());
+        $this->assertSame(ApplicationEntity::APPLICATION_STATUS_VALID, $application->getStatus()->getId());
     }
 
     public function testHandleCommandUpgradeGoods(): void
@@ -307,14 +313,14 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $application->setLicenceType($this->refData[Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL]);
         $application->setId(111);
         $application->setLicence($licence);
-        $application->shouldReceive('isGoods')
+        $application->shouldReceive('isGoods')->withNoArgs()->times(3)
             ->andReturn(true)
-            ->shouldReceive('isPublishable')
+            ->shouldReceive('isPublishable')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('isPsv')
+            ->shouldReceive('isPsv')->withNoArgs()
             ->once()
             ->andReturn(false)
-            ->shouldReceive('getLicenceVehicles')
+            ->shouldReceive('getLicenceVehicles')->withNoArgs()
             ->andReturn([])
             ->once()
             ->getMock();
@@ -337,17 +343,19 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $licenceVehicles = new ArrayCollection();
         $licenceVehicles->add($licenceVehicle);
 
-        $licence->shouldReceive('copyInformationFromApplication')
+        $licence->expects('copyInformationFromApplication')
             ->with($application)
-            ->shouldReceive('getLicenceVehicles->matching')
-            ->andReturn($licenceVehicles);
+            ->andReturnNull();
+        $licenceVehiclesMock = m::mock();
+        $licence->expects('getLicenceVehicles')->withNoArgs()->andReturn($licenceVehiclesMock);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $this->repoMap['GoodsDisc']->shouldReceive('updateExistingGoodsDiscs')->with($application)->once()
             ->andReturn(41);
@@ -390,9 +398,9 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(ApplicationEntity::APPLICATION_STATUS_VALID, $application->getStatus()->getId());
+        $this->assertSame(ApplicationEntity::APPLICATION_STATUS_VALID, $application->getStatus()->getId());
     }
 
     public function testHandleCommandUpgradePsv(): void
@@ -415,12 +423,12 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $application->setLicenceType($this->refData[Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL]);
         $application->setId(111);
         $application->setLicence($licence);
-        $application->shouldReceive('isGoods')
+        $application->shouldReceive('isGoods')->withNoArgs()->times(3)
             ->andReturn(false)
-            ->shouldReceive('isPublishable')
+            ->shouldReceive('isPublishable')->withNoArgs()->once()
             ->andReturn(false);
 
-        $application->shouldReceive('isPsv')
+        $application->shouldReceive('isPsv')->withNoArgs()
             ->once()
             ->andReturn(true);
         $this->expectedSideEffectAsSystemUser(
@@ -429,18 +437,22 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             new Result()
         );
 
-        $licence->shouldReceive('copyInformationFromApplication')
-            ->with($application);
-        $licence->shouldReceive('getPsvDiscsNotCeased->count')->with()->once()->andReturn(123);
+        $licence->expects('copyInformationFromApplication')
+            ->with($application)
+            ->andReturnNull();
+        $psvDiscsNotCeased = m::mock(ArrayCollection::class);
+        $licence->expects('getPsvDiscsNotCeased')->withNoArgs()->andReturn($psvDiscsNotCeased);
+        $psvDiscsNotCeased->shouldReceive('count')->with()->once()->andReturn(123);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
-        $this->repoMap['PsvDisc']->shouldReceive('ceaseDiscsForLicence')->with(222)->once();
+        $this->repoMap['PsvDisc']->shouldReceive('ceaseDiscsForLicence')->with(222)->once()->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('CreateSnapshot');
@@ -492,9 +504,9 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(ApplicationEntity::APPLICATION_STATUS_VALID, $application->getStatus()->getId());
+        $this->assertSame(ApplicationEntity::APPLICATION_STATUS_VALID, $application->getStatus()->getId());
     }
 
     public function testHandleCommandUpgradePsvNoPsvDiscs(): void
@@ -512,18 +524,20 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $licence->setLicenceType($this->refData[Licence::LICENCE_TYPE_STANDARD_NATIONAL]);
         $licence->updateTotAuthHgvVehicles(10);
 
-        $licence->shouldReceive('getPsvDiscsNotCeased->count')->with()->once()->andReturn(0);
+        $psvDiscsNotCeased = m::mock(ArrayCollection::class);
+        $licence->expects('getPsvDiscsNotCeased')->withNoArgs()->andReturn($psvDiscsNotCeased);
+        $psvDiscsNotCeased->shouldReceive('count')->with()->once()->andReturn(0);
 
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setLicenceType($this->refData[Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL]);
         $application->setId(111);
         $application->setLicence($licence);
-        $application->shouldReceive('isGoods')
+        $application->shouldReceive('isGoods')->withNoArgs()->times(3)
             ->andReturn(false)
-            ->shouldReceive('isPublishable')
+            ->shouldReceive('isPublishable')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('isPsv')
+            ->shouldReceive('isPsv')->withNoArgs()
             ->once()
             ->andReturn(true);
         $this->expectedSideEffectAsSystemUser(
@@ -532,17 +546,17 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             new Result()
         );
 
-        $licence->shouldReceive('copyInformationFromApplication')
+        $licence->expects('copyInformationFromApplication')
             ->with($application)
-            ->shouldReceive('getPsvDiscs->matching')
-            ->andReturn(null);
+            ->andReturnNull();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('CreateSnapshot');
@@ -589,9 +603,9 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(ApplicationEntity::APPLICATION_STATUS_VALID, $application->getStatus()->getId());
+        $this->assertSame(ApplicationEntity::APPLICATION_STATUS_VALID, $application->getStatus()->getId());
     }
 
     public function testThatIncorrectVariationTypeThrowsException(): void
@@ -603,7 +617,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['id' => 'TEST_ID']);
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -622,36 +636,37 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $application = m::mock(ApplicationEntity::class)->makePartial();
-        $application->shouldReceive('getInterimStatus')
+        $application->shouldReceive('getInterimStatus')->withNoArgs()
             ->once()
             ->andReturn(new RefData(ApplicationEntity::INTERIM_STATUS_REQUESTED));
         $application->setId($command->getId());
-        $application->shouldReceive('setStatus')->with();
-        $application->shouldReceive('isPublishable')->andReturnFalse();
-        $application->shouldReceive('isNew')->andReturnFalse();
+        $application->expects('isPublishable')->withNoArgs()->andReturnFalse();
         $mockLicenceType = m::mock();
-        $application->shouldReceive('getLicenceType')->andReturn($mockLicenceType);
+        $application->expects('getLicenceType')->withNoArgs()->andReturn($mockLicenceType);
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getLicenceType')->andReturn($this->refData[Licence::LICENCE_TYPE_STANDARD_NATIONAL]);
-        $licence->shouldReceive('getPsvDiscsNotCeased->count')->andReturn(0);
-        $licence->shouldReceive('getTotAuthVehicles')->andReturn(1);
-        $licence->shouldReceive('copyInformationFromApplication')->with($application);
-        $application->shouldReceive('getLicence')->andReturn($licence);
+        $licence->expects('getLicenceType')
+            ->withNoArgs()->andReturn($this->refData[Licence::LICENCE_TYPE_STANDARD_NATIONAL]);
+        $psvDiscsNotCeased = m::mock(ArrayCollection::class);
+        $licence->expects('getPsvDiscsNotCeased')->withNoArgs()->andReturn($psvDiscsNotCeased);
+        $psvDiscsNotCeased->expects('count')->withNoArgs()->andReturn(0);
+        $licence->expects('getTotAuthVehicles')->withNoArgs()->andReturn(1);
+        $licence->expects('copyInformationFromApplication')->with($application)->andReturnNull();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
 
         $feeEntity = m::mock(Fee::class);
-        $feeEntity->shouldReceive('getFeeType')->andReturn(
-            m::mock(FeeType::class)->shouldReceive('isInterimGrantFee')
+        $feeEntity->expects('getFeeType')->withNoArgs()->andReturn(
+            m::mock(FeeType::class)->shouldReceive('isInterimGrantFee')->withNoArgs()
                 ->once()
                 ->andReturnTrue()
                 ->getMock()
         );
-        $feeEntity->shouldReceive('canRefund')->andReturnTrue();
-        $feeEntity->shouldReceive('getId')->andReturn(1);
+        $feeEntity->expects('canRefund')->withNoArgs()->andReturnTrue();
+        $feeEntity->shouldReceive('getId')->withNoArgs()->times(3)->andReturn(1);
 
         $application->setFees(new ArrayCollection([$feeEntity]));
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($command)->andReturn($application)
-            ->shouldReceive('save')->with($application)->once();
+        $this->repoMap['Application']->expects('fetchUsingId')->with($command)->andReturn($application)
+            ->shouldReceive('save')->with($application)->once()->andReturnNull();
 
         $result1 = new Result();
         $result1->addMessage('CreateSnapshot');

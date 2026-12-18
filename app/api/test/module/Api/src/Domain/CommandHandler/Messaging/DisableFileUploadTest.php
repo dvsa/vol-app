@@ -12,7 +12,7 @@ use Dvsa\Olcs\Transfer\Service\CacheEncryption;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 
-class DisableFileUploadTest extends AbstractCommandHandlerTestCase
+final class DisableFileUploadTest extends AbstractCommandHandlerTestCase
 {
     public function setUp(): void
     {
@@ -30,7 +30,7 @@ class DisableFileUploadTest extends AbstractCommandHandlerTestCase
         $mockCommand = DisableCommand::create(['organisation' => 1]);
 
         $mockOrganisation = m::mock(Organisation::class);
-        $mockOrganisation->expects('setIsMessagingFileUploadEnabled')->with(false);
+        $mockOrganisation->expects('setIsMessagingFileUploadEnabled')->with(false)->andReturnNull();
         $mockOrganisation->expects('getId')->withNoArgs()->andReturn(1);
         $this->expectedOrganisationCacheClear($mockOrganisation);
 
@@ -40,11 +40,12 @@ class DisableFileUploadTest extends AbstractCommandHandlerTestCase
             ->andReturn($mockOrganisation);
         $this->repoMap[OrganisationRepo::class]
             ->expects('save')
-            ->with($mockOrganisation);
+            ->with($mockOrganisation)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($mockCommand);
 
-        $this->assertEquals(1, $result->getId('organisation'));
-        $this->assertEquals(['File upload disabled'], $result->getMessages());
+        $this->assertSame(1, $result->getId('organisation'));
+        $this->assertSame(['File upload disabled'], $result->getMessages());
     }
 }

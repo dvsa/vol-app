@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Util\Attribute\Validator;
  */
 final class ValidatorTest extends \PHPUnit\Framework\TestCase
 {
-    public function testGetNameNoOptions()
+    public function testGetNameNoOptions(): void
     {
         $sut = new Validator('NotEmpty');
 
@@ -19,7 +19,7 @@ final class ValidatorTest extends \PHPUnit\Framework\TestCase
         $this->assertNull($sut->getOptions());
     }
 
-    public function testGetNameWithOptions()
+    public function testGetNameWithOptions(): void
     {
         $options = ['min' => 1, 'max' => 10];
 

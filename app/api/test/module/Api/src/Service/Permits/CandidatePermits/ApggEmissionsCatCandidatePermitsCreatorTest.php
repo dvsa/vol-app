@@ -16,6 +16,7 @@ use Dvsa\Olcs\Api\Service\Permits\CandidatePermits\ApggCandidatePermitFactory;
 use Dvsa\Olcs\Api\Service\Permits\CandidatePermits\ApggEmissionsCatCandidatePermitsCreator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 /**
  * ApggEmissionsCatCandidatePermitsCreatorTest
@@ -25,17 +26,17 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 final class ApggEmissionsCatCandidatePermitsCreatorTest extends MockeryTestCase
 {
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
-    private $apggCandidatePermitFactory;
+    private ApggCandidatePermitFactory&m\MockInterface $apggCandidatePermitFactory;
 
-    private $irhpCandidatePermitRepo;
+    private IrhpCandidatePermitRepository&m\MockInterface $irhpCandidatePermitRepo;
 
-    private $emissionsStandardCriteriaFactory;
+    private EmissionsStandardCriteriaFactory&m\MockInterface $emissionsStandardCriteriaFactory;
 
-    private $apggEmissionsCatCandidatePermitsCreator;
+    private ApggEmissionsCatCandidatePermitsCreator $apggEmissionsCatCandidatePermitsCreator;
 
     #[\Override]
     public function setUp(): void
@@ -43,7 +44,7 @@ final class ApggEmissionsCatCandidatePermitsCreatorTest extends MockeryTestCase
         $this->irhpPermitApplication = m::mock(IrhpPermitApplication::class);
 
         $this->irhpApplication = m::mock(IrhpApplication::class);
-        $this->irhpApplication->shouldReceive('getFirstIrhpPermitApplication')
+        $this->irhpApplication->expects('getFirstIrhpPermitApplication')->withNoArgs()
             ->andReturn($this->irhpPermitApplication);
 
         $this->apggCandidatePermitFactory = m::mock(ApggCandidatePermitFactory::class);
@@ -64,7 +65,7 @@ final class ApggEmissionsCatCandidatePermitsCreatorTest extends MockeryTestCase
     {
         $permitsRequired = 3;
 
-        $this->irhpPermitApplication->shouldReceive('getRequiredPermitsByEmissionsCategory')
+        $this->irhpPermitApplication->expects('getRequiredPermitsByEmissionsCategory')
             ->with($emissionsCategoryId)
             ->andReturn($permitsRequired);
 
@@ -72,11 +73,13 @@ final class ApggEmissionsCatCandidatePermitsCreatorTest extends MockeryTestCase
 
         $emissionsStandardCriteria = m::mock(EmissionsStandardCriteria::class);
 
-        $this->emissionsStandardCriteriaFactory->shouldReceive('create')
+        $this->emissionsStandardCriteriaFactory->expects('create')
             ->with($emissionsCategoryId)
             ->andReturn($emissionsStandardCriteria);
 
-        $this->irhpApplication->shouldReceive('getAssociatedStock->getFirstAvailableRangePreferWithNoCountries')
+        $associatedStock = m::mock(IrhpPermitStock::class);
+        $this->irhpApplication->expects('getAssociatedStock')->withNoArgs()->andReturn($associatedStock);
+        $associatedStock->expects('getFirstAvailableRangePreferWithNoCountries')
             ->with($emissionsStandardCriteria)
             ->andReturn($irhpPermitRange);
 
@@ -86,13 +89,16 @@ final class ApggEmissionsCatCandidatePermitsCreatorTest extends MockeryTestCase
 
         $this->irhpCandidatePermitRepo->shouldReceive('save')
             ->with($irhpCandidatePermit1)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->irhpCandidatePermitRepo->shouldReceive('save')
             ->with($irhpCandidatePermit2)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $this->irhpCandidatePermitRepo->shouldReceive('save')
             ->with($irhpCandidatePermit3)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->apggCandidatePermitFactory->shouldReceive('create')
             ->with($this->irhpPermitApplication, $irhpPermitRange)
@@ -102,13 +108,12 @@ final class ApggEmissionsCatCandidatePermitsCreatorTest extends MockeryTestCase
         $this->apggEmissionsCatCandidatePermitsCreator->createIfRequired($this->irhpApplication, $emissionsCategoryId);
     }
 
-    #[\PHPUnit\Framework\Attributes\DoesNotPerformAssertions]
     #[\PHPUnit\Framework\Attributes\DataProvider('dpEmissionsCategories')]
     public function testZeroRequired(mixed $emissionsCategoryId): void
     {
         $permitsRequired = 0;
 
-        $this->irhpPermitApplication->shouldReceive('getRequiredPermitsByEmissionsCategory')
+        $this->irhpPermitApplication->expects('getRequiredPermitsByEmissionsCategory')
             ->with($emissionsCategoryId)
             ->andReturn($permitsRequired);
 

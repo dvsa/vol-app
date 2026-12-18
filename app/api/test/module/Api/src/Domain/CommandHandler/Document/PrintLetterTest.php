@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Service as ApiSrv;
 use Dvsa\Olcs\Transfer\Command as TransferCmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Doc\Document;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\CommandHandler\Document\PrintLetter::class)]
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
@@ -29,10 +30,8 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
 
     /** @var  m\MockInterface */
     private $mockDocRepo;
-    /** @var  m\MockInterface | Entity\Doc\Document */
-    private $mockDocE;
-    /** @var  m\MockInterface */
-    private $mockPrintSrv;
+    private Document&m\MockInterface $mockDocE;
+    private \Dvsa\Olcs\Api\Service\Document\PrintLetter&m\MockInterface $mockPrintSrv;
     /** @var  m\MockInterface */
     private $mockLetterInstanceRepo;
     /** @var list<class-string> the commands a send set off, other than those a test expects by name */
@@ -48,7 +47,7 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
         $this->mockDocE
             ->setId(self::DOC_ID)
             ->setDescription(self::DOC_DESC);
-        $this->mockDocE->shouldReceive('getRelatedLicence')->andReturn($mockLicE);
+        $this->mockDocE->shouldReceive('getRelatedLicence')->withNoArgs()->andReturn($mockLicE);
 
         $this->mockDocRepo = $this->mockRepo('Document', Repository\Document::class);
         $this->mockLetterInstanceRepo = $this->mockRepo('LetterInstance', Repository\LetterInstance::class);
@@ -75,11 +74,11 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
         ];
         $command = TransferCmd\Document\PrintLetter::create($data);
 
-        $this->mockDocRepo->shouldReceive('fetchUsingId')->with($command)->andReturn($this->mockDocE);
+        $this->mockDocRepo->expects('fetchUsingId')->with($command)->andReturn($this->mockDocE);
 
         $this->mockPrintSrv
-            ->shouldReceive('canPrint')->with($this->mockDocE)->andReturn($canDo['print'])
-            ->shouldReceive('canEmail')->with($this->mockDocE, false)->andReturn($canDo['email']);
+            ->expects('canPrint')->with($this->mockDocE)->andReturn($canDo['print'])
+            ->shouldReceive('canEmail')->with($this->mockDocE, false)->once()->andReturn($canDo['email']);
 
         foreach ($expect['assert'] as $assert) {
             switch ($assert) {
@@ -98,7 +97,7 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
 
         $actual = $this->sut->handleCommand($command);
 
-        $this->assertEquals($expect['result'], $actual->getMessages());
+        $this->assertSame($expect['result'], $actual->getMessages());
     }
 
     public function testQueuesSmsAfterEmail(): void
@@ -122,10 +121,10 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
     private function runHandler(string $method, bool $canPrint, bool $canEmail): void
     {
         $command = TransferCmd\Document\PrintLetter::create(['id' => self::DOC_ID, 'method' => $method]);
-        $this->mockDocRepo->shouldReceive('fetchUsingId')->with($command)->andReturn($this->mockDocE);
+        $this->mockDocRepo->expects('fetchUsingId')->with($command)->andReturn($this->mockDocE);
         $this->mockPrintSrv
-            ->shouldReceive('canPrint')->andReturn($canPrint)
-            ->shouldReceive('canEmail')->andReturn($canEmail);
+            ->expects('canPrint')->andReturn($canPrint)
+            ->shouldReceive('canEmail')->once()->andReturn($canEmail);
 
         $this->sut->handleCommand($command);
     }
@@ -251,13 +250,13 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
     public function testNulls(): void
     {
         $mockDocE = m::mock(Entity\Doc\Document::class)->makePartial();
-        $mockDocE->shouldReceive('getRelatedLicence')->andReturnNull();
+        $mockDocE->shouldReceive('getRelatedLicence')->withNoArgs()->twice()->andReturnNull();
 
-        $this->mockDocRepo->shouldReceive('fetchUsingId')->andReturn($mockDocE);
+        $this->mockDocRepo->expects('fetchUsingId')->andReturn($mockDocE);
 
         $this->mockPrintSrv
-            ->shouldReceive('canPrint')->andReturn(false)
-            ->shouldReceive('canEmail')->andReturn(true);
+            ->expects('canPrint')->andReturn(false)
+            ->shouldReceive('canEmail')->once()->andReturn(true);
 
         $this->commandHandler
             ->shouldReceive('handleCommand')
@@ -424,8 +423,7 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
     public function testARequestLetterWhoseWriterHasBeenDeletedStillGetsItsTask(): void
     {
         $writer = m::mock(Entity\User\User::class);
-        $writer->shouldReceive('getId')->andReturn(291);
-        $writer->shouldReceive('getTeam')->andThrow(
+        $writer->expects('getTeam')->withNoArgs()->andThrow(
             \Doctrine\ORM\EntityNotFoundException::fromClassNameAndIdentifier(Entity\User\User::class, ['id' => '291'])
         );
         $letter = $this->requestLetter('first');
@@ -470,10 +468,10 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
         string $status = Entity\Letter\LetterInstance::STATUS_READY
     ): Entity\Letter\LetterInstance {
         $licence = m::mock(Entity\Licence\Licence::class);
-        $licence->shouldReceive('getId')->andReturn(66);
+        $licence->shouldReceive('getId')->withNoArgs()->andReturn(66);
         $application = m::mock(Entity\Application\Application::class);
-        $application->shouldReceive('getId')->andReturn(55);
-        $application->shouldReceive('getLicence')->andReturn($licence);
+        $application->shouldReceive('getId')->withNoArgs()->andReturn(55);
+        $application->shouldReceive('getLicence')->withNoArgs()->andReturn($licence);
         $writer = new Entity\User\User('pid', Entity\User\User::USER_TYPE_INTERNAL);
         $writer->setId(291);
 
@@ -502,10 +500,10 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
     private function dispatch(string $method, array $canDo, Entity\Letter\LetterInstance $letter, bool $expectSave = true): void
     {
         $command = TransferCmd\Document\PrintLetter::create(['id' => self::DOC_ID, 'method' => $method]);
-        $this->mockDocRepo->shouldReceive('fetchUsingId')->andReturn($this->mockDocE);
+        $this->mockDocRepo->expects('fetchUsingId')->andReturn($this->mockDocE);
         $this->mockPrintSrv
-            ->shouldReceive('canPrint')->andReturn($canDo['print'])
-            ->shouldReceive('canEmail')->andReturn($canDo['email']);
+            ->expects('canPrint')->andReturn($canDo['print'])
+            ->shouldReceive('canEmail')->once()->andReturn($canDo['email']);
 
         $this->commandHandler->shouldReceive('handleCommand')->andReturnUsing(
             function ($sideEffect): Result {
@@ -514,8 +512,9 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
                 return new Result();
             }
         );
-        $this->mockLetterInstanceRepo->shouldReceive('fetchByDocument')->with(self::DOC_ID)->andReturn($letter);
-        $this->mockLetterInstanceRepo->shouldReceive('save')->with($letter)->times($expectSave ? 1 : 0);
+        $this->mockLetterInstanceRepo->expects('fetchByDocument')->with(self::DOC_ID)->andReturn($letter);
+        $this->mockLetterInstanceRepo->shouldReceive('save')->with($letter)->times($expectSave ? 1 : 0)
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -554,11 +553,11 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
         $letter = $this->letterInstance(Entity\Letter\LetterInstance::STATUS_READY);
         $letter->setDocument($this->mockDocE);
         // only the PDF's own record can find it: the by-document lookup finds nothing
-        $this->mockLetterInstanceRepo->shouldReceive('fetchById')->with(5)->andReturn($letter);
-        $this->mockDocRepo->shouldReceive('fetchUsingId')->andReturn($this->mockDocE);
+        $this->mockLetterInstanceRepo->expects('fetchById')->with(5)->andReturn($letter);
+        $this->mockDocRepo->expects('fetchUsingId')->andReturn($this->mockDocE);
         $this->mockPrintSrv->shouldReceive('canPrint')->andReturn(true)->shouldReceive('canEmail')->andReturn(true);
-        $this->commandHandler->shouldReceive('handleCommand')->andReturn(new Result());
-        $this->mockLetterInstanceRepo->shouldReceive('save')->with($letter)->once();
+        $this->commandHandler->shouldReceive('handleCommand')->twice()->andReturn(new Result());
+        $this->mockLetterInstanceRepo->shouldReceive('save')->with($letter)->once()->andReturnNull();
 
         $this->sut->handleCommand(TransferCmd\Document\PrintLetter::create([
             'id' => self::DOC_ID,
@@ -570,9 +569,9 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
 
     private function expectRefused(Entity\Letter\LetterInstance $letter, string $message): void
     {
-        $this->mockDocRepo->shouldReceive('fetchUsingId')->andReturn($this->mockDocE);
+        $this->mockDocRepo->expects('fetchUsingId')->andReturn($this->mockDocE);
         $this->mockPrintSrv->shouldReceive('canPrint')->andReturn(true)->shouldReceive('canEmail')->andReturn(true);
-        $this->mockLetterInstanceRepo->shouldReceive('fetchById')->with(5)->andReturn($letter);
+        $this->mockLetterInstanceRepo->expects('fetchById')->with(5)->andReturn($letter);
         $this->mockLetterInstanceRepo->shouldReceive('save')->never();
         $this->commandHandler->shouldReceive('handleCommand')->never();
 
@@ -596,9 +595,9 @@ final class PrintLetterTest extends AbstractCommandHandlerTestCase
     {
         // a first request letter, so its task counts as something going out too
         $letter = $this->requestLetter('first');
-        $this->mockDocRepo->shouldReceive('fetchUsingId')->andReturn($this->mockDocE);
+        $this->mockDocRepo->expects('fetchUsingId')->andReturn($this->mockDocE);
         $this->mockPrintSrv->shouldReceive('canPrint')->andReturn(true)->shouldReceive('canEmail')->andReturn(true);
-        $this->mockLetterInstanceRepo->shouldReceive('fetchByDocument')->with(self::DOC_ID)->andReturn($letter);
+        $this->mockLetterInstanceRepo->expects('fetchByDocument')->with(self::DOC_ID)->andReturn($letter);
         $this->mockLetterInstanceRepo->shouldReceive('save')->with($letter)->once()
             ->andThrow(new \Doctrine\ORM\OptimisticLockException('edited meanwhile', $letter));
         $this->commandHandler->shouldReceive('handleCommand')->never();

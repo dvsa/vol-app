@@ -25,7 +25,7 @@ final class SlaEntityTest extends EntityTester
             ->setEffectiveFrom($effFrom)
             ->setEffectiveTo($effTo);
 
-        $this->assertEquals($expect, $sut->appliesTo($date));
+        $this->assertSame($expect, $sut->appliesTo($date));
     }
 
     public static function dpTestAppliesTo(): \Iterator

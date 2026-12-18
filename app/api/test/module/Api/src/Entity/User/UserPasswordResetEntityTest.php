@@ -30,8 +30,8 @@ final class UserPasswordResetEntityTest extends EntityTester
 
         $sut = Entity::create($user, $confirmation);
 
-        $this->assertEquals($user, $sut->getUser());
-        $this->assertEquals($confirmation, $sut->getConfirmation());
+        $this->assertSame($user, $sut->getUser());
+        $this->assertSame($confirmation, $sut->getConfirmation());
         $this->assertFalse($sut->getSuccess());
         $this->assertInstanceOf(\DateTime::class, $sut->getValidTo());
     }

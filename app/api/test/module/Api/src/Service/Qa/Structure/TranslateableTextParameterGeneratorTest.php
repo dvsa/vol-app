@@ -17,15 +17,15 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class TranslateableTextParameterGeneratorTest extends MockeryTestCase
 {
-    private $optionsValue;
+    private string $optionsValue;
 
-    private $optionsFormatter;
+    private string $optionsFormatter;
 
-    private $translateableTextParameter;
+    private TranslateableTextParameter&m\MockInterface $translateableTextParameter;
 
-    private $translateableTextParameterFactory;
+    private TranslateableTextParameterFactory&m\MockInterface $translateableTextParameterFactory;
 
-    private $translateableTextParameterGenerator;
+    private TranslateableTextParameterGenerator $translateableTextParameterGenerator;
 
     #[\Override]
     public function setUp(): void
@@ -49,7 +49,7 @@ final class TranslateableTextParameterGeneratorTest extends MockeryTestCase
             'formatter' => $this->optionsFormatter
         ];
 
-        $this->translateableTextParameterFactory->shouldReceive('create')
+        $this->translateableTextParameterFactory->expects('create')
             ->with($this->optionsValue, $this->optionsFormatter)
             ->andReturn($this->translateableTextParameter);
 
@@ -65,7 +65,7 @@ final class TranslateableTextParameterGeneratorTest extends MockeryTestCase
             'value' => $this->optionsValue
         ];
 
-        $this->translateableTextParameterFactory->shouldReceive('create')
+        $this->translateableTextParameterFactory->expects('create')
             ->with($this->optionsValue, null)
             ->andReturn($this->translateableTextParameter);
 

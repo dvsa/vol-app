@@ -8,6 +8,7 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\ChangeExpiredPassword;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\ChangeExpiredPasswordFactory;
 use Dvsa\Olcs\Api\Domain\Repository\User;
 use Dvsa\Olcs\Api\Domain\RepositoryServiceManager;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\MocksAbstractCommandHandlerServicesTrait;
 use Dvsa\OlcsTest\MocksRepositoriesTrait;
 use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
@@ -25,10 +26,7 @@ final class ChangeExpiredPasswordFactoryTest extends MockeryTestCase
     use MocksRepositoriesTrait;
     use MocksAbstractCommandHandlerServicesTrait;
 
-    /**
-     * @var ChangeExpiredPasswordFactory
-     */
-    protected $sut;
+    private ChangeExpiredPasswordFactory $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void
@@ -64,7 +62,7 @@ final class ChangeExpiredPasswordFactoryTest extends MockeryTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new ChangeExpiredPasswordFactory();
     }
@@ -77,14 +75,14 @@ final class ChangeExpiredPasswordFactoryTest extends MockeryTestCase
     }
 
     /**
-     * @return ValidatableAdapterInterface|m\MockInterface
+     * @return IdentityProviderAdapterInterface|m\MockInterface
      */
-    protected function adapter(): m\MockInterface
+    private function adapter(): m\MockInterface
     {
         if (! $this->serviceManager->has(ValidatableAdapterInterface::class)) {
             $this->serviceManager->setService(
                 ValidatableAdapterInterface::class,
-                $this->setUpMockService(ValidatableAdapterInterface::class)
+                $this->setUpMockService(IdentityProviderAdapterInterface::class)
             );
         }
 

@@ -46,7 +46,7 @@ final class CorrespondencesTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => [
                     'EXPECT_ENTITY',

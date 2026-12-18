@@ -10,7 +10,6 @@ use DateTimeImmutable;
 use Dvsa\Olcs\Api\Domain\Command\Document\AnalyseFinancialEvidence;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Document\AnalyseDocument\FinancialEvidence;
 use Dvsa\Olcs\Api\Domain\RepositoryServiceManager;
-use Dvsa\Olcs\Api\Domain\Repository\TransactionManagerInterface;
 use Dvsa\Olcs\Api\Domain\Repository\Application as ApplicationRepo;
 use Dvsa\Olcs\Api\Domain\Repository\Document as DocumentRepo;
 use Dvsa\Olcs\Api\Domain\Repository\DocumentAnalysis as DocumentAnalysisRepo;
@@ -63,8 +62,8 @@ final class FinancialEvidenceTest extends TestCase
         $this->applicationRepo = m::mock(ApplicationRepo::class);
         $this->analysisRepo = m::mock(DocumentAnalysisRepo::class);
 
-        $this->applicationRepo->shouldReceive('getCategoryReference')->andReturn('cat-ref');
-        $this->applicationRepo->shouldReceive('getSubCategoryReference')->andReturn('subcat-ref');
+        $this->applicationRepo->shouldReceive('getCategoryReference')->with(9)->andReturn('cat-ref');
+        $this->applicationRepo->shouldReceive('getSubCategoryReference')->with(13)->andReturn('subcat-ref');
 
         $profileBuilder = m::mock(ApplicantProfileBuilder::class);
         $profileBuilder->shouldReceive('build')->andReturn(self::PROFILE);
@@ -78,10 +77,10 @@ final class FinancialEvidenceTest extends TestCase
         $repoManager = m::mock(RepositoryServiceManager::class);
         $repoManager->shouldReceive('get')->with(DocumentRepo::class)->andReturn($this->documentRepo);
         $repoManager->shouldReceive('get')->with(DocumentAnalysisRepo::class)->andReturn($this->analysisRepo);
-        $repoManager->shouldReceive('get')->with('Application')->andReturn($this->applicationRepo);
+        $repoManager->expects('get')->with('Application')->andReturn($this->applicationRepo);
 
         $container = m::mock(ContainerInterface::class);
-        $container->shouldReceive('get')->with('config')->andReturn([
+        $container->expects('get')->with('config')->andReturn([
             'document_share' => [
                 's3' => [
                     'bucket' => 'test-bucket',
@@ -90,11 +89,10 @@ final class FinancialEvidenceTest extends TestCase
             ],
             'idp' => ['dedupe_success_window_hours' => 24],
         ]);
-        $container->shouldReceive('get')->with('RepositoryServiceManager')->andReturn($repoManager);
-        $container->shouldReceive('get')->with('TransactionManager')->andReturn(m::mock(TransactionManagerInterface::class));
-        $container->shouldReceive('get')->with('CommandHandlerManager')->andReturn(m::mock(CommandHandlerManager::class));
-        $container->shouldReceive('get')->with('QueryHandlerManager')->andReturn(m::mock(QueryHandlerManager::class));
-        $container->shouldReceive('get')->with(IdentityProviderInterface::class)->andReturn(m::mock(IdentityProviderInterface::class));
+        $container->expects('get')->with('RepositoryServiceManager')->andReturn($repoManager);
+        $container->expects('get')->with('CommandHandlerManager')->andReturn(m::mock(CommandHandlerManager::class));
+        $container->expects('get')->with('QueryHandlerManager')->andReturn(m::mock(QueryHandlerManager::class));
+        $container->expects('get')->with(IdentityProviderInterface::class)->andReturn(m::mock(IdentityProviderInterface::class));
 
         // Not TransactionedInterface, so __invoke returns the handler itself rather than a
         // TransactioningCommandHandler wrapper.
@@ -116,7 +114,7 @@ final class FinancialEvidenceTest extends TestCase
         $this->expectPendingRowCreatedFor([111, 222]);
 
         $captured = [];
-        $this->eventBridgeClient->shouldReceive('putEvents')
+        $this->eventBridgeClient->shouldAllowMockingMethod('putEvents')->shouldReceive('putEvents')
             ->twice()
             ->andReturnUsing(function (array $payload) use (&$captured) {
                 $captured[] = $payload['Entries'][0];
@@ -145,7 +143,7 @@ final class FinancialEvidenceTest extends TestCase
             $this->assertSame(self::APPLICATION_ID, $detail['application_id']);
             // assertEquals, not assertSame: a whole-number float round-trips through JSON as
             // an int (94600.0 -> 94600). Still a JSON number, so the contract holds.
-            $this->assertEquals(self::PROFILE, $detail['applicant_profile']);
+            $this->assertSame(self::PROFILE, $detail['applicant_profile']);
             $this->assertSame(
                 [
                     'vol_document_id' => $i === 0 ? 111 : 222,
@@ -183,7 +181,7 @@ final class FinancialEvidenceTest extends TestCase
 
         $this->expectPendingRowCreatedFor([222]);
 
-        $this->eventBridgeClient->shouldReceive('putEvents')->once();
+        $this->eventBridgeClient->shouldAllowMockingMethod('putEvents')->shouldReceive('putEvents')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand(
             AnalyseFinancialEvidence::create(['application' => self::APPLICATION_ID])
@@ -200,7 +198,7 @@ final class FinancialEvidenceTest extends TestCase
         $this->analysisRepo->shouldReceive('fetchDocumentIdsWithActiveAnalysis')->once()->andReturn([]);
         $this->expectPendingRowCreatedFor([111]);
 
-        $this->eventBridgeClient->shouldReceive('putEvents')
+        $this->eventBridgeClient->shouldAllowMockingMethod('putEvents')->shouldReceive('putEvents')
             ->once()
             ->andThrow(new \RuntimeException('EventBridge unavailable'));
 
@@ -219,7 +217,7 @@ final class FinancialEvidenceTest extends TestCase
         $this->givenApplicationWithDocuments([]);
 
         $this->analysisRepo->shouldNotReceive('createPending');
-        $this->eventBridgeClient->shouldNotReceive('putEvents');
+        $this->eventBridgeClient->shouldAllowMockingMethod('putEvents')->shouldNotReceive('putEvents');
 
         $result = $this->sut->handleCommand(
             AnalyseFinancialEvidence::create(['application' => self::APPLICATION_ID])
@@ -234,7 +232,7 @@ final class FinancialEvidenceTest extends TestCase
     public function testUsesTheDocumentNamedByTheCommandWhenSupplied(): void
     {
         $application = m::mock(Application::class);
-        $application->shouldReceive('getId')->andReturn(self::APPLICATION_ID);
+        $application->expects('getId')->withNoArgs()->andReturn(self::APPLICATION_ID);
         $application->shouldNotReceive('getApplicationDocuments');
 
         $this->applicationRepo->shouldReceive('fetchById')
@@ -247,7 +245,7 @@ final class FinancialEvidenceTest extends TestCase
             ->with([999], m::type(\DateTimeInterface::class))->once()->andReturn([]);
         $this->expectPendingRowCreatedFor([999]);
 
-        $this->eventBridgeClient->shouldReceive('putEvents')->once();
+        $this->eventBridgeClient->shouldAllowMockingMethod('putEvents')->shouldReceive('putEvents')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand(AnalyseFinancialEvidence::create([
             'application' => self::APPLICATION_ID,
@@ -267,7 +265,7 @@ final class FinancialEvidenceTest extends TestCase
         );
 
         $application = m::mock(Application::class);
-        $application->shouldReceive('getId')->andReturn(self::APPLICATION_ID);
+        $application->shouldReceive('getId')->withNoArgs()->andReturn(self::APPLICATION_ID);
         $application->shouldReceive('getApplicationDocuments')
             ->with('cat-ref', 'subcat-ref')
             ->once()
@@ -284,8 +282,8 @@ final class FinancialEvidenceTest extends TestCase
     private function mockDocument(int $id, string $identifier): m\MockInterface
     {
         $document = m::mock(Document::class);
-        $document->shouldReceive('getId')->andReturn($id);
-        $document->shouldReceive('getIdentifier')->andReturn($identifier);
+        $document->shouldReceive('getId')->withNoArgs()->andReturn($id);
+        $document->shouldReceive('getIdentifier')->withNoArgs()->andReturn($identifier);
 
         return $document;
     }
@@ -297,14 +295,14 @@ final class FinancialEvidenceTest extends TestCase
     {
         foreach ($documentIds as $documentId) {
             $analysis = m::mock(DocumentAnalysis::class);
-            $analysis->shouldReceive('getId')->andReturn($documentId * 10);
+            $analysis->expects('getId')->withNoArgs()->andReturn($documentId * 10);
 
             $this->analysisRepo->shouldReceive('createPending')
                 ->once()
                 ->with(
                     m::on(static fn(string $token): bool => strlen($token) === 16),
                     m::type(Application::class),
-                    m::on(static fn($document): bool => (int)$document->getId() === $documentId)
+                    m::on(static fn(Document $document): bool => (int)$document->getId() === $documentId)
                 )
                 ->andReturn($analysis);
         }

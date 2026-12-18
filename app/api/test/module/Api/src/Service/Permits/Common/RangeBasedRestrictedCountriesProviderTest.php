@@ -16,6 +16,7 @@ use Dvsa\Olcs\Api\Service\Permits\Common\RangeBasedRestrictedCountriesProvider;
 use Dvsa\Olcs\Api\Service\Permits\Common\TypeBasedPermitTypeConfigProvider;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 /**
  * RangeBasedRestrictedCountriesProviderTest
@@ -32,8 +33,8 @@ final class RangeBasedRestrictedCountriesProviderTest extends MockeryTestCase
 
         $restrictedCountryIds = ['AT', 'GR', 'HU', 'IT', 'RU'];
         $rangeIncludedCountries = [
-            m::mock(Country::class)->shouldReceive('getId')->andReturn('GR')->getMock(),
-            m::mock(Country::class)->shouldReceive('getId')->andReturn('RU')->getMock(),
+            m::mock(Country::class)->expects('getId')->withNoArgs()->andReturn('GR')->getMock(),
+            m::mock(Country::class)->expects('getId')->withNoArgs()->andReturn('RU')->getMock(),
         ];
 
         $constrainedCountryIds = [0 => 'AT', 2 => 'HU', 3 => 'IT'];
@@ -45,7 +46,11 @@ final class RangeBasedRestrictedCountriesProviderTest extends MockeryTestCase
 
         $irhpPermitTypeId = IrhpPermitType::IRHP_PERMIT_TYPE_ID_ECMT_SHORT_TERM;
 
-        $irhpPermitRange->shouldReceive('getIrhpPermitStock->getIrhpPermitType->getId')
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
+        $irhpPermitRange->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitType = m::mock();
+        $irhpPermitStock->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->shouldReceive('getId')
             ->withNoArgs()
             ->once()
             ->andReturn($irhpPermitTypeId);
@@ -61,7 +66,7 @@ final class RangeBasedRestrictedCountriesProviderTest extends MockeryTestCase
             ->andReturn($irhpPermitRange);
 
         $permitTypeConfig = m::mock(PermitTypeConfig::class);
-        $permitTypeConfig->shouldReceive('getRestrictedCountryIds')
+        $permitTypeConfig->expects('getRestrictedCountryIds')
             ->withNoArgs()
             ->andReturn($restrictedCountryIds);
 
@@ -83,13 +88,13 @@ final class RangeBasedRestrictedCountriesProviderTest extends MockeryTestCase
             $countryRepo
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $constrainedCountries,
             $rangeBasedRestrictedCountriesProvider->getList($irhpPermitRangeId)
         );
 
         // 2nd call for the same range should return results already calculated
-        $this->assertEquals(
+        $this->assertSame(
             $constrainedCountries,
             $rangeBasedRestrictedCountriesProvider->getList($irhpPermitRangeId)
         );

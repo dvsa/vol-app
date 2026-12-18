@@ -16,7 +16,7 @@ use stdClass;
 
 final class RestClientAwareInitializerTest extends MockeryTestCase
 {
-    private $sut;
+    private RestClientAwareInitializer $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -43,15 +43,16 @@ final class RestClientAwareInitializerTest extends MockeryTestCase
         $restClient = m::mock(RestClient::class);
         $restClient->shouldReceive('setLanguage')
             ->with($lang)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $resolver = m::mock(Resolver::class);
-        $resolver->shouldReceive('getClient')
+        $resolver->expects('getClient')
             ->with($serviceName)
             ->andReturn($restClient);
 
         $translator = m::mock(Translator::class);
-        $translator->shouldReceive('getLocale')
+        $translator->shouldAllowMockingMethod('getLocale')->expects('getLocale')
             ->withNoArgs()
             ->andReturn($lang);
 
@@ -66,8 +67,9 @@ final class RestClientAwareInitializerTest extends MockeryTestCase
         $instance = m::mock(RestClientAware::class);
         $instance->shouldReceive('setRestClient')
             ->with($restClient)
-            ->once();
-        $instance->shouldReceive('getServiceName')
+            ->once()
+            ->andReturnNull();
+        $instance->expects('getServiceName')
             ->withNoArgs()
             ->andReturn($serviceName);
 

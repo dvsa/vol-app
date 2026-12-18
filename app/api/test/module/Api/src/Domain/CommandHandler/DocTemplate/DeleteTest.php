@@ -49,19 +49,22 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['FileUploader']->shouldReceive('remove')
             ->once()
-            ->with('DocIdentifier');
+            ->with('DocIdentifier')
+            ->andReturnNull();
 
-        $this->repoMap['DocTemplate']->shouldReceive('fetchUsingId')
+        $this->repoMap['DocTemplate']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($docTemplate)
             ->shouldReceive('delete')
             ->once()
-            ->with($docTemplate);
+            ->with($docTemplate)
+            ->andReturnNull();
 
         $this->repoMap['Document']
             ->shouldReceive('delete')
             ->once()
-            ->with($document);
+            ->with($document)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -74,7 +77,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandEmptyIdentifier(): void
@@ -91,17 +94,19 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $docTemplate->setDocument($document);
         $docTemplate->setId($docTemplateId);
 
-        $this->repoMap['DocTemplate']->shouldReceive('fetchUsingId')
+        $this->repoMap['DocTemplate']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($docTemplate)
             ->shouldReceive('delete')
             ->once()
-            ->with($docTemplate);
+            ->with($docTemplate)
+            ->andReturnNull();
 
         $this->repoMap['Document']
             ->shouldReceive('delete')
             ->once()
-            ->with($document);
+            ->with($document)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -113,6 +118,6 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

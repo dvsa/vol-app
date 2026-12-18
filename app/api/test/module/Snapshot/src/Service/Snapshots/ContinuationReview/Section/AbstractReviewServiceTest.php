@@ -12,10 +12,9 @@ use Laminas\I18n\Translator\TranslatorInterface;
 
 final class AbstractReviewServiceTest extends MockeryTestCase
 {
-    private $sut;
+    private AbstractReviewServiceStub $sut;
 
-    /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void
@@ -23,7 +22,7 @@ final class AbstractReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -39,13 +38,13 @@ final class AbstractReviewServiceTest extends MockeryTestCase
             ->once()
             ->getMock();
 
-        $this->assertEquals('foo_translated', $this->sut->translate('foo'));
+        $this->assertSame('foo_translated', $this->sut->translate('foo'));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('formatDateDataProvider')]
     public function testFormatDate(mixed $expected, mixed $date): void
     {
-        $this->assertEquals($expected, $this->sut->formatDate($date));
+        $this->assertSame($expected, $this->sut->formatDate($date));
     }
 
     public static function formatDateDataProvider(): \Iterator

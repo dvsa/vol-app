@@ -26,10 +26,9 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class ApplicationSafetyReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private ApplicationSafetyReviewService $sut;
 
-    /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void
@@ -37,7 +36,7 @@ final class ApplicationSafetyReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -49,10 +48,10 @@ final class ApplicationSafetyReviewServiceTest extends MockeryTestCase
     {
         $this->mockTranslator->shouldReceive('translate')
             ->andReturnUsing(
-                fn($string) => $string . '-translated'
+                fn(string $string) => $string . '-translated'
             );
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function providerGetConfigFromData(): \Iterator

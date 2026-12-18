@@ -20,6 +20,7 @@ use Olcs\Mvc\Controller\Plugin\ScriptFactory;
 use Mockery as m;
 use OlcsTest\Controller\Lva\AbstractLvaControllerTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Navigation\Navigation;
 
 /**
  * Class ConditionsUndertakingsControllerTest
@@ -32,7 +33,7 @@ final class ConditionsUndertakingsControllerTest extends AbstractLvaControllerTe
 {
     protected $sut;
 
-    protected $mockLvaAdapter;
+    private ApplicationConditionsUndertakingsAdapter&m\MockInterface $mockLvaAdapter;
 
 
     public function setUp(): void
@@ -48,7 +49,7 @@ final class ConditionsUndertakingsControllerTest extends AbstractLvaControllerTe
         $mockStringHelper = m::mock(StringHelperService::class);
         $this->mockLvaAdapter = m::mock(ApplicationConditionsUndertakingsAdapter::class);
         $mockRestrictionHelper = m::mock(RestrictionHelperService::class);
-        $mockNavigation = m::mock('navigation');
+        $mockNavigation = m::mock(Navigation::class);
 
         $this->mockController(
             ConditionsUndertakingsController::class,
@@ -65,28 +66,15 @@ final class ConditionsUndertakingsControllerTest extends AbstractLvaControllerTe
             $mockNavigation
             ]
         );
-
-        $this->sut->shouldReceive('setAdapter');
     }
 
     public function testIndexActionWithGet(): void
     {
         $mockForm = m::mock(Form::class);
 
-        $mockForm->shouldReceive('get')
-            ->with('table')
-            ->andReturn('form');
+        $this->mockLvaAdapter->shouldReceive('attachMainScripts')->withNoArgs()->once()->andReturnNull();
 
-        $this->mockLvaAdapter->shouldReceive('getTableData')
-            ->with(7)
-            ->andReturn(['foo' => 'bar'])
-            ->shouldReceive('alterTable')
-            ->with(m::mock())
-            ->shouldReceive('getTableName')
-            ->andReturn('lva-conditions-undertakings')
-            ->shouldReceive('attachMainScripts');
-
-        $this->sut->shouldReceive('getForm')
+        $this->sut->expects('getForm')->withNoArgs()
             ->andReturn($mockForm);
 
         $this->mockRender();

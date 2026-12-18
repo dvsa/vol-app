@@ -18,21 +18,21 @@ final class InterimVehiclesTest extends MockeryTestCase
         $query = $bookmark->getQuery(['application' => 123]);
 
         $this->assertInstanceOf(QueryInterface::class, $query);
-        $this->assertEquals(123, $query->getId());
+        $this->assertSame(123, $query->getId());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpRender')]
     public function testRender(mixed $data, mixed $expected): void
     {
         $bookmark = m::mock(InterimVehicles::class)->makePartial();
-        $bookmark->shouldReceive('translate')
+        $bookmark->shouldReceive('translate')->with('light_goods_vehicle.undertakings.vehicle-bookmark')
             ->andReturnUsing(
-                fn($text) => $text . '_translated'
+                fn(string $text) => $text . '_translated'
             );
 
         $bookmark->setData($data);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $bookmark->render()
         );

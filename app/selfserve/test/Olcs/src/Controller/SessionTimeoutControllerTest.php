@@ -26,8 +26,8 @@ final class SessionTimeoutControllerTest extends MockeryTestCase
 {
     protected const string COOKIE_NAME = 'cookie';
     private IdentityProviderInterface $identityProviderMock;
-    protected Redirect $redirectHelperMock;
-    protected SessionTimeoutController $sut;
+    private Redirect $redirectHelperMock;
+    private SessionTimeoutController $sut;
 
     #[Test]
     public function indexActionIsCallable(): void
@@ -43,8 +43,8 @@ final class SessionTimeoutControllerTest extends MockeryTestCase
         $this->setUpSut();
         // Define Expectations
         $identity = m::mock(User::class);
-        $identity->shouldReceive('isAnonymous')->andReturnTrue();
-        $this->identityProviderMock->shouldReceive('getIdentity')->withNoArgs()->andReturn($identity);
+        $identity->expects('isAnonymous')->withNoArgs()->andReturnTrue();
+        $this->identityProviderMock->expects('getIdentity')->withNoArgs()->andReturn($identity);
 
         // Execute
         $result = $this->sut->indexAction($this->setUpRequest());
@@ -118,7 +118,7 @@ final class SessionTimeoutControllerTest extends MockeryTestCase
         $this->redirectHelperMock = m::mock(Redirect::class);
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new SessionTimeoutController(
             $this->identityProviderMock,
@@ -126,11 +126,9 @@ final class SessionTimeoutControllerTest extends MockeryTestCase
         );
     }
 
-    protected function setUpRequest(?string $url = null, ?array $input = null): Request
+    private function setUpRequest(?string $url = null, ?array $input = null): Request
     {
         $uri = m::mock(Http::class);
-        $uri->shouldIgnoreMissing($uri);
-        $uri->shouldReceive('toString')->andReturn($url ?? 'foobarbaz');
 
         $request = new Request();
         $request->setUri($uri);
@@ -139,7 +137,7 @@ final class SessionTimeoutControllerTest extends MockeryTestCase
         return $request;
     }
 
-    protected function setUpIdentityWithClearSession(): void
+    private function setUpIdentityWithClearSession(): void
     {
         $identity = m::mock(User::class);
         $identity->expects('isAnonymous')
@@ -149,7 +147,8 @@ final class SessionTimeoutControllerTest extends MockeryTestCase
         $this->identityProviderMock->expects('getIdentity')
             ->withNoArgs()
             ->andReturn($identity);
-        $this->identityProviderMock->expects('clearSession')
-            ->withNoArgs();
+        $this->identityProviderMock->shouldAllowMockingMethod('clearSession')->expects('clearSession')
+            ->withNoArgs()
+            ->andReturnNull();
     }
 }

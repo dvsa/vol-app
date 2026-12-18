@@ -47,11 +47,12 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($irhpPermitWindow);
 
-        $irhpPermitWindow->shouldReceive('canBeDeleted')->once()->andReturn(true);
+        $irhpPermitWindow->shouldReceive('canBeDeleted')->withNoArgs()->once()->andReturn(true);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('delete')
-            ->with($irhpPermitWindow);
+            ->expects('delete')
+            ->with($irhpPermitWindow)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -60,7 +61,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             'messages' => ['Permit Window Deleted']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCantDelete(): void
@@ -83,7 +84,7 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($irhpPermitWindow);
 
-        $irhpPermitWindow->shouldReceive('canBeDeleted')->once()->andReturn(false);
+        $irhpPermitWindow->shouldReceive('canBeDeleted')->withNoArgs()->once()->andReturn(false);
 
         $this->repoMap['IrhpPermitWindow']
             ->shouldReceive('delete')
@@ -109,10 +110,10 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($irhpPermitWindow);
 
-        $irhpPermitWindow->shouldReceive('canBeDeleted')->once()->andReturn(true);
+        $irhpPermitWindow->shouldReceive('canBeDeleted')->withNoArgs()->once()->andReturn(true);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('delete')
+            ->expects('delete')
             ->andThrow(NotFoundException::class);
 
         $result = $this->sut->handleCommand($command);
@@ -122,6 +123,6 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
             'messages' => ['Id 1 not found']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

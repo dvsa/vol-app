@@ -7,15 +7,14 @@ namespace CommonTest\Common\FormService\Form\Lva;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\LicenceGoodsVehiclesFilters;
+use Common\Service\Helper\FormHelperService;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\FormService\Form\Lva\LicenceGoodsVehiclesFilters::class)]
 final class LicenceGoodsVehiclesFiltersTest extends MockeryTestCase
 {
-    /** @var  LicenceGoodsVehiclesFilters */
-    protected $sut;
+    private LicenceGoodsVehiclesFilters $sut;
 
-    /** @var  \Common\Service\Helper\FormHelperService | m\MockInterface */
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void
@@ -31,7 +30,7 @@ final class LicenceGoodsVehiclesFiltersTest extends MockeryTestCase
         $mockForm = m::mock();
 
         // Expectations
-        $this->formHelper->shouldReceive('createForm')
+        $this->formHelper->expects('createForm')
             ->with('Lva\VehicleFilter', false)
             ->andReturn($mockForm);
 
@@ -65,18 +64,20 @@ final class LicenceGoodsVehiclesFiltersTest extends MockeryTestCase
             'Z' => 'Z',
         ];
 
-        $mockForm->shouldReceive('get')
+        $mockForm->expects('get')
             ->with('vrm')
             ->andReturn(
                 m::mock()
-                ->shouldReceive('setValueOptions')
+                ->expects('setValueOptions')
                 ->with($options)
+                ->andReturnNull()
                 ->getMock()
             );
 
         // <<-- START SUT::getForm
-        $this->formHelper->shouldReceive('remove')
-            ->with($mockForm, 'specified');
+        $this->formHelper->expects('remove')
+            ->with($mockForm, 'specified')
+            ->andReturnNull();
         // <<-- END SUT::getForm
 
         $form = $this->sut->getForm();

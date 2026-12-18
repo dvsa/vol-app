@@ -21,8 +21,7 @@ final class UpdateBusinessDetailsTest extends AbstractCommandHandlerTestCase
 
     /** @var  UpdateBusinessDetails */
     protected $sut;
-    /** @var  m\MockInterface */
-    private $mockAuthSrv;
+    private AuthorizationService&m\MockInterface $mockAuthSrv;
 
     public function setUp(): void
     {
@@ -117,7 +116,7 @@ final class UpdateBusinessDetailsTest extends AbstractCommandHandlerTestCase
             'flags' => ['tradingNamesChanged' => $hasChanged]
         ];
 
-        $this->assertEquals($expected, $actual->toArray());
+        $this->assertSame($expected, $actual->toArray());
     }
 
     public static function dpTestHandleCmdTaskNotCreated(): \Iterator

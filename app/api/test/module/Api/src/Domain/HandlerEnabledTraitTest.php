@@ -39,7 +39,7 @@ final class HandlerEnabledTraitTest extends AbstractCommandHandlerTestCase
             ->with('CommandHandler\HandlerEnabledTestStub')
             ->andReturn(true);
 
-        $this->assertEquals(true, $this->sut->checkEnabled());
+        $this->assertSame(true, $this->sut->checkEnabled());
     }
 
     public function testEnabledWithHandlerFqdnException(): void
@@ -72,7 +72,7 @@ final class HandlerEnabledTraitTest extends AbstractCommandHandlerTestCase
             ->with('toggle2')
             ->andReturn(true);
 
-        $this->assertEquals(true, $this->sut->checkEnabled());
+        $this->assertSame(true, $this->sut->checkEnabled());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('toggleConfigProvider')]

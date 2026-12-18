@@ -6,7 +6,7 @@ namespace Dvsa\OlcsTest\Api\Service\Document\Bookmark\Base\Stub;
 
 use Dvsa\Olcs\Api\Service\Document\Bookmark\Base\ImageBookmark;
 
-class ImageBookmarkStub extends ImageBookmark
+final class ImageBookmarkStub extends ImageBookmark
 {
     #[\Override]
     public function getImage($name, $width = null, $height = null)

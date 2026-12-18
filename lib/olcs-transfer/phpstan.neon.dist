@@ -16,3 +16,5 @@ parameters:
         - 'src/Validators'
 includes:
   - vendor/phpstan/phpstan-mockery/extension.neon
+  - ../../tools/phpstan/mockery-rules.php
+  - phpstan-mockery-baseline.neon

@@ -20,6 +20,7 @@ use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
 use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea as TrafficAreaEntity;
 use Mockery as m;
 use Olcs\Logging\Log\Logger;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * NotTakenUpList Test
@@ -52,24 +53,24 @@ final class NotTakenUpListTest extends QueryHandlerTestCase
         $query = Qry::create(['date' => '2015-01-01']);
 
         $mockTrafficArea = m::mock(TrafficAreaEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($trafficAreaId)
             ->once()
             ->getMock();
 
         $this->repoMap['TrafficArea']
-            ->shouldReceive('fetchAll')
+            ->shouldReceive('fetchAll')->withNoArgs()
             ->andReturn([$mockTrafficArea])
             ->once();
 
-        $mockApplication = m::mock()
-            ->shouldReceive('getLicence')
+        $mockApplication = m::mock(Application::class)
+            ->expects('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getTrafficArea')
+                ->shouldReceive('getTrafficArea')->withNoArgs()
                 ->andReturn(
                     m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($trafficAreaId)
                     ->once()
                     ->getMock()
@@ -77,27 +78,27 @@ final class NotTakenUpListTest extends QueryHandlerTestCase
                 ->once()
                 ->getMock()
             )
-            ->shouldReceive('getGrantedDate')
+            ->shouldReceive('getGrantedDate')->withNoArgs()
             ->andReturn('2014-12-01')
             ->once()
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn(['id' => 999])
             ->getMock();
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchForNtu')
+            ->shouldReceive('fetchForNtu')->withNoArgs()
             ->andReturn([$mockApplication])
             ->once();
 
         $this->repoMap['PublicHoliday']
             ->shouldReceive('fetchBetweenByTa')
-            ->with(m::type(DateTime::class), m::type(DateTime::class), $mockTrafficArea)
+            ->with(m::type(DateTime::class), m::type(DateTime::class), $mockTrafficArea)->twice()
             ->andReturn([['publicHolidayDate' => '2014-12-25']]);
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals(1, $result['count']);
-        $this->assertEquals(999, $result['result'][0]['id']);
+        $this->assertSame(1, $result['count']);
+        $this->assertSame(999, $result['result'][0]['id']);
     }
 }

@@ -51,7 +51,7 @@ final class CaseLinkTest extends TestCase
             )
             ->andReturn('CASE_URL');
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->format($data, [])
         );

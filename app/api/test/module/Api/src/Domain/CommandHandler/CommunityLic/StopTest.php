@@ -28,6 +28,8 @@ use Dvsa\Olcs\Api\Entity\CommunityLic\CommunityLicWithdrawalReason as CommunityL
 use Dvsa\Olcs\Transfer\Command\CommunityLic\Stop as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Stop Test
@@ -96,17 +98,18 @@ final class StopTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockCommunityLicence = m::mock(CommunityLicEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(10)
             ->times(3)
             ->shouldReceive('setStatus')
             ->with(
                 $this->refData[CommunityLicEntity::STATUS_SUSPENDED]
             )
-            ->shouldReceive('getStatus')
+            ->andReturnNull()
+            ->shouldReceive('getStatus')->withNoArgs()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getId')
+                m::mock(RefData::class)
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(CommunityLicEntity::STATUS_ANNUL)
                 ->once()
                 ->getMock()
@@ -114,7 +117,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('hasCommunityLicenceOfficeCopy')
             ->with($communityLicenceIds)
             ->andReturn(true)
@@ -133,12 +136,13 @@ final class StopTest extends AbstractCommandHandlerTestCase
             ->with($licenceId)
             ->andReturn([$mockCommunityLicence])
             ->once()
-            ->shouldReceive('fetchLicencesByIds')
+            ->shouldReceive('fetchLicencesByIds')->with([10])
             ->andReturn([$mockCommunityLicence])
             ->once()
             ->shouldReceive('save')
             ->with(m::type(CommunityLicEntity::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $communityLicSuspension = null;
@@ -177,14 +181,14 @@ final class StopTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals(111, $communityLicSuspension->getId());
-        $this->assertEquals(10, $communityLicSuspension->getCommunityLic()->getId());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame(111, $communityLicSuspension->getId());
+        $this->assertSame(10, $communityLicSuspension->getCommunityLic()->getId());
         $this->assertEquals(new DateTime($startDate), $communityLicSuspension->getStartDate());
         $this->assertEquals(new DateTime($endDate), $communityLicSuspension->getEndDate());
-        $this->assertEquals(222, $communityLicSuspensionReason->getId());
-        $this->assertEquals(111, $communityLicSuspensionReason->getCommunityLicSuspension()->getId());
-        $this->assertEquals('reason', $communityLicSuspensionReason->getType()->getId());
+        $this->assertSame(222, $communityLicSuspensionReason->getId());
+        $this->assertSame(111, $communityLicSuspensionReason->getCommunityLicSuspension()->getId());
+        $this->assertSame('reason', $communityLicSuspensionReason->getType()->getId());
     }
 
     public static function dataProvider(): \Iterator
@@ -215,7 +219,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockCommunityLicence = m::mock(CommunityLicEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(10)
             ->times(3)
             ->shouldReceive('setStatus')
@@ -223,10 +227,11 @@ final class StopTest extends AbstractCommandHandlerTestCase
                 $this->refData[CommunityLicEntity::STATUS_SUSPENDED]
             )
             ->once()
-            ->shouldReceive('getStatus')
+            ->andReturnNull()
+            ->shouldReceive('getStatus')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getId')
+                m::mock(RefData::class)
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(CommunityLicEntity::STATUS_ANNUL)
                     ->once()
                     ->getMock()
@@ -234,7 +239,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('hasCommunityLicenceOfficeCopy')
             ->with($communityLicenceIds)
             ->andReturn(true)
@@ -253,12 +258,13 @@ final class StopTest extends AbstractCommandHandlerTestCase
             ->with($licenceId)
             ->andReturn([$mockCommunityLicence])
             ->once()
-            ->shouldReceive('fetchLicencesByIds')
+            ->shouldReceive('fetchLicencesByIds')->with([10])
             ->andReturn([$mockCommunityLicence])
             ->once()
             ->shouldReceive('save')
             ->with(m::type(CommunityLicEntity::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $communityLicSuspension = null;
@@ -306,14 +312,14 @@ final class StopTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals(111, $communityLicSuspension->getId());
-        $this->assertEquals(10, $communityLicSuspension->getCommunityLic()->getId());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame(111, $communityLicSuspension->getId());
+        $this->assertSame(10, $communityLicSuspension->getCommunityLic()->getId());
         $this->assertEquals(new DateTime($startDate), $communityLicSuspension->getStartDate());
         $this->assertEquals(new DateTime($endDate), $communityLicSuspension->getEndDate());
-        $this->assertEquals(222, $communityLicSuspensionReason->getId());
-        $this->assertEquals(111, $communityLicSuspensionReason->getCommunityLicSuspension()->getId());
-        $this->assertEquals('reason', $communityLicSuspensionReason->getType()->getId());
+        $this->assertSame(222, $communityLicSuspensionReason->getId());
+        $this->assertSame(111, $communityLicSuspensionReason->getCommunityLicSuspension()->getId());
+        $this->assertSame('reason', $communityLicSuspensionReason->getType()->getId());
     }
 
     public function testHandleCommandWithdrawal(): void
@@ -333,7 +339,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
         $mockCommunityLicence = m::mock(CommunityLicEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(10)
             ->times(3)
             ->shouldReceive('setStatus')
@@ -341,9 +347,10 @@ final class StopTest extends AbstractCommandHandlerTestCase
                 $this->refData[CommunityLicEntity::STATUS_WITHDRAWN]
             )
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('hasCommunityLicenceOfficeCopy')
             ->with($communityLicenceIds)
             ->andReturn(false)
@@ -358,12 +365,13 @@ final class StopTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $this->repoMap['CommunityLic']
-            ->shouldReceive('fetchLicencesByIds')
+            ->shouldReceive('fetchLicencesByIds')->with([10])
             ->andReturn([$mockCommunityLicence])
             ->once()
             ->shouldReceive('save')
             ->with(m::type(CommunityLicEntity::class))
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $communityLicWithdrawal = null;
@@ -402,12 +410,12 @@ final class StopTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals(111, $communityLicWithdrawal->getId());
-        $this->assertEquals(10, $communityLicWithdrawal->getCommunityLic()->getId());
-        $this->assertEquals(222, $communityLicWithdrawalReason->getId());
-        $this->assertEquals(111, $communityLicWithdrawalReason->getCommunityLicWithdrawal()->getId());
-        $this->assertEquals('reason', $communityLicWithdrawalReason->getType()->getId());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame(111, $communityLicWithdrawal->getId());
+        $this->assertSame(10, $communityLicWithdrawal->getCommunityLic()->getId());
+        $this->assertSame(222, $communityLicWithdrawalReason->getId());
+        $this->assertSame(111, $communityLicWithdrawalReason->getCommunityLicWithdrawal()->getId());
+        $this->assertSame('reason', $communityLicWithdrawalReason->getType()->getId());
     }
 
     public function testCommandHandlerWithException(): void
@@ -430,10 +438,10 @@ final class StopTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockCommunityLicence = m::mock()
-            ->shouldReceive('getStatus')
+            ->shouldReceive('getStatus')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(CommunityLicEntity::STATUS_PENDING)
                 ->once()
                 ->getMock()
@@ -441,7 +449,7 @@ final class StopTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('hasCommunityLicenceOfficeCopy')
             ->with($communityLicenceIds)
             ->andReturn(true)
@@ -485,21 +493,21 @@ final class StopTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockCommunityLicence = m::mock()
-            ->shouldReceive('getStatus')
+            ->shouldReceive('getStatus')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(CommunityLicEntity::STATUS_ACTIVE)
                 ->once()
                 ->getMock()
             )
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(2)
             ->once()
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('hasCommunityLicenceOfficeCopy')
             ->with($communityLicenceIds)
             ->andReturn(true)

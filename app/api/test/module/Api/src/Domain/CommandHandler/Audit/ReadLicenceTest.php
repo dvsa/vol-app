@@ -22,8 +22,7 @@ final class ReadLicenceTest extends AbstractCommandHandlerTestCase
 {
     public const int USER_ID = 9999;
 
-    /** @var m\MockInterface|User */
-    private $mockUser;
+    private User&m\MockInterface $mockUser;
     /** @var  \Dvsa\Olcs\Transfer\Command\Audit\ReadLicence */
     private $command;
 
@@ -37,7 +36,9 @@ final class ReadLicenceTest extends AbstractCommandHandlerTestCase
         $this->mockUser->setId(self::USER_ID);
 
         $mockAuthSrv = m::mock(AuthorizationService::class);
-        $mockAuthSrv->shouldReceive('getIdentity->getUser')->andReturn($this->mockUser);
+        $identity = m::mock();
+        $mockAuthSrv->shouldReceive('getIdentity')->withNoArgs()->atLeast()->once()->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->andReturn($this->mockUser);
         $this->mockedSmServices[AuthorizationService::class] = $mockAuthSrv;
 
         //  command
@@ -65,7 +66,7 @@ final class ReadLicenceTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommand(): void
@@ -85,7 +86,7 @@ final class ReadLicenceTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(111)
             ->andReturn($entity);
 
@@ -98,7 +99,7 @@ final class ReadLicenceTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithIntegrityException(): void
@@ -114,7 +115,7 @@ final class ReadLicenceTest extends AbstractCommandHandlerTestCase
             ->with(m::type(LicenceReadAudit::class))
             ->andThrow($e);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(111)
             ->andReturn($entity);
 
@@ -127,7 +128,7 @@ final class ReadLicenceTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithPreviousException(): void
@@ -145,7 +146,7 @@ final class ReadLicenceTest extends AbstractCommandHandlerTestCase
             ->with(m::type(LicenceReadAudit::class))
             ->andThrow($e);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(111)
             ->andReturn($entity);
 
@@ -158,7 +159,7 @@ final class ReadLicenceTest extends AbstractCommandHandlerTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithDifferentException(): void
@@ -176,7 +177,7 @@ final class ReadLicenceTest extends AbstractCommandHandlerTestCase
             ->with(m::type(LicenceReadAudit::class))
             ->andThrow($e);
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(111)
             ->andReturn($entity);
 

@@ -9,6 +9,7 @@ use Common\Service\Data\Licence;
 use Mockery as m;
 use Dvsa\Olcs\Transfer\Query\Licence\Licence as LicenceQry;
 use Dvsa\Olcs\Transfer\Query\Licence\OperatingCentres as OcQry;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class LicenceTest
@@ -16,8 +17,7 @@ use Dvsa\Olcs\Transfer\Query\Licence\OperatingCentres as OcQry;
  */
 final class LicenceTest extends AbstractDataServiceTestCase
 {
-    /** @var Licence */
-    private $sut;
+    private Licence $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -29,7 +29,7 @@ final class LicenceTest extends AbstractDataServiceTestCase
     public function testSetId(): void
     {
         $this->sut->setId(78);
-        $this->assertEquals(78, $this->sut->getId());
+        $this->assertSame(78, $this->sut->getId());
     }
 
     public function testGetId(): void
@@ -66,29 +66,29 @@ final class LicenceTest extends AbstractDataServiceTestCase
             ->with(m::type(LicenceQry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
-                    $this->assertEquals($params['id'], $dto->getId());
+                function (LicenceQry $dto) use ($params) {
+                    $this->assertSame($params['id'], $dto->getId());
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($licence)
             ->once()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($expected, $this->sut->fetchLicenceData(78));
+        $this->assertSame($expected, $this->sut->fetchLicenceData(78));
     }
 
     public function testFetchLicenceDataWithoutId(): void
     {
-        $this->assertEquals([], $this->sut->fetchLicenceData());
+        $this->assertSame([], $this->sut->fetchLicenceData());
     }
 
     public function testFetchLicenceDataWithException(): void
@@ -100,8 +100,8 @@ final class LicenceTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
@@ -136,24 +136,24 @@ final class LicenceTest extends AbstractDataServiceTestCase
             ->with(m::type(OcQry::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($params) {
-                    $this->assertEquals($params['id'], $dto->getId());
+                function (OcQry $dto) use ($params) {
+                    $this->assertSame($params['id'], $dto->getId());
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($licence)
             ->once()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($expected, $this->sut->fetchOperatingCentreData(78));
+        $this->assertSame($expected, $this->sut->fetchOperatingCentreData(78));
     }
 
     public function testFetchOperatingCentresDataWithException(): void
@@ -165,8 +165,8 @@ final class LicenceTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();

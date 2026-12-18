@@ -34,8 +34,7 @@ final class TransactionEntityTest extends EntityTester
      */
     protected $entityClass = Entity::class;
 
-    /** @var  Entity */
-    protected $sut;
+    private Transaction $sut;
 
     #[\Override]
     public function setUp(): void
@@ -57,14 +56,14 @@ final class TransactionEntityTest extends EntityTester
     {
         /** @var RefData $status */
         $status = m::mock(RefData::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn($status)
             ->getMock();
 
         $this->sut->setStatus($status);
 
-        $this->assertEquals($expected, $this->sut->isOutstanding());
+        $this->assertSame($expected, $this->sut->isOutstanding());
     }
 
     /**
@@ -84,14 +83,14 @@ final class TransactionEntityTest extends EntityTester
     {
         /** @var RefData $status */
         $status = m::mock(RefData::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn($status)
             ->getMock();
 
         $this->sut->setStatus($status);
 
-        $this->assertEquals($expected, $this->sut->isPaid());
+        $this->assertSame($expected, $this->sut->isPaid());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('isPaidProvider')]
@@ -99,14 +98,14 @@ final class TransactionEntityTest extends EntityTester
     {
         /** @var RefData $status */
         $status = m::mock(RefData::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn($status)
             ->getMock();
 
         $this->sut->setStatus($status);
 
-        $this->assertEquals($expected, $this->sut->isComplete());
+        $this->assertSame($expected, $this->sut->isComplete());
     }
 
     /**
@@ -128,15 +127,15 @@ final class TransactionEntityTest extends EntityTester
     public function testGetCalculatedBundleValues(): void
     {
         $ft1 = m::mock(FeeTransaction::class)
-            ->shouldReceive('getAmount')->times(3)->andReturn('12.34')
-            ->shouldReceive('isRefundedOrReversed')->times(3)->andReturn(false)
-            ->shouldReceive('getReversedFeeTransaction')->once()->andReturn(null)
+            ->shouldReceive('getAmount')->withNoArgs()->times(3)->andReturn('12.34')
+            ->shouldReceive('isRefundedOrReversed')->withNoArgs()->times(3)->andReturn(false)
+            ->shouldReceive('getReversedFeeTransaction')->withNoArgs()->once()->andReturn(null)
             ->getMock();
 
         $ft2 = m::mock(FeeTransaction::class)
-            ->shouldReceive('getAmount')->times(3)->andReturn('23.45')
-            ->shouldReceive('isRefundedOrReversed')->times(3)->andReturn(false)
-            ->shouldReceive('getReversedFeeTransaction')->once()->andReturn(null)
+            ->shouldReceive('getAmount')->withNoArgs()->times(3)->andReturn('23.45')
+            ->shouldReceive('isRefundedOrReversed')->withNoArgs()->times(3)->andReturn(false)
+            ->shouldReceive('getReversedFeeTransaction')->withNoArgs()->once()->andReturn(null)
             ->getMock();
 
         $feeTransactions = new ArrayCollection([$ft1, $ft2]);
@@ -165,8 +164,8 @@ final class TransactionEntityTest extends EntityTester
     {
         /** @var Entity $sut */
         $sut = m::mock(Entity::class)->makePartial()
-            ->shouldReceive('isMigrated')->once()->andReturn($isMigrated)
-            ->shouldReceive('isCompletePaymentOrAdjustment')
+            ->shouldReceive('isMigrated')->withNoArgs()->once()->andReturn($isMigrated)
+            ->shouldReceive('isCompletePaymentOrAdjustment')->withNoArgs()
             ->times($isMigrated ? 0 : 1)
             ->andReturn($isCompletePaymentOrAdjustment)
             ->getMock();
@@ -221,9 +220,9 @@ final class TransactionEntityTest extends EntityTester
     {
         /** @var Entity $sut */
         $sut = m::mock(Entity::class)->makePartial()
-            ->shouldReceive('isPayment')->once()->andReturn($isPayment)
-            ->shouldReceive('isAdjustment')->times($isPayment ? 0 : 1)->andReturn($isAdjustment)
-            ->shouldReceive('isComplete')->once()->andReturn($isComplete)
+            ->shouldReceive('isPayment')->withNoArgs()->once()->andReturn($isPayment)
+            ->shouldReceive('isAdjustment')->withNoArgs()->times($isPayment ? 0 : 1)->andReturn($isAdjustment)
+            ->shouldReceive('isComplete')->withNoArgs()->once()->andReturn($isComplete)
             ->getMock();
 
         $this->assertSame($expect, $sut->isCompletePaymentOrAdjustment());
@@ -256,8 +255,8 @@ final class TransactionEntityTest extends EntityTester
     {
         /** @var Entity $sut */
         $sut = m::mock(Entity::class)->makePartial()
-            ->shouldReceive('displayReversalOption')->once()->andReturn($displayReversalOption)
-            ->shouldReceive('isReversed')->times($isReversed === null ? 0 : 1)->andReturn($isReversed)
+            ->shouldReceive('displayReversalOption')->withNoArgs()->once()->andReturn($displayReversalOption)
+            ->shouldReceive('isReversed')->withNoArgs()->times($isReversed === null ? 0 : 1)->andReturn($isReversed)
             ->getMock();
 
         $this->assertSame($expect, $sut->canReverse());
@@ -299,7 +298,7 @@ final class TransactionEntityTest extends EntityTester
         yield 'one refunded fee transaction' => [
             static fn () => [
                 m::mock(FeeTransaction::class)
-                    ->shouldReceive('isRefundedOrReversed')
+                    ->expects('isRefundedOrReversed')->withNoArgs()
                     ->andReturn(true)
                     ->getMock(),
             ],
@@ -308,7 +307,7 @@ final class TransactionEntityTest extends EntityTester
         yield 'one other fee transaction' => [
             static fn () => [
                 m::mock(FeeTransaction::class)
-                    ->shouldReceive('isRefundedOrReversed')
+                    ->expects('isRefundedOrReversed')->withNoArgs()
                     ->andReturn(false)
                     ->getMock(),
             ],
@@ -317,11 +316,11 @@ final class TransactionEntityTest extends EntityTester
         yield 'mix of fee transactions' => [
             static fn () => [
                 m::mock(FeeTransaction::class)
-                    ->shouldReceive('isRefundedOrReversed')
+                    ->expects('isRefundedOrReversed')->withNoArgs()
                     ->andReturn(false)
                     ->getMock(),
                 m::mock(FeeTransaction::class)
-                    ->shouldReceive('isRefundedOrReversed')
+                    ->expects('isRefundedOrReversed')->withNoArgs()
                     ->andReturn(true)
                     ->getMock(),
             ],
@@ -332,20 +331,20 @@ final class TransactionEntityTest extends EntityTester
     public function testGetAdjustmentHelperMethods(): void
     {
         $ft1 = m::mock(FeeTransaction::class)
-            ->shouldReceive('getAmount')->times(2)->andReturn('-10.00')
-            ->shouldReceive('getReversedFeeTransaction')->times(4)->andReturn(new FeeTransaction())
+            ->shouldReceive('getAmount')->withNoArgs()->times(2)->andReturn('-10.00')
+            ->shouldReceive('getReversedFeeTransaction')->withNoArgs()->times(4)->andReturn(new FeeTransaction())
             ->getMock();
         $ft2 = m::mock(FeeTransaction::class)
-            ->shouldReceive('getAmount')->times(2)->andReturn('-5.00')
-            ->shouldReceive('getReversedFeeTransaction')->times(4)->andReturn(new FeeTransaction())
+            ->shouldReceive('getAmount')->withNoArgs()->times(2)->andReturn('-5.00')
+            ->shouldReceive('getReversedFeeTransaction')->withNoArgs()->times(4)->andReturn(new FeeTransaction())
             ->getMock();
         $ft3 = m::mock(FeeTransaction::class)
-            ->shouldReceive('getAmount')->times(2)->andReturn('10.00')
-            ->shouldReceive('getReversedFeeTransaction')->times(4)->andReturn(null)
+            ->shouldReceive('getAmount')->withNoArgs()->times(2)->andReturn('10.00')
+            ->shouldReceive('getReversedFeeTransaction')->withNoArgs()->times(4)->andReturn(null)
             ->getMock();
         $ft4 = m::mock(FeeTransaction::class)
-            ->shouldReceive('getAmount')->times(2)->andReturn('10.00')
-            ->shouldReceive('getReversedFeeTransaction')->times(4)->andReturn(null)
+            ->shouldReceive('getAmount')->withNoArgs()->times(2)->andReturn('10.00')
+            ->shouldReceive('getReversedFeeTransaction')->withNoArgs()->times(4)->andReturn(null)
             ->getMock();
 
         $feeTransactions = new ArrayCollection([$ft1, $ft2, $ft3, $ft4]);
@@ -355,9 +354,9 @@ final class TransactionEntityTest extends EntityTester
         $this->sut->setPaymentMethod(new RefData(Fee::METHOD_CASH));
         $this->sut->setStatus(new RefData(Entity::STATUS_COMPLETE));
 
-        $this->assertEquals('15.00', $this->sut->getAmountBeforeAdjustment());
-        $this->assertEquals('20.00', $this->sut->getAmountAfterAdjustment());
-        $this->assertEquals('£15.00 to £20.00', $this->sut->getDisplayAmount());
+        $this->assertSame('15.00', $this->sut->getAmountBeforeAdjustment());
+        $this->assertSame('20.00', $this->sut->getAmountAfterAdjustment());
+        $this->assertSame('£15.00 to £20.00', $this->sut->getDisplayAmount());
     }
 
     public function testGetFeeTransactionIds(): void
@@ -373,7 +372,7 @@ final class TransactionEntityTest extends EntityTester
             )
         );
 
-        $this->assertEquals([self::TRANSACTION_1_ID, self::TRANSACTION_2_ID], $this->sut->getFeeTransactionIds());
+        $this->assertSame([self::TRANSACTION_1_ID, self::TRANSACTION_2_ID], $this->sut->getFeeTransactionIds());
     }
 
     public function testIsWaive(): void
@@ -426,7 +425,7 @@ final class TransactionEntityTest extends EntityTester
             new ArrayCollection([$ft1, $ft2, $ft3])
         );
 
-        $this->assertEquals([$ft3], $this->sut->getFeeTransactionsForReversal());
+        $this->assertSame([$ft3], $this->sut->getFeeTransactionsForReversal());
     }
 
     public function testGetFeeTransactionsForAdjustment(): void
@@ -440,7 +439,7 @@ final class TransactionEntityTest extends EntityTester
             new ArrayCollection([$ft1, $ft2])
         );
 
-        $this->assertEquals([$ft2], $this->sut->getFeeTransactionsForAdjustment());
+        $this->assertSame([$ft2], $this->sut->getFeeTransactionsForAdjustment());
     }
 
     public function testGetProcessedByFullName(): void
@@ -458,7 +457,7 @@ final class TransactionEntityTest extends EntityTester
 
         $this->sut->setProcessedByUser($user);
 
-        $this->assertEquals('unit_ForeName unit_FamilyName', $this->sut->getProcessedByFullName());
+        $this->assertSame('unit_ForeName unit_FamilyName', $this->sut->getProcessedByFullName());
 
         //  check on null
         $this->sut->setProcessedByUser(null);
@@ -474,7 +473,7 @@ final class TransactionEntityTest extends EntityTester
 
         $this->sut->setProcessedByUser($user);
 
-        $this->assertEquals('foo', $this->sut->getProcessedByFullName());
+        $this->assertSame('foo', $this->sut->getProcessedByFullName());
     }
 
     public function testGetFees(): void
@@ -489,7 +488,7 @@ final class TransactionEntityTest extends EntityTester
             new ArrayCollection([$ft])
         );
 
-        $this->assertEquals([
+        $this->assertSame([
             self::FEE_1_ID => $fee,
         ], $this->sut->getFees());
     }
@@ -575,7 +574,7 @@ final class TransactionEntityTest extends EntityTester
         );
 
         //  check is Reversal
-        $this->assertEquals(13, $this->sut->getAmountAllocatedToFeeId(self::FEE_1_ID));
+        $this->assertSame(13, $this->sut->getAmountAllocatedToFeeId(self::FEE_1_ID));
     }
 
     public function testGetRelatedOrganisation(): void
@@ -585,8 +584,8 @@ final class TransactionEntityTest extends EntityTester
 
         /** @var Fee $fee */
         $fee = m::mock(Fee::class)
-            ->shouldReceive('getId')->once()->andReturn(self::FEE_1_ID)
-            ->shouldReceive('getRelatedOrganisation')->times(2)->andReturn($org)
+            ->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::FEE_1_ID)
+            ->shouldReceive('getRelatedOrganisation')->withNoArgs()->times(2)->andReturn($org)
             ->getMock();
 
         $ft = new FeeTransaction()
@@ -597,7 +596,7 @@ final class TransactionEntityTest extends EntityTester
         );
 
         //  check is Reversal
-        $this->assertEquals([
+        $this->assertSame([
             self::ORG_1_ID => $org,
         ], $this->sut->getRelatedOrganisation());
     }

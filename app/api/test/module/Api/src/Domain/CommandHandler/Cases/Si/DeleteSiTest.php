@@ -11,6 +11,7 @@ use Dvsa\Olcs\Api\Entity\Si\SeriousInfringement as SiEntity;
 use Dvsa\Olcs\Transfer\Command\Cases\Si\DeleteSi as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Cases\Cases;
 
 /**
  * DeleteSi Test
@@ -37,7 +38,9 @@ final class DeleteSiTest extends AbstractCommandHandlerTestCase
 
         $si = m::mock(SiEntity::class)->makePartial();
         $si->setId($id);
-        $si->shouldReceive('getCase->isErru')->once()->andReturn(false);
+        $case = m::mock(Cases::class);
+        $si->expects('getCase')->withNoArgs()->andReturn($case);
+        $case->shouldReceive('isErru')->withNoArgs()->once()->andReturn(false);
 
         $this->repoMap['SeriousInfringement']
             ->shouldReceive('fetchUsingId')
@@ -46,7 +49,8 @@ final class DeleteSiTest extends AbstractCommandHandlerTestCase
             ->andReturn($si)
             ->shouldReceive('delete')
             ->with(m::type(SiEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expected = [
             'id' => [
@@ -60,7 +64,7 @@ final class DeleteSiTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandThrowsErruException(): void
@@ -70,10 +74,12 @@ final class DeleteSiTest extends AbstractCommandHandlerTestCase
         $id = 123;
 
         $si = m::mock(SiEntity::class);
-        $si->shouldReceive('getCase->isErru')->once()->andReturn(true);
+        $case = m::mock(Cases::class);
+        $si->expects('getCase')->withNoArgs()->andReturn($case);
+        $case->shouldReceive('isErru')->withNoArgs()->once()->andReturn(true);
 
         $this->repoMap['SeriousInfringement']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->andReturn($si);
 
         $data = [

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Dvsa\OlcsTest\Auth\Adapter;
 
 use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\LoginFactory;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Adapter\ValidatableAdapterFactory;
 use Dvsa\OlcsTest\Auth\Adapter\Stub\ValidatableAdapterStub;
 use InvalidArgumentException;
@@ -51,10 +52,7 @@ final class ValidatableAdapterFactoryTest extends MockeryTestCase
         ]
     ];
 
-    /**
-     * @var ValidatableAdapterFactory
-     */
-    protected $sut;
+    private ValidatableAdapterFactory $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void
@@ -186,7 +184,23 @@ final class ValidatableAdapterFactoryTest extends MockeryTestCase
 
         // Expectations
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('Defined adapter is not instance of ' . \Laminas\Authentication\Adapter\ValidatableAdapterInterface::class);
+        $this->expectExceptionMessage('Defined adapter is not instance of ' . IdentityProviderAdapterInterface::class);
+
+        // Execute
+        $this->sut->__invoke($this->serviceManager(), null);
+    }
+
+    #[\PHPUnit\Framework\Attributes\Depends('invokeThrowsExceptionWhenConfigAuthAdapterNotInstanceOfValidatableAdapterInterface')]
+    #[\PHPUnit\Framework\Attributes\Test]
+    public function invokeThrowsExceptionWhenConfigAuthAdapterIsOnlyAValidatableAdapter(): void
+    {
+        // Setup
+        $this->setUpSut();
+        $this->configureAdapter($this->createStub(ValidatableAdapterInterface::class));
+
+        // Expectations
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Defined adapter is not instance of ' . IdentityProviderAdapterInterface::class);
 
         // Execute
         $this->sut->__invoke($this->serviceManager(), null);
@@ -198,7 +212,7 @@ final class ValidatableAdapterFactoryTest extends MockeryTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new ValidatableAdapterFactory();
     }
@@ -212,7 +226,7 @@ final class ValidatableAdapterFactoryTest extends MockeryTestCase
      * @param array|null $config
      * @return array
      */
-    protected function configService(?array $config = null): array
+    private function configService(?array $config = null): array
     {
         if (! $this->serviceManager->has('config')) {
             $this->serviceManager->setService('config', static::CONFIG_WITH_ADAPTER_DEFINED);
@@ -228,18 +242,15 @@ final class ValidatableAdapterFactoryTest extends MockeryTestCase
     /**
      * @param null $adapter
      */
-    protected function configureAdapter(mixed $adapter = null): void
+    private function configureAdapter(mixed $adapter = null): void
     {
         $config = static::CONFIG_WITH_ADAPTER_DEFINED;
         $config[LoginFactory::CONFIG_NAMESPACE][LoginFactory::AUTH_CONFIG_ADAPTERS]['some_adapter'][LoginFactory::ADAPTER_CONFIG_ADAPTER] = $adapter;
         $this->configService($config);
     }
 
-    /**
-     * @return ValidatableAdapterInterface
-     */
-    protected function getValidatableAdapterMock(): ValidatableAdapterInterface
+    private function getValidatableAdapterMock(): IdentityProviderAdapterInterface
     {
-        return $this->createStub(ValidatableAdapterInterface::class);
+        return $this->createStub(IdentityProviderAdapterInterface::class);
     }
 }

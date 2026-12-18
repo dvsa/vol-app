@@ -26,6 +26,7 @@ use Dvsa\Olcs\Transfer\Command\Fee\RefundFee as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * Refund Fee Test
@@ -34,7 +35,7 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class RefundFeeTest extends AbstractCommandHandlerTestCase
 {
-    protected $mockCpmsService;
+    private CpmsHelper&m\MockInterface $mockCpmsService;
 
     public function setUp(): void
     {
@@ -49,13 +50,18 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
         $this->mockRepo('Fee', Repository\Fee::class);
 
         /** @var UserEntity $mockUser */
-        $mockUser = m::mock(UserEntity::class)
-            ->shouldReceive('getLoginId')
+        $mockUser = m::mock(User::class)
+            ->shouldReceive('getLoginId')->withNoArgs()
             ->andReturn('bob')
             ->getMock();
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->zeroOrMoreTimes()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         parent::setUp();
@@ -99,34 +105,36 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
         ];
 
         $ft1 = $this->mapReference(FeeTransactionEntity::class, 101);
-        $ft1
-            ->shouldReceive('getTransaction->getReference')
+        $transactionMock = m::mock(TransactionEntity::class);
+        $ft1->expects('getTransaction')->withNoArgs()->andReturn($transactionMock);
+        $transactionMock->expects('getReference')->withNoArgs()
             ->andReturn('payment_ref_1');
         $ft1
-            ->shouldReceive('getAmount')
+            ->expects('getAmount')->withNoArgs()
             ->andReturn('10.00');
 
         $ft2 = $this->mapReference(FeeTransactionEntity::class, 102);
-        $ft2
-            ->shouldReceive('getTransaction->getReference')
+        $transactionMock2 = m::mock(TransactionEntity::class);
+        $ft2->expects('getTransaction')->withNoArgs()->andReturn($transactionMock2);
+        $transactionMock2->expects('getReference')->withNoArgs()
             ->andReturn('payment_ref_2');
         $ft2
-            ->shouldReceive('getAmount')
+            ->expects('getAmount')->withNoArgs()
             ->andReturn('5.00');
 
         $ft3 = $this->mapReference(FeeTransactionEntity::class, 103);
-        $ft3
-            ->shouldReceive('getTransaction->getReference')
+        $transactionMock3 = m::mock(TransactionEntity::class);
+        $ft3->expects('getTransaction')->withNoArgs()->andReturn($transactionMock3);
+        $transactionMock3->expects('getReference')->withNoArgs()
             ->andReturn('payment_ref_3');
-        $ft3
-            ->shouldReceive('getAmount')
-            ->andReturn('1.00');
 
         $fee = $this->mapReference(FeeEntity::class, $feeId);
         $fee->setFeeTransactions(new ArrayCollection([$ft1, $ft2, $ft3]));
-        $fee->shouldReceive('getFeeTransactionsForRefund')
+        $fee->expects('getFeeTransactionsForRefund')->withNoArgs()
             ->andReturn(new ArrayCollection([$ft1, $ft2, $ft3]));
-        $fee->shouldReceive('getFeeType->getFeeType')->andReturn(new RefData(FeeType::FEE_TYPE_GRANT));
+        $feeType = m::mock(FeeType::class);
+        $fee->expects('getFeeType')->withNoArgs()->andReturn($feeType);
+        $feeType->expects('getFeeType')->withNoArgs()->andReturn(new RefData(FeeType::FEE_TYPE_GRANT));
 
         $command = Cmd::create($data);
 
@@ -159,7 +167,8 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Fee']
             ->shouldReceive('save')
             ->once()
-            ->with($fee);
+            ->with($fee)
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             CancelFeeCmd::class,
@@ -180,9 +189,9 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals(5, $fee->getFeeTransactions()->count()); // payment_ref_3 not refunded
+        $this->assertSame(5, $fee->getFeeTransactions()->count()); // payment_ref_3 not refunded
 
         $this->assertSame($ft1, $fee->getFeeTransactions()->get(3)->getReversedFeeTransaction());
         $this->assertEquals('-10.00', $fee->getFeeTransactions()->get(3)->getAmount());
@@ -196,12 +205,12 @@ final class RefundFeeTest extends AbstractCommandHandlerTestCase
         $this->assertSame($this->mapRefData(TransactionEntity::TYPE_REFUND), $transaction->getType());
         $this->assertSame($this->mapRefData(TransactionEntity::STATUS_COMPLETE), $transaction->getStatus());
         $this->assertSame($this->mapRefData(FeeEntity::METHOD_REFUND), $transaction->getPaymentMethod());
-        $this->assertEquals(
+        $this->assertSame(
             'Non over payment refund refund_ref_1, refund_ref_2',
             $transaction->getComment()
         );
         $this->assertEquals($now, $transaction->getCompletedDate());
-        $this->assertEquals('bob', $transaction->getProcessedByUser()->getLoginId());
+        $this->assertSame('bob', $transaction->getProcessedByUser()->getLoginId());
         $this->assertNull($transaction->getReference());
     }
 

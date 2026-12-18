@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Entity\Application\ApplicationOperatingCentre as ApplicationOp
 use Dvsa\Olcs\Api\Entity\Cases\Complaint;
 use Dvsa\Olcs\Transfer\Query\Application\OperatingCentres as Qry;
 use Mockery as m;
+use Dvsa\Olcs\Api\Domain\Repository\LicenceOperatingCentre;
 
 final class ApplicationOperatingCentreTest extends RepositoryTestCase
 {
@@ -81,7 +82,7 @@ final class ApplicationOperatingCentreTest extends RepositoryTestCase
         $this->sut->initService($this->repositoryServiceManagerReturningLocRepo());
 
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getArrayResult')->andReturn(['foo' => 'bar']);
+        $qb->stubbedQuery()->expects('getArrayResult')->withNoArgs()->andReturn(['foo' => 'bar']);
 
         $this->assertSame(['foo' => 'bar'], $this->sut->fetchByApplicationIdForOperatingCentres(111));
 
@@ -104,7 +105,7 @@ final class ApplicationOperatingCentreTest extends RepositoryTestCase
         $this->sut->initService($this->repositoryServiceManagerReturningLocRepo());
 
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getArrayResult')->andReturn(['foo' => 'bar']);
+        $qb->stubbedQuery()->expects('getArrayResult')->withNoArgs()->andReturn(['foo' => 'bar']);
 
         $result = $this->sut->fetchByApplicationIdForOperatingCentres(
             111,
@@ -187,8 +188,8 @@ final class ApplicationOperatingCentreTest extends RepositoryTestCase
      */
     private function repositoryServiceManagerReturningLocRepo(): RepositoryServiceManager
     {
-        $locRepo = m::mock();
-        $locRepo->expects('maybeRemoveAdrColumn')->andReturn(['foo' => 'bar']);
+        $locRepo = m::mock(LicenceOperatingCentre::class);
+        $locRepo->expects('maybeRemoveAdrColumn')->with(['foo' => 'bar'])->andReturn(['foo' => 'bar']);
 
         $serviceManager = m::mock(RepositoryServiceManager::class);
         $serviceManager->expects('get')->with('LicenceOperatingCentre')->andReturn($locRepo);

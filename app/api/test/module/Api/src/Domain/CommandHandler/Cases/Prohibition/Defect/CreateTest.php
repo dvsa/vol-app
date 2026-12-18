@@ -87,8 +87,8 @@ final class CreateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expectedResult, $result->toArray());
+        $this->assertSame($expectedResult, $result->toArray());
 
-        $this->assertEquals(111, $pro->getId());
+        $this->assertSame(111, $pro->getId());
     }
 }

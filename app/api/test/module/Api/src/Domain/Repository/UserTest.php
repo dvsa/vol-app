@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 use Dvsa\Olcs\Transfer\Query\QueryInterface;
 use Dvsa\Olcs\Transfer\Query\User\UserList;
 use Mockery as m;
+use Doctrine\ORM\Query\Filter\SQLFilter;
 
 final class UserTest extends RepositoryTestCase
 {
@@ -141,7 +142,7 @@ final class UserTest extends RepositoryTestCase
     public function testFetchForTma(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleResult')->andReturn('RESULT');
+        $qb->stubbedQuery()->expects('getSingleResult')->withNoArgs()->andReturn('RESULT');
 
         $this->assertSame('RESULT', $this->sut->fetchForTma(1));
 
@@ -161,7 +162,7 @@ final class UserTest extends RepositoryTestCase
     public function testFetchIdentity(string $method, mixed $value, string $column, string $parameter): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getOneOrNullResult')->andReturn('RESULT');
+        $qb->stubbedQuery()->expects('getOneOrNullResult')->withNoArgs()->andReturn('RESULT');
 
         $this->assertSame('RESULT', $this->sut->{$method}($value));
 
@@ -186,7 +187,7 @@ final class UserTest extends RepositoryTestCase
     public function testFetchForRemindUsername(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('execute')->withNoArgs();
+        $qb->stubbedQuery()->expects('execute')->withNoArgs()->andReturnNull();
         $qb->stubbedQuery()->expects('getResult')->withNoArgs()->andReturn(['RESULTS']);
 
         $this->assertSame(['RESULTS'], $this->sut->fetchForRemindUsername('ABC123', 'test@test.me'));
@@ -208,7 +209,7 @@ final class UserTest extends RepositoryTestCase
         $user = m::mock(UserEntity::class);
 
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('execute')->withNoArgs();
+        $qb->stubbedQuery()->expects('execute')->withNoArgs()->andReturnNull();
         $qb->stubbedQuery()->expects('getResult')->withNoArgs()->andReturn([$user]);
 
         $this->assertSame($user, $this->sut->fetchFirstByEmailOrFalse('test@test.me'));
@@ -238,7 +239,7 @@ final class UserTest extends RepositoryTestCase
     public function testUserCounts(string $method, mixed $arg, string $expectedDql, string $parameter): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andReturn('result');
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andReturn('result');
 
         $this->assertSame('result', $this->sut->{$method}($arg));
 
@@ -271,8 +272,8 @@ final class UserTest extends RepositoryTestCase
     {
         $this->expectSoftDeleteableToggled();
 
-        $this->sut->shouldReceive('fetchByLoginId')->with('unitLogin3')->andReturn([])
-            ->shouldReceive('fetchByLoginId')->andReturn([m::mock(UserEntity::class)]);
+        $this->sut->expects('fetchByLoginId')->with('unitLogin3')->andReturn([])
+            ->shouldReceive('fetchByLoginId')->times(3)->andReturn([m::mock(UserEntity::class)]);
 
         $this->assertSame('unitLogin3', $this->sut->findUserNameAvailable('unitLogin'));
     }
@@ -281,7 +282,7 @@ final class UserTest extends RepositoryTestCase
     {
         $this->expectSoftDeleteableToggled();
 
-        $this->sut->shouldReceive('fetchByLoginId')->andReturn([m::mock(UserEntity::class)]);
+        $this->sut->shouldReceive('fetchByLoginId')->times(10)->andReturn([m::mock(UserEntity::class)]);
 
         $this->assertNull($this->sut->findUserNameAvailable('unitLogin', null, 10));
     }
@@ -291,7 +292,7 @@ final class UserTest extends RepositoryTestCase
         $this->expectSoftDeleteableToggled();
 
         $this->sut->shouldReceive('fetchByLoginId')->times(3)->andReturn([m::mock(UserEntity::class)])
-            ->shouldReceive('fetchByLoginId')->andReturn([]);
+            ->shouldReceive('fetchByLoginId')->with('unitLogin-D')->once()->andReturn([]);
 
         $suffix = fn($base, $idx) => $base . '-' . chr(65 + $idx);
 
@@ -303,13 +304,13 @@ final class UserTest extends RepositoryTestCase
         $team = m::mock(Entity\User\Team::class);
         $role = m::mock(RoleEntity::class);
 
-        $this->em->shouldReceive('getReference')->andReturn($team);
+        $this->em->expects('getReference')->with(\Dvsa\Olcs\Api\Entity\User\Team::class, 1)->andReturn($team);
 
         $roleRepo = m::mock();
-        $roleRepo->shouldReceive('fetchOneByRole')->andReturn($role);
+        $roleRepo->expects('fetchOneByRole')->with('r1')->andReturn($role);
 
         $serviceManager = m::mock(\Dvsa\Olcs\Api\Domain\RepositoryServiceManager::class);
-        $serviceManager->shouldReceive('get')->with('Role')->andReturn($roleRepo);
+        $serviceManager->expects('get')->with('Role')->andReturn($roleRepo);
         $this->sut->initService($serviceManager);
 
         $this->assertSame(
@@ -321,10 +322,10 @@ final class UserTest extends RepositoryTestCase
     private function expectSoftDeleteableToggled(): void
     {
         $filters = m::mock(\Doctrine\ORM\Query\FilterCollection::class);
-        $filters->shouldReceive('isEnabled')->with('soft-deleteable')->andReturnTrue();
-        $filters->shouldReceive('disable')->with('soft-deleteable');
-        $filters->shouldReceive('enable')->with('soft-deleteable');
+        $filters->expects('isEnabled')->with('soft-deleteable')->andReturnTrue();
+        $filters->expects('disable')->with('soft-deleteable')->andReturn(m::mock(SQLFilter::class));
+        $filters->expects('enable')->with('soft-deleteable')->andReturn(m::mock(SQLFilter::class));
 
-        $this->em->shouldReceive('getFilters')->withNoArgs()->andReturn($filters);
+        $this->em->shouldReceive('getFilters')->withNoArgs()->times(3)->andReturn($filters);
     }
 }

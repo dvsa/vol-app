@@ -24,8 +24,8 @@ use Laminas\View\Model\JsonModel;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Controller\GenericController::class)]
 final class GenericControllerTest extends TestCase
 {
-    protected $commandHandlerManager;
-    protected $queryHandlerManager;
+    private CommandHandlerManager&m\MockInterface $commandHandlerManager;
+    private QueryHandlerManager&m\MockInterface $queryHandlerManager;
 
     #[\Override]
     public function setUp(): void
@@ -43,12 +43,12 @@ final class GenericControllerTest extends TestCase
         $data = ['foo' => 'var'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('singleResult')->with($data)->andReturn($viewModel);
+        $mockResponse->expects('singleResult')->with($data)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->queryHandlerManager->shouldReceive('handleQuery')->with($application)->andReturn($data);
+        $this->queryHandlerManager->expects('handleQuery')->with($application)->andReturn($data);
 
         $mockSl = $this->getMockSl($mockResponse, $mockParams);
 
@@ -65,12 +65,12 @@ final class GenericControllerTest extends TestCase
         $application = new Application();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('notFound')->andReturn($viewModel);
+        $mockResponse->expects('notFound')->withNoArgs()->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->queryHandlerManager->shouldReceive('handleQuery')
+        $this->queryHandlerManager->expects('handleQuery')
             ->with($application)
             ->andThrow(new Exception\NotFoundException());
 
@@ -89,12 +89,12 @@ final class GenericControllerTest extends TestCase
         $application = new Application();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('notReady')->andReturn($viewModel);
+        $mockResponse->expects('notReady')->with(null)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->queryHandlerManager->shouldReceive('handleQuery')
+        $this->queryHandlerManager->expects('handleQuery')
             ->with($application)
             ->andThrow(new Exception\NotReadyException());
 
@@ -114,12 +114,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['foo' => 'is not bar'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_400, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_400, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->queryHandlerManager->shouldReceive('handleQuery')
+        $this->queryHandlerManager->expects('handleQuery')
             ->with($application)
             ->andThrow(new Exception\ValidationException($errors));
 
@@ -140,12 +140,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['blargle'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_500, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_500, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->queryHandlerManager->shouldReceive('handleQuery')
+        $this->queryHandlerManager->expects('handleQuery')
             ->with($application)
             ->andThrow($ex);
 
@@ -165,12 +165,12 @@ final class GenericControllerTest extends TestCase
         $ex = new Exception\RestResponseException('blargle', HttpResponse::STATUS_CODE_500);
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_500, ['blargle'])->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_500, ['blargle'])->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->queryHandlerManager->shouldReceive('handleQuery')
+        $this->queryHandlerManager->expects('handleQuery')
             ->with($application)
             ->andThrow($ex);
 
@@ -190,12 +190,12 @@ final class GenericControllerTest extends TestCase
         $ex = new Exception\ForbiddenException('blargle');
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_403, ['blargle'])->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_403, ['blargle'])->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->queryHandlerManager->shouldReceive('handleQuery')
+        $this->queryHandlerManager->expects('handleQuery')
             ->with($application)
             ->andThrow($ex);
 
@@ -218,13 +218,13 @@ final class GenericControllerTest extends TestCase
         $countUnfiltered = 60;
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('multipleResults')->with($count, $data, $countUnfiltered, $extra)
+        $mockResponse->expects('multipleResults')->with($count, $data, $countUnfiltered, $extra)
             ->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->queryHandlerManager->shouldReceive('handleQuery')
+        $this->queryHandlerManager->expects('handleQuery')
             ->with($application)
             ->andReturn(
                 [
@@ -251,13 +251,13 @@ final class GenericControllerTest extends TestCase
         $mockStream = m::mock(\Laminas\Http\Response\Stream::class);
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('streamResult')->with($mockStream)->andReturn('EXPECT');
+        $mockResponse->expects('streamResult')->with($mockStream)->andReturn('EXPECT');
 
         $mockParams = m::mock(Params::class)
-            ->shouldReceive('__invoke')->with('dto')->andReturn($dto)
+            ->expects('__invoke')->with('dto')->andReturn($dto)
             ->getMock();
 
-        $this->queryHandlerManager->shouldReceive('handleQuery')->with($dto)->andReturn($mockStream)
+        $this->queryHandlerManager->expects('handleQuery')->with($dto)->andReturn($mockStream)
             ->getMock();
 
         $mockSl = $this->getMockSl($mockResponse, $mockParams);
@@ -277,20 +277,19 @@ final class GenericControllerTest extends TestCase
         $mockResult = m::mock(\Dvsa\Olcs\Api\Domain\QueryHandler\Result::class);
 
         $mockParams = m::mock(Params::class)
-            ->shouldReceive('__invoke')->with('dto')->andReturn($dto)
+            ->expects('__invoke')->with('dto')->andReturn($dto)
             ->getMock();
 
-        $this->queryHandlerManager->shouldReceive('handleQuery')->with($dto)->andReturn($mockResult)
+        $this->queryHandlerManager->expects('handleQuery')->with($dto)->andReturn($mockResult)
             ->getMock();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('singleResult')->with($mockResult)->andReturn($singleData);
+        $mockResponse->expects('singleResult')->with($mockResult)->andReturn($singleData);
 
         $mockSl = m::mock(PluginManager::class)
-            ->shouldReceive('get')->with('params', null)->andReturn($mockParams)
-            ->shouldReceive('get')->with('QueryHandlerManager')->andReturn($this->queryHandlerManager)
-            ->shouldReceive('get')->with('response', null)->andReturn($mockResponse)
-            ->shouldReceive('setController')
+            ->expects('get')->with('params', null)->andReturn($mockParams)
+            ->shouldReceive('get')->with('response', null)->once()->andReturn($mockResponse)
+            ->shouldReceive('setController')->times(3)->andReturnNull()
             ->getMock();
 
         //  call & check
@@ -305,12 +304,12 @@ final class GenericControllerTest extends TestCase
         $application = new Application();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('notFound')->andReturn($viewModel);
+        $mockResponse->expects('notFound')->withNoArgs()->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->queryHandlerManager->shouldReceive('handleQuery')
+        $this->queryHandlerManager->expects('handleQuery')
             ->with($application)
             ->andThrow(new Exception\NotFoundException());
 
@@ -330,12 +329,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['foo' => 'is not bar'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_400, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_400, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->queryHandlerManager->shouldReceive('handleQuery')
+        $this->queryHandlerManager->expects('handleQuery')
             ->with($application)
             ->andThrow(new Exception\ValidationException($errors));
 
@@ -356,12 +355,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['blargle'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_500, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_500, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->queryHandlerManager->shouldReceive('handleQuery')
+        $this->queryHandlerManager->expects('handleQuery')
             ->with($application)
             ->andThrow($ex);
 
@@ -381,12 +380,12 @@ final class GenericControllerTest extends TestCase
         $ex = new Exception\NotReadyException('blargle');
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('notReady')->andReturn($viewModel);
+        $mockResponse->expects('notReady')->with(null)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->queryHandlerManager->shouldReceive('handleQuery')
+        $this->queryHandlerManager->expects('handleQuery')
             ->with($application)
             ->andThrow($ex);
 
@@ -407,12 +406,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['blargle'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_403, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_403, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->queryHandlerManager->shouldReceive('handleQuery')
+        $this->queryHandlerManager->expects('handleQuery')
             ->with($application)
             ->andThrow($ex);
 
@@ -432,12 +431,12 @@ final class GenericControllerTest extends TestCase
         $result = new Result();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('successfulUpdate')->with($result)->andReturn($viewModel);
+        $mockResponse->expects('successfulUpdate')->with($result)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andReturn($result);
 
@@ -456,12 +455,12 @@ final class GenericControllerTest extends TestCase
         $application = new UpdateTypeOfLicence();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('notFound')->andReturn($viewModel);
+        $mockResponse->expects('notFound')->withNoArgs()->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow(new Exception\NotFoundException());
 
@@ -481,12 +480,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['foo' => 'is not bar'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_400, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_400, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow(new Exception\ValidationException($errors));
 
@@ -505,7 +504,7 @@ final class GenericControllerTest extends TestCase
         $application = new UpdateTypeOfLicence();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(
+        $mockResponse->expects('error')->with(
             409,
             [
                 'VER_CONF' => 'The resource you are editing is out of date'
@@ -513,9 +512,9 @@ final class GenericControllerTest extends TestCase
         )->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow(new Exception\VersionConflictException('foo'));
 
@@ -534,15 +533,15 @@ final class GenericControllerTest extends TestCase
         $application = new UpdateTypeOfLicence();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(
+        $mockResponse->expects('error')->with(
             409,
             ['foo']
         )->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow(new OptimisticLockException('foo', m::mock()));
 
@@ -563,12 +562,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['blargle'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_500, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_500, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow($ex);
 
@@ -589,12 +588,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['blargle'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_500, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_500, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow($ex);
 
@@ -615,12 +614,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['blargle'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_403, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_403, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow($ex);
 
@@ -640,12 +639,12 @@ final class GenericControllerTest extends TestCase
         $result = new Result();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('successfulUpdate')->with($result)->andReturn($viewModel);
+        $mockResponse->expects('successfulUpdate')->with($result)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andReturn($result);
 
@@ -664,12 +663,12 @@ final class GenericControllerTest extends TestCase
         $application = new UpdateTypeOfLicence();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('notFound')->andReturn($viewModel);
+        $mockResponse->expects('notFound')->withNoArgs()->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow(new Exception\NotFoundException());
 
@@ -689,12 +688,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['foo' => 'is not bar'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_400, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_400, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow(new Exception\ValidationException($errors));
 
@@ -713,7 +712,7 @@ final class GenericControllerTest extends TestCase
         $application = new UpdateTypeOfLicence();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(
+        $mockResponse->expects('error')->with(
             409,
             [
                 'VER_CONF' => 'The resource you are editing is out of date'
@@ -721,9 +720,9 @@ final class GenericControllerTest extends TestCase
         )->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow(new Exception\VersionConflictException('foo'));
 
@@ -744,12 +743,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['blargle'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_500, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_500, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow($ex);
 
@@ -769,12 +768,12 @@ final class GenericControllerTest extends TestCase
         $result = new Result();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('successfulCreate')->with($result)->andReturn($viewModel);
+        $mockResponse->expects('successfulCreate')->with($result)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andReturn($result);
 
@@ -794,12 +793,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['foo' => 'is not bar'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_400, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_400, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow(new Exception\ValidationException($errors));
 
@@ -820,12 +819,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['blargle'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_500, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_500, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow($ex);
 
@@ -846,12 +845,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['blargle'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_500, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_500, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow($ex);
 
@@ -872,12 +871,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['blargle'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_403, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_403, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow($ex);
 
@@ -897,12 +896,12 @@ final class GenericControllerTest extends TestCase
         $result = new Result();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('successfulUpdate')->with($result)->andReturn($viewModel);
+        $mockResponse->expects('successfulUpdate')->with($result)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andReturn($result);
 
@@ -921,12 +920,12 @@ final class GenericControllerTest extends TestCase
         $application = new UpdateTypeOfLicence();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('notFound')->andReturn($viewModel);
+        $mockResponse->expects('notFound')->withNoArgs()->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow(new Exception\NotFoundException());
 
@@ -946,12 +945,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['foo' => 'is not bar'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_400, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_400, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow(new Exception\ValidationException($errors));
 
@@ -972,12 +971,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['blargle'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_500, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_500, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow($ex);
 
@@ -998,12 +997,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['blargle'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_403, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_403, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow($ex);
 
@@ -1023,12 +1022,12 @@ final class GenericControllerTest extends TestCase
         $result = new Result();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('successfulUpdate')->with($result)->andReturn($viewModel);
+        $mockResponse->expects('successfulUpdate')->with($result)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andReturn($result);
 
@@ -1047,12 +1046,12 @@ final class GenericControllerTest extends TestCase
         $application = new UpdateTypeOfLicence();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('notFound')->andReturn($viewModel);
+        $mockResponse->expects('notFound')->withNoArgs()->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow(new Exception\NotFoundException());
 
@@ -1072,12 +1071,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['foo' => 'is not bar'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_400, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_400, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow(new Exception\ValidationException($errors));
 
@@ -1098,12 +1097,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['blargle'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_500, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_500, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow($ex);
 
@@ -1124,12 +1123,12 @@ final class GenericControllerTest extends TestCase
         $errors = ['blargle'];
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('error')->with(HttpResponse::STATUS_CODE_403, $errors)->andReturn($viewModel);
+        $mockResponse->expects('error')->with(HttpResponse::STATUS_CODE_403, $errors)->andReturn($viewModel);
 
         $mockParams = m::mock(Params::class);
-        $mockParams->shouldReceive('__invoke')->with('dto')->andReturn($application);
+        $mockParams->expects('__invoke')->with('dto')->andReturn($application);
 
-        $this->commandHandlerManager->shouldReceive('handleCommand')
+        $this->commandHandlerManager->expects('handleCommand')
             ->with($application)
             ->andThrow($ex);
 
@@ -1146,7 +1145,7 @@ final class GenericControllerTest extends TestCase
      * @param $mockSl
      * @return GenericController
      */
-    protected function setupSut(mixed $mockSl): mixed
+    private function setupSut(mixed $mockSl): mixed
     {
         $sut = new GenericController($this->queryHandlerManager, $this->commandHandlerManager);
         $sut->setPluginManager($mockSl);
@@ -1159,14 +1158,14 @@ final class GenericControllerTest extends TestCase
      * @param $mockQueryHandler
      * @return m\MockInterface
      */
-    protected function getMockSl(
+    private function getMockSl(
         mixed $mockResponse,
         mixed $mockParams
     ): m\MockInterface {
         $mockSl = m::mock(PluginManager::class);
-        $mockSl->shouldReceive('get')->with('response', null)->andReturn($mockResponse);
-        $mockSl->shouldReceive('get')->with('params', null)->andReturn($mockParams);
-        $mockSl->shouldReceive('setController');
+        $mockSl->expects('get')->with('response', null)->andReturn($mockResponse);
+        $mockSl->expects('get')->with('params', null)->andReturn($mockParams);
+        $mockSl->shouldReceive('setController')->times(3)->andReturnNull();
         return $mockSl;
     }
 }

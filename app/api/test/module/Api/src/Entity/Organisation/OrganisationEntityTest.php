@@ -34,11 +34,25 @@ final class OrganisationEntityTest extends EntityTester
      */
     protected $entityClass = Entity::class;
 
+    /**
+     * The generic test passes strings, and setType() needs a RefData to work out the Companies House number
+     */
+    #[\Override]
+    public function getGettersAndSetters(): mixed
+    {
+        return array_filter(
+            parent::getGettersAndSetters(),
+            static fn (array $testCase): bool => $testCase[0] !== 'Type'
+        );
+    }
+
     public function testHasInforceLicences(): void
     {
         /** @var Entity $organisation */
         $organisation = m::mock(Entity::class)->makePartial();
-        $organisation->shouldReceive('getLicences->matching')
+        $licences = m::mock();
+        $organisation->expects('getLicences')->withNoArgs()->andReturn($licences);
+        $licences->expects('matching')
             ->with(m::type(Criteria::class))
             ->andReturnUsing(
                 function (Criteria $criteria) {
@@ -46,12 +60,12 @@ final class OrganisationEntityTest extends EntityTester
                     /** @var \Doctrine\Common\Collections\Expr\Comparison $expr */
                     $expr = $criteria->getWhereExpression();
 
-                    $this->assertEquals('inForceDate', $expr->getField());
-                    $this->assertEquals('<>', $expr->getOperator());
-                    $this->assertEquals(null, $expr->getValue()->getValue());
+                    $this->assertSame('inForceDate', $expr->getField());
+                    $this->assertSame('<>', $expr->getOperator());
+                    $this->assertSame(null, $expr->getValue()->getValue());
 
                     $collection = m::mock();
-                    $collection->shouldReceive('toArray')
+                    $collection->expects('toArray')->withNoArgs()
                         ->andReturn(['foo']);
 
                     return $collection;
@@ -77,12 +91,12 @@ final class OrganisationEntityTest extends EntityTester
             $allowEmail
         );
 
-        $this->assertEquals($organisation->getCpid(), ['cpid']);
-        $this->assertEquals($organisation->getName(), $expectedName);
-        $this->assertEquals('12345678', $organisation->getCompanyOrLlpNo());
-        $this->assertEquals($organisation->getIsIrfo(), $isIrfo);
-        $this->assertEquals('nob', $organisation->getNatureOfBusiness());
-        $this->assertEquals($organisation->getAllowEmail(), $allowEmail);
+        $this->assertSame($organisation->getCpid(), ['cpid']);
+        $this->assertSame($organisation->getName(), $expectedName);
+        $this->assertSame('12345678', $organisation->getCompanyOrLlpNo());
+        $this->assertSame($organisation->getIsIrfo(), $isIrfo);
+        $this->assertSame('nob', $organisation->getNatureOfBusiness());
+        $this->assertSame($organisation->getAllowEmail(), $allowEmail);
     }
 
     public static function organisationDataProvider(): \Iterator
@@ -94,35 +108,37 @@ final class OrganisationEntityTest extends EntityTester
     public function testGetAdminOrganisationUsers(): void
     {
         $mockOrgUser1 = m::mock(OrganisationUser::class)
-            ->shouldReceive('getUser')
+            ->shouldReceive('getUser')->withNoArgs()
             ->once()
             ->andReturn(
                 m::mock(UserEntity::class)
-                    ->shouldReceive('getAccountDisabled')->andReturn('N')->once()
+                    ->shouldReceive('getAccountDisabled')->withNoArgs()->andReturn('N')->once()
                     ->getMock()
             )
             ->getMock();
 
         $mockOrgUser2 = m::mock(OrganisationUser::class)
-            ->shouldReceive('getUser')
+            ->shouldReceive('getUser')->withNoArgs()
             ->once()
             ->andReturn(
                 m::mock(UserEntity::class)
-                    ->shouldReceive('getAccountDisabled')->andReturn('Y')->once()
+                    ->shouldReceive('getAccountDisabled')->withNoArgs()->andReturn('Y')->once()
                     ->getMock()
             )
             ->getMock();
 
         //  not user entity
         $mockOrgUser3 = m::mock(OrganisationUser::class)
-            ->shouldReceive('getUser')->once()->andReturn(m::mock())
+            ->shouldReceive('getUser')->withNoArgs()->once()->andReturn(m::mock())
             ->getMock();
 
         $collection = new ArrayCollection([$mockOrgUser1, $mockOrgUser2, $mockOrgUser3]);
 
         /** @var Entity | m\MockInterface $sut */
         $sut = m::mock(Entity::class)->makePartial();
-        $sut->shouldReceive('getOrganisationUsers->matching')
+        $organisationUsers = m::mock();
+        $sut->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
+        $organisationUsers->expects('matching')
             ->with(m::type(Criteria::class))
             ->andReturn($collection);
 
@@ -135,35 +151,38 @@ final class OrganisationEntityTest extends EntityTester
     public function testGetAdminOrganisationUsersWithException(): void
     {
         $mockOrgUser1 = m::mock(OrganisationUser::class)
-            ->shouldReceive('getUser')
+            ->shouldReceive('getUser')->withNoArgs()
             ->once()
             ->andReturn(
                 m::mock(UserEntity::class)
-                    ->shouldReceive('getAccountDisabled')->andThrow(EntityNotFoundException::class)->once()
+                    ->shouldReceive('getAccountDisabled')
+                    ->withNoArgs()->andThrow(EntityNotFoundException::class)->once()
                     ->getMock()
             )
             ->getMock();
 
         $mockOrgUser2 = m::mock(OrganisationUser::class)
-            ->shouldReceive('getUser')
+            ->shouldReceive('getUser')->withNoArgs()
             ->once()
             ->andReturn(
                 m::mock(UserEntity::class)
-                    ->shouldReceive('getAccountDisabled')->andReturn('Y')->once()
+                    ->shouldReceive('getAccountDisabled')->withNoArgs()->andReturn('Y')->once()
                     ->getMock()
             )
             ->getMock();
 
         //  not user entity
         $mockOrgUser3 = m::mock(OrganisationUser::class)
-            ->shouldReceive('getUser')->once()->andReturn(m::mock())
+            ->shouldReceive('getUser')->withNoArgs()->once()->andReturn(m::mock())
             ->getMock();
 
         $collection = new ArrayCollection([$mockOrgUser1, $mockOrgUser2, $mockOrgUser3]);
 
         /** @var Entity | m\MockInterface $sut */
         $sut = m::mock(Entity::class)->makePartial();
-        $sut->shouldReceive('getOrganisationUsers->matching')
+        $organisationUsers = m::mock();
+        $sut->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
+        $organisationUsers->expects('matching')
             ->with(m::type(Criteria::class))
             ->andReturn($collection);
 
@@ -181,14 +200,18 @@ final class OrganisationEntityTest extends EntityTester
             /** @var OrganisationUser | m\MockInterface $mockOrgUser */
             $mockOrgUser = m::mock(OrganisationUser::class)->makePartial();
             $mockOrgUser->setIsAdministrator(true);
-            $mockOrgUser->shouldReceive('getUser->getContactDetails->getEmailAddress')->andReturn($email);
+            $user = m::mock();
+            $mockOrgUser->expects('getUser')->withNoArgs()->andReturn($user);
+            $contactDetails = m::mock();
+            $user->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails);
+            $contactDetails->expects('getEmailAddress')->withNoArgs()->andReturn($email);
 
             $orgUsers[] = $mockOrgUser;
         }
 
-        $sut->shouldReceive('getAdminOrganisationUsers')->andReturn($orgUsers);
+        $sut->expects('getAdminOrganisationUsers')->withNoArgs()->andReturn($orgUsers);
 
-        $this->assertEquals($expect, $sut->hasAdminEmailAddresses());
+        $this->assertSame($expect, $sut->hasAdminEmailAddresses());
     }
 
     public static function dpTestHasAdminEmailAddresses(): \Iterator
@@ -269,7 +292,9 @@ final class OrganisationEntityTest extends EntityTester
 
         /** @var Entity | m\MockInterface $organisation */
         $organisation = m::mock(Entity::class)->makePartial();
-        $organisation->shouldReceive('getLicences->matching')
+        $licences = m::mock();
+        $organisation->expects('getLicences')->withNoArgs()->andReturn($licences);
+        $licences->expects('matching')
             ->with(m::type(Criteria::class))
             ->andReturnUsing(
                 function (Criteria $criteria) {
@@ -278,19 +303,19 @@ final class OrganisationEntityTest extends EntityTester
                     /** @var \Doctrine\Common\Collections\Expr\Comparison $expr */
                     $expr = $criteria->getWhereExpression();
 
-                    $this->assertEquals('licNo', $expr->getField());
-                    $this->assertEquals('=', $expr->getOperator());
-                    $this->assertEquals($licNo, $expr->getValue()->getValue());
+                    $this->assertSame('licNo', $expr->getField());
+                    $this->assertSame('=', $expr->getOperator());
+                    $this->assertSame($licNo, $expr->getValue()->getValue());
 
                     $collection = m::mock();
-                    $collection->shouldReceive('toArray')
+                    $collection->expects('toArray')->withNoArgs()
                         ->andReturn(['licence']);
 
                     return $collection;
                 }
             );
 
-        $this->assertEquals(
+        $this->assertSame(
             ['licence'],
             $organisation->getLicenceByLicNo($licNo)->toArray()
         );
@@ -309,17 +334,17 @@ final class OrganisationEntityTest extends EntityTester
         $organisation = m::mock(Entity::class)->makePartial();
         $organisation->setLicences($collection);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedAny,
             $organisation->getActiveLicences()->contains($licence)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedGoods,
             $organisation->getActiveLicences(LicenceEntity::LICENCE_CATEGORY_GOODS_VEHICLE)->contains($licence)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedPsv,
             $organisation->getActiveLicences(LicenceEntity::LICENCE_CATEGORY_PSV)->contains($licence)
         );
@@ -360,17 +385,17 @@ final class OrganisationEntityTest extends EntityTester
         $organisation = m::mock(Entity::class)->makePartial();
         $organisation->setLicences($collection);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedAny,
             $organisation->hasActiveLicences()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedGoods,
             $organisation->hasActiveLicences(LicenceEntity::LICENCE_CATEGORY_GOODS_VEHICLE)
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedPsv,
             $organisation->hasActiveLicences(LicenceEntity::LICENCE_CATEGORY_PSV)
         );
@@ -390,7 +415,7 @@ final class OrganisationEntityTest extends EntityTester
         $organisation = m::mock(Entity::class)->makePartial();
         $organisation->setLicences($collection);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $organisation->getEligibleIrhpLicences()->contains($licence)
         );
@@ -424,11 +449,15 @@ final class OrganisationEntityTest extends EntityTester
 
         $licence1 = m::mock(LicenceEntity::class);
         $licence1->shouldReceive('getId')->once()->withNoArgs()->andReturn($id1);
-        $licence1->shouldReceive('getActiveIrhpApplication')->with($stock)->andReturn($activePermitApp);
+        $licence1->expects('getActiveIrhpApplication')->with($stock)->andReturn($activePermitApp);
         $licence1->shouldReceive('getLicNo')->once()->withNoArgs()->andReturn($licNo1);
-        $licence1->shouldReceive('getTrafficArea->getName')->once()->withNoArgs()->andReturn($trafficArea1);
+        $trafficArea = m::mock();
+        $licence1->expects('getTrafficArea')->withNoArgs()->andReturn($trafficArea);
+        $trafficArea->shouldReceive('getName')->once()->withNoArgs()->andReturn($trafficArea1);
         $licence1->shouldReceive('isRestricted')->once()->withNoArgs()->andReturn($isRestricted1);
-        $licence1->shouldReceive('getLicenceType->getDescription')->once()->withNoArgs()->andReturn($typeDesc1);
+        $licenceType = m::mock();
+        $licence1->expects('getLicenceType')->withNoArgs()->andReturn($licenceType);
+        $licenceType->shouldReceive('getDescription')->once()->withNoArgs()->andReturn($typeDesc1);
 
         $id2 = 222;
         $licNo2 = 'OB7654321';
@@ -438,11 +467,15 @@ final class OrganisationEntityTest extends EntityTester
 
         $licence2 = m::mock(LicenceEntity::class);
         $licence2->shouldReceive('getId')->once()->withNoArgs()->andReturn($id2);
-        $licence2->shouldReceive('getActiveIrhpApplication')->with($stock)->andReturnNull();
+        $licence2->expects('getActiveIrhpApplication')->with($stock)->andReturnNull();
         $licence2->shouldReceive('getLicNo')->once()->withNoArgs()->andReturn($licNo2);
-        $licence2->shouldReceive('getTrafficArea->getName')->once()->withNoArgs()->andReturn($trafficArea2);
+        $trafficAreaMock = m::mock();
+        $licence2->expects('getTrafficArea')->withNoArgs()->andReturn($trafficAreaMock);
+        $trafficAreaMock->shouldReceive('getName')->once()->withNoArgs()->andReturn($trafficArea2);
         $licence2->shouldReceive('isRestricted')->once()->withNoArgs()->andReturn($isRestricted2);
-        $licence2->shouldReceive('getLicenceType->getDescription')->once()->withNoArgs()->andReturn($typeDesc2);
+        $licenceTypeMock = m::mock();
+        $licence2->expects('getLicenceType')->withNoArgs()->andReturn($licenceTypeMock);
+        $licenceTypeMock->shouldReceive('getDescription')->once()->withNoArgs()->andReturn($typeDesc2);
 
         $licenceCollection = new ArrayCollection([$licence1, $licence2]);
 
@@ -474,7 +507,7 @@ final class OrganisationEntityTest extends EntityTester
             ->once()
             ->andReturn($licenceCollection);
 
-        $this->assertEquals($expectedData, $organisation->getEligibleIrhpLicencesForStock($stock));
+        $this->assertSame($expectedData, $organisation->getEligibleIrhpLicencesForStock($stock));
     }
 
     public function testGetDisqualificationNull(): void
@@ -532,7 +565,7 @@ final class OrganisationEntityTest extends EntityTester
         $organisation = m::mock(Entity::class)->makePartial();
         $organisation->setLicences($licences);
 
-        $this->assertEquals($expected, $organisation->getLinkedLicences()->contains($licence));
+        $this->assertSame($expected, $organisation->getLinkedLicences()->contains($licence));
     }
 
     public static function dpGetLinkedLicences(): \Iterator
@@ -560,7 +593,7 @@ final class OrganisationEntityTest extends EntityTester
         $entity = new Entity();
         $entity->setId(111);
 
-        $this->assertEquals(111, $entity->getContextValue());
+        $this->assertSame(111, $entity->getContextValue());
     }
 
     /**
@@ -586,7 +619,7 @@ final class OrganisationEntityTest extends EntityTester
 
         $entity->setOrganisationUsers(new ArrayCollection([$disabledOrgUser, $deletedOrgUser, $nonAdminOrgUser, $orgUser1, $orgUser2]));
 
-        $this->assertEquals($expectedEmails, $entity->getAdminEmailAddresses());
+        $this->assertSame($expectedEmails, $entity->getAdminEmailAddresses());
     }
 
     /**
@@ -676,7 +709,7 @@ final class OrganisationEntityTest extends EntityTester
         $mockOutstandingApplications = new ArrayCollection();
         $mockOutstandingApplications->add(
             m::mock()
-            ->shouldReceive('getNiFlag')
+            ->shouldReceive('getNiFlag')->withNoArgs()
             ->andReturn($niFlag)
             ->twice()
             ->getMock()
@@ -689,7 +722,7 @@ final class OrganisationEntityTest extends EntityTester
             ->once()
             ->getMock();
 
-        $this->assertEquals($allowedOperatorLocation, $organisation->getAllowedOperatorLocation());
+        $this->assertSame($allowedOperatorLocation, $organisation->getAllowedOperatorLocation());
     }
 
     /**
@@ -711,12 +744,12 @@ final class OrganisationEntityTest extends EntityTester
     public function testGetAllowedOperatorLocationFromLicences(mixed $trafficArea, mixed $allowedOperatorLocation, mixed $licenceStatus): void
     {
         $mockTrafficArea = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($trafficArea)
             ->getMock();
 
         $mockStatus = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($licenceStatus)
             ->getMock();
 
@@ -724,9 +757,9 @@ final class OrganisationEntityTest extends EntityTester
         $mockLicences = new ArrayCollection();
         $mockLicences->add(
             m::mock()
-            ->shouldReceive('getTrafficArea')
+            ->shouldReceive('getTrafficArea')->withNoArgs()
             ->andReturn($mockTrafficArea)
-            ->shouldReceive('getStatus')
+            ->shouldReceive('getStatus')->withNoArgs()->times(3)
             ->andReturn($mockStatus)
             ->getMock()
         );
@@ -737,12 +770,12 @@ final class OrganisationEntityTest extends EntityTester
             ->with(true)
             ->andReturn($mockOutstandingApplications)
             ->once()
-            ->shouldReceive('getLicences')
+            ->shouldReceive('getLicences')->withNoArgs()
             ->andReturn($mockLicences)
             ->once()
             ->getMock();
 
-        $this->assertEquals($allowedOperatorLocation, $organisation->getAllowedOperatorLocation());
+        $this->assertSame($allowedOperatorLocation, $organisation->getAllowedOperatorLocation());
     }
 
     /**
@@ -769,7 +802,7 @@ final class OrganisationEntityTest extends EntityTester
             ->with(true)
             ->andReturn($mockOutstandingApplications)
             ->once()
-            ->shouldReceive('getLicences')
+            ->shouldReceive('getLicences')->withNoArgs()
             ->andReturn($mockLicences)
             ->once()
             ->getMock();
@@ -994,9 +1027,9 @@ final class OrganisationEntityTest extends EntityTester
     public function testIsEligibleForPermitsWhenTrue(): void
     {
         $mockLicence1 = m::mock(LicenceEntity::class);
-        $mockLicence1->shouldReceive('isEligibleForPermits')->once()->andReturn(false);
+        $mockLicence1->shouldReceive('isEligibleForPermits')->withNoArgs()->once()->andReturn(false);
         $mockLicence2 = m::mock(LicenceEntity::class);
-        $mockLicence2->shouldReceive('isEligibleForPermits')->once()->andReturn(true);
+        $mockLicence2->shouldReceive('isEligibleForPermits')->withNoArgs()->once()->andReturn(true);
         $mockLicence3 = m::mock(LicenceEntity::class);
         $mockLicence3->shouldReceive('isEligibleForPermits')->never();
 
@@ -1004,7 +1037,7 @@ final class OrganisationEntityTest extends EntityTester
 
         $entity = $this->instantiate(Entity::class);
         $entity->setLicences($licences);
-        $this->assertEquals(true, $entity->isEligibleForPermits());
+        $this->assertSame(true, $entity->isEligibleForPermits());
     }
 
     /**
@@ -1014,17 +1047,17 @@ final class OrganisationEntityTest extends EntityTester
     public function testIsEligibleForPermitsWhenFalse(): void
     {
         $mockLicence1 = m::mock(LicenceEntity::class);
-        $mockLicence1->shouldReceive('isEligibleForPermits')->once()->andReturn(false);
+        $mockLicence1->shouldReceive('isEligibleForPermits')->withNoArgs()->once()->andReturn(false);
         $mockLicence2 = m::mock(LicenceEntity::class);
-        $mockLicence2->shouldReceive('isEligibleForPermits')->once()->andReturn(false);
+        $mockLicence2->shouldReceive('isEligibleForPermits')->withNoArgs()->once()->andReturn(false);
         $mockLicence3 = m::mock(LicenceEntity::class);
-        $mockLicence3->shouldReceive('isEligibleForPermits')->once()->andReturn(false);
+        $mockLicence3->shouldReceive('isEligibleForPermits')->withNoArgs()->once()->andReturn(false);
 
         $licences = new ArrayCollection([$mockLicence1, $mockLicence2, $mockLicence3]);
 
         $entity = $this->instantiate(Entity::class);
         $entity->setLicences($licences);
-        $this->assertEquals(false, $entity->isEligibleForPermits());
+        $this->assertSame(false, $entity->isEligibleForPermits());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpHasSubmittedLicenceApplication')]
@@ -1042,7 +1075,7 @@ final class OrganisationEntityTest extends EntityTester
         $organisation = m::mock(Entity::class)->makePartial();
         $organisation->setLicences($collection);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $organisation->hasSubmittedLicenceApplication()
         );
@@ -1142,12 +1175,127 @@ final class OrganisationEntityTest extends EntityTester
     {
         $user = m::mock(UserEntity::class);
         $user->expects('getAccountDisabled')->withNoArgs()->andReturn('N');
-        $user->expects('getContactDetails->getEmailAddress')->withNoArgs()->andReturn($email);
+        $contactDetails = m::mock();
+        $user->expects('getContactDetails')->withNoArgs()->andReturn($contactDetails);
+        $contactDetails->expects('getEmailAddress')->withNoArgs()->andReturn($email);
 
         $operatorAdminOrgUser = m::mock(OrganisationUser::class)->makePartial();
         $operatorAdminOrgUser->setIsAdministrator('Y');
         $operatorAdminOrgUser->expects('getUser')->twice()->withNoArgs()->andReturn($user);
 
         return $operatorAdminOrgUser;
+    }
+    #[\PHPUnit\Framework\Attributes\DataProvider('dpCompaniesHouseNumber')]
+    public function testGetCompaniesHouseNumber(string $type, ?string $companyNumber, ?string $expected): void
+    {
+        $organisation = new Entity();
+        $organisation->setType(new \Dvsa\Olcs\Api\Entity\System\RefData($type));
+        $organisation->setCompanyOrLlpNo($companyNumber);
+
+        $this->assertSame($expected, $organisation->getCompaniesHouseNumber());
+    }
+
+    public static function dpCompaniesHouseNumber(): array
+    {
+        return [
+            'limited company' => [Entity::ORG_TYPE_REGISTERED_COMPANY, ' 12345678 ', '12345678'],
+            'short number is padded' => [Entity::ORG_TYPE_REGISTERED_COMPANY, '3127414', '03127414'],
+            'llp' => [Entity::ORG_TYPE_LLP, 'OC123456', 'OC123456'],
+            'no number' => [Entity::ORG_TYPE_REGISTERED_COMPANY, null, null],
+            'blank number' => [Entity::ORG_TYPE_LLP, '  ', null],
+            'sole trader' => [Entity::ORG_TYPE_SOLE_TRADER, '12345678', null],
+            'partnership' => [Entity::ORG_TYPE_PARTNERSHIP, '12345678', null],
+            'lower case' => [Entity::ORG_TYPE_LLP, 'oc123456', 'OC123456'],
+            'not a company number' => [Entity::ORG_TYPE_REGISTERED_COMPANY, '12/45?78', null],
+            'too long' => [Entity::ORG_TYPE_REGISTERED_COMPANY, '123456789', null],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('dpCompaniesHouseNumberChanges')]
+    public function testPeopleAreUnlinkedWhenTheCompaniesHouseNumberChanges(\Closure $change, bool $stillLinked): void
+    {
+        $organisationPerson = new \Dvsa\Olcs\Api\Entity\Person\Person();
+        $organisationPerson->setCompaniesHouseOfficerId('aB1_cD2-e');
+        $applicationPerson = new \Dvsa\Olcs\Api\Entity\Person\Person();
+        $applicationPerson->setCompaniesHouseOfficerId('Zy9_xW8-v');
+
+        $organisation = new Entity();
+        $organisation->setType(new RefData(Entity::ORG_TYPE_REGISTERED_COMPANY));
+        $organisation->setCompanyOrLlpNo('1234567');
+
+        $link = new \Dvsa\Olcs\Api\Entity\Organisation\OrganisationPerson();
+        $link->setPerson($organisationPerson);
+        $organisation->setOrganisationPersons(new ArrayCollection([$link]));
+
+        $licence = new LicenceEntity($organisation, new RefData());
+        $application = new ApplicationEntity($licence, new RefData(), 1);
+        $application->setApplicationOrganisationPersons(
+            new ArrayCollection(
+                [
+                    new \Dvsa\Olcs\Api\Entity\Application\ApplicationOrganisationPerson(
+                        $application,
+                        $organisation,
+                        $applicationPerson
+                    ),
+                ]
+            )
+        );
+        $licence->setApplications(new ArrayCollection([$application]));
+        $organisation->setLicences(new ArrayCollection([$licence]));
+
+        $change($organisation);
+
+        $this->assertSame($stillLinked, $organisationPerson->isFromCompaniesHouse());
+        $this->assertSame($stillLinked, $applicationPerson->isFromCompaniesHouse());
+    }
+
+    public static function dpCompaniesHouseNumberChanges(): \Iterator
+    {
+        yield 'different company number' => [
+            static fn (Entity $organisation) => $organisation->setCompanyOrLlpNo('87654321'),
+            false,
+        ];
+        yield 'company number removed' => [
+            static fn (Entity $organisation) => $organisation->setCompanyOrLlpNo(null),
+            false,
+        ];
+        yield 'same company number, reformatted' => [
+            static fn (Entity $organisation) => $organisation->setCompanyOrLlpNo(' 01234567 '),
+            true,
+        ];
+        yield 'no longer a company' => [
+            static fn (Entity $organisation) => $organisation->setType(new RefData(Entity::ORG_TYPE_SOLE_TRADER)),
+            false,
+        ];
+        yield 'company to LLP, same number' => [
+            static fn (Entity $organisation) => $organisation->setType(new RefData(Entity::ORG_TYPE_LLP)),
+            true,
+        ];
+        yield 'different company number via updateOrganisation' => [
+            static fn (Entity $organisation) => $organisation->updateOrganisation(
+                'name',
+                '87654321',
+                null,
+                null,
+                'N',
+                'nob',
+                null,
+                'Y'
+            ),
+            false,
+        ];
+        yield 'same company number via updateOrganisation' => [
+            static fn (Entity $organisation) => $organisation->updateOrganisation(
+                'name',
+                '1234567',
+                null,
+                null,
+                'N',
+                'nob',
+                null,
+                'Y'
+            ),
+            true,
+        ];
     }
 }

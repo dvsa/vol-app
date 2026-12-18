@@ -21,6 +21,7 @@ use Doctrine\ORM\Query;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Email\SendEbsrAbstract;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * Abstract for testing ebsr registered and cancelled emails
@@ -79,22 +80,24 @@ abstract class SendEbsrRegCancelEmailTestAbstract extends AbstractCommandHandler
         $command = $cmdClass::create(['id' => $ebsrSubmissionId]);
 
         $busRegEntity = m::mock(BusRegEntity::class);
-        $busRegEntity->shouldReceive('getRegNo')->times(2)->andReturn($regNo);
-        $busRegEntity->shouldReceive('getStartPoint')->once()->andReturn($startPoint);
-        $busRegEntity->shouldReceive('getFinishPoint')->once()->andReturn($endPoint);
-        $busRegEntity->shouldReceive('getEffectiveDate')->once()->andReturn($effectiveDate);
-        $busRegEntity->shouldReceive('getLocalAuthoritys')->times(2)->andReturn(new ArrayCollection());
-        $busRegEntity->shouldReceive('getFormattedServiceNumbers')->once()->andReturn($serviceNumbers);
-        $busRegEntity->shouldReceive('getPublicationSectionForGrantEmail')->once()->andReturn(26);
+        $busRegEntity->shouldReceive('getRegNo')->withNoArgs()->times(2)->andReturn($regNo);
+        $busRegEntity->shouldReceive('getStartPoint')->withNoArgs()->once()->andReturn($startPoint);
+        $busRegEntity->shouldReceive('getFinishPoint')->withNoArgs()->once()->andReturn($endPoint);
+        $busRegEntity->shouldReceive('getEffectiveDate')->withNoArgs()->once()->andReturn($effectiveDate);
+        $busRegEntity->shouldReceive('getLocalAuthoritys')->withNoArgs()->times(2)->andReturn(new ArrayCollection());
+        $busRegEntity->shouldReceive('getFormattedServiceNumbers')->withNoArgs()->once()->andReturn($serviceNumbers);
+        $busRegEntity->shouldReceive('getPublicationSectionForGrantEmail')->withNoArgs()->once()->andReturn(26);
         $busRegEntity->shouldReceive('getPublicationLinksForGrantEmail')->once()->andReturn($publicationInfo);
 
         $ebsrSubmissionEntity = m::mock(EbsrSubmissionEntity::class);
-        $ebsrSubmissionEntity->shouldReceive('getId')->andReturn($ebsrSubmissionId);
-        $ebsrSubmissionEntity->shouldReceive('getSubmittedDate')->andReturn($submittedDate);
-        $ebsrSubmissionEntity->shouldReceive('getOrganisationEmailAddress')->once()->andReturn($orgEmail);
-        $ebsrSubmissionEntity->shouldReceive('getBusReg')->once()->andReturn($busRegEntity);
-        $ebsrSubmissionEntity->shouldReceive('getDecodedSubmissionResult')->andReturn($submissionResult);
-        $ebsrSubmissionEntity->shouldReceive('getOrganisation->getAdminEmailAddresses')->andReturn($orgAdminEmails);
+        $ebsrSubmissionEntity->shouldReceive('getId')->withNoArgs()->twice()->andReturn($ebsrSubmissionId);
+        $ebsrSubmissionEntity->expects('getSubmittedDate')->withNoArgs()->andReturn($submittedDate);
+        $ebsrSubmissionEntity->shouldReceive('getOrganisationEmailAddress')->withNoArgs()->once()->andReturn($orgEmail);
+        $ebsrSubmissionEntity->shouldReceive('getBusReg')->withNoArgs()->once()->andReturn($busRegEntity);
+        $ebsrSubmissionEntity->expects('getDecodedSubmissionResult')->withNoArgs()->andReturn($submissionResult);
+        $organisation = m::mock(Organisation::class);
+        $ebsrSubmissionEntity->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->expects('getAdminEmailAddresses')->withNoArgs()->andReturn($orgAdminEmails);
 
         $this->repoMap['EbsrSubmission']
             ->shouldReceive('fetchUsingId')
@@ -102,7 +105,7 @@ abstract class SendEbsrRegCancelEmailTestAbstract extends AbstractCommandHandler
             ->once()
             ->andReturn($ebsrSubmissionEntity);
 
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(\Dvsa\Olcs\Email\Data\Message::class),
             $this->template,
             [
@@ -119,7 +122,7 @@ abstract class SendEbsrRegCancelEmailTestAbstract extends AbstractCommandHandler
                 'pdfType' => null
             ],
             'default'
-        );
+        )->andReturnNull();
 
         $result = new Result();
         $data = [

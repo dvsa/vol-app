@@ -32,16 +32,16 @@ final class ByApplicationToLicenceTest extends QueryHandlerTestCase
         );
 
         $mockLicence = m::mock(Licence::class);
-        $mockLicence->shouldReceive('getId')->once()->andReturn(2);
+        $mockLicence->shouldReceive('getId')->withNoArgs()->once()->andReturn(2);
         $mockApplication = m::mock(Application::class);
-        $mockApplication->shouldReceive('getLicence')->once()->andReturn($mockLicence);
+        $mockApplication->shouldReceive('getLicence')->withNoArgs()->once()->andReturn($mockLicence);
 
-        $this->repoMap[Repository\Application::class]->shouldReceive('fetchById')->andReturn($mockApplication);
+        $this->repoMap[Repository\Application::class]->expects('fetchById')->with(1)->andReturn($mockApplication);
 
         $this->queryHandler->shouldReceive('handleQuery')
-                           ->with(m::on(function ($argument) {
+                           ->with(m::on(function (ByLicence $argument) {
                                $this->assertInstanceOf(ByLicence::class, $argument);
-                               $this->assertEquals(
+                               $this->assertSame(
                                    2,
                                    $argument->getLicence(),
                                    'Expected licence ID used in proxy call to ByLicence to match licence returned from application',

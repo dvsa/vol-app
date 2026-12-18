@@ -21,13 +21,13 @@ final class OperatorLicenceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestMapFromForm')]
     public function testMapFromForm($formData, $mappedData): void
     {
-        $this->assertEquals($mappedData, $this->operatorLicence->mapFromForm($formData));
+        $this->assertSame($mappedData, $this->operatorLicence->mapFromForm($formData));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestMapFromResult')]
     public function testMapFromResult($mappedApiData, $apiData): void
     {
-        $this->assertEquals($mappedApiData, $this->operatorLicence->mapFromResult($apiData));
+        $this->assertSame($mappedApiData, $this->operatorLicence->mapFromResult($apiData));
     }
 
     /**

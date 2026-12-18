@@ -18,7 +18,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class CheckboxAnswerSummaryProviderTest extends MockeryTestCase
 {
-    private $checkboxAnswerSummaryProvider;
+    private CheckboxAnswerSummaryProvider $checkboxAnswerSummaryProvider;
 
     #[\Override]
     public function setUp(): void
@@ -28,7 +28,7 @@ final class CheckboxAnswerSummaryProviderTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'generic',
             $this->checkboxAnswerSummaryProvider->getTemplateName()
         );
@@ -48,13 +48,13 @@ final class CheckboxAnswerSummaryProviderTest extends MockeryTestCase
         $qaContext = m::mock(QaContext::class);
 
         $element = m::mock(ElementInterface::class);
-        $element->shouldReceive('getRepresentation')
+        $element->expects('getRepresentation')
             ->withNoArgs()
             ->andReturn($representation);
 
         $templateVariables = $this->checkboxAnswerSummaryProvider->getTemplateVariables($qaContext, $element, $isSnapshot);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['answer' => $labelKey],
             $templateVariables
         );

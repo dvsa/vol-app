@@ -11,6 +11,8 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Custom\Bilateral\CabotageOnlyGene
 use Dvsa\Olcs\Api\Service\Qa\Structure\Element\ElementGeneratorContext;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
+use Dvsa\Olcs\Api\Entity\ContactDetails\Country;
 
 /**
  * CabotageOnlyGeneratorTest
@@ -25,22 +27,28 @@ final class CabotageOnlyGeneratorTest extends MockeryTestCase
         $countryName = 'Germany';
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getCountry->getCountryDesc')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $country = m::mock(Country::class);
+        $irhpPermitStock->expects('getCountry')->withNoArgs()->andReturn($country);
+        $country->expects('getCountryDesc')
             ->withNoArgs()
             ->andReturn($countryName);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->shouldReceive('getAnswerValue')
+        $elementGeneratorContext->expects('getAnswerValue')
             ->withNoArgs()
             ->andReturn($answerValue);
-        $elementGeneratorContext->shouldReceive('getQaEntity')
+        $elementGeneratorContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
 
         $cabotageOnly = m::mock(CabotageOnly::class);
 
         $cabotageOnlyFactory = m::mock(CabotageOnlyFactory::class);
-        $cabotageOnlyFactory->shouldReceive('create')
+        $cabotageOnlyFactory->expects('create')
             ->with($expectedYesNo, $countryName)
             ->andReturn($cabotageOnly);
 

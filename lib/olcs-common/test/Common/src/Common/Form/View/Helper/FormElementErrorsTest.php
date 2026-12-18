@@ -111,7 +111,7 @@ final class FormElementErrorsTest extends MockeryTestCase
     protected function setUpTranslator(): MockInterface
     {
         $instance = $this->setUpMockService(Translator::class);
-        $instance->shouldReceive('translate')->andReturnUsing(static fn($key) => $key)->byDefault();
+        $instance->shouldReceive('translate')->andReturnUsing(static fn(string $key) => $key)->byDefault();
         return $instance;
     }
 

@@ -35,7 +35,7 @@ final class DeleteContactDetailsAndAddressTraitTest extends AbstractCommandHandl
     {
         $this->sut = new DeleteContactDetailsAndAddressTraitStub();
         $this->sut->injectReposStub();
-        $this->assertEquals(['ContactDetails', 'Address'], $this->sut->getExtraRepos());
+        $this->assertSame(['ContactDetails', 'Address'], $this->sut->getExtraRepos());
     }
 
     public function testInjectRepos(): void
@@ -43,14 +43,14 @@ final class DeleteContactDetailsAndAddressTraitTest extends AbstractCommandHandl
         $this->sut = new DeleteContactDetailsAndAddressTraitStub();
         $this->sut->setExtraRepos(['ContactDetails', 'Address']);
         $this->sut->injectReposStub();
-        $this->assertEquals(['ContactDetails', 'Address'], $this->sut->getExtraRepos());
+        $this->assertSame(['ContactDetails', 'Address'], $this->sut->getExtraRepos());
     }
 
     public function testMaybeDeleteContactDetailsAndAddressWithAddressNull(): void
     {
         $contactDetails = m::mock(ContactDetailsEntity::class);
-        $contactDetails->shouldReceive('getAddress')->andReturn(null);
-        $this->repoMap['ContactDetails']->shouldReceive('delete')->with($contactDetails);
+        $contactDetails->expects('getAddress')->withNoArgs()->andReturn(null);
+        $this->repoMap['ContactDetails']->expects('delete')->with($contactDetails)->andReturnNull();
 
         $this->sut->maybeDeleteContactDetailsAndAddressStub($contactDetails);
     }
@@ -66,13 +66,15 @@ final class DeleteContactDetailsAndAddressTraitTest extends AbstractCommandHandl
         $address = m::mock(AddressEntity::class);
         $this->repoMap['Address']->shouldReceive('delete')
                                  ->once()
-                                 ->with($address);
+                                 ->with($address)
+                                 ->andReturnNull();
         $this->repoMap['Address']->shouldReceive('refresh')
                                  ->once()
-                                 ->with($address);
+                                 ->with($address)
+                                 ->andReturnNull();
         $contactDetails = m::mock(ContactDetailsEntity::class);
-        $contactDetails->shouldReceive('getAddress')->andReturn($address);
-        $this->repoMap['ContactDetails']->shouldReceive('delete')->with($contactDetails);
+        $contactDetails->shouldReceive('getAddress')->withNoArgs()->twice()->andReturn($address);
+        $this->repoMap['ContactDetails']->expects('delete')->with($contactDetails)->andReturnNull();
 
         $this->sut->maybeDeleteContactDetailsAndAddressStub($contactDetails);
     }

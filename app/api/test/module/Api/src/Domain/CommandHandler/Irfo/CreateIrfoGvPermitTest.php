@@ -87,22 +87,14 @@ final class CreateIrfoGvPermitTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['IrfoGvPermit']->shouldReceive('getRefDataReference')
-            ->with(FeeTypeEntity::FEE_TYPE_IRFOGVPERMIT)
-            ->andReturn($this->refData['fee-type-ref-data']);
-
-        $this->references[FeeTypeEntity::class][1]->shouldReceive('getId')
+        $this->references[FeeTypeEntity::class][1]->expects('getId')
             ->withNoArgs()
             ->andReturn(1)
             ->shouldReceive('getFixedValue')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn(12.34);
 
-        $this->references[IrfoGvPermitType::class][22]->shouldReceive('getIrfoFeeType')
-            ->withNoArgs()
-            ->andReturn($this->refData['fee-type-ref-data']);
-
-        $this->repoMap['FeeType']->shouldReceive('getLatestIrfoFeeType')
+        $this->repoMap['FeeType']->expects('getLatestIrfoFeeType')
             ->andReturn($this->references[FeeTypeEntity::class][1]);
 
         $result1 = new Result();
@@ -136,7 +128,7 @@ final class CreateIrfoGvPermitTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame($this->references[Organisation::class][11], $savedIrfoGvPermit->getOrganisation());
         $this->assertSame($this->references[IrfoGvPermitType::class][22], $savedIrfoGvPermit->getIrfoGvPermitType());
@@ -144,10 +136,10 @@ final class CreateIrfoGvPermitTest extends AbstractCommandHandlerTestCase
             $this->refData[IrfoGvPermitEntity::STATUS_PENDING],
             $savedIrfoGvPermit->getIrfoPermitStatus()
         );
-        $this->assertEquals(2014, $savedIrfoGvPermit->getYearRequired());
+        $this->assertSame(2014, $savedIrfoGvPermit->getYearRequired());
         $this->assertSame('2015-01-01', $savedIrfoGvPermit->getInForceDate()->format('Y-m-d'));
-        $this->assertEquals('N', $savedIrfoGvPermit->getIsFeeExempt());
-        $this->assertEquals(2, $savedIrfoGvPermit->getNoOfCopies());
+        $this->assertSame('N', $savedIrfoGvPermit->getIsFeeExempt());
+        $this->assertSame(2, $savedIrfoGvPermit->getNoOfCopies());
     }
 
     public function testHandleCommandExemptFee(): void
@@ -175,18 +167,10 @@ final class CreateIrfoGvPermitTest extends AbstractCommandHandlerTestCase
                 }
             );
 
-        $this->repoMap['IrfoGvPermit']->shouldReceive('getRefDataReference')
-            ->with(FeeTypeEntity::FEE_TYPE_IRFOGVPERMIT)
-            ->andReturn($this->refData['fee-type-ref-data']);
-
-        $this->references[FeeTypeEntity::class][1]->shouldReceive('getId')
+        $this->references[FeeTypeEntity::class][1]->expects('getId')->withNoArgs()
             ->andReturn(1);
 
-        $this->references[IrfoGvPermitType::class][22]->shouldReceive('getIrfoFeeType')
-            ->with()
-            ->andReturn($this->refData['fee-type-ref-data']);
-
-        $this->repoMap['FeeType']->shouldReceive('getLatestIrfoFeeType')
+        $this->repoMap['FeeType']->expects('getLatestIrfoFeeType')
             ->andReturn($this->references[FeeTypeEntity::class][1]);
 
         $result1 = new Result();
@@ -220,7 +204,7 @@ final class CreateIrfoGvPermitTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame($this->references[Organisation::class][11], $savedIrfoGvPermit->getOrganisation());
         $this->assertSame($this->references[IrfoGvPermitType::class][22], $savedIrfoGvPermit->getIrfoGvPermitType());
@@ -228,10 +212,10 @@ final class CreateIrfoGvPermitTest extends AbstractCommandHandlerTestCase
             $this->refData[IrfoGvPermitEntity::STATUS_PENDING],
             $savedIrfoGvPermit->getIrfoPermitStatus()
         );
-        $this->assertEquals(2014, $savedIrfoGvPermit->getYearRequired());
+        $this->assertSame(2014, $savedIrfoGvPermit->getYearRequired());
         $this->assertSame('2015-01-01', $savedIrfoGvPermit->getInForceDate()->format('Y-m-d'));
-        $this->assertEquals('Y', $savedIrfoGvPermit->getIsFeeExempt());
-        $this->assertEquals(1, $savedIrfoGvPermit->getNoOfCopies());
+        $this->assertSame('Y', $savedIrfoGvPermit->getIsFeeExempt());
+        $this->assertSame(1, $savedIrfoGvPermit->getNoOfCopies());
     }
 
     public function testGetIrfoFeeId(): void
@@ -242,6 +226,6 @@ final class CreateIrfoGvPermitTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn('TEST12');
 
-        $this->assertEquals('IR0TEST12', $this->sut->getIrfoFeeId($organisation));
+        $this->assertSame('IR0TEST12', $this->sut->getIrfoFeeId($organisation));
     }
 }

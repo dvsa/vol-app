@@ -11,6 +11,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\ApplicationReview\Section\AbstractReviewServiceServices;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\ApplicationReview\Section\ApplicationFinancialEvidenceReviewService;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Transfer\Query\Application\FinancialEvidence;
 
 /**
  * Application Financial Evidence Review Service Test
@@ -19,13 +20,11 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class ApplicationFinancialEvidenceReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private ApplicationFinancialEvidenceReviewService $sut;
 
-    /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
-    /** @var QueryHandlerManager */
-    protected $qhManager;
+    private QueryHandlerManager&m\MockInterface $qhManager;
 
     #[\Override]
     public function setUp(): void
@@ -33,7 +32,7 @@ final class ApplicationFinancialEvidenceReviewServiceTest extends MockeryTestCas
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -73,7 +72,9 @@ final class ApplicationFinancialEvidenceReviewServiceTest extends MockeryTestCas
             ]
         ];
 
-        $this->qhManager->shouldReceive('handleQuery->serialize')
+        $handleQuery = m::mock();
+        $this->qhManager->expects('handleQuery')->with(m::type(FinancialEvidence::class))->andReturn($handleQuery);
+        $handleQuery->expects('serialize')->withNoArgs()
             ->andReturn(
                 [
                     'financialEvidence' => [
@@ -85,12 +86,12 @@ final class ApplicationFinancialEvidenceReviewServiceTest extends MockeryTestCas
                 ]
             );
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->andReturnUsing(
-                fn($string) => $string . '-translated'
+                fn(string $string) => $string . '-translated'
             );
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function uploadProvider(): \Iterator
@@ -139,7 +140,9 @@ final class ApplicationFinancialEvidenceReviewServiceTest extends MockeryTestCas
             'description' => 'bar.txt'
         ];
 
-        $this->qhManager->shouldReceive('handleQuery->serialize')
+        $handleQuery = m::mock();
+        $this->qhManager->expects('handleQuery')->with(m::type(FinancialEvidence::class))->andReturn($handleQuery);
+        $handleQuery->expects('serialize')->withNoArgs()
             ->andReturn(
                 [
                     'financialEvidence' => [
@@ -155,6 +158,6 @@ final class ApplicationFinancialEvidenceReviewServiceTest extends MockeryTestCas
                 ]
             );
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 }

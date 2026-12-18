@@ -103,7 +103,7 @@ final class ComplianceEpisodeXmlTest extends \PHPUnit\Framework\TestCase
             ]
         ];
 
-        $this->assertEquals($expected, $sut->mapData($domDocument));
+        $this->assertSame($expected, $sut->mapData($domDocument));
     }
 
     /**

@@ -181,7 +181,7 @@ final class UpdateEnvironmentalComplaintTest extends AbstractCommandHandlerTestC
             (string) $complaint->getComplainantContactDetails()->getContactType()
         );
         $this->assertEquals(new DateTime('2015-01-16'), $complaint->getComplaintDate());
-        $this->assertEquals('Some major complaint about condition of vehicle', $complaint->getDescription());
+        $this->assertSame('Some major complaint about condition of vehicle', $complaint->getDescription());
         $this->assertSame(ComplaintEntity::COMPLAIN_STATUS_OPEN, (string) $complaint->getStatus());
         $this->assertCount(2, $complaint->getOperatingCentres());
         $this->assertSame($this->references[OperatingCentre::class][101], $complaint->getOperatingCentres()[0]);

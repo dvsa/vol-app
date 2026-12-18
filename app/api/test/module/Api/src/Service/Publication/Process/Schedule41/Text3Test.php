@@ -11,6 +11,8 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Api\Service\Publication\ImmutableArrayObject;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
+use Dvsa\Olcs\Api\Service\Publication\Process\Schedule41\Text3;
 
 /**
  * Text3Test
@@ -19,10 +21,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class Text3Test extends MockeryTestCase
 {
-    /**
-     * @var \Dvsa\Olcs\Api\Service\Publication\Process\Variation\Text2
-     */
-    private $sut;
+    private Text3 $sut;
 
     public function setUp(): void
     {
@@ -212,9 +211,17 @@ D12345 has been surrendered as part of this application.";
         $publicationLink->getApplication()->addS4s($s4);
 
         $tm1 = m::mock(\Dvsa\Olcs\Api\Entity\Tm\TransportManager::class);
-        $tm1->shouldReceive('getHomeCd->getPerson->getFullName')->with()->once()->andReturn('Dave Jones');
+        $homeCd = m::mock(ContactDetails::class);
+        $tm1->expects('getHomeCd')->withNoArgs()->andReturn($homeCd);
+        $person = m::mock();
+        $homeCd->expects('getPerson')->withNoArgs()->andReturn($person);
+        $person->shouldReceive('getFullName')->with()->once()->andReturn('Dave Jones');
         $tm2 = m::mock(\Dvsa\Olcs\Api\Entity\Tm\TransportManager::class);
-        $tm2->shouldReceive('getHomeCd->getPerson->getFullName')->with()->once()->andReturn('Shirley Basey');
+        $homeCdMock = m::mock(ContactDetails::class);
+        $tm2->expects('getHomeCd')->withNoArgs()->andReturn($homeCdMock);
+        $personMock = m::mock();
+        $homeCdMock->expects('getPerson')->withNoArgs()->andReturn($personMock);
+        $personMock->shouldReceive('getFullName')->with()->once()->andReturn('Shirley Basey');
 
         $context = new ImmutableArrayObject(
             [

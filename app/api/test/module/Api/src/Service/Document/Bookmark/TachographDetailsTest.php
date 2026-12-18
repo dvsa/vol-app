@@ -29,7 +29,7 @@ final class TachographDetailsTest extends MockeryTestCase
         $bookmark = new TachographDetails();
         $bookmark->setData([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $bookmark->render()
         );
@@ -71,7 +71,7 @@ final class TachographDetailsTest extends MockeryTestCase
 
         $bookmark->setParser($mockParser);
 
-        $this->assertEquals(
+        $this->assertSame(
             'content',
             $bookmark->render()
         );

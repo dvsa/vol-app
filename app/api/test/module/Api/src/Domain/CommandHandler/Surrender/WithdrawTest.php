@@ -86,7 +86,7 @@ final class WithdrawTest extends AbstractCommandHandlerTestCase
             ->andReturn($surrenderEntity);
 
         $taskEntity = m::mock(TaskEntity::class);
-        $taskEntity->shouldReceive('getId')
+        $taskEntity->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(11);
 
@@ -109,20 +109,25 @@ final class WithdrawTest extends AbstractCommandHandlerTestCase
         $loggedInUserId = 1000;
         $loggedInUser->setId($loggedInUserId);
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()
             ->once()
             ->andReturn($loggedInUser);
 
         $eventHistoryType = new EventHistoryType();
         $this->repoMap['EventHistoryType']
-            ->shouldReceive('fetchOneByEventCode')
+            ->shouldAllowMockingMethod('fetchOneByEventCode')->expects('fetchOneByEventCode')
             ->with(EventHistoryType::EVENT_CODE_SURRENDER_APPLICATION_WITHDRAWN)
             ->andReturn($eventHistoryType);
 
         $this->repoMap['EventHistory']
             ->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $licence = $this->getTestingLicence();
         $this->repoMap['Licence']
@@ -134,7 +139,8 @@ final class WithdrawTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Licence']
             ->shouldReceive('save')
             ->with(m::type(LicenceEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->queryHandler
             ->shouldReceive('handleQuery')

@@ -25,10 +25,9 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class VariationTypeOfLicenceReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private VariationTypeOfLicenceReviewService $sut;
 
-    /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void
@@ -36,7 +35,7 @@ final class VariationTypeOfLicenceReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -59,11 +58,11 @@ final class VariationTypeOfLicenceReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->with('variation-application-type-of-licence-freetext')
             ->andReturn('translated-text-%s-%s');
 
-        $this->assertEquals(['freetext' => 'translated-text-bar-foo'], $this->sut->getConfigFromData($data));
+        $this->assertSame(['freetext' => 'translated-text-bar-foo'], $this->sut->getConfigFromData($data));
     }
 
     public static function dpGetConfigFromData(): \Iterator
@@ -117,15 +116,15 @@ final class VariationTypeOfLicenceReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->with('variation-application-type-of-licence-std-int-value-template')
             ->andReturn('translated-template %s %s');
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->with('variation-application-type-of-licence-std-int-value-app_veh_type_mixed')
             ->andReturn('translated-mixed');
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->with('variation-application-type-of-licence-std-int-value-app_veh_type_lgv')
             ->andReturn('translated-lgv');
 
@@ -140,7 +139,7 @@ final class VariationTypeOfLicenceReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedConfigFromData,
             $this->sut->getConfigFromData($data)
         );

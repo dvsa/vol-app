@@ -21,11 +21,9 @@ use Laminas\Mvc\Controller\Plugin\Redirect;
  */
 final class SearchControllerTest extends TestCase
 {
-    /** @var Sut */
-    protected $sut;
+    private Sut&m\MockInterface $sut;
 
-    /** @var m\MockInterface */
-    protected $authService;
+    private AuthorizationService&m\MockInterface $authService;
 
     #[\Override]
     public function setUp(): void
@@ -63,12 +61,12 @@ final class SearchControllerTest extends TestCase
             ->once()
             ->andReturn(null);
 
-        $this->sut->shouldReceive('params')->andReturn($params);
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')->withNoArgs()->andReturn($params);
 
         $view = $this->sut->indexAction();
 
         $this->assertInstanceOf(ViewModel::class, $view);
-        $this->assertEquals('search/index', $view->getTemplate());
+        $this->assertSame('search/index', $view->getTemplate());
     }
 
     public function testIndexActionRedirectsWhenNotAuthorizedForVehicleExternal(): void
@@ -79,7 +77,7 @@ final class SearchControllerTest extends TestCase
             ->once()
             ->andReturn('vehicle-external');
 
-        $this->sut->shouldReceive('params')->andReturn($params);
+        $this->sut->shouldAllowMockingMethod('params')->expects('params')->withNoArgs()->andReturn($params);
 
         $this->authService->shouldReceive('isGranted')
             ->with('selfserve-search-vehicle-external')
@@ -92,10 +90,10 @@ final class SearchControllerTest extends TestCase
             ->once()
             ->andReturn('redirectResponse');
 
-        $this->sut->shouldReceive('redirect')->andReturn($redirectMock);
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirectMock);
 
         $result = $this->sut->indexAction();
 
-        $this->assertEquals('redirectResponse', $result);
+        $this->assertSame('redirectResponse', $result);
     }
 }

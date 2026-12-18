@@ -8,7 +8,7 @@ use Dvsa\Olcs\Transfer\Query\Cache\ById;
 
 final class ByIdTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $sut = ById::create(
             [
@@ -18,8 +18,8 @@ final class ByIdTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals('test', $sut->getId());
-        $this->assertEquals('test2', $sut->getUniqueId());
+        $this->assertSame('test', $sut->getId());
+        $this->assertSame('test2', $sut->getUniqueId());
         $this->assertTrue($sut->getShouldRegen());
 
         $this->assertEquals(

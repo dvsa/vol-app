@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Entity\Generic\ApplicationPath as Entity;
 use Dvsa\Olcs\Api\Entity\Generic\ApplicationStep;
 use Dvsa\Olcs\Api\Service\Qa\QaEntityInterface;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Generic\Question;
 
 /**
  * ApplicationPath Entity Unit Tests
@@ -33,16 +34,16 @@ final class ApplicationPathEntityTest extends EntityTester
         $applicationStep = m::mock(ApplicationStep::class);
 
         $qaEntity = m::mock(QaEntityInterface::class);
-        $qaEntity->shouldReceive('getAnswer')
+        $qaEntity->expects('getAnswer')
             ->with($applicationStep)
             ->andReturn($answerValue);
 
         $applicationPath = m::mock(Entity::class)->makePartial();
-        $applicationPath->shouldReceive('getApplicationStepByQuestionId')
+        $applicationPath->expects('getApplicationStepByQuestionId')
             ->with($questionId)
             ->andReturn($applicationStep);
 
-        $this->assertEquals(
+        $this->assertSame(
             $answerValue,
             $applicationPath->getAnswerValueByQuestionId($questionId, $qaEntity)
         );
@@ -55,7 +56,7 @@ final class ApplicationPathEntityTest extends EntityTester
         $qaEntity = m::mock(QaEntityInterface::class);
 
         $applicationPath = m::mock(Entity::class)->makePartial();
-        $applicationPath->shouldReceive('getApplicationStepByQuestionId')
+        $applicationPath->expects('getApplicationStepByQuestionId')
             ->with($questionId)
             ->andReturnNull();
 
@@ -70,7 +71,9 @@ final class ApplicationPathEntityTest extends EntityTester
         $applicationSteps = [];
         foreach ([38, 40, 42] as $stepQuestionId) {
             $applicationStep = m::mock(ApplicationStep::class);
-            $applicationStep->shouldReceive('getQuestion->getId')
+            $question = m::mock(Question::class);
+            $applicationStep->shouldReceive('getQuestion')->withNoArgs()->zeroOrMoreTimes()->andReturn($question);
+            $question->shouldReceive('getId')
                 ->withNoArgs()
                 ->andReturn($stepQuestionId);
             $applicationSteps[] = $applicationStep;

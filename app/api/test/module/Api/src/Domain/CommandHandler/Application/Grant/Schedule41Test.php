@@ -78,7 +78,7 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandNoS4Surrender(): void
@@ -94,8 +94,6 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(User::class)->makePartial();
         $mockUser->setId(1);
         $mockUser->setTeam($mockTeam);
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
-            ->andReturn($mockUser);
 
         $command = Cmd::create($data);
 
@@ -132,7 +130,7 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandDeleteAll(): void
@@ -148,7 +146,12 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(User::class)->makePartial();
         $mockUser->setId(1);
         $mockUser->setTeam($mockTeam);
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         $command = Cmd::create($data);
@@ -189,11 +192,11 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($application);
 
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('delete')->with($loc1)->once();
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('delete')->with($loc2)->once();
+        $this->repoMap['LicenceOperatingCentre']->shouldReceive('delete')->with($loc1)->once()->andReturnNull();
+        $this->repoMap['LicenceOperatingCentre']->shouldReceive('delete')->with($loc2)->once()->andReturnNull();
 
-        $this->repoMap['ConditionUndertaking']->shouldReceive('delete')->with($cu1)->once();
-        $this->repoMap['ConditionUndertaking']->shouldReceive('delete')->with($cu2)->once();
+        $this->repoMap['ConditionUndertaking']->shouldReceive('delete')->with($cu1)->once()->andReturnNull();
+        $this->repoMap['ConditionUndertaking']->shouldReceive('delete')->with($cu2)->once()->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Task\CreateTask::class,
@@ -218,7 +221,7 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandDeleteSome(): void
@@ -234,7 +237,12 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(User::class)->makePartial();
         $mockUser->setId(1);
         $mockUser->setTeam($mockTeam);
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         $command = Cmd::create($data);
@@ -272,9 +280,9 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($application);
 
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('delete')->with($loc2)->once();
+        $this->repoMap['LicenceOperatingCentre']->shouldReceive('delete')->with($loc2)->once()->andReturnNull();
 
-        $this->repoMap['ConditionUndertaking']->shouldReceive('delete')->with($cu2)->once();
+        $this->repoMap['ConditionUndertaking']->shouldReceive('delete')->with($cu2)->once()->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Task\CreateTask::class,
@@ -299,7 +307,7 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testIssueOcls16990(): void
@@ -315,7 +323,12 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
         $mockUser = m::mock(User::class)->makePartial();
         $mockUser->setId(1);
         $mockUser->setTeam($mockTeam);
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         $command = Cmd::create($data);
@@ -352,9 +365,9 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
 
         $this->repoMap['Application']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($application);
 
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('delete')->with($loc2)->once();
+        $this->repoMap['LicenceOperatingCentre']->shouldReceive('delete')->with($loc2)->once()->andReturnNull();
 
-        $this->repoMap['ConditionUndertaking']->shouldReceive('delete')->with($cu2)->once();
+        $this->repoMap['ConditionUndertaking']->shouldReceive('delete')->with($cu2)->once()->andReturnNull();
 
         $this->expectedSideEffect(
             \Dvsa\Olcs\Api\Domain\Command\Task\CreateTask::class,
@@ -379,6 +392,6 @@ final class Schedule41Test extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

@@ -15,10 +15,13 @@ use Olcs\Listener\RouteParams;
 use Olcs\Listener\RouteParam\Cases;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
+use Laminas\View\Helper\Placeholder;
+use Laminas\Navigation\Page\AbstractPage;
 
 final class CasesTest extends MockeryTestCase
 {
-    protected $sut;
+    private Cases $sut;
 
     public function setUp(): void
     {
@@ -29,7 +32,7 @@ final class CasesTest extends MockeryTestCase
 
     public function setupMockCase(mixed $id, mixed $data): void
     {
-        $mockAnnotationBuilder = m::mock();
+        $mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
         $mockQueryService  = m::mock();
 
         $mockAnnotationBuilder->shouldReceive('createQuery')->once()->andReturnUsing(
@@ -39,7 +42,7 @@ final class CasesTest extends MockeryTestCase
             }
         );
 
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
         $mockResult->shouldReceive('isOk')->with()->once()->andReturn(true);
         $mockResult->shouldReceive('getResult')->with()->once()->andReturn($data);
 
@@ -60,7 +63,8 @@ final class CasesTest extends MockeryTestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onCase';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -91,9 +95,9 @@ final class CasesTest extends MockeryTestCase
         $routeParam->setValue($id);
         $routeParam->setTarget(
             m::mock()
-                ->shouldReceive('trigger')->once()->with('application', 100)
-                ->shouldReceive('trigger')->once()->with('licence', 101)
-                ->shouldReceive('trigger')->once()->with('transportManager', 102)
+                ->shouldReceive('trigger')->once()->with('application', 100)->andReturnNull()
+                ->shouldReceive('trigger')->once()->with('licence', 101)->andReturnNull()
+                ->shouldReceive('trigger')->once()->with('transportManager', 102)->andReturnNull()
                 ->getMock()
         );
 
@@ -101,12 +105,13 @@ final class CasesTest extends MockeryTestCase
 
         $this->setupMockCase($id, $case);
 
-        $mockPlaceholder = m::mock()
+        $mockPlaceholder = m::mock(Placeholder::class)
             ->shouldReceive('getContainer')->once()->with('case')->andReturn(
-                m::mock()->shouldReceive('set')->once()->with($case)->getMock()
+                m::mock()->shouldReceive('set')->once()->with($case)->andReturnNull()->getMock()
             )
             ->shouldReceive('getContainer')->once()->with('note')->andReturn(
-                m::mock()->shouldReceive('set')->once()->with($case['latestNote']['comment'])->getMock()
+                m::mock()->shouldReceive('set')->once()->with($case['latestNote']['comment'])
+                    ->andReturnNull()->getMock()
             )
             ->getMock();
 
@@ -118,28 +123,28 @@ final class CasesTest extends MockeryTestCase
 
         $mockNavigation = m::mock()
             ->shouldReceive('findOneById')->once()->with('case_opposition')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with(false)->getMock()
+                m::mock(AbstractPage::class)->shouldReceive('setVisible')->once()->with(false)->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneById')->once()->with('case_details_legacy_offence')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with(false)->getMock()
+                m::mock(AbstractPage::class)->shouldReceive('setVisible')->once()->with(false)->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneById')->once()->with('case_details_annual_test_history')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with(false)->getMock()
+                m::mock(AbstractPage::class)->shouldReceive('setVisible')->once()->with(false)->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneById')->once()->with('case_details_prohibitions')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with(false)->getMock()
+                m::mock(AbstractPage::class)->shouldReceive('setVisible')->once()->with(false)->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneById')->once()->with('case_details_statements')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with(false)->getMock()
+                m::mock(AbstractPage::class)->shouldReceive('setVisible')->once()->with(false)->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneById')->once()->with('case_details_conditions_undertakings')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with(false)->getMock()
+                m::mock(AbstractPage::class)->shouldReceive('setVisible')->once()->with(false)->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneById')->once()->with('case_details_impounding')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with(false)->getMock()
+                m::mock(AbstractPage::class)->shouldReceive('setVisible')->once()->with(false)->andReturnNull()->getMock()
             )
             ->shouldReceive('findOneById')->once()->with('case_processing_in_office_revocation')->andReturn(
-                m::mock()->shouldReceive('setVisible')->once()->with(false)->getMock()
+                m::mock(AbstractPage::class)->shouldReceive('setVisible')->once()->with(false)->andReturnNull()->getMock()
             )
             ->getMock();
 
@@ -156,10 +161,10 @@ final class CasesTest extends MockeryTestCase
         $mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('navigation')->andReturn($mockNavigation);
-        $mockSl->shouldReceive('get')->with(AnnotationBuilder::class)->andReturn($mockAnnotationBuilder);
-        $mockSl->shouldReceive('get')->with('QueryService')->andReturn($mockQueryService);
-        $mockSl->shouldReceive('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
+        $mockSl->expects('get')->with('navigation')->andReturn($mockNavigation);
+        $mockSl->expects('get')->with(AnnotationBuilder::class)->andReturn($mockAnnotationBuilder);
+        $mockSl->expects('get')->with('QueryService')->andReturn($mockQueryService);
+        $mockSl->expects('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
 
         $service = $this->sut->__invoke($mockSl, Cases::class);
 
@@ -179,7 +184,7 @@ final class CasesTest extends MockeryTestCase
 
         $event = new Event(null, $routeParam);
 
-        $mockAnnotationBuilder = m::mock();
+        $mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
         $mockQueryService  = m::mock();
 
         $mockAnnotationBuilder->shouldReceive('createQuery')->once()->andReturnUsing(

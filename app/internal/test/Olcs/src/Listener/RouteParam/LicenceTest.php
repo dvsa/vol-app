@@ -24,14 +24,13 @@ use Olcs\Event\RouteParam;
 use Olcs\Listener\RouteParam\Licence;
 use Olcs\Listener\RouteParams;
 use Olcs\Service\Marker\MarkerService;
+use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
+use Dvsa\Olcs\Transfer\Query\Messaging\Messages\UnreadCountByLicenceAndRoles;
 
 final class LicenceTest extends TestCase
 {
-    /**
-     * @var Licence
-     */
-    protected $sut;
-    protected $signatureType;
+    private Licence $sut;
+    private $signatureType;
 
     public function setUp(): void
     {
@@ -51,25 +50,26 @@ final class LicenceTest extends TestCase
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'licence',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onLicence';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
 
-    protected function onLicenceSetup(mixed $licenceId, mixed $licenceData): void
+    private function onLicenceSetup(mixed $licenceId, mixed $licenceData): void
     {
-        $mockAnnotationBuilder = m::mock();
+        $mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
         $this->sut->setAnnotationBuilderService($mockAnnotationBuilder);
 
         $mockQueryService = m::mock();
         $this->sut->setQueryService($mockQueryService);
 
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
 
         $mockMarkerService = m::mock(MarkerService::class);
         $this->sut->setMarkerService($mockMarkerService);
@@ -85,7 +85,7 @@ final class LicenceTest extends TestCase
             ->with(m::type(\Dvsa\Olcs\Transfer\Query\Licence\Licence::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($licenceId) {
+                function (\Dvsa\Olcs\Transfer\Query\Licence\Licence $dto) use ($licenceId) {
                     $this->assertInstanceOf(\Dvsa\Olcs\Transfer\Query\Licence\Licence::class, $dto);
                     $this->assertSame(['id' => $licenceId], $dto->getArrayCopy());
                     return 'QUERY';
@@ -100,38 +100,45 @@ final class LicenceTest extends TestCase
             $mockResult->shouldReceive('isOk')->with()->once()->andReturn(true);
             $mockResult->shouldReceive('getResult')->with()->once()->andReturn($licenceData);
 
-            $mockMarkerService->shouldReceive('addData')->with('licence', $licenceData)->once();
+            $mockMarkerService->shouldReceive('addData')->with('licence', $licenceData)->once()->andReturnNull();
             $mockMarkerService->shouldReceive('addData')->with('continuationDetail', $licenceData['continuationMarker'])
-                ->once();
-            $mockMarkerService->shouldReceive('addData')->with('organisation', $licenceData['organisation'])->once();
-            $mockMarkerService->shouldReceive('addData')->with('cases', $licenceData['cases'])->once();
+                ->once()
+                ->andReturnNull();
+            $mockMarkerService->shouldReceive('addData')->with('organisation', $licenceData['organisation'])->once()
+                ->andReturnNull();
+            $mockMarkerService->shouldReceive('addData')->with('cases', $licenceData['cases'])->once()->andReturnNull();
 
-            $mockLicenceService->shouldReceive('setId')->with($licenceId);
+            $mockLicenceService->expects('setId')->with($licenceId)->andReturnNull();
 
-            $mockViewHelperManager->shouldReceive('get->getContainer')->with('licence')->andReturn(
+            $get = m::mock(Placeholder::class);
+            $mockViewHelperManager->shouldReceive('get')->with('placeholder')->times(3)->andReturn($get);
+            $get->expects('getContainer')->with('licence')->andReturn(
                 m::mock(Placeholder::class)
-                    ->shouldReceive('set')
+                    ->shouldAllowMockingMethod('set')->shouldReceive('set')
                     ->with($licenceData)
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             );
-            $mockViewHelperManager->shouldReceive('get->getContainer')->with('note')->andReturn(
+            $get->expects('getContainer')->with('note')->andReturn(
                 m::mock(Placeholder::class)
-                    ->shouldReceive('set')
+                    ->shouldAllowMockingMethod('set')->shouldReceive('set')
                     ->with('latest note')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             );
-            $mockViewHelperManager->shouldReceive('get->getContainer')->with('isPriorityNote')->andReturn(
+            $get->expects('getContainer')->with('isPriorityNote')->andReturn(
                 m::mock(Placeholder::class)
-                    ->shouldReceive('set')
+                    ->shouldAllowMockingMethod('set')->shouldReceive('set')
                     ->with(true)
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             );
 
             $mockAnnotationBuilder->shouldReceive('createQuery')->with(m::type(IsEnabled::class))->once()->andReturnUsing(
-                function ($dto) use ($licenceId) {
+                function (IsEnabled $dto) use ($licenceId) {
                     $this->assertInstanceOf(IsEnabled::class, $dto);
                     $this->assertSame(['ids' => [FeatureToggle::MESSAGING]], $dto->getArrayCopy());
                     return 'FT_QUERY';
@@ -194,33 +201,36 @@ final class LicenceTest extends TestCase
 
         $mainNav = m::mock(Navigation::class);
         $mainNav
-            ->shouldReceive('findOneById')
+            ->shouldAllowMockingMethod('findOneById')->shouldReceive('findOneById')
             ->with('licence_bus')
             ->andReturn(
-                m::mock()
+                m::mock(AbstractPage::class)
                     ->shouldReceive('setVisible')
                     ->with(0)
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
             ->shouldReceive('findOneBy')
             ->with('id', 'licence_processing_inspection_request')
             ->andReturn(
-                m::mock()
+                m::mock(AbstractPage::class)
                     ->shouldReceive('setVisible')
                     ->with(false)
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('findOneById')
+            ->getMock()->shouldAllowMockingMethod('findOneById')->shouldReceive('findOneById')
             ->with('licence_surrender')
             ->andReturn(
-                m::mock()
+                m::mock(AbstractPage::class)
                     ->shouldReceive('setVisible')
                     ->with(false)
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once()
@@ -605,15 +615,15 @@ final class LicenceTest extends TestCase
         $mainNav = m::mock(Navigation::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
-        $mockSl->shouldReceive('get')->with('DataServiceManager')->andReturnSelf();
-        $mockSl->shouldReceive('get')->with(\Common\Service\Data\Licence::class)->andReturn($mockLicenceService);
-        $mockSl->shouldReceive('get')->with(\Common\Service\Data\Surrender::class)->andReturn($mockSurrenderService);
-        $mockSl->shouldReceive('get')->with('right-sidebar')->andReturn($mockNavigation);
-        $mockSl->shouldReceive('get')->with(MarkerService::class)->andReturn($mockMarkerService);
-        $mockSl->shouldReceive('get')->with('TransferAnnotationBuilder')->andReturn($mockAnnotationBuilder);
-        $mockSl->shouldReceive('get')->with('QueryService')->andReturn($mockQueryService);
-        $mockSl->shouldReceive('get')->with('navigation')->andReturn($mainNav);
+        $mockSl->expects('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
+        $mockSl->shouldReceive('get')->with('DataServiceManager')->twice()->andReturnSelf();
+        $mockSl->expects('get')->with(\Common\Service\Data\Licence::class)->andReturn($mockLicenceService);
+        $mockSl->expects('get')->with(\Common\Service\Data\Surrender::class)->andReturn($mockSurrenderService);
+        $mockSl->expects('get')->with('right-sidebar')->andReturn($mockNavigation);
+        $mockSl->expects('get')->with(MarkerService::class)->andReturn($mockMarkerService);
+        $mockSl->expects('get')->with('TransferAnnotationBuilder')->andReturn($mockAnnotationBuilder);
+        $mockSl->expects('get')->with('QueryService')->andReturn($mockQueryService);
+        $mockSl->expects('get')->with('navigation')->andReturn($mainNav);
 
         $sut = new Licence();
         $service = $sut->__invoke($mockSl, Licence::class);
@@ -763,7 +773,7 @@ final class LicenceTest extends TestCase
      * @param string       $navId
      * @param int          $times
      */
-    protected function mockHideButton(mixed $mockSidebar, mixed $navId, int $times = 1): void
+    private function mockHideButton(mixed $mockSidebar, mixed $navId, int $times = 1): void
     {
         $mockSidebar
             ->shouldReceive('findById')
@@ -773,29 +783,30 @@ final class LicenceTest extends TestCase
                     ->shouldReceive('setVisible')
                     ->with(0)
                     ->times($times)
+                    ->andReturnNull()
                     ->getMock()
             );
     }
 
-    protected function mockMainNavigation(mixed $type, bool $surrender = false): void
+    private function mockMainNavigation(mixed $type, bool $surrender = false): void
     {
         $mainNav = m::mock(Navigation::class);
 
         if (!$surrender) {
             if ($type === RefData::LICENCE_CATEGORY_GOODS_VEHICLE) {
-                $mainNav->shouldReceive('findOneById')->with('licence_bus')->andReturn(
-                    m::mock()->shouldReceive('setVisible')->with(0)->once()->getMock()
+                $mainNav->shouldAllowMockingMethod('findOneById')->expects('findOneById')->with('licence_bus')->andReturn(
+                    m::mock(AbstractPage::class)->shouldReceive('setVisible')->with(0)->once()->andReturnNull()->getMock()
                 )->getMock();
             }
 
-            $mainNav->shouldReceive('findOneById')->with('licence_surrender')->andReturn(
-                m::mock()->shouldReceive('setVisible')->with(0)->once()->getMock()
+            $mainNav->shouldAllowMockingMethod('findOneById')->expects('findOneById')->with('licence_surrender')->andReturn(
+                m::mock(AbstractPage::class)->shouldReceive('setVisible')->with(0)->once()->andReturnNull()->getMock()
             )->getMock();
         } else {
             if ($type === RefData::LICENCE_CATEGORY_GOODS_VEHICLE) {
                 $mockLicenceBusMenu = m::mock(AbstractPage::class);
-                $mockLicenceBusMenu->shouldReceive('setVisible')->with(0)->once()->getMock();
-                $mainNav->shouldReceive('findOneById')->with('licence_bus')->andReturn(
+                $mockLicenceBusMenu->shouldReceive('setVisible')->with(0)->once()->andReturnNull()->getMock();
+                $mainNav->shouldAllowMockingMethod('findOneById')->expects('findOneById')->with('licence_bus')->andReturn(
                     $mockLicenceBusMenu
                 );
             }
@@ -803,20 +814,21 @@ final class LicenceTest extends TestCase
 
         if ($type === RefData::LICENCE_CATEGORY_PSV) {
             $communityLicencesPage = m::mock(AbstractPage::class);
-            $communityLicencesPage->shouldReceive('getLabel')
+            $communityLicencesPage->expects('getLabel')->withNoArgs()
                 ->andReturn('licences.page');
             $communityLicencesPage->shouldReceive('setLabel')
                 ->with('licences.page.psv')
-                ->once();
+                ->once()
+                ->andReturnNull();
 
-            $mainNav->shouldReceive('findOneById')
+            $mainNav->shouldAllowMockingMethod('findOneById')->expects('findOneById')
                 ->with('licence_community_licences')
                 ->andReturn($communityLicencesPage);
 
             $mockIrhpPermitMenu = m::mock(AbstractPage::class);
-            $mockIrhpPermitMenu->expects('setVisible')->with(false);
+            $mockIrhpPermitMenu->expects('setVisible')->with(false)->andReturnNull();
 
-            $mainNav->expects('findOneById')->with('licence_irhp_permits')->andReturn(
+            $mainNav->shouldAllowMockingMethod('findOneById')->expects('findOneById')->with('licence_irhp_permits')->andReturn(
                 $mockIrhpPermitMenu
             );
         }
@@ -918,15 +930,16 @@ final class LicenceTest extends TestCase
         $this->onLicenceSetup($licenceId, $licence);
 
         $mockFtQueryResult = m::mock();
-        $mockFtQueryResult->expects('getResult')->once()->andReturn(['isEnabled' => true]);
-        $this->sut->getQueryService()->shouldReceive('send')->once('FT_QUERY')->once()->andReturn($mockFtQueryResult);
+        $mockFtQueryResult->expects('getResult')->withNoArgs()->once()->andReturn(['isEnabled' => true]);
+        $this->sut->getQueryService()->shouldReceive('send')
+            ->with('FT_QUERY')->once('FT_QUERY')->once()->andReturn($mockFtQueryResult);
 
         $this->sut->getAnnotationBuilderService()
             ->shouldReceive('createQuery')
             ->with(m::type(\Dvsa\Olcs\Transfer\Query\Messaging\Messages\UnreadCountByLicenceAndRoles::class))
             ->once()
             ->andReturnUsing(
-                function ($dto) use ($licenceId) {
+                function (UnreadCountByLicenceAndRoles $dto) use ($licenceId) {
                     $this->assertSame([
                         'licence' => $licenceId,
                         'roles' => [
@@ -942,8 +955,8 @@ final class LicenceTest extends TestCase
             );
 
         $mockCountResult = m::mock(Response::class);
-        $mockCountResult->shouldReceive('isOk')->once()->andReturn(true);
-        $mockCountResult->shouldReceive('getResult')->once()->andReturn(['count' => $count = 1]);
+        $mockCountResult->shouldReceive('isOk')->withNoArgs()->once()->andReturn(true);
+        $mockCountResult->shouldReceive('getResult')->withNoArgs()->once()->andReturn(['count' => $count = 1]);
         $this->sut->getQueryService()->shouldReceive('send')->with('UNREAD_COUNT_QUERY')->once()->andReturn($mockCountResult);
 
         $mockSidebar = m::mock();
@@ -956,10 +969,12 @@ final class LicenceTest extends TestCase
         $mockPage = m::mock(Mvc::class);
         $mockPage->shouldReceive('setVisible')
                  ->once()
-                 ->with(true);
+                 ->with(true)
+                 ->andReturnNull();
         $mockPage->shouldReceive('set')
                  ->once()
-                 ->with('unreadLicenceConversationCount', 1);
+                 ->with('unreadLicenceConversationCount', 1)
+                 ->andReturnNull();
 
         $this->sut->getMainNavigationService()
                     ->shouldReceive('findBy')

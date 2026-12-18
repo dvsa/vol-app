@@ -48,7 +48,8 @@ final class MoroccoFieldsetPopulatorTest extends TestCase
 
         $fieldset->shouldReceive('add')
             ->with($noOfPermitsElementParams)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $moroccoFieldsetPopulator = new MoroccoFieldsetPopulator();
 

@@ -21,6 +21,6 @@ final class ValidationFailedTest extends TestCase
         $sut = new ValidationFailed($command, ['failure' => 'It failed!']);
 
         $this->assertSame($command, $sut->getCommand());
-        $this->assertEquals(['failure' => 'It failed!'], $sut->getMessages());
+        $this->assertSame(['failure' => 'It failed!'], $sut->getMessages());
     }
 }

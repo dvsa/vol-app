@@ -60,6 +60,6 @@ final class BilateralNoOfPermitsCombinedTotalElementTest extends TestCase
             ],
         ];
 
-        $this->assertEquals($expectedInputSpecification, $inputSpecification);
+        $this->assertSame($expectedInputSpecification, $inputSpecification);
     }
 }

@@ -21,7 +21,7 @@ final class ValidationSuccessfulTest extends TestCase
         $sut = new ValidationSuccessful($command, ['results' => 'Something valid'], ['some' => 'context']);
 
         $this->assertSame($command, $sut->getCommand());
-        $this->assertEquals(['results' => 'Something valid'], $sut->getResult());
-        $this->assertEquals(['some' => 'context'], $sut->getContext());
+        $this->assertSame(['results' => 'Something valid'], $sut->getResult());
+        $this->assertSame(['some' => 'context'], $sut->getContext());
     }
 }

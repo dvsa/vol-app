@@ -8,6 +8,7 @@ use Dvsa\Olcs\Api\Entity\Publication\PublicationLink;
 use Dvsa\Olcs\Api\Service\Publication\Context\PiHearing\PreviousHearingData;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Pi\Pi;
 
 /**
  * Class PreviousHearingDataTest
@@ -36,10 +37,12 @@ Test the previous hearing date filter')]
         $expectedOutput = new \ArrayObject($output);
 
         $publication = m::mock(PublicationLink::class);
-        $publication->shouldReceive('getPi->getId')->once()->andReturn($pi);
+        $piMock = m::mock(Pi::class);
+        $publication->expects('getPi')->withNoArgs()->andReturn($piMock);
+        $piMock->shouldReceive('getId')->withNoArgs()->once()->andReturn($pi);
 
         $piHearingResult = m::mock();
-        $piHearingResult->shouldReceive('serialize')
+        $piHearingResult->shouldReceive('serialize')->withNoArgs()
             ->andReturn(['hearingDate' => $previousAdjournedDate])
             ->once()
             ->getMock();

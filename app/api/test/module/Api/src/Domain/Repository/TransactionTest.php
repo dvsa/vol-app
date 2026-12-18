@@ -30,7 +30,7 @@ final class TransactionTest extends RepositoryTestCase
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn([$result]);
-        $this->em->expects('lock')->with($result, LockMode::OPTIMISTIC, 1);
+        $this->em->expects('lock')->with($result, LockMode::OPTIMISTIC, 1)->andReturnNull();
 
         $this->assertSame($result, $this->sut->fetchByReference($ref, Query::HYDRATE_OBJECT, 1));
 
@@ -49,10 +49,10 @@ final class TransactionTest extends RepositoryTestCase
     {
         $qb = $this->createRealQb()->willReturn(['RESULTS']);
 
-        $this->em->shouldReceive('getReference')->andReturnUsing(
-            function ($class, $id) {
+        $this->em->shouldReceive('getReference')->twice()->andReturnUsing(
+            function (string $class, string $id) {
                 $reference = m::mock(RefData::class);
-                $reference->shouldReceive('getId')->andReturn($id);
+                $reference->expects('getId')->withNoArgs()->andReturn($id);
 
                 return $reference;
             }

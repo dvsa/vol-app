@@ -20,6 +20,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Transfer\Command\Application\ReviveApplication as Command;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Revive Application Test
@@ -39,32 +40,33 @@ final class ReviveApplicationTest extends AbstractCommandHandlerTestCase
     public function testHandleCommandWithNtu(): void
     {
         $status = m::mock(RefData::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(Application::APPLICATION_STATUS_NOT_TAKEN_UP);
 
         $command = Command::create(['id' => 532]);
 
         $licence = m::mock(Licence::class)
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(123);
 
         $application = m::mock(Application::class)->makePartial();
         $application->setId(1);
         $application->setLicence($licence->getMock());
 
-        $application->shouldReceive('getStatus')
+        $application->expects('getStatus')->withNoArgs()
             ->andReturn(
                 $status->getMock()
             );
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(532)
             ->andReturn($application);
 
         $this->repoMap['Application']->shouldReceive('save')
             ->once()
-            ->with(m::type(Application::class));
+            ->with(m::type(Application::class))
+            ->andReturnNull();
 
         $grantResult = new Result();
         $this->expectedSideEffect(Grant::class, ['id' => 123], $grantResult);
@@ -77,32 +79,33 @@ final class ReviveApplicationTest extends AbstractCommandHandlerTestCase
     public function testHandleCommandWithWithdrawn(): void
     {
         $status = m::mock(RefData::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(Application::APPLICATION_STATUS_WITHDRAWN);
 
         $command = Command::create(['id' => 532]);
 
         $licence = m::mock(Licence::class)
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(123);
 
         $application = m::mock(Application::class)->makePartial();
         $application->setId(1);
         $application->setLicence($licence->getMock());
 
-        $application->shouldReceive('getStatus')
+        $application->expects('getStatus')->withNoArgs()
             ->andReturn(
                 $status->getMock()
             );
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(532)
             ->andReturn($application);
 
         $this->repoMap['Application']->shouldReceive('save')
             ->once()
-            ->with(m::type(Application::class));
+            ->with(m::type(Application::class))
+            ->andReturnNull();
 
         $considerationResult = new Result();
         $this->expectedSideEffect(UnderConsideration::class, ['id' => 123], $considerationResult);

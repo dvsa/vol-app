@@ -21,6 +21,9 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\OlcsTest\Api\Entity\User as UserEntity;
+use Dvsa\Olcs\Api\Entity\User\User;
+use Doctrine\Common\Collections\ArrayCollection;
+use Dvsa\Olcs\Transfer\Query\Cases\ByLicence;
 
 /**
  * Unlicensed Cases Test
@@ -36,17 +39,11 @@ final class UnlicensedCasesTest extends QueryHandlerTestCase
         $this->mockRepo('Cases', CasesRepo::class);
 
         /** @var UserEntity $currentUser */
-        $currentUser = m::mock(UserEntity::class)->makePartial();
-        $currentUser->shouldReceive('isAnonymous')->andReturn(false);
-        $currentUser->shouldReceive('isSoleTrader')->andReturn(false);
+        $currentUser = m::mock(User::class)->makePartial();
 
         $this->mockedSmServices = [
-            AuthorizationService::class => m::mock(AuthorizationService::class)
-                ->shouldReceive('isGranted')->andReturn(false)->getMock(),
+            AuthorizationService::class => m::mock(AuthorizationService::class),
         ];
-
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
-            ->andReturn($currentUser);
 
         parent::setUp();
     }
@@ -69,23 +66,26 @@ final class UnlicensedCasesTest extends QueryHandlerTestCase
         $mockOrganisation = m::mock(OrganisationEntity::class)
             ->makePartial()
             ->shouldAllowMockingProtectedMethods();
-        $mockOrganisation->shouldReceive('getLicences->first->getId')->andReturn($licenceId);
-        $mockOrganisation->shouldReceive('getCalculatedBundleValues')->andReturn([]);
-        $mockOrganisation->shouldReceive('serialize')->andReturn(['id' => $organisationId]);
+        $licences = m::mock(ArrayCollection::class);
+        $mockOrganisation->expects('getLicences')->withNoArgs()->andReturn($licences);
+        $first = m::mock();
+        $licences->expects('first')->withNoArgs()->andReturn($first);
+        $first->expects('getId')->withNoArgs()->andReturn($licenceId);
+        $mockOrganisation->expects('serialize')->with([])->andReturn(['id' => $organisationId]);
 
-        $this->repoMap['Organisation']->shouldReceive('fetchUsingId')
+        $this->repoMap['Organisation']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockOrganisation);
 
         $this->repoMap['Cases']->shouldReceive('fetchList')
             ->with(
                 m::on(
-                    function ($query) use ($licenceId) {
-                        $this->assertEquals($licenceId, $query->getLicence());
-                        $this->assertEquals(1, $query->getPage());
-                        $this->assertEquals(10, $query->getLimit());
-                        $this->assertEquals('id', $query->getSort());
-                        $this->assertEquals('ASC', $query->getOrder());
+                    function (ByLicence $query) use ($licenceId) {
+                        $this->assertSame($licenceId, $query->getLicence());
+                        $this->assertSame(1, $query->getPage());
+                        $this->assertSame(10, $query->getLimit());
+                        $this->assertSame('id', $query->getSort());
+                        $this->assertSame('ASC', $query->getOrder());
                         return true;
                     }
                 ),
@@ -95,11 +95,11 @@ final class UnlicensedCasesTest extends QueryHandlerTestCase
             ->andReturn(
                 [
                     m::mock(CaseEntity::class)
-                        ->shouldReceive('serialize')
+                        ->expects('serialize')->with([])
                         ->andReturn(['id' => 1])
                         ->getMock(),
                     m::mock(CaseEntity::class)
-                        ->shouldReceive('serialize')
+                        ->expects('serialize')->with([])
                         ->andReturn(['id' => 2])
                         ->getMock(),
                 ]
@@ -122,6 +122,6 @@ final class UnlicensedCasesTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

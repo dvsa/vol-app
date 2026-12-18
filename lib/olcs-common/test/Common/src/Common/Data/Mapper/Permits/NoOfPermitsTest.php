@@ -67,77 +67,70 @@ final class NoOfPermitsTest extends TestCase
 
         $for2021Html = 'Number of permits for 2021<br>You cannot request any more permits. All 12 have been issued.';
 
-        $this->translationHelperService->shouldReceive('translateReplace')
-            ->with(
-                'permits.page.multilateral.no-of-permits.guidance',
-                [12]
-            )
-            ->andReturn($translatedGuidanceText);
-
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.no-of-permits.multiple-issued',
                 [4, 8]
             )
             ->andReturn($for2018Hint);
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.no-of-permits.one-issued',
                 [11]
             )
             ->andReturn($for2019Hint);
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.no-of-permits.none-issued',
                 [12]
             )
             ->andReturn($for2020Hint);
 
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.multilateral.no-of-permits.all-issued',
                 [2021, 12]
             )
             ->andReturn($for2021Html);
 
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.multilateral.no-of-permits.for-year',
                 [2018]
             )
             ->andReturn($label2018Html);
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.multilateral.no-of-permits.for-year',
                 [2019]
             )
             ->andReturn($label2019Html);
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.multilateral.no-of-permits.for-year',
                 [2020]
             )
             ->andReturn($label2020Html);
 
-        $this->translationHelperService->shouldReceive('translate')
+        $this->translationHelperService->expects('translate')
             ->with('permits.page.multilateral.no-of-permits.permit-fees')
             ->andReturn('Permit fees:');
 
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.multilateral.no-of-permits.fee-per-year',
                 [100, 2020]
             )
             ->andReturn('<strong>£100</strong> per permit required for use in 2020.');
 
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.multilateral.no-of-permits.fee-per-year',
                 [133, 2019]
             )
             ->andReturn('<strong>£133</strong> per permit required for use in 2019.');
 
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.multilateral.no-of-permits.fee-per-year',
                 [166, 2018]
@@ -239,57 +232,57 @@ final class NoOfPermitsTest extends TestCase
         $element2018 = $permitsRequiredElements['2018'];
         $this->assertInstanceOf(NoOfPermitsElement::class, $element2018);
         $this->assertSame($label2018Html, $element2018->getLabel());
-        $this->assertEquals($for2018Hint, $element2018->getOption('hint'));
-        $this->assertEquals('govuk-hint', $element2018->getOption('hint-class'));
-        $this->assertEquals('2018', $element2018->getAttribute('id'));
+        $this->assertSame($for2018Hint, $element2018->getOption('hint'));
+        $this->assertSame('govuk-hint', $element2018->getOption('hint-class'));
+        $this->assertSame('2018', $element2018->getAttribute('id'));
         $this->assertNull($element2018->getValue());
 
         $element2019 = $permitsRequiredElements['2019'];
         $this->assertInstanceOf(NoOfPermitsElement::class, $element2019);
         $this->assertSame($label2019Html, $element2019->getLabel());
-        $this->assertEquals($for2019Hint, $element2019->getOption('hint'));
-        $this->assertEquals('govuk-hint', $element2019->getOption('hint-class'));
-        $this->assertEquals('2019', $element2019->getAttribute('id'));
-        $this->assertEquals(3, $element2019->getValue());
+        $this->assertSame($for2019Hint, $element2019->getOption('hint'));
+        $this->assertSame('govuk-hint', $element2019->getOption('hint-class'));
+        $this->assertSame('2019', $element2019->getAttribute('id'));
+        $this->assertSame(3, $element2019->getValue());
 
         $element2020 = $permitsRequiredElements['2020'];
         $this->assertInstanceOf(NoOfPermitsElement::class, $element2020);
         $this->assertSame($label2020Html, $element2020->getLabel());
-        $this->assertEquals($for2020Hint, $element2020->getOption('hint'));
-        $this->assertEquals('govuk-hint', $element2020->getOption('hint-class'));
-        $this->assertEquals('2020', $element2020->getAttribute('id'));
-        $this->assertEquals(7, $element2020->getValue());
+        $this->assertSame($for2020Hint, $element2020->getOption('hint'));
+        $this->assertSame('govuk-hint', $element2020->getOption('hint-class'));
+        $this->assertSame('2020', $element2020->getAttribute('id'));
+        $this->assertSame(7, $element2020->getValue());
 
         $element2021 = $permitsRequiredElements['2021'];
         $this->assertInstanceOf(HtmlElement::class, $element2021);
-        $this->assertEquals('<p class="no-more-available">' . $for2021Html . '</p>', $element2021->getValue());
+        $this->assertSame('<p class="no-more-available">' . $for2021Html . '</p>', $element2021->getValue());
 
         $this->assertArrayHasKey('Submit', $formFieldsets);
         $submitFieldsetElements = $formFieldsets['Submit']->getElements();
         $this->assertSame(['SubmitButton', 'SaveAndReturnButton'], array_keys($submitFieldsetElements));
 
         $submitButton = $submitFieldsetElements['SubmitButton'];
-        $this->assertEquals(
+        $this->assertSame(
             'SubmitButton',
             $submitButton->getName()
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Save and continue',
             $submitButton->getValue()
         );
 
         $saveAndReturnButton = $submitFieldsetElements['SaveAndReturnButton'];
-        $this->assertEquals(
+        $this->assertSame(
             'SaveAndReturnButton',
             $saveAndReturnButton->getName()
         );
-        $this->assertEquals(
+        $this->assertSame(
             'Save and return to overview',
             $saveAndReturnButton->getValue()
         );
 
         $this->assertArrayHasKey('guidance', $data);
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'value' => $translatedGuidanceText,
                 'disableHtmlEscape' => true
@@ -298,13 +291,13 @@ final class NoOfPermitsTest extends TestCase
         );
 
         $this->assertArrayHasKey('browserTitle', $data);
-        $this->assertEquals(
+        $this->assertSame(
             'permits.page.multilateral.no-of-permits.browser.title',
             $data['browserTitle']
         );
 
         $this->assertArrayHasKey('question', $data);
-        $this->assertEquals(
+        $this->assertSame(
             'permits.page.multilateral.no-of-permits.question',
             $data['question']
         );
@@ -320,26 +313,19 @@ final class NoOfPermitsTest extends TestCase
         $for2019Html = 'Number of permits for 2019<br>You cannot request any more permits. All 12 have been issued.';
         $for2020Html = 'Number of permits for 2020<br>You cannot request any more permits. All 12 have been issued.';
 
-        $this->translationHelperService->shouldReceive('translateReplace')
-            ->with(
-                'permits.page.multilateral.no-of-permits.guidance',
-                [12]
-            )
-            ->andReturn($translatedGuidanceText);
-
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.multilateral.no-of-permits.all-issued',
                 [2018, 12]
             )
             ->andReturn($for2018Html);
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.multilateral.no-of-permits.all-issued',
                 [2019, 12]
             )
             ->andReturn($for2019Html);
-        $this->translationHelperService->shouldReceive('translateReplace')
+        $this->translationHelperService->expects('translateReplace')
             ->with(
                 'permits.page.multilateral.no-of-permits.all-issued',
                 [2020, 12]
@@ -422,32 +408,32 @@ final class NoOfPermitsTest extends TestCase
 
         $element2018 = $permitsRequiredElements['2018'];
         $this->assertInstanceOf(HtmlElement::class, $element2018);
-        $this->assertEquals('<p class="no-more-available">' . $for2018Html . '</p>', $element2018->getValue());
+        $this->assertSame('<p class="no-more-available">' . $for2018Html . '</p>', $element2018->getValue());
 
         $element2019 = $permitsRequiredElements['2019'];
         $this->assertInstanceOf(HtmlElement::class, $element2019);
-        $this->assertEquals('<p class="no-more-available">' . $for2019Html . '</p>', $element2019->getValue());
+        $this->assertSame('<p class="no-more-available">' . $for2019Html . '</p>', $element2019->getValue());
 
         $element2020 = $permitsRequiredElements['2020'];
         $this->assertInstanceOf(HtmlElement::class, $element2020);
-        $this->assertEquals('<p class="no-more-available">' . $for2020Html . '</p>', $element2020->getValue());
+        $this->assertSame('<p class="no-more-available">' . $for2020Html . '</p>', $element2020->getValue());
 
         $this->assertArrayHasKey('Submit', $formFieldsets);
         $submitFieldsetElements = $formFieldsets['Submit']->getElements();
         $this->assertSame(['SaveAndReturnButton'], array_keys($submitFieldsetElements));
 
         $saveAndReturnButton = $submitFieldsetElements['SaveAndReturnButton'];
-        $this->assertEquals(
+        $this->assertSame(
             'CancelButton',
             $saveAndReturnButton->getName()
         );
-        $this->assertEquals(
+        $this->assertSame(
             'permits.page.no-of-permits.button.cancel',
             $saveAndReturnButton->getValue()
         );
 
         $this->assertArrayHasKey('guidance', $data);
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'value' => 'permits.page.multilateral.no-of-permits.maximum-authorised.guidance',
                 'disableHtmlEscape' => true
@@ -456,13 +442,13 @@ final class NoOfPermitsTest extends TestCase
         );
 
         $this->assertArrayHasKey('browserTitle', $data);
-        $this->assertEquals(
+        $this->assertSame(
             'permits.page.multilateral.no-of-permits.maximum-authorised.browser.title',
             $data['browserTitle']
         );
 
         $this->assertArrayHasKey('question', $data);
-        $this->assertEquals(
+        $this->assertSame(
             'permits.page.multilateral.no-of-permits.maximum-authorised.question',
             $data['question']
         );

@@ -11,6 +11,7 @@ use Laminas\Http\Response;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Logging\Log\Logger;
+use Laminas\Http\Client\Adapter\AdapterInterface;
 
 /**
  * Class InrClientTest
@@ -33,18 +34,18 @@ final class InrClientTest extends MockeryTestCase
         $requestBody = 'xml';
 
         $mockRequest = m::mock(Request::class);
-        $mockRequest->shouldReceive('setContent')->once()->with($requestBody);
-        $mockRequest->shouldReceive('setMethod')->once()->with(Request::METHOD_POST);
-        $mockRequest->shouldReceive('toString')->once();
+        $mockRequest->shouldReceive('setContent')->once()->with($requestBody)->andReturnNull();
+        $mockRequest->shouldReceive('setMethod')->once()->with(Request::METHOD_POST)->andReturnNull();
+        $mockRequest->shouldReceive('toString')->withNoArgs()->once()->andReturnNull();
 
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('getStatusCode')->andReturn($statusCode);
-        $mockResponse->shouldReceive('toString')->once();
+        $mockResponse->shouldReceive('getStatusCode')->withNoArgs()->twice()->andReturn($statusCode);
+        $mockResponse->shouldReceive('toString')->withNoArgs()->once()->andReturnNull();
 
         $mockClient = m::mock(RestClient::class);
-        $mockClient->shouldReceive('setEncType')->once()->with('text/xml');
-        $mockClient->shouldReceive('getRequest')->times(3)->andReturn($mockRequest);
-        $mockClient->shouldReceive('send')->once()->andReturn($mockResponse);
+        $mockClient->shouldReceive('setEncType')->once()->with('text/xml')->andReturnNull();
+        $mockClient->shouldReceive('getRequest')->withNoArgs()->times(3)->andReturn($mockRequest);
+        $mockClient->shouldReceive('send')->withNoArgs()->once()->andReturn($mockResponse);
 
         $sut = new InrClient($mockClient);
 
@@ -54,7 +55,9 @@ final class InrClientTest extends MockeryTestCase
     public function testClose(): void
     {
         $mockRestClient = m::mock(RestClient::class);
-        $mockRestClient->shouldReceive('getAdapter->close')->once()->withNoArgs();
+        $adapter = m::mock(AdapterInterface::class);
+        $mockRestClient->expects('getAdapter')->withNoArgs()->andReturn($adapter);
+        $adapter->shouldReceive('close')->once()->withNoArgs()->andReturnNull();
 
         $sut = new InrClient($mockRestClient);
         $sut->close();
@@ -64,6 +67,6 @@ final class InrClientTest extends MockeryTestCase
     {
         $mockRestClient = m::mock(RestClient::class);
         $sut = new InrClient($mockRestClient);
-        $this->assertEquals($mockRestClient, $sut->getRestClient());
+        $this->assertSame($mockRestClient, $sut->getRestClient());
     }
 }

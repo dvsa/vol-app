@@ -116,7 +116,7 @@ final class UpdateIrfoDetailsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $this->references[Country::class][$data['irfoNationality']],
@@ -207,11 +207,11 @@ final class UpdateIrfoDetailsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('updated partner', $savedIrfoPartners[0]->getName());
-        $this->assertEquals('new partner', $savedIrfoPartners[1]->getName());
-        $this->assertEquals('deleted partner', $deletedIrfoPartners[0]->getName());
+        $this->assertSame('updated partner', $savedIrfoPartners[0]->getName());
+        $this->assertSame('new partner', $savedIrfoPartners[1]->getName());
+        $this->assertSame('deleted partner', $deletedIrfoPartners[0]->getName());
     }
 
     public function testHandleCommandWithNewIrfoContactDetails(): void
@@ -285,13 +285,13 @@ final class UpdateIrfoDetailsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(
             \Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails::class,
             $savedOrganisation->getIrfoContactDetails()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $data['irfoContactDetails']['emailAddress'],
             $savedOrganisation->getIrfoContactDetails()->getEmailAddress()
         );
@@ -300,27 +300,27 @@ final class UpdateIrfoDetailsTest extends AbstractCommandHandlerTestCase
             \Dvsa\Olcs\Api\Entity\ContactDetails\Address::class,
             $savedOrganisation->getIrfoContactDetails()->getAddress()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $data['irfoContactDetails']['address']['addressLine1'],
             $savedOrganisation->getIrfoContactDetails()->getAddress()->getAddressLine1()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $data['irfoContactDetails']['address']['addressLine2'],
             $savedOrganisation->getIrfoContactDetails()->getAddress()->getAddressLine2()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $data['irfoContactDetails']['address']['addressLine3'],
             $savedOrganisation->getIrfoContactDetails()->getAddress()->getAddressLine3()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $data['irfoContactDetails']['address']['addressLine4'],
             $savedOrganisation->getIrfoContactDetails()->getAddress()->getAddressLine4()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $data['irfoContactDetails']['address']['town'],
             $savedOrganisation->getIrfoContactDetails()->getAddress()->getTown()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $data['irfoContactDetails']['address']['postcode'],
             $savedOrganisation->getIrfoContactDetails()->getAddress()->getPostcode()
         );
@@ -410,7 +410,7 @@ final class UpdateIrfoDetailsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             $irfoContactDetails,

@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Entity\Tm\TransportManager as TmEntity;
 use Dvsa\Olcs\Api\Service\Publication\Context\TransportManager\Person as Sut;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\ContactDetails\ContactDetails;
 
 /**
  * Class PersonTest
@@ -24,7 +25,7 @@ Test the transport manager name filter')]
         $id = 66;
 
         $mockPerson = m::mock(PersonEntity::class);
-        $mockPerson->shouldReceive('getId')->once()->andReturn($id);
+        $mockPerson->shouldReceive('getId')->withNoArgs()->once()->andReturn($id);
 
         $output = [
             'tmPeople' => [
@@ -35,10 +36,12 @@ Test the transport manager name filter')]
         $expectedOutput = new \ArrayObject($output);
 
         $mockTm = m::mock(TmEntity::class);
-        $mockTm->shouldReceive('getHomeCd->getPerson')->once()->andReturn($mockPerson);
+        $homeCd = m::mock(ContactDetails::class);
+        $mockTm->expects('getHomeCd')->withNoArgs()->andReturn($homeCd);
+        $homeCd->shouldReceive('getPerson')->withNoArgs()->once()->andReturn($mockPerson);
 
         $publication = m::mock(PublicationLink::class);
-        $publication->shouldReceive('getTransportManager')->once()->andReturn($mockTm);
+        $publication->shouldReceive('getTransportManager')->withNoArgs()->once()->andReturn($mockTm);
 
         $sut = new Sut(m::mock(\Dvsa\Olcs\Api\Domain\QueryHandlerManager::class));
         $this->assertEquals($expectedOutput, $sut->provide($publication, new \ArrayObject()));

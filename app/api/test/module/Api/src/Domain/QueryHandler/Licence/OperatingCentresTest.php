@@ -13,7 +13,6 @@ namespace Dvsa\OlcsTest\Api\Domain\QueryHandler\Licence;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea;
 use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficAreaEnforcementArea;
-use Dvsa\Olcs\Api\Entity\User\Permission;
 use Dvsa\Olcs\Api\Entity\EnforcementArea\EnforcementArea;
 use Mockery as m;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
@@ -22,6 +21,7 @@ use Dvsa\Olcs\Transfer\Query\Licence\OperatingCentres as Qry;
 use LmcRbacMvc\Service\AuthorizationService;
 use Dvsa\Olcs\Api\Domain\Repository;
 use Dvsa\OlcsTest\Api\Entity\User as UserEntity;
+use Dvsa\Olcs\Api\Entity\User\User;
 
 /**
  * Operating Centres Test
@@ -39,16 +39,12 @@ final class OperatingCentresTest extends QueryHandlerTestCase
         $this->mockRepo('Document', Repository\Document::class);
 
         /** @var UserEntity $currentUser */
-        $currentUser = m::mock(UserEntity::class)->makePartial();
-        $currentUser->shouldReceive('isAnonymous')->andReturn(false);
+        $currentUser = m::mock(User::class)->makePartial();
 
         $this->mockedSmServices = [
             AuthorizationService::class => m::mock(AuthorizationService::class)
-                ->shouldReceive('isGranted')->andReturn(false)->getMock(),
+                ->expects('isGranted')->with('selfserve-user', null)->andReturn(false)->getMock(),
         ];
-
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
-            ->andReturn($currentUser);
 
         parent::setUp();
     }
@@ -64,29 +60,25 @@ final class OperatingCentresTest extends QueryHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('serialize')->with($bundle)->andReturn(['foo' => 'bar']);
-        $licence->shouldReceive('isPsv')->andReturn(false);
-        $licence->shouldReceive('canHaveCommunityLicences')->andReturn(true);
+        $licence->expects('serialize')->with($bundle)->andReturn(['foo' => 'bar']);
+        $licence->expects('isPsv')->withNoArgs()->andReturn(false);
+        $licence->expects('canHaveCommunityLicences')->withNoArgs()->andReturn(true);
         $licence->setId(111);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($licence);
 
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('fetchByLicenceIdForOperatingCentres')
+        $this->repoMap['LicenceOperatingCentre']->expects('fetchByLicenceIdForOperatingCentres')
             ->with(111, $query)
             ->andReturn(['a', 'b']);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::SELFSERVE_USER, null)
-            ->andReturn(true);
-
-        $this->repoMap['TrafficArea']->shouldReceive('getValueOptions')
+        $this->repoMap['TrafficArea']->expects('getValueOptions')->withNoArgs()
             ->andReturn(['foo' => 'bar']);
 
         $documents = [];
 
-        $this->repoMap['Document']->shouldReceive('fetchUnlinkedOcDocumentsForEntity')
+        $this->repoMap['Document']->expects('fetchUnlinkedOcDocumentsForEntity')
             ->with($licence)
             ->andReturn($documents);
 
@@ -105,7 +97,7 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             'documents' => []
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 
     public function testHandleQueryWithTa(): void
@@ -136,30 +128,26 @@ final class OperatingCentresTest extends QueryHandlerTestCase
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
-        $licence->shouldReceive('serialize')->with($bundle)->andReturn(['foo' => 'bar']);
-        $licence->shouldReceive('isPsv')->andReturn(false);
-        $licence->shouldReceive('canHaveCommunityLicences')->andReturn(true);
+        $licence->expects('serialize')->with($bundle)->andReturn(['foo' => 'bar']);
+        $licence->expects('isPsv')->withNoArgs()->andReturn(false);
+        $licence->expects('canHaveCommunityLicences')->withNoArgs()->andReturn(true);
         $licence->setId(111);
         $licence->setTrafficArea($ta);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($licence);
 
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('fetchByLicenceIdForOperatingCentres')
+        $this->repoMap['LicenceOperatingCentre']->expects('fetchByLicenceIdForOperatingCentres')
             ->with(111, $query)
             ->andReturn(['a', 'b']);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::SELFSERVE_USER, null)
-            ->andReturn(true);
-
-        $this->repoMap['TrafficArea']->shouldReceive('getValueOptions')
+        $this->repoMap['TrafficArea']->expects('getValueOptions')->withNoArgs()
             ->andReturn(['foo' => 'bar']);
 
         $documents = [];
 
-        $this->repoMap['Document']->shouldReceive('fetchUnlinkedOcDocumentsForEntity')
+        $this->repoMap['Document']->expects('fetchUnlinkedOcDocumentsForEntity')
             ->with($licence)
             ->andReturn($documents);
 
@@ -178,6 +166,6 @@ final class OperatingCentresTest extends QueryHandlerTestCase
             'documents' => []
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

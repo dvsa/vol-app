@@ -10,13 +10,14 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Custom\Bilateral\StandardAndCabot
 use Dvsa\Olcs\Api\Service\Qa\Structure\Element\ElementInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
 
 /**
  * StandardAndCabotageAnswerSummaryProviderTest
  */
 final class StandardAndCabotageAnswerSummaryProviderTest extends MockeryTestCase
 {
-    private $sut;
+    private StandardAndCabotageAnswerSummaryProvider $sut;
 
     #[\Override]
     public function setUp(): void
@@ -26,7 +27,7 @@ final class StandardAndCabotageAnswerSummaryProviderTest extends MockeryTestCase
 
     public function testGetTemplateName(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             'bilateral-standard-and-cabotage',
             $this->sut->getTemplateName()
         );
@@ -36,13 +37,15 @@ final class StandardAndCabotageAnswerSummaryProviderTest extends MockeryTestCase
     public function testGetTemplateVariables(mixed $cabotageSelection, mixed $isSnapshot, mixed $expectedTemplateVariables): void
     {
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity->getBilateralCabotageSelection')
+        $qaEntity = m::mock(IrhpPermitApplication::class);
+        $qaContext->expects('getQaEntity')->withNoArgs()->andReturn($qaEntity);
+        $qaEntity->expects('getBilateralCabotageSelection')
             ->withNoArgs()
             ->andReturn($cabotageSelection);
 
         $element = m::mock(ElementInterface::class);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedTemplateVariables,
             $this->sut->getTemplateVariables($qaContext, $element, $isSnapshot)
         );

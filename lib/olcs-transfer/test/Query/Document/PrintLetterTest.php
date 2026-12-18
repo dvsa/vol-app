@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Query\Document\PrintLetter;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\Document\PrintLetter::class)]
 final class PrintLetterTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $qry = PrintLetter::create(
             [
@@ -17,6 +17,6 @@ final class PrintLetterTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals('unit_id', $qry->getId());
+        $this->assertSame('unit_id', $qry->getId());
     }
 }

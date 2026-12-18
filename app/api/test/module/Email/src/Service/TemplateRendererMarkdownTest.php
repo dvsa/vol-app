@@ -146,7 +146,7 @@ final class TemplateRendererMarkdownTest extends MockeryTestCase
         $renderer = m::mock(StrategySelectingViewRenderer::class);
         $renderer->shouldReceive('render')
             ->once()
-            ->with('en_GB', 'plain', 'default', m::on(fn($args) => is_array($args) && ($args['content'] ?? '') === 'plain content'))
+            ->with('en_GB', 'plain', 'default', m::on(fn(array $args) => is_array($args) && ($args['content'] ?? '') === 'plain content'))
             ->andReturn('wrapped plain');
         $renderer->shouldReceive('render')
             ->once()
@@ -154,7 +154,7 @@ final class TemplateRendererMarkdownTest extends MockeryTestCase
             ->andReturn('plain content');
         $renderer->shouldReceive('render')
             ->once()
-            ->with('en_GB', 'html', 'default', m::on(fn($args) => is_array($args) && ($args['content'] ?? '') === 'html content'))
+            ->with('en_GB', 'html', 'default', m::on(fn(array $args) => is_array($args) && ($args['content'] ?? '') === 'html content'))
             ->andReturn('wrapped html');
         $renderer->shouldReceive('render')
             ->once()

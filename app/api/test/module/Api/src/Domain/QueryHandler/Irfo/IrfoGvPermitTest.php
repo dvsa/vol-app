@@ -38,24 +38,24 @@ final class IrfoGvPermitTest extends QueryHandlerTestCase
         $fees = [m::mock(FeeEntity::class)];
 
         $irfoGvPermit = m::mock(IrfoGvPermitEntity::class)->makePartial();
-        $irfoGvPermit->shouldReceive('serialize')
+        $irfoGvPermit->expects('serialize')->with(['irfoGvPermitType'])
             ->andReturn(['foo'])
             ->shouldReceive('isApprovable')
-            ->with($fees)
+            ->with($fees)->once()
             ->andReturn(true)
-            ->shouldReceive('isGeneratable')
+            ->shouldReceive('isGeneratable')->withNoArgs()->once()
             ->andReturn(false);
 
-        $this->repoMap['IrfoGvPermit']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrfoGvPermit']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($irfoGvPermit);
 
-        $this->repoMap['Fee']->shouldReceive('fetchFeesByIrfoGvPermitId')
+        $this->repoMap['Fee']->expects('fetchFeesByIrfoGvPermitId')
             ->with(111)
             ->andReturn($fees);
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals(['foo', 'isApprovable' => true, 'isGeneratable' => false], $result->serialize());
+        $this->assertSame(['foo', 'isApprovable' => true, 'isGeneratable' => false], $result->serialize());
     }
 }

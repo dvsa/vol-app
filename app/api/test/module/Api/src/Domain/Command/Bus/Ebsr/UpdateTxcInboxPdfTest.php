@@ -27,8 +27,8 @@ final class UpdateTxcInboxPdfTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals($id, $command->getId());
-        $this->assertEquals($document, $command->getDocument());
-        $this->assertEquals($pdfType, $command->getPdfType());
+        $this->assertSame($id, $command->getId());
+        $this->assertSame($document, $command->getDocument());
+        $this->assertSame($pdfType, $command->getPdfType());
     }
 }

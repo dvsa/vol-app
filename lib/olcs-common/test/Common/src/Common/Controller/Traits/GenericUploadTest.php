@@ -34,8 +34,8 @@ final class GenericUploadTest extends MockeryTestCase
     public function testUploadFile($fileData, $data, $expect): void
     {
         $this->mockResp
-            ->shouldReceive('isOk')->andReturn(true)
-            ->shouldReceive('isClientError')->andReturn(false);
+            ->expects('isOk')->withNoArgs()->andReturn(true)
+            ->shouldReceive('isClientError')->withNoArgs()->once()->andReturn(false);
 
         $this->assertTrue($this->sut->callUploadFile($fileData, $data));
 
@@ -43,7 +43,7 @@ final class GenericUploadTest extends MockeryTestCase
         $dto = $this->sut->stubResponse->dto;
         $this->assertInstanceOf(TransferCmd\Document\Upload::class, $dto);
 
-        $this->assertEquals($expect['fileName'], $dto->getFilename());
+        $this->assertSame($expect['fileName'], $dto->getFilename());
         $this->assertInstanceOf(FileContent::class, $dto->getContent());
     }
 
@@ -95,8 +95,8 @@ final class GenericUploadTest extends MockeryTestCase
         $this->expectException(\Exception::class);
 
         $this->mockResp
-            ->shouldReceive('isOk')->andReturn(false)
-            ->shouldReceive('isClientError')->andReturn(false);
+            ->expects('isOk')->withNoArgs()->andReturn(false)
+            ->shouldReceive('isClientError')->withNoArgs()->once()->andReturn(false);
 
         $fileData = [
             'name' => 'unit_Name2',
@@ -110,8 +110,8 @@ final class GenericUploadTest extends MockeryTestCase
         $this->expectException(InvalidMimeException::class);
 
         $this->mockResp
-            ->shouldReceive('isClientError')->andReturn(true)
-            ->shouldReceive('getResult')->andReturn(
+            ->expects('isClientError')->withNoArgs()->andReturn(true)
+            ->getMock()->shouldAllowMockingMethod('getResult')->shouldReceive('getResult')->withNoArgs()->once()->andReturn(
                 [
                     'messages' => [
                         'ERR_MIME' => 'NOT_EXPECT_ERROR_MESSAGE',
@@ -133,8 +133,8 @@ final class GenericUploadTest extends MockeryTestCase
         $this->expectExceptionMessage('EXPECT_ERROR_MESSAGE');
 
         $this->mockResp
-            ->shouldReceive('isClientError')->andReturn(true)
-            ->shouldReceive('getResult')->andReturn(
+            ->expects('isClientError')->withNoArgs()->andReturn(true)
+            ->getMock()->shouldAllowMockingMethod('getResult')->shouldReceive('getResult')->withNoArgs()->once()->andReturn(
                 [
                     'messages' => [
                         'ERR_EBSR_MIME' => 'EXPECT_ERROR_MESSAGE',
@@ -153,12 +153,12 @@ final class GenericUploadTest extends MockeryTestCase
     public function testDeleteFile(): void
     {
         $this->sut->stubResponse = m::mock()->makePartial();
-        $this->sut->stubResponse->shouldReceive('isOk')
+        $this->sut->stubResponse->expects('isOk')->withNoArgs()
             ->andReturn(true);
 
         $this->assertTrue($this->sut->callDeleteFile(123));
 
         $this->assertInstanceOf(TransferCmd\Document\DeleteDocument::class, $this->sut->stubResponse->dto);
-        $this->assertEquals(123, $this->sut->stubResponse->dto->getId());
+        $this->assertSame(123, $this->sut->stubResponse->dto->getId());
     }
 }

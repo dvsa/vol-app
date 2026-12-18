@@ -52,6 +52,7 @@ final class PrepareContinuationsTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('setStatus')
             ->with($this->refData[ContinuationDetaillEntityService::STATUS_PRINTING])
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['ContinuationDetail']
@@ -62,6 +63,7 @@ final class PrepareContinuationsTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockContinuationDetail)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $queueLettersResult = new Result();
@@ -80,7 +82,7 @@ final class PrepareContinuationsTest extends AbstractCommandHandlerTestCase
             'Queue created',
             'All letters queued'
         ];
-        $this->assertEquals($messages, $result->getMessages());
-        $this->assertEquals(['queue' => 1], $result->getIds());
+        $this->assertSame($messages, $result->getMessages());
+        $this->assertSame(['queue' => 1], $result->getIds());
     }
 }

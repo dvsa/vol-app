@@ -16,7 +16,7 @@ final class MemberStateCodeTest extends \PHPUnit\Framework\TestCase
             'memberStateCode' => $value,
         ];
 
-        $this->assertEquals([
+        $this->assertSame([
             'memberStateCode' => $expect,
         ], new MemberStateCode()->filter($value));
     }

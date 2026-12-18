@@ -17,5 +17,5 @@ final class TerminateTest extends AbstractUpdateDefinedValueTestCase
     protected $definedValue = IrhpInterface::STATUS_TERMINATED;
     protected $entityClass = IrhpApplication::class;
     protected $repoClass = IrhpApplicationRepo::class;
-    protected $sutClass = Terminate::class;
+    protected string $sutClass = Terminate::class;
 }

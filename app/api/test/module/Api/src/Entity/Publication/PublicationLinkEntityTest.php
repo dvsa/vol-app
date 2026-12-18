@@ -73,9 +73,9 @@ final class PublicationLinkEntityTest extends EntityTester
 
         $entity->updateText($text1, $text2, $text3);
 
-        $this->assertEquals($text1, $entity->getText1());
-        $this->assertEquals($text2, $entity->getText2());
-        $this->assertEquals($text3, $entity->getText3());
+        $this->assertSame($text1, $entity->getText1());
+        $this->assertSame($text2, $entity->getText2());
+        $this->assertSame($text3, $entity->getText3());
     }
 
     /**
@@ -348,7 +348,7 @@ final class PublicationLinkEntityTest extends EntityTester
     private function getPublicationMock(mixed $canGenerate): mixed
     {
         $publicationMock = m::mock(PublicationEntity::class);
-        $publicationMock->shouldReceive('canGenerate')->once()->andReturn($canGenerate);
+        $publicationMock->shouldReceive('canGenerate')->withNoArgs()->once()->andReturn($canGenerate);
 
         return $publicationMock;
     }

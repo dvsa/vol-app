@@ -28,7 +28,7 @@ final class DocumentListTest extends QueryHandlerTestCase
         $query = Qry::create(['format' => 'FOO', 'application' => 1, 'hideUnsubmittedApplicationDocs' => 'Y']);
 
         $mockDocument = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->andReturn(['foo' => 'bar'])
             ->once()
             ->getMock();
@@ -39,7 +39,7 @@ final class DocumentListTest extends QueryHandlerTestCase
             ->shouldReceive('hasRows')->once()->andReturnUsing(
                 function (Qry $query) {
                     $this->assertNull($query->getCategory());
-                    $this->assertEquals([], $query->getDocumentSubCategory());
+                    $this->assertSame([], $query->getDocumentSubCategory());
                     $this->assertNull($query->getIsExternal());
                     $this->assertNull($query->getShowDocs());
                     $this->assertNull($query->getFormat());
@@ -56,7 +56,7 @@ final class DocumentListTest extends QueryHandlerTestCase
                 }
             );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => [['foo' => 'bar']],
                 'count' => 888,
@@ -72,7 +72,7 @@ final class DocumentListTest extends QueryHandlerTestCase
         $query = Qry::create(['format' => 'FOO']);
 
         $mockDocument = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->andReturn(['foo' => 'bar'])
             ->once()
             ->getMock();
@@ -83,7 +83,7 @@ final class DocumentListTest extends QueryHandlerTestCase
             ->shouldReceive('hasRows')->once()->andReturnUsing(
                 function (Qry $query) {
                     $this->assertNull($query->getCategory());
-                    $this->assertEquals([], $query->getDocumentSubCategory());
+                    $this->assertSame([], $query->getDocumentSubCategory());
                     $this->assertNull($query->getIsExternal());
                     $this->assertNull($query->getShowDocs());
                     $this->assertNull($query->getFormat());
@@ -92,7 +92,7 @@ final class DocumentListTest extends QueryHandlerTestCase
                 }
             );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => [['foo' => 'bar']],
                 'count' => 888,

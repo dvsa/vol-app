@@ -23,19 +23,19 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class QaContextGeneratorTest extends MockeryTestCase
 {
-    private $slug = 'removals-eligibility';
+    private string $slug = 'removals-eligibility';
 
-    private $irhpApplicationId = 77;
+    private int $irhpApplicationId = 77;
 
-    private $irhpPermitApplicationId = 123;
+    private int $irhpPermitApplicationId = 123;
 
-    private $qaEntity;
+    private QaEntityInterface&m\MockInterface $qaEntity;
 
-    private $applicationStepRepo;
+    private ApplicationStepRepo&m\MockInterface $applicationStepRepo;
 
-    private $qaContextFactory;
+    private QaContextFactory&m\MockInterface $qaContextFactory;
 
-    private $qaContextGenerator;
+    private QaContextGenerator $qaContextGenerator;
 
     #[\Override]
     public function setUp(): void
@@ -45,7 +45,7 @@ final class QaContextGeneratorTest extends MockeryTestCase
         $this->applicationStepRepo = m::mock(ApplicationStepRepo::class);
 
         $qaEntityProvider = m::mock(QaEntityProvider::class);
-        $qaEntityProvider->shouldReceive('get')
+        $qaEntityProvider->expects('get')
             ->with($this->irhpApplicationId, $this->irhpPermitApplicationId)
             ->andReturn($this->qaEntity);
 
@@ -66,34 +66,34 @@ final class QaContextGeneratorTest extends MockeryTestCase
         $applicationPathId = 44;
 
         $applicationPath = m::mock(ApplicationPath::class);
-        $applicationPath->shouldReceive('getId')
+        $applicationPath->expects('getId')->withNoArgs()
             ->andReturn($applicationPathId);
 
-        $this->qaEntity->shouldReceive('isApplicationPathEnabled')
+        $this->qaEntity->expects('isApplicationPathEnabled')
             ->withNoArgs()
             ->andReturnTrue();
-        $this->qaEntity->shouldReceive('isNotYetSubmitted')
+        $this->qaEntity->expects('isNotYetSubmitted')
             ->withNoArgs()
             ->andReturnTrue();
         $this->qaEntity->shouldReceive('getAnswer')
             ->with($previousApplicationStep)
             ->andReturn($qaEntityAnswer);
-        $this->qaEntity->shouldReceive('getActiveApplicationPath')
+        $this->qaEntity->expects('getActiveApplicationPath')
             ->withNoArgs()
             ->andReturn($applicationPath);
 
         $applicationStep = m::mock(ApplicationStep::class);
-        $applicationStep->shouldReceive('getPreviousApplicationStep')
+        $applicationStep->expects('getPreviousApplicationStep')
             ->withNoArgs()
             ->andReturn($previousApplicationStep);
 
-        $this->applicationStepRepo->shouldReceive('fetchByApplicationPathIdAndSlug')
+        $this->applicationStepRepo->expects('fetchByApplicationPathIdAndSlug')
             ->with($applicationPathId, $this->slug)
             ->andReturn($applicationStep);
 
         $qaContext = m::mock(QaContext::class);
 
-        $this->qaContextFactory->shouldReceive('create')
+        $this->qaContextFactory->expects('create')
             ->with($applicationStep, $this->qaEntity)
             ->andReturn($qaContext);
 
@@ -117,7 +117,7 @@ final class QaContextGeneratorTest extends MockeryTestCase
         $this->expectException(ForbiddenException::class);
         $this->expectExceptionMessage(QaContextGenerator::ERR_QA_NOT_SUPPORTED);
 
-        $this->qaEntity->shouldReceive('isApplicationPathEnabled')
+        $this->qaEntity->expects('isApplicationPathEnabled')
             ->withNoArgs()
             ->andReturnFalse();
 
@@ -129,10 +129,10 @@ final class QaContextGeneratorTest extends MockeryTestCase
         $this->expectException(ForbiddenException::class);
         $this->expectExceptionMessage(QaContextGenerator::ERR_ALREADY_SUBMITTED);
 
-        $this->qaEntity->shouldReceive('isApplicationPathEnabled')
+        $this->qaEntity->expects('isApplicationPathEnabled')
             ->withNoArgs()
             ->andReturnTrue();
-        $this->qaEntity->shouldReceive('isNotYetSubmitted')
+        $this->qaEntity->expects('isNotYetSubmitted')
             ->withNoArgs()
             ->andReturnFalse();
 
@@ -147,30 +147,30 @@ final class QaContextGeneratorTest extends MockeryTestCase
         $applicationPathId = 44;
 
         $applicationPath = m::mock(ApplicationPath::class);
-        $applicationPath->shouldReceive('getId')
+        $applicationPath->expects('getId')->withNoArgs()
             ->andReturn($applicationPathId);
 
         $previousApplicationStep = m::mock(ApplicationStep::class);
 
-        $this->qaEntity->shouldReceive('isApplicationPathEnabled')
+        $this->qaEntity->expects('isApplicationPathEnabled')
             ->withNoArgs()
             ->andReturnTrue();
-        $this->qaEntity->shouldReceive('isNotYetSubmitted')
+        $this->qaEntity->expects('isNotYetSubmitted')
             ->withNoArgs()
             ->andReturnTrue();
-        $this->qaEntity->shouldReceive('getAnswer')
+        $this->qaEntity->expects('getAnswer')
             ->with($previousApplicationStep)
             ->andReturn(null);
-        $this->qaEntity->shouldReceive('getActiveApplicationPath')
+        $this->qaEntity->expects('getActiveApplicationPath')
             ->withNoArgs()
             ->andReturn($applicationPath);
 
         $applicationStep = m::mock(ApplicationStep::class);
-        $applicationStep->shouldReceive('getPreviousApplicationStep')
+        $applicationStep->expects('getPreviousApplicationStep')
             ->withNoArgs()
             ->andReturn($previousApplicationStep);
 
-        $this->applicationStepRepo->shouldReceive('fetchByApplicationPathIdAndSlug')
+        $this->applicationStepRepo->expects('fetchByApplicationPathIdAndSlug')
             ->with($applicationPathId, $this->slug)
             ->andReturn($applicationStep);
 

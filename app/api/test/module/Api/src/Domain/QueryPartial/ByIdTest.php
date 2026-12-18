@@ -11,6 +11,7 @@ declare(strict_types=1);
 namespace Dvsa\OlcsTest\Api\Domain\QueryPartial;
 
 use Dvsa\Olcs\Api\Domain\QueryPartial\ById;
+use Doctrine\ORM\Query\Expr;
 
 /**
  * By Id Test
@@ -31,7 +32,7 @@ final class ByIdTest extends QueryPartialTestCase
         $id = 111;
         $expr = \Mockery::mock(\Doctrine\ORM\Query\Expr\Comparison::class);
 
-        $this->qb->shouldReceive('getRootAliases')
+        $this->qb->expects('getRootAliases')->withNoArgs()
             ->andReturn(['a'])
             ->shouldReceive('andWhere')
             ->once()
@@ -40,12 +41,11 @@ final class ByIdTest extends QueryPartialTestCase
             ->shouldReceive('setParameter')
             ->once()
             ->with('byId', 111)
-            ->andReturnSelf()
-            ->shouldReceive('setMaxResults')
-            ->with(1)
             ->andReturnSelf();
 
-        $this->qb->shouldReceive('expr->eq')
+        $exprMock = \Mockery::mock(Expr::class);
+        $this->qb->expects('expr')->withNoArgs()->andReturn($exprMock);
+        $exprMock->expects('eq')
             ->with('a.id', ':byId')
             ->andReturn($expr);
 

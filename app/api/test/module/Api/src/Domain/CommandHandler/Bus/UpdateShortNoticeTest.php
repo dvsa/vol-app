@@ -47,15 +47,17 @@ final class UpdateShortNoticeTest extends AbstractCommandHandlerTestCase
         $shortNotice = m::mock(ShortNoticeEntity::class);
         $shortNotice->shouldReceive('update')
             ->once()
-            ->shouldReceive('getId')
+            ->andReturnNull()
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($id);
 
-        $this->repoMap['BusShortNotice']->shouldReceive('fetchUsingId')
+        $this->repoMap['BusShortNotice']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, $command->getVersion())
             ->andReturn($shortNotice)
             ->shouldReceive('save')
             ->with(m::type(ShortNoticeEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

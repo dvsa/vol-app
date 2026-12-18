@@ -36,27 +36,29 @@ final class NoOfPermitsAnswerSaverTest extends MockeryTestCase
         ];
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getApplicationStepEntity')
+        $qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStepEntity);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpApplicationEntity);
 
         $genericAnswerFetcher = m::mock(GenericAnswerFetcher::class);
-        $genericAnswerFetcher->shouldReceive('fetch')
+        $genericAnswerFetcher->expects('fetch')
             ->with($applicationStepEntity, $postData)
             ->andReturn($permitsRequired);
 
         $answerWriter = m::mock(AnswerWriter::class);
         $answerWriter->shouldReceive('write')
             ->with($irhpApplicationEntity, $permitsRequired)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $feeCreator = m::mock(FeeCreator::class);
         $feeCreator->shouldReceive('create')
             ->with($irhpApplicationEntity, $permitsRequired)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $noOfPermitsAnswerSaver = new NoOfPermitsAnswerSaver(
             $genericAnswerFetcher,

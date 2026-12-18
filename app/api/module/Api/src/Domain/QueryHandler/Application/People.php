@@ -5,7 +5,9 @@ namespace Dvsa\Olcs\Api\Domain\QueryHandler\Application;
 use Dvsa\Olcs\Api\Domain\QueryHandler\AbstractQueryHandler;
 use Dvsa\Olcs\Api\Domain\Repository;
 use Dvsa\Olcs\Api\Entity\Licence\Licence as LicenceEntity;
+use Dvsa\Olcs\Api\Service\CompaniesHouse\CompaniesHousePeople;
 use Dvsa\Olcs\Transfer\Query\QueryInterface;
+use Psr\Container\ContainerInterface;
 
 /**
  * People
@@ -17,6 +19,8 @@ class People extends AbstractQueryHandler
     protected $repoServiceName = 'Application';
 
     protected $extraRepos = ['ApplicationOrganisationPerson', 'OrganisationPerson', 'Person', 'Licence'];
+
+    private CompaniesHousePeople $companiesHousePeople;
 
     /**
      * Handle query
@@ -70,7 +74,19 @@ class People extends AbstractQueryHandler
                 'application-people' => $this->resultList($appOrgPersons, ['person', 'originalPerson']),
                 'hasMoreThanOneValidCurtailedOrSuspendedLicences' =>
                     is_array($licences) && count($licences) > 1,
+                'canImportFromCompaniesHouse' =>
+                    $this->companiesHousePeople->canImportFromCompaniesHouse($application),
+                'companiesHouseExplanationRequired' =>
+                    $this->companiesHousePeople->hasPeopleNotFromCompaniesHouse($application),
             ]
         );
+    }
+
+    #[\Override]
+    public function __invoke(ContainerInterface $container, $requestedName, ?array $options = null)
+    {
+        $this->companiesHousePeople = $container->get(CompaniesHousePeople::class);
+
+        return parent::__invoke($container, $requestedName, $options);
     }
 }

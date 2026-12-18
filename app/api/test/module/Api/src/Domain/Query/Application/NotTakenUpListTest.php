@@ -15,6 +15,6 @@ final class NotTakenUpListTest extends \PHPUnit\Framework\TestCase
     {
         $query = NotTakenUpList::create(['date' => 'foo']);
 
-        $this->assertEquals('foo', $query->getDate());
+        $this->assertSame('foo', $query->getDate());
     }
 }

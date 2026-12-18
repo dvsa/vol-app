@@ -40,28 +40,30 @@ final class SectorsAnswerSaverTest extends MockeryTestCase
             ->with($answerSectors)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getApplicationStepEntity')
+        $qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStep);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpApplication);
 
         $irhpApplicationRepo = m::mock(IrhpApplicationRepository::class);
-        $irhpApplicationRepo->shouldReceive('getReference')
+        $irhpApplicationRepo->expects('getReference')
             ->with(SectorsEntity::class, $answer)
             ->andReturn($answerSectors);
         $irhpApplicationRepo->shouldReceive('save')
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $genericAnswerFetcher = m::mock(GenericAnswerFetcher::class);
-        $genericAnswerFetcher->shouldReceive('fetch')
+        $genericAnswerFetcher->expects('fetch')
             ->with($applicationStep, $postData)
             ->andReturn($answer);
 

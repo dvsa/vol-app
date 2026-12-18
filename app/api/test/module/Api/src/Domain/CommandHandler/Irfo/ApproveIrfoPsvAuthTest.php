@@ -68,7 +68,7 @@ final class ApproveIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->repoMap['Fee']->shouldReceive('fetchFeesByIrfoPsvAuthId')
+        $this->repoMap['Fee']->expects('fetchFeesByIrfoPsvAuthId')
             ->with($id, true)
             ->andReturn(['FEE']);
 
@@ -78,18 +78,21 @@ final class ApproveIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
         $irfoPsvAuth
             ->shouldReceive('update')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('approve')
             ->once()
             ->with($this->refData[IrfoPsvAuthEntity::STATUS_APPROVED], ['FEE'])
-            ->shouldReceive('getId')
+            ->andReturnNull()
+            ->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($id);
 
-        $this->repoMap['IrfoPsvAuth']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrfoPsvAuth']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 2)
             ->andReturn($irfoPsvAuth)
             ->shouldReceive('save')
             ->with(m::type(IrfoPsvAuthEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

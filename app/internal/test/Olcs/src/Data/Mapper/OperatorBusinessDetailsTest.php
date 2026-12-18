@@ -27,7 +27,7 @@ final class OperatorBusinessDetailsTest extends MockeryTestCase
 
         $expected = ['general' => ['error4']];
 
-        $this->assertEquals($expected, Sut::mapFromErrors($mockForm, $errors));
+        $this->assertSame($expected, Sut::mapFromErrors($mockForm, $errors));
     }
 
     public function testMapFromForm(): void

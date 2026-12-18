@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Domain\Repository;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Dvsa\Olcs\Transfer\Query\DataRetention\GetProcessedList as Query;
 use Dvsa\Olcs\Api\Domain\QueryHandler\Result;
+use DateTime;
 
 /**
  * Class GetProcessedListTest
@@ -29,10 +30,10 @@ final class GetProcessedListTest extends QueryHandlerTestCase
 
         $this->repoMap['DataRetention']->shouldReceive('fetchAllProcessedForRule')
             ->once()
-            ->andReturnUsing(function ($id, $startDate, $endDate) {
-                $this->assertEquals(9999, $id);
-                $this->assertEquals('2017-05-23', $startDate->format('Y-m-d'));
-                $this->assertEquals('2017-09-01', $endDate->format('Y-m-d'));
+            ->andReturnUsing(function (int $id, DateTime $startDate, DateTime $endDate) {
+                $this->assertSame(9999, $id);
+                $this->assertSame('2017-05-23', $startDate->format('Y-m-d'));
+                $this->assertSame('2017-09-01', $endDate->format('Y-m-d'));
                 return ['RESULTS'];
             });
 

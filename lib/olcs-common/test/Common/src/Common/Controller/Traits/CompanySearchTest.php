@@ -37,9 +37,9 @@ final class CompanySearchTest extends MockeryTestCase
             'addressFieldset' => 'addressFieldset',
             'companyNumber' => 1
         ];
-        $mockHelperService->shouldReceive('processCompanyNumberLookupForm')->andReturn($data);
-        $this->mockResp->shouldReceive('isOk')->andReturn(true);
-        $this->mockResp->shouldReceive('getResult')->andReturn($data);
+        $mockHelperService->expects('processCompanyNumberLookupForm')->andReturn($data);
+        $this->mockResp->expects('isOk')->withNoArgs()->andReturn(true);
+        $this->mockResp->shouldAllowMockingMethod('getResult')->expects('getResult')->withNoArgs()->andReturn($data);
 
         $actual = $this->sut->populateCompanyDetails(
             $mockHelperService,
@@ -57,7 +57,6 @@ final class CompanySearchTest extends MockeryTestCase
     {
         $mockHelperService = m::mock(FormHelperService::class);
         $data = [];
-        $mockHelperService->shouldReceive('processCompanyNumberLookupForm')->andReturn($data);
         $form = new Form();
 
         $data = [
@@ -66,8 +65,9 @@ final class CompanySearchTest extends MockeryTestCase
             'companyNumber' => 1234567891
         ];
 
-        $this->mockResp->shouldReceive('isOk')->andReturn(false);
-        $mockHelperService->shouldReceive('setCompanyNotFoundError')->once()->with($form, $data['detailsFieldset']);
+        $this->mockResp->expects('isOk')->withNoArgs()->andReturn(false);
+        $mockHelperService->shouldReceive('setCompanyNotFoundError')->once()->with($form, $data['detailsFieldset'])
+            ->andReturnNull();
         $actual = $this->sut->populateCompanyDetails(
             $mockHelperService,
             $form,
@@ -82,7 +82,6 @@ final class CompanySearchTest extends MockeryTestCase
     {
         $mockHelperService = m::mock(FormHelperService::class);
         $data = [];
-        $mockHelperService->shouldReceive('processCompanyNumberLookupForm')->andReturn($data);
         $form = new Form();
 
         $data = [
@@ -92,9 +91,10 @@ final class CompanySearchTest extends MockeryTestCase
         ];
 
         $this->sut = m::mock(CompanySearchStub::class)->makePartial();
-        $this->sut->shouldReceive('handleQuery')->andThrow(NotFoundException::class);
+        $this->sut->expects('handleQuery')->andThrow(NotFoundException::class);
 
-        $mockHelperService->shouldReceive('setCompanyNotFoundError')->once()->with($form, $data['detailsFieldset']);
+        $mockHelperService->shouldReceive('setCompanyNotFoundError')->once()->with($form, $data['detailsFieldset'])
+            ->andReturnNull();
         $actual = $this->sut->populateCompanyDetails(
             $mockHelperService,
             $form,
@@ -108,7 +108,7 @@ final class CompanySearchTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpCompanyNumbers')]
     public function testisValidCompanyNumber($comanyNumber, $expected): void
     {
-        $this->assertEquals($expected, $this->sut->isValidCompanyNumber($comanyNumber));
+        $this->assertSame($expected, $this->sut->isValidCompanyNumber($comanyNumber));
     }
 
     public static function dpCompanyNumbers(): \Iterator

@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Impounding as ImpoundingRepo;
 use Dvsa\Olcs\Transfer\Query\Cases\Impounding\ImpoundingList as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Doctrine\ORM\Query;
 
 /**
  * ImpoundingList Test
@@ -36,18 +37,18 @@ final class ImpoundingListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')->with(['presidingTc'])->once()->andReturn('foo');
 
-        $this->repoMap['Impounding']->shouldReceive('fetchList')
-            ->with($query, m::type('integer'))
+        $this->repoMap['Impounding']->expects('fetchList')
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult]);
 
-        $this->repoMap['Impounding']->shouldReceive('fetchCount')
+        $this->repoMap['Impounding']->expects('fetchCount')
             ->with($query)
             ->andReturn(2);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(2, $result['count']);
-        $this->assertEquals($result['result'], ['foo']);
+        $this->assertSame(2, $result['count']);
+        $this->assertSame($result['result'], ['foo']);
     }
 }

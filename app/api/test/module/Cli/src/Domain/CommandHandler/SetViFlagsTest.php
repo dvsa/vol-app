@@ -16,10 +16,7 @@ use Mockery as m;
  */
 final class SetViFlagsTest extends AbstractCommandHandlerTestCase
 {
-    /**
-     * @var m\Mock;
-     */
-    private $mockDbConnection;
+    private Connection&m\MockInterface $mockDbConnection;
 
     public function setUp(): void
     {
@@ -39,6 +36,6 @@ final class SetViFlagsTest extends AbstractCommandHandlerTestCase
 
         $response = $this->sut->handleCommand(\Dvsa\Olcs\Cli\Domain\Command\SetViFlags::create([]));
 
-        $this->assertEquals(['id' => [], 'messages' => ['VI Flags set']], $response->toArray());
+        $this->assertSame(['id' => [], 'messages' => ['VI Flags set']], $response->toArray());
     }
 }

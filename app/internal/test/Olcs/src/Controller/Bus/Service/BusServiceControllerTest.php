@@ -13,15 +13,18 @@ use Laminas\Navigation\Navigation;
 use Olcs\Controller\Bus\Service\BusServiceController as Sut;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery as m;
+use Laminas\Form\Fieldset;
+use Laminas\Mvc\Controller\Plugin\Params;
+use Common\Service\Cqrs\Response;
 
 final class BusServiceControllerTest extends MockeryTestCase
 {
-    protected $sut;
-    protected $translationHelper;
-    protected $formHelper;
-    protected $flashMessengerHelper;
-    protected $navigation;
-    protected $tableFactory;
+    private $sut;
+    private TranslationHelperService&m\MockInterface $translationHelper;
+    private FormHelperService&m\MockInterface $formHelper;
+    private FlashMessengerHelperService&m\MockInterface $flashMessengerHelper;
+    private Navigation&m\MockInterface $navigation;
+    private TableFactory&m\MockInterface $tableFactory;
 
     #[\Override]
     public function setUp(): void
@@ -48,12 +51,12 @@ final class BusServiceControllerTest extends MockeryTestCase
             ->shouldAllowMockingProtectedMethods();
 
         $licenceId = 110;
-        $params = m::mock()
-            ->shouldReceive('fromRoute')->with('licence')->andReturn($licenceId)
+        $params = m::mock(Params::class)
+            ->expects('fromRoute')->with('licence')->andReturn($licenceId)
             ->getMock();
 
         $this->sut
-            ->shouldReceive('params')
+            ->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()
             ->once()
             ->andReturn($params);
 
@@ -62,38 +65,36 @@ final class BusServiceControllerTest extends MockeryTestCase
         $mockTableFieldset = m::mock(\Laminas\Form\Fieldset::class);
 
         $mockConditionsFieldset = m::mock(\Laminas\Form\Fieldset::class);
-        $mockConditionsFieldset->shouldReceive('get')->with('table')->andReturn($mockTableFieldset);
+        $mockConditionsFieldset->expects('get')->with('table')->andReturn($mockTableFieldset);
 
         $mockForm = m::mock(\Laminas\Form\Form::class);
-        $mockForm->shouldReceive('get')->with('conditions')->andReturn($mockConditionsFieldset);
-        $mockForm->shouldReceive('hasAttribute')->with('action')->andReturnNull();
-        $mockForm->shouldReceive('setAttribute')->with('action', '');
+        $mockForm->expects('get')->with('conditions')->andReturn($mockConditionsFieldset);
 
-        $this->formHelper->shouldReceive('createForm')->with($type)->andReturn($mockForm);
-        $this->formHelper->shouldReceive('setFormActionFromRequest')->with(
+        $this->formHelper->expects('createForm')->with($type)->andReturn($mockForm);
+        $this->formHelper->expects('setFormActionFromRequest')->with(
             $mockForm,
             m::type('object')
         )->andReturn($mockForm);
-        $this->formHelper->shouldReceive('populateFormTable')->with(
+        $this->formHelper->expects('populateFormTable')->with(
             m::type('object'),
             m::type(TableBuilder::class)
         )->andReturn($mockForm);
 
         $mockTable = m::mock(TableBuilder::class);
 
-        $this->tableFactory->shouldReceive('prepareTable')->with(
-            m::type('string'),
-            m::type('array')
+        $this->tableFactory->expects('prepareTable')->with(
+            'Bus/conditions',
+            ['results' => [], 'count' => 0]
         )->andReturn($mockTable);
 
-        $response = m::mock()
-            ->shouldReceive('isServerError')
+        $response = m::mock(Response::class)
+            ->expects('isServerError')->withNoArgs()
             ->andReturn(false)
-            ->shouldReceive('isClientError')
+            ->shouldReceive('isClientError')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()->once()
             ->andReturn(
                 [
                     'results' => [],
@@ -103,7 +104,7 @@ final class BusServiceControllerTest extends MockeryTestCase
             ->getMock();
 
         $this->sut
-            ->shouldReceive('handleQuery')
+            ->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->once()
             ->andReturn($response);
 
@@ -131,34 +132,35 @@ final class BusServiceControllerTest extends MockeryTestCase
             ->makePartial()
             ->shouldAllowMockingProtectedMethods();
 
-        $response = m::mock();
-        $response->shouldReceive('getResult')
+        $response = m::mock(Response::class);
+        $response->shouldReceive('getResult')->withNoArgs()
             ->once()
             ->andReturn($data);
 
         $busRegId = 56;
-        $params = m::mock()
-            ->shouldReceive('fromRoute')->with('busRegId')->andReturn($busRegId)
+        $params = m::mock(Params::class)
+            ->expects('fromRoute')->with('busRegId')->andReturn($busRegId)
             ->getMock();
 
         $this->sut
-            ->shouldReceive('handleQuery')
+            ->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->once()
             ->andReturn($response);
 
         $this->sut
-            ->shouldReceive('params')
+            ->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()
             ->once()
             ->andReturn($params);
 
-        $mockFieldset = m::mock(\Laminas\Form\Element::class);
-        $mockFieldset->shouldReceive('get')->with('fields')->andReturn($mockFieldset);
+        $mockFieldset = m::mock(Fieldset::class);
         $mockFieldset->shouldReceive('remove')
             ->times($opNotifiedLaPteRemoved ? 1 : 0)
-            ->with('opNotifiedLaPte');
+            ->with('opNotifiedLaPte')
+            ->andReturnNull();
         $mockFieldset->shouldReceive('remove')
             ->times($laShortNoteRemoved ? 1 : 0)
-            ->with('laShortNote');
+            ->with('laShortNote')
+            ->andReturnNull();
 
         $mockTimetableFieldset = m::mock(\Laminas\Form\Fieldset::class);
         $mockTimetableFieldset->shouldReceive('remove')
@@ -178,7 +180,8 @@ final class BusServiceControllerTest extends MockeryTestCase
             ->andReturn($mockTimetableFieldset);
         $mockForm->shouldReceive('setOption')
             ->times($readonly ? 1 : 0)
-            ->with('readonly', true);
+            ->with('readonly', true)
+            ->andReturnNull();
 
         $result = $this->sut->alterFormForEdit($mockForm, []);
 

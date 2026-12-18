@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Dvsa\Olcs\Api\Entity\Surrender;
 use Dvsa\Olcs\Api\Entity\User\Permission;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 final class CanAccessLicenceForSurrenderTest extends AbstractValidatorsTestCase
 {
@@ -31,7 +32,7 @@ final class CanAccessLicenceForSurrenderTest extends AbstractValidatorsTestCase
         $entityId = 111;
 
         $this->setIsGranted($permission, true);
-        $this->auth->shouldReceive('getIdentity')->andReturn(null);
+        $this->auth->shouldReceive('getIdentity')->withNoArgs()->andReturn(null);
         $entity = m::mock(Licence::class);
 
         switch ($this->dataName()) {
@@ -60,7 +61,9 @@ final class CanAccessLicenceForSurrenderTest extends AbstractValidatorsTestCase
         if ($permission === Permission::SELFSERVE_USER) {
             $entity->expects('hasQueuedRevocation')->withNoArgs()->andReturn($hasQueuedRevocation);
             if (!$hasQueuedRevocation) {
-                $entity->expects('getStatus->getId')->withNoArgs()->andReturn($licenceState);
+                $status = m::mock(RefData::class);
+                $entity->expects('getStatus')->withNoArgs()->andReturn($status);
+                $status->expects('getId')->withNoArgs()->andReturn($licenceState);
             }
         }
 
@@ -69,13 +72,15 @@ final class CanAccessLicenceForSurrenderTest extends AbstractValidatorsTestCase
 
         if ($shouldFetchSurrender) {
             $surrender = m::mock(Surrender::class);
-            $surrender->expects('getStatus->getId')->withNoArgs()->andReturn($surrenderStatus);
+            $statusMock = m::mock(RefData::class);
+            $surrender->expects('getStatus')->withNoArgs()->andReturn($statusMock);
+            $statusMock->expects('getId')->withNoArgs()->andReturn($surrenderStatus);
 
             $surrenderRepo = $this->mockRepo('Surrender');
-            $surrenderRepo->expects('fetchOneByLicenceId')->with($entityId)->andReturn($surrender);
+            $surrenderRepo->shouldAllowMockingMethod('fetchOneByLicenceId')->expects('fetchOneByLicenceId')->with($entityId)->andReturn($surrender);
         }
 
-        $this->assertEquals($expected, $this->sut->isValid($entityId));
+        $this->assertSame($expected, $this->sut->isValid($entityId));
     }
 
     public static function dpLicencePermissions(): \Iterator

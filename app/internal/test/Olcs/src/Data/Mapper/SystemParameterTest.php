@@ -35,7 +35,7 @@ final class SystemParameterTest extends MockeryTestCase
                 'hiddenId' => 1
             ]
         ];
-        $this->assertEquals($expected, Sut::mapFromResult($data));
+        $this->assertSame($expected, Sut::mapFromResult($data));
     }
 
     public function testMapFromForm(): void
@@ -43,7 +43,7 @@ final class SystemParameterTest extends MockeryTestCase
         $data = ['system-parameter-details' => ['foo' => 'bar', 'hiddenId' => 1]];
         $expected = ['foo' => 'bar', 'id' => 1];
 
-        $this->assertEquals($expected, Sut::mapFromForm($data));
+        $this->assertSame($expected, Sut::mapFromForm($data));
     }
 
     public function testMapFromErrors(): void
@@ -73,8 +73,9 @@ final class SystemParameterTest extends MockeryTestCase
             ->shouldReceive('setMessages')
             ->with($formErrors)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->assertEquals($expected, Sut::mapFromErrors($mockForm, $errors));
+        $this->assertSame($expected, Sut::mapFromErrors($mockForm, $errors));
     }
 }

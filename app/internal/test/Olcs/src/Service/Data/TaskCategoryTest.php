@@ -10,8 +10,7 @@ use Olcs\Service\Data\TaskCategory;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Service\Data\TaskCategory::class)]
 final class TaskCategoryTest extends AbstractListDataServiceTestCase
 {
-    /** @var TaskCategory */
-    private $sut;
+    private TaskCategory $sut;
 
     protected function setUp(): void
     {
@@ -22,6 +21,6 @@ final class TaskCategoryTest extends AbstractListDataServiceTestCase
 
     public function testFetchListData(): void
     {
-        $this->assertEquals(TaskCategory::TYPE_IS_TASK, $this->sut->getCategoryType());
+        $this->assertSame(TaskCategory::TYPE_IS_TASK, $this->sut->getCategoryType());
     }
 }

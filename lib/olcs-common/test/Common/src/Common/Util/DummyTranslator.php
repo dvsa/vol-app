@@ -9,9 +9,9 @@ namespace CommonTest\Common\Util;
  *
  * @author Dan Eggleston <dan@stolenegg.com>
  */
-class DummyTranslator implements \Laminas\I18n\Translator\TranslatorInterface
+final class DummyTranslator implements \Laminas\I18n\Translator\TranslatorInterface
 {
-    protected $map = [];
+    private $map = [];
 
     public function setMap(array $map): void
     {

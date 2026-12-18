@@ -43,7 +43,8 @@ final class RemoveLicenceVehicleTest extends AbstractCommandHandlerTestCase
         $this->repoMap['LicenceVehicle']
             ->shouldReceive('removeAllForLicence')
             ->once()
-            ->with(123);
+            ->with(123)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -55,6 +56,6 @@ final class RemoveLicenceVehicleTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

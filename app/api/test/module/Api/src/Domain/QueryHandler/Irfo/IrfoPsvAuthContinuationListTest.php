@@ -13,6 +13,7 @@ use Dvsa\Olcs\Api\Domain\Repository\IrfoPsvAuth as IrfoPsvAuthRepo;
 use Dvsa\Olcs\Transfer\Query\Irfo\IrfoPsvAuthContinuationList as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Doctrine\ORM\Query;
 
 /**
  * IRFO PSV Auth Continuation List Test
@@ -33,18 +34,18 @@ final class IrfoPsvAuthContinuationListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')->with(['organisation', 'irfoPsvAuthType'])->once()->andReturn('foo');
 
-        $this->repoMap['IrfoPsvAuth']->shouldReceive('fetchList')
-            ->with($query, m::type('integer'))
+        $this->repoMap['IrfoPsvAuth']->expects('fetchList')
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult]);
 
-        $this->repoMap['IrfoPsvAuth']->shouldReceive('fetchCount')
+        $this->repoMap['IrfoPsvAuth']->expects('fetchCount')
             ->with($query)
             ->andReturn($count);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals($result['count'], $count);
-        $this->assertEquals($result['result'], ['foo']);
+        $this->assertSame($result['count'], $count);
+        $this->assertSame($result['result'], ['foo']);
     }
 }

@@ -64,7 +64,7 @@ final class CasesTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = m::mock($queryClass);
-        $query->shouldReceive($getter)->andReturn(42);
+        $query->expects($getter)->withNoArgs()->andReturn(42);
 
         $this->sut->applyListFilters($qb, $query);
 
@@ -92,10 +92,10 @@ final class CasesTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = m::mock(TransferQry\Cases\Report\OpenList::class)->makePartial();
-        $query->shouldReceive('getCaseType')->andReturn('unit_CaseType')
-            ->shouldReceive('getApplicationStatus')->andReturn('unit_AppStatus')
-            ->shouldReceive('getLicenceStatus')->andReturn('unit_LicStatus')
-            ->shouldReceive('getTrafficAreas')->andReturn(['unit_TA']);
+        $query->shouldReceive('getCaseType')->withNoArgs()->twice()->andReturn('unit_CaseType')
+            ->shouldReceive('getApplicationStatus')->withNoArgs()->twice()->andReturn('unit_AppStatus')
+            ->shouldReceive('getLicenceStatus')->withNoArgs()->twice()->andReturn('unit_LicStatus')
+            ->shouldReceive('getTrafficAreas')->withNoArgs()->once()->andReturn(['unit_TA']);
 
         $this->sut->expects('fetchPaginatedList')->andReturn('EXPECT');
 
@@ -125,10 +125,10 @@ final class CasesTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = m::mock(TransferQry\Cases\Report\OpenList::class)->makePartial();
-        $query->shouldReceive('getCaseType')->andReturnNull()
-            ->shouldReceive('getApplicationStatus')->andReturnNull()
-            ->shouldReceive('getLicenceStatus')->andReturnNull()
-            ->shouldReceive('getTrafficAreas')->andReturn(['other', 'A', 'B']);
+        $query->expects('getCaseType')->withNoArgs()->andReturnNull()
+            ->shouldReceive('getApplicationStatus')->withNoArgs()->once()->andReturnNull()
+            ->shouldReceive('getLicenceStatus')->withNoArgs()->once()->andReturnNull()
+            ->shouldReceive('getTrafficAreas')->withNoArgs()->once()->andReturn(['other', 'A', 'B']);
 
         $this->sut->expects('fetchPaginatedList')->andReturn('EXPECT');
 
@@ -146,11 +146,11 @@ final class CasesTest extends RepositoryTestCase
         $result = m::mock(Entity::class);
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getId')->andReturn(1);
+        $query->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(1);
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn([$result]);
-        $this->em->expects('lock')->with($result, LockMode::OPTIMISTIC, 1);
+        $this->em->expects('lock')->with($result, LockMode::OPTIMISTIC, 1)->andReturnNull();
 
         $this->assertSame($result, $this->sut->fetchWithLicenceUsingId($query, Query::HYDRATE_OBJECT, 1));
 
@@ -166,9 +166,9 @@ final class CasesTest extends RepositoryTestCase
     public function testFetchWithLicenceUsingIdNotFound(): void
     {
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getId')->andReturn(1);
+        $query->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(1);
 
-        $this->createRealQb()->stubbedQuery()->expects('getResult')->andReturn([]);
+        $this->createRealQb()->stubbedQuery()->expects('getResult')->with(1)->andReturn([]);
 
         $this->expectException(NotFoundException::class);
 
@@ -205,7 +205,7 @@ final class CasesTest extends RepositoryTestCase
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn(['RESULTS']);
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getId')->andReturn(95);
+        $query->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()->andReturn(95);
 
         $this->assertSame(['RESULTS'], $this->sut->fetchOpenCasesForSurrender($query));
 

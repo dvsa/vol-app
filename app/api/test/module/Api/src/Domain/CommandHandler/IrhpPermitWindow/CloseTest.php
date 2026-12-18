@@ -43,26 +43,26 @@ final class CloseTest extends AbstractCommandHandlerTestCase
         $command = CloseCmd::create($cmdData);
 
         $window = m::mock(PermitWindowEntity::class);
-        $window->shouldReceive('hasEnded')
+        $window->expects('hasEnded')->withNoArgs()
             ->andReturn(true);
-        $window->shouldReceive('getId')
+        $window->expects('getId')->withNoArgs()
             ->andReturn($windowId);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['id'])
             ->andReturn($window);
 
-        $irhpApp1 = m::mock(IrhpApplication::class);
-        $irhpApp1->shouldReceive('getId')
+        $irhpApp1 = m::mock(IrhpApplicationEntity::class);
+        $irhpApp1->expects('getId')->withNoArgs()
             ->andReturn($irhpApp1Id);
 
-        $irhpApp2 = m::mock(IrhpApplication::class);
-        $irhpApp2->shouldReceive('getId')
+        $irhpApp2 = m::mock(IrhpApplicationEntity::class);
+        $irhpApp2->expects('getId')->withNoArgs()
             ->andReturn($irhpApp2Id);
 
         $this->repoMap['IrhpApplication']
-            ->shouldReceive('fetchByWindowId')
+            ->expects('fetchByWindowId')
             ->with($windowId, [IrhpInterface::STATUS_NOT_YET_SUBMITTED])
             ->andReturn([$irhpApp1, $irhpApp2]);
 
@@ -95,7 +95,7 @@ final class CloseTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleWindowOpen(): void
@@ -111,11 +111,11 @@ final class CloseTest extends AbstractCommandHandlerTestCase
 
         $permitWindowEntity = m::mock(PermitWindowEntity::class);
         $permitWindowEntity
-            ->shouldReceive('hasEnded')
+            ->expects('hasEnded')->withNoArgs()
             ->andReturn(false);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['id'])
             ->andReturn($permitWindowEntity);
 

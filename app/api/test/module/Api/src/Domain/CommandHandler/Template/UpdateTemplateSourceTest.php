@@ -16,6 +16,7 @@ use Dvsa\Olcs\Transfer\Command\Template\UpdateTemplateSource as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use RuntimeException;
+use Dvsa\Olcs\Api\Entity\Template\Template;
 
 /**
  * Update Template Source Test
@@ -65,23 +66,26 @@ final class UpdateTemplateSourceTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['TemplateTwigRenderer']->shouldReceive('renderString')
             ->with($source, $dataset1)
-            ->once();
+            ->once()
+            ->andReturn('');
 
         $this->mockedSmServices['TemplateTwigRenderer']->shouldReceive('renderString')
             ->with($source, $dataset2)
-            ->once();
+            ->once()
+            ->andReturn('');
 
         $template = m::mock(Template::class);
-        $template->shouldReceive('getDecodedTestData')
+        $template->expects('getDecodedTestData')->withNoArgs()
             ->andReturn($datasets);
-        $template->shouldReceive('getFormat')->andReturn('html');
+        $template->expects('getFormat')->withNoArgs()->andReturn('html');
         $template->shouldReceive('setSource')
             ->once()
             ->with($source)
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->repoMap['Template']->shouldReceive('fetchUsingId')
+        $this->repoMap['Template']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($template);
 
@@ -89,12 +93,13 @@ final class UpdateTemplateSourceTest extends AbstractCommandHandlerTestCase
             ->with($template)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
         $expectedMessages = ['Template source updated'];
-        $this->assertEquals($expectedMessages, $result->getMessages());
+        $this->assertSame($expectedMessages, $result->getMessages());
     }
 
     public function testValidationExceptionOnTemplateRenderingFailure(): void
@@ -129,7 +134,8 @@ final class UpdateTemplateSourceTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['TemplateTwigRenderer']->shouldReceive('renderString')
             ->with($source, $dataset1)
-            ->once();
+            ->once()
+            ->andReturn('');
 
         $this->mockedSmServices['TemplateTwigRenderer']->shouldReceive('renderString')
             ->with($source, $dataset2)
@@ -137,11 +143,11 @@ final class UpdateTemplateSourceTest extends AbstractCommandHandlerTestCase
             ->andThrow(new RuntimeException('Something went wrong'));
 
         $template = m::mock(Template::class);
-        $template->shouldReceive('getDecodedTestData')
+        $template->expects('getDecodedTestData')->withNoArgs()
             ->andReturn($datasets);
-        $template->shouldReceive('getFormat')->andReturn('html');
+        $template->expects('getFormat')->withNoArgs()->andReturn('html');
 
-        $this->repoMap['Template']->shouldReceive('fetchUsingId')
+        $this->repoMap['Template']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($template);
 
@@ -153,11 +159,11 @@ final class UpdateTemplateSourceTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['id' => 7, 'source' => 'Hi {{ name }}']);
 
         $template = m::mock(Template::class);
-        $template->shouldReceive('getDecodedTestData')->andReturn(['name' => 'Example Haulage Ltd']);
-        $template->shouldReceive('getFormat')->andReturn('sms');
+        $template->expects('getDecodedTestData')->withNoArgs()->andReturn(['name' => 'Example Haulage Ltd']);
+        $template->expects('getFormat')->withNoArgs()->andReturn('sms');
         $template->shouldNotReceive('setSource');
 
-        $this->repoMap['Template']->shouldReceive('fetchUsingId')->with($command)->andReturn($template);
+        $this->repoMap['Template']->expects('fetchUsingId')->with($command)->andReturn($template);
         $this->mockedSmServices['TemplateTwigRenderer']->shouldNotReceive('renderString');
 
         $this->expectException(ValidationException::class);
@@ -169,12 +175,12 @@ final class UpdateTemplateSourceTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create(['id' => 7, 'source' => 'Hi']);
 
         $template = m::mock(Template::class);
-        $template->shouldReceive('getDecodedTestData')->andReturn(['Default' => ['name' => 'Bob']]);
-        $template->shouldReceive('getFormat')->andReturn('sms');
+        $template->expects('getDecodedTestData')->withNoArgs()->andReturn(['Default' => ['name' => 'Bob']]);
+        $template->expects('getFormat')->withNoArgs()->andReturn('sms');
         $template->shouldNotReceive('setSource');
 
-        $this->repoMap['Template']->shouldReceive('fetchUsingId')->with($command)->andReturn($template);
-        $this->mockedSmServices['TemplateTwigRenderer']->shouldReceive('renderString')
+        $this->repoMap['Template']->expects('fetchUsingId')->with($command)->andReturn($template);
+        $this->mockedSmServices['TemplateTwigRenderer']->expects('renderString')->with('Hi', ['name' => 'Bob'])
             ->andThrow(new \TypeError('bad argument'));
 
         $this->expectException(ValidationException::class);

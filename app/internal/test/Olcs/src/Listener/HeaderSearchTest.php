@@ -20,22 +20,20 @@ use Olcs\Listener\HeaderSearch;
 use Laminas\Mvc\MvcEvent;
 use Laminas\View\Helper\Placeholder;
 use LmcRbacMvc\Identity\IdentityProviderInterface;
+use Common\Service\Data\Search\Search;
+use Laminas\Form\FormElementManager;
+use Laminas\View\HelperPluginManager;
 
 final class HeaderSearchTest extends TestCase
 {
-    protected HeaderSearch $sut;
+    private HeaderSearch $sut;
 
-    /** @var  m\MockInterface */
-    private $mockFormHlp;
-    private $mockSm;
-    /** @var  \Common\Service\Data\Search\Search | m\MockInterface  */
-    private $mockSearchSrv;
-    /** @var  \Laminas\Form\FormElementManager | m\MockInterface  */
-    private $mockFormElmMngr;
-    /** @var  \Laminas\View\HelperPluginManager | m\MockInterface  */
-    private $mockViewHlprMngr;
-    /** @var  IdentityProviderInterface | m\MockInterface  */
-    private $mockAuthService;
+    private FormHelperService&m\MockInterface $mockFormHlp;
+    private ContainerInterface&m\MockInterface $mockSm;
+    private Search&m\MockInterface $mockSearchSrv;
+    private FormElementManager&m\MockInterface $mockFormElmMngr;
+    private HelperPluginManager&m\MockInterface $mockViewHlprMngr;
+    private IdentityProviderInterface&m\MockInterface $mockAuthService;
 
     #[\Override]
     public function setUp(): void
@@ -67,12 +65,13 @@ final class HeaderSearchTest extends TestCase
         $mockEventManager->expects('attach')
             ->with(
                 MvcEvent::EVENT_DISPATCH,
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onDispatch';
                 }),
                 20
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
@@ -87,58 +86,56 @@ final class HeaderSearchTest extends TestCase
         $mockForm = new \Laminas\Form\Form();
 
         $this->mockSearchSrv
-            ->shouldReceive('setIndex')->with($index)
-            ->shouldReceive('getFilters')->with([]);
+            ->expects('setIndex')->with($index)->andReturnNull();
 
         $sff = new SearchFilterFieldset();
         $sff->setName('filter');
         $sff->setSearchService($this->mockSearchSrv);
-        $this->mockFormElmMngr->shouldReceive('get')
+        $this->mockFormElmMngr->expects('get')
             ->with('SearchFilterFieldset', ['index' => $index, 'name' => 'filter'])
             ->andReturn($sff);
 
         $srf = new SearchDateRangeFieldset();
         $srf->setName('dateRanges');
         $srf->setSearchService($this->mockSearchSrv);
-        $this->mockFormElmMngr->shouldReceive('get')
+        $this->mockFormElmMngr->expects('get')
             ->with('SearchDateRangeFieldset', ['index' => $index, 'name' => 'dateRanges'])
             ->andReturn($srf);
 
         $sof = new SearchOrderFieldset();
         $sof->setName('sort');
         $sof->setSearchService($this->mockSearchSrv);
-        $this->mockFormElmMngr->shouldReceive('get')
+        $this->mockFormElmMngr->expects('get')
             ->with(SearchOrderFieldset::class, ['index' => $index, 'name' => 'sort'])
             ->andReturn($sof);
 
         $mockHsForm = \Mockery::mock();
 
         $this->mockFormHlp
-            ->shouldReceive('createForm')->with(Form\HeaderSearch::class, false)->andReturn($mockHsForm)
-            ->shouldReceive('createForm')->with(Form\SearchFilter::class, false)->andReturn($mockForm);
+            ->expects('createForm')->with(Form\HeaderSearch::class, false)->andReturn($mockHsForm)
+            ->shouldReceive('createForm')->with(Form\SearchFilter::class, false)->once()->andReturn($mockForm);
 
         $userObject = new User();
         $userObject->setUserData($userData);
 
-        $this->mockAuthService->shouldReceive('getIdentity')
+        $this->mockAuthService->expects('getIdentity')->withNoArgs()
             ->andReturn($userObject);
 
         $mockElement = \Mockery::mock();
-        $mockHsForm->shouldReceive('get')->andReturn($mockElement);
-        $mockHsForm->shouldReceive('bind')->once();
+        $mockHsForm->shouldReceive('get')->with('index')->andReturn($mockElement);
+        $mockHsForm->shouldReceive('bind')->once()->andReturnNull();
 
-        $mockElement->shouldReceive('setValueOptions')->times($setTimes)->withAnyArgs()->andReturn();
+        $mockElement->shouldReceive('setValueOptions')->times($setTimes)->withAnyArgs()->andReturnNull();
 
         $placeholder = new Placeholder();
         $placeholder->getContainer('headerSearch')->set('foobar');
 
-        $this->mockViewHlprMngr->shouldReceive('get')->with('placeholder')->andReturn($placeholder);
+        $this->mockViewHlprMngr->shouldReceive('get')->with('placeholder')->twice()->andReturn($placeholder);
 
         /** @var \Laminas\Mvc\MvcEvent | m\MockInterface $mockEvent */
         $mockEvent = m::mock(\Laminas\Mvc\MvcEvent::class);
-        $mockEvent->shouldReceive('getRouteMatch')->andReturnSelf();
-        $mockEvent->shouldReceive('getParams')->andReturn($params);
-        $mockEvent->shouldReceive('getParam')->with('index')->andReturn($index);
+        $mockEvent->expects('getRouteMatch')->withNoArgs()->andReturnSelf();
+        $mockEvent->expects('getParam')->with('index')->andReturn($index);
 
         $this->sut->__invoke($this->mockSm, HeaderSearch::class);
         $this->sut->onDispatch($mockEvent);
@@ -176,12 +173,12 @@ final class HeaderSearchTest extends TestCase
     public function testGetViewHelperManager(): void
     {
         $this->sut->setViewHelperManager('foo');
-        $this->assertEquals('foo', $this->sut->getViewHelperManager());
+        $this->assertSame('foo', $this->sut->getViewHelperManager());
     }
 
     public function testSetViewHelperManager(): void
     {
         $this->assertSame($this->sut->setViewHelperManager('foo'), $this->sut);
-        $this->assertEquals('foo', $this->sut->getViewHelperManager());
+        $this->assertSame('foo', $this->sut->getViewHelperManager());
     }
 }

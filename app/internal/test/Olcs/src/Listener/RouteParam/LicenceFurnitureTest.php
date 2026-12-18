@@ -21,10 +21,7 @@ use Laminas\View\Model\ViewModel;
 
 final class LicenceFurnitureTest extends TestCase
 {
-    /**
-     * @var LicenceFurniture
-     */
-    protected $sut;
+    private LicenceFurniture $sut;
 
     #[\Override]
     public function setUp(): void
@@ -38,17 +35,18 @@ final class LicenceFurnitureTest extends TestCase
         $mockEventManager->expects('attach')
             ->with(
                 RouteParams::EVENT_PARAM . 'licence',
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onLicenceFurniture';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
 
-    protected function onLicenceSetup(mixed $licenceData): void
+    private function onLicenceSetup(mixed $licenceData): void
     {
         $mockQuerySender = m::mock(QuerySender::class);
         $this->sut->setQuerySender($mockQuerySender);
@@ -103,12 +101,13 @@ final class LicenceFurnitureTest extends TestCase
             ->shouldReceive('getContainer')->once()
             ->with('status')
             ->andReturn(
-                m::mock()->shouldReceive('set')->once()->getMock()
+                m::mock()->shouldReceive('set')->with(['id' => RefData::LICENCE_STATUS_VALID])->once()
+                    ->andReturnNull()->getMock()
             )
             ->shouldReceive('getContainer')->once()
             ->with('horizontalNavigationId')
             ->andReturn(
-                m::mock()->shouldReceive('set')->once()->with('licence')->getMock()
+                m::mock()->shouldReceive('set')->once()->with('licence')->andReturnNull()->getMock()
             )
             ->shouldReceive('getContainer')->once()->with('isMlh')
             ->andReturn(
@@ -116,6 +115,7 @@ final class LicenceFurnitureTest extends TestCase
                     ->shouldReceive('set')
                     ->once()
                     ->with($isMlh)
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')->once()
@@ -124,8 +124,8 @@ final class LicenceFurnitureTest extends TestCase
                 m::mock()->shouldReceive('set')->once()
                     ->with(m::type(ViewModel::class))
                     ->andReturnUsing(
-                        function ($view) {
-                            $this->assertEquals('sections/licence/partials/right', $view->getTemplate());
+                        function (ViewModel $view) {
+                            $this->assertSame('sections/licence/partials/right', $view->getTemplate());
                         }
                     )
                     ->getMock()
@@ -135,6 +135,7 @@ final class LicenceFurnitureTest extends TestCase
             ->andReturn(
                 m::mock()->shouldReceive('set')->once()
                     ->with('AB12345')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->shouldReceive('getContainer')->once()
@@ -142,6 +143,7 @@ final class LicenceFurnitureTest extends TestCase
             ->andReturn(
                 m::mock()->shouldReceive('set')->once()
                     ->with('Foo ltd')
+                    ->andReturnNull()
                     ->getMock()
             )
             ->getMock();
@@ -166,13 +168,13 @@ final class LicenceFurnitureTest extends TestCase
         $mockQuerySender = m::mock(QuerySender::class);
         $mockCommandSender = m::mock(CommandSender::class);
         $mockEventManager = m::mock(EventManagerInterface::class);
-        $mockEventManager->shouldReceive('attach')->once();
+        $mockEventManager->shouldReceive('attach')->once()->andReturnNull();
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
-        $mockSl->shouldReceive('get')->with('QuerySender')->andReturn($mockQuerySender);
-        $mockSl->shouldReceive('get')->with('CommandSender')->andReturn($mockCommandSender);
-        $mockSl->shouldReceive('get')->with('EventManager')->andReturn($mockEventManager);
+        $mockSl->expects('get')->with('ViewHelperManager')->andReturn($mockViewHelperManager);
+        $mockSl->expects('get')->with('QuerySender')->andReturn($mockQuerySender);
+        $mockSl->expects('get')->with('CommandSender')->andReturn($mockCommandSender);
+        $mockSl->expects('get')->with('EventManager')->andReturn($mockEventManager);
 
         $sut = new LicenceFurniture();
         $service = $sut->__invoke($mockSl, LicenceFurniture::class);

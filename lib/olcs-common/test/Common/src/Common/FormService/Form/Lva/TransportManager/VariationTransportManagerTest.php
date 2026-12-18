@@ -9,6 +9,8 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\TransportManager\VariationTransportManager as Sut;
 use Laminas\Form\Form;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Form\FieldsetInterface;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Variation TransportManager Test
@@ -17,9 +19,9 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class VariationTransportManagerTest extends MockeryTestCase
 {
-    protected $sut;
+    private Sut $sut;
 
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     protected function setUp(): void
@@ -32,19 +34,19 @@ final class VariationTransportManagerTest extends MockeryTestCase
 
     public function testGetForm(): void
     {
-        $formActions = m::mock(\Laminas\Form\ElementInterface::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('save');
+        $formActions = m::mock(FieldsetInterface::class);
+        $formActions->expects('has')->with('save')->andReturn(true);
+        $formActions->shouldReceive('remove')->once()->with('save')->andReturnNull();
 
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('cancel');
+        $formActions->expects('has')->with('cancel')->andReturn(true);
+        $formActions->shouldReceive('remove')->once()->with('cancel')->andReturnNull();
 
-        $formActions->shouldReceive('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
+        $formActions->expects('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
 
         $form = m::mock(\Common\Form\Form::class);
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->shouldReceive('has')->with('form-actions')->times(3)->andReturn(true);
+        $form->shouldReceive('get')->with('form-actions')->times(3)->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\TransportManagers')
@@ -56,7 +58,7 @@ final class VariationTransportManagerTest extends MockeryTestCase
     public function testGetFormWithoutFormActions(): void
     {
         $form = m::mock(\Common\Form\Form::class);
-        $form->shouldReceive('has')->with('form-actions')->andReturn(false);
+        $form->shouldReceive('has')->with('form-actions')->times(3)->andReturn(false);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\TransportManagers')
@@ -67,19 +69,19 @@ final class VariationTransportManagerTest extends MockeryTestCase
 
     public function testGetFormWithoutFormAction(): void
     {
-        $formActions = m::mock(\Laminas\Form\ElementInterface::class);
-        $formActions->shouldReceive('has')->with('save')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('save');
+        $formActions = m::mock(FieldsetInterface::class);
+        $formActions->expects('has')->with('save')->andReturn(true);
+        $formActions->shouldReceive('remove')->once()->with('save')->andReturnNull();
 
-        $formActions->shouldReceive('has')->with('cancel')->andReturn(false);
+        $formActions->expects('has')->with('cancel')->andReturn(false);
         $formActions->shouldReceive('remove')->never()->with('cancel');
 
-        $formActions->shouldReceive('has')->with('saveAndContinue')->andReturn(false);
+        $formActions->expects('has')->with('saveAndContinue')->andReturn(false);
         $formActions->shouldReceive('remove')->never()->with('saveAndContinue');
 
         $form = m::mock(\Common\Form\Form::class);
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->shouldReceive('has')->with('form-actions')->times(3)->andReturn(true);
+        $form->shouldReceive('get')->with('form-actions')->times(3)->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\TransportManagers')

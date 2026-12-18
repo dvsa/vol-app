@@ -85,17 +85,17 @@ final class TransportManagersTest extends AbstractSubmissionSectionTestCase
     {
         $mockTmLicenceRepo = m::mock(TmLicenceRepo::class);
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getLicNo')
+            ->shouldReceive('getLicNo')->withNoArgs()->twice()
             ->andReturn('1-licNo')
             ->getMock();
 
         $mockTmLicences = [
             m::mock(TransportManagerLicence::class)
-                ->shouldReceive('getLicence')
+                ->expects('getLicence')->withNoArgs()
                 ->andReturn($mockLicence)
                 ->getMock()
         ];
-        $mockTmLicenceRepo->shouldReceive('fetchForTransportManager')
+        $mockTmLicenceRepo->expects('fetchForTransportManager')
             ->with(
                 43,
                 [
@@ -106,7 +106,7 @@ final class TransportManagersTest extends AbstractSubmissionSectionTestCase
             )
             ->andReturn($mockTmLicences);
 
-        $mockTmLicenceRepo->shouldReceive('fetchForTransportManager')
+        $mockTmLicenceRepo->expects('fetchForTransportManager')
             ->with(
                 216,
                 [
@@ -120,22 +120,22 @@ final class TransportManagersTest extends AbstractSubmissionSectionTestCase
         $mockTmApplicationRepo = m::mock(TmApplicationRepo::class);
 
         $mockApplication = m::mock(Application::class)
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->once()
             ->andReturn($mockLicence)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn(2255)
             ->getMock();
 
         $mockTmApplications = [
             m::mock(TransportManagerApplication::class)
-                ->shouldReceive('getApplication')
+                ->shouldReceive('getApplication')->withNoArgs()->twice()
                 ->andReturn($mockApplication)
                 ->getMock()
         ];
 
-        $mockTmApplicationRepo->shouldReceive('fetchForTransportManager')
+        $mockTmApplicationRepo->expects('fetchForTransportManager')
             ->with(
                 43,
                 [
@@ -147,7 +147,7 @@ final class TransportManagersTest extends AbstractSubmissionSectionTestCase
             )
             ->andReturn($mockTmApplications);
 
-        $mockTmApplicationRepo->shouldReceive('fetchForTransportManager')
+        $mockTmApplicationRepo->expects('fetchForTransportManager')
             ->with(
                 216,
                 [

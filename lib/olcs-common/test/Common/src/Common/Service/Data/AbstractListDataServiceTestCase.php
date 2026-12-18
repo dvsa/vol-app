@@ -9,7 +9,7 @@ use Common\Service\Data\AbstractListDataServiceServices;
 /**
  * AbstractListDataServiceTestCase
  */
-class AbstractListDataServiceTestCase extends AbstractDataServiceTestCase
+abstract class AbstractListDataServiceTestCase extends AbstractDataServiceTestCase
 {
     /** @var  AbstractListDataServiceServices */
     protected $abstractListDataServiceServices;

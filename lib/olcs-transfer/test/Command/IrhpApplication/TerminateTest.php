@@ -11,12 +11,12 @@ use Dvsa\Olcs\Transfer\Command\IrhpApplication\Terminate;
  */
 final class TerminateTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = ['id' => 127];
 
         $command = Terminate::create($data);
 
-        $this->assertEquals(127, $command->getId());
+        $this->assertSame(127, $command->getId());
     }
 }

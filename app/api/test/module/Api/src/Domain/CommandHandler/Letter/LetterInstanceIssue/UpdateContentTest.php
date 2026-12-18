@@ -43,8 +43,8 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
 
         $entity = m::mock(LetterInstanceIssueEntity::class)->makePartial();
         $entity->setId($issueId);
-        $entity->shouldReceive('getEffectiveContent')->andReturn([]);
-        $entity->shouldReceive('getHeading')->andReturn('Issue');
+        $entity->shouldReceive('getEffectiveContent')->withNoArgs()->twice()->andReturn([]);
+        $entity->shouldReceive('getHeading')->withNoArgs()->twice()->andReturn('Issue');
 
         $entity->shouldReceive('setEditedContentFromArray')
             ->with($expectedArray)
@@ -58,7 +58,8 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['LetterInstanceIssue']->shouldReceive('save')
             ->with($entity)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -81,8 +82,8 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
     private function save(LetterInstanceIssueEntity $issue, array $data): void
     {
         $command = Cmd::create(['id' => 10, 'editedContent' => '{"blocks":[]}', 'version' => 1] + $data);
-        $this->repoMap['LetterInstanceIssue']->shouldReceive('fetchUsingId')->with($command)->andReturn($issue);
-        $this->repoMap['LetterInstanceIssue']->shouldReceive('save')->with($issue)->once();
+        $this->repoMap['LetterInstanceIssue']->expects('fetchUsingId')->with($command)->andReturn($issue);
+        $this->repoMap['LetterInstanceIssue']->shouldReceive('save')->with($issue)->once()->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -130,7 +131,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
         $letter->addLetterInstanceIssue($issue);
 
         $command = Cmd::create(['id' => 10, 'editedContent' => '{"blocks":[]}', 'version' => 1, 'editedHeading' => 'Changed']);
-        $this->repoMap['LetterInstanceIssue']->shouldReceive('fetchUsingId')->andReturn($issue);
+        $this->repoMap['LetterInstanceIssue']->expects('fetchUsingId')->andReturn($issue);
         $this->repoMap['LetterInstanceIssue']->shouldReceive('save')->never();
 
         $this->expectException(\Dvsa\Olcs\Api\Domain\Exception\ValidationException::class);
@@ -170,8 +171,8 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
             'editedHeading' => 'Vehicle storage',
             'version' => 1,
         ]);
-        $this->repoMap['LetterInstanceIssue']->shouldReceive('fetchUsingId')->andReturn($issue);
-        $this->repoMap['LetterInstanceIssue']->shouldReceive('save')->once();
+        $this->repoMap['LetterInstanceIssue']->expects('fetchUsingId')->andReturn($issue);
+        $this->repoMap['LetterInstanceIssue']->shouldReceive('save')->once()->andReturnNull();
 
         $this->sut->handleCommand($command);
 
@@ -185,8 +186,8 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
         $issue = $this->issueOn(false);
         $letter->addLetterInstanceIssue($issue);
 
-        $this->repoMap['LetterInstanceIssue']->shouldReceive('fetchUsingId')->andReturn($issue);
-        $this->repoMap['LetterInstanceIssue']->shouldReceive('save')->once();
+        $this->repoMap['LetterInstanceIssue']->expects('fetchUsingId')->andReturn($issue);
+        $this->repoMap['LetterInstanceIssue']->shouldReceive('save')->once()->andReturnNull();
 
         $this->sut->handleCommand(Cmd::create(['id' => 10, 'editedContent' => self::editorJson('New wording'), 'version' => 1]));
 
@@ -198,7 +199,7 @@ final class UpdateContentTest extends AbstractCommandHandlerTestCase
         $letter = $this->letterWithStatus(\Dvsa\Olcs\Api\Entity\Letter\LetterInstance::STATUS_DRAFT);
         $issue = $this->issueOn(true);
         $letter->addLetterInstanceIssue($issue);
-        $this->repoMap['LetterInstanceIssue']->shouldReceive('fetchUsingId')->andReturn($issue);
+        $this->repoMap['LetterInstanceIssue']->expects('fetchUsingId')->andReturn($issue);
         $this->repoMap['LetterInstanceIssue']->shouldReceive('save')->once()->andThrow(self::clash());
 
         $this->expectClashMessage();

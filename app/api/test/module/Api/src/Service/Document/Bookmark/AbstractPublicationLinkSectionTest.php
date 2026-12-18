@@ -19,7 +19,7 @@ final class AbstractPublicationLinkSectionTest extends MockeryTestCase
     {
         $sut = new AbstractPublicationLinkSectionStub();
 
-        $this->assertEquals([
+        $this->assertSame([
             AbstractPublicationLinkSectionStub::TEST_PUB_TYPE_SECTION => [
                 AbstractPublicationLinkSectionStub::TEST_SECTION_ID,
                 AbstractPublicationLinkSectionStub::PUB_SECTION_18,
@@ -36,7 +36,7 @@ final class AbstractPublicationLinkSectionTest extends MockeryTestCase
 
         /** @var ParserInterface $mockParser */
         $mockParser = m::mock(ParserInterface::class)
-            ->shouldReceive('getFileExtension')->once()->andReturn($expectExt)
+            ->shouldReceive('getFileExtension')->withNoArgs()->once()->andReturn($expectExt)
             ->getMock();
 
         $vfs = vfsStream::setup('root');
@@ -51,7 +51,7 @@ final class AbstractPublicationLinkSectionTest extends MockeryTestCase
         $sut->setParser($mockParser);
         $sut->setSnippetPath($vfs->url() . '/');
 
-        $this->assertEquals([
+        $this->assertSame([
             'unit_SnippedContent',
             'unit_PubContent',
         ], $sut->getBookmarkSnippetsByClass('Section33'));
@@ -65,7 +65,7 @@ final class AbstractPublicationLinkSectionTest extends MockeryTestCase
         $actual = $sut->getQuery(['publicationId' => 9999]);
 
         $this->assertInstanceOf(DomainQry\Bookmark\PublicationBundle::class, $actual);
-        $this->assertEquals(9999, $actual->getId());
+        $this->assertSame(9999, $actual->getId());
     }
 
     public function testRender(): void
@@ -113,12 +113,12 @@ final class AbstractPublicationLinkSectionTest extends MockeryTestCase
             ->shouldReceive('replace')
             ->times(2)
             ->andReturnUsing(
-                fn($file, $token) => $file . '_' . implode('|', $token) . '@'
+                fn(string $file, array $token) => $file . '_' . implode('|', $token) . '@'
             )
             ->shouldReceive('getEntitiesAndQuote')
             ->times(6)
             ->andReturnUsing(
-                fn($text) => $text === null ? '' : $text . 'f'
+                fn(?string $text) => $text === null ? '' : $text . 'f'
             )
             ->getMock();
 
@@ -127,7 +127,7 @@ final class AbstractPublicationLinkSectionTest extends MockeryTestCase
         //  call & check
         $actual = $sut->render();
 
-        $this->assertEquals('unit_SnippetFile1_|unit_Text2f|unit_Text1f@' .
+        $this->assertSame('unit_SnippetFile1_|unit_Text2f|unit_Text1f@' .
         'unit_SnippetFile1_unit_Text1f|unit_Text2f|unit_Text3f@', $actual);
     }
 
@@ -145,11 +145,11 @@ final class AbstractPublicationLinkSectionTest extends MockeryTestCase
         );
 
         //  mock
-        $sut->shouldReceive('getPubTypeSection')
+        $sut->shouldReceive('getPubTypeSection')->withNoArgs()
             ->once()
             ->andReturn(['unit_PubSection' => 660]);
 
         //  call & check
-        $this->assertEquals('No entries', $sut->render());
+        $this->assertSame('No entries', $sut->render());
     }
 }

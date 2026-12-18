@@ -61,7 +61,7 @@ final class DeleteConditionUndertakingS4Test extends AbstractCommandHandlerTestC
         );
 
         $this->repoMap['ConditionUndertaking']
-            ->shouldReceive('fetchListForS4')
+            ->expects('fetchListForS4')->with(1)
             ->andReturn(
                 [
                     $this->references[ConditionUndertakingEntity::class]
@@ -70,7 +70,8 @@ final class DeleteConditionUndertakingS4Test extends AbstractCommandHandlerTestC
 
         $this->repoMap['ConditionUndertaking']
             ->shouldReceive('delete')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

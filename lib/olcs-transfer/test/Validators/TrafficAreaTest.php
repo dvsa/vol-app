@@ -12,8 +12,7 @@ use Dvsa\Olcs\Transfer\Validators\TrafficArea;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Validators\TrafficArea::class)]
 final class TrafficAreaTest extends \PHPUnit\Framework\TestCase
 {
-    /** @var TrafficArea */
-    protected $sut;
+    private TrafficArea $sut;
 
     public function setUp(): void
     {
@@ -23,9 +22,9 @@ final class TrafficAreaTest extends \PHPUnit\Framework\TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('isValidProvider')]
-    public function testIsValid($value, $expected)
+    public function testIsValid($value, $expected): void
     {
-        $this->assertEquals($expected, $this->sut->isValid($value));
+        $this->assertSame($expected, $this->sut->isValid($value));
     }
 
     public static function isValidProvider(): \Iterator

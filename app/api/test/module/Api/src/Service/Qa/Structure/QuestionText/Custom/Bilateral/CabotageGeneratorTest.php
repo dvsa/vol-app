@@ -12,6 +12,8 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\QuestionText\QuestionTextGenerator;
 use Dvsa\Olcs\Api\Service\Qa\Structure\TranslateableText;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
+use Dvsa\Olcs\Api\Service\Qa\Structure\FilteredTranslateableText;
 
 /**
  * CabotageGeneratorTest
@@ -25,30 +27,39 @@ final class CabotageGeneratorTest extends MockeryTestCase
         $countryCode = 'DE';
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getCountry->getId')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $country = m::mock();
+        $irhpPermitStock->expects('getCountry')->withNoArgs()->andReturn($country);
+        $country->expects('getId')
             ->withNoArgs()
             ->andReturn($countryCode);
 
         $additionalGuidanceTranslateableText = m::mock(TranslateableText::class);
-        $additionalGuidanceTranslateableText->shouldReceive('getKey')
+        $additionalGuidanceTranslateableText->expects('getKey')
             ->withNoArgs()
             ->andReturn('key.containing.sprintf.placeholder.%s');
         $additionalGuidanceTranslateableText->shouldReceive('setKey')
             ->with('key.containing.sprintf.placeholder.de')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $questionText = m::mock(QuestionText::class);
-        $questionText->shouldReceive('getAdditionalGuidance->getTranslateableText')
+        $additionalGuidance = m::mock(FilteredTranslateableText::class);
+        $questionText->expects('getAdditionalGuidance')->withNoArgs()->andReturn($additionalGuidance);
+        $additionalGuidance->expects('getTranslateableText')
             ->withNoArgs()
             ->andReturn($additionalGuidanceTranslateableText);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
 
         $questionTextGenerator = m::mock(QuestionTextGenerator::class);
-        $questionTextGenerator->shouldReceive('generate')
+        $questionTextGenerator->expects('generate')
             ->with($qaContext)
             ->andReturn($questionText);
 

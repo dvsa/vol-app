@@ -9,10 +9,11 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase as TestCase;
 use Olcs\Service\Marker\MarkerPluginManager;
 use Olcs\Service\Marker\MarkerService;
+use Olcs\Service\Marker\MarkerInterface;
 
 final class MarkerServiceTest extends TestCase
 {
-    protected $sut;
+    private MarkerService $sut;
 
     public function setUp(): void
     {
@@ -43,18 +44,18 @@ final class MarkerServiceTest extends TestCase
         $mockMarkerPlugin = m::mock(MarkerPluginManager::class);
         $this->sut->setMarkerPluginManager($mockMarkerPlugin);
 
-        $mockMarker1 = m::mock();
-        $mockMarker2 = m::mock();
+        $mockMarker1 = m::mock(MarkerInterface::class);
+        $mockMarker2 = m::mock(MarkerInterface::class);
 
         $mockMarkerPlugin->shouldReceive('getMarkers')->with()->once()->andReturn(['mockMarker1', 'mockMarker2']);
 
         $mockMarkerPlugin->shouldReceive('get')->with('mockMarker1')->once()->andReturn($mockMarker1);
         $mockMarkerPlugin->shouldReceive('get')->with('mockMarker2')->once()->andReturn($mockMarker2);
 
-        $mockMarker1->shouldReceive('setData')->with(['KEY' => $data])->once();
+        $mockMarker1->shouldReceive('setData')->with(['KEY' => $data])->once()->andReturnNull();
         $mockMarker1->shouldReceive('canRender')->with()->once()->andReturn(true);
 
-        $mockMarker2->shouldReceive('setData')->with(['KEY' => $data])->once();
+        $mockMarker2->shouldReceive('setData')->with(['KEY' => $data])->once()->andReturnNull();
         $mockMarker2->shouldReceive('canRender')->with()->once()->andReturn(false);
 
         $markers = $this->sut->getMarkers();

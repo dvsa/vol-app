@@ -18,6 +18,8 @@ use Dvsa\Olcs\Email\Domain\Command\SendEmail;
 use Dvsa\Olcs\Email\Service\TemplateRenderer;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Test Bulk Send email
@@ -32,7 +34,7 @@ final class ProcessEmailTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices = [
             TemplateRenderer::class => m::mock(TemplateRenderer::class),
-            'translator' => m::mock(Translator::class),
+            'translator' => m::mock(TranslatorInterface::class),
         ];
 
         parent::setUp();
@@ -67,17 +69,21 @@ final class ProcessEmailTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn($organisation);
 
-        $licenceEntity->shouldReceive('getLicenceType->getDescription')
+        $licenceType = m::mock(RefData::class);
+        $licenceEntity->expects('getLicenceType')->withNoArgs()->andReturn($licenceType);
+        $licenceType->shouldReceive('getDescription')
             ->once()
             ->withNoArgs()
             ->andReturn('Restricted');
 
-        $licenceEntity->shouldReceive('getGoodsOrPsv->getDescription')
+        $goodsOrPsv = m::mock(RefData::class);
+        $licenceEntity->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->shouldReceive('getDescription')
             ->once()
             ->withNoArgs()
             ->andReturn('Goods');
 
-        $licenceEntity->shouldReceive('getTranslateToWelsh')->andReturn(false);
+        $licenceEntity->expects('getTranslateToWelsh')->withNoArgs()->andReturn(false);
 
         $this->repoMap['Licence']
             ->shouldReceive('fetchUsingId')
@@ -85,14 +91,14 @@ final class ProcessEmailTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($licenceEntity);
 
-        $organisation->shouldReceive('getAdminEmailAddresses')->once()->andReturn(['email@org.com']);
+        $organisation->shouldReceive('getAdminEmailAddresses')->withNoArgs()->once()->andReturn(['email@org.com']);
 
         $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->once()->with(
             m::type(Message::class),
             $templateName,
             $templateVars,
             'default'
-        );
+        )->andReturnNull();
 
         $expectedData = [
             'to' => 'email@org.com',
@@ -146,7 +152,7 @@ final class ProcessEmailTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($licenceEntity);
 
-        $organisation->shouldReceive('getAdminEmailAddresses')->once()->andReturn([]);
+        $organisation->shouldReceive('getAdminEmailAddresses')->withNoArgs()->once()->andReturn([]);
 
         $organisation->shouldReceive('getName')->once()->withNoArgs()->andReturn('SOME ORG');
 

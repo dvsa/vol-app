@@ -18,15 +18,15 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class ConditionalFeeUpdaterTest extends MockeryTestCase
 {
-    private $feeUpdater;
+    private FeeUpdater&m\MockInterface $feeUpdater;
 
-    private $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
-    private $oldTotal;
+    private int $oldTotal;
 
-    private $conditionalFeeUpdater;
+    private ConditionalFeeUpdater $conditionalFeeUpdater;
 
     #[\Override]
     public function setUp(): void
@@ -36,7 +36,7 @@ final class ConditionalFeeUpdaterTest extends MockeryTestCase
         $this->irhpPermitApplication = m::mock(IrhpPermitApplication::class);
 
         $this->irhpApplication = m::mock(IrhpApplication::class);
-        $this->irhpApplication->shouldReceive('getFirstIrhpPermitApplication')
+        $this->irhpApplication->expects('getFirstIrhpPermitApplication')->withNoArgs()
             ->andReturn($this->irhpPermitApplication);
 
         $this->oldTotal = 5;
@@ -48,19 +48,20 @@ final class ConditionalFeeUpdaterTest extends MockeryTestCase
     {
         $newTotal = 7;
 
-        $this->irhpPermitApplication->shouldReceive('getTotalEmissionsCategoryPermitsRequired')
+        $this->irhpPermitApplication->expects('getTotalEmissionsCategoryPermitsRequired')->withNoArgs()
             ->andReturn($newTotal);
 
         $this->feeUpdater->shouldReceive('updateFees')
             ->with($this->irhpApplication, $newTotal)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->conditionalFeeUpdater->updateFees($this->irhpApplication, $this->oldTotal);
     }
 
     public function testDontCallFeeUpdater(): void
     {
-        $this->irhpPermitApplication->shouldReceive('getTotalEmissionsCategoryPermitsRequired')
+        $this->irhpPermitApplication->expects('getTotalEmissionsCategoryPermitsRequired')->withNoArgs()
             ->andReturn($this->oldTotal);
 
         $this->feeUpdater->shouldReceive('updateFees')

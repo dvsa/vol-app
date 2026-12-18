@@ -20,6 +20,9 @@ use Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication\Generator;
 use Dvsa\Olcs\Transfer\Command\Document\Upload;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Tm\TransportManager;
+use Dvsa\Olcs\Api\Entity\Application\Application;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Snapshot Test
@@ -45,19 +48,27 @@ final class SnapshotTest extends AbstractCommandHandlerTestCase
 
         $tma = m::mock(TransportManagerApplication::class);
 
-        $tma->shouldReceive('getTransportManager->getId')
+        $transportManager = m::mock(TransportManager::class);
+        $tma->shouldReceive('getTransportManager')->withNoArgs()->twice()->andReturn($transportManager);
+        $transportManager->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(222);
 
-        $tma->shouldReceive('getApplication->getId')
+        $application = m::mock(Application::class);
+        $tma->shouldReceive('getApplication')->withNoArgs()->times(3)->andReturn($application);
+        $application->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn(333);
 
-        $tma->shouldReceive('getApplication->getLicence->getId')
+        $licence = m::mock();
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')->withNoArgs()
             ->andReturn(444);
 
-        $tma->shouldReceive('getTmApplicationStatus->getId')
+        $tmApplicationStatus = m::mock(RefData::class);
+        $tma->expects('getTmApplicationStatus')->withNoArgs()->andReturn($tmApplicationStatus);
+        $tmApplicationStatus->expects('getId')->withNoArgs()
             ->andReturn($tmaStatus);
 
-        $this->repoMap['TransportManagerApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['TransportManagerApplication']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($tma);
 
@@ -92,7 +103,7 @@ final class SnapshotTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function dpTestHandleCommand(): \Iterator

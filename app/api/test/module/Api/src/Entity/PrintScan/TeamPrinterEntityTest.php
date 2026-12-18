@@ -31,7 +31,7 @@ final class TeamPrinterEntityTest extends EntityTester
         $printer = new PrinterEntity();
         $printer->setId(2);
         $teamPrinter = new TeamPrinter($team, $printer);
-        $this->assertEquals(1, $teamPrinter->getTeam()->getId());
-        $this->assertEquals(2, $teamPrinter->getPrinter()->getId());
+        $this->assertSame(1, $teamPrinter->getTeam()->getId());
+        $this->assertSame(2, $teamPrinter->getPrinter()->getId());
     }
 }

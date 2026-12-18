@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Entity\Submission\Submission as SubmissionEntity;
 use Dvsa\Olcs\Transfer\Query\Submission\Submission as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Submission Test
@@ -29,12 +30,14 @@ final class SubmissionTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 1]);
 
         $submission = m::mock(SubmissionEntity::class);
-        $submission->shouldReceive('getSubmissionType->getId')->once()->andReturn('submission_type_o_bus_reg');
-        $submission->shouldReceive('canClose')->once()->andReturn(true);
-        $submission->shouldReceive('isClosed')->once()->andReturn(false);
-        $submission->shouldReceive('canReopen')->once()->andReturn(false);
-        $submission->shouldReceive('isNi')->once()->andReturn(true);
-        $submission->shouldReceive('serialize')->andReturn(['foo']);
+        $submissionType = m::mock(RefData::class);
+        $submission->expects('getSubmissionType')->withNoArgs()->andReturn($submissionType);
+        $submissionType->shouldReceive('getId')->withNoArgs()->once()->andReturn('submission_type_o_bus_reg');
+        $submission->shouldReceive('canClose')->withNoArgs()->once()->andReturn(true);
+        $submission->shouldReceive('isClosed')->withNoArgs()->once()->andReturn(false);
+        $submission->shouldReceive('canReopen')->withNoArgs()->once()->andReturn(false);
+        $submission->shouldReceive('isNi')->withNoArgs()->once()->andReturn(true);
+        $submission->expects('serialize')->andReturn(['foo']);
 
         $this->repoMap['Submission']
             ->shouldReceive('disableSoftDeleteable')
@@ -45,15 +48,16 @@ final class SubmissionTest extends QueryHandlerTestCase
                 ]
             )
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchUsingId')
-            ->with($query)
+            ->with($query)->once()
             ->andReturn($submission)
             ->shouldReceive('getRefdataReference')
-            ->with('submission_type_t_bus_reg')
+            ->with('submission_type_t_bus_reg')->once()
             ->andReturn('title');
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'foo',
                 'canClose' => true,

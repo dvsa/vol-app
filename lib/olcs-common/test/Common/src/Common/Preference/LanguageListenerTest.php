@@ -11,6 +11,8 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\EventManager\EventManagerInterface;
 use Laminas\Http\Request;
 use Laminas\Mvc\MvcEvent;
+use Common\Preference\Language;
+use Common\Service\Helper\FlashMessengerHelperService;
 
 final class LanguageListenerTest extends MockeryTestCase
 {
@@ -28,8 +30,8 @@ final class LanguageListenerTest extends MockeryTestCase
     #[\Override]
     protected function setUp(): void
     {
-        $this->languagePref = m::mock();
-        $this->flashMessenger = m::mock();
+        $this->languagePref = m::mock(Language::class);
+        $this->flashMessenger = m::mock(FlashMessengerHelperService::class);
         $this->translator = m::mock();
 
         $sm = new ServiceManager();
@@ -55,12 +57,10 @@ final class LanguageListenerTest extends MockeryTestCase
 
     public function testOnRoute(): void
     {
-        self::expectNotToPerformAssertions();
-
         $request = m::mock();
 
         $e = m::mock(MvcEvent::class);
-        $e->shouldReceive('getRequest')
+        $e->expects('getRequest')->withNoArgs()
             ->andReturn($request);
 
         $this->sut->onRoute($e);
@@ -69,21 +69,22 @@ final class LanguageListenerTest extends MockeryTestCase
     public function testOnRouteWithHttpRequest(): void
     {
         $request = m::mock(Request::class);
-        $request->shouldReceive('getQuery')
+        $request->expects('getQuery')
             ->with('lang')
             ->andReturn(null);
 
         $e = m::mock(MvcEvent::class);
-        $e->shouldReceive('getRequest')
+        $e->expects('getRequest')->withNoArgs()
             ->andReturn($request);
 
-        $this->languagePref->shouldReceive('getPreference')
+        $this->languagePref->shouldReceive('getPreference')->withNoArgs()
             ->once()
             ->andReturn('en');
 
         $this->translator->shouldReceive('setLocale')
             ->once()
-            ->with('en_GB');
+            ->with('en_GB')
+            ->andReturnNull();
 
         $this->sut->onRoute($e);
     }
@@ -91,24 +92,25 @@ final class LanguageListenerTest extends MockeryTestCase
     public function testOnRouteWithHttpRequestWithLang(): void
     {
         $request = m::mock(Request::class);
-        $request->shouldReceive('getQuery')
+        $request->expects('getQuery')
             ->with('lang')
             ->andReturn('cy');
 
         $e = m::mock(MvcEvent::class);
-        $e->shouldReceive('getRequest')
+        $e->expects('getRequest')->withNoArgs()
             ->andReturn($request);
 
-        $this->languagePref->shouldReceive('setPreference')
+        $this->languagePref->shouldReceive('setPreference')->with('cy')
             ->once()
             ->andReturn('cy')
-            ->shouldReceive('getPreference')
+            ->shouldReceive('getPreference')->withNoArgs()
             ->once()
             ->andReturn('cy');
 
         $this->translator->shouldReceive('setLocale')
             ->once()
-            ->with('cy_GB');
+            ->with('cy_GB')
+            ->andReturnNull();
 
         $this->sut->onRoute($e);
     }
@@ -116,28 +118,30 @@ final class LanguageListenerTest extends MockeryTestCase
     public function testOnRouteWithHttpRequestWithLangWithException(): void
     {
         $request = m::mock(Request::class);
-        $request->shouldReceive('getQuery')
+        $request->expects('getQuery')
             ->with('lang')
             ->andReturn('cy');
 
         $e = m::mock(MvcEvent::class);
-        $e->shouldReceive('getRequest')
+        $e->expects('getRequest')->withNoArgs()
             ->andReturn($request);
 
-        $this->languagePref->shouldReceive('setPreference')
+        $this->languagePref->shouldReceive('setPreference')->with('cy')
             ->once()
             ->andThrow('\Exception')
-            ->shouldReceive('getPreference')
+            ->shouldReceive('getPreference')->withNoArgs()
             ->once()
             ->andReturn('cy');
 
         $this->flashMessenger->shouldReceive('addCurrentErrorMessage')
             ->once()
-            ->with('Only English and Welsh languages are supported');
+            ->with('Only English and Welsh languages are supported')
+            ->andReturnNull();
 
         $this->translator->shouldReceive('setLocale')
             ->once()
-            ->with('cy_GB');
+            ->with('cy_GB')
+            ->andReturnNull();
 
         $this->sut->onRoute($e);
     }

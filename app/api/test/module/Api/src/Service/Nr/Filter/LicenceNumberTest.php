@@ -32,7 +32,7 @@ final class LicenceNumberTest extends \PHPUnit\Framework\TestCase
 
         $sut = new LicenceNumber();
 
-        $this->assertEquals($expected, $sut->filter($value));
+        $this->assertSame($expected, $sut->filter($value));
     }
 
     /**

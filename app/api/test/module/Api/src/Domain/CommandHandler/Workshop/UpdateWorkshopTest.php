@@ -80,17 +80,17 @@ final class UpdateWorkshopTest extends AbstractCommandHandlerTestCase
 
         /** @var AddressEntity $address */
         $address = m::mock(AddressEntity::class)->makePartial();
-        $address->shouldReceive('getVersion')
+        $address->expects('getVersion')->withNoArgs()
             ->andReturn(2);
 
-        $contactDetails->shouldReceive('getAddress')
+        $contactDetails->shouldReceive('getAddress')->withNoArgs()->twice()
             ->andReturn($address);
 
-        $this->repoMap['Workshop']->shouldReceive('fetchUsingId')
+        $this->repoMap['Workshop']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($workshop)
             ->shouldReceive('save')
-            ->with($workshop);
+            ->with($workshop)->once()->andReturnNull();
 
         $expectedData = [
             'id' => 111,
@@ -110,7 +110,8 @@ final class UpdateWorkshopTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($address, EventHistoryTypeEntity::EVENT_CODE_EDIT_SAFETY_INSPECTOR, null, $workshop->getLicence())
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -125,6 +126,6 @@ final class UpdateWorkshopTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

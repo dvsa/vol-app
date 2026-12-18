@@ -64,6 +64,6 @@ final class UnlicensedBusinessDetailsTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals('result', $result);
+        $this->assertSame('result', $result);
     }
 }

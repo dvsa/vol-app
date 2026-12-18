@@ -9,6 +9,7 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\OlcsTest\Api\Entity\Abstracts\EntityTester;
 use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail as Entity;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * ContinuationDetail Entity Unit Tests
@@ -33,8 +34,8 @@ final class ContinuationDetailEntityTest extends EntityTester
         $this->assertNotTrue($sut->getIsDigital());
 
         $sut->updateDigitalSignature($signatureType, $signature);
-        $this->assertEquals($signatureType, $sut->getSignatureType());
-        $this->assertEquals($signature, $sut->getDigitalSignature());
+        $this->assertSame($signatureType, $sut->getSignatureType());
+        $this->assertSame($signature, $sut->getDigitalSignature());
         $this->assertTrue($sut->getIsDigital());
     }
 
@@ -42,9 +43,11 @@ final class ContinuationDetailEntityTest extends EntityTester
     {
         /** @var Entity $continuationDetail */
         $continuationDetail = m::mock(Entity::class)->makePartial();
-        $continuationDetail->shouldReceive('getLicence->getOrganisation')->andReturn('ORG');
+        $licence = m::mock(Licence::class);
+        $continuationDetail->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn('ORG');
 
-        $this->assertEquals('ORG', $continuationDetail->getRelatedOrganisation());
+        $this->assertSame('ORG', $continuationDetail->getRelatedOrganisation());
     }
 
     public static function dpGetAmountDeclaredDataProvider(): \Iterator

@@ -42,22 +42,22 @@ final class TmQualificationListTest extends QueryHandlerTestCase
         $query = Query::create(['transportManager' => 1]);
 
         $mockTransportManager = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn(['bar' => 'cake'])
             ->getMock();
 
-        $this->repoMap['TransportManager']->shouldReceive('fetchById')
+        $this->repoMap['TransportManager']->expects('fetchById')
             ->with(1)->andReturn($mockTransportManager);
 
         $mockQualification = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with(['countryCode'])
             ->once()
             ->andReturn('foo')
             ->getMock();
 
         $mockDocument = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn('doc')
             ->getMock();
@@ -82,7 +82,7 @@ final class TmQualificationListTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
         $tm = $result['transportManager'];
-        $this->assertEquals($tm->serialize(), ['bar' => 'cake']);
+        $this->assertSame($tm->serialize(), ['bar' => 'cake']);
         unset($result['transportManager']);
 
         $this->assertSame(

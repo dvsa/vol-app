@@ -15,19 +15,18 @@ use Laminas\ServiceManager\ServiceManager;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use OlcsTest\FormService\Form\Lva\Stub\AbstractOverviewSubmissionStub;
+use Laminas\Form\FormInterface;
+use Common\Service\Helper\FormHelperService;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\FormService\Form\Lva\AbstractOverviewSubmission::class)]
 final class AbstractOverviewSubmissionTest extends MockeryTestCase
 {
-    /** @var  AbstractOverviewSubmissionStub */
-    private $sut;
+    private AbstractOverviewSubmissionStub $sut;
 
-    /** @var  m\MockInterface | \Laminas\Form\FormInterface */
-    private $mockForm;
-    /** @var  m\MockInterface | \Common\Service\Helper\FormHelperService */
-    private $mockFormHlp;
+    private FormInterface&m\MockInterface $mockForm;
+    private FormHelperService&m\MockInterface $mockFormHlp;
 
-    private $mockTranslationHelper;
+    private Translate&m\MockInterface $mockTranslationHelper;
 
 
     #[\Override]
@@ -37,9 +36,9 @@ final class AbstractOverviewSubmissionTest extends MockeryTestCase
 
         $this->mockTranslationHelper = m::mock(Translate::class);
         $this->mockTranslationHelper
-            ->shouldReceive('translateReplace')
+            ->shouldAllowMockingMethod('translateReplace')->shouldReceive('translateReplace')->with('application.payment-submission.amount.value', ['999.00'])
             ->andReturnUsing(
-                fn($text, $params) => '_TRLTD_' . $text . '[' . implode('|', $params) . ']'
+                fn(string $text, array $params) => '_TRLTD_' . $text . '[' . implode('|', $params) . ']'
             );
 
         $this->mockFormHlp = m::mock(\Common\Service\Helper\FormHelperService::class)->makePartial();
@@ -60,7 +59,7 @@ final class AbstractOverviewSubmissionTest extends MockeryTestCase
         /** @var AbstractOverviewSubmissionStub | m\MockInterface $sut */
         $sut = m::mock(AbstractOverviewSubmissionStub::class . '[alterForm]', [$this->mockTranslationHelper, $this->mockFormHlp])
             ->shouldAllowMockingProtectedMethods()
-            ->shouldReceive('alterForm')->once()->with($this->mockForm, $data, $params)
+            ->shouldReceive('alterForm')->once()->with($this->mockForm, $data, $params)->andReturnNull()
             ->getMock();
 
         $this->assertSame($this->mockForm, $sut->getForm($data, $params));
@@ -80,16 +79,17 @@ final class AbstractOverviewSubmissionTest extends MockeryTestCase
         //  expect
         $mockAmountElm = m::mock(\Laminas\Form\ElementInterface::class)
             ->shouldReceive('setValue')->once()->with('_TRLTD_application.payment-submission.amount.value[999.00]')
+            ->andReturnNull()
             ->getMock();
 
         $mocksubmitPayElm = m::mock(\Laminas\Form\ElementInterface::class)
-            ->shouldReceive('setLabel')->once()->with('submit-application.button')
+            ->shouldReceive('setLabel')->once()->with('submit-application.button')->andReturnNull()
             ->getMock();
 
         $this->mockForm
             ->shouldReceive('get')->once()->with('amount')->andReturn($mockAmountElm)
             ->shouldReceive('get')->once()->with('submitPay')->andReturn($mocksubmitPayElm)
-            ->shouldReceive('setAttribute')->once()->with('action', 'unit_ActionUrl');
+            ->shouldReceive('setAttribute')->once()->with('action', 'unit_ActionUrl')->andReturnNull();
 
         //  call
         $this->sut->alterForm($this->mockForm, $data, $params);
@@ -107,7 +107,7 @@ final class AbstractOverviewSubmissionTest extends MockeryTestCase
 
         //  expect
         $mocksubmitPayElm = m::mock(\Laminas\Form\ElementInterface::class)
-            ->shouldReceive('setLabel')->once()->with('submit-application.button')
+            ->shouldReceive('setLabel')->once()->with('submit-application.button')->andReturnNull()
             ->getMock();
 
         $this->mockForm
@@ -115,8 +115,8 @@ final class AbstractOverviewSubmissionTest extends MockeryTestCase
             ->shouldReceive('get')->once()->with('submitPay')->andReturn($mocksubmitPayElm);
 
         $this->mockFormHlp
-            ->shouldReceive('remove')->once()->with($this->mockForm, 'amount')
-            ->shouldReceive('remove')->once()->with($this->mockForm, 'submitPay');
+            ->shouldReceive('remove')->once()->with($this->mockForm, 'amount')->andReturnNull()
+            ->shouldReceive('remove')->once()->with($this->mockForm, 'submitPay')->andReturnNull();
 
         //  call
         $this->sut->alterForm($this->mockForm, $data, $params);

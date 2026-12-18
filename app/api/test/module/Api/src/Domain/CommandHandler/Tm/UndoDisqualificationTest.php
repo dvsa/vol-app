@@ -17,6 +17,7 @@ use Dvsa\Olcs\Transfer\Command\Tm\UndoDisqualification as Cmd;
 use Dvsa\Olcs\Transfer\Service\CacheEncryption;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Undo disqualification test
@@ -56,12 +57,15 @@ final class UndoDisqualificationTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $tm = m::mock(TransportManagerEntity::class);
-        $tm->expects('getTmStatus->getId')
+        $tmStatus = m::mock(RefData::class);
+        $tm->expects('getTmStatus')->withNoArgs()->andReturn($tmStatus);
+        $tmStatus->expects('getId')
             ->withNoArgs()
             ->andReturn(TransportManagerEntity::TRANSPORT_MANAGER_STATUS_DISQUALIFIED);
-        $tm->expects('setDisqualificationTmCaseId')->with(null);
+        $tm->expects('setDisqualificationTmCaseId')->with(null)->andReturnNull();
         $tm->expects('setTmStatus')
-            ->with($this->refData[TransportManagerEntity::TRANSPORT_MANAGER_STATUS_CURRENT]);
+            ->with($this->refData[TransportManagerEntity::TRANSPORT_MANAGER_STATUS_CURRENT])
+            ->andReturnNull();
         $tm = $this->expectedCacheClearFromUserCollection($tm);
 
         $this->repoMap['TransportManager']
@@ -70,7 +74,8 @@ final class UndoDisqualificationTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($tm)
             ->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -79,7 +84,7 @@ final class UndoDisqualificationTest extends AbstractCommandHandlerTestCase
             'messages' => ['Disqualification removed']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithCurrentStatus(): void
@@ -95,12 +100,12 @@ final class UndoDisqualificationTest extends AbstractCommandHandlerTestCase
             ->with($command)
             ->once()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getTmStatus')
+                m::mock(TransportManagerEntity::class)
+                    ->shouldReceive('getTmStatus')->withNoArgs()
                     ->once()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getId')
+                            ->shouldReceive('getId')->withNoArgs()
                             ->andReturn(TransportManagerEntity::TRANSPORT_MANAGER_STATUS_CURRENT)
                             ->once()
                             ->getMock()
@@ -115,6 +120,6 @@ final class UndoDisqualificationTest extends AbstractCommandHandlerTestCase
             'messages' => ['TM status is not disqualified']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

@@ -26,14 +26,14 @@ final class FeaturesEnabledForMethodTest extends MockeryTestCase
         ];
         $this->querySender->shouldReceive('featuresEnabled')->once()->with(['toggleName'])->andReturn(true);
         $sut = new FeaturesEnabledForMethod($this->querySender);
-        $this->assertEquals(true, $sut->__invoke($toggleConfig, 'methodName'));
+        $this->assertSame(true, $sut->__invoke($toggleConfig, 'methodName'));
     }
 
     public function testInvokeWithEmptyConfig(): void
     {
         $this->querySender->shouldNotReceive('featuresEnabled');
         $sut = new FeaturesEnabledForMethod($this->querySender);
-        $this->assertEquals(false, $sut->__invoke([], 'wrong method name'));
+        $this->assertSame(false, $sut->__invoke([], 'wrong method name'));
     }
 
     public function testInvokeWithNoToggleConfig(): void
@@ -42,6 +42,6 @@ final class FeaturesEnabledForMethodTest extends MockeryTestCase
             'methodName' => []
         ];
         $sut = new FeaturesEnabledForMethod($this->querySender);
-        $this->assertEquals(true, $sut->__invoke($toggleConfig, 'methodName'));
+        $this->assertSame(true, $sut->__invoke($toggleConfig, 'methodName'));
     }
 }

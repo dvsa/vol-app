@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Entity\CompaniesHouse\CompaniesHouseAlert as Entity;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Transfer\Query\CompaniesHouse\AlertList as AlertListQry;
+use Doctrine\ORM\EntityRepository;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\Repository\CompaniesHouseAlert::class)]
 final class CompaniesHouseAlertTest extends RepositoryTestCase
@@ -76,11 +77,13 @@ final class CompaniesHouseAlertTest extends RepositoryTestCase
     {
         $qb = $this->newRealQb();
         $qb->select('r')->from(RefData::class, 'r');
-        $qb->stubbedQuery()->expects('getArrayResult')->andReturn([
+        $qb->stubbedQuery()->expects('getArrayResult')->withNoArgs()->andReturn([
             ['id' => 'reason_1', 'description' => 'Reason 1'],
             ['id' => 'reason_2', 'description' => 'Reason 2'],
         ]);
-        $this->em->shouldReceive('getRepository->createQueryBuilder')->with('r')->andReturn($qb);
+        $repository = \Mockery::mock(EntityRepository::class);
+        $this->em->expects('getRepository')->with('Dvsa\\Olcs\\Api\\Entity\\System\\RefData')->andReturn($repository);
+        $repository->expects('createQueryBuilder')->with('r')->andReturn($qb);
 
         $this->assertSame(
             ['reason_1' => 'Reason 1', 'reason_2' => 'Reason 2'],

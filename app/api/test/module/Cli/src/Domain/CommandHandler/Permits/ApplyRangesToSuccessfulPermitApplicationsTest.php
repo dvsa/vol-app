@@ -19,6 +19,7 @@ use Dvsa\Olcs\Cli\Domain\Command\Permits\ApplyRangesToSuccessfulPermitApplicatio
 use Dvsa\Olcs\Cli\Domain\CommandHandler\Permits\ApplyRangesToSuccessfulPermitApplications as ApplyRangesToSuccessfulPermitApplicationsHandler;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\ContactDetails\Country;
 
 /**
  * Apply ranges to successful permit applications test
@@ -94,12 +95,12 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
             $irhpPermitRanges[] = $irhpPermitRange;
             $irhpPermitRangesByRangeId[$range['id']] = $irhpPermitRange;
 
-            $this->repoMap['IrhpPermit']->shouldReceive('getPermitCountByRange')
+            $this->repoMap['IrhpPermit']->expects('getPermitCountByRange')
                 ->with($range['id'])
                 ->andReturn($range['permitCount']);
         }
 
-        $this->repoMap['IrhpPermitRange']->shouldReceive('getByStockId')
+        $this->repoMap['IrhpPermitRange']->expects('getByStockId')
             ->with($stockId)
             ->andReturn($irhpPermitRanges);
 
@@ -117,7 +118,7 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
 
         $forCpProvider = m::mock(ForCpProvider::class);
 
-        $this->mockedSmServices['PermitsApplyRangesStockBasedForCpProviderFactory']->shouldReceive('create')
+        $this->mockedSmServices['PermitsApplyRangesStockBasedForCpProviderFactory']->expects('create')
             ->with($stockId)
             ->andReturn($forCpProvider);
 
@@ -130,7 +131,7 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
 
             $selectedIrhpPermitRange = $irhpPermitRangesByRangeId[$candidatePermit['selectedRange']];
 
-            $forCpProvider->shouldReceive('selectRange')
+            $forCpProvider->expects('selectRange')
                 ->with(m::type(Result::class), $irhpCandidatePermit, m::type('array'))
                 ->andReturn($selectedIrhpPermitRange);
 
@@ -138,25 +139,28 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
                 ->with($selectedIrhpPermitRange)
                 ->once()
                 ->globally()
-                ->ordered();
+                ->ordered()
+                ->andReturnNull();
 
             $this->repoMap['IrhpCandidatePermit']->shouldReceive('saveOnFlush')
                 ->with($irhpCandidatePermit)
                 ->once()
                 ->globally()
-                ->ordered();
+                ->ordered()
+                ->andReturnNull();
 
             $irhpCandidatePermits[] = $irhpCandidatePermit;
         }
 
-        $this->repoMap['IrhpApplication']->shouldReceive('getSuccessfulScoreOrderedInScope')
+        $this->repoMap['IrhpApplication']->expects('getSuccessfulScoreOrderedInScope')
             ->with($stockId)
             ->andReturn($irhpCandidatePermits);
 
-        $this->repoMap['IrhpCandidatePermit']->shouldReceive('flushAll')
+        $this->repoMap['IrhpCandidatePermit']->shouldReceive('flushAll')->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $expectedMessages = [
             '  - processing candidate permit 1 with randomised score 0.99',
@@ -195,7 +199,7 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
             ApplyRangesToSuccessfulPermitApplicationsCommand::create(['stockId' => $stockId])
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMessages,
             $result->getMessages()
         );
@@ -206,15 +210,15 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
         $persistentCollection = $this->createCountriesPersistentCollection($countryCodes);
 
         $range = m::mock(IrhpPermitRange::class);
-        $range->shouldReceive('getId')
+        $range->shouldReceive('getId')->withNoArgs()
             ->andReturn($id);
-        $range->shouldReceive('getSize')
+        $range->expects('getSize')->withNoArgs()
             ->andReturn($size);
-        $range->shouldReceive('getFromNo')
-            ->andReturn($fromNo);
-        $range->shouldReceive('getCountrys')
+        $range->expects('getCountrys')->withNoArgs()
             ->andReturn($persistentCollection);
-        $range->shouldReceive('getEmissionsCategory->getId')
+        $emissionsCategory = m::mock(RefData::class);
+        $range->expects('getEmissionsCategory')->withNoArgs()->andReturn($emissionsCategory);
+        $emissionsCategory->expects('getId')->withNoArgs()
             ->andReturn($emissionsCategoryId);
 
         return $range;
@@ -223,9 +227,9 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
     private function createCandidatePermit(mixed $id, mixed $randomizedScore): mixed
     {
         $candidatePermit = m::mock(IrhpCandidatePermit::class);
-        $candidatePermit->shouldReceive('getId')
+        $candidatePermit->shouldReceive('getId')->withNoArgs()->twice()
             ->andReturn($id);
-        $candidatePermit->shouldReceive('getRandomizedScore')
+        $candidatePermit->expects('getRandomizedScore')->withNoArgs()
             ->andReturn($randomizedScore);
 
         return $candidatePermit;
@@ -236,13 +240,13 @@ final class ApplyRangesToSuccessfulPermitApplicationsTest extends AbstractComman
         $countries = [];
         foreach ($countryCodes as $countryCode) {
             $country = m::mock(Country::class);
-            $country->shouldReceive('getId')
+            $country->expects('getId')->withNoArgs()
                 ->andReturn($countryCode);
             $countries[] = $country;
         }
 
         $persistentCollection = m::mock(AbstractLazyCollection::class);
-        $persistentCollection->shouldReceive('getValues')
+        $persistentCollection->expects('getValues')->withNoArgs()
             ->andReturn($countries);
 
         return $persistentCollection;

@@ -2,16 +2,23 @@
 
 namespace Olcs\Controller;
 
+use Common\FeatureToggle;
+use Common\Service\Cqrs\Exception as CqrsException;
 use Common\Service\Helper\FlashMessengerHelperService;
 use Common\Service\Helper\FormHelperService;
 use Common\Service\Script\ScriptFactory;
 use Common\Service\Table\TableFactory;
 use Dvsa\Olcs\Transfer\Command\Disqualification\Delete;
+use Dvsa\Olcs\Transfer\Query\FeatureToggle\IsEnabled;
+use Dvsa\Olcs\Transfer\Query\Person\CompaniesHouseDisqualifications;
 use Laminas\View\HelperPluginManager;
 use Laminas\View\Model\ViewModel;
+use Olcs\Data\Mapper\CompaniesHouseDisqualification;
 
 class DisqualifyController extends AbstractController
 {
+    private const int NOTES_MAX_LENGTH = 4000;
+
     public function __construct(
         ScriptFactory $scriptFactory,
         FormHelperService $formHelper,
@@ -43,9 +50,17 @@ class DisqualifyController extends AbstractController
         $disqualificationId = $data['id'];
         $existingDisqualification = isset($data['isDisqualified']);
 
+        $canCheckCompaniesHouse = $personId !== 0 && $this->canCheckCompaniesHouse();
+        $isCompaniesHouseCheck = false;
+
         $request = $this->getRequest();
         if ($request->isPost()) {
             $data = (array)$request->getPost();
+            $isCompaniesHouseCheck = $canCheckCompaniesHouse && isset($data['checkCompaniesHouse']);
+
+            if ($isCompaniesHouseCheck) {
+                $data = $this->addCompaniesHouseDisqualification($personId, $data);
+            }
         }
 
         $formHelper = $this->formHelper;
@@ -53,6 +68,10 @@ class DisqualifyController extends AbstractController
         $form = $formHelper->createForm('Disqualify');
         $form->setData($data);
         $formHelper->setFormActionFromRequest($form, $request);
+
+        if (!$canCheckCompaniesHouse) {
+            $formHelper->remove($form, 'checkCompaniesHouse');
+        }
 
         // Must be ticked if no disqualification record exists
         if ($existingDisqualification === false) {
@@ -65,7 +84,7 @@ class DisqualifyController extends AbstractController
             $form->getInputFilter()->get('startDate')->setRequired(false);
         }
 
-        if ($request->isPost() && $form->isValid()) {
+        if (!$isCompaniesHouseCheck && $request->isPost() && $form->isValid()) {
             if ($this->saveDisqualification($form->getData(), $disqualificationId, $personId, $organisationId)) {
                 return $this->closeAjax();
             }
@@ -74,6 +93,66 @@ class DisqualifyController extends AbstractController
         $view->setTemplate('pages/form');
 
         return $this->renderView($view, 'Disqualify');
+    }
+
+    protected function canCheckCompaniesHouse(): bool
+    {
+        $response = $this->handleQuery(
+            IsEnabled::create(['ids' => [FeatureToggle::COMPANIES_HOUSE_PEOPLE_IMPORT]])
+        );
+
+        return $response->isOk() && ($response->getResult()['isEnabled'] ?? false) === true;
+    }
+
+    protected function addCompaniesHouseDisqualification(int $personId, array $data): array
+    {
+        try {
+            $response = $this->handleQuery(CompaniesHouseDisqualifications::create(['id' => $personId]));
+            $result = $response->isOk() ? $response->getResult() : null;
+        } catch (CqrsException) {
+            $result = null;
+        }
+
+        if ($result === null) {
+            $this->flashMessengerHelper->addCurrentErrorMessage('form.disqualify.companies-house.unavailable');
+
+            return $data;
+        }
+
+        if (empty($result['result'])) {
+            $this->flashMessengerHelper->addCurrentInfoMessage('form.disqualify.companies-house.none');
+
+            return $data;
+        }
+
+        $found = CompaniesHouseDisqualification::mapFromResult($result);
+
+        $this->flashMessengerHelper->addCurrentWarningMessage(
+            isset($found['startDate'])
+                ? 'form.disqualify.companies-house.found'
+                : 'form.disqualify.companies-house.found-no-details'
+        );
+
+        $found['notes'] = $this->addToNotes((string) ($data['notes'] ?? ''), $found['notes']);
+
+        return array_merge($data, $found);
+    }
+
+    /**
+     * Pressing the button again must not repeat what is already in the notes. Lines end with CRLF, as the
+     * browser will post them, so that the length cut here is the length the form validates on save
+     */
+    private function addToNotes(string $notes, string $found): string
+    {
+        $notes = trim((string) preg_replace('/\r\n|\r|\n/', "\r\n", $notes));
+
+        if (str_contains($notes, $found)) {
+            return $notes;
+        }
+
+        $checked = 'Companies House disqualified officers register, checked ' . date('d/m/Y') . '.';
+
+        return mb_substr(trim($notes . "\r\n\r\n" . $checked . "\r\n" . $found), 0, self::NOTES_MAX_LENGTH);
     }
 
     /**

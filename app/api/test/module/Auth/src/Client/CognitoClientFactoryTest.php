@@ -28,12 +28,9 @@ final class CognitoClientFactoryTest extends MockeryTestCase
         CognitoClientFactory::CONFIG_HTTP => [],
     ];
 
-    /**
-     * @var CognitoClientFactory
-     */
-    protected $sut;
+    private CognitoClientFactory $sut;
 
-    protected CacheItemPoolInterface $jwksCache;
+    private CacheItemPoolInterface $jwksCache;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void
@@ -121,7 +118,7 @@ final class CognitoClientFactoryTest extends MockeryTestCase
         $this->serviceManager->setService(CognitoClientFactory::JWKS_CACHE_SERVICE, $this->jwksCache);
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new CognitoClientFactory();
     }
@@ -174,7 +171,7 @@ final class CognitoClientFactoryTest extends MockeryTestCase
     /**
      * @param array|null $config
      */
-    protected function configService(?array $config = null): void
+    private function configService(?array $config = null): void
     {
         $config = [
             CognitoClientFactory::CONFIG_NAMESPACE => [

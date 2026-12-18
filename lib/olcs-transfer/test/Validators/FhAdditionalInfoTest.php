@@ -10,8 +10,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Validators\FhAdditionalInfo::class)]
 final class FhAdditionalInfoTest extends MockeryTestCase
 {
-    /** @var FhAdditionalInfo */
-    private $sut;
+    private FhAdditionalInfo $sut;
 
     #[\Override]
     public function setUp(): void
@@ -20,12 +19,12 @@ final class FhAdditionalInfoTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestIsValid')]
-    public function testIsValid($context, $value, $expect, $errMsg = null)
+    public function testIsValid($context, $value, $expect, $errMsg = null): void
     {
-        $this->assertEquals($expect, $this->sut->isValid($value, $context));
+        $this->assertSame($expect, $this->sut->isValid($value, $context));
 
         if ($errMsg !== null) {
-            $this->assertEquals($errMsg, $this->sut->getMessages());
+            $this->assertSame($errMsg, $this->sut->getMessages());
         }
     }
 

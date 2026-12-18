@@ -21,7 +21,7 @@ final class CompaniesHouseCompanyBundleTest extends TestCase
             ]
         );
 
-        $this->assertEquals($licenceId, $query->getId());
-        $this->assertEquals($bundle, $query->getBundle());
+        $this->assertSame($licenceId, $query->getId());
+        $this->assertSame($bundle, $query->getBundle());
     }
 }

@@ -18,6 +18,7 @@ use Dvsa\Olcs\Api\Domain\Repository\TransportManagerLicence as TransportMangerLi
 use Dvsa\Olcs\Transfer\Query\TmResponsibilities\GetDocumentsForResponsibilities as Query;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Tm\TransportManagerLicence;
 
 /**
  * GetDocumentsForResponsibilities Test
@@ -47,10 +48,10 @@ final class GetDocumentsForResponsibilitiesTest extends QueryHandlerTestCase
         );
 
         $tmApplicationMock = m::mock()
-            ->shouldReceive('getApplication')
+            ->shouldReceive('getApplication')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(3)
                 ->once()
                 ->getMock()
@@ -66,7 +67,7 @@ final class GetDocumentsForResponsibilitiesTest extends QueryHandlerTestCase
             ->getMock();
 
         $mockDocument = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn('RESULT')
             ->getMock();
@@ -78,7 +79,7 @@ final class GetDocumentsForResponsibilitiesTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => ['RESULT'],
                 'count'  => 1
@@ -97,11 +98,11 @@ final class GetDocumentsForResponsibilitiesTest extends QueryHandlerTestCase
             ]
         );
 
-        $tmLicenceMock = m::mock()
-            ->shouldReceive('getLicence')
+        $tmLicenceMock = m::mock(TransportManagerLicence::class)
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(3)
                 ->once()
                 ->getMock()
@@ -117,7 +118,7 @@ final class GetDocumentsForResponsibilitiesTest extends QueryHandlerTestCase
             ->getMock();
 
         $mockDocument = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn('RESULT')
             ->getMock();
@@ -129,7 +130,7 @@ final class GetDocumentsForResponsibilitiesTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'result' => ['RESULT'],
                 'count'  => 1

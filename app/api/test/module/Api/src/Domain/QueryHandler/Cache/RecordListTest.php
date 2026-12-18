@@ -47,6 +47,6 @@ final class RecordListTest extends QueryHandlerTestCase
         $this->expectedQuery(SystemParameterList::class, [], $queryResult);
 
         $query = Qry::create($queryParams);
-        $this->assertEquals($queryResult, $this->sut->handleQuery($query));
+        $this->assertSame($queryResult, $this->sut->handleQuery($query));
     }
 }

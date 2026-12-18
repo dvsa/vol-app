@@ -69,7 +69,7 @@ final class UpdateRuleTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with($repo->getRefdataReference($command->getActionType()))
             ->andReturnSelf()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($id);
 
         $repo
@@ -79,7 +79,7 @@ final class UpdateRuleTest extends AbstractCommandHandlerTestCase
 
         $response = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['data-retention-rule' => $id], $response->getIds());
-        $this->assertEquals(['Rule updated successfully'], $response->getMessages());
+        $this->assertSame(['data-retention-rule' => $id], $response->getIds());
+        $this->assertSame(['Rule updated successfully'], $response->getMessages());
     }
 }

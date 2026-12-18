@@ -89,7 +89,7 @@ final class PublishTest extends AbstractCommandHandlerTestCase
             ->with($this->refData[PublicationEntity::PUB_PRINTED_STATUS])
             ->andReturnSelf();
         $publicationEntity->shouldReceive('updatePublishedDocuments')->once()->with($documentEntity)->andReturnSelf();
-        $publicationEntity->shouldReceive('getPubDate')->once()->andReturn($pubDate);
+        $publicationEntity->shouldReceive('getPubDate')->withNoArgs()->once()->andReturn($pubDate);
 
         $this->repoMap['Publication']
             ->shouldReceive('fetchUsingId')
@@ -132,6 +132,6 @@ final class PublishTest extends AbstractCommandHandlerTestCase
             'Publication' => $pubId
         ];
 
-        $this->assertEquals($expectedId, $result->getIds());
+        $this->assertSame($expectedId, $result->getIds());
     }
 }

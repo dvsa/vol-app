@@ -35,7 +35,7 @@ final class StackHelperServiceTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('providerGetStackValue')]
     public function testGetStackValue($stack, $stackReference, $expected): void
     {
-        $this->assertEquals($expected, $this->sut->getStackValue($stack, $stackReference));
+        $this->assertSame($expected, $this->sut->getStackValue($stack, $stackReference));
     }
 
     /**

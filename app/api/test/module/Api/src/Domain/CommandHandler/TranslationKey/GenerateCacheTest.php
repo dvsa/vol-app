@@ -21,7 +21,7 @@ use Laminas\I18n\Translator\Translator;
  */
 final class GenerateCacheTest extends AbstractCommandHandlerTestCase
 {
-    private $translator;
+    private Translator&m\MockInterface $translator;
 
     public function setUp(): void
     {
@@ -52,7 +52,8 @@ final class GenerateCacheTest extends AbstractCommandHandlerTestCase
                 $updateCacheResult
             );
 
-            $this->translator->expects('clearCache')->with(TranslationLoader::DEFAULT_TEXT_DOMAIN, $locale);
+            $this->translator->expects('clearCache')->with(TranslationLoader::DEFAULT_TEXT_DOMAIN, $locale)
+                ->andReturnNull();
 
             $expectedMessages[] = 'updated ' . $locale;
             $expectedMessages[] = sprintf(Handler::UPDATE_MSG, $locale);
@@ -61,6 +62,6 @@ final class GenerateCacheTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create([]);
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($expectedMessages, $result->getMessages());
+        $this->assertSame($expectedMessages, $result->getMessages());
     }
 }

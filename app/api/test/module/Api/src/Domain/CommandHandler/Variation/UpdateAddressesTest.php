@@ -56,7 +56,7 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::SELFSERVE_USER, null)
             ->andReturn(true);
 
@@ -106,18 +106,18 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
 
         $application = m::mock(ApplicationEntity::class)
             ->makePartial()
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(123)
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()->once()
             ->andReturn(
                 m::mock(LicenceEntity::class)
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()->twice()
                 ->andReturn(456)
                 ->getMock()
             )
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->getMock();
@@ -131,7 +131,7 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
             'flags' => ['isDirty' => true, 'hasChanged' => true]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertTrue($result->getFlag('hasChanged'));
     }
@@ -149,10 +149,6 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
-            ->with(Permission::SELFSERVE_USER, null)
-            ->andReturn(true);
-
         $result = new Result();
         $result->setFlag('isDirty', false);
         $result->setFlag('smsChanged', true);
@@ -166,18 +162,18 @@ final class UpdateAddressesTest extends AbstractCommandHandlerTestCase
 
         $application = m::mock(ApplicationEntity::class)
             ->makePartial()
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(123)
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()->once()
             ->andReturn(
                 m::mock(LicenceEntity::class)
-                ->shouldReceive('getId')
+                ->expects('getId')->withNoArgs()
                 ->andReturn(456)
                 ->getMock()
             )
             ->getMock();
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 

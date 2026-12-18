@@ -12,10 +12,7 @@ use Dvsa\Olcs\Api\Domain\ValidatorManager;
 
 final class ValidatorManagerTest extends MockeryTestCase
 {
-    /**
-     * @var ValidatorManager
-     */
-    protected $sut;
+    private ValidatorManager $sut;
 
     #[\Override]
     public function setUp(): void

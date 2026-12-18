@@ -28,8 +28,8 @@ final class IrfoPermitStockEntityTest extends EntityTester
 
         $sut = new Entity($serialNo, $validForYear, $ifroCntr);
 
-        $this->assertEquals($serialNo, $sut->getSerialNo());
-        $this->assertEquals($validForYear, $sut->getValidForYear());
-        $this->assertEquals($ifroCntr, $sut->getIrfoCountry());
+        $this->assertSame($serialNo, $sut->getSerialNo());
+        $this->assertSame($validForYear, $sut->getValidForYear());
+        $this->assertSame($ifroCntr, $sut->getIrfoCountry());
     }
 }

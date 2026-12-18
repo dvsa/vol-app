@@ -30,7 +30,7 @@ final class ReceivedAmountTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('isValidProvider')]
     public function testIsValid($value, $context, $expected): void
     {
-        $this->assertEquals($expected, $this->sut->isValid($value, $context));
+        $this->assertSame($expected, $this->sut->isValid($value, $context));
     }
 
     /**

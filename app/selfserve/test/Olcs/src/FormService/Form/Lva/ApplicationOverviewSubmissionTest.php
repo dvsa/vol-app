@@ -9,17 +9,16 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use OlcsTest\Bootstrap;
 use OlcsTest\FormService\Form\Lva\Stub\ApplicationOverviewSubmissionStub;
+use Laminas\Form\FormInterface;
+use Common\Service\Helper\FormHelperService;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\FormService\Form\Lva\ApplicationOverviewSubmission::class)]
 final class ApplicationOverviewSubmissionTest extends MockeryTestCase
 {
-    /** @var  ApplicationOverviewSubmissionStub */
-    private $sut;
+    private ApplicationOverviewSubmissionStub $sut;
 
-    /** @var  m\MockInterface | \Laminas\Form\FormInterface */
-    private $mockForm;
-    /** @var  m\MockInterface | \Common\Service\Helper\FormHelperService */
-    private $mockFormHlp;
+    private FormInterface&m\MockInterface $mockForm;
+    private FormHelperService&m\MockInterface $mockFormHlp;
 
     #[\Override]
     public function setUp(): void
@@ -67,6 +66,7 @@ final class ApplicationOverviewSubmissionTest extends MockeryTestCase
         //  expect
         $mockDescElm = m::mock(\Laminas\Form\ElementInterface::class)
             ->shouldReceive('setLabel')->once()->with('application.overview.submission.desc.notcomplete')
+            ->andReturnNull()
             ->getMock();
 
         $this->mockForm
@@ -85,11 +85,11 @@ final class ApplicationOverviewSubmissionTest extends MockeryTestCase
         $mockElm = m::mock(\Laminas\Form\Element::class)->makePartial();
 
         $this->mockForm
-            ->shouldReceive('get')->with('submitPay')->zeroOrMoreTimes()->andReturn($mockElm)
-            ->shouldReceive('setAttribute')->zeroOrMoreTimes();
+            ->shouldReceive('get')->with('submitPay')->once()->andReturn($mockElm)
+            ->shouldReceive('setAttribute')->with('action', 'unit_ActionUrl')->zeroOrMoreTimes()->andReturnNull();
 
         $this->mockFormHlp
-            ->shouldReceive('remove')->with($this->mockForm, 'amount')->once()
-            ->shouldReceive('remove')->zeroOrMoreTimes();
+            ->shouldReceive('remove')->with($this->mockForm, 'amount')->once()->andReturnNull()
+            ->shouldReceive('remove')->once()->andReturnNull();
     }
 }

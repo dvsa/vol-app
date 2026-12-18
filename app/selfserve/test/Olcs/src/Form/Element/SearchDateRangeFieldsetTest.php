@@ -32,7 +32,7 @@ final class SearchDateRangeFieldsetTest extends TestCase
 
     public function initTest(): void
     {
-        $filter = m::mock('stdClass');
+        $filter = m::mock(\stdClass::class);
         $filter->shouldReceive('getKey')->twice()->andReturn('Key');
         $filter->shouldReceive('getTitle')->twice()->andReturn('Title');
         $filters = [$filter, $filter];

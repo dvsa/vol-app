@@ -9,7 +9,7 @@ namespace OlcsTest\Util;
  *
  * @author Rob Caiger <rob@clocal.co.uk>
  */
-class XhProf implements \PHPUnit\Framework\TestListener
+final class XhProf implements \PHPUnit\Framework\TestListener
 {
     protected $runs = [];
 

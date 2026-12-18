@@ -19,6 +19,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpApplication\CancelApplication as CancelApplic
 use Dvsa\Olcs\Transfer\Command\IrhpApplication\UpdateCountries as UpdateCountriesCmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 /**
  * Test the cancel unsubmitted bilateral command
@@ -44,56 +45,62 @@ final class CancelUnsubmittedBilateralTest extends AbstractCommandHandlerTestCas
         $closedFranceWindowId = 10;
 
         $irhpApplication1NorwayIpa = m::mock(IrhpPermitApplication::class);
-        $irhpApplication1NorwayIpa->shouldReceive('getIrhpPermitWindow->getId')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpApplication1NorwayIpa->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitWindow->expects('getId')
             ->withNoArgs()
             ->andReturn($closedNorwayWindowId);
         $irhpApplication1Id = 455;
         $irhpApplication1 = m::mock(IrhpApplication::class);
-        $irhpApplication1->shouldReceive('getId')
+        $irhpApplication1->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplication1Id);
-        $irhpApplication1->shouldReceive('getCountryIds')
+        $irhpApplication1->expects('getCountryIds')
             ->withNoArgs()
             ->andReturn([Country::ID_BELARUS, Country::ID_NORWAY]);
-        $irhpApplication1->shouldReceive('getIrhpPermitApplicationByCountryId')
+        $irhpApplication1->expects('getIrhpPermitApplicationByCountryId')
             ->with(Country::ID_NORWAY)
             ->andReturn($irhpApplication1NorwayIpa);
 
         $irhpApplication2FranceIpa = m::mock(IrhpPermitApplication::class);
-        $irhpApplication2FranceIpa->shouldReceive('getIrhpPermitWindow->getId')
+        $irhpPermitWindowMock = m::mock(IrhpPermitWindow::class);
+        $irhpApplication2FranceIpa->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock);
+        $irhpPermitWindowMock->expects('getId')
             ->withNoArgs()
             ->andReturn($closedFranceWindowId);
         $irhpApplication2Id = 458;
         $irhpApplication2 = m::mock(IrhpApplication::class);
-        $irhpApplication2->shouldReceive('getId')
+        $irhpApplication2->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplication2Id);
-        $irhpApplication2->shouldReceive('getCountryIds')
+        $irhpApplication2->expects('getCountryIds')
             ->withNoArgs()
             ->andReturn([Country::ID_NORWAY, Country::ID_FRANCE]);
-        $irhpApplication2->shouldReceive('getIrhpPermitApplicationByCountryId')
+        $irhpApplication2->expects('getIrhpPermitApplicationByCountryId')
             ->with(Country::ID_NORWAY)
             ->andReturnNull();
-        $irhpApplication2->shouldReceive('getIrhpPermitApplicationByCountryId')
+        $irhpApplication2->expects('getIrhpPermitApplicationByCountryId')
             ->with(Country::ID_FRANCE)
             ->andReturn($irhpApplication2FranceIpa);
 
         $irhpApplication3FranceIpa = m::mock(IrhpPermitApplication::class);
-        $irhpApplication3FranceIpa->shouldReceive('getIrhpPermitWindow->getId')
+        $irhpPermitWindowMock2 = m::mock(IrhpPermitWindow::class);
+        $irhpApplication3FranceIpa->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindowMock2);
+        $irhpPermitWindowMock2->expects('getId')
             ->withNoArgs()
             ->andReturn($openFranceWindowId);
         $irhpApplication3Id = 467;
         $irhpApplication3 = m::mock(IrhpApplication::class);
-        $irhpApplication3->shouldReceive('getId')
+        $irhpApplication3->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplication3Id);
-        $irhpApplication3->shouldReceive('getCountryIds')
+        $irhpApplication3->expects('getCountryIds')
             ->withNoArgs()
             ->andReturn([Country::ID_NORWAY, Country::ID_FRANCE]);
-        $irhpApplication3->shouldReceive('getIrhpPermitApplicationByCountryId')
+        $irhpApplication3->expects('getIrhpPermitApplicationByCountryId')
             ->with(Country::ID_NORWAY)
             ->andReturnNull();
-        $irhpApplication3->shouldReceive('getIrhpPermitApplicationByCountryId')
+        $irhpApplication3->expects('getIrhpPermitApplicationByCountryId')
             ->with(Country::ID_FRANCE)
             ->andReturn($irhpApplication3FranceIpa);
 
@@ -103,29 +110,37 @@ final class CancelUnsubmittedBilateralTest extends AbstractCommandHandlerTestCas
             $irhpApplication3,
         ];
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchNotYetSubmittedBilateralApplications')
+        $this->repoMap['IrhpApplication']->expects('fetchNotYetSubmittedBilateralApplications')
             ->withNoArgs()
             ->andReturn($irhpApplications);
 
         $openNorwayWindow = m::mock(IrhpPermitWindow::class);
-        $openNorwayWindow->shouldReceive('getId')
+        $openNorwayWindow->expects('getId')
             ->withNoArgs()
             ->andReturn($openNorwayWindowId);
-        $openNorwayWindow->shouldReceive('getIrhpPermitStock->getCountry->getId')
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
+        $openNorwayWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $country = m::mock();
+        $irhpPermitStock->expects('getCountry')->withNoArgs()->andReturn($country);
+        $country->expects('getId')
             ->withNoArgs()
             ->andReturn(Country::ID_NORWAY);
 
         $openFranceWindow = m::mock(IrhpPermitWindow::class);
-        $openFranceWindow->shouldReceive('getId')
+        $openFranceWindow->expects('getId')
             ->withNoArgs()
             ->andReturn($openFranceWindowId);
-        $openFranceWindow->shouldReceive('getIrhpPermitStock->getCountry->getId')
+        $irhpPermitStockMock = m::mock(IrhpPermitStock::class);
+        $openFranceWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock);
+        $countryMock = m::mock();
+        $irhpPermitStockMock->expects('getCountry')->withNoArgs()->andReturn($countryMock);
+        $countryMock->expects('getId')
             ->withNoArgs()
             ->andReturn(Country::ID_FRANCE);
 
         $openWindows = [$openNorwayWindow, $openFranceWindow];
 
-        $this->repoMap['IrhpPermitWindow']->shouldReceive('fetchOpenWindowsByType')
+        $this->repoMap['IrhpPermitWindow']->expects('fetchOpenWindowsByType')
             ->with(IrhpPermitType::IRHP_PERMIT_TYPE_ID_BILATERAL, m::type(DateTime::class), true)
             ->andReturn($openWindows);
 

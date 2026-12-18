@@ -8,6 +8,7 @@ use Common\Service\Helper\ResponseHelperService;
 use Common\Service\Table\TableBuilder;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Laminas\Http\Headers;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\Service\Helper\ResponseHelperService::class)]
 final class ResponseHelperServiceTest extends MockeryTestCase
@@ -37,26 +38,26 @@ final class ResponseHelperServiceTest extends MockeryTestCase
 
         /** @var TableBuilder $table */
         $table = m::mock(TableBuilder::class)
-            ->shouldReceive('getColumns')->once()->andReturn($dummyColumns)
-            ->shouldReceive('removeColumn')->once()->with('action')
-            ->shouldReceive('removeColumn')->once()->with('action2')
-            ->shouldReceive('setContentType')->once()->with(TableBuilder::CONTENT_TYPE_CSV)
-            ->shouldReceive('render')->once()->andReturn($body)
+            ->shouldReceive('getColumns')->withNoArgs()->once()->andReturn($dummyColumns)
+            ->shouldReceive('removeColumn')->once()->with('action')->andReturnNull()
+            ->shouldReceive('removeColumn')->once()->with('action2')->andReturnNull()
+            ->shouldReceive('setContentType')->once()->with(TableBuilder::CONTENT_TYPE_CSV)->andReturnNull()
+            ->shouldReceive('render')->withNoArgs()->once()->andReturn($body)
             ->getMock();
 
-        $mockHeaders = m::mock()
-            ->shouldReceive('addHeaderLine')->with('Content-Type', 'text/csv')->andReturnSelf()
+        $mockHeaders = m::mock(Headers::class)
+            ->expects('addHeaderLine')->with('Content-Type', 'text/csv')->andReturnSelf()
             ->shouldReceive('addHeaderLine')
             ->once()
             ->with('Content-Disposition', 'attachment; filename="foo.csv"')
             ->andReturnSelf()
-            ->shouldReceive('addHeaderLine')->with('Content-Length', 9)->andReturnSelf()
+            ->shouldReceive('addHeaderLine')->with('Content-Length', 9)->once()->andReturnSelf()
             ->getMock();
 
         /** @var \Laminas\Http\Response|m\MockInterface $response */
         $response = m::mock(\Laminas\Http\Response::class)
-            ->shouldReceive('getHeaders')->once()->andReturn($mockHeaders)
-            ->shouldReceive('setContent')->with($body)
+            ->shouldReceive('getHeaders')->withNoArgs()->once()->andReturn($mockHeaders)
+            ->shouldReceive('setContent')->with($body)->once()->andReturnNull()
             ->getMock();
 
         $result = $this->sut->tableToCsv($response, $table, 'foo');

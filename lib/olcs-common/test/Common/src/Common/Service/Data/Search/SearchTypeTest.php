@@ -32,7 +32,7 @@ final class SearchTypeTest extends TestCase
         ];
 
         $mockStm = m::mock(SearchTypeManager::class);
-        $mockStm->shouldReceive('getRegisteredServices')->andReturn($servicesArray);
+        $mockStm->shouldReceive('getRegisteredServices')->withNoArgs()->andReturn($servicesArray);
         $mockStm->shouldReceive('get')->with('application')->andReturn(new Application());
         $mockStm->shouldReceive('get')->with('licence')->andReturn(new Licence());
         $mockStm->shouldReceive('get')->with('user')->andReturn(new User());
@@ -45,7 +45,7 @@ final class SearchTypeTest extends TestCase
         $returnedNav = m::mock(Navigation::class);
 
         $mockNavFactory = m::mock(NavigationFactory::class);
-        $mockNavFactory->shouldReceive('getNavigation')
+        $mockNavFactory->expects('getNavigation')
             ->with(m::type('array'))
             ->andReturn($returnedNav);
 
@@ -56,7 +56,7 @@ final class SearchTypeTest extends TestCase
         $sut->setNavigationFactory($mockNavFactory);
         $sut->setRoleService($mockRoleService);
 
-        $this->assertEquals($returnedNav, $sut->getNavigation());
+        $this->assertSame($returnedNav, $sut->getNavigation());
     }
 
     public function testFetchListOptions(): void
@@ -91,8 +91,8 @@ final class SearchTypeTest extends TestCase
         $mockRoleService = m::mock(RoleService::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with(SearchTypeManager::class)->andReturn($mockStm);
-        $mockSl->shouldReceive('get')->with(RoleService::class)->andReturn($mockRoleService);
+        $mockSl->expects('get')->with(SearchTypeManager::class)->andReturn($mockStm);
+        $mockSl->expects('get')->with(RoleService::class)->andReturn($mockRoleService);
 
         $sut = new SearchType();
         $service = $sut->__invoke($mockSl, SearchType::class);
@@ -103,10 +103,10 @@ final class SearchTypeTest extends TestCase
         $this->assertSame($mockRoleService, $service->getRoleService());
     }
 
-    protected function getMockRoleService(bool $match, array $roles): m\MockInterface
+    private function getMockRoleService(bool $match, array $roles): m\MockInterface
     {
         $mockRoleService = m::mock(RoleService::class);
-        $mockRoleService->shouldReceive('matchIdentityRoles')
+        $mockRoleService->expects('matchIdentityRoles')
             ->with($roles)
             ->andReturn($match);
 

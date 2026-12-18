@@ -15,7 +15,7 @@ use Dvsa\Olcs\Api\Service\Letter\VolGrabContextBuilder;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 
-class VolGrabContextBuilderTest extends MockeryTestCase
+final class VolGrabContextBuilderTest extends MockeryTestCase
 {
     private VolGrabContextBuilder $sut;
 
@@ -28,7 +28,7 @@ class VolGrabContextBuilderTest extends MockeryTestCase
     {
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(10);
-        $licence->shouldReceive('isNi')->andReturn(false);
+        $licence->expects('isNi')->withNoArgs()->andReturn(false);
 
         $application = m::mock(Application::class)->makePartial();
         $application->setId(20);
@@ -76,7 +76,7 @@ class VolGrabContextBuilderTest extends MockeryTestCase
     {
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(10);
-        $licence->shouldReceive('isNi')->andReturn(true);
+        $licence->expects('isNi')->withNoArgs()->andReturn(true);
 
         $instance = new LetterInstance();
         $instance->setLicence($licence);
@@ -88,7 +88,6 @@ class VolGrabContextBuilderTest extends MockeryTestCase
     {
         $licence = m::mock(Licence::class)->makePartial();
         $licence->setId(10);
-        $licence->shouldReceive('isNi')->andReturn(true);
 
         $instance = new LetterInstance();
         $instance->setLicence($licence);

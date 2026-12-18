@@ -23,10 +23,9 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class VariationSafetyReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private VariationSafetyReviewService $sut;
 
-    /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void
@@ -34,7 +33,7 @@ final class VariationSafetyReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -45,7 +44,7 @@ final class VariationSafetyReviewServiceTest extends MockeryTestCase
     {
         $data = [];
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->expects('translate')
             ->with('variation-review-safety-change')
             ->andReturn('variation-review-safety-change-translated');
 
@@ -53,6 +52,6 @@ final class VariationSafetyReviewServiceTest extends MockeryTestCase
             'freetext' => 'variation-review-safety-change-translated'
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 }

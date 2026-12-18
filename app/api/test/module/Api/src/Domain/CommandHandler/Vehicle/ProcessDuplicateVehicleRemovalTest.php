@@ -17,6 +17,7 @@ use Dvsa\Olcs\Api\Domain\Command\Vehicle\ProcessDuplicateVehicleRemoval as Cmd;
 use Dvsa\Olcs\Api\Domain\Command\Vehicle\RemoveDuplicateVehicle as RemoveDuplicateVehicleCmd;
 use Dvsa\Olcs\Email\Domain\Command\SendEmail as SendEmailCmd;
 use Dvsa\Olcs\Email\Service\TemplateRenderer;
+use Dvsa\Olcs\Api\Entity\Licence\LicenceVehicle;
 
 /**
  * Process Duplicate Vehicle Removal Test
@@ -44,7 +45,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         $command = Cmd::create([]);
 
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('fetchForRemoval')
+            ->shouldReceive('fetchForRemoval')->withNoArgs()
             ->andReturn([])
             ->once();
 
@@ -56,7 +57,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommand(): void
@@ -68,43 +69,44 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         $mockLicence1 = m::mock(LicenceEntity::class);
 
         $mockLicence2 = m::mock(LicenceEntity::class)
-            ->shouldReceive('getLicNo')
+            ->shouldReceive('getLicNo')->withNoArgs()
             ->andReturn('LICNO2')
             ->once()
             ->getMock();
 
-        $licenceVehicle1 = m::mock()
-            ->shouldReceive('getVehicle')
+        $licenceVehicle1 = m::mock(LicenceVehicle::class)
+            ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getVrm')
+                ->shouldReceive('getVrm')->withNoArgs()
                 ->andReturn('VRM1')
                 ->once()
                 ->getMock()
             )
             ->once()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn($mockLicence1)
             ->once()
             ->shouldReceive('removeDuplicateMark')
             ->with(true)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $licenceVehicle2 = m::mock()
-            ->shouldReceive('getVehicle')
+        $licenceVehicle2 = m::mock(LicenceVehicle::class)
+            ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getVrm')
+                    ->shouldReceive('getVrm')->withNoArgs()
                     ->andReturn('VRM2')
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn($mockLicence2)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($licVehicleId2)
             ->once()
             ->getMock();
@@ -112,7 +114,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         $licenceVehicles = [$licenceVehicle1, $licenceVehicle2];
 
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('fetchForRemoval')
+            ->shouldReceive('fetchForRemoval')->withNoArgs()
             ->andReturn($licenceVehicles)
             ->once()
             ->shouldReceive('fetchDuplicates')
@@ -122,6 +124,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
             ->shouldReceive('save')
             ->with($licenceVehicle1)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchDuplicates')
             ->with($mockLicence2, 'VRM2', false)
             ->andReturn('DUPLICATES')
@@ -149,12 +152,12 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
                 ]
             ]
         ];
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(\Dvsa\Olcs\Email\Data\Message::class),
             'email-duplicate-vehicles-removal',
             $emailParams,
             'default'
-        );
+        )->andReturnNull();
 
         $data = [
             'to' => 'FOO',
@@ -176,7 +179,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithRemoveVehicleException(): void
@@ -187,20 +190,20 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
 
         $mockLicence = m::mock(LicenceEntity::class);
 
-        $licenceVehicle = m::mock()
-            ->shouldReceive('getVehicle')
+        $licenceVehicle = m::mock(LicenceVehicle::class)
+            ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getVrm')
+                    ->shouldReceive('getVrm')->withNoArgs()
                     ->andReturn('VRM2')
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn($mockLicence)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($licVehicleId)
             ->once()
             ->getMock();
@@ -208,7 +211,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         $licenceVehicles = [$licenceVehicle];
 
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('fetchForRemoval')
+            ->shouldReceive('fetchForRemoval')->withNoArgs()
             ->andReturn($licenceVehicles)
             ->once()
             ->shouldReceive('fetchDuplicates')
@@ -234,7 +237,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandNoEmailAddress(): void
@@ -244,25 +247,25 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         $command = Cmd::create([]);
 
         $mockLicence = m::mock(LicenceEntity::class)
-            ->shouldReceive('getLicNo')
+            ->shouldReceive('getLicNo')->withNoArgs()
             ->andReturn('LICNO2')
             ->once()
             ->getMock();
 
-        $licenceVehicle = m::mock()
-            ->shouldReceive('getVehicle')
+        $licenceVehicle = m::mock(LicenceVehicle::class)
+            ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getVrm')
+                    ->shouldReceive('getVrm')->withNoArgs()
                     ->andReturn('VRM2')
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn($mockLicence)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($licVehicleId)
             ->once()
             ->getMock();
@@ -270,7 +273,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         $licenceVehicles = [$licenceVehicle];
 
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('fetchForRemoval')
+            ->shouldReceive('fetchForRemoval')->withNoArgs()
             ->andReturn($licenceVehicles)
             ->once()
             ->shouldReceive('fetchDuplicates')
@@ -303,7 +306,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandSorting(): void
@@ -315,73 +318,73 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         $command = Cmd::create([]);
 
         $mockLicence1 = m::mock(LicenceEntity::class)
-            ->shouldReceive('getLicNo')
+            ->shouldReceive('getLicNo')->withNoArgs()
             ->andReturn('LICNO1')
             ->once()
             ->getMock();
 
         $mockLicence2 = m::mock(LicenceEntity::class)
-            ->shouldReceive('getLicNo')
+            ->shouldReceive('getLicNo')->withNoArgs()
             ->andReturn('LICNO2')
             ->once()
             ->getMock();
 
         $mockLicence3 = m::mock(LicenceEntity::class)
-            ->shouldReceive('getLicNo')
+            ->shouldReceive('getLicNo')->withNoArgs()
             ->andReturn('LICNO3')
             ->once()
             ->getMock();
 
-        $licenceVehicle1 = m::mock()
-            ->shouldReceive('getVehicle')
+        $licenceVehicle1 = m::mock(LicenceVehicle::class)
+            ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getVrm')
+                    ->shouldReceive('getVrm')->withNoArgs()
                     ->andReturn('VRM3')
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn($mockLicence1)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($licVehicleId1)
             ->once()
             ->getMock();
 
-        $licenceVehicle2 = m::mock()
-            ->shouldReceive('getVehicle')
+        $licenceVehicle2 = m::mock(LicenceVehicle::class)
+            ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getVrm')
+                    ->shouldReceive('getVrm')->withNoArgs()
                     ->andReturn('VRM2')
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn($mockLicence2)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($licVehicleId2)
             ->once()
             ->getMock();
 
-        $licenceVehicle3 = m::mock()
-            ->shouldReceive('getVehicle')
+        $licenceVehicle3 = m::mock(LicenceVehicle::class)
+            ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getVrm')
+                    ->shouldReceive('getVrm')->withNoArgs()
                     ->andReturn('VRM2')
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn($mockLicence3)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($licVehicleId3)
             ->once()
             ->getMock();
@@ -389,7 +392,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         $licenceVehicles = [$licenceVehicle1, $licenceVehicle2, $licenceVehicle3];
 
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('fetchForRemoval')
+            ->shouldReceive('fetchForRemoval')->withNoArgs()
             ->andReturn($licenceVehicles)
             ->once()
             ->shouldReceive('fetchDuplicates')
@@ -434,7 +437,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
             'email-duplicate-vehicles-removal',
             $emailParams,
             'default'
-        )->once();
+        )->once()->andReturnNull();
 
         $data = [
             'to' => 'FOO',
@@ -458,7 +461,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandWithSendEmailException(): void
@@ -468,25 +471,25 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         $command = Cmd::create([]);
 
         $mockLicence = m::mock(LicenceEntity::class)
-            ->shouldReceive('getLicNo')
+            ->shouldReceive('getLicNo')->withNoArgs()
             ->andReturn('LICNO2')
             ->once()
             ->getMock();
 
-        $licenceVehicle = m::mock()
-            ->shouldReceive('getVehicle')
+        $licenceVehicle = m::mock(LicenceVehicle::class)
+            ->shouldReceive('getVehicle')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getVrm')
+                    ->shouldReceive('getVrm')->withNoArgs()
                     ->andReturn('VRM2')
                     ->once()
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn($mockLicence)
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($licVehicleId)
             ->once()
             ->getMock();
@@ -494,7 +497,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         $licenceVehicles = [$licenceVehicle];
 
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('fetchForRemoval')
+            ->shouldReceive('fetchForRemoval')->withNoArgs()
             ->andReturn($licenceVehicles)
             ->once()
             ->shouldReceive('fetchDuplicates')
@@ -521,7 +524,7 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
                 ]
             ]
         ];
-        $this->mockedSmServices[TemplateRenderer::class]->shouldReceive('renderBody')->with(
+        $this->mockedSmServices[TemplateRenderer::class]->expects('renderBody')->with(
             m::type(\Dvsa\Olcs\Email\Data\Message::class),
             'email-duplicate-vehicles-removal',
             $emailParams,
@@ -541,6 +544,6 @@ final class ProcessDuplicateVehicleRemovalTest extends AbstractCommandHandlerTes
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

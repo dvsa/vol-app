@@ -9,12 +9,9 @@ use Dvsa\Olcs\Api\Entity\Application\ApplicationOperatingCentre;
 use Dvsa\Olcs\Api\Entity\OperatingCentre\OperatingCentre;
 use Dvsa\OlcsTest\Builder\BuilderInterface;
 
-class ApplicationOperatingCentreBuilder implements BuilderInterface
+final class ApplicationOperatingCentreBuilder implements BuilderInterface
 {
-    /**
-     * @var ApplicationOperatingCentre
-     */
-    protected $instance;
+    private ApplicationOperatingCentre $instance;
 
     /**
      * @param int|null $id
@@ -23,9 +20,9 @@ class ApplicationOperatingCentreBuilder implements BuilderInterface
     {
         $oc = new OperatingCentre();
         $this->instance = new ApplicationOperatingCentre($application, $oc);
-        if ($id) {
-            $oc->setId($id ?? 1);
-            $this->instance->setId($id ?? 1);
+        if ($id !== null) {
+            $oc->setId($id);
+            $this->instance->setId($id);
         }
     }
 

@@ -32,16 +32,16 @@ final class RecipientTest extends QueryHandlerTestCase
     {
         $query = Qry::create(['id' => 1]);
 
-        $this->repoMap['Recipient']->shouldReceive('fetchUsingId')
+        $this->repoMap['Recipient']->expects('fetchUsingId')
             ->with($query)
             ->andReturn(
                 m::mock(BundleSerializableInterface::class)
-                    ->shouldReceive('serialize')
+                    ->expects('serialize')->with(['trafficAreas'])
                     ->andReturn(['foo'])
                     ->getMock()
             );
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(['foo'], $result->serialize());
+        $this->assertSame(['foo'], $result->serialize());
     }
 }

@@ -12,6 +12,7 @@ use Dvsa\Olcs\Transfer\Query\IrhpApplication\ById as QryClass;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Exception;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Fee\Fee;
 
 /**
  * ById Test
@@ -20,7 +21,7 @@ use Mockery as m;
  */
 final class ByIdTest extends QueryHandlerTestCase
 {
-    protected $bundle = [
+    private array $bundle = [
         'licence' => ['trafficArea', 'organisation'],
         'irhpPermitType' => ['name'],
         'fees' => ['feeType' => ['feeType'], 'feeStatus'],
@@ -47,18 +48,20 @@ final class ByIdTest extends QueryHandlerTestCase
         $totalPermitsRequired = 10;
         $daysToPayIssueFee = 10;
 
-        $this->mockedSmServices['PermitsFeesDaysToPayIssueFeeProvider']->shouldReceive('getDays')
+        $this->mockedSmServices['PermitsFeesDaysToPayIssueFeeProvider']->expects('getDays')
             ->withNoArgs()
             ->andReturn($daysToPayIssueFee);
 
         $fee1 = m::mock(Fee::class);
         $fee1->shouldReceive('setDaysToPayIssueFee')
             ->with($daysToPayIssueFee)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $fee2 = m::mock(Fee::class);
         $fee2->shouldReceive('setDaysToPayIssueFee')
             ->with($daysToPayIssueFee)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $fees = [$fee1, $fee2];
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
@@ -89,15 +92,16 @@ final class ByIdTest extends QueryHandlerTestCase
 
         $query = QryClass::create(['id' => 1]);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrhpApplication']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($irhpApplication);
 
         $this->sut->shouldReceive('auditRead')
             ->once()
-            ->with($irhpApplication);
+            ->with($irhpApplication)
+            ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'results' => ['serialized'],
                 'canViewCandidatePermits' => $canViewCandidatePermits,
@@ -115,18 +119,20 @@ final class ByIdTest extends QueryHandlerTestCase
         $canSelectCandidatePermits = false;
         $daysToPayIssueFee = 10;
 
-        $this->mockedSmServices['PermitsFeesDaysToPayIssueFeeProvider']->shouldReceive('getDays')
+        $this->mockedSmServices['PermitsFeesDaysToPayIssueFeeProvider']->expects('getDays')
             ->withNoArgs()
             ->andReturn($daysToPayIssueFee);
 
         $fee1 = m::mock(Fee::class);
         $fee1->shouldReceive('setDaysToPayIssueFee')
             ->with($daysToPayIssueFee)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $fee2 = m::mock(Fee::class);
         $fee2->shouldReceive('setDaysToPayIssueFee')
             ->with($daysToPayIssueFee)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $fees = [$fee1, $fee2];
 
         $irhpApplication = m::mock(IrhpApplicationEntity::class);
@@ -157,15 +163,16 @@ final class ByIdTest extends QueryHandlerTestCase
 
         $query = QryClass::create(['id' => 1]);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrhpApplication']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($irhpApplication);
 
         $this->sut->shouldReceive('auditRead')
             ->once()
-            ->with($irhpApplication);
+            ->with($irhpApplication)
+            ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'results' => ['serialized'],
                 'canViewCandidatePermits' => $canViewCandidatePermits,

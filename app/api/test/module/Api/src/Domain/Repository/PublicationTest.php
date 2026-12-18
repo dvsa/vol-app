@@ -44,7 +44,7 @@ final class PublicationTest extends RepositoryTestCase
 
     public function testFetchLatestForTrafficAreaAndTypeNotFound(): void
     {
-        $this->createRealQb()->stubbedQuery()->expects('getResult')->andReturn([]);
+        $this->createRealQb()->stubbedQuery()->expects('getResult')->with(1)->andReturn([]);
 
         $this->expectException(NotFoundException::class);
 

@@ -23,6 +23,8 @@ use Dvsa\Olcs\Api\Entity\Permits\IrhpCandidatePermit;
 use Dvsa\Olcs\Transfer\Command\IrhpApplication\UpdateCandidatePermitSelection as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Update candidate permit selection test
@@ -31,7 +33,7 @@ final class UpdateCandidatePermitSelectionTest extends AbstractCommandHandlerTes
 {
     public const int IRHP_APPLICATION_ID = 47;
 
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
     public function setUp(): void
     {
@@ -42,7 +44,7 @@ final class UpdateCandidatePermitSelectionTest extends AbstractCommandHandlerTes
 
         $this->irhpApplication = m::mock(IrhpApplication::class);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with(self::IRHP_APPLICATION_ID)
             ->andReturn($this->irhpApplication);
 
@@ -57,62 +59,68 @@ final class UpdateCandidatePermitSelectionTest extends AbstractCommandHandlerTes
         $candidatePermit1Id = 20;
         $candidatePermit1 = m::mock(IrhpCandidatePermit::class);
         $candidatePermit1->shouldReceive('getId')
-            ->withNoArgs()
+            ->withNoArgs()->twice()
             ->andReturn($candidatePermit1Id);
         $candidatePermit1->shouldReceive('updateWanted')
             ->with(true)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpCandidatePermit']->shouldReceive('save')
             ->with($candidatePermit1)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $candidatePermit2Id = 40;
         $candidatePermit2 = m::mock(IrhpCandidatePermit::class);
         $candidatePermit2->shouldReceive('getId')
-            ->withNoArgs()
+            ->withNoArgs()->twice()
             ->andReturn($candidatePermit2Id);
         $candidatePermit2->shouldReceive('updateWanted')
             ->with(false)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpCandidatePermit']->shouldReceive('save')
             ->with($candidatePermit2)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $candidatePermit3Id = 60;
         $candidatePermit3 = m::mock(IrhpCandidatePermit::class);
         $candidatePermit3->shouldReceive('getId')
-            ->withNoArgs()
+            ->withNoArgs()->twice()
             ->andReturn($candidatePermit3Id);
         $candidatePermit3->shouldReceive('updateWanted')
             ->with(true)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap['IrhpCandidatePermit']->shouldReceive('save')
             ->with($candidatePermit3)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $candidatePermits = [$candidatePermit1, $candidatePermit2, $candidatePermit3];
 
         $outstandingFee1Id = 100;
         $outstandingFee1 = m::mock(Fee::class);
-        $outstandingFee1->shouldReceive('getId')
+        $outstandingFee1->expects('getId')
             ->withNoArgs()
             ->andReturn($outstandingFee1Id);
 
         $outstandingFee2Id = 130;
         $outstandingFee2 = m::mock(Fee::class);
-        $outstandingFee2->shouldReceive('getId')
+        $outstandingFee2->expects('getId')
             ->withNoArgs()
             ->andReturn($outstandingFee2Id);
 
@@ -133,17 +141,17 @@ final class UpdateCandidatePermitSelectionTest extends AbstractCommandHandlerTes
         $issueFeeTypeId = 123;
         $issueFeeTypeDescription = 'Issue fee type description';
         $issueFeeType = m::mock(FeeType::class);
-        $issueFeeType->shouldReceive('getId')
+        $issueFeeType->expects('getId')
             ->withNoArgs()
             ->andReturn($issueFeeTypeId);
-        $issueFeeType->shouldReceive('getDescription')
+        $issueFeeType->expects('getDescription')
             ->withNoArgs()
             ->andReturn($issueFeeTypeDescription);
-        $issueFeeType->shouldReceive('getFixedValue')
+        $issueFeeType->expects('getFixedValue')
             ->withNoArgs()
             ->andReturn(6);
 
-        $this->repoMap['FeeType']->shouldReceive('getLatestByProductReference')
+        $this->repoMap['FeeType']->expects('getLatestByProductReference')
             ->with($issueFeeProductReference)
             ->andReturn($issueFeeType);
 
@@ -161,22 +169,29 @@ final class UpdateCandidatePermitSelectionTest extends AbstractCommandHandlerTes
             new Result()
         );
 
-        $this->irhpApplication->shouldReceive('getId')
+        $this->irhpApplication->expects('getId')
             ->withNoArgs()
             ->andReturn(self::IRHP_APPLICATION_ID);
-        $this->irhpApplication->shouldReceive('canSelectCandidatePermits')
+        $this->irhpApplication->expects('canSelectCandidatePermits')
             ->withNoArgs()
             ->andReturnTrue();
-        $this->irhpApplication->shouldReceive('getFirstIrhpPermitApplication->getSuccessfulIrhpCandidatePermits')
+        $firstIrhpPermitApplication = m::mock(IrhpPermitApplication::class);
+        $this->irhpApplication
+            ->expects('getFirstIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($firstIrhpPermitApplication);
+        $firstIrhpPermitApplication->expects('getSuccessfulIrhpCandidatePermits')
             ->withNoArgs()
             ->andReturn($candidatePermits);
-        $this->irhpApplication->shouldReceive('getOutstandingFees')
+        $this->irhpApplication->expects('getOutstandingFees')
             ->withNoArgs()
             ->andReturn($outstandingFees);
-        $this->irhpApplication->shouldReceive('getIssueFeeProductReference')
+        $this->irhpApplication->expects('getIssueFeeProductReference')
             ->withNoArgs()
             ->andReturn($issueFeeProductReference);
-        $this->irhpApplication->shouldReceive('getLicence->getId')
+        $licence = m::mock(Licence::class);
+        $this->irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->expects('getId')
             ->withNoArgs()
             ->andReturn($licenceId);
 
@@ -200,7 +215,7 @@ final class UpdateCandidatePermitSelectionTest extends AbstractCommandHandlerTes
         $this->expectException(ForbiddenException::class);
         $this->expectExceptionMessage(Sut::ERR_CANT_SELECT_CANDIDATE_PERMITS);
 
-        $this->irhpApplication->shouldReceive('canSelectCandidatePermits')
+        $this->irhpApplication->expects('canSelectCandidatePermits')
             ->withNoArgs()
             ->andReturnFalse();
 
@@ -221,22 +236,27 @@ final class UpdateCandidatePermitSelectionTest extends AbstractCommandHandlerTes
 
         $candidatePermit1Id = 20;
         $candidatePermit1 = m::mock(IrhpCandidatePermit::class);
-        $candidatePermit1->shouldReceive('getId')
+        $candidatePermit1->expects('getId')
             ->withNoArgs()
             ->andReturn($candidatePermit1Id);
 
         $candidatePermit2Id = 40;
         $candidatePermit2 = m::mock(IrhpCandidatePermit::class);
-        $candidatePermit2->shouldReceive('getId')
+        $candidatePermit2->expects('getId')
             ->withNoArgs()
             ->andReturn($candidatePermit2Id);
 
         $candidatePermits = [$candidatePermit1, $candidatePermit2];
 
-        $this->irhpApplication->shouldReceive('canSelectCandidatePermits')
+        $this->irhpApplication->expects('canSelectCandidatePermits')
             ->withNoArgs()
             ->andReturnTrue();
-        $this->irhpApplication->shouldReceive('getFirstIrhpPermitApplication->getSuccessfulIrhpCandidatePermits')
+        $firstIrhpPermitApplication = m::mock(IrhpPermitApplication::class);
+        $this->irhpApplication
+            ->expects('getFirstIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($firstIrhpPermitApplication);
+        $firstIrhpPermitApplication->expects('getSuccessfulIrhpCandidatePermits')
             ->withNoArgs()
             ->andReturn($candidatePermits);
 

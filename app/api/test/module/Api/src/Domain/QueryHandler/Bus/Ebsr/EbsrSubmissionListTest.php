@@ -47,8 +47,6 @@ final class EbsrSubmissionListTest extends QueryHandlerTestCase
     private function getCurrentUser(mixed $localAuthorityId = null, mixed $organisationId = null): m\MockInterface
     {
         $mockUser = m::mock(\Dvsa\Olcs\Api\Entity\User\User::class)->makePartial();
-        $mockUser->shouldReceive('getUser')
-            ->andReturnSelf();
 
         if (!empty($localAuthorityId)) {
             $localAuthority = new \Dvsa\Olcs\Api\Entity\Bus\LocalAuthority();
@@ -89,29 +87,33 @@ final class EbsrSubmissionListTest extends QueryHandlerTestCase
         $resultCount = 2;
         $organisationId = 5;
 
+        $identity = m::mock();
         $this->mockedSmServices[\LmcRbacMvc\Service\AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($this->getCurrentUser(null, $organisationId));
 
         $mockEbsrSubmission = m::mock(EbsrSubmissionEntity::class);
-        $mockEbsrSubmission->shouldReceive('serialize')->once();
+        $mockEbsrSubmission->shouldReceive('serialize')->once()->andReturnNull();
 
-        $this->repoMap['EbsrSubmission']->shouldReceive('fetchList')
+        $this->repoMap['EbsrSubmission']->expects('fetchList')
             ->with(m::type(ListDto::class), Query::HYDRATE_OBJECT)
             ->andReturn([$mockEbsrSubmission]);
 
-        $this->repoMap['EbsrSubmission']->shouldReceive('fetchCount')
+        $this->repoMap['EbsrSubmission']->expects('fetchCount')
             ->with(m::type(ListDto::class))
             ->andReturn($resultCount);
 
         $result = $this->sut->handleQuery($query);
         $this->assertCount(2, $result);
-        $this->assertEquals($resultCount, $result['count']);
+        $this->assertSame($resultCount, $result['count']);
 
         $fetchListVars = $this->sut->getListDto()->getArrayCopy();
 
-        $this->assertEquals($organisationId, $fetchListVars['organisation']);
-        $this->assertEquals($mappedStatuses, $fetchListVars['status']);
+        $this->assertSame($organisationId, $fetchListVars['organisation']);
+        $this->assertSame($mappedStatuses, $fetchListVars['status']);
     }
 
     /**

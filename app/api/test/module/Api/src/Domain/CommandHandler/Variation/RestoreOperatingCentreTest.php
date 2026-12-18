@@ -57,12 +57,13 @@ final class RestoreOperatingCentreTest extends AbstractCommandHandlerTestCase
         $aoc = m::mock(ApplicationOperatingCentre::class)->makePartial();
         $aoc->setAction('D');
 
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('fetchById')
+        $this->repoMap['ApplicationOperatingCentre']->expects('fetchById')
             ->with(11)
             ->andReturn($aoc)
             ->shouldReceive('delete')
             ->once()
-            ->with($aoc);
+            ->with($aoc)
+            ->andReturnNull();
 
         $data = [
             'id' => $applicationId,
@@ -84,7 +85,7 @@ final class RestoreOperatingCentreTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandAppInvalid(): void
@@ -98,7 +99,7 @@ final class RestoreOperatingCentreTest extends AbstractCommandHandlerTestCase
         $aoc = m::mock(ApplicationOperatingCentre::class)->makePartial();
         $aoc->setAction('A');
 
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('fetchById')
+        $this->repoMap['ApplicationOperatingCentre']->expects('fetchById')
             ->with(11)
             ->andReturn($aoc);
 
@@ -122,11 +123,11 @@ final class RestoreOperatingCentreTest extends AbstractCommandHandlerTestCase
 
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
-        $application->shouldReceive('getDeltaAocByOc')
+        $application->expects('getDeltaAocByOc')
             ->with($oc)
             ->andReturn($deltas);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(111)
             ->andReturn($application);
 
@@ -134,7 +135,7 @@ final class RestoreOperatingCentreTest extends AbstractCommandHandlerTestCase
         $loc = m::mock(LicenceOperatingCentre::class)->makePartial();
         $loc->setOperatingCentre($oc);
 
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('fetchById')
+        $this->repoMap['LicenceOperatingCentre']->expects('fetchById')
             ->with(11)
             ->andReturn($loc);
 
@@ -163,11 +164,11 @@ final class RestoreOperatingCentreTest extends AbstractCommandHandlerTestCase
         /** @var Application $application */
         $application = m::mock(Application::class)->makePartial();
         $application->setId($applicationId);
-        $application->shouldReceive('getDeltaAocByOc')
+        $application->expects('getDeltaAocByOc')
             ->with($oc)
             ->andReturn($deltas);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with($applicationId)
             ->andReturn($application);
 
@@ -175,13 +176,14 @@ final class RestoreOperatingCentreTest extends AbstractCommandHandlerTestCase
         $loc = m::mock(LicenceOperatingCentre::class)->makePartial();
         $loc->setOperatingCentre($oc);
 
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('fetchById')
+        $this->repoMap['LicenceOperatingCentre']->expects('fetchById')
             ->with(11)
             ->andReturn($loc);
 
         $this->repoMap['ApplicationOperatingCentre']->shouldReceive('delete')
             ->once()
-            ->with($aoc);
+            ->with($aoc)
+            ->andReturnNull();
 
         $data = [
             'id' => $applicationId,
@@ -203,6 +205,6 @@ final class RestoreOperatingCentreTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

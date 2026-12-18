@@ -29,7 +29,7 @@ final class DatabaseTemplateFetcherTest extends MockeryTestCase
         $template = m::mock(Template::class);
 
         $templateRepo = m::mock(TemplateRepo::class);
-        $templateRepo->shouldReceive('fetchByLocaleFormatName')
+        $templateRepo->expects('fetchByLocaleFormatName')
             ->with($localeComponent, $formatComponent, $nameComponent)
             ->andReturn($template);
 

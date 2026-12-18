@@ -24,7 +24,7 @@ final class PublicHolidayTest extends MockeryTestCase
             'publicHolidayDate' => 'unit_Date',
         ];
 
-        $this->assertEquals([
+        $this->assertSame([
             PublicHoliday::FIELDS => [
                 'id' => self::ID,
                 'areas' => ['isEngland'],
@@ -35,7 +35,7 @@ final class PublicHolidayTest extends MockeryTestCase
 
     public function testMapFromResultIsEmpty(): void
     {
-        $this->assertEquals([
+        $this->assertSame([
             PublicHoliday::FIELDS => [],
         ], PublicHoliday::mapFromResult([]));
     }
@@ -79,8 +79,9 @@ final class PublicHolidayTest extends MockeryTestCase
             ->shouldReceive('setMessages')
             ->with($messages)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $this->assertEquals($errors, PublicHoliday::mapFromErrors($mockForm, $errors));
+        $this->assertSame($errors, PublicHoliday::mapFromErrors($mockForm, $errors));
     }
 }

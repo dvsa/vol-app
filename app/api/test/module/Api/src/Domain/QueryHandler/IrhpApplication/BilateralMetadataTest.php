@@ -18,17 +18,17 @@ use Mockery as m;
 
 final class BilateralMetadataTest extends QueryHandlerTestCase
 {
-    private $irhpApplicationId;
+    private int $irhpApplicationId;
 
-    private $country1Response;
+    private array $country1Response;
 
-    private $country2Response;
+    private array $country2Response;
 
-    private $country1Entity;
+    private CountryEntity&m\MockInterface $country1Entity;
 
-    private $country2Entity;
+    private CountryEntity&m\MockInterface $country2Entity;
 
-    private $expectedResponse;
+    private array $expectedResponse;
 
     public function setUp(): void
     {
@@ -65,7 +65,7 @@ final class BilateralMetadataTest extends QueryHandlerTestCase
 
         parent::setUp();
 
-        $this->repoMap['Country']->shouldReceive('fetchAvailableCountriesForIrhpApplication')
+        $this->repoMap['Country']->expects('fetchAvailableCountriesForIrhpApplication')
             ->with(IrhpPermitTypeEntity::IRHP_PERMIT_TYPE_ID_BILATERAL, m::type(DateTime::class))
             ->andReturn($availableCountries);
     }
@@ -80,7 +80,7 @@ final class BilateralMetadataTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($this->irhpApplicationId)
             ->andReturn($irhpApplicationEntity);
 
@@ -93,7 +93,7 @@ final class BilateralMetadataTest extends QueryHandlerTestCase
             ->once()
             ->andReturn($this->country2Response);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->expectedResponse,
             $this->sut->handleQuery($query)
         );
@@ -112,7 +112,7 @@ final class BilateralMetadataTest extends QueryHandlerTestCase
             ->once()
             ->andReturn($this->country2Response);
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->expectedResponse,
             $this->sut->handleQuery($query)
         );

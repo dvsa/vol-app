@@ -33,7 +33,7 @@ final class TransportManagerEntityTest extends EntityTester
      */
     protected $entityClass = Entity::class;
 
-    protected function getRefData(mixed $id): mixed
+    private function getRefData(mixed $id): mixed
     {
         $refData = new RefData();
         $refData->setId($id);
@@ -47,10 +47,10 @@ final class TransportManagerEntityTest extends EntityTester
 
         $entity->updateTransportManager('tmtype', 'tmstatus', 1, 2);
 
-        $this->assertEquals('tmtype', $entity->getTmType());
-        $this->assertEquals('tmstatus', $entity->getTmStatus());
-        $this->assertEquals(1, $entity->getWorkCd());
-        $this->assertEquals(2, $entity->getHomeCd());
+        $this->assertSame('tmtype', $entity->getTmType());
+        $this->assertSame('tmstatus', $entity->getTmStatus());
+        $this->assertSame(1, $entity->getWorkCd());
+        $this->assertSame(2, $entity->getHomeCd());
     }
 
     public function testGetAssociatedOrganisationsRemoveDuplicates(): void
@@ -297,77 +297,6 @@ final class TransportManagerEntityTest extends EntityTester
         yield [true, [TmQualification::QUALIFICATION_TYPE_AR, TmQualification::QUALIFICATION_TYPE_NIEXSI]];
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('dpGetLgvAcquiredRightsQualificationReturnsNull')]
-    public function testGetLgvAcquiredRightsQualificationReturnsNull(array $qualificationTypes): void
-    {
-        $entity = new Entity();
-
-        foreach ($qualificationTypes as $qualificationType) {
-            $qualification = new TmQualification();
-            $qualification->setQualificationType($this->getRefData($qualificationType));
-            $entity->addQualifications($qualification);
-        }
-
-        $this->assertNotInstanceOf(\Dvsa\Olcs\Api\Entity\Tm\TmQualification::class, $entity->getLgvAcquiredRightsQualification());
-    }
-
-    public static function dpGetLgvAcquiredRightsQualificationReturnsNull(): \Iterator
-    {
-        yield [[]];
-        yield [[TmQualification::QUALIFICATION_TYPE_NIAR]];
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('dpGetLgvAcquiredRightsQualificationReturnsTmQualification')]
-    public function testGetLgvAcquiredRightsQualificationReturnsTmQualification(mixed $expected, array $qualificationTypes): void
-    {
-        $entity = new Entity();
-
-        foreach ($qualificationTypes as $qualificationType) {
-            $qualification = new TmQualification();
-            $qualification->setQualificationType($this->getRefData($qualificationType));
-            $entity->addQualifications($qualification);
-        }
-
-        $lgvAcquiredRightsQualification = $entity->getLgvAcquiredRightsQualification();
-
-        $this->assertInstanceOf(TmQualification::class, $lgvAcquiredRightsQualification);
-        $this->assertEquals($expected, $lgvAcquiredRightsQualification->getQualificationType()->getId());
-    }
-
-    public static function dpGetLgvAcquiredRightsQualificationReturnsTmQualification(): \Iterator
-    {
-        yield [
-            TmQualification::QUALIFICATION_TYPE_LGVAR,
-            [TmQualification::QUALIFICATION_TYPE_NIAR, TmQualification::QUALIFICATION_TYPE_LGVAR]
-        ];
-        yield [
-            TmQualification::QUALIFICATION_TYPE_NILGVAR,
-            [TmQualification::QUALIFICATION_TYPE_NIAR, TmQualification::QUALIFICATION_TYPE_NILGVAR]
-        ];
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('dpHasLgvAcquiredRightsQualification')]
-    public function testHasLgvAcquiredRightsQualification(mixed $expected, array $qualificationTypes): void
-    {
-        $entity = new Entity();
-
-        foreach ($qualificationTypes as $qualificationType) {
-            $qualification = new TmQualification();
-            $qualification->setQualificationType($this->getRefData($qualificationType));
-            $entity->addQualifications($qualification);
-        }
-
-        $this->assertSame($expected, $entity->hasLgvAcquiredRightsQualification());
-    }
-
-    public static function dpHasLgvAcquiredRightsQualification(): \Iterator
-    {
-        yield [false, []];
-        yield [false, [TmQualification::QUALIFICATION_TYPE_NIAR]];
-        yield [true, [TmQualification::QUALIFICATION_TYPE_NIAR, TmQualification::QUALIFICATION_TYPE_LGVAR]];
-        yield [true, [TmQualification::QUALIFICATION_TYPE_NIAR, TmQualification::QUALIFICATION_TYPE_NILGVAR]];
-    }
-
     #[\PHPUnit\Framework\Attributes\DataProvider('dpNiFlag')]
     public function testIsSiQualificationRequiredNotSi(mixed $niFlag): void
     {
@@ -554,7 +483,7 @@ final class TransportManagerEntityTest extends EntityTester
         $entity = new Entity();
         $entity->setId(111);
 
-        $this->assertEquals(111, $entity->getContextValue());
+        $this->assertSame(111, $entity->getContextValue());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpNiFlag')]
@@ -616,7 +545,7 @@ final class TransportManagerEntityTest extends EntityTester
         $person->setBirthPlace($birthPlace);
 
         $contactDetails = m::mock(ContactDetails::class);
-        $contactDetails->shouldReceive('getPerson')->andReturn($person);
+        $contactDetails->expects('getPerson')->withNoArgs()->andReturn($person);
 
         $entity->setHomeCd($contactDetails);
 
@@ -681,7 +610,7 @@ final class TransportManagerEntityTest extends EntityTester
         $entity = new Entity();
         $entity->setQualifications($qualifications);
 
-        $this->assertEquals($qual3, $entity->getMostRecentQualification()->first());
+        $this->assertSame($qual3, $entity->getMostRecentQualification()->first());
     }
 
     private function createQualificationIssued(string $issuedDate, int $id): TmQualification

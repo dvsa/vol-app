@@ -13,9 +13,9 @@ use Aws\Credentials\CredentialsInterface;
 
 final class SqsClientFactoryTest extends TestCase
 {
-    protected $sm;
+    private $sm;
 
-    protected $sut;
+    private SqsClientFactory $sut;
 
     #[\Override]
     public function setUp(): void
@@ -24,11 +24,10 @@ final class SqsClientFactoryTest extends TestCase
 
         $sm = m::mock(ServiceManager::class);
 
-        $sm->shouldReceive('setService')
+        $sm->expects('setService')
             ->andReturnUsing(
-                function ($alias, $service) use ($sm) {
-                    $sm->shouldReceive('get')->with($alias)->andReturn($service);
-                    $sm->shouldReceive('has')->with($alias)->andReturn(true);
+                function (string $alias, array $service) use ($sm) {
+                    $sm->expects('get')->with($alias)->andReturn($service);
                     return $sm;
                 }
             );

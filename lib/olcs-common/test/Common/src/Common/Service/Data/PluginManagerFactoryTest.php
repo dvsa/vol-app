@@ -23,14 +23,13 @@ final class PluginManagerFactoryTest extends MockeryTestCase
         ];
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('Config')->andReturn($config);
-        $mockSl->shouldIgnoreMissing();
+        $mockSl->expects('get')->with('Config')->andReturn($config);
 
         $sut = new PluginManagerFactory();
 
         $service = $sut->__invoke($mockSl, PluginManager::class);
 
         $this->assertInstanceOf(PluginManager::class, $service);
-        $this->assertEquals('dataService', $service->get('test'));
+        $this->assertSame('dataService', $service->get('test'));
     }
 }

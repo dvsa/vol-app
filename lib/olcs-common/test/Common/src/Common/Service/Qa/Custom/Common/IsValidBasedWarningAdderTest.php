@@ -46,7 +46,7 @@ final class IsValidBasedWarningAdderTest extends MockeryTestCase
 
     public function testSetDataWrongDataValues(): void
     {
-        $this->isValidHandler->shouldReceive('isValid')
+        $this->isValidHandler->expects('isValid')
             ->andReturn(true);
         $this->assertNull(
             $this->isValidBasedWarningAdder->add($this->isValidHandler, $this->qaForm, self::WARNING_KEY, self::PRIORITY)
@@ -55,24 +55,26 @@ final class IsValidBasedWarningAdderTest extends MockeryTestCase
 
     public function testSetDataModifyForm(): void
     {
-        $this->isValidHandler->shouldReceive('isValid')
+        $this->isValidHandler->expects('isValid')
             ->andReturn(false);
 
         $warningVisibleElement = m::mock(Hidden::class);
         $warningVisibleElement->shouldReceive('setValue')
             ->with(1)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $questionFieldset = m::mock(Fieldset::class);
-        $questionFieldset->shouldReceive('get')
+        $questionFieldset->expects('get')
             ->with('warningVisible')
             ->andReturn($warningVisibleElement);
 
         $this->warningAdder->shouldReceive('add')
             ->with($questionFieldset, self::WARNING_KEY, self::PRIORITY)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $this->qaForm->shouldReceive('getQuestionFieldset')
+        $this->qaForm->expects('getQuestionFieldset')->withNoArgs()
             ->andReturn($questionFieldset);
 
         $this->isValidBasedWarningAdder->add($this->isValidHandler, $this->qaForm, self::WARNING_KEY, self::PRIORITY);

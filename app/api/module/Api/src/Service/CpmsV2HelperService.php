@@ -483,6 +483,7 @@ class CpmsV2HelperService implements FactoryInterface, CpmsHelperInterface
      *
      * @return array of refund receipt references one for each payment. key = payment ref, value = refund ref
      */
+    #[\Override]
     public function refundFee(Fee $fee, $extraParams = [])
     {
         if (count($fee->getFeeTransactionsForRefund()) === 1) {
