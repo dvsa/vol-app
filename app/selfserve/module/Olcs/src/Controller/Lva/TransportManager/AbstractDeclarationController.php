@@ -73,13 +73,9 @@ abstract class AbstractDeclarationController extends AbstractController
      */
     private function renderDeclarationPage(): LaminasViewModel
     {
-        $translationHelper = $this->translationHelper;
-
         $params = [
-            'content' => $translationHelper->translateReplace(
-                $this->declarationMarkup,
-                $this->getTranslatedDeclarationMarkupParams($translationHelper)
-            ),
+            // No translateReplace: the wording can be admin-edited Long Text, and a % in it would break the page
+            'content' => $this->translationHelper->translate($this->getDeclarationMarkup()),
             'tmFullName' => $this->getTmName(),
             'backText' => 'common.link.back.label',
             'backLink' => $this->getBackLink()
@@ -113,15 +109,9 @@ abstract class AbstractDeclarationController extends AbstractController
         return $layout;
     }
 
-    /**
-     * Return an array of parameters to be used as included as translateReplace inputs to the declaration markup
-     *
-     *
-     * @return array
-     */
-    protected function getTranslatedDeclarationMarkupParams(TranslationHelperService $translator)
+    protected function getDeclarationMarkup(): string
     {
-        return [];
+        return $this->declarationMarkup;
     }
 
     protected function digitalSignatureAction(): \Laminas\Http\Response

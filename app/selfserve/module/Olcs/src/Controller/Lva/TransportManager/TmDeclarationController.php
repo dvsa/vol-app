@@ -17,6 +17,8 @@ class TmDeclarationController extends AbstractDeclarationController
 {
     protected $declarationMarkup = 'markup-tma-tm_declaration';
 
+    public const string NI_DECLARATION = 'markup-tma-tm_declaration-ni';
+
     /**
      * @param NiTextTranslation $niTextTranslationUtil
      * @param AuthorizationService $authService
@@ -112,16 +114,9 @@ class TmDeclarationController extends AbstractDeclarationController
         return false;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     #[\Override]
-    protected function getTranslatedDeclarationMarkupParams(TranslationHelperService $translationHelper)
+    protected function getDeclarationMarkup(): string
     {
-        $translated = $translationHelper->translate(
-            'tma-tm_declaration.residency-clause.' . $this->tma['application']['goodsOrPsv']['id']
-        );
-
-        return [$translated, $translated];
+        return $this->tma['application']['niFlag'] === 'Y' ? self::NI_DECLARATION : $this->declarationMarkup;
     }
 }

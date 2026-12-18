@@ -48,6 +48,24 @@ Each record ships as an ordinary partial in `app/api/module/Snapshot/config/lang
 
 The short "check your answers" guidance above each declaration (`markup-review-text` and similar) is not Long Text. It has slots filled when the page is built: who must sign, and the link to that application's answers.
 
+## Transport manager declaration
+
+The declaration a transport manager signs is one record for GB, `markup-tma-tm_declaration`, and one for Northern Ireland, `markup-tma-tm_declaration-ni`. The selfserve declaration page and the transport manager snapshot both read it, whether the transport manager is internal or external.
+
+Northern Ireland has its own key because its wording is different. Like the other Northern Ireland declarations, the wording is on the record's English tab, not in the NI language of the GB record. A Northern Ireland application is always goods, so one record covers it.
+
+Neither record is passed through `translateReplace`, so an admin can use a `%` in it.
+
+The same partial ships in two places because selfserve and the API each render it when no database row exists: `lib/olcs-common/Common/config/language/partials/en_GB/` and the API's snapshot partials. `DeclarationPartialsTest` fails if the two differ. It also fails if an `en_NI` or `cy_NI` partial shares a Long Text key: a Northern Ireland page finds that partial before the record's English text, so an admin's edit would never show there.
+
+Both records ship in English only. The removed Welsh snapshot partials were never shown, because the API builds snapshots in English whatever the user's language.
+
+These Editable Translations entries are no longer read: `tma-tm-declaration-*`, `tma-tm_declaration.residency-clause.*`, `tma-declaration.residency-clause.*` and `tma-declaration.role-clause.*`.
+
+## Heading sizes
+
+The editor is set to the standard GOV.UK scale used on selfserve: a new heading 1 is large, heading 2 medium and heading 3 small. An admin can pick another size for one heading from its block settings. The GOV.UK guidance is to keep to the scale.
+
 ## Moving existing wording into Long Text
 
 **Add** on the Long Text list can create a new key, or find an existing plain `markup-` key to move across. Opening a plain key from Long Text offers **Review and convert existing HTML to rich text**: the library's `fromHtml()` reads the stored HTML into the editor and lists anything it could not carry over.
@@ -59,7 +77,7 @@ The short "check your answers" guidance above each declaration (`markup-review-t
 ## Adding a record
 
 1. Write the partial as the library renders it. `DeclarationPartialsTest` fails if a declaration partial holds markup the editor would not save.
-2. Seed a `translation_key` row with `format = 'editorjs'` and a `translation_key_text` row per language in olcs-etl, so the record shows in the Long Text list. The declarations seed is `patches/9.9.0/VOL-7358-long-text-seed.sql`. Its HTML and source come from the library's `fromHtml()` and `renderToHtml()`, so they match the partials exactly.
+2. Seed a `translation_key` row with `format = 'editorjs'` and a `translation_key_text` row per language in olcs-etl, so the record shows in the Long Text list. The declarations seeds are `patches/9.9.0/VOL-7358-long-text-seed.sql` and `VOL-7358-tm-declaration-long-text-seed.sql`. Their HTML and source come from the library's `fromHtml()` and `renderToHtml()`, so they match the partials exactly.
 
 ## Upgrading the editor library
 

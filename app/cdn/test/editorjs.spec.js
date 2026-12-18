@@ -270,6 +270,19 @@ test("a GOV.UK editor saves its blocks with the HTML the library rendered from t
   );
 });
 
+test("a GOV.UK editor gives a heading the selfserve size for its new level", async ({ page }) => {
+  await page.locator("#editor-long-text h2.govuk-heading-l").click();
+  await page.locator("#editor-long-text .ce-toolbar__settings-btn").click();
+  await page.locator(".ce-popover--opened .ce-popover-item", { hasText: "Heading 3" }).click();
+
+  await expect(page.locator("#editor-long-text h3.govuk-heading-s")).toHaveText("Before you apply");
+
+  const saved = await longTextInput(page);
+
+  expect(saved.blocks[1].data).toEqual({ text: "Before you apply", level: 3, size: "s" });
+  expect(saved.renderedHtml).toContain('<h3 class="govuk-heading-s">Before you apply</h3>');
+});
+
 test("typing in a GOV.UK editor reaches the saved HTML", async ({ page }) => {
   await page.locator("#editor-long-text .govuk-editor-block > .govuk-body").click();
   await page.keyboard.press("End");

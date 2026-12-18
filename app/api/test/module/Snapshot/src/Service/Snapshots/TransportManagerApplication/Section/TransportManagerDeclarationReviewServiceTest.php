@@ -5,14 +5,12 @@ declare(strict_types=1);
 namespace Dvsa\OlcsTest\Snapshot\Service\Snapshots\TransportManagerApplication\Section;
 
 use Dvsa\Olcs\Api\Entity\Application\Application;
-use Dvsa\Olcs\Api\Entity\Licence\Licence;
 use Dvsa\Olcs\Api\Entity\Tm\TransportManagerApplication;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication\Section\AbstractReviewServiceServices;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\TransportManagerApplication\Section\TransportManagerDeclarationReviewService;
 use Laminas\I18n\Translator\TranslatorInterface;
-use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * TransportManagerDeclarationReviewServiceTest
@@ -21,9 +19,10 @@ use Dvsa\Olcs\Api\Entity\System\RefData;
  */
 final class TransportManagerDeclarationReviewServiceTest extends MockeryTestCase
 {
-    private TransportManagerDeclarationReviewService $sut;
+    protected $sut;
 
-    private TranslatorInterface&m\MockInterface $mockTranslator;
+    /** @var TranslatorInterface */
+    protected $mockTranslator;
 
     #[\Override]
     public function setUp(): void
@@ -38,116 +37,29 @@ final class TransportManagerDeclarationReviewServiceTest extends MockeryTestCase
         $this->sut = new TransportManagerDeclarationReviewService($abstractReviewServiceServices);
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
-    public function testGetConfig(
-        mixed $isTypeInternal,
-        mixed $niFlag,
-        mixed $goodsOrPsvId,
-        mixed $expectedMarkupTranslationKey,
-        mixed $expectedResidencyClauseKey,
-        mixed $expectedRoleClauseKey
-    ): void {
-        $translatedResidencyClauseKey = 'translated residency clause key';
-        $translatedRoleClauseKey = 'translated role clause key';
+    #[\PHPUnit\Framework\Attributes\DataProvider('dpRecords')]
+    public function testUsesTheLongTextRecordAsItIsWhateverTheTypeOrCategory(string $niFlag, string $key): void
+    {
+        $this->mockTranslator->expects('translate')
+            ->with($key)
+            ->andReturn('<p class="govuk-body">Keep records for 100% of journeys</p>');
 
-        $this->mockTranslator->expects('translate')
-            ->with($expectedResidencyClauseKey)
-            ->andReturn($translatedResidencyClauseKey);
-        $this->mockTranslator->expects('translate')
-            ->with($expectedRoleClauseKey)
-            ->andReturn($translatedRoleClauseKey);
-        $this->mockTranslator->expects('translate')
-            ->with($expectedMarkupTranslationKey)
-            ->andReturn('translated and replaced [%s] [%s]');
-
+        // Nothing else is mocked, so asking for the type or the category would fail the test
         $application = m::mock(Application::class);
-        $application->expects('getNiFlag')
-            ->withNoArgs()
-            ->andReturn($niFlag);
-        $goodsOrPsv = m::mock(RefData::class);
-        $application->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
-        $goodsOrPsv->expects('getId')
-            ->withNoArgs()
-            ->andReturn($goodsOrPsvId);
+        $application->expects('getNiFlag')->withNoArgs()->andReturn($niFlag);
 
         $tma = m::mock(TransportManagerApplication::class);
-        $tma->expects('getApplication')
-            ->withNoArgs()
-            ->andReturn($application);
-        $tma->expects('isTypeInternal')
-            ->withNoArgs()
-            ->andReturn($isTypeInternal);
+        $tma->expects('getApplication')->withNoArgs()->andReturn($application);
 
-        $expectedMarkup = 'translated and replaced [translated residency clause key] [translated role clause key]';
-
-        $this->assertSame(['markup' => $expectedMarkup], $this->sut->getConfig($tma));
+        $this->assertSame(
+            ['markup' => '<p class="govuk-body">Keep records for 100% of journeys</p>'],
+            $this->sut->getConfig($tma)
+        );
     }
 
-    public static function provider(): \Iterator
+    public static function dpRecords(): \Iterator
     {
-        yield [
-            true,
-            'Y',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            'markup-tma-declaration-internal-ni',
-            'tma-declaration.residency-clause.lcat_gv',
-            'tma-declaration.role-clause.lcat_gv'
-        ];
-        yield [
-            true,
-            'N',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            'markup-tma-declaration-internal-gb',
-            'tma-declaration.residency-clause.lcat_gv',
-            'tma-declaration.role-clause.lcat_gv'
-        ];
-        yield [
-            false,
-            'Y',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            'markup-tma-declaration-external-ni',
-            'tma-declaration.residency-clause.lcat_gv',
-            'tma-declaration.role-clause.lcat_gv'
-        ];
-        yield [
-            false,
-            'N',
-            Licence::LICENCE_CATEGORY_GOODS_VEHICLE,
-            'markup-tma-declaration-external-gb',
-            'tma-declaration.residency-clause.lcat_gv',
-            'tma-declaration.role-clause.lcat_gv'
-        ];
-        yield [
-            true,
-            'Y',
-            Licence::LICENCE_CATEGORY_PSV,
-            'markup-tma-declaration-internal-ni',
-            'tma-declaration.residency-clause.lcat_psv',
-            'tma-declaration.role-clause.lcat_psv'
-        ];
-        yield [
-            true,
-            'N',
-            Licence::LICENCE_CATEGORY_PSV,
-            'markup-tma-declaration-internal-gb',
-            'tma-declaration.residency-clause.lcat_psv',
-            'tma-declaration.role-clause.lcat_psv'
-        ];
-        yield [
-            false,
-            'Y',
-            Licence::LICENCE_CATEGORY_PSV,
-            'markup-tma-declaration-external-ni',
-            'tma-declaration.residency-clause.lcat_psv',
-            'tma-declaration.role-clause.lcat_psv'
-        ];
-        yield [
-            false,
-            'N',
-            Licence::LICENCE_CATEGORY_PSV,
-            'markup-tma-declaration-external-gb',
-            'tma-declaration.residency-clause.lcat_psv',
-            'tma-declaration.role-clause.lcat_psv'
-        ];
+        yield 'GB' => ['N', 'markup-tma-tm_declaration'];
+        yield 'NI' => ['Y', 'markup-tma-tm_declaration-ni'];
     }
 }
