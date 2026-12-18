@@ -1065,6 +1065,20 @@ return [
                             ]
                         ],
                     ],
+                    'admin-long-text' => [
+                        'type' => 'Segment',
+                        'options' => [
+                            'route' => 'long-text[/:action][/:id][/][:subid]',
+                            'constraints' => [
+                                'action' => '(index|add|editkey|details|languages|gettext|xhrsearch|subdelete|delete)',
+                                'id' => '[0-9]+',
+                            ],
+                            'defaults' => [
+                                'controller' => Admin\Controller\LongTextController::class,
+                                'action' => 'index',
+                            ],
+                        ],
+                    ],
                     'admin-replacements' => [
                         'type' => 'Segment',
                         'options' => [
@@ -1192,6 +1206,7 @@ return [
             Admin\Controller\PublishedPublicationController::class => Admin\Controller\PublishedPublicationControllerFactory::class,
             Admin\Controller\RecipientController::class => Admin\Controller\RecipientControllerFactory::class,
             Admin\Controller\ReplacementsController::class => Admin\Controller\ReplacementsControllerFactory::class,
+            Admin\Controller\LongTextController::class => Admin\Controller\LongTextControllerFactory::class,
             Admin\Controller\ReportCasesOpenController::class => Admin\Controller\ReportCasesOpenControllerFactory::class,
             Admin\Controller\ReportController::class =>  Admin\Controller\ReportControllerFactory::class,
             Admin\Controller\ReportUploadController::class => Admin\Controller\ReportUploadControllerFactory::class,

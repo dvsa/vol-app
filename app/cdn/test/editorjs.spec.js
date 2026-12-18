@@ -41,6 +41,10 @@ test.beforeEach(async ({ page }) => {
   // Both editors are initialised before any test types into them.
   await expect(page.locator("#editor-section .ce-paragraph")).toHaveAttribute("contenteditable", "true");
   await expect(page.locator("#editor-variant .ce-paragraph")).toHaveAttribute("contenteditable", "true");
+  await expect(page.locator("#editor-long-text .govuk-editor-block > .govuk-body")).toHaveAttribute(
+    "contenteditable",
+    "true",
+  );
   // And each is ready, which is when it writes what it opened on to its input. Until then a
   // flush passes it over.
   await expect
@@ -239,6 +243,53 @@ test("the hidden input tracks typing without waiting for EditorJS's debounce", a
   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 50))));
 
   expect(await hiddenInputText(page, "sectionContent")).toContain("Tracked.");
+});
+
+const longTextInput = (page) =>
+  page.evaluate(async () => {
+    await window.OLCS.editorjsFlush();
+    return JSON.parse(document.querySelector("input[name='longTextContent']").value);
+  });
+
+test("a GOV.UK editor saves its blocks with the HTML the library rendered from them", async ({ page }) => {
+  await expect(page.locator("#editor-long-text h2.govuk-heading-l")).toHaveText("Before you apply");
+  await expect(page.locator("#editor-long-text ol.govuk-list--number > li")).toHaveCount(2);
+
+  const saved = await longTextInput(page);
+
+  expect(saved.blocks.map((block) => block.type)).toEqual(["paragraph", "heading", "list", "list"]);
+  expect(saved.blocks[3].data.items).toEqual([
+    { content: "Events which affect:", items: ["the operator", "the vehicles"] },
+    "Anything else",
+  ]);
+  expect(saved.pluginVersion).toBe(await page.evaluate(() => window.EditorJsGovukFrontend.PLUGIN_VERSION));
+  expect(saved.renderedHtml).toContain('<h2 class="govuk-heading-l">Before you apply</h2>');
+  expect(saved.renderedHtml).toContain('<a class="govuk-link" href="/help">link</a>');
+  expect(saved.renderedHtml.replace(/\s+/g, "")).toContain(
+    '<li>Eventswhichaffect:<ulclass="govuk-listgovuk-list--bullet"><li>theoperator</li><li>thevehicles</li></ul></li>',
+  );
+});
+
+test("typing in a GOV.UK editor reaches the saved HTML", async ({ page }) => {
+  await page.locator("#editor-long-text .govuk-editor-block > .govuk-body").click();
+  await page.keyboard.press("End");
+  await page.keyboard.type(" Read it all.");
+
+  const saved = await longTextInput(page);
+
+  expect(saved.blocks[0].data.text).toContain("Read it all.");
+  expect(saved.renderedHtml).toContain("Read it all.</p>");
+});
+
+test("a GOV.UK editor takes its own placeholder and leaves the default alone", async ({ page }) => {
+  await expect(page.locator("#editor-long-text .govuk-editor-block > .govuk-body")).toHaveAttribute(
+    "data-placeholder",
+    "Enter Long Text content...",
+  );
+  await expect(page.locator("#editor-section .ce-paragraph")).toHaveAttribute(
+    "data-placeholder-active",
+    "Enter your submission comment...",
+  );
 });
 
 test("closing a modal leaves the page's own editors working", async ({ page }) => {

@@ -22,6 +22,7 @@
     "@editorjs/list": "^1.8.0",
     "@editorjs/paragraph": "^2.10.0",
     "@editorjs/underline": "^1.2.1",
+    "@vitriltd/editor-js-govuk-frontend": "1.1.0",
     "autoprefixer": "^10.4.20",
     "govuk-frontend": "^6.5.0",
     "jquery": "^4.0.0",
