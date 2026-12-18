@@ -23,8 +23,7 @@ use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
  */
 final class PrinterTest extends AbstractDataServiceTestCase
 {
-    /** @var Printer */
-    private $sut;
+    private Printer $sut;
 
     protected function setUp(): void
     {
@@ -43,17 +42,17 @@ final class PrinterTest extends AbstractDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->once()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData());
     }
 
     public function testFetchListDataWithException(): void
@@ -66,7 +65,7 @@ final class PrinterTest extends AbstractDataServiceTestCase
             ->andReturn($this->query);
 
         $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
@@ -79,7 +78,7 @@ final class PrinterTest extends AbstractDataServiceTestCase
     public function testFetchListOptionsEmpty(): void
     {
         $this->sut->setData('Printer', []);
-        $this->assertEquals([], $this->sut->fetchListOptions(null));
+        $this->assertSame([], $this->sut->fetchListOptions(null));
     }
 
     public function testFetchListOptions(): void
@@ -100,6 +99,6 @@ final class PrinterTest extends AbstractDataServiceTestCase
         ];
 
         $this->sut->setData('Printer', $data);
-        $this->assertEquals($expected, $this->sut->fetchListOptions(null));
+        $this->assertSame($expected, $this->sut->fetchListOptions(null));
     }
 }

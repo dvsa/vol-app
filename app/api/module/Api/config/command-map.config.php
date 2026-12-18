@@ -34,6 +34,8 @@ return [
     TransferCommand\Application\CreateApplication::class => CommandHandler\Application\CreateApplication::class,
     TransferCommand\Application\UpdateFinancialHistory::class =>
         CommandHandler\Application\UpdateFinancialHistory::class,
+    TransferCommand\Application\UpdatePeopleCompaniesHouseDetails::class =>
+        CommandHandler\Application\UpdatePeopleCompaniesHouseDetails::class,
     TransferCommand\Application\UpdateFinancialEvidence::class =>
         CommandHandler\Application\UpdateFinancialEvidence::class,
     TransferCommand\Application\UpdateLicenceHistory::class => CommandHandler\Application\UpdateLicenceHistory::class,
@@ -834,7 +836,7 @@ return [
     TransferCommand\TransportManagerApplication\UpdateStatus::class
         => CommandHandler\TransportManagerApplication\UpdateStatus::class,
     TransferCommand\TransportManagerApplication\UpdateDetails::class
-        => CommandHandler\TransportManagerApplication\UpdateDetailsFactory::class,
+        => CommandHandler\TransportManagerApplication\UpdateDetails::class,
     TransferCommand\TransportManagerApplication\CreateForResponsibilities::class =>
         CommandHandler\TransportManagerApplication\CreateForResponsibilities::class,
     TransferCommand\TransportManagerApplication\UpdateForResponsibilities::class =>

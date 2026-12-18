@@ -22,10 +22,9 @@ use Olcs\Service\Helper\LicenceOverviewHelperService;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Service\Helper\LicenceOverviewHelperService::class)]
 final class LicenceOverviewHelperServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private LicenceOverviewHelperService $sut;
 
-    /** @var UrlHelperService */
-    protected $urlHelperService;
+    private UrlHelperService&m\MockInterface $urlHelperService;
 
     public function setUp(): void
     {
@@ -45,7 +44,7 @@ final class LicenceOverviewHelperServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('getViewDataProvider')]
     public function testGetViewData(mixed $licenceData, mixed $expectedViewData): void
     {
-        $this->urlHelperService->shouldReceive('fromRoute')
+        $this->urlHelperService->expects('fromRoute')
             ->with(
                 'licence/grace-periods',
                 [

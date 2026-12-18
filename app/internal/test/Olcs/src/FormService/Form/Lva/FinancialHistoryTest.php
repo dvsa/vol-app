@@ -9,15 +9,15 @@ use Common\Service\Helper\TranslationHelperService;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\FinancialHistory;
+use Laminas\Form\ElementInterface;
+use Common\Service\Helper\FormHelperService;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\FormService\Form\Lva\FinancialHistory::class)]
 final class FinancialHistoryTest extends MockeryTestCase
 {
-    /** @var  FinancialHistory */
-    protected $sut;
+    private FinancialHistory $sut;
 
-    /** @var  m\MockInterface|\Common\Service\Helper\FormHelperService */
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
 
     #[\Override]
@@ -37,11 +37,13 @@ final class FinancialHistoryTest extends MockeryTestCase
         $mockForm = m::mock(Form::class);
 
         $formActions = m::mock(Form::class);
-        $formActions->shouldReceive('get->setLabel')->once();
+        $get = m::mock(ElementInterface::class);
+        $formActions->expects('get')->with('save')->andReturn($get);
+        $get->shouldReceive('setLabel')->with('internal.save.button')->once()->andReturnNull();
 
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $mockForm->expects('get')->with('form-actions')->andReturn($formActions);
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('Lva\FinancialHistory', $request)
             ->andReturn($mockForm);
 

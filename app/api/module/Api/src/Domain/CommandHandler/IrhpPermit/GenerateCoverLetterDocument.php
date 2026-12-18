@@ -50,6 +50,8 @@ final class GenerateCoverLetterDocument extends AbstractCommandHandler
     #[\Override]
     public function handleCommand(CommandInterface $command)
     {
+        $this->result = new Result();
+
         /** @var IrhpPermitEntity $irhpPermit */
         $irhpPermit = $this->getRepo()->fetchById($command->getIrhpPermit(), Query::HYDRATE_OBJECT);
         $irhpPermitApplication = $irhpPermit->getIrhpPermitApplication();

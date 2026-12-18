@@ -25,9 +25,9 @@ final class RefDataTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = $qb->stubbedQuery();
-        $query->expects('setHint')->with(Query::HINT_CUSTOM_OUTPUT_WALKER, TranslationWalker::class);
-        $query->expects('setHint')->with(TranslatableListener::HINT_FALLBACK, 1);
-        $query->expects('setHint')->with(TranslatableListener::HINT_TRANSLATABLE_LOCALE, 'en');
+        $query->expects('setHint')->with(Query::HINT_CUSTOM_OUTPUT_WALKER, TranslationWalker::class)->andReturnSelf();
+        $query->expects('setHint')->with(TranslatableListener::HINT_FALLBACK, 1)->andReturnSelf();
+        $query->expects('setHint')->with(TranslatableListener::HINT_TRANSLATABLE_LOCALE, 'en')->andReturnSelf();
 
         $this->sut->applyListFilters($qb, RefDataList::create(['refDataCategory' => 'cat', 'language' => 'en']));
 

@@ -61,7 +61,7 @@ final class PiReportRecordTest extends TestCase
                     )
                     ->andReturn('TM_URL');
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->sut->format($data, [])
         );

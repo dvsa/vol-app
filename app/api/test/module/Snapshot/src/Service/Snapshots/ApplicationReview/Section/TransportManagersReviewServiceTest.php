@@ -23,7 +23,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class TransportManagersReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private TransportManagersReviewService $sut;
 
     #[\Override]
     public function setUp(): void
@@ -31,7 +31,7 @@ final class TransportManagersReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -106,7 +106,7 @@ final class TransportManagersReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public function testGetConfigFromDataWithNoTmConfirmationFieldYes(): void
@@ -152,7 +152,7 @@ final class TransportManagersReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public function testGetConfigFromDataWithNoTmConfirmationFieldNo(): void
@@ -198,7 +198,7 @@ final class TransportManagersReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public function testGetConfigFromDataWithNoTmConfirmationFieldNotShown(): void
@@ -240,6 +240,6 @@ final class TransportManagersReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 }

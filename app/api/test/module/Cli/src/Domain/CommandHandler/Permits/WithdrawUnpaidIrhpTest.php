@@ -38,37 +38,31 @@ final class WithdrawUnpaidIrhpTest extends AbstractCommandHandlerTestCase
 
         $irhpApplication1Id = 455;
         $irhpApplication1 = m::mock(IrhpApplication::class);
-        $irhpApplication1->shouldReceive('getId')
-            ->withNoArgs()
-            ->andReturn($irhpApplication1Id);
-        $irhpApplication1->shouldReceive('issueFeeOverdue')
+        $irhpApplication1->expects('issueFeeOverdue')
             ->with($daysToPayIssueFee)
             ->andReturn(false);
 
         $irhpApplication2Id = 458;
         $irhpApplication2 = m::mock(IrhpApplication::class);
-        $irhpApplication2->shouldReceive('getId')
+        $irhpApplication2->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplication2Id);
-        $irhpApplication2->shouldReceive('issueFeeOverdue')
+        $irhpApplication2->expects('issueFeeOverdue')
             ->with($daysToPayIssueFee)
             ->andReturn(true);
 
         $irhpApplication3Id = 467;
         $irhpApplication3 = m::mock(IrhpApplication::class);
-        $irhpApplication3->shouldReceive('getId')
-            ->withNoArgs()
-            ->andReturn($irhpApplication3Id);
-        $irhpApplication3->shouldReceive('issueFeeOverdue')
+        $irhpApplication3->expects('issueFeeOverdue')
             ->with($daysToPayIssueFee)
             ->andReturn(false);
 
         $irhpApplication4Id = 471;
         $irhpApplication4 = m::mock(IrhpApplication::class);
-        $irhpApplication4->shouldReceive('getId')
+        $irhpApplication4->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpApplication4Id);
-        $irhpApplication4->shouldReceive('issueFeeOverdue')
+        $irhpApplication4->expects('issueFeeOverdue')
             ->with($daysToPayIssueFee)
             ->andReturn(true);
 
@@ -79,11 +73,11 @@ final class WithdrawUnpaidIrhpTest extends AbstractCommandHandlerTestCase
             $irhpApplication4,
         ];
 
-        $this->mockedSmServices['PermitsFeesDaysToPayIssueFeeProvider']->shouldReceive('getDays')
+        $this->mockedSmServices['PermitsFeesDaysToPayIssueFeeProvider']->expects('getDays')
             ->withNoArgs()
             ->andReturn($daysToPayIssueFee);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchAllAwaitingFee')
+        $this->repoMap['IrhpApplication']->expects('fetchAllAwaitingFee')
             ->withNoArgs()
             ->andReturn($irhpApplications);
 

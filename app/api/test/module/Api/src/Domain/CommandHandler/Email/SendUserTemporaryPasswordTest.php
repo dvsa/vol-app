@@ -58,9 +58,9 @@ final class SendUserTemporaryPasswordTest extends AbstractCommandHandlerTestCase
         $user = m::mock(User::class)->makePartial();
         $user->setId($userId);
         $user->setContactDetails($contactDetails);
-        $user->shouldReceive('isInternal')->andReturn($isInternal);
+        $user->expects('isInternal')->withNoArgs()->andReturn($isInternal);
 
-        $this->repoMap['User']->shouldReceive('fetchById')
+        $this->repoMap['User']->expects('fetchById')
             ->with($userId)
             ->andReturn($user);
 
@@ -74,7 +74,8 @@ final class SendUserTemporaryPasswordTest extends AbstractCommandHandlerTestCase
                     'url' => $expectedUrl
                 ],
                 'default'
-            );
+            )
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             SendEmail::class,
@@ -95,7 +96,7 @@ final class SendUserTemporaryPasswordTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public static function handleCommandDataProvider(): \Iterator

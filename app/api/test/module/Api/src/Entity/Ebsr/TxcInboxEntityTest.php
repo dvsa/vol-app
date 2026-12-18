@@ -45,11 +45,11 @@ final class TxcInboxEntityTest extends EntityTester
 
         $entity = new Entity($busReg, $document, $localAuthority, $organisation);
 
-        $this->assertEquals($busReg, $entity->getBusReg());
-        $this->assertEquals($variationNo, $entity->getVariationNo());
-        $this->assertEquals($document, $entity->getZipDocument());
-        $this->assertEquals($localAuthority, $entity->getLocalAuthority());
-        $this->assertEquals($organisation, $entity->getOrganisation());
+        $this->assertSame($busReg, $entity->getBusReg());
+        $this->assertSame($variationNo, $entity->getVariationNo());
+        $this->assertSame($document, $entity->getZipDocument());
+        $this->assertSame($localAuthority, $entity->getLocalAuthority());
+        $this->assertSame($organisation, $entity->getOrganisation());
     }
 
     /**

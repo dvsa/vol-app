@@ -14,6 +14,7 @@ use Dvsa\Olcs\Api\Service\Qa\QaEntityInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use RuntimeException;
+use Dvsa\Olcs\Api\Service\Qa\Strategy\FormControlStrategyInterface;
 
 /**
  * ApplicationAnswersClearerTest
@@ -22,11 +23,11 @@ use RuntimeException;
  */
 final class ApplicationAnswersClearerTest extends MockeryTestCase
 {
-    private $supplementedApplicationStepsProvider;
+    private SupplementedApplicationStepsProvider&m\MockInterface $supplementedApplicationStepsProvider;
 
-    private $qaContextFactory;
+    private QaContextFactory&m\MockInterface $qaContextFactory;
 
-    private $applicationAnswersClearer;
+    private ApplicationAnswersClearer $applicationAnswersClearer;
 
     #[\Override]
     public function setUp(): void
@@ -49,7 +50,7 @@ final class ApplicationAnswersClearerTest extends MockeryTestCase
 
         $qaContext1 = m::mock(QaContext::class);
 
-        $this->qaContextFactory->shouldReceive('create')
+        $this->qaContextFactory->expects('create')
             ->with($applicationStep1, $qaEntity)
             ->andReturn($qaContext1);
 
@@ -58,13 +59,14 @@ final class ApplicationAnswersClearerTest extends MockeryTestCase
             ->with($qaContext1)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $supplementedApplicationStep1 = m::mock(SupplementedApplicationStep::class);
-        $supplementedApplicationStep1->shouldReceive('getFormControlStrategy')
+        $supplementedApplicationStep1->expects('getFormControlStrategy')
             ->withNoArgs()
             ->andReturn($formControlStrategy1);
-        $supplementedApplicationStep1->shouldReceive('getApplicationStep')
+        $supplementedApplicationStep1->expects('getApplicationStep')
             ->withNoArgs()
             ->andReturn($applicationStep1);
 
@@ -72,7 +74,7 @@ final class ApplicationAnswersClearerTest extends MockeryTestCase
 
         $qaContext2 = m::mock(QaContext::class);
 
-        $this->qaContextFactory->shouldReceive('create')
+        $this->qaContextFactory->expects('create')
             ->with($applicationStep2, $qaEntity)
             ->andReturn($qaContext2);
 
@@ -81,13 +83,14 @@ final class ApplicationAnswersClearerTest extends MockeryTestCase
             ->with($qaContext2)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $supplementedApplicationStep2 = m::mock(SupplementedApplicationStep::class);
-        $supplementedApplicationStep2->shouldReceive('getFormControlStrategy')
+        $supplementedApplicationStep2->expects('getFormControlStrategy')
             ->withNoArgs()
             ->andReturn($formControlStrategy2);
-        $supplementedApplicationStep2->shouldReceive('getApplicationStep')
+        $supplementedApplicationStep2->expects('getApplicationStep')
             ->withNoArgs()
             ->andReturn($applicationStep2);
 
@@ -96,7 +99,7 @@ final class ApplicationAnswersClearerTest extends MockeryTestCase
             $supplementedApplicationStep2
         ];
 
-        $this->supplementedApplicationStepsProvider->shouldReceive('get')
+        $this->supplementedApplicationStepsProvider->expects('get')
             ->with($qaEntity)
             ->andReturn($supplementedApplicationSteps);
 
@@ -110,22 +113,22 @@ final class ApplicationAnswersClearerTest extends MockeryTestCase
         $applicationStep1 = m::mock(ApplicationStep::class);
 
         $supplementedApplicationStep1 = m::mock(SupplementedApplicationStep::class);
-        $supplementedApplicationStep1->shouldReceive('getApplicationStep')
+        $supplementedApplicationStep1->expects('getApplicationStep')
             ->withNoArgs()
             ->andReturn($applicationStep1);
 
         $applicationStep2 = m::mock(ApplicationStep::class);
 
         $qaContext2 = m::mock(QaContext::class);
-        $qaContext2->shouldReceive('getQaEntity')
+        $qaContext2->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($qaEntity);
-        $qaContext2->shouldReceive('getApplicationStepEntity')
+        $qaContext2->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStep2);
 
         $supplementedApplicationStep2 = m::mock(SupplementedApplicationStep::class);
-        $supplementedApplicationStep2->shouldReceive('getApplicationStep')
+        $supplementedApplicationStep2->expects('getApplicationStep')
             ->withNoArgs()
             ->andReturn($applicationStep2);
 
@@ -133,7 +136,7 @@ final class ApplicationAnswersClearerTest extends MockeryTestCase
 
         $qaContext3 = m::mock(QaContext::class);
 
-        $this->qaContextFactory->shouldReceive('create')
+        $this->qaContextFactory->expects('create')
             ->with($applicationStep3, $qaEntity)
             ->andReturn($qaContext3);
 
@@ -142,21 +145,22 @@ final class ApplicationAnswersClearerTest extends MockeryTestCase
             ->with($qaContext3)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $supplementedApplicationStep3 = m::mock(SupplementedApplicationStep::class);
-        $supplementedApplicationStep3->shouldReceive('getFormControlStrategy')
+        $supplementedApplicationStep3->expects('getFormControlStrategy')
             ->withNoArgs()
             ->andReturn($formControlStrategy3);
         $supplementedApplicationStep3->shouldReceive('getApplicationStep')
-            ->withNoArgs()
+            ->withNoArgs()->twice()
             ->andReturn($applicationStep3);
 
         $applicationStep4 = m::mock(ApplicationStep::class);
 
         $qaContext4 = m::mock(QaContext::class);
 
-        $this->qaContextFactory->shouldReceive('create')
+        $this->qaContextFactory->expects('create')
             ->with($applicationStep4, $qaEntity)
             ->andReturn($qaContext4);
 
@@ -165,14 +169,15 @@ final class ApplicationAnswersClearerTest extends MockeryTestCase
             ->with($qaContext4)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $supplementedApplicationStep4 = m::mock(SupplementedApplicationStep::class);
-        $supplementedApplicationStep4->shouldReceive('getFormControlStrategy')
+        $supplementedApplicationStep4->expects('getFormControlStrategy')
             ->withNoArgs()
             ->andReturn($formControlStrategy4);
         $supplementedApplicationStep4->shouldReceive('getApplicationStep')
-            ->withNoArgs()
+            ->withNoArgs()->twice()
             ->andReturn($applicationStep4);
 
         $supplementedApplicationSteps = [
@@ -182,7 +187,7 @@ final class ApplicationAnswersClearerTest extends MockeryTestCase
             $supplementedApplicationStep4
         ];
 
-        $this->supplementedApplicationStepsProvider->shouldReceive('get')
+        $this->supplementedApplicationStepsProvider->expects('get')
             ->with($qaEntity)
             ->andReturn($supplementedApplicationSteps);
 
@@ -197,43 +202,43 @@ final class ApplicationAnswersClearerTest extends MockeryTestCase
         $qaEntity = m::mock(QaEntityInterface::class);
 
         $applicationStepOther = m::mock(ApplicationStep::class);
-        $applicationStepOther->shouldReceive('getId')
+        $applicationStepOther->expects('getId')
             ->withNoArgs()
             ->andReturn(5);
 
         $qaContextOther = m::mock(QaContext::class);
-        $qaContextOther->shouldReceive('getQaEntity')
+        $qaContextOther->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($qaEntity);
-        $qaContextOther->shouldReceive('getApplicationStepEntity')
+        $qaContextOther->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStepOther);
 
         $applicationStep1 = m::mock(ApplicationStep::class);
 
         $supplementedApplicationStep1 = m::mock(SupplementedApplicationStep::class);
-        $supplementedApplicationStep1->shouldReceive('getApplicationStep')
+        $supplementedApplicationStep1->expects('getApplicationStep')
             ->withNoArgs()
             ->andReturn($applicationStep1);
 
         $applicationStep2 = m::mock(ApplicationStep::class);
 
         $supplementedApplicationStep2 = m::mock(SupplementedApplicationStep::class);
-        $supplementedApplicationStep2->shouldReceive('getApplicationStep')
+        $supplementedApplicationStep2->expects('getApplicationStep')
             ->withNoArgs()
             ->andReturn($applicationStep2);
 
         $applicationStep3 = m::mock(ApplicationStep::class);
 
         $supplementedApplicationStep3 = m::mock(SupplementedApplicationStep::class);
-        $supplementedApplicationStep3->shouldReceive('getApplicationStep')
+        $supplementedApplicationStep3->expects('getApplicationStep')
             ->withNoArgs()
             ->andReturn($applicationStep3);
 
         $applicationStep4 = m::mock(ApplicationStep::class);
 
         $supplementedApplicationStep4 = m::mock(SupplementedApplicationStep::class);
-        $supplementedApplicationStep4->shouldReceive('getApplicationStep')
+        $supplementedApplicationStep4->expects('getApplicationStep')
             ->withNoArgs()
             ->andReturn($applicationStep4);
 
@@ -244,7 +249,7 @@ final class ApplicationAnswersClearerTest extends MockeryTestCase
             $supplementedApplicationStep4
         ];
 
-        $this->supplementedApplicationStepsProvider->shouldReceive('get')
+        $this->supplementedApplicationStepsProvider->expects('get')
             ->with($qaEntity)
             ->andReturn($supplementedApplicationSteps);
 

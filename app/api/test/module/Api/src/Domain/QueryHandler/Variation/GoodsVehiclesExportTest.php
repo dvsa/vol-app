@@ -41,21 +41,21 @@ final class GoodsVehiclesExportTest extends QueryHandlerTestCase
         $mockListQb = m::mock(QueryBuilder::class);
 
         $mockLicEntity = m::mock(Entity\Application\Application::class)
-            ->shouldReceive('getId')->once()->andReturn(self::LICENCE_ID)
+            ->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::LICENCE_ID)
             ->getMock();
 
         $mockAppEntity = m::mock(Entity\Application\Application::class)
-            ->shouldReceive('getId')->once()->andReturn(self::APP_ID)
-            ->shouldReceive('getLicence')->once()->andReturn($mockLicEntity)
+            ->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::APP_ID)
+            ->shouldReceive('getLicence')->withNoArgs()->once()->andReturn($mockLicEntity)
             ->getMock();
 
         $this->repoMap['Application']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockAppEntity);
 
         $this->repoMap['LicenceVehicle']
-            ->shouldReceive('createPaginatedVehiclesDataForVariationQuery')
+            ->expects('createPaginatedVehiclesDataForVariationQuery')
             ->with($query, self::APP_ID, self::LICENCE_ID)
             ->andReturn($mockListQb);
 
@@ -68,6 +68,6 @@ final class GoodsVehiclesExportTest extends QueryHandlerTestCase
         //  call & check
         $actual = $this->sut->handleQuery($query);
 
-        $this->assertEquals('EXPECT_RESULT', $actual);
+        $this->assertSame('EXPECT_RESULT', $actual);
     }
 }

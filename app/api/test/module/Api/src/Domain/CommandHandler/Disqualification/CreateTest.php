@@ -75,8 +75,8 @@ final class CreateTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['Disqualification created'], $result->getMessages());
-        $this->assertEquals(['disqualification' => 154], $result->getIds());
+        $this->assertSame(['Disqualification created'], $result->getMessages());
+        $this->assertSame(['disqualification' => 154], $result->getIds());
     }
 
     public function testHandleCommandOfficerWithContactDetails(): void
@@ -103,7 +103,7 @@ final class CreateTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(['Disqualification created'], $result->getMessages());
-        $this->assertEquals(['disqualification' => 154], $result->getIds());
+        $this->assertSame(['Disqualification created'], $result->getMessages());
+        $this->assertSame(['disqualification' => 154], $result->getIds());
     }
 }

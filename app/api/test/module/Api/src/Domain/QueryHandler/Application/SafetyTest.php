@@ -19,6 +19,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Repository;
 use Dvsa\Olcs\Transfer\Query\Application\Safety as Qry;
 use Dvsa\Olcs\Api\Domain\QueryHandler\BundleSerializableInterface;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * Safety Test
@@ -34,13 +35,13 @@ final class SafetyTest extends QueryHandlerTestCase
         $this->mockRepo('Application', Repository\Application::class);
         $this->mockRepo('Workshop', Repository\Workshop::class);
 
-        $this->repoMap['Application']->shouldReceive('getCategoryReference')
+        $this->repoMap['Application']->expects('getCategoryReference')->with(9)
             ->andReturnUsing(
-                fn($category) => $category
+                fn(int $category) => $category
             )
-            ->shouldReceive('getSubCategoryReference')
+            ->shouldReceive('getSubCategoryReference')->with(190)->once()
             ->andReturnUsing(
-                fn($category) => $category
+                fn(int $category) => $category
             );
 
         parent::setUp();
@@ -49,23 +50,24 @@ final class SafetyTest extends QueryHandlerTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('trailersProvider')]
     public function testHandleQuery(mixed $canHaveTrailer): void
     {
-        $application = m::mock(BundleSerializableInterface::class);
+        $application = m::mock(Application::class);
 
-        $application->shouldReceive('canHaveTrailer')
+        $application->expects('canHaveTrailer')
             ->withNoArgs()
             ->andReturn($canHaveTrailer)
-            ->shouldReceive('getApplicationDocuments')
+            ->shouldReceive('getApplicationDocuments')->with(9, 190)
             ->andReturn(
                 [
-                    m::mock(BundleSerializableInterface::class)->shouldReceive('serialize')->andReturn(['foo' => 'bar'])
+                    m::mock(BundleSerializableInterface::class)->expects('serialize')
+                        ->with([])->andReturn(['foo' => 'bar'])
                         ->getMock()
                 ]
             )
             ->once()
-            ->shouldReceive('getTotAuthTrailers')
+            ->shouldReceive('getTotAuthTrailers')->withNoArgs()
             ->andReturn(0)
             ->once()
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with(['licence' => ['tachographIns']])
             ->andReturn(['foo' => 'bar'])
             ->once()
             ->getMock();
@@ -78,7 +80,7 @@ final class SafetyTest extends QueryHandlerTestCase
         $this->repoMap['Workshop']->shouldReceive('fetchList')->with($query, Query::HYDRATE_OBJECT)->once()
             ->andReturn([$mockWorkshop]);
         $this->repoMap['Workshop']->shouldReceive('fetchCount')->with($query)->once()->andReturn(99);
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($application);
 

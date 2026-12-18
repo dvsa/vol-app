@@ -56,7 +56,7 @@ final class EbsrDocumentStatusTest extends MockeryTestCase
             ->with($statusArray)
             ->andReturn($statusLabel);
 
-        $this->viewHelperManager->shouldReceive('get')
+        $this->viewHelperManager->expects('get')
             ->with('status')
             ->andReturn($statusHelper);
 
@@ -66,7 +66,7 @@ final class EbsrDocumentStatusTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals($statusLabel, $this->sut->format($data, []));
+        $this->assertSame($statusLabel, $this->sut->format($data, []));
     }
 
     /**

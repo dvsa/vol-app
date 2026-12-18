@@ -55,17 +55,17 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->andReturn($permitWindowEntity);
 
         $permitWindowEntity
-            ->shouldReceive('hasEnded')
+            ->shouldReceive('hasEnded')->withNoArgs()
             ->once()
             ->andReturn(false);
 
         $permitWindowEntity
-            ->shouldReceive('isActive')
+            ->shouldReceive('isActive')->withNoArgs()
             ->once()
             ->andReturn(false);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('findOverlappingWindowsByType')
+            ->shouldReceive('findOverlappingWindowsByType')->with(1, '2019-12-01', '2019-12-30', 1)
             ->once()
             ->andReturn([]);
 
@@ -82,21 +82,24 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                 $permitStockEntity,
                 $cmdData['startDate'],
                 $cmdData['endDate']
-            );
+            )
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitWindow']
             ->shouldReceive('save')
             ->once()
-            ->with($permitWindowEntity);
+            ->with($permitWindowEntity)
+            ->andReturnNull();
 
         $permitWindowEntity
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn($cmdData['id']);
 
         $this->sut->shouldReceive('validateStockRanges')
             ->with($permitStockEntity)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -112,7 +115,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -135,12 +138,12 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $permitWindowEntity = m::mock(PermitWindowEntity::class);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['id'])
             ->andReturn($permitWindowEntity);
 
         $permitWindowEntity
-            ->shouldReceive('hasEnded')
+            ->shouldReceive('hasEnded')->withNoArgs()
             ->once()
             ->andReturn(true);
 
@@ -168,20 +171,20 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $permitWindowEntity = m::mock(PermitWindowEntity::class);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['id'])
             ->andReturn($permitWindowEntity);
 
         $permitWindowEntity
-            ->shouldReceive('hasEnded')
+            ->shouldReceive('hasEnded')->withNoArgs()
             ->once()
             ->andReturn(false);
         $permitWindowEntity
-            ->shouldReceive('isActive')
+            ->expects('isActive')->withNoArgs()
             ->andReturn(true);
 
         $permitWindowEntity
-            ->shouldReceive('getStartDate')
+            ->shouldReceive('getStartDate')->withNoArgs()
             ->once()
             ->andReturn('2017-10-01');
 
@@ -209,21 +212,21 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $permitWindowEntity = m::mock(PermitWindowEntity::class);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['id'])
             ->andReturn($permitWindowEntity);
 
         $permitWindowEntity
-            ->shouldReceive('hasEnded')
+            ->shouldReceive('hasEnded')->withNoArgs()
             ->once()
             ->andReturn(false);
 
         $permitWindowEntity
-            ->shouldReceive('isActive')
+            ->expects('isActive')->withNoArgs()
             ->andReturn(true);
 
         $permitWindowEntity
-            ->shouldReceive('getStartDate')
+            ->shouldReceive('getStartDate')->withNoArgs()
             ->once()
             ->andReturn('2017-12-01');
 
@@ -251,12 +254,12 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $permitWindowEntity = m::mock(PermitWindowEntity::class);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with('1')
             ->andReturn($permitWindowEntity);
 
-        $permitWindowEntity->shouldReceive('hasEnded')->once()->andReturn(false);
-        $permitWindowEntity->shouldReceive('isActive')->once()->andReturn(false);
+        $permitWindowEntity->shouldReceive('hasEnded')->withNoArgs()->once()->andReturn(false);
+        $permitWindowEntity->shouldReceive('isActive')->withNoArgs()->once()->andReturn(false);
 
         $this->repoMap['IrhpPermitWindow']
             ->shouldReceive('findOverlappingWindowsByType')

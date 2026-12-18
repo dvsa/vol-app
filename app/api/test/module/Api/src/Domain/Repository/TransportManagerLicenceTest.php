@@ -127,7 +127,7 @@ final class TransportManagerLicenceTest extends RepositoryTestCase
     public function testFetchForResponsibilities(): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleResult')->andReturn('RESULT');
+        $qb->stubbedQuery()->expects('getSingleResult')->withNoArgs()->andReturn('RESULT');
 
         $this->assertSame('RESULT', $this->sut->fetchForResponsibilities(1));
 
@@ -210,13 +210,13 @@ final class TransportManagerLicenceTest extends RepositoryTestCase
     private function expectSoftDeleteableDisabledFor(string $entityClass): void
     {
         $filter = m::mock(SoftDeleteableFilter::class);
-        $filter->expects('disableForEntity')->with($entityClass);
+        $filter->expects('disableForEntity')->with($entityClass)->andReturnNull();
 
         $filters = m::mock(FilterCollection::class);
-        $filters->shouldReceive('isEnabled')->with('soft-deleteable')->andReturnTrue();
-        $filters->shouldReceive('getFilter')->with('soft-deleteable')->andReturn($filter);
+        $filters->expects('isEnabled')->with('soft-deleteable')->andReturnTrue();
+        $filters->expects('getFilter')->with('soft-deleteable')->andReturn($filter);
 
         // disableSoftDeleteable() reaches for getFilters() twice: once to test, once to fetch.
-        $this->em->shouldReceive('getFilters')->withNoArgs()->andReturn($filters);
+        $this->em->shouldReceive('getFilters')->withNoArgs()->twice()->andReturn($filters);
     }
 }

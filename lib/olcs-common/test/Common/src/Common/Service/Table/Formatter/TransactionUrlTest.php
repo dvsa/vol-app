@@ -40,10 +40,10 @@ final class TransactionUrlTest extends MockeryTestCase
 
         $this->mockRouteMatch = m::mock(\Laminas\Router\RouteMatch::class);
         $request
-            ->shouldReceive('getQuery')
+            ->shouldReceive('getQuery')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('toArray')
+                    ->shouldReceive('toArray')->withNoArgs()
                     ->once()
                     ->andReturn(['foo' => 'bar'])
                     ->getMock()
@@ -51,7 +51,7 @@ final class TransactionUrlTest extends MockeryTestCase
             ->once();
 
         $router
-            ->shouldReceive('match')
+            ->expects('match')
             ->with($request)
             ->andReturn($this->mockRouteMatch)
             ->getMock();
@@ -69,11 +69,11 @@ final class TransactionUrlTest extends MockeryTestCase
     public function testFormat(): void
     {
         $this->mockRouteMatch
-            ->shouldReceive('getMatchedRouteName')
+            ->expects('getMatchedRouteName')->withNoArgs()
             ->andReturn('licence/fee');
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with(
                 'licence/fee/transaction',
                 ['transaction' => 1],
@@ -82,6 +82,6 @@ final class TransactionUrlTest extends MockeryTestCase
             )
             ->andReturn('the_url');
 
-        $this->assertEquals('<a class="govuk-link" href="the_url">1</a>', $this->sut->format(['transactionId' => 1], []));
+        $this->assertSame('<a class="govuk-link" href="the_url">1</a>', $this->sut->format(['transactionId' => 1], []));
     }
 }

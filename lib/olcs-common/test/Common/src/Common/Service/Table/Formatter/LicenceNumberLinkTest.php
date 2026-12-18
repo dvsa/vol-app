@@ -50,7 +50,7 @@ final class LicenceNumberLinkTest extends TestCase
             )
             ->andReturn('LICENCE_URL');
 
-        $this->assertEquals($expected, $this->sut->format($data, []));
+        $this->assertSame($expected, $this->sut->format($data, []));
     }
 
     /**

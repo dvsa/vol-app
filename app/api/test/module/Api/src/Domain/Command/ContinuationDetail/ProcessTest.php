@@ -28,7 +28,7 @@ final class ProcessTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(1, $command->getId());
-        $this->assertEquals(2, $command->getUser());
+        $this->assertSame(1, $command->getId());
+        $this->assertSame(2, $command->getUser());
     }
 }

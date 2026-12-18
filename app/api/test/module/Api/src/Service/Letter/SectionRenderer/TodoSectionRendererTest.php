@@ -52,9 +52,9 @@ final class TodoSectionRendererTest extends MockeryTestCase
 
     private function expectConversionTo(string $html): void
     {
-        $this->mockVolGrabService->shouldReceive('replaceGrabs')
-            ->andReturnUsing(fn($json, $context) => $json);
-        $this->mockConverterService->shouldReceive('convertJsonToHtml')->andReturn($html);
+        $this->mockVolGrabService->expects('replaceGrabs')
+            ->andReturnUsing(fn(string $json, array $context) => $json);
+        $this->mockConverterService->expects('convertJsonToHtml')->andReturn($html);
     }
 
     public function testRenderOutputsBlockNotListItem(): void
@@ -82,8 +82,9 @@ final class TodoSectionRendererTest extends MockeryTestCase
 
         $todo = $this->todo($standing, $edited);
 
-        $this->mockVolGrabService->shouldReceive('replaceGrabs')
-            ->andReturnUsing(fn($json, $context) => $json);
+        $this->mockVolGrabService->expects('replaceGrabs')
+            ->with('{"blocks":[{"type":"paragraph","data":{"text":"Edited for this operator"}}]}', [])
+            ->andReturnUsing(fn(string $json, array $context) => $json);
         // Assert on what actually reached the converter: the edit, never the standing text.
         $this->mockConverterService->shouldReceive('convertJsonToHtml')
             ->once()

@@ -44,13 +44,13 @@ final class VerifyOtpTest extends AbstractCommandHandlerTestCase
         $this->repoMap['RetrievalLink']->shouldReceive('fetchByToken')->with('tok')->once()->andReturn($this->usableOtpLink());
 
         $otp = m::mock(RetrievalOtpEntity::class);
-        $otp->shouldReceive('getId')->andReturn(1);
-        $otp->shouldReceive('getCodeHash')->andReturn($this->otpService->hash('123456'));
+        $otp->shouldReceive('getId')->withNoArgs()->twice()->andReturn(1);
+        $otp->expects('getCodeHash')->withNoArgs()->andReturn($this->otpService->hash('123456'));
 
         $this->repoMap['RetrievalOtp']->shouldReceive('fetchLatestActive')->once()->andReturn($otp);
         $this->repoMap['RetrievalOtp']->shouldReceive('claimAttempt')->with(1)->once()->andReturn(4);
         $this->repoMap['RetrievalOtp']->shouldReceive('consume')->with(1, m::type(\DateTime::class))->once()->andReturn(true);
-        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once();
+        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand(VerifyOtpCmd::create(['token' => 'tok', 'code' => '123456', 'ip' => '1.2.3.4']));
 
@@ -60,16 +60,16 @@ final class VerifyOtpTest extends AbstractCommandHandlerTestCase
 
     public function testWrongCodeFailsAndReportsAttemptsRemaining(): void
     {
-        $this->repoMap['RetrievalLink']->shouldReceive('fetchByToken')->andReturn($this->usableOtpLink());
+        $this->repoMap['RetrievalLink']->expects('fetchByToken')->with('tok')->andReturn($this->usableOtpLink());
 
         $otp = m::mock(RetrievalOtpEntity::class);
-        $otp->shouldReceive('getId')->andReturn(1);
-        $otp->shouldReceive('getCodeHash')->andReturn($this->otpService->hash('123456'));
+        $otp->expects('getId')->withNoArgs()->andReturn(1);
+        $otp->expects('getCodeHash')->withNoArgs()->andReturn($this->otpService->hash('123456'));
 
-        $this->repoMap['RetrievalOtp']->shouldReceive('fetchLatestActive')->andReturn($otp);
+        $this->repoMap['RetrievalOtp']->expects('fetchLatestActive')->andReturn($otp);
         $this->repoMap['RetrievalOtp']->shouldReceive('claimAttempt')->with(1)->once()->andReturn(4);
         $this->repoMap['RetrievalOtp']->shouldReceive('consume')->never();
-        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once();
+        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand(VerifyOtpCmd::create(['token' => 'tok', 'code' => '999999', 'ip' => '1.2.3.4']));
 
@@ -80,16 +80,16 @@ final class VerifyOtpTest extends AbstractCommandHandlerTestCase
 
     public function testExhaustedAttemptsAreRejectedWithoutVerifying(): void
     {
-        $this->repoMap['RetrievalLink']->shouldReceive('fetchByToken')->andReturn($this->usableOtpLink());
+        $this->repoMap['RetrievalLink']->expects('fetchByToken')->with('tok')->andReturn($this->usableOtpLink());
 
         $otp = m::mock(RetrievalOtpEntity::class);
-        $otp->shouldReceive('getId')->andReturn(1);
+        $otp->expects('getId')->withNoArgs()->andReturn(1);
 
-        $this->repoMap['RetrievalOtp']->shouldReceive('fetchLatestActive')->andReturn($otp);
+        $this->repoMap['RetrievalOtp']->expects('fetchLatestActive')->andReturn($otp);
         // No attempt slot left → the code is never verified and cannot be consumed.
         $this->repoMap['RetrievalOtp']->shouldReceive('claimAttempt')->with(1)->once()->andReturn(-1);
         $this->repoMap['RetrievalOtp']->shouldReceive('consume')->never();
-        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once();
+        $this->repoMap['RetrievalLinkEvent']->shouldReceive('save')->once()->andReturnNull();
 
         $result = $this->sut->handleCommand(VerifyOtpCmd::create(['token' => 'tok', 'code' => 'wrong!', 'ip' => '1.2.3.4']));
 
@@ -100,12 +100,12 @@ final class VerifyOtpTest extends AbstractCommandHandlerTestCase
     private function usableOtpLink(): m\MockInterface
     {
         $link = m::mock(RetrievalLinkEntity::class);
-        $link->shouldReceive('getRevokedAt')->with(true)->andReturn(null);
-        $link->shouldReceive('getExpiresAt')->with(true)->andReturn(new \DateTime('+1 day'));
-        $link->shouldReceive('getGateMode')->andReturn(RetrievalPolicy::GATE_OTP);
-        $link->shouldReceive('getId')->andReturn(1);
-        $link->shouldReceive('getToken')->andReturn('tok');
-        $link->shouldReceive('getSourceContext')->andReturn('publication:1');
+        $link->expects('getRevokedAt')->with(true)->andReturn(null);
+        $link->expects('getExpiresAt')->with(true)->andReturn(new \DateTime('+1 day'));
+        $link->expects('getGateMode')->withNoArgs()->andReturn(RetrievalPolicy::GATE_OTP);
+        $link->expects('getId')->withNoArgs()->andReturn(1);
+        $link->shouldReceive('getToken')->withNoArgs()->andReturn('tok');
+        $link->expects('getSourceContext')->withNoArgs()->andReturn('publication:1');
 
         return $link;
     }

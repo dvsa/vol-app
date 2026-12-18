@@ -11,6 +11,7 @@ use Dvsa\Olcs\Api\Service\Qa\QaContext;
 use Dvsa\Olcs\Api\Service\Qa\QaEntityInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Generic\ApplicationStep;
 
 /**
  * GenericAnswerProviderTest
@@ -26,23 +27,27 @@ final class GenericAnswerProviderTest extends MockeryTestCase
         $qaEntityCamelCaseEntityName = 'EntityName';
 
         $qaEntity = m::mock(QaEntityInterface::class);
-        $qaEntity->shouldReceive('getId')
+        $qaEntity->expects('getId')->withNoArgs()
             ->andReturn($qaEntityId);
-        $qaEntity->shouldReceive('getCamelCaseEntityName')
+        $qaEntity->expects('getCamelCaseEntityName')->withNoArgs()
             ->andReturn($qaEntityCamelCaseEntityName);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($qaEntity);
-        $qaContext->shouldReceive('getApplicationStepEntity->getQuestion->getId')
+        $applicationStepEntity = m::mock(ApplicationStep::class);
+        $qaContext->expects('getApplicationStepEntity')->withNoArgs()->andReturn($applicationStepEntity);
+        $question = m::mock();
+        $applicationStepEntity->expects('getQuestion')->withNoArgs()->andReturn($question);
+        $question->expects('getId')
             ->withNoArgs()
             ->andReturn($questionId);
 
         $answer = m::mock(Answer::class);
 
         $answerRepo = m::mock(AnswerRepository::class);
-        $answerRepo->shouldReceive('fetchByQuestionIdAndEntityTypeAndId')
+        $answerRepo->expects('fetchByQuestionIdAndEntityTypeAndId')
             ->with($questionId, $qaEntityCamelCaseEntityName, $qaEntityId)
             ->andReturn($answer);
 

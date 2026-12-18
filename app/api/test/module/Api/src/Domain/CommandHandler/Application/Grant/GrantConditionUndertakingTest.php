@@ -62,7 +62,7 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
         $application = m::mock(ApplicationEntity::class)->makePartial();
         $application->setConditionUndertakings(new ArrayCollection());
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -73,7 +73,7 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
             'messages' => []
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandAdded(): void
@@ -86,7 +86,12 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
 
         $user = m::mock(User::class);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         /** @var ConditionUndertaking $cu1 */
@@ -107,7 +112,7 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
         $application->setConditionUndertakings($cuRecords);
         $application->setLicence($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -137,7 +142,7 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandUpdated(): void
@@ -150,7 +155,12 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
 
         $user = m::mock(User::class);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         /** @var ConditionUndertaking $lcu1 */
@@ -174,7 +184,7 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
         $application->setConditionUndertakings($cuRecords);
         $application->setLicence($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -200,7 +210,7 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandDeleted(): void
@@ -213,7 +223,12 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
 
         $user = m::mock(User::class);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
 
         /** @var ConditionUndertaking $lcu1 */
@@ -237,7 +252,7 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
         $application->setConditionUndertakings($cuRecords);
         $application->setLicence($licence);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application);
 
@@ -253,7 +268,8 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
             )
             ->shouldReceive('delete')
             ->once()
-            ->with($lcu1);
+            ->with($lcu1)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -266,6 +282,6 @@ final class GrantConditionUndertakingTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

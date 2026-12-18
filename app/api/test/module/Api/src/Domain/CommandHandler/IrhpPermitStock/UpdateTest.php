@@ -11,10 +11,10 @@ use Dvsa\Olcs\Api\Domain\Repository\IrhpPermitStock as PermitStockRepo;
 use Dvsa\Olcs\Api\Domain\Repository\IrhpPermitType as PermitTypeRepo;
 use Dvsa\Olcs\Api\Entity\ContactDetails\Country;
 use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitType;
-use Dvsa\Olcs\Api\Entity\System\IrhpPermitStock as PermitStockEntity;
 use Dvsa\Olcs\Api\Entity\System\RefData;
 use Dvsa\Olcs\Transfer\Command\IrhpPermitStock\Update as UpdateCmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 /**
  * Update IrhpPermitStock Test
@@ -69,7 +69,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $command = UpdateCmd::create($cmdData);
 
-        $entity = m::mock(PermitStockEntity::class);
+        $entity = m::mock(IrhpPermitStock::class);
 
         $entity->shouldReceive('update')
             ->with(
@@ -85,7 +85,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn(m::mock(IrhpPermitStock::class));
 
-        $entity->shouldReceive('getId')
+        $entity->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn($id);
 
@@ -98,7 +98,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpPermitStock']
             ->shouldReceive('save')
             ->once()
-            ->with($entity);
+            ->with($entity)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -107,7 +108,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'messages' => ["Irhp Permit Stock '" . $id . "' updated"]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandBilateral(): void
@@ -133,7 +134,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $command = UpdateCmd::create($cmdData);
 
-        $entity = m::mock(PermitStockEntity::class);
+        $entity = m::mock(IrhpPermitStock::class);
 
         $entity->shouldReceive('update')
             ->with(
@@ -149,7 +150,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn(m::mock(IrhpPermitStock::class));
 
-        $entity->shouldReceive('getId')
+        $entity->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn($id);
 
@@ -162,7 +163,8 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $this->repoMap['IrhpPermitStock']
             ->shouldReceive('save')
             ->once()
-            ->with($entity);
+            ->with($entity)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -171,6 +173,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'messages' => ["Irhp Permit Stock '" . $id . "' updated"]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

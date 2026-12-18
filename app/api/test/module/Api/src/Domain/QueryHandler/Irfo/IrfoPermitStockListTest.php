@@ -33,7 +33,7 @@ final class IrfoPermitStockListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockEntity = m::mock();
-        $mockEntity->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockEntity->shouldReceive('serialize')->with(['irfoGvPermit' => ['organisation']])->once()->andReturn('foo');
 
         $this->repoMap['IrfoPermitStock']
             ->shouldReceive('fetchList')

@@ -29,7 +29,7 @@ final class QueryContainerTest extends MockeryTestCase
         $this->sut = new QueryContainer();
     }
 
-    public function testGetCacheIdentifier()
+    public function testGetCacheIdentifier(): void
     {
         $mockDto = m::mock(QueryInterface::class);
         $mockDto->shouldReceive('getArrayCopy')->with()->once()->andReturn(['foo' => 'bar']);
@@ -40,22 +40,22 @@ final class QueryContainerTest extends MockeryTestCase
         $this->assertSame($expected, $this->sut->getCacheIdentifier());
     }
 
-    public function testGetDtoClassName()
+    public function testGetDtoClassName(): void
     {
         $dto = m::mock(QueryInterface::class);
         $className = $dto::class;
         $this->sut->setDto($dto);
 
-        $this->assertEquals($className, $this->sut->getDtoClassName());
+        $this->assertSame($className, $this->sut->getDtoClassName());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpGetCacheEncryptionMode')]
-    public function testGetCacheEncryptionMode($dto, $encryptionMode)
+    public function testGetCacheEncryptionMode($dto, $encryptionMode): void
     {
         $sut = new QueryContainer();
         $sut->setDto($dto);
 
-        $this->assertEquals($encryptionMode, $sut->getEncryptionMode());
+        $this->assertSame($encryptionMode, $sut->getEncryptionMode());
     }
 
     public static function dpGetCacheEncryptionMode(): \Iterator
@@ -75,18 +75,18 @@ final class QueryContainerTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestIsX')]
-    public function testIsX($dto, $expect)
+    public function testIsX($dto, $expect): void
     {
         $this->sut = new QueryContainer();
         $this->sut->setDto($dto);
 
-        $this->assertEquals($expect['isShortCache'], $this->sut->isShortTermCacheable());
-        $this->assertEquals($expect['isMediumCache'], $this->sut->isMediumTermCacheable());
-        $this->assertEquals($expect['isLongCache'], $this->sut->isLongTermCacheable());
-        $this->assertEquals($expect['isPersistentCache'], $this->sut->isPersistentCacheable());
-        $this->assertEquals($expect['isPublicCache'], $this->sut->isPublicCacheable());
-        $this->assertEquals($expect['isSharedEncryptionCache'], $this->sut->isSharedEncryptionCacheable());
-        $this->assertEquals($expect['isStream'], $this->sut->isStream());
+        $this->assertSame($expect['isShortCache'], $this->sut->isShortTermCacheable());
+        $this->assertSame($expect['isMediumCache'], $this->sut->isMediumTermCacheable());
+        $this->assertSame($expect['isLongCache'], $this->sut->isLongTermCacheable());
+        $this->assertSame($expect['isPersistentCache'], $this->sut->isPersistentCacheable());
+        $this->assertSame($expect['isPublicCache'], $this->sut->isPublicCacheable());
+        $this->assertSame($expect['isSharedEncryptionCache'], $this->sut->isSharedEncryptionCacheable());
+        $this->assertSame($expect['isStream'], $this->sut->isStream());
     }
 
     public static function dpTestIsX(): \Iterator

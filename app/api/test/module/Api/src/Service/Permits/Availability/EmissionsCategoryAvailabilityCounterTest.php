@@ -25,19 +25,19 @@ use RuntimeException;
  */
 final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
 {
-    private $connection;
+    private Connection&m\MockInterface $connection;
 
-    private $irhpPermitRangeRepo;
+    private IrhpPermitRangeRepository&m\MockInterface $irhpPermitRangeRepo;
 
-    private $irhpPermitApplicationRepo;
+    private IrhpPermitApplicationRepository&m\MockInterface $irhpPermitApplicationRepo;
 
-    private $irhpPermitRepo;
+    private IrhpPermitRepository&m\MockInterface $irhpPermitRepo;
 
-    private $irhpPermitStockRepo;
+    private IrhpPermitStockRepository&m\MockInterface $irhpPermitStockRepo;
 
-    private $irhpCandidatePermitRepo;
+    private IrhpCandidatePermitRepository&m\MockInterface $irhpCandidatePermitRepo;
 
-    private $emissionsCategoryAvailabilityCounter;
+    private EmissionsCategoryAvailabilityCounter $emissionsCategoryAvailabilityCounter;
 
     #[\Override]
     public function setUp(): void
@@ -70,10 +70,10 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
         $emissionsCategoryId = RefData::EMISSIONS_CATEGORY_EURO5_REF;
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getAllocationMode')
+        $irhpPermitStock->expects('getAllocationMode')->withNoArgs()
             ->andReturn(IrhpPermitStock::ALLOCATION_MODE_EMISSIONS_CATEGORIES);
 
-        $this->connection->shouldReceive('getTransactionIsolation')
+        $this->connection->expects('getTransactionIsolation')
             ->withNoArgs()
             ->andReturn(TransactionIsolationLevel::REPEATABLE_READ);
 
@@ -81,7 +81,8 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpPermitRangeRepo->shouldReceive('getCombinedRangeSize')
             ->with($irhpPermitStockId, $emissionsCategoryId)
@@ -115,9 +116,10 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             18,
             $this->emissionsCategoryAvailabilityCounter->getCount($irhpPermitStockId, $emissionsCategoryId)
         );
@@ -129,10 +131,10 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
         $emissionsCategoryId = RefData::EMISSIONS_CATEGORY_EURO5_REF;
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getAllocationMode')
+        $irhpPermitStock->expects('getAllocationMode')->withNoArgs()
             ->andReturn(IrhpPermitStock::ALLOCATION_MODE_CANDIDATE_PERMITS);
 
-        $this->connection->shouldReceive('getTransactionIsolation')
+        $this->connection->expects('getTransactionIsolation')
             ->withNoArgs()
             ->andReturn(TransactionIsolationLevel::REPEATABLE_READ);
 
@@ -140,7 +142,8 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->irhpPermitRangeRepo->shouldReceive('getCombinedRangeSize')
             ->with($irhpPermitStockId, $emissionsCategoryId)
@@ -174,9 +177,10 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             16,
             $this->emissionsCategoryAvailabilityCounter->getCount($irhpPermitStockId, $emissionsCategoryId)
         );
@@ -187,7 +191,7 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
         $irhpPermitStockId = 47;
         $emissionsCategoryId = RefData::EMISSIONS_CATEGORY_EURO6_REF;
 
-        $this->connection->shouldReceive('getTransactionIsolation')
+        $this->connection->expects('getTransactionIsolation')
             ->withNoArgs()
             ->andReturn(TransactionIsolationLevel::REPEATABLE_READ);
 
@@ -195,9 +199,10 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->irhpPermitRangeRepo->shouldReceive('getCombinedRangeSize')
+        $this->irhpPermitRangeRepo->expects('getCombinedRangeSize')
             ->with($irhpPermitStockId, $emissionsCategoryId)
             ->andReturn(null);
 
@@ -205,9 +210,10 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $this->emissionsCategoryAvailabilityCounter->getCount($irhpPermitStockId, $emissionsCategoryId)
         );
@@ -219,7 +225,7 @@ final class EmissionsCategoryAvailabilityCounterTest extends MockeryTestCase
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage(EmissionsCategoryAvailabilityCounter::ERR_BAD_ISOLATION_LEVEL);
 
-        $this->connection->shouldReceive('getTransactionIsolation')
+        $this->connection->expects('getTransactionIsolation')
             ->withNoArgs()
             ->andReturn($isolationLevel);
 

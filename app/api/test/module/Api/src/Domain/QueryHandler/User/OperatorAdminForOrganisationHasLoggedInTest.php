@@ -50,13 +50,13 @@ final class OperatorAdminForOrganisationHasLoggedInTest extends QueryHandlerTest
         $query = Query::create(['organisation' => $organisationId]);
 
         $repo = $this->repoMap[Repository\User::class];
-        $repo->shouldReceive('fetchCount')
+        $repo->expects('fetchCount')
             ->with(m::type(ListDto::class))
             ->andReturn($fetchCountResult);
 
         $result = $this->sut->handleQuery($query);
         $this->assertArrayHasKey('operatorAdminHasLoggedIn', $result);
-        $this->assertEquals($expectedOperatorAdminHasLoggedIn, $result['operatorAdminHasLoggedIn']);
+        $this->assertSame($expectedOperatorAdminHasLoggedIn, $result['operatorAdminHasLoggedIn']);
     }
 
     public static function dpHandleQuery_UsesLastLoggedInFromFromQueryIfProvided(): \Iterator
@@ -75,13 +75,13 @@ final class OperatorAdminForOrganisationHasLoggedInTest extends QueryHandlerTest
     public function testHandleQuery_UsesLastLoggedInFromFromQueryIfProvided(string $expectedLastLoggedInFrom, Query $query): void
     {
         $repo = $this->repoMap[Repository\User::class];
-        $repo->shouldReceive('fetchCount')
+        $repo->expects('fetchCount')
             ->withArgs(fn(ListDto $dto) => $dto->getLastLoggedInFrom() === $expectedLastLoggedInFrom)
             ->andReturn(0);
 
         $result = $this->sut->handleQuery($query);
         $this->assertArrayHasKey('lastLoggedInFrom', $result);
-        $this->assertEquals($expectedLastLoggedInFrom, $result['lastLoggedInFrom']);
+        $this->assertSame($expectedLastLoggedInFrom, $result['lastLoggedInFrom']);
     }
 
     public function testHandleQuery_ResultContainsOrganisationIdFromQuery(): void
@@ -91,13 +91,13 @@ final class OperatorAdminForOrganisationHasLoggedInTest extends QueryHandlerTest
         $query = Query::create(['organisation' => $organisationId]);
 
         $repo = $this->repoMap[Repository\User::class];
-        $repo->shouldReceive('fetchCount')
+        $repo->expects('fetchCount')
             ->with(m::type(ListDto::class))
             ->andReturn(0);
 
         $result = $this->sut->handleQuery($query);
         $this->assertArrayHasKey('organisation', $result);
-        $this->assertEquals($organisationId, $result['organisation']);
+        $this->assertSame($organisationId, $result['organisation']);
     }
 
     public function testHandleQuery_ThrowsExceptionIfOrganisationIdNotProvided(): void

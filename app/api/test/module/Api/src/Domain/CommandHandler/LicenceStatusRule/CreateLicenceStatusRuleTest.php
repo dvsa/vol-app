@@ -66,7 +66,8 @@ final class CreateLicenceStatusRuleTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Licence']
             ->shouldReceive('save')
             ->once()
-            ->with($this->references[Licence::class][1]);
+            ->with($this->references[Licence::class][1])
+            ->andReturnNull();
 
         $this->repoMap['LicenceStatusRule']
             ->shouldReceive('save')
@@ -74,8 +75,8 @@ final class CreateLicenceStatusRuleTest extends AbstractCommandHandlerTestCase
             ->with(m::type(LicenceStatusRule::class))
             ->andReturnUsing(
                 function (LicenceStatusRule $rule) use ($data) {
-                    $this->assertEquals($rule->getLicence(), $this->references[Licence::class][1]);
-                    $this->assertEquals($rule->getLicenceStatus(), $this->refData['lsts_curtailed']);
+                    $this->assertSame($rule->getLicence(), $this->references[Licence::class][1]);
+                    $this->assertSame($rule->getLicenceStatus(), $this->refData['lsts_curtailed']);
                     $this->assertInstanceOf('DateTime', $rule->getStartDate());
                     $this->assertSame($rule->getStartDate()->format('Y-m-d H:i:s'), $data['startDate']);
                     $this->assertInstanceOf('DateTime', $rule->getEndDate());
@@ -85,7 +86,7 @@ final class CreateLicenceStatusRuleTest extends AbstractCommandHandlerTestCase
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $result->toArray(),
             [
                 'id' => [

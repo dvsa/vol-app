@@ -29,8 +29,8 @@ final class CreatePsvVehicleListForDiscsTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(['d1', 'd2'], $command->getKnownValues());
-        $this->assertEquals(1, $command->getId());
-        $this->assertEquals(1, $command->getUser());
+        $this->assertSame(['d1', 'd2'], $command->getKnownValues());
+        $this->assertSame(1, $command->getId());
+        $this->assertSame(1, $command->getUser());
     }
 }

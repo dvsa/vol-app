@@ -38,12 +38,12 @@ final class CreateCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
     {
         /** @var m\MockInterface|Entity\Licence\Licence $mockLicEntity */
         $mockLicEntity = m::mock(Entity\Licence\Licence::class)
-            ->shouldReceive('getId')->once()->andReturn(self::LICENCE_ID)
+            ->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::LICENCE_ID)
             ->getMock();
 
         /** @var Entity\Application\Application $mockAppEntity */
         $mockAppEntity = m::mock(Entity\Application\Application::class)
-            ->shouldReceive('getLicence')->once()->andReturn($mockLicEntity)
+            ->shouldReceive('getLicence')->withNoArgs()->once()->andReturn($mockLicEntity)
             ->getMock();
 
         $data = [
@@ -53,7 +53,7 @@ final class CreateCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
         ];
         $command = TransferCmd\Application\CreateCompanySubsidiary::create($data);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with(self::APP_ID)
             ->andReturn($mockAppEntity);
 
@@ -91,6 +91,6 @@ final class CreateCompanySubsidiaryTest extends AbstractCommandHandlerTestCase
                 'Section updated',
             ]
         ];
-        $this->assertEquals($expected, $actual->toArray());
+        $this->assertSame($expected, $actual->toArray());
     }
 }

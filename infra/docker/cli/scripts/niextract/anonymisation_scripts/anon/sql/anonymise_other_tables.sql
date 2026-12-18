@@ -88,6 +88,7 @@ SET insolvency_details = IF(insolvency_details IS NOT NULL,(SELECT text FROM ano
 	psv_small_vhl_notes = IF(psv_small_vhl_notes IS NOT NULL,(SELECT text FROM anonymisation_text WHERE table_name='application' AND column_name='psv_small_vhl_notes' ORDER BY RAND() LIMIT 1),psv_small_vhl_notes),
 	psv_medium_vhl_notes = IF(psv_medium_vhl_notes IS NOT NULL,(SELECT text FROM anonymisation_text WHERE table_name='application' AND column_name='psv_medium_vhl_notes' ORDER BY RAND() LIMIT 1),psv_medium_vhl_notes),
 	interim_reason = IF(interim_reason IS NOT NULL,(SELECT text FROM anonymisation_text WHERE table_name='application' AND column_name='interim_reason' ORDER BY RAND() LIMIT 1),interim_reason),
+	people_companies_house_details = IF(people_companies_house_details IS NOT NULL,(SELECT text FROM anonymisation_text WHERE table_name='application' AND column_name='people_companies_house_details' ORDER BY RAND() LIMIT 1),people_companies_house_details),
 	request_inspection_comment = IF(request_inspection_comment IS NOT NULL,(SELECT text FROM anonymisation_text WHERE table_name='application' AND column_name='request_inspection_comment' ORDER BY RAND() LIMIT 1),request_inspection_comment);
 
 UPDATE bus_short_notice

@@ -47,13 +47,12 @@ final class CommunityLicencesTest extends QueryHandlerTestCase
         $query = Qry::create(['licence' => $licenceId]);
 
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getTotCommunityLicences')
+            ->shouldReceive('getTotCommunityLicences')->withNoArgs()
             ->andReturn(2)
             ->once()
-            ->getMock()
-            ->shouldIgnoreMissing();
+            ->getMock();
 
-        $mockLicence->shouldReceive('getId')->andReturn(1);
+        $mockLicence->expects('getId')->withNoArgs()->andReturn(1);
 
         $this->repoMap['Licence']->shouldReceive('fetchById')
             ->with($licenceId)
@@ -61,9 +60,10 @@ final class CommunityLicencesTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockOfficeCopy = m::mock(BundleSerializableInterface::class)->shouldReceive('serialize')->andReturn(['item'])->getMock();
+        $mockOfficeCopy = m::mock(BundleSerializableInterface::class)->expects('serialize')
+            ->with([])->andReturn(['item'])->getMock();
         $mockComLic = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn('result')
             ->getMock();
@@ -79,14 +79,16 @@ final class CommunityLicencesTest extends QueryHandlerTestCase
             ->andReturn($comLics)
             ->once()
             ->shouldReceive('fetchCount')
-            ->with($query)
+            ->with($query)->once()
             ->andReturn(15)
             ->shouldReceive('hasRows')
             ->with(m::type(Qry::class))
             ->andReturn(1)
             ->once()
-            ->getMock()
-            ->shouldIgnoreMissing();
+            ->shouldReceive('countActiveByLicenceId')
+            ->with($licenceId)
+            ->once()
+            ->andReturn(0);
 
         $result = $this->sut->handleQuery($query);
 
@@ -99,7 +101,7 @@ final class CommunityLicencesTest extends QueryHandlerTestCase
             'officeCopy' => ['item']
         ];
 
-        $this->assertEquals($result, $expected);
+        $this->assertSame($result, $expected);
     }
 
     public function setUp(): void
@@ -120,7 +122,7 @@ final class CommunityLicencesTest extends QueryHandlerTestCase
     /**
      * @return MockInterface|CommunityLicRepo
      */
-    protected function communityLicenceRepository(): MockInterface
+    private function communityLicenceRepository(): MockInterface
     {
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('CommunityLic')) {
@@ -131,10 +133,6 @@ final class CommunityLicencesTest extends QueryHandlerTestCase
                 $entity->setId($id);
                 return $entity;
             })->byDefault();
-            $instance->allows('fetchList')->andReturn([])->byDefault();
-            $instance->allows('fetchCount')->andReturn(0)->byDefault();
-            $instance->allows('hasRows')->andReturn(true)->byDefault();
-            $instance->allows('countActiveByLicenceId')->andReturn(0)->byDefault();
             $repositoryServiceManager->setService('CommunityLic', $instance);
         }
         return $repositoryServiceManager->get('CommunityLic');
@@ -143,10 +141,9 @@ final class CommunityLicencesTest extends QueryHandlerTestCase
     /**
      * @return MockInterface|AuthorizationService
      */
-    protected function setUpAuthorizationService(): MockInterface
+    private function setUpAuthorizationService(): MockInterface
     {
         $service = m::mock(AuthorizationService::class);
-        $service->shouldReceive('isGranted')->andReturn(false)->byDefault();
         return $service;
     }
 }

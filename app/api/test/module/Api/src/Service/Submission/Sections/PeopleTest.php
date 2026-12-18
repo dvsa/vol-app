@@ -39,5 +39,17 @@ final class PeopleTest extends AbstractSubmissionSectionTestCase
         ];
 
         yield [$case, $expectedResult];
+
+        $caseWithExplanation = static function () {
+            $case = static::getCase();
+            $case->getApplication()->setPeopleCompaniesHouseDetails('One director <b>resigned</b>');
+
+            return $case;
+        };
+
+        $expectedResult['data']['text'] = 'Operator explanation of differences from Companies House: '
+            . 'One director &lt;b&gt;resigned&lt;/b&gt;';
+
+        yield [$caseWithExplanation, $expectedResult];
     }
 }

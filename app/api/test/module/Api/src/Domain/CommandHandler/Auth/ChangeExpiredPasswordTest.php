@@ -8,10 +8,10 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\ChangeExpiredPassword;
 use Dvsa\Olcs\Api\Domain\Exception\RuntimeException;
 use Dvsa\Olcs\Api\Domain\Repository\User;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Transfer\Command\Auth\ChangeExpiredPassword as ChangeExpiredPasswordCmd;
 use Dvsa\Olcs\Transfer\Result\Auth\ChangeExpiredPasswordResult;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use Laminas\Authentication\Result;
 use Mockery as m;
 
@@ -35,7 +35,7 @@ final class ChangeExpiredPasswordTest extends AbstractCommandHandlerTestCase
 
     public function setUp(): void
     {
-        $this->adapter = m::mock(ValidatableAdapterInterface::class);
+        $this->adapter = m::mock(IdentityProviderAdapterInterface::class);
 
         $this->mockUserRepo();
 
@@ -53,8 +53,8 @@ final class ChangeExpiredPasswordTest extends AbstractCommandHandlerTestCase
         $this->adapterResult($changeResult);
 
         $result = $this->sut->handleCommand($this->command);
-        $this->assertEquals($isSuccess, $result->getFlag('isValid'));
-        $this->assertEquals($code, $result->getFlag('code'));
+        $this->assertSame($isSuccess, $result->getFlag('isValid'));
+        $this->assertSame($code, $result->getFlag('code'));
         $this->assertSame($identity, $result->getFlag('identity'));
         $this->assertSame($messages, $result->getFlag('messages'));
     }
@@ -76,9 +76,10 @@ final class ChangeExpiredPasswordTest extends AbstractCommandHandlerTestCase
 
         $mockUser = m::mock(UserEntity::class);
         $mockUser->shouldReceive('setLastLoginAt')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $this->mockUserRepo->shouldReceive('fetchByLoginId')->andReturn([$mockUser]);
+        $this->mockUserRepo->expects('fetchByLoginId')->with('username')->andReturn([$mockUser]);
 
         $this->sut->handleCommand($this->command);
     }
@@ -99,7 +100,7 @@ final class ChangeExpiredPasswordTest extends AbstractCommandHandlerTestCase
         $changeResult = new ChangeExpiredPasswordResult(ChangeExpiredPasswordResult::SUCCESS, [], []);
         $this->adapterResult($changeResult);
 
-        $this->mockUserRepo->shouldReceive('fetchByLoginId')->andReturn([]);
+        $this->mockUserRepo->expects('fetchByLoginId')->with('username')->andReturn([]);
 
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage(ChangeExpiredPassword::ERROR_USER_NOT_FOUND);

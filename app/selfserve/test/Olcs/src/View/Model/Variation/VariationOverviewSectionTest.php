@@ -35,9 +35,9 @@ final class VariationOverviewSectionTest extends MockeryTestCase
         $viewModel = new VariationOverviewSection($ref, $data, $sectionDetails);
 
         $this->assertInstanceOf(ViewModel::class, $viewModel);
-        $this->assertEquals('section.name.type_of_licence', $viewModel->getVariable('name'));
-        $this->assertEquals('orange', $viewModel->getVariable('statusColour'));
-        $this->assertEquals('Requires attention', $viewModel->getVariable('status'));
+        $this->assertSame('section.name.type_of_licence', $viewModel->getVariable('name'));
+        $this->assertSame('orange', $viewModel->getVariable('statusColour'));
+        $this->assertSame('Requires attention', $viewModel->getVariable('status'));
 
         // variation sections should NOT be visibly numbered
         $this->assertNull($viewModel->getVariable('sectionNumber')); // OLCS-7016;
@@ -56,9 +56,9 @@ final class VariationOverviewSectionTest extends MockeryTestCase
         $viewModel = new VariationOverviewSection($ref, $data, $sectionDetails);
 
         $this->assertInstanceOf(ViewModel::class, $viewModel);
-        $this->assertEquals('section.name.type_of_licence', $viewModel->getVariable('name'));
-        $this->assertEquals('green', $viewModel->getVariable('statusColour'));
-        $this->assertEquals('Updated', $viewModel->getVariable('status'));
+        $this->assertSame('section.name.type_of_licence', $viewModel->getVariable('name'));
+        $this->assertSame('green', $viewModel->getVariable('statusColour'));
+        $this->assertSame('Updated', $viewModel->getVariable('status'));
 
         $this->assertNull($viewModel->getVariable('sectionNumber'));
     }
@@ -76,9 +76,9 @@ final class VariationOverviewSectionTest extends MockeryTestCase
         $viewModel = new VariationOverviewSection($ref, $data, $sectionDetails);
 
         $this->assertInstanceOf(ViewModel::class, $viewModel);
-        $this->assertEquals('section.name.type_of_licence', $viewModel->getVariable('name'));
-        $this->assertEquals('', $viewModel->getVariable('statusColour'));
-        $this->assertEquals('', $viewModel->getVariable('status'));
+        $this->assertSame('section.name.type_of_licence', $viewModel->getVariable('name'));
+        $this->assertSame('', $viewModel->getVariable('statusColour'));
+        $this->assertSame('', $viewModel->getVariable('status'));
 
         $this->assertNull($viewModel->getVariable('sectionNumber'));
     }
@@ -96,10 +96,10 @@ final class VariationOverviewSectionTest extends MockeryTestCase
         $viewModel = new VariationOverviewSection($ref, $data, $sectionDetails);
 
         $this->assertInstanceOf(ViewModel::class, $viewModel);
-        $this->assertEquals('section.name.type_of_licence', $viewModel->getVariable('name'));
-        $this->assertEquals('', $viewModel->getVariable('statusColour'));
-        $this->assertEquals('', $viewModel->getVariable('status'));
-        $this->assertEquals(0, $viewModel->getVariable('enabled'));
+        $this->assertSame('section.name.type_of_licence', $viewModel->getVariable('name'));
+        $this->assertSame('', $viewModel->getVariable('statusColour'));
+        $this->assertSame('', $viewModel->getVariable('status'));
+        $this->assertSame(0, $viewModel->getVariable('enabled'));
 
         $this->assertNull($viewModel->getVariable('sectionNumber'));
     }
@@ -113,7 +113,7 @@ final class VariationOverviewSectionTest extends MockeryTestCase
         $viewModel = new VariationOverviewSection($ref, $data, $sectionDetails);
 
         $this->assertInstanceOf(ViewModel::class, $viewModel);
-        $this->assertEquals('section.name.people.org_t_llp', $viewModel->getVariable('name'));
+        $this->assertSame('section.name.people.org_t_llp', $viewModel->getVariable('name'));
     }
 
     /**
@@ -160,7 +160,7 @@ final class VariationOverviewSectionTest extends MockeryTestCase
         $viewModel = new VariationOverviewSection($ref, $data, $sectionDetails);
 
         $this->assertInstanceOf(ViewModel::class, $viewModel);
-        $this->assertEquals($expected, $viewModel->getVariable('name'));
+        $this->assertSame($expected, $viewModel->getVariable('name'));
     }
 
     /**

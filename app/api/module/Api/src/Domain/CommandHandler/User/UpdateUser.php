@@ -30,7 +30,7 @@ use Dvsa\Olcs\Api\Entity\System\Category as CategoryEntity;
 use Dvsa\Olcs\Api\Entity\System\SubCategory as SubCategoryEntity;
 use Dvsa\Olcs\Api\Entity\User\Permission;
 use Dvsa\Olcs\Api\Entity\User\User;
-use Dvsa\Olcs\Auth\Adapter\CognitoAdapter;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Dvsa\Olcs\Transfer\Command\User\UpdateUser as UpdateUserCommand;
@@ -55,10 +55,7 @@ final class UpdateUser extends AbstractUserCommandHandler implements
 
     protected $extraRepos = ['Application', 'ContactDetails', 'Licence', 'EventHistory', 'EventHistoryType'];
 
-    /**
-     * @var ValidatableAdapterInterface|CognitoAdapter
-     */
-    protected ValidatableAdapterInterface $authAdapter;
+    protected IdentityProviderAdapterInterface $authAdapter;
 
     protected PasswordService $passwordService;
     private string $provider;

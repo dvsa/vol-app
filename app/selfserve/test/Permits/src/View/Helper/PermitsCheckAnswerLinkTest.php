@@ -29,27 +29,27 @@ final class PermitsCheckAnswerLinkTest extends m\Adapter\Phpunit\MockeryTestCase
         $options = ['options'];
 
         $view = m::mock(RendererInterface::class);
-        $view->shouldReceive('translate')
+        $view->shouldAllowMockingMethod('translate')->shouldReceive('translate')
             ->once()
             ->with($label)
             ->andReturn($translatedLabel);
 
-        $view->shouldReceive('translate')
+        $view->shouldAllowMockingMethod('translate')->shouldReceive('translate')
             ->once()
             ->with($context)
             ->andReturn($translatedContext);
 
-        $view->shouldReceive('escapeHtml')
+        $view->shouldAllowMockingMethod('escapeHtml')->shouldReceive('escapeHtml')
             ->once()
             ->with($translatedLabel)
             ->andReturn($escapedTranslatedLabel);
 
-        $view->shouldReceive('escapeHtml')
+        $view->shouldAllowMockingMethod('escapeHtml')->shouldReceive('escapeHtml')
             ->once()
             ->with($translatedContext)
             ->andReturn($escapedTranslatedContext);
 
-        $view->shouldReceive('url')
+        $view->shouldAllowMockingMethod('url')->shouldReceive('url')
             ->once()
             ->with($route, $params, $options, $reUseParams)
             ->andReturn($url);

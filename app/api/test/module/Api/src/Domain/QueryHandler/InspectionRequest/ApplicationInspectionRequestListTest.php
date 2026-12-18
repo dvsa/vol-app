@@ -17,6 +17,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use Dvsa\Olcs\Api\Domain\Repository\InspectionRequest as InspectionRequestRepo;
 use Dvsa\Olcs\Api\Domain\Repository\Application as ApplicationRepo;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * Application Inspection Request List Test
@@ -38,11 +39,11 @@ final class ApplicationInspectionRequestListTest extends QueryHandlerTestCase
     {
         $query = Query::create(['application' => 1]);
 
-        $mockLicence = m::mock()
-            ->shouldReceive('getLicence')
+        $mockLicence = m::mock(Application::class)
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(2)
                 ->once()
                 ->getMock()
@@ -58,7 +59,7 @@ final class ApplicationInspectionRequestListTest extends QueryHandlerTestCase
 
         $inspectionRequests = new ArrayCollection();
         $inspectionRequest = m::mock()
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with(['reportType', 'requestType', 'resultType', 'licence', 'application'])
             ->andReturn(['foo'])
             ->once()
             ->getMock();

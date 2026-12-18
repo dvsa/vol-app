@@ -19,6 +19,7 @@ use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Transfer\Command\OtherLicence\UpdateOtherLicence as Cmd;
 use Dvsa\Olcs\Api\Entity\OtherLicence\OtherLicence as OtherLicenceEntity;
 use Dvsa\Olcs\Api\Domain\Command\Application\UpdateApplicationCompletion as UpdateApplicationCompletionCmd;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * Update Other Licence Test
@@ -43,10 +44,11 @@ final class UpdateOtherLicenceTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('updateOtherLicence')
             ->with('123', 'foo', 'Y', '01/01/2015', '2', '01/01/2014')
             ->once()
-            ->shouldReceive('getApplication')
+            ->andReturnNull()
+            ->shouldReceive('getApplication')->withNoArgs()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getId')
+                m::mock(Application::class)
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(1)
                 ->once()
                 ->getMock()
@@ -61,6 +63,7 @@ final class UpdateOtherLicenceTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($otherLicence)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->expectedSideEffect(
@@ -77,10 +80,10 @@ final class UpdateOtherLicenceTest extends AbstractCommandHandlerTestCase
         ];
 
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
-    protected function getCommand(): mixed
+    private function getCommand(): mixed
     {
         $data = [
             'id' => 1,
@@ -96,7 +99,7 @@ final class UpdateOtherLicenceTest extends AbstractCommandHandlerTestCase
         return Cmd::create($data);
     }
 
-    protected function getOtherLicence(): m\MockInterface
+    private function getOtherLicence(): m\MockInterface
     {
         return m::mock(OtherLicenceEntity::class)->makePartial();
     }

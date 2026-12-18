@@ -54,10 +54,10 @@ final class SuccessfulCandidatePermitsGeneratorTest extends MockeryTestCase
         ];
 
         $emissionsCategoryAvailabilityCounter = m::mock(EmissionsCategoryAvailabilityCounter::class);
-        $emissionsCategoryAvailabilityCounter->shouldReceive('getCount')
+        $emissionsCategoryAvailabilityCounter->expects('getCount')
             ->with($stockId, RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($euro5PermitsRemaining);
-        $emissionsCategoryAvailabilityCounter->shouldReceive('getCount')
+        $emissionsCategoryAvailabilityCounter->expects('getCount')
             ->with($stockId, RefData::EMISSIONS_CATEGORY_EURO6_REF)
             ->andReturn($euro6PermitsRemaining);
 
@@ -65,7 +65,7 @@ final class SuccessfulCandidatePermitsGeneratorTest extends MockeryTestCase
             $emissionsCategoryAvailabilityCounter
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedSuccessful,
             $successfulCandidatePermitsGenerator->generate($candidatePermits, $stockId, $quotaRemaining)
         );

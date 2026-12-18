@@ -28,7 +28,7 @@ final class SubjectOperatingCentreAddressTest extends \PHPUnit\Framework\TestCas
         $bookmark = new Sut();
         $bookmark->setData($data);
 
-        $this->assertEquals($expected, $bookmark->render());
+        $this->assertSame($expected, $bookmark->render());
     }
 
     public static function renderDataProvider(): \Iterator

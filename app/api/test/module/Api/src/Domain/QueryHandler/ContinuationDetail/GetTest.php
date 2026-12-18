@@ -16,6 +16,12 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
 use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\Licence\AbstractContinuationDetail;
+use Dvsa\Olcs\Api\Service\FinancialStandingHelperService;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Dvsa\Olcs\Api\Entity\Fee\Fee;
+use Dvsa\Olcs\Api\Entity\Fee\Transaction;
+use Dvsa\Olcs\Api\Entity\DigitalSignature;
 
 /**
  * Continuation Get test
@@ -29,7 +35,7 @@ final class GetTest extends QueryHandlerTestCase
         $this->mockRepo('Document', DocumentRepo::class);
         $this->mockRepo('SystemParameter', SystemParameterRepo::class);
         $this->mockRepo('Fee', FeeRepo::class);
-        $this->mockedSmServices['FinancialStandingHelperService'] = m::mock();
+        $this->mockedSmServices['FinancialStandingHelperService'] = m::mock(FinancialStandingHelperService::class);
         $this->mockedSmServices['ContinuationReview\Declaration'] = m::mock();
 
         parent::setUp();
@@ -42,26 +48,26 @@ final class GetTest extends QueryHandlerTestCase
         ];
         $data = array_merge($defaultData, $data);
 
-        $continuationDetail = m::mock(BundleSerializableInterface::class);
+        $continuationDetail = m::mock(AbstractContinuationDetail::class);
         $continuationDetail
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->times(1)
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getOrganisation')
+                m::mock(Licence::class)
+                    ->shouldReceive('getOrganisation')->withNoArgs()
                     ->andReturn(
                         m::mock()
                             ->shouldReceive('getType')->with()->andReturn(
-                                m::mock()->shouldReceive('getId')->andReturn('ORG_TYPE_ID')->getMock()
+                                m::mock()->expects('getId')->withNoArgs()->andReturn('ORG_TYPE_ID')->getMock()
                             )->once()
                             ->shouldReceive('getId')->with()->andReturn(99)->once()
                             ->getMock()
                     )
                     ->twice()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(1)
                     ->twice()
-                    ->shouldReceive('getGroupedConditionsUndertakings')
+                    ->shouldReceive('getGroupedConditionsUndertakings')->withNoArgs()
                     ->andReturn(['foo'])
                     ->once()
                     ->getMock()
@@ -70,25 +76,25 @@ final class GetTest extends QueryHandlerTestCase
             ->with(['licence' => ['organisation', 'trafficArea', 'licenceType', 'goodsOrPsv']])
             ->andReturn(['licence_entity'])
             ->once()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(123)
             ->once()
-            ->shouldReceive('getAverageBalanceAmount')
+            ->shouldReceive('getAverageBalanceAmount')->withNoArgs()
             ->andReturn(0)
             ->once()
-            ->shouldReceive('getFactoringAmount')
+            ->shouldReceive('getFactoringAmount')->withNoArgs()
             ->andReturn(0)
             ->once()
-            ->shouldReceive('getOverdraftAmount')
+            ->shouldReceive('getOverdraftAmount')->withNoArgs()
             ->andReturn(0)
             ->once()
-            ->shouldReceive('getOtherFinancesAmount')
+            ->shouldReceive('getOtherFinancesAmount')->withNoArgs()
             ->andReturn($data['getOtherFinancesAmount'])
             ->once()
-            ->shouldReceive('getSignatureType')
+            ->shouldReceive('getSignatureType')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getId')
+                m::mock(RefData::class)
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(RefData::SIG_PHYSICAL_SIGNATURE)
                     ->once()
                     ->getMock()
@@ -101,7 +107,7 @@ final class GetTest extends QueryHandlerTestCase
 
     private function mockDigitalSignature(): m\MockInterface
     {
-        return m::mock()->shouldReceive('getSignatureName')->with()->once()->andReturn('NAME')
+        return m::mock(DigitalSignature::class)->shouldReceive('getSignatureName')->with()->once()->andReturn('NAME')
             ->shouldReceive('getCreatedOn')->with()->once()->andReturn('DATE')
             ->shouldReceive('getDateOfBirth')->with()->once()->andReturn('DOB')
             ->getMock();
@@ -123,11 +129,11 @@ final class GetTest extends QueryHandlerTestCase
             ->andReturn(['document1', 'document2']);
 
         $this->repoMap['SystemParameter']
-            ->shouldReceive('getDisableSelfServeCardPayments')
+            ->shouldReceive('getDisableSelfServeCardPayments')->withNoArgs()
             ->andReturn(false)
             ->once();
         $this->repoMap['SystemParameter']
-            ->shouldReceive('getDisableGdsVerifySignatures')
+            ->shouldReceive('getDisableGdsVerifySignatures')->withNoArgs()
             ->andReturn('DISABLE_SIGNATURES')
             ->once();
 
@@ -138,10 +144,10 @@ final class GetTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockContinuationFee = m::mock()
-            ->shouldReceive('getLatestTransaction')
+        $mockContinuationFee = m::mock(Fee::class)
+            ->shouldReceive('getLatestTransaction')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Transaction::class)
                 ->shouldReceive('getCompletedDate')
                 ->with(true)
                 ->andReturn(new DateTime('now'))
@@ -149,7 +155,7 @@ final class GetTest extends QueryHandlerTestCase
                 ->getMock()
             )
             ->once()
-            ->shouldReceive('getLatestPaymentRef')
+            ->shouldReceive('getLatestPaymentRef')->withNoArgs()
             ->andReturn('OLCS-12345')
             ->once()
             ->getMock();
@@ -210,11 +216,11 @@ final class GetTest extends QueryHandlerTestCase
             ->andReturn(['document1', 'document2']);
 
         $this->repoMap['SystemParameter']
-            ->shouldReceive('getDisableSelfServeCardPayments')
+            ->shouldReceive('getDisableSelfServeCardPayments')->withNoArgs()
             ->andReturn(false)
             ->once();
         $this->repoMap['SystemParameter']
-            ->shouldReceive('getDisableGdsVerifySignatures')
+            ->shouldReceive('getDisableGdsVerifySignatures')->withNoArgs()
             ->andReturn('DISABLE_SIGNATURES')
             ->once();
 
@@ -225,8 +231,8 @@ final class GetTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockContinuationFee = m::mock()
-            ->shouldReceive('getLatestTransaction')
+        $mockContinuationFee = m::mock(Fee::class)
+            ->expects('getLatestTransaction')->withNoArgs()
             ->andReturn(null)
             ->getMock();
 
@@ -292,11 +298,11 @@ final class GetTest extends QueryHandlerTestCase
             ->andReturn(['document1', 'document2']);
 
         $this->repoMap['SystemParameter']
-            ->shouldReceive('getDisableSelfServeCardPayments')
+            ->shouldReceive('getDisableSelfServeCardPayments')->withNoArgs()
             ->andReturn(false)
             ->once();
         $this->repoMap['SystemParameter']
-            ->shouldReceive('getDisableGdsVerifySignatures')
+            ->shouldReceive('getDisableGdsVerifySignatures')->withNoArgs()
             ->andReturn('DISABLE_SIGNATURES')
             ->once();
 
@@ -307,10 +313,10 @@ final class GetTest extends QueryHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockContinuationFee = m::mock()
-            ->shouldReceive('getLatestTransaction')
+        $mockContinuationFee = m::mock(Fee::class)
+            ->shouldReceive('getLatestTransaction')->withNoArgs()
             ->andReturn(
-                m::mock()
+                m::mock(Transaction::class)
                     ->shouldReceive('getCompletedDate')
                     ->with(true)
                     ->andReturn(new DateTime('now')->sub(new \DateInterval('P60D')))
@@ -386,11 +392,11 @@ final class GetTest extends QueryHandlerTestCase
             ->andReturn(['document1', 'document2']);
 
         $this->repoMap['SystemParameter']
-            ->shouldReceive('getDisableSelfServeCardPayments')
+            ->shouldReceive('getDisableSelfServeCardPayments')->withNoArgs()
             ->andReturn(false)
             ->once();
         $this->repoMap['SystemParameter']
-            ->shouldReceive('getDisableGdsVerifySignatures')
+            ->shouldReceive('getDisableGdsVerifySignatures')->withNoArgs()
             ->andReturn('DISABLE_SIGNATURES')
             ->once();
 
@@ -418,7 +424,7 @@ final class GetTest extends QueryHandlerTestCase
             ->shouldReceive('getDeclarationMarkup')->with($continuationDetail)->once()
             ->andReturn('DECLARATIONS');
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'licence_entity',
                 'financeRequired' => '123.99',

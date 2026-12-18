@@ -57,7 +57,7 @@ final class ContentWithPartialsViewModelTest extends MockeryTestCase
         $this->setUpSut([static::THE_PARTIALS_VARIABLE => [static::A_PARTIAL]]);
 
         // Assert
-        $this->assertEquals(static::AN_EMPTY_CONTENT, $this->sut->getVariable(static::THE_CONTENT_VARIABLE));
+        $this->assertSame(static::AN_EMPTY_CONTENT, $this->sut->getVariable(static::THE_CONTENT_VARIABLE));
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -67,7 +67,7 @@ final class ContentWithPartialsViewModelTest extends MockeryTestCase
         $this->setUpSut([static::THE_PARTIALS_VARIABLE => [static::A_PARTIAL]]);
 
         // Assert
-        $this->assertEquals(static::THE_CONTENT_WITH_PARTIALS_TEMPLATE, $this->sut->getTemplate());
+        $this->assertSame(static::THE_CONTENT_WITH_PARTIALS_TEMPLATE, $this->sut->getTemplate());
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -91,7 +91,7 @@ final class ContentWithPartialsViewModelTest extends MockeryTestCase
         $this->sut->setVariable(static::THE_PARTIALS_VARIABLE, [static::A_SECOND_PARTIAL]);
 
         // Assert
-        $this->assertEquals([static::A_SECOND_PARTIAL], $this->sut->getVariable(static::THE_PARTIALS_VARIABLE));
+        $this->assertSame([static::A_SECOND_PARTIAL], $this->sut->getVariable(static::THE_PARTIALS_VARIABLE));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('setVariableIsCallable')]
@@ -145,7 +145,7 @@ final class ContentWithPartialsViewModelTest extends MockeryTestCase
         $this->sut->setVariableS([static::THE_PARTIALS_VARIABLE => [static::A_SECOND_PARTIAL]]);
 
         // Assert
-        $this->assertEquals([static::A_SECOND_PARTIAL], $this->sut->getVariable(static::THE_PARTIALS_VARIABLE));
+        $this->assertSame([static::A_SECOND_PARTIAL], $this->sut->getVariable(static::THE_PARTIALS_VARIABLE));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('setVariablesIsCallable')]

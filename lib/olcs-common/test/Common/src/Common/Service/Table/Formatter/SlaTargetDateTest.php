@@ -43,7 +43,7 @@ final class SlaTargetDateTest extends TestCase
         $this->mockRouteMatch = m::mock(\Laminas\Router\RouteMatch::class);
 
         $router
-            ->shouldReceive('match')
+            ->expects('match')
             ->with($request)
             ->andReturn($this->mockRouteMatch)
             ->getMock();
@@ -60,15 +60,15 @@ final class SlaTargetDateTest extends TestCase
     public function testFormat($data, $routeMatch, $expectedRoute, $expectedRouteParams, $expectedLink): void
     {
         $this->mockRouteMatch
-            ->shouldReceive('getMatchedRouteName')
+            ->expects('getMatchedRouteName')->withNoArgs()
             ->andReturn($routeMatch);
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with($expectedRoute, $expectedRouteParams, [], true)
             ->andReturn('the_url');
 
-        $this->assertEquals($expectedLink, $this->sut->format($data, []));
+        $this->assertSame($expectedLink, $this->sut->format($data, []));
     }
 
     /**

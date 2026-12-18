@@ -8,14 +8,14 @@ use Olcs\Service\Data\DocumentSubCategory;
 use Mockery as m;
 use Dvsa\Olcs\Transfer\Query\SubCategory\GetList as Qry;
 use CommonTest\Common\Service\Data\AbstractListDataServiceTestCase;
+use Common\Service\Cqrs\Response;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Service\Data\DocumentSubCategory::class)]
 final class DocumentSubCategoryTest extends AbstractListDataServiceTestCase
 {
     public const int CAT_ID = 8001;
 
-    /** @var DocumentSubCategory */
-    private $sut;
+    private DocumentSubCategory $sut;
 
     protected function setUp(): void
     {
@@ -37,22 +37,22 @@ final class DocumentSubCategoryTest extends AbstractListDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function (Qry $dto) use ($params) {
-                    $this->assertEquals($params['sort'], $dto->getSort());
-                    $this->assertEquals($params['order'], $dto->getOrder());
-                    $this->assertEquals(self::CAT_ID, $dto->getCategory());
+                    $this->assertSame($params['sort'], $dto->getSort());
+                    $this->assertSame($params['order'], $dto->getOrder());
+                    $this->assertSame(self::CAT_ID, $dto->getCategory());
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')->andReturn(true)->once()
-            ->shouldReceive('getResult')->andReturn($results)->once()
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()->andReturn(true)->once()
+            ->shouldReceive('getResult')->withNoArgs()->andReturn($results)->once()
             ->getMock();
 
         $this->sut->setCategory(self::CAT_ID);
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData([]));
+        $this->assertSame($results['results'], $this->sut->fetchListData([]));
     }
 }

@@ -20,12 +20,9 @@ use Psr\Container\ContainerInterface;
 
 final class CommandHandlerManagerTest extends MockeryTestCase
 {
-    /**
-     * @var CommandHandlerManager
-     */
-    private $sut;
+    private CommandHandlerManager $sut;
 
-    private $vhm;
+    private ValidationHandlerManager&m\MockInterface $vhm;
 
     #[\Override]
     public function setUp(): void
@@ -49,40 +46,40 @@ final class CommandHandlerManagerTest extends MockeryTestCase
     public function testHandleCommand(): void
     {
         $command = m::mock(CommandInterface::class)->makePartial();
-        $command->shouldReceive('getArrayCopy')->once()->andReturn(['foo' => 'bar']);
+        $command->shouldReceive('getArrayCopy')->withNoArgs()->once()->andReturn(['foo' => 'bar']);
 
         $mockService = m::mock(CommandHandlerInterface::class);
-        $mockService->shouldReceive('handleCommand')->with($command)->andReturn(['response']);
-        $mockService->shouldReceive('checkEnabled')->once()->andReturn(true);
+        $mockService->expects('handleCommand')->with($command)->andReturn(['response']);
+        $mockService->shouldReceive('checkEnabled')->withNoArgs()->once()->andReturn(true);
 
         $mockValidator = m::mock(HandlerInterface::class);
-        $mockValidator->shouldReceive('isValid')->with($command)->andReturn(true);
+        $mockValidator->expects('isValid')->with($command)->andReturn(true);
         $this->vhm->setService($mockService::class, $mockValidator);
 
         $this->sut->setService($command::class, $mockService);
 
-        $this->assertEquals(['response'], $this->sut->handleCommand($command));
+        $this->assertSame(['response'], $this->sut->handleCommand($command));
     }
 
     public function testHandleCommandWithWrapped(): void
     {
         $command = m::mock(CommandInterface::class)->makePartial();
-        $command->shouldReceive('getArrayCopy')->once()->andReturn(['foo' => 'bar']);
+        $command->shouldReceive('getArrayCopy')->withNoArgs()->once()->andReturn(['foo' => 'bar']);
 
         $wrapped = m::mock(CommandHandlerInterface::class);
-        $wrapped->shouldReceive('checkEnabled')->once()->andReturn(true);
+        $wrapped->shouldReceive('checkEnabled')->withNoArgs()->once()->andReturn(true);
 
         $mockService = m::mock(TransactioningCommandHandler::class);
-        $mockService->shouldReceive('getWrapped')->andReturn($wrapped);
-        $mockService->shouldReceive('handleCommand')->with($command)->andReturn(['response']);
+        $mockService->expects('getWrapped')->withNoArgs()->andReturn($wrapped);
+        $mockService->expects('handleCommand')->with($command)->andReturn(['response']);
 
         $mockValidator = m::mock(HandlerInterface::class);
-        $mockValidator->shouldReceive('isValid')->with($command)->andReturn(true);
+        $mockValidator->expects('isValid')->with($command)->andReturn(true);
         $this->vhm->setService($wrapped::class, $mockValidator);
 
         $this->sut->setService($command::class, $mockService);
 
-        $this->assertEquals(['response'], $this->sut->handleCommand($command));
+        $this->assertSame(['response'], $this->sut->handleCommand($command));
     }
 
     public function testHandleCommandFailedValidator(): void
@@ -90,14 +87,14 @@ final class CommandHandlerManagerTest extends MockeryTestCase
         $this->expectException(ForbiddenException::class);
 
         $command = m::mock(CommandInterface::class)->makePartial();
-        $command->shouldReceive('getArrayCopy')->twice()->andReturn(['foo' => 'bar']);
+        $command->shouldReceive('getArrayCopy')->withNoArgs()->twice()->andReturn(['foo' => 'bar']);
 
         $mockService = m::mock(CommandHandlerInterface::class);
         $mockService->shouldReceive('handleCommand')->never();
-        $mockService->shouldReceive('checkEnabled')->once()->andReturn(true);
+        $mockService->shouldReceive('checkEnabled')->withNoArgs()->once()->andReturn(true);
 
         $mockValidator = m::mock(HandlerInterface::class);
-        $mockValidator->shouldReceive('isValid')->with($command)->andReturn(false);
+        $mockValidator->expects('isValid')->with($command)->andReturn(false);
         $this->vhm->setService($mockService::class, $mockValidator);
 
         $this->sut->setService($command::class, $mockService);
@@ -110,11 +107,12 @@ final class CommandHandlerManagerTest extends MockeryTestCase
         $this->expectException(ForbiddenException::class);
 
         $logger = m::mock(\Psr\Log\LoggerInterface::class);
-        $logger->shouldReceive('debug')->once()->with(m::pattern('/^Command Received/'), m::type('array'));
+        $logger->shouldReceive('debug')->once()->with(m::pattern('/^Command Received/'), ['data' => ['commandData' => ['*** OMITTED ***']]])
+            ->andReturnNull();
         $logger->shouldReceive('debug')->once()->with(
             'DTO Failed validation',
-            m::on(fn($context) => !str_contains(json_encode($context), 'secret') && str_contains(json_encode($context), 'OMITTED'))
-        );
+            m::on(fn(array $context) => !str_contains(json_encode($context), 'secret') && str_contains(json_encode($context), 'OMITTED'))
+        )->andReturnNull();
         Logger::setLogger($logger);
 
         $command = m::mock(CommandInterface::class . ', ' . LoggerOmitContentInterface::class)->makePartial();
@@ -122,7 +120,7 @@ final class CommandHandlerManagerTest extends MockeryTestCase
 
         $mockService = m::mock(CommandHandlerInterface::class);
         $mockService->shouldReceive('handleCommand')->never();
-        $mockService->shouldReceive('checkEnabled')->once()->andReturn(true);
+        $mockService->shouldReceive('checkEnabled')->withNoArgs()->once()->andReturn(true);
 
         $mockValidator = m::mock(HandlerInterface::class);
         $mockValidator->shouldReceive('isValid')->with($command)->once()->andReturn(false);
@@ -140,7 +138,6 @@ final class CommandHandlerManagerTest extends MockeryTestCase
         $command = m::mock(CommandInterface::class)->makePartial();
 
         $mockService = m::mock();
-        $mockService->shouldReceive('handleCommand')->with($command)->andReturn(['response']);
 
         $this->sut->setService($command::class, $mockService);
 

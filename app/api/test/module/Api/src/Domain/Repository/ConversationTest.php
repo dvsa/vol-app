@@ -32,7 +32,7 @@ final class ConversationTest extends RepositoryTestCase
 
         // The two EXISTS sub-selects are built off the EntityManager, one each.
         $this->em->shouldReceive('createQueryBuilder')
-            ->withNoArgs()
+            ->withNoArgs()->twice()
             ->andReturnValues([$this->newRealQb(), $this->newRealQb()]);
 
         $this->assertSame($qb, $this->sut->applyOrderForListing($qb, ['role1', 'role2']));

@@ -7,14 +7,16 @@ namespace OlcsTest\FormService\Form\Lva;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\LicenceBusinessDetails;
+use Common\Service\Helper\FormHelperService;
+use Common\FormService\FormServiceManager;
 
 final class LicenceBusinessDetailsTest extends MockeryTestCase
 {
-    protected $sut;
+    private LicenceBusinessDetails $sut;
 
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
-    protected $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
     #[\Override]
     public function setUp(): void
@@ -34,19 +36,21 @@ final class LicenceBusinessDetailsTest extends MockeryTestCase
             'isLicenseApplicationPsv' => false,
         ];
 
-        $this->fsm->shouldReceive('get')
+        $this->fsm->expects('get')
             ->with('lva-licence')
             ->andReturn(
                 m::mock()
                 ->shouldReceive('alterForm')
                 ->with($mockForm)
                 ->once()
+                ->andReturnNull()
                 ->getMock()
             );
 
         $this->formHelper->shouldReceive('remove')
             ->with($mockForm, 'allow-email')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->alterForm($mockForm, $params);
     }

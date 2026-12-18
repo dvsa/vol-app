@@ -9,6 +9,7 @@ use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
 use Dvsa\Olcs\Transfer\Query\InspectionRequest\OperatingCentres as Qry;
 use Mockery as m;
 use Olcs\Service\Data\OperatingCentresForInspectionRequest;
+use Common\Service\Cqrs\Response;
 
 /**
  * OperatingCentresForInspectionRequest Service test
@@ -17,11 +18,9 @@ use Olcs\Service\Data\OperatingCentresForInspectionRequest;
  */
 final class OperatingCentresForInspectionRequestTest extends AbstractDataServiceTestCase
 {
-    /** @var OperatingCentresForInspectionRequest */
-    private $sut;
+    private OperatingCentresForInspectionRequest $sut;
 
-    /** @var FlashMessengerHelperService */
-    protected $flashMessengerHelper;
+    private FlashMessengerHelperService&m\MockInterface $flashMessengerHelper;
 
     protected function setUp(): void
     {
@@ -42,7 +41,7 @@ final class OperatingCentresForInspectionRequestTest extends AbstractDataService
     public function testGetSetType(): void
     {
         $this->sut->setType('application');
-        $this->assertEquals('application', $this->sut->getType());
+        $this->assertSame('application', $this->sut->getType());
     }
 
     /**
@@ -52,7 +51,7 @@ final class OperatingCentresForInspectionRequestTest extends AbstractDataService
     public function testGetSetIdentifier(): void
     {
         $this->sut->setIdentifier(1);
-        $this->assertEquals(1, $this->sut->getIdentifier());
+        $this->assertSame(1, $this->sut->getIdentifier());
     }
 
     /**
@@ -64,7 +63,7 @@ final class OperatingCentresForInspectionRequestTest extends AbstractDataService
     {
         $this->sut->setData('OperatingCentres', $data);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(''));
+        $this->assertSame($expected, $this->sut->fetchListOptions(''));
     }
 
     /**
@@ -106,18 +105,18 @@ final class OperatingCentresForInspectionRequestTest extends AbstractDataService
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()->once()
             ->andReturn($results)
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results, $this->sut->fetchListData());
-        $this->assertEquals($results, $this->sut->fetchListData());  //ensure data is cached
+        $this->assertSame($results, $this->sut->fetchListData());
+        $this->assertSame($results, $this->sut->fetchListData());  //ensure data is cached
     }
 
     public function testFetchLicenceDataWithError(): void
@@ -127,8 +126,8 @@ final class OperatingCentresForInspectionRequestTest extends AbstractDataService
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(false)
             ->getMock();
@@ -138,7 +137,8 @@ final class OperatingCentresForInspectionRequestTest extends AbstractDataService
         $this->flashMessengerHelper
             ->shouldReceive('addErrorMessage')
             ->with('unknown-error')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->fetchListData();
     }

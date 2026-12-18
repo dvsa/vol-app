@@ -65,7 +65,7 @@ final class BusRegSearchViewTest extends RepositoryTestCase
         $qb = $this->createRealQb()->willReturn(['RESULTS']);
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getContext')->andReturn($context);
+        $query->shouldAllowMockingMethod('getContext')->expects('getContext')->withNoArgs()->andReturn($context);
 
         $this->assertSame(['RESULTS'], $this->sut->fetchDistinctList($query));
 
@@ -78,7 +78,7 @@ final class BusRegSearchViewTest extends RepositoryTestCase
         $qb = $this->createRealQb()->willReturn(['RESULTS']);
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getContext')->andReturn($context);
+        $query->shouldAllowMockingMethod('getContext')->expects('getContext')->withNoArgs()->andReturn($context);
 
         $this->assertSame(['RESULTS'], $this->sut->fetchDistinctList($query, 1));
 
@@ -98,7 +98,7 @@ final class BusRegSearchViewTest extends RepositoryTestCase
         $qb = $this->createRealQb()->willReturn(['RESULTS']);
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getContext')->andReturn($context);
+        $query->shouldAllowMockingMethod('getContext')->expects('getContext')->withNoArgs()->andReturn($context);
 
         $this->assertSame(['RESULTS'], $this->sut->fetchDistinctList($query, null, 1));
 
@@ -131,5 +131,18 @@ final class BusRegSearchViewTest extends RepositoryTestCase
             $qb->getDQL(),
         );
         $this->assertSame('1234', $qb->getParameter('licId')->getValue());
+    }
+
+    public function testApplyListFiltersByRegNo(): void
+    {
+        $qb = $this->createRealQb();
+
+        $this->sut->applyListFilters($qb, SearchViewList::create(['licId' => '1234', 'regNo' => 'PB1234567/1']));
+
+        $this->assertSame(
+            'SELECT m' . self::FROM . ' WHERE m.licId = :licId AND m.regNo = :regNo GROUP BY m.id',
+            $qb->getDQL(),
+        );
+        $this->assertSame('PB1234567/1', $qb->getParameter('regNo')->getValue());
     }
 }

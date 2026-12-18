@@ -20,13 +20,13 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class IrhpCandidatePermitsCreatorTest extends MockeryTestCase
 {
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
-    private $scoringCandidatePermitsCreator;
+    private ScoringCandidatePermitsCreator&m\MockInterface $scoringCandidatePermitsCreator;
 
-    private $apggCandidatePermitsCreator;
+    private ApggCandidatePermitsCreator&m\MockInterface $apggCandidatePermitsCreator;
 
-    private $irhpCandidatePermitsCreator;
+    private IrhpCandidatePermitsCreator $irhpCandidatePermitsCreator;
 
     #[\Override]
     public function setUp(): void
@@ -49,36 +49,38 @@ final class IrhpCandidatePermitsCreatorTest extends MockeryTestCase
         $requiredEuro6 = 10;
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getRequiredEuro5')
+        $irhpPermitApplication->expects('getRequiredEuro5')
             ->withNoArgs()
             ->andReturn($requiredEuro5);
-        $irhpPermitApplication->shouldReceive('getRequiredEuro6')
+        $irhpPermitApplication->expects('getRequiredEuro6')
             ->withNoArgs()
             ->andReturn($requiredEuro6);
 
-        $this->irhpApplication->shouldReceive('getCandidatePermitCreationMode')
+        $this->irhpApplication->expects('getCandidatePermitCreationMode')
             ->withNoArgs()
             ->andReturn(IrhpPermitStock::CANDIDATE_MODE_APSG);
-        $this->irhpApplication->shouldReceive('getFirstIrhpPermitApplication')
+        $this->irhpApplication->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
 
         $this->scoringCandidatePermitsCreator->shouldReceive('create')
             ->with($irhpPermitApplication, $requiredEuro5, $requiredEuro6)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->irhpCandidatePermitsCreator->createIfRequired($this->irhpApplication);
     }
 
     public function testCreateIfRequiredApgg(): void
     {
-        $this->irhpApplication->shouldReceive('getCandidatePermitCreationMode')
+        $this->irhpApplication->expects('getCandidatePermitCreationMode')
             ->withNoArgs()
             ->andReturn(IrhpPermitStock::CANDIDATE_MODE_APGG);
 
         $this->apggCandidatePermitsCreator->shouldReceive('create')
             ->with($this->irhpApplication)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->irhpCandidatePermitsCreator->createIfRequired($this->irhpApplication);
     }

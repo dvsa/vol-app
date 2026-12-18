@@ -30,7 +30,7 @@ final class IsSystemUserOrSystemAdminTest extends AbstractHandlerTestCase
         $dto = m::mock(CommandInterface::class);
 
         $mockUser = $this->mockUser();
-        $mockUser->expects('isSystemUser')
+        $mockUser->expects('isSystemUser')->withNoArgs()
             ->andReturn(true);
 
         $this->assertTrue($this->sut->isValid($dto));
@@ -42,7 +42,7 @@ final class IsSystemUserOrSystemAdminTest extends AbstractHandlerTestCase
         $dto = m::mock(CommandInterface::class);
 
         $mockUser = $this->mockUser();
-        $mockUser->expects('isSystemUser')
+        $mockUser->expects('isSystemUser')->withNoArgs()
             ->andReturn(false);
 
         $this->setIsGranted(Permission::SYSTEM_ADMIN, true);
@@ -56,7 +56,7 @@ final class IsSystemUserOrSystemAdminTest extends AbstractHandlerTestCase
         $dto = m::mock(CommandInterface::class);
 
         $mockUser = $this->mockUser();
-        $mockUser->expects('isSystemUser')
+        $mockUser->expects('isSystemUser')->withNoArgs()
             ->andReturn(false);
 
         $this->setIsGranted(Permission::SYSTEM_ADMIN, false);

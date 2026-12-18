@@ -15,12 +15,12 @@ final class VehicleVrmAnyTest extends MockeryTestCase
     {
         /** @var VehicleVrmAny $sut */
         $sut = m::mock(VehicleVrmAny::class)->makePartial()
-            ->shouldReceive('getName')->once()->andReturn('unit_Name')
+            ->shouldReceive('getName')->withNoArgs()->once()->andReturn('unit_Name')
             ->getMock();
 
         $actual = $sut->getInputSpecification();
 
-        $this->assertEquals('unit_Name', $actual['name']);
+        $this->assertSame('unit_Name', $actual['name']);
         $this->assertTrue($actual['required']);
         $this->assertInstanceOf(\Laminas\Filter\StringTrim::class, current($actual['filters']));
 

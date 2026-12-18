@@ -11,8 +11,10 @@ use Dvsa\Olcs\Api\Entity\User\Permission;
 use Dvsa\Olcs\Api\Entity;
 use Dvsa\Olcs\Api\Domain\Repository;
 use Exception;
-use LmcRbacMvc\Identity\IdentityInterface;
 use Mockery as m;
+use Dvsa\Olcs\Api\Rbac\Identity;
+use Dvsa\Olcs\Api\Entity\User\User;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
 {
@@ -41,7 +43,7 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     {
         $this->setupMockIdentity(static::IS_SYSTEM_USER, $this->getMockOrganisation());
         $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(static::DOCUMENT_ID)
             ->andReturn($this->getMockDocument(true));
 
@@ -56,7 +58,7 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     {
         $this->setupMockIdentity(static::IS_INTERNAL_USER, $this->getMockOrganisation());
         $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(static::DOCUMENT_ID)
             ->andReturn($this->getMockDocument(true));
 
@@ -72,7 +74,7 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
         $this->setupMockIdentity(static::IS_EXTERNAL_USER, $this->getMockOrganisation());
         $this->mockRepo(Repository\Document::class)
             ->shouldReceive('fetchById')
-            ->with(static::DOCUMENT_ID)
+            ->with(static::DOCUMENT_ID)->twice()
             ->andReturn($document = $this->getMockDocument(true));
 
         $this->setIsValid('isOwner', [$document], true);
@@ -88,7 +90,7 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     {
         $this->setupMockIdentity(static::IS_EXTERNAL_USER, $this->getMockOrganisation());
         $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(static::DOCUMENT_ID)
             ->andReturn($document = $this->getMockDocument(true, relatedApplication: $this->getMockApplication()));
 
@@ -103,7 +105,7 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     {
         $this->setupMockIdentity(static::IS_EXTERNAL_USER, $this->getMockOrganisation());
         $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(static::DOCUMENT_ID)
             ->andReturn($this->getMockDocument(true, relatedApplication: $this->getMockApplication(true)));
 
@@ -118,7 +120,7 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     {
         $this->setupMockIdentity(static::IS_EXTERNAL_USER, $this->getMockOrganisation());
         $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(static::DOCUMENT_ID)
             ->andReturn(
                 $this->getMockDocument(
@@ -139,7 +141,7 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     {
         $this->setupMockIdentity(static::IS_EXTERNAL_USER, $this->getMockOrganisation());
         $this->mockRepo(Repository\Document::class)
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with(static::DOCUMENT_ID)
             ->andReturn(
                 $this->getMockDocument(
@@ -165,14 +167,9 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     ): m\MockInterface {
         if ($relatedOrganisation === null) {
             $relatedOrganisation = m::mock(Entity\Organisation\Organisation::class);
-            $relatedOrganisation->allows('getId')->andReturn(567890);
         }
 
         $mockDoc = m::mock(Entity\Doc\Document::class);
-        $mockDoc->allows('getIsExternal')->andReturn($isExternal);
-        $mockDoc->allows('getId')->andReturn(static::DOCUMENT_ID);
-        $mockDoc->allows('getCreatedBy->getId')->andReturn($createdById);
-        $mockDoc->allows('getRelatedOrganisation')->andReturn($relatedOrganisation);
         $mockDoc->allows('getApplication')->andReturn($relatedApplication);
         $mockDoc->allows('getIsPostSubmissionUpload')->andReturn($isPostSubmissionUpload);
 
@@ -182,7 +179,6 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     private function getMockOrganisation(): m\MockInterface
     {
         $mockOrganisation = m::mock(Entity\Organisation\Organisation::class);
-        $mockOrganisation->allows('getId')->andReturn(567890);
 
         return $mockOrganisation;
     }
@@ -190,8 +186,9 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
     private function getMockApplication(bool $isSubmitted = false): m\MockInterface
     {
         $mockApplication = m::mock(Entity\Application\Application::class);
-        $mockApplication->allows('getId')->andReturn(567890);
-        $mockApplication->allows('getStatus->getId')->andReturn($isSubmitted ? Entity\Application\Application::APPLICATION_STATUS_VALID : Entity\Application\Application::APPLICATION_STATUS_NOT_SUBMITTED);
+        $status = m::mock(RefData::class);
+        $mockApplication->expects('getStatus')->withNoArgs()->andReturn($status);
+        $status->allows('getId')->andReturn($isSubmitted ? Entity\Application\Application::APPLICATION_STATUS_VALID : Entity\Application\Application::APPLICATION_STATUS_NOT_SUBMITTED);
 
         return $mockApplication;
     }
@@ -203,42 +200,32 @@ final class CanDeleteDocumentTest extends AbstractValidatorsTestCase
      */
     private function setupMockIdentity(int $userType, ?m\MockInterface $organisation = null, int $userId = 123456): void
     {
-        $mockIdentity = m::mock(IdentityInterface::class);
+        $mockIdentity = m::mock(Identity::class);
+        $user = m::mock(User::class);
+        $mockIdentity->allows('getUser')->andReturn($user);
         if ($organisation === null) {
-            $mockIdentity->allows('getUser->getOrganisationUsers')->andReturn(new ArrayCollection([]));
-            $mockIdentity->allows('getUser->getRelatedOrganisation')->andReturn(null);
+            $user->allows('getOrganisationUsers')->andReturn(new ArrayCollection([]));
+            $user->allows('getRelatedOrganisation')->andReturn(null);
         } else {
-            $mockIdentity->allows('getUser->getOrganisationUsers')->andReturn(new ArrayCollection([$organisation]));
-            $mockIdentity->allows('getUser->getRelatedOrganisation')->andReturn($organisation);
+            $user->allows('getOrganisationUsers')->andReturn(new ArrayCollection([$organisation]));
+            $user->allows('getRelatedOrganisation')->andReturn($organisation);
         }
 
-        $mockIdentity->allows('getUser->isSystemUser')->andReturn($userType === static::IS_SYSTEM_USER);
-        $mockIdentity->allows('getUser->getId')->andReturn($userId);
+        $user->allows('isSystemUser')->andReturn($userType === static::IS_SYSTEM_USER);
+        $user->allows('getId')->andReturn($userId);
 
         switch ($userType) {
             case static::IS_SYSTEM_USER:
-                $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
-                $this->auth->allows('isGranted')->with(Permission::TRANSPORT_MANAGER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)->andReturn(false);
+                $this->auth->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false);
+                $this->auth->expects('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
                 break;
             case static::IS_INTERNAL_USER:
-                $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
-                $this->auth->allows('isGranted')->with(Permission::TRANSPORT_MANAGER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true);
-                $this->auth->allows('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)->andReturn(false);
+                $this->auth->expects('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true);
+                $this->auth->expects('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(false);
                 break;
             case static::IS_EXTERNAL_USER:
-                $mockIdentity->allows('getUser->hasRoles')->andReturn(false)->byDefault();
-                $this->auth->allows('isGranted')->with(Permission::TRANSPORT_MANAGER, null)->andReturn(false);
                 $this->auth->allows('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_USER, null)->andReturn(false);
-                $this->auth->allows('isGranted')->with(Permission::LOCAL_AUTHORITY_ADMIN, null)->andReturn(false);
+                $this->auth->expects('isGranted')->with(Permission::SELFSERVE_USER, null)->andReturn(true);
                 break;
             default:
                 /** @noinspection PhpUnhandledExceptionInspection */

@@ -34,14 +34,14 @@ final class ApplicationStatusTest extends QueryHandlerTestCase
         $query = m::mock(QueryInterface::class);
 
         $mockEntity = m::mock();
-        $mockEntity->shouldReceive('serialize')->with([])->andReturn('EXPECT');
+        $mockEntity->shouldReceive('serialize')->with([])->twice()->andReturn('EXPECT');
 
         $this->mockDataSrvRepo
             ->shouldReceive('fetchApplicationStatus')->with($query)->once()->andReturn([$mockEntity, $mockEntity]);
 
         $actual = $this->sut->handleQuery($query);
 
-        $this->assertEquals([
+        $this->assertSame([
             'result' => ['EXPECT', 'EXPECT'],
             'count' => 2,
         ], $actual);

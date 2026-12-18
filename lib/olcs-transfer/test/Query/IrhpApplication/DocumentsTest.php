@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Query\IrhpApplication\Documents;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\IrhpApplication\Documents::class)]
 final class DocumentsTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $irhpApplicationId = 30;
         $category = 25;
@@ -22,10 +22,10 @@ final class DocumentsTest extends \PHPUnit\Framework\TestCase
                 'subCategory' => $subCategory,
             ]
         );
-        $this->assertEquals($irhpApplicationId, $sut->getId());
-        $this->assertEquals($category, $sut->getCategory());
-        $this->assertEquals($subCategory, $sut->getSubCategory());
-        $this->assertEquals(
+        $this->assertSame($irhpApplicationId, $sut->getId());
+        $this->assertSame($category, $sut->getCategory());
+        $this->assertSame($subCategory, $sut->getSubCategory());
+        $this->assertSame(
             [
                 'id' => $irhpApplicationId,
                 'category' => $category,

@@ -31,7 +31,7 @@ final class SubmitApplicationStepTest extends AbstractCommandHandlerTestCase
     public const string REPOSITORY_NAME = 'IrhpApplication';
     public const string DESTINATION_NAME = 'DESTINATION_NAME';
 
-    private $qaEntity;
+    private QaEntityInterface&m\MockInterface $qaEntity;
 
     private $command;
 
@@ -49,19 +49,19 @@ final class SubmitApplicationStepTest extends AbstractCommandHandlerTestCase
         $applicationStepEntity = m::mock(ApplicationStepEntity::class);
 
         $this->qaEntity = m::mock(QaEntityInterface::class);
-        $this->qaEntity->shouldReceive('getRepositoryName')
+        $this->qaEntity->expects('getRepositoryName')
             ->withNoArgs()
             ->andReturn(self::REPOSITORY_NAME);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getApplicationStepEntity')
+        $qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStepEntity);
-        $qaContext->shouldReceive('getQaEntity')
+        $qaContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($this->qaEntity);
 
-        $this->mockedSmServices['QaContextGenerator']->shouldReceive('generate')
+        $this->mockedSmServices['QaContextGenerator']->expects('generate')
             ->with(self::IRHP_APPLICATION_ID, self::IRHP_PERMIT_APPLICATION_ID, self::SLUG)
             ->andReturn($qaContext);
 
@@ -77,7 +77,7 @@ final class SubmitApplicationStepTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn(self::DESTINATION_NAME);
 
-        $this->mockedSmServices['FormControlServiceManager']->shouldReceive('getByApplicationStep')
+        $this->mockedSmServices['FormControlServiceManager']->expects('getByApplicationStep')
             ->with($applicationStepEntity)
             ->andReturn($formControlStrategy);
 
@@ -95,13 +95,13 @@ final class SubmitApplicationStepTest extends AbstractCommandHandlerTestCase
 
     public function testHandleCommandEntityDeleted(): void
     {
-        $this->repoMap[self::REPOSITORY_NAME]->shouldReceive('contains')
+        $this->repoMap[self::REPOSITORY_NAME]->expects('contains')
             ->with($this->qaEntity)
             ->andReturnFalse();
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [self::DESTINATION_NAME],
             $result->getMessages()
         );
@@ -109,23 +109,25 @@ final class SubmitApplicationStepTest extends AbstractCommandHandlerTestCase
 
     public function testHandleCommandEntityExists(): void
     {
-        $this->repoMap[self::REPOSITORY_NAME]->shouldReceive('contains')
+        $this->repoMap[self::REPOSITORY_NAME]->expects('contains')
             ->with($this->qaEntity)
             ->andReturnTrue();
         $this->qaEntity->shouldReceive('onSubmitApplicationStep')
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->repoMap[self::REPOSITORY_NAME]->shouldReceive('save')
             ->with($this->qaEntity)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($this->command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [self::DESTINATION_NAME],
             $result->getMessages()
         );

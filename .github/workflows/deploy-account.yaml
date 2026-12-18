@@ -80,6 +80,8 @@ jobs:
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.2
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v5
@@ -89,7 +91,7 @@ jobs:
 
       - name: Terraform init
         id: init
-        run: terraform init -no-color -input=false -upgrade
+        run: terraform init -no-color -input=false -lockfile=readonly
 
       - name: Validate
         id: validate

@@ -6,7 +6,6 @@ namespace CommonTest\Common\Rbac;
 
 use Common\Rbac\IdentityProviderFactory;
 use Common\Rbac\JWTIdentityProvider;
-use Common\Rbac\JWTIdentityProviderFactory;
 use Common\Service\Cqrs\Command\CommandSender;
 use Common\Test\MocksServicesTrait;
 use Laminas\ServiceManager\ServiceManager;
@@ -17,10 +16,7 @@ final class IdentityProviderFactoryTest extends MockeryTestCase
 {
     use MocksServicesTrait;
 
-    /**
-     * @var JWTIdentityProviderFactory
-     */
-    protected $sut;
+    private IdentityProviderFactory $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -108,7 +104,7 @@ final class IdentityProviderFactoryTest extends MockeryTestCase
         $this->sut->__invoke($this->serviceManager(), null);
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new IdentityProviderFactory();
     }

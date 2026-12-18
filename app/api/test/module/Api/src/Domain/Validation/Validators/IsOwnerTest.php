@@ -39,12 +39,12 @@ final class IsOwnerTest extends AbstractValidatorsTestCase
 
         /** @var OrganisationProviderInterface $orgProvider */
         $orgProvider = m::mock(OrganisationProviderInterface::class);
-        $orgProvider->shouldReceive('getRelatedOrganisation')->andReturn($organisation);
+        $orgProvider->expects('getRelatedOrganisation')->withNoArgs()->andReturn($organisation);
 
         $user = $this->mockUser();
-        $user->shouldReceive('getRelatedOrganisation')->andReturn($organisation);
+        $user->expects('getRelatedOrganisation')->withNoArgs()->andReturn($organisation);
 
-        $this->assertEquals(true, $this->sut->isValid($orgProvider));
+        $this->assertSame(true, $this->sut->isValid($orgProvider));
     }
 
     public function testIsValidFalse(): void
@@ -54,12 +54,12 @@ final class IsOwnerTest extends AbstractValidatorsTestCase
 
         /** @var OrganisationProviderInterface $orgProvider */
         $orgProvider = m::mock(OrganisationProviderInterface::class);
-        $orgProvider->shouldReceive('getRelatedOrganisation')->andReturn($organisation1);
+        $orgProvider->expects('getRelatedOrganisation')->withNoArgs()->andReturn($organisation1);
 
         $user = $this->mockUser();
-        $user->shouldReceive('getRelatedOrganisation')->andReturn($organisation2);
+        $user->expects('getRelatedOrganisation')->withNoArgs()->andReturn($organisation2);
 
-        $this->assertEquals(false, $this->sut->isValid($orgProvider));
+        $this->assertSame(false, $this->sut->isValid($orgProvider));
     }
 
     public function testIsValidUserWithoutOrganisation(): void
@@ -68,9 +68,9 @@ final class IsOwnerTest extends AbstractValidatorsTestCase
         $orgProvider = m::mock(OrganisationProviderInterface::class);
 
         $user = $this->mockUser();
-        $user->shouldReceive('getRelatedOrganisation')->andReturn(null);
+        $user->expects('getRelatedOrganisation')->withNoArgs()->andReturn(null);
 
-        $this->assertEquals(false, $this->sut->isValid($orgProvider));
+        $this->assertSame(false, $this->sut->isValid($orgProvider));
     }
 
     public function testIsValidUserWithoutEntityOrganisation(): void
@@ -79,11 +79,11 @@ final class IsOwnerTest extends AbstractValidatorsTestCase
 
         /** @var OrganisationProviderInterface $orgProvider */
         $orgProvider = m::mock(OrganisationProviderInterface::class);
-        $orgProvider->shouldReceive('getRelatedOrganisation')->andReturn(null);
+        $orgProvider->expects('getRelatedOrganisation')->withNoArgs()->andReturn(null);
 
         $user = $this->mockUser();
-        $user->shouldReceive('getRelatedOrganisation')->andReturn($organisation);
+        $user->expects('getRelatedOrganisation')->withNoArgs()->andReturn($organisation);
 
-        $this->assertEquals(false, $this->sut->isValid($orgProvider));
+        $this->assertSame(false, $this->sut->isValid($orgProvider));
     }
 }

@@ -13,14 +13,14 @@ use Dvsa\Olcs\Cli\Service\Queue\Consumer\CpidOrganisationExport;
 use Dvsa\Olcs\Transfer\Command as TransferCmd;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Domain\Repository\Organisation;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Cli\Service\Queue\Consumer\CpidOrganisationExport::class)]
 final class CpidOrganisationExportTest extends AbstractConsumerTestCase
 {
-    protected $queueEntity = null;
+    private $queueEntity = null;
 
-    /** @var Repository\Organisation */
-    private $organisationRepo;
+    private Organisation&m\MockInterface $organisationRepo;
 
     public function setUp(): void
     {
@@ -36,7 +36,7 @@ final class CpidOrganisationExportTest extends AbstractConsumerTestCase
         $row = ['A1', 'B1', 'C1'];
 
         $this->organisationRepo = m::mock(Repository\Organisation::class);
-        $this->organisationRepo->shouldReceive('fetchAllByStatusForCpidExport')
+        $this->organisationRepo->expects('fetchAllByStatusForCpidExport')
             ->with('unit_Status')
             ->andReturn(
                 // Query::toIterable() yields each row directly (no [0 => ...] wrapper)
@@ -80,7 +80,7 @@ final class CpidOrganisationExportTest extends AbstractConsumerTestCase
                 ->once()
                 ->andReturnUsing(
                     function (TransferCmd\Document\Upload $cmd) {
-                        $this->assertEquals(base64_encode("A1,B1,C1\n"), $cmd->getContent());
+                        $this->assertSame(base64_encode("A1,B1,C1\n"), $cmd->getContent());
                     }
                 );
 
@@ -92,7 +92,7 @@ final class CpidOrganisationExportTest extends AbstractConsumerTestCase
                 ->andReturn($expectResult);
         }
 
-        $this->assertEquals($this->sut->processMessage($this->queueEntity), $expectResult);
+        $this->assertSame($this->sut->processMessage($this->queueEntity), $expectResult);
     }
 
     public static function dpTestMessageProvider(): \Iterator

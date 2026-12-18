@@ -30,7 +30,7 @@ final class DateTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testFormat($data, $column, $expected): void
     {
-        $this->assertEquals($expected, new Date()->format($data, $column));
+        $this->assertSame($expected, new Date()->format($data, $column));
     }
 
     /**

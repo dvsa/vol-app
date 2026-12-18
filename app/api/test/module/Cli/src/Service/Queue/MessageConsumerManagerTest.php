@@ -19,21 +19,12 @@ use Laminas\ServiceManager\Exception\InvalidServiceException;
 
 final class MessageConsumerManagerTest extends MockeryTestCase
 {
-    protected $sut;
+    private MessageConsumerManager $sut;
 
     #[\Override]
     public function setUp(): void
     {
         $sm = m::mock(ServiceManager::class);
-
-        $sm->shouldReceive('setService')
-            ->andReturnUsing(
-                function ($alias, $service) use ($sm) {
-                    $sm->shouldReceive('get')->with($alias)->andReturn($service);
-                    $sm->shouldReceive('has')->with($alias)->andReturn(true);
-                    return $sm;
-                }
-            );
 
         $sm = $sm;
 

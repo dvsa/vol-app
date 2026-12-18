@@ -48,7 +48,7 @@ final class NoteUrlTest extends MockeryTestCase
         ];
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with(
                 null,
                 ['action' => 'edit', 'id' => $data['id']],
@@ -59,10 +59,10 @@ final class NoteUrlTest extends MockeryTestCase
             ->getMock();
 
         $this->request
-            ->shouldReceive('getQuery')
+            ->shouldReceive('getQuery')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('toArray')
+                    ->shouldReceive('toArray')->withNoArgs()
                     ->once()
                     ->andReturn(['foo' => 'bar'])
                     ->getMock()
@@ -73,6 +73,6 @@ final class NoteUrlTest extends MockeryTestCase
         $expectedLink = '<a class="govuk-link js-modal-ajax" href="the_url">'
             . new \DateTime($data['createdOn'])->format(Module::$dateFormat) . '</a>';
 
-        $this->assertEquals($expectedLink, $this->sut->format($data, []));
+        $this->assertSame($expectedLink, $this->sut->format($data, []));
     }
 }

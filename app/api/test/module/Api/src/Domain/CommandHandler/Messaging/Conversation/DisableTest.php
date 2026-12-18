@@ -12,7 +12,7 @@ use Dvsa\Olcs\Transfer\Service\CacheEncryption;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 
-class DisableTest extends AbstractCommandHandlerTestCase
+final class DisableTest extends AbstractCommandHandlerTestCase
 {
     public function setUp(): void
     {
@@ -30,7 +30,7 @@ class DisableTest extends AbstractCommandHandlerTestCase
         $mockCommand = DisableCommand::create(['organisation' => 123]);
 
         $mockOrganisation = m::mock(Organisation::class);
-        $mockOrganisation->expects('setIsMessagingDisabled')->with(true);
+        $mockOrganisation->expects('setIsMessagingDisabled')->with(true)->andReturnNull();
         $mockOrganisation->expects('getId')->withNoArgs()->andReturn(123);
         $this->expectedOrganisationCacheClear($mockOrganisation);
 
@@ -40,11 +40,12 @@ class DisableTest extends AbstractCommandHandlerTestCase
             ->andReturn($mockOrganisation);
         $this->repoMap[OrganisationRepo::class]
             ->expects('save')
-            ->with($mockOrganisation);
+            ->with($mockOrganisation)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($mockCommand);
 
-        $this->assertEquals(123, $result->getId('organisation'));
-        $this->assertEquals(['Messaging disabled'], $result->getMessages());
+        $this->assertSame(123, $result->getId('organisation'));
+        $this->assertSame(['Messaging disabled'], $result->getMessages());
     }
 }

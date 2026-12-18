@@ -51,6 +51,6 @@ final class ConditionUndertakingTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals(['LIC', 'conditionUndertakings' => [['CONDITION']]], $result->serialize());
+        $this->assertSame(['LIC', 'conditionUndertakings' => [['CONDITION']]], $result->serialize());
     }
 }

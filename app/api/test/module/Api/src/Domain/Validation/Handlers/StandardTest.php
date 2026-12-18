@@ -22,10 +22,7 @@ use Olcs\Logging\Log\Logger;
  */
 final class StandardTest extends MockeryTestCase
 {
-    /**
-     * @var Standard
-     */
-    private $sut;
+    private Standard $sut;
 
     #[\Override]
     public function setUp(): void

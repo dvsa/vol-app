@@ -16,8 +16,7 @@ use Laminas\Mvc\Controller\Plugin\Params;
  */
 final class GenericListTest extends TestCase
 {
-    /** @var  Params | m\MockInterface */
-    private $mockParams;
+    private Params&m\MockInterface $mockParams;
 
     #[\Override]
     public function setUp(): void
@@ -39,11 +38,11 @@ final class GenericListTest extends TestCase
         ];
 
         $this->mockParams
-            ->shouldReceive('fromQuery')->with('page')->andReturn(7)
-            ->shouldReceive('fromQuery')->with('sort')->andReturn('')
-            ->shouldReceive('fromQuery')->with('order')->andReturn(null)
-            ->shouldReceive('fromQuery')->with('limit')->andReturn(50)
-            ->shouldReceive('fromQuery')->with()->andReturn(
+            ->expects('fromQuery')->with('page')->andReturn(7)
+            ->shouldReceive('fromQuery')->with('sort')->once()->andReturn('')
+            ->shouldReceive('fromQuery')->with('order')->once()->andReturn(null)
+            ->shouldReceive('fromQuery')->with('limit')->once()->andReturn(50)
+            ->shouldReceive('fromQuery')->with()->once()->andReturn(
                 [
                     'emptyOption' => '',
                     'otherOption' => 'other',
@@ -51,8 +50,8 @@ final class GenericListTest extends TestCase
                     'endDate' => ['day' => 30, 'month' => 4, 'year' => 2016],
                 ]
             )
-            ->shouldReceive('fromRoute')->with('case')->andReturn(null)
-            ->shouldReceive('fromRoute')->with('application')->andReturn(75);
+            ->shouldReceive('fromRoute')->with('case')->once()->andReturn(null)
+            ->shouldReceive('fromRoute')->with('application')->once()->andReturn(75);
 
         $sut = new GenericList(['case', 'id' => 'application'], 'test');
         $sut->setParams($this->mockParams);
@@ -66,12 +65,12 @@ final class GenericListTest extends TestCase
         $sut->setDefaultLimit(9999);
 
         $this->mockParams
-            ->shouldReceive('fromQuery')->andReturn([])
-            ->shouldReceive('fromRoute')->andReturnNull();
+            ->shouldReceive('fromQuery')->times(5)->andReturn([])
+            ->shouldReceive('fromRoute')->twice()->andReturnNull();
 
         $sut->setParams($this->mockParams);
 
-        $this->assertEquals([
+        $this->assertSame([
             'page' => 1,
             'sort' => 'unit_defSort',
             'order' => 'unit_DefOrder',

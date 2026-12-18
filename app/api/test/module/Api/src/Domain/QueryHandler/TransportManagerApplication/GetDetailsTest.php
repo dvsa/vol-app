@@ -6,7 +6,6 @@ namespace Dvsa\OlcsTest\Api\Domain\QueryHandler\TransportManagerApplication;
 
 use Dvsa\Olcs\Api\Domain\QueryHandler;
 use Dvsa\Olcs\Api\Domain\Repository;
-use Dvsa\Olcs\Api\Entity\Tm\TmQualification;
 use Dvsa\Olcs\Api\Entity\Tm\TransportManager;
 use Dvsa\Olcs\Api\Entity\Tm\TransportManagerApplication;
 use Dvsa\Olcs\Transfer\Query\TransportManagerApplication\GetDetails as Query;
@@ -42,36 +41,8 @@ final class GetDetailsTest extends QueryHandlerTestCase
         parent::setUp();
     }
 
-    public static function dpHandleQuery(): array
+    public function testHandleQuery(): void
     {
-        $lgvArQualification = static function () {
-            $lgvArQualification = m::mock(TmQualification::class);
-            $lgvArQualification->shouldReceive('getSerialNo')
-                ->withNoArgs()
-                ->andReturn('ABC1234');
-
-            return $lgvArQualification;
-        };
-
-        return [
-            'with LGV AR qualification' => [
-                'createLgvArQualification' => $lgvArQualification,
-                'expectedLgvAcquiredRightsReferenceNumber' => 'ABC1234',
-            ],
-            'without LGV AR qualification' => [
-                'createLgvArQualification' => static fn () => null,
-                'expectedLgvAcquiredRightsReferenceNumber' => '',
-            ],
-        ];
-    }
-
-    #[\PHPUnit\Framework\Attributes\DataProvider('dpHandleQuery')]
-    public function testHandleQuery(
-        \Closure $createLgvArQualification,
-        mixed $expectedLgvAcquiredRightsReferenceNumber
-    ): void {
-        $lgvArQualification = $createLgvArQualification();
-
         $query = Query::create(['id' => 32]);
 
         $licence = new \Dvsa\Olcs\Api\Entity\Licence\Licence(
@@ -88,53 +59,55 @@ final class GetDetailsTest extends QueryHandlerTestCase
 
         $tm = m::mock(TransportManager::class)->makePartial();
         $tm->setId(213);
-        $tm->shouldReceive('getLgvAcquiredRightsQualification')
-            ->withNoArgs()
-            ->once()
-            ->andReturn($lgvArQualification);
 
         $tmaOl = new \Dvsa\Olcs\Api\Entity\OtherLicence\OtherLicence();
 
         $tma = m::mock(TransportManagerApplication::class)->makePartial();
-        $tma->shouldReceive('serialize')->andReturn(['foo' => 'bar']);
+        $tma->expects('serialize')->andReturn(['foo' => 'bar']);
         $tma->setApplication($application);
         $tma->setTransportManager($tm);
         $tma->setOtherLicences([$tmaOl]);
 
-        $mockUser = m::mock()->shouldReceive('getTransportManager')->andReturn($tm)->getMock();
+        $mockUser = m::mock()->expects('getTransportManager')->withNoArgs()->andReturn($tm)->getMock();
 
         $this->repoMap['TransportManagerApplication']->shouldReceive('fetchDetails')->with(32)->once()->andReturn($tma);
 
         // loadApplicationOperatingCentres
-        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('fetchByApplication')->with(53)->once();
+        $this->repoMap['ApplicationOperatingCentre']->shouldReceive('fetchByApplication')->with(53)->once()
+            ->andReturnNull();
 
         // loadLicenceOperatingCentres
-        $this->repoMap['LicenceOperatingCentre']->shouldReceive('fetchByLicence')->with(653)->once();
+        $this->repoMap['LicenceOperatingCentre']->shouldReceive('fetchByLicence')->with(653)->once()->andReturnNull();
 
         // loadTransportManagerPreviousConvictions
-        $this->repoMap['PreviousConviction']->shouldReceive('fetchByTransportManager')->with(213)->once();
+        $this->repoMap['PreviousConviction']->shouldReceive('fetchByTransportManager')->with(213)->once()
+            ->andReturnNull();
 
         // loadTransportManagerOtherLicences
-        $this->repoMap['OtherLicence']->shouldReceive('fetchByTransportManager')->with(213)->once();
+        $this->repoMap['OtherLicence']->shouldReceive('fetchByTransportManager')->with(213)->once()->andReturnNull();
 
         // loadTransportManagerEmployements
-        $this->repoMap['TmEmployment']->shouldReceive('fetchByTransportManager')->with(213)->once();
+        $this->repoMap['TmEmployment']->shouldReceive('fetchByTransportManager')->with(213)->once()->andReturnNull();
 
         $this->repoMap['SystemParameter']
-            ->shouldReceive('getDisableGdsVerifySignatures')
+            ->shouldReceive('getDisableGdsVerifySignatures')->withNoArgs()
             ->once()
             ->andReturn('disable gds verify signatures value');
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
 
         $expected = [
             'foo' => 'bar',
             'isTmLoggedInUser' => true,
             'disableSignatures' => 'disable gds verify signatures value',
-            'lgvAcquiredRightsReferenceNumber' => $expectedLgvAcquiredRightsReferenceNumber,
         ];
 
-        $this->assertEquals($expected, $this->sut->handleQuery($query)->serialize());
+        $this->assertSame($expected, $this->sut->handleQuery($query)->serialize());
     }
 }

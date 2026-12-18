@@ -34,6 +34,6 @@ final class SnapshotTest extends AbstractConsumerTestCase
 
         $result = $this->sut->getCommandData($item);
 
-        $this->assertEquals(['id' => 111, 'user' => 1], $result);
+        $this->assertSame(['id' => 111, 'user' => 1], $result);
     }
 }

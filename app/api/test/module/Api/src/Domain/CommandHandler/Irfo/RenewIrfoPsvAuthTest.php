@@ -81,7 +81,7 @@ final class RenewIrfoPsvAuthTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertCount(2, $savedIrfoPsvAuths);
 

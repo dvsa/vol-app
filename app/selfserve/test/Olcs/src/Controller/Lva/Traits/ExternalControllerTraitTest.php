@@ -13,6 +13,8 @@ namespace OlcsTest\Controller\Lva\Traits;
 use OlcsTest\Bootstrap;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Common\Service\Cqrs\Response;
+use OlcsTest\Controller\Lva\Traits\Stubs\ExternalControllerTraitStub;
 
 /**
  * External Controller Trait Test
@@ -21,7 +23,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class ExternalControllerTraitTest extends MockeryTestCase
 {
-    protected $sut;
+    private ExternalControllerTraitStub&m\MockInterface $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -32,11 +34,11 @@ final class ExternalControllerTraitTest extends MockeryTestCase
 
     public function testRenderWithViewModelReturnsViewModel(): void
     {
-        $this->sut->shouldReceive('attachCurrentMessages');
+        $this->sut->shouldAllowMockingMethod('attachCurrentMessages')->expects('attachCurrentMessages')->withNoArgs()->andReturnNull();
 
         $view = new \Laminas\View\Model\ViewModel();
 
-        $this->assertEquals(
+        $this->assertSame(
             $view,
             $this->sut->callRender($view)
         );
@@ -44,18 +46,18 @@ final class ExternalControllerTraitTest extends MockeryTestCase
 
     public function testRenderWithNormalRequest(): void
     {
-        $this->sut->shouldReceive('attachCurrentMessages')
-            ->shouldReceive('getRequest')
+        $this->sut->shouldAllowMockingMethod('attachCurrentMessages')->expects('attachCurrentMessages')->withNoArgs()->andReturnNull()
+            ->shouldReceive('getRequest')->withNoArgs()->once()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('isXmlHttpRequest')
+                ->expects('isXmlHttpRequest')->withNoArgs()
                 ->andReturn(false)
                 ->getMock()
             )
-            ->shouldReceive('handleQuery')
+            ->getMock()->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getResult')
+                m::mock(Response::class)
+                ->shouldReceive('getResult')->withNoArgs()
                 ->andReturn(
                     [
                         'inForceDate' => '01/01/2015',
@@ -68,21 +70,21 @@ final class ExternalControllerTraitTest extends MockeryTestCase
                 ->getMock()
             )
             ->once()
-            ->shouldReceive('getLicenceId')
+            ->getMock()->shouldAllowMockingMethod('getLicenceId')->shouldReceive('getLicenceId')->withNoArgs()
             ->andReturn(1)
             ->once()
             ->getMock();
 
         $view = $this->sut->callRender('my-page');
 
-        $this->assertEquals('layout/layout', $view->getTemplate());
+        $this->assertSame('layout/layout', $view->getTemplate());
         $this->assertTrue($view->terminate());
 
-        $this->assertEquals(1, $view->count());
+        $this->assertSame(1, $view->count());
 
         $children = $view->getChildren();
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'title' => 'lva.section.title.my-page',
                 'form' => null,
@@ -98,18 +100,18 @@ final class ExternalControllerTraitTest extends MockeryTestCase
 
     public function testRenderWithXmlHttpRequest(): void
     {
-        $this->sut->shouldReceive('attachCurrentMessages')
-            ->shouldReceive('getRequest')
+        $this->sut->shouldAllowMockingMethod('attachCurrentMessages')->expects('attachCurrentMessages')->withNoArgs()->andReturnNull()
+            ->shouldReceive('getRequest')->withNoArgs()->once()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('isXmlHttpRequest')
+                ->expects('isXmlHttpRequest')->withNoArgs()
                 ->andReturn(true)
                 ->getMock()
             )
-            ->shouldReceive('handleQuery')
+            ->getMock()->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getResult')
+                m::mock(Response::class)
+                    ->shouldReceive('getResult')->withNoArgs()
                     ->andReturn(
                         [
                             'inForceDate' => '01/01/2015',
@@ -122,14 +124,14 @@ final class ExternalControllerTraitTest extends MockeryTestCase
                     ->getMock()
             )
             ->once()
-            ->shouldReceive('getLicenceId')
+            ->getMock()->shouldAllowMockingMethod('getLicenceId')->shouldReceive('getLicenceId')->withNoArgs()
             ->andReturn(1)
             ->once()
             ->getMock();
 
         $view = $this->sut->callRender('my-page');
 
-        $this->assertEquals('layout/ajax', $view->getTemplate());
+        $this->assertSame('layout/ajax', $view->getTemplate());
         $this->assertTrue($view->terminate());
     }
 }

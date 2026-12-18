@@ -10,7 +10,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(SafeRedirectUrl::class)]
-class SafeRedirectUrlTest extends TestCase
+final class SafeRedirectUrlTest extends TestCase
 {
     #[DataProvider('safePathProvider')]
     public function testIsSafePath(bool $expected, ?string $candidate): void

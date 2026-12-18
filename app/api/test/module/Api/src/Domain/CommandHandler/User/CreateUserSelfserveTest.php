@@ -21,31 +21,29 @@ use Dvsa\Olcs\Api\Entity\Organisation\OrganisationUser as OrganisationUserEntity
 use Dvsa\Olcs\Api\Entity\Tm\TransportManager as TransportManagerEntity;
 use Dvsa\Olcs\Api\Entity\User\Role as RoleEntity;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\Olcs\Transfer\Command\User\CreateUserSelfserve as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\CommandHandler\User\CreateUserSelfserve as Sut;
-use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
 use ReflectionClass;
+use Dvsa\Olcs\Api\Entity\User\Team;
 
 /**
  * Create User Selfserve Test
  */
 final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
 {
-    /**
-     * @var ValidatableAdapterInterface|m\LegacyMockInterface|m\MockInterface
-     */
-    private $mockedAdapter;
+    private IdentityProviderAdapterInterface&m\MockInterface $mockedAdapter;
 
     public function setUp(): void
     {
         $mockedPasswordService = m::mock(PasswordService::class);
-        $mockedPasswordService->shouldReceive('generatePassword')->andReturn('abcdef123456');
+        $mockedPasswordService->shouldReceive('generatePassword')->withNoArgs()->andReturn('abcdef123456');
 
-        $this->mockedAdapter = m::mock(ValidatableAdapterInterface::class);
+        $this->mockedAdapter = m::mock(IdentityProviderAdapterInterface::class);
 
         $this->sut = new Sut($mockedPasswordService, $this->mockedAdapter);
         $this->mockRepo('User', User::class);
@@ -82,19 +80,22 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
             'permission' => UserEntity::PERMISSION_ADMIN,
         ];
 
-        $this->mockedAdapter->shouldReceive('register')->once()->byDefault();
+        $this->mockedAdapter->shouldReceive('register')
+            ->with('login_id', 'abcdef123456', 'test1@test.me')->once()->byDefault()->andReturnNull();
 
         $command = Cmd::create($data);
 
         $this->repoMap['User']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with($data['loginId'])
             ->andReturn([])
-            ->shouldReceive('enableSoftDeleteable')
-            ->once();
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['User']
             ->shouldReceive('populateRefDataReference')
@@ -147,14 +148,14 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertInstanceOf(ContactDetailsEntity::class, $savedUser->getContactDetails());
-        $this->assertEquals(
+        $this->assertSame(
             ContactDetailsEntity::CONTACT_TYPE_USER,
             $savedUser->getContactDetails()->getContactType()->getId()
         );
-        $this->assertEquals(
+        $this->assertSame(
             $data['contactDetails']['emailAddress'],
             $savedUser->getContactDetails()->getEmailAddress()
         );
@@ -177,12 +178,18 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $property = $reflectionClass->getProperty('userType');
         $property->setValue($currentUser, \Dvsa\Olcs\Api\Entity\User\User::USER_TYPE_PARTNER);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
 
         $savedUser = $this->commonHandleCommandTest();
 
-        $this->assertEquals(UserEntity::USER_TYPE_PARTNER, $savedUser->getUserType());
+        $this->assertSame(UserEntity::USER_TYPE_PARTNER, $savedUser->getUserType());
     }
 
     public function testHandleCommandForLocalAuthority(): void
@@ -200,12 +207,18 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $property = $reflectionClass->getProperty('userType');
         $property->setValue($currentUser, \Dvsa\Olcs\Api\Entity\User\User::USER_TYPE_LOCAL_AUTHORITY);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
 
         $savedUser = $this->commonHandleCommandTest();
 
-        $this->assertEquals(UserEntity::USER_TYPE_LOCAL_AUTHORITY, $savedUser->getUserType());
+        $this->assertSame(UserEntity::USER_TYPE_LOCAL_AUTHORITY, $savedUser->getUserType());
     }
 
     public function testHandleCommandForOperator(): void
@@ -223,12 +236,18 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $currentUser->setId(222);
         $currentUser->getOrganisationUsers()->add($organisationUser);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
 
         $savedUser = $this->commonHandleCommandTest();
 
-        $this->assertEquals(UserEntity::USER_TYPE_OPERATOR, $savedUser->getUserType());
+        $this->assertSame(UserEntity::USER_TYPE_OPERATOR, $savedUser->getUserType());
     }
 
     public function testHandleCommandForTm(): void
@@ -251,12 +270,18 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $currentUser->setTransportManager($transportManager);
         $currentUser->getOrganisationUsers()->add($organisationUser);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
 
         $savedUser = $this->commonHandleCommandTest();
 
-        $this->assertEquals(UserEntity::USER_TYPE_OPERATOR, $savedUser->getUserType());
+        $this->assertSame(UserEntity::USER_TYPE_OPERATOR, $savedUser->getUserType());
     }
 
     public function testHandleCommandThrowsIncorrectUserTypeException(): void
@@ -279,14 +304,16 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $this->repoMap['User']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with($data['loginId'])
             ->andReturn([])
-            ->shouldReceive('enableSoftDeleteable')
-            ->once();
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
+            ->once()
+            ->andReturnNull();
 
         /** @var TeamEntity $user */
         $team = m::mock(Team::class)->makePartial();
@@ -300,7 +327,12 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $property = $reflectionClass->getProperty('userType');
         $property->setValue($currentUser, 'wrong');
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($currentUser);
 
         $this->sut->handleCommand($command);
@@ -317,14 +349,16 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $this->repoMap['User']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with($data['loginId'])
             ->andReturn([m::mock(UserEntity::class)])
-            ->shouldReceive('enableSoftDeleteable')
-            ->once();
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
+            ->once()
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }
@@ -346,7 +380,13 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
         $currentUser->setId(222);
         $currentUser->getOrganisationUsers()->add($organisationUser);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
 
         $userId = 111;
@@ -363,21 +403,23 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
             'permission' => UserEntity::PERMISSION_ADMIN,
         ];
 
-        $this->mockedAdapter->shouldReceive('register')
+        $this->mockedAdapter->shouldReceive('register')->with('login_id', 'abcdef123456', 'test1@test.me')
             ->once()
             ->andThrow(ClientException::class);
 
         $command = Cmd::create($data);
 
         $this->repoMap['User']
-            ->shouldReceive('disableSoftDeleteable')
+            ->shouldReceive('disableSoftDeleteable')->withNoArgs()
             ->once()
+            ->andReturnNull()
             ->shouldReceive('fetchByLoginId')
             ->once()
             ->with($data['loginId'])
             ->andReturn([])
-            ->shouldReceive('enableSoftDeleteable')
-            ->once();
+            ->shouldReceive('enableSoftDeleteable')->withNoArgs()
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['User']
             ->shouldReceive('populateRefDataReference')
@@ -386,7 +428,8 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['User']
             ->shouldReceive('delete')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['ContactDetails']->shouldReceive('populateRefDataReference')
             ->once()
@@ -398,7 +441,8 @@ final class CreateUserSelfserveTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['User']->shouldReceive('save')
             ->once()
-            ->with(m::type(UserEntity::class));
+            ->with(m::type(UserEntity::class))
+            ->andReturnNull();
 
         $this->sut->handleCommand($command);
     }

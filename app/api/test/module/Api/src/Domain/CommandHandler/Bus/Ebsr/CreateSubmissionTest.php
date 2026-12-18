@@ -64,17 +64,22 @@ final class CreateSubmissionTest extends AbstractCommandHandlerTestCase
         $organisation = m::mock(Organisation::class);
 
         $identity = m::mock(IdentityInterface::class);
-        $identity->shouldReceive('getUser->getOrganisationUsers->isEmpty')->once()->andReturn(false);
-        $identity->shouldReceive('getUser->getRelatedOrganisation')->once()->andReturn($organisation);
+        $user = m::mock();
+        $identity->shouldAllowMockingMethod('getUser')->shouldReceive('getUser')->withNoArgs()->twice()->andReturn($user);
+        $organisationUsers = m::mock();
+        $user->expects('getOrganisationUsers')->withNoArgs()->andReturn($organisationUsers);
+        $organisationUsers->shouldReceive('isEmpty')->withNoArgs()->once()->andReturn(false);
+        $user->shouldReceive('getRelatedOrganisation')->withNoArgs()->once()->andReturn($organisation);
 
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity')
+            ->shouldReceive('getIdentity')->withNoArgs()
             ->once()
             ->andReturn($identity);
 
         $this->repoMap['EbsrSubmission']->shouldReceive('save')
             ->with(m::type(EbsrSubmissionEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

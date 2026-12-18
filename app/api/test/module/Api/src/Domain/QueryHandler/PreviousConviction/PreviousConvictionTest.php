@@ -37,16 +37,16 @@ final class PreviousConvictionTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 1]);
 
         $mockPreviousConviction = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn(['foo' => 'bar'])
             ->getMock();
 
         $this->repoMap['PreviousConviction']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockPreviousConviction);
 
-        $this->assertEquals(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
+        $this->assertSame(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
     }
 }

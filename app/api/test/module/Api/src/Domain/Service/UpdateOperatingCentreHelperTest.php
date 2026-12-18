@@ -29,10 +29,7 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
     protected const int A_LGV = 1;
     protected const string LGVS_NOT_SUPPORTED_FOR_PSVS_ERROR_CODE = 'ERR_OC_P_1';
 
-    /**
-     * @var UpdateOperatingCentreHelper|null
-     */
-    protected $sut;
+    private UpdateOperatingCentreHelper $sut;
 
     public function testAddMessages(): void
     {
@@ -47,7 +44,7 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getMessages());
+        $this->assertSame($expected, $this->sut->getMessages());
     }
 
     public static function validateTotalAuthTrailersProvider(): \Iterator
@@ -165,12 +162,12 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
         $this->setUpSut();
 
         $entity = m::mock(Application::class);
-        $entity->shouldReceive('mustHaveOperatingCentre')
+        $entity->expects('mustHaveOperatingCentre')->withNoArgs()
             ->andReturn($mustHaveOperatingCentre);
 
         $this->sut->validateTotalAuthTrailers($entity, UpdateOperatingCentres::create($data), $totals);
 
-        $this->assertEquals($expected, $this->sut->getMessages());
+        $this->assertSame($expected, $this->sut->getMessages());
     }
 
     public static function validatePsvProvider(): \Iterator
@@ -207,7 +204,7 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
 
         $this->sut->validatePsv($entity, UpdateOperatingCentres::create($data));
 
-        $this->assertEquals($expected, $this->sut->getMessages());
+        $this->assertSame($expected, $this->sut->getMessages());
     }
 
     public function testValidateEnforcementAreaValid(): void
@@ -217,19 +214,19 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
             'enforcementArea' => null
         ];
 
-        $this->authService()->shouldReceive('isGranted')
+        $this->authService()->expects('isGranted')
             ->with(Permission::INTERNAL_USER)
             ->andReturn(true);
 
         $entity = m::mock();
-        $entity->shouldReceive('getTrafficArea')
+        $entity->expects('getTrafficArea')->withNoArgs()
             ->andReturn(null);
 
         $command = UpdateOperatingCentres::create($data);
 
         $this->sut->validateEnforcementArea($entity, $command);
 
-        $this->assertEquals([], $this->sut->getMessages());
+        $this->assertSame([], $this->sut->getMessages());
     }
 
     public function testValidateEnforcementArea(): void
@@ -239,12 +236,12 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
             'enforcementArea' => null
         ];
 
-        $this->authService()->shouldReceive('isGranted')
+        $this->authService()->expects('isGranted')
             ->with(Permission::INTERNAL_USER)
             ->andReturn(true);
 
         $entity = m::mock();
-        $entity->shouldReceive('getTrafficArea')->andReturn('anything');
+        $entity->expects('getTrafficArea')->withNoArgs()->andReturn('anything');
 
         $command = UpdateOperatingCentres::create($data);
 
@@ -252,7 +249,7 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
 
         $messages = ['enforcementArea' => [['ERR_OC_EA_EMPTY' => 'ERR_OC_EA_EMPTY']]];
 
-        $this->assertEquals($messages, $this->sut->getMessages());
+        $this->assertSame($messages, $this->sut->getMessages());
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -378,7 +375,7 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
         $command = UpdateOperatingCentres::create([static::TOTAL_AUTH_HGV_VEHICLES_COMMAND_PROPERTY => $totAuthVehicles]);
 
         $entity = m::mock(Application::class);
-        $entity->shouldReceive('mustHaveOperatingCentre')
+        $entity->expects('mustHaveOperatingCentre')->withNoArgs()
             ->andReturn($mustHaveOperatingCentre);
 
         $operatingCentreConstraints = array_combine(['minHgvVehicleAuth', 'maxHgvVehicleAuth'], $operatingCentreConstraints);
@@ -402,7 +399,7 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
         $command = UpdateOperatingCentres::create(['totAuthHgvVehicles' => $totAuthVehicles]);
 
         $entity = m::mock(Licence::class);
-        $entity->shouldReceive('mustHaveOperatingCentre')
+        $entity->expects('mustHaveOperatingCentre')->withNoArgs()
             ->andReturn($mustHaveOperatingCentre);
 
         $operatingCentreConstraints = array_combine(['minHgvVehicleAuth', 'maxHgvVehicleAuth'], $operatingCentreConstraints);
@@ -511,9 +508,9 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
         $command = UpdateOperatingCentres::create(['totAuthLgvVehicles' => $totAuthLgvVehicles]);
 
         $entity = m::mock(Licence::class);
-        $entity->shouldReceive('canHaveLgv')
+        $entity->shouldReceive('canHaveLgv')->withNoArgs()
             ->andReturn($canHaveLgv)
-            ->shouldReceive('mustHaveLgv')
+            ->shouldReceive('mustHaveLgv')->withNoArgs()->once()
             ->andReturn($mustHaveLgv);
 
         // Execute
@@ -543,7 +540,7 @@ final class UpdateOperatingCentreHelperTest extends MockeryTestCase
     /**
      * @return m\MockInterface|AuthorizationService
      */
-    protected function authService(): m\MockInterface
+    private function authService(): m\MockInterface
     {
         if (! $this->serviceManager()->has(AuthorizationService::class)) {
             $instance = m::mock(AuthorizationService::class);

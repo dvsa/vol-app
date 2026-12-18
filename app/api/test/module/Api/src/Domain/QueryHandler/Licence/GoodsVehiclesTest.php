@@ -24,6 +24,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Licence as LicenceRepo;
 use Dvsa\Olcs\Api\Domain\Repository\LicenceVehicle as LicenceVehicleRepo;
 use Dvsa\Olcs\Transfer\Query\Licence\GoodsVehicles as Qry;
 use LmcRbacMvc\Service\AuthorizationService;
+use Doctrine\Common\Collections\Collection;
 
 /**
  * GoodsVehicles Test
@@ -52,7 +53,7 @@ final class GoodsVehiclesTest extends QueryHandlerTestCase
         $qb = m::mock(QueryBuilder::class);
 
         $licenceVehicle = m::mock(LicenceVehicle::class)->makePartial();
-        $licenceVehicle->shouldReceive('serialize')
+        $licenceVehicle->expects('serialize')
             ->with(['vehicle', 'goodsDiscs', 'interimApplication'])
             ->andReturn(['foo' => 'bar']);
 
@@ -61,12 +62,9 @@ final class GoodsVehiclesTest extends QueryHandlerTestCase
         ];
 
         // Internal user
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
-            ->andReturn(true)
-            ->shouldReceive('isGranted')
-            ->with(Permission::SELFSERVE_USER, null)
-            ->andReturn(false);
+            ->andReturn(true);
 
         $goodsOrPsv = m::mock(RefData::class)->makePartial();
         $goodsOrPsv->setId(LicenceEntity::LICENCE_CATEGORY_PSV);
@@ -74,26 +72,28 @@ final class GoodsVehiclesTest extends QueryHandlerTestCase
         /** @var LicenceEntity $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setId(111);
-        $licence->shouldReceive('getActiveVehiclesCount')
+        $licence->expects('getActiveVehiclesCount')->withNoArgs()
             ->andReturn(2)
-            ->shouldReceive('getRemainingSpaces')
+            ->shouldReceive('getRemainingSpaces')->withNoArgs()->once()
             ->andReturn(3);
 
-        $licence->shouldReceive('getOtherActiveLicences->count')
+        $otherActiveLicences = m::mock(Collection::class);
+        $licence->expects('getOtherActiveLicences')->withNoArgs()->andReturn($otherActiveLicences);
+        $otherActiveLicences->expects('count')->withNoArgs()
             ->andReturn(5);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($licence);
 
-        $this->repoMap['LicenceVehicle']->shouldReceive('createPaginatedVehiclesDataForLicenceQuery')
+        $this->repoMap['LicenceVehicle']->expects('createPaginatedVehiclesDataForLicenceQuery')
             ->with($query, 111)
             ->andReturn($qb)
             ->shouldReceive('fetchPaginatedList')
-            ->with($qb, Query::HYDRATE_OBJECT)
+            ->with($qb, Query::HYDRATE_OBJECT)->once()
             ->andReturn($licenceVehicles)
             ->shouldReceive('fetchPaginatedCount')
-            ->with($qb)
+            ->with($qb)->once()
             ->andReturn(10)
             ->shouldReceive('fetchAllVehiclesCount')
             ->with(111)
@@ -104,7 +104,7 @@ final class GoodsVehiclesTest extends QueryHandlerTestCase
 
         $this->assertInstanceOf(Result::class, $result);
 
-        $licence->shouldReceive('serialize')
+        $licence->expects('serialize')
             ->with(['organisation'])
             ->andReturn(['foo' => 'bar']);
 
@@ -125,6 +125,6 @@ final class GoodsVehiclesTest extends QueryHandlerTestCase
             'allVehicleCount' => 3
         ];
 
-        $this->assertEquals($expected, $result->serialize());
+        $this->assertSame($expected, $result->serialize());
     }
 }

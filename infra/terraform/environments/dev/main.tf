@@ -70,7 +70,7 @@ locals {
         "sts:AssumeRole"
       ]
       resources = [
-        "arn:aws:iam::000081644369:role/txc-int-consumer-role",
+        "arn:aws:iam::000081644369:role/txc-dev-consumer-role",
         "arn:aws:iam::054614622558:role/DBAM-ProdToDev-AssumeRole",
         "arn:aws:iam::054614622558:role/OLCS-DEVAPPCI-DEVCI-Cognito_Pool_Admin",
       ]

@@ -60,7 +60,7 @@ abstract class AbstractUpdateApplicationTestCase extends AbstractCommandHandlerT
             ->with($this->applicationId, Query::HYDRATE_OBJECT, $this->version)
             ->andReturn($application);
 
-        $this->repoMap['Application']->expects('save')->with($application);
+        $this->repoMap['Application']->expects('save')->with($application)->andReturnNull();
 
         foreach ($this->sections as $section) {
             $applicationCompletionResult = new Result();
@@ -88,6 +88,6 @@ abstract class AbstractUpdateApplicationTestCase extends AbstractCommandHandlerT
         }
 
         $this->assertContains($this->confirmationMessage, $messages);
-        $this->assertEquals($this->applicationId, $result->getId('Application'));
+        $this->assertSame($this->applicationId, $result->getId('Application'));
     }
 }

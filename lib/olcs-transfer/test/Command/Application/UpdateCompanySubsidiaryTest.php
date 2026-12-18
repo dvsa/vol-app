@@ -9,7 +9,7 @@ use Dvsa\Olcs\Transfer\Command\Application\UpdateCompanySubsidiary;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Command\Application\UpdateCompanySubsidiary::class)]
 final class UpdateCompanySubsidiaryTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $command = UpdateCompanySubsidiary::create(
             [
@@ -17,6 +17,6 @@ final class UpdateCompanySubsidiaryTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(7777, $command->getApplication());
+        $this->assertSame(7777, $command->getApplication());
     }
 }

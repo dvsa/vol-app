@@ -30,26 +30,25 @@ final class CanDeleteSurrenderTest extends AbstractValidatorsTestCase
         $statusEntity = m::mock(RefData::class);
 
         $surrenderEntity = m::mock(Surrender::class);
-        $surrenderEntity->shouldReceive('getStatus')->andReturn($statusEntity);
+        $surrenderEntity->expects('getStatus')->withNoArgs()->andReturn($statusEntity);
 
         $LicenceEntity = m::mock(Licence::class);
 
         $SurrenderRepo = $this->mockRepo('Surrender');
-        $SurrenderRepo->shouldReceive('fetchOneByLicenceId')->with(1)->andReturn($surrenderEntity);
+        $SurrenderRepo->shouldAllowMockingMethod('fetchOneByLicenceId')->expects('fetchOneByLicenceId')->with(1)->andReturn($surrenderEntity);
 
-        $statusEntity->shouldReceive('getId')->andReturn($surrender['status']);
+        $statusEntity->expects('getId')->withNoArgs()->andReturn($surrender['status']);
 
-        $surrenderEntity->shouldReceive('getCreatedOn')->andReturn($surrender['createdOn']);
-        $surrenderEntity->shouldReceive('getLastModifiedOn')->andReturn($surrender['lastModifiedOn']);
+        $surrenderEntity->shouldReceive('getCreatedOn')->with(true)->andReturn($surrender['createdOn']);
+        $surrenderEntity->shouldReceive('getLastModifiedOn')->with(true)->andReturn($surrender['lastModifiedOn']);
 
         $LicenceRepo = $this->mockRepo('Licence');
 
         if ($this->dataName() !== 'not_withdrawn_or_expired') {
             $this->setIsGranted(Permission::INTERNAL_USER, false);
-            $this->auth->shouldReceive('getIdentity')->andReturn(null);
+            $this->auth->expects('getIdentity')->withNoArgs()->andReturn(null);
             $this->setIsValid('isOwner', [$LicenceEntity], true);
-            $LicenceRepo->shouldReceive('get')->with('Licence');
-            $LicenceRepo->shouldReceive('fetchById')->once()->andReturn($LicenceEntity);
+            $LicenceRepo->shouldReceive('fetchById')->with(1)->once()->andReturn($LicenceEntity);
         }
 
         $this->assertSame($expected, $this->sut->isValid(1));

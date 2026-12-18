@@ -31,19 +31,20 @@ final class PermitUsageAnswerSaverTest extends MockeryTestCase
         $applicationStep = m::mock(ApplicationStep::class);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getApplicationStepEntity')
+        $qaContext->expects('getApplicationStepEntity')
             ->withNoArgs()
             ->andReturn($applicationStep);
 
         $genericAnswerFetcher = m::mock(GenericAnswerFetcher::class);
-        $genericAnswerFetcher->shouldReceive('fetch')
+        $genericAnswerFetcher->expects('fetch')
             ->with($applicationStep, $postData)
             ->andReturn($answer);
 
         $permitUsageUpdater = m::mock(PermitUsageUpdater::class);
         $permitUsageUpdater->shouldReceive('update')
             ->with($qaContext, $answer)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $permitUsageAnswerSaver = new PermitUsageAnswerSaver(
             $genericAnswerFetcher,

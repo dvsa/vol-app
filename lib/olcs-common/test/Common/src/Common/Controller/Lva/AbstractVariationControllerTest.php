@@ -14,6 +14,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Service\Processing\CreateVariationProcessingService;
 use LmcRbacMvc\Service\AuthorizationService;
+use Laminas\Http\Request;
 
 /**
  * Abstract Variation Controller Test
@@ -49,24 +50,24 @@ final class AbstractVariationControllerTest extends MockeryTestCase
     public function testIndexAction($conditional): void
     {
         // Mocks
-        $this->mockTranslationHelper->shouldReceive('translate')
+        $this->mockTranslationHelper->expects('translate')->with('markup-licence-changes-confirmation-text')
             ->andReturn('sometext');
 
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockForm = m::mock(\Laminas\Form\Form::class);
 
         // Expectations
-        $this->sut->shouldReceive('getRequest')
+        $this->sut->expects('getRequest')->withNoArgs()
             ->andReturn($mockRequest)
-            ->shouldReceive('render')
+            ->getMock()->shouldAllowMockingMethod('render')->shouldReceive('render')
             ->with(
                 'create-variation-confirmation',
                 $mockForm,
                 ['sectionText' => 'sometext']
-            )
+            )->once()
             ->andReturn('RENDER');
 
-        $this->mockProcessingCreateVariation->shouldReceive('getForm')
+        $this->mockProcessingCreateVariation->expects('getForm')
             ->with($mockRequest)
             ->andReturn($mockForm);
 
@@ -77,7 +78,7 @@ final class AbstractVariationControllerTest extends MockeryTestCase
         // bill nicely
         $conditional($mockRequest, $mockForm);
 
-        $this->assertEquals('RENDER', $this->sut->indexAction());
+        $this->assertSame('RENDER', $this->sut->indexAction());
     }
 
     public function testIndexActionWithPost(): void
@@ -86,40 +87,42 @@ final class AbstractVariationControllerTest extends MockeryTestCase
             'foo' => 'bar'
         ];
 
-        $mockRequest = m::mock();
+        $mockRequest = m::mock(Request::class);
         $mockForm = m::mock(\Laminas\Form\Form::class);
 
         // Expectations
-        $this->sut->shouldReceive('getRequest')
+        $this->sut->expects('getRequest')->withNoArgs()
             ->andReturn($mockRequest)
-            ->shouldReceive('params')
-            ->with('licence')
+            ->getMock()->shouldAllowMockingMethod('params')->shouldReceive('params')
+            ->with('licence')->once()
             ->andReturn(123)
-            ->shouldReceive('params')
-            ->with('redirectRoute')
+            ->getMock()->shouldAllowMockingMethod('params')->shouldReceive('params')
+            ->with('redirectRoute')->once()
             ->andReturnNull();
 
-        $mockForm->shouldReceive('isValid')
+        $mockForm->expects('isValid')->withNoArgs()
             ->andReturn(true);
 
-        $this->mockProcessingCreateVariation->shouldReceive('getForm')
+        $this->mockProcessingCreateVariation->expects('getForm')
             ->with($mockRequest)
             ->andReturn($mockForm)
             ->shouldReceive('getDataFromForm')
-            ->with($mockForm)
+            ->with($mockForm)->once()
             ->andReturn($formData)
             ->shouldReceive('createVariation')
-            ->with(123, $formData)
+            ->with(123, $formData)->once()
             ->andReturn(321);
 
-        $mockRequest->shouldReceive('isPost')
+        $mockRequest->expects('isPost')->withNoArgs()
             ->andReturn(true);
 
-        $this->sut->shouldReceive('redirect->toRouteAjax')
+        $redirect = m::mock();
+        $this->sut->shouldAllowMockingMethod('redirect')->expects('redirect')->withNoArgs()->andReturn($redirect);
+        $redirect->expects('toRouteAjax')
             ->with('lva-variation', ['application' => 321])
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $this->sut->indexAction());
+        $this->assertSame('REDIRECT', $this->sut->indexAction());
     }
 
     /**
@@ -131,15 +134,15 @@ final class AbstractVariationControllerTest extends MockeryTestCase
     {
         yield [
             static function ($mockRequest) {
-                $mockRequest->shouldReceive('isPost')
+                $mockRequest->expects('isPost')->withNoArgs()
                     ->andReturn(false);
             }
         ];
         yield [
             static function ($mockRequest, $mockForm) {
-                $mockRequest->shouldReceive('isPost')
+                $mockRequest->expects('isPost')->withNoArgs()
                     ->andReturn(true);
-                $mockForm->shouldReceive('isValid')
+                $mockForm->expects('isValid')->withNoArgs()
                     ->andReturn(false);
             }
         ];

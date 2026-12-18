@@ -38,14 +38,14 @@ final class PublicationLinkBundleTest extends QueryHandlerTestCase
 
         /** @var Entity $entity */
         $entity = m::mock(Entity::class)->makePartial();
-        $entity->shouldReceive('serialize')
+        $entity->expects('serialize')
             ->with(['foo' => ['bar']])
             ->andReturn(['id' => 111]);
 
-        $this->repoMap['PublicationLink']->shouldReceive('fetchByBusRegId')
+        $this->repoMap['PublicationLink']->expects('fetchByBusRegId')
             ->with(111)
             ->andReturn([$entity]);
 
-        $this->assertEquals(['Results' => [['id' => 111]]], $this->sut->handleQuery($query));
+        $this->assertSame(['Results' => [['id' => 111]]], $this->sut->handleQuery($query));
     }
 }

@@ -45,22 +45,22 @@ final class LicenceDecisionsTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => $licenceId]);
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
-        $licence->shouldReceive('getActiveCommunityLicences')->andReturn(new ArrayCollection(['one']));
-        $licence->shouldReceive('getActiveVariations')->andReturn(new ArrayCollection(['one']));
-        $licence->shouldReceive('getOngoingIrhpApplications')->withNoArgs()->andReturn(new ArrayCollection(['one']));
-        $licence->shouldReceive('hasValidCertificateOfRoadworthinessApplications')->withNoArgs()->andReturnTrue();
-        $licence->shouldReceive('serialize')->andReturn(['foo' => 'bar']);
+        $licence->expects('getActiveCommunityLicences')->withNoArgs()->andReturn(new ArrayCollection(['one']));
+        $licence->expects('getActiveVariations')->withNoArgs()->andReturn(new ArrayCollection(['one']));
+        $licence->expects('getOngoingIrhpApplications')->withNoArgs()->andReturn(new ArrayCollection(['one']));
+        $licence->expects('hasValidCertificateOfRoadworthinessApplications')->withNoArgs()->andReturnTrue();
+        $licence->expects('serialize')->with([])->andReturn(['foo' => 'bar']);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($licence);
 
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchCount')
+        $this->repoMap['IrhpPermit']->expects('fetchCount')
             ->with(m::type(GetListByLicenceQuery::class))
-            ->andReturnUsing(function ($query) use (
+            ->andReturnUsing(function (GetListByLicenceQuery $query) use (
                 $licenceId
             ) {
-                $this->assertEquals($licenceId, $query->getLicence());
+                $this->assertSame($licenceId, $query->getLicence());
                 $this->assertTrue($query->getValidOnly());
 
                 return 2;
@@ -70,7 +70,7 @@ final class LicenceDecisionsTest extends QueryHandlerTestCase
             ->andReturn(new ArrayCollection(['one']));
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'foo' => 'bar',
                 'suitableForDecisions' => [
@@ -93,22 +93,22 @@ final class LicenceDecisionsTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => $licenceId]);
 
         $licence = m::mock(LicenceEntity::class)->makePartial();
-        $licence->shouldReceive('getActiveCommunityLicences')->andReturn(new ArrayCollection([]));
-        $licence->shouldReceive('getActiveVariations')->andReturn(new ArrayCollection([]));
-        $licence->shouldReceive('getOngoingIrhpApplications')->withNoArgs()->andReturn(new ArrayCollection([]));
-        $licence->shouldReceive('hasValidCertificateOfRoadworthinessApplications')->withNoArgs()->andReturnFalse();
-        $licence->shouldReceive('serialize')->andReturn(['foo' => 'bar']);
+        $licence->expects('getActiveCommunityLicences')->withNoArgs()->andReturn(new ArrayCollection([]));
+        $licence->expects('getActiveVariations')->withNoArgs()->andReturn(new ArrayCollection([]));
+        $licence->expects('getOngoingIrhpApplications')->withNoArgs()->andReturn(new ArrayCollection([]));
+        $licence->expects('hasValidCertificateOfRoadworthinessApplications')->withNoArgs()->andReturnFalse();
+        $licence->expects('serialize')->with([])->andReturn(['foo' => 'bar']);
 
-        $this->repoMap['Licence']->shouldReceive('fetchUsingId')
+        $this->repoMap['Licence']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($licence);
 
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchCount')
+        $this->repoMap['IrhpPermit']->expects('fetchCount')
             ->with(m::type(GetListByLicenceQuery::class))
-            ->andReturnUsing(function ($query) use (
+            ->andReturnUsing(function (GetListByLicenceQuery $query) use (
                 $licenceId
             ) {
-                $this->assertEquals($licenceId, $query->getLicence());
+                $this->assertSame($licenceId, $query->getLicence());
                 $this->assertTrue($query->getValidOnly());
 
                 return 0;
@@ -118,7 +118,7 @@ final class LicenceDecisionsTest extends QueryHandlerTestCase
             ->andReturn(new ArrayCollection([]));
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'foo' => 'bar',
                 'suitableForDecisions' => true

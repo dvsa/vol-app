@@ -24,6 +24,7 @@ use Dvsa\Olcs\Api\Entity\Publication\Publication as PublicationEntity;
 use Dvsa\Olcs\Api\Entity\Publication\PublicationLink as PublicationLinkEntity;
 use Dvsa\Olcs\Api\Service\Publication\PublicationGenerator;
 use Dvsa\Olcs\Api\Domain\Command\Result as ResultCmd;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * ApplicationTest
@@ -96,28 +97,29 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
         $publicationMock = $this->getPublicationMock($publicationId);
 
         $mockTa = m::mock(TrafficAreaEntity::class);
-        $mockTa->shouldReceive('getId')->andReturn($trafficArea);
 
         $licenceMock = m::mock(LicenceEntity::class);
-        $licenceMock->shouldReceive('getId')->andReturn($licenceId);
 
         $applicationMock = m::mock(ApplicationEntity::class);
-        $applicationMock->shouldReceive('getLicence')->andReturn($licenceMock);
-        $applicationMock->shouldReceive('getLicence->getId')->andReturn($licenceId);
-        $applicationMock->shouldReceive('getStatus->getId')->andReturn($appStatus);
-        $applicationMock->shouldReceive('getGoodsOrPsv->getId')->andReturn($licType);
-        $applicationMock->shouldReceive('getId')->andReturn($id);
-        $applicationMock->shouldReceive('isNew')->andReturn(true);
+        $applicationMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
+        $applicationMock->expects('getId')->withNoArgs()->andReturn($licenceId);
+        $status = m::mock(RefData::class);
+        $applicationMock->shouldReceive('getStatus')->withNoArgs()->twice()->andReturn($status);
+        $status->shouldReceive('getId')->withNoArgs()->twice()->andReturn($appStatus);
+        $goodsOrPsv = m::mock(RefData::class);
+        $applicationMock->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->expects('getId')->withNoArgs()->andReturn($licType);
+        $applicationMock->shouldReceive('isNew')->withNoArgs()->twice()->andReturn(true);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->andReturn($applicationMock);
+        $this->repoMap['Application']->expects('fetchUsingId')->andReturn($applicationMock);
 
-        $this->repoMap['Publication']->shouldReceive('fetchLatestForTrafficAreaAndType')
+        $this->repoMap['Publication']->expects('fetchLatestForTrafficAreaAndType')->with('M', 'A&D')
             ->andReturn($publicationMock);
 
-        $this->repoMap['PublicationLink']->shouldReceive('fetchSingleUnpublished')
+        $this->repoMap['PublicationLink']->expects('fetchSingleUnpublished')
             ->andReturn($publicationLink)
             ->shouldReceive('save')
-            ->with(m::type(PublicationLinkEntity::class));
+            ->with(m::type(PublicationLinkEntity::class))->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -149,28 +151,26 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
         $publicationMock = $this->getPublicationMock($publicationId);
 
         $mockTa = m::mock(TrafficAreaEntity::class);
-        $mockTa->shouldReceive('getId')->andReturn($trafficArea);
 
         $licenceMock = m::mock(LicenceEntity::class);
-        $licenceMock->shouldReceive('getId')->andReturn($licenceId);
 
         $applicationMock = m::mock(ApplicationEntity::class);
-        $applicationMock->shouldReceive('getLicence')->andReturn($licenceMock);
-        $applicationMock->shouldReceive('getLicence->getId')->andReturn($licenceId);
-        $applicationMock->shouldReceive('getStatus->getId')->andReturn('foo');
-        $applicationMock->shouldReceive('getGoodsOrPsv->getId')->andReturn($licType);
-        $applicationMock->shouldReceive('getId')->andReturn($id);
-        $applicationMock->shouldReceive('isNew')->andReturn(false);
+        $applicationMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
+        $applicationMock->expects('getId')->withNoArgs()->andReturn($licenceId);
+        $goodsOrPsv = m::mock(RefData::class);
+        $applicationMock->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->expects('getId')->withNoArgs()->andReturn($licType);
+        $applicationMock->expects('isNew')->withNoArgs()->andReturn(false);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->andReturn($applicationMock);
+        $this->repoMap['Application']->expects('fetchUsingId')->andReturn($applicationMock);
 
-        $this->repoMap['Publication']->shouldReceive('fetchLatestForTrafficAreaAndType')
+        $this->repoMap['Publication']->expects('fetchLatestForTrafficAreaAndType')->with('M', 'A&D')
             ->andReturn($publicationMock);
 
-        $this->repoMap['PublicationLink']->shouldReceive('fetchSingleUnpublished')
+        $this->repoMap['PublicationLink']->expects('fetchSingleUnpublished')
             ->andReturn($publicationLink)
             ->shouldReceive('save')
-            ->with(m::type(PublicationLinkEntity::class));
+            ->with(m::type(PublicationLinkEntity::class))->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -202,32 +202,30 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
         $publicationMock = $this->getPublicationMock($publicationId);
 
         $mockTa = m::mock(TrafficAreaEntity::class);
-        $mockTa->shouldReceive('getId')->andReturn($trafficArea);
 
         $licenceMock = m::mock(LicenceEntity::class);
-        $licenceMock->shouldReceive('getId')->andReturn($licenceId);
 
         $applicationMock = m::mock(ApplicationEntity::class);
-        $applicationMock->shouldReceive('getLicence')->andReturn($licenceMock);
-        $applicationMock->shouldReceive('getLicence->getId')->andReturn($licenceId);
-        $applicationMock->shouldReceive('getStatus->getId')->andReturn('foo');
-        $applicationMock->shouldReceive('getGoodsOrPsv->getId')->andReturn($licType);
-        $applicationMock->shouldReceive('getId')->andReturn($id);
-        $applicationMock->shouldReceive('isNew')->andReturn(false);
+        $applicationMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
+        $applicationMock->expects('getId')->withNoArgs()->andReturn($licenceId);
+        $goodsOrPsv = m::mock(RefData::class);
+        $applicationMock->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->expects('getId')->withNoArgs()->andReturn($licType);
 
         $s4 = new \Dvsa\Olcs\Api\Entity\Application\S4($applicationMock, $licenceMock);
         $s4->setIsTrueS4('Y');
-        $applicationMock->shouldReceive('getS4s')->andReturn(new \Doctrine\Common\Collections\ArrayCollection([$s4]));
+        $applicationMock->expects('getS4s')
+            ->withNoArgs()->andReturn(new \Doctrine\Common\Collections\ArrayCollection([$s4]));
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->andReturn($applicationMock);
+        $this->repoMap['Application']->expects('fetchUsingId')->andReturn($applicationMock);
 
-        $this->repoMap['Publication']->shouldReceive('fetchLatestForTrafficAreaAndType')
+        $this->repoMap['Publication']->expects('fetchLatestForTrafficAreaAndType')->with('M', 'A&D')
             ->andReturn($publicationMock);
 
-        $this->repoMap['PublicationLink']->shouldReceive('fetchSingleUnpublished')
+        $this->repoMap['PublicationLink']->expects('fetchSingleUnpublished')
             ->andReturn($publicationLink)
             ->shouldReceive('save')
-            ->with(m::type(PublicationLinkEntity::class));
+            ->with(m::type(PublicationLinkEntity::class))->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -259,32 +257,30 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
         $publicationMock = $this->getPublicationMock($publicationId);
 
         $mockTa = m::mock(TrafficAreaEntity::class);
-        $mockTa->shouldReceive('getId')->andReturn($trafficArea);
 
         $licenceMock = m::mock(LicenceEntity::class);
-        $licenceMock->shouldReceive('getId')->andReturn($licenceId);
 
         $applicationMock = m::mock(ApplicationEntity::class);
-        $applicationMock->shouldReceive('getLicence')->andReturn($licenceMock);
-        $applicationMock->shouldReceive('getLicence->getId')->andReturn($licenceId);
-        $applicationMock->shouldReceive('getStatus->getId')->andReturn('foo');
-        $applicationMock->shouldReceive('getGoodsOrPsv->getId')->andReturn($licType);
-        $applicationMock->shouldReceive('getId')->andReturn($id);
-        $applicationMock->shouldReceive('isNew')->andReturn(false);
+        $applicationMock->expects('getLicence')->withNoArgs()->andReturn($licenceMock);
+        $applicationMock->expects('getId')->withNoArgs()->andReturn($licenceId);
+        $goodsOrPsv = m::mock(RefData::class);
+        $applicationMock->expects('getGoodsOrPsv')->withNoArgs()->andReturn($goodsOrPsv);
+        $goodsOrPsv->expects('getId')->withNoArgs()->andReturn($licType);
 
         $s4 = new \Dvsa\Olcs\Api\Entity\Application\S4($applicationMock, $licenceMock);
         $s4->setIsTrueS4('N');
-        $applicationMock->shouldReceive('getS4s')->andReturn(new \Doctrine\Common\Collections\ArrayCollection([$s4]));
+        $applicationMock->expects('getS4s')
+            ->withNoArgs()->andReturn(new \Doctrine\Common\Collections\ArrayCollection([$s4]));
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')->andReturn($applicationMock);
+        $this->repoMap['Application']->expects('fetchUsingId')->andReturn($applicationMock);
 
-        $this->repoMap['Publication']->shouldReceive('fetchLatestForTrafficAreaAndType')
+        $this->repoMap['Publication']->expects('fetchLatestForTrafficAreaAndType')->with('M', 'A&D')
             ->andReturn($publicationMock);
 
-        $this->repoMap['PublicationLink']->shouldReceive('fetchSingleUnpublished')
+        $this->repoMap['PublicationLink']->expects('fetchSingleUnpublished')
             ->andReturn($publicationLink)
             ->shouldReceive('save')
-            ->with(m::type(PublicationLinkEntity::class));
+            ->with(m::type(PublicationLinkEntity::class))->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -301,8 +297,8 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
     private function getPublicationMock(mixed $publicationId): mixed
     {
         $publicationMock = m::mock(PublicationEntity::class);
-        $publicationMock->shouldReceive('getId')->andReturn($publicationId);
-        $publicationMock->shouldReceive('canGenerate')->andReturn(true);
+        $publicationMock->expects('getId')->withNoArgs()->andReturn($publicationId);
+        $publicationMock->expects('canGenerate')->withNoArgs()->andReturn(true);
 
         return $publicationMock;
     }
@@ -319,7 +315,7 @@ final class ApplicationTest extends AbstractCommandHandlerTestCase
         $application->setIsVariation($isVariation);
         $application->getStatus()->setId($appStatus);
 
-        $this->assertEquals($expectedSection, $this->sut->getPublicationSectionId($application));
+        $this->assertSame($expectedSection, $this->sut->getPublicationSectionId($application));
     }
 
     public function testInvalidSectionIdException(): void

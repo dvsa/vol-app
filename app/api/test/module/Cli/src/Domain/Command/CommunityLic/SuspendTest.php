@@ -19,6 +19,6 @@ final class SuspendTest extends \PHPUnit\Framework\TestCase
             'communityLicenceIds' => [1, 2]
         ];
         $command = Suspend::create($params);
-        $this->assertEquals($command->getCommunityLicenceIds(), [1, 2]);
+        $this->assertSame($command->getCommunityLicenceIds(), [1, 2]);
     }
 }

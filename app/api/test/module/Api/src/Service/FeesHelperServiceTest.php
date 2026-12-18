@@ -15,29 +15,27 @@ use Dvsa\Olcs\Api\Service\FeesHelperService;
 use Psr\Container\ContainerInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Domain\Repository\ReadonlyRepositoryInterface;
+use Dvsa\Olcs\Api\Entity\Bus\BusReg;
+use Dvsa\Olcs\Api\Entity\Irfo\IrfoGvPermit;
+use Dvsa\Olcs\Api\Entity\Irfo\IrfoPsvAuth;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Service\FeesHelperService::class)]
 final class FeesHelperServiceTest extends MockeryTestCase
 {
-    /**
-     * @var \Mockery\MockInterface (Dvsa\Olcs\Api\Domain\Repository\Application)
-     */
-    protected $applicationRepo;
+    private ReadonlyRepositoryInterface&m\MockInterface $applicationRepo;
 
-    /**
-     * @var \Mockery\MockInterface|IrhpApplicationRepo
-     */
-    protected $irhpApplicationRepo;
+    private IrhpApplicationRepo&m\MockInterface $irhpApplicationRepo;
 
     /**
      * @var FeesHelperService
      */
-    protected $sut;
+    private $sut;
 
     public function setUp(): void
     {
         // Mock the repos
-        $this->applicationRepo = m::mock();
+        $this->applicationRepo = m::mock(ReadonlyRepositoryInterface::class);
         $this->irhpApplicationRepo = m::mock(IrhpApplicationRepo::class);
         $feeRepo = m::mock();
         $feeTypeRepo = m::mock();
@@ -59,7 +57,7 @@ final class FeesHelperServiceTest extends MockeryTestCase
 
         $sm = m::mock(ContainerInterface::class);
         $sm
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('RepositoryServiceManager')
             ->andReturn($mockRepoManager);
 
@@ -120,18 +118,18 @@ final class FeesHelperServiceTest extends MockeryTestCase
             ->andReturn($application);
 
         $application
-            ->shouldReceive('getLatestOutstandingApplicationFee')
+            ->shouldReceive('getLatestOutstandingApplicationFee')->withNoArgs()
             ->once()
             ->andReturn($applicationFee);
 
         $application
-            ->shouldReceive('getLatestOutstandingInterimFee')
+            ->shouldReceive('getLatestOutstandingInterimFee')->withNoArgs()
             ->once()
             ->andReturn($interimFee);
 
         $result = $this->sut->getOutstandingFeesForApplication($applicationId);
 
-        $this->assertEquals($fees, $result);
+        $this->assertSame($fees, $result);
     }
 
     public function testGetOutstandingFeesForIrhpApplication(): void
@@ -158,7 +156,7 @@ final class FeesHelperServiceTest extends MockeryTestCase
 
         $result = $this->sut->getOutstandingFeesForIrhpApplication($irhpApplicationId);
 
-        $this->assertEquals($fees, $result);
+        $this->assertSame($fees, $result);
     }
 
     public function testGetOutstandingFeesForBrandNewApplication(): void
@@ -185,7 +183,7 @@ final class FeesHelperServiceTest extends MockeryTestCase
             ->andReturn($application);
 
         $application
-            ->shouldReceive('getLatestOutstandingApplicationFee')
+            ->shouldReceive('getLatestOutstandingApplicationFee')->withNoArgs()
             ->once()
             ->andReturn(null);
 
@@ -195,7 +193,7 @@ final class FeesHelperServiceTest extends MockeryTestCase
 
         $result = $this->sut->getOutstandingFeesForApplication($applicationId);
 
-        $this->assertEquals([], $result);
+        $this->assertSame([], $result);
     }
 
     /**
@@ -271,7 +269,7 @@ final class FeesHelperServiceTest extends MockeryTestCase
         ];
 
         // minimum is total of fee2 + fee3 then 0.01 allocated to fee1
-        $this->assertEquals('25.01', $this->sut->getMinPaymentForFees($fees));
+        $this->assertSame('25.01', $this->sut->getMinPaymentForFees($fees));
     }
 
     public function testGetTotalOutstanding(): void
@@ -281,7 +279,7 @@ final class FeesHelperServiceTest extends MockeryTestCase
             self::getStubFee('1', '99.99'),
          ];
 
-         $this->assertEquals('199.98', $this->sut->getTotalOutstanding($fees));
+         $this->assertSame('199.98', $this->sut->getTotalOutstanding($fees));
     }
 
     /**
@@ -324,22 +322,22 @@ final class FeesHelperServiceTest extends MockeryTestCase
 
     public function testGetIdsFromFee(): void
     {
-        $application  = m::mock()->shouldReceive('getId')->andReturn(2)->getMock();
-        $licence      = m::mock()->shouldReceive('getId')->andReturn(3)->getMock();
-        $busReg       = m::mock()->shouldReceive('getId')->andReturn(4)->getMock();
-        $irfoGvPermit = m::mock()->shouldReceive('getId')->andReturn(5)->getMock();
-        $irfoPsvAuth  = m::mock()->shouldReceive('getId')->andReturn(6)->getMock();
+        $application  = m::mock(ApplicationEntity::class)->expects('getId')->withNoArgs()->andReturn(2)->getMock();
+        $licence      = m::mock(LicenceEntity::class)->expects('getId')->withNoArgs()->andReturn(3)->getMock();
+        $busReg       = m::mock(BusReg::class)->expects('getId')->withNoArgs()->andReturn(4)->getMock();
+        $irfoGvPermit = m::mock(IrfoGvPermit::class)->expects('getId')->withNoArgs()->andReturn(5)->getMock();
+        $irfoPsvAuth  = m::mock(IrfoPsvAuth::class)->expects('getId')->withNoArgs()->andReturn(6)->getMock();
 
         $fee = m::mock(FeeEntity::class)
-            ->shouldReceive('getApplication')
+            ->shouldReceive('getApplication')->withNoArgs()->twice()
             ->andReturn($application)
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()->twice()
             ->andReturn($licence)
-            ->shouldReceive('getBusReg')
+            ->shouldReceive('getBusReg')->withNoArgs()->twice()
             ->andReturn($busReg)
-            ->shouldReceive('getIrfoGvPermit')
+            ->shouldReceive('getIrfoGvPermit')->withNoArgs()->twice()
             ->andReturn($irfoGvPermit)
-            ->shouldReceive('getIrfoPsvAuth')
+            ->shouldReceive('getIrfoPsvAuth')->withNoArgs()->twice()
             ->andReturn($irfoPsvAuth)
             ->getMock();
 
@@ -359,14 +357,14 @@ final class FeesHelperServiceTest extends MockeryTestCase
     {
         $sut = m::mock(FeesHelperService::class)->makePartial();
 
-        $mockFee1 = m::mock()
-            ->shouldReceive('getOutstandingAmount')
+        $mockFee1 = m::mock(FeeEntity::class)
+            ->shouldReceive('getOutstandingAmount')->withNoArgs()
             ->andReturn(123.00)
             ->once()
             ->getMock();
 
-        $mockFee2 = m::mock()
-            ->shouldReceive('getOutstandingAmount')
+        $mockFee2 = m::mock(FeeEntity::class)
+            ->shouldReceive('getOutstandingAmount')->withNoArgs()
             ->andReturn(0.45)
             ->once()
             ->getMock();
@@ -393,11 +391,11 @@ final class FeesHelperServiceTest extends MockeryTestCase
             ->setId($id)
             ->setGrossAmount($amount);
         $fee
-            ->shouldReceive('getOutstandingAmount')
+            ->shouldReceive('getOutstandingAmount')->withNoArgs()
             ->andReturn($amount)
-            ->shouldReceive('getInvoicedDateTime')
+            ->shouldReceive('getInvoicedDateTime')->withNoArgs()
             ->andReturn(new \DateTime($invoicedDate))
-            ->shouldReceive('isCancelled')
+            ->shouldReceive('isCancelled')->withNoArgs()
             ->andReturn($isCancelled);
 
         return $fee;

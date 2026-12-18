@@ -53,7 +53,7 @@ final class ActivateTest extends AbstractCommandHandlerTestCase
         $reasons->add($mockCommunityLicenceSuspensionReason);
 
         $mockCommunityLicenceSuspension = m::mock()
-            ->shouldReceive('getCommunityLicSuspensionReasons')
+            ->shouldReceive('getCommunityLicSuspensionReasons')->withNoArgs()
             ->andReturn($reasons)
             ->once()
             ->getMock();
@@ -61,14 +61,15 @@ final class ActivateTest extends AbstractCommandHandlerTestCase
         $communityLicenceSuspensions = new ArrayCollection();
         $communityLicenceSuspensions->add($mockCommunityLicenceSuspension);
 
-        $mockCommunityLicence = m::mock()
+        $mockCommunityLicence = m::mock(CommunityLic::class)
             ->shouldReceive('setStatus')
             ->with($this->refData[CommunityLic::STATUS_ACTIVE])
             ->once()
-            ->shouldReceive('getId')
+            ->andReturnNull()
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(1)
             ->once()
-            ->shouldReceive('getCommunityLicSuspensions')
+            ->shouldReceive('getCommunityLicSuspensions')->withNoArgs()
             ->andReturn($communityLicenceSuspensions)
             ->once()
             ->getMock();
@@ -81,18 +82,21 @@ final class ActivateTest extends AbstractCommandHandlerTestCase
             ->shouldReceive('save')
             ->with($mockCommunityLicence)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['CommunityLicSuspension']
             ->shouldReceive('delete')
             ->with($mockCommunityLicenceSuspension)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['CommunityLicSuspensionReason']
             ->shouldReceive('delete')
             ->with($mockCommunityLicenceSuspensionReason)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $response = $this->sut->handleCommand(Cmd::create($params));
@@ -103,6 +107,6 @@ final class ActivateTest extends AbstractCommandHandlerTestCase
                 'Community licence 1 activated'
             ]
         ];
-        $this->assertEquals($expected, $response->toArray());
+        $this->assertSame($expected, $response->toArray());
     }
 }

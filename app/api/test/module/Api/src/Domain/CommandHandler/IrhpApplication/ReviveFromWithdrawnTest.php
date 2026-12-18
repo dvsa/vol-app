@@ -17,5 +17,5 @@ final class ReviveFromWithdrawnTest extends AbstractUpdateDefinedValueTestCase
     protected $definedValue = IrhpInterface::STATUS_UNDER_CONSIDERATION;
     protected $entityClass = IrhpApplication::class;
     protected $repoClass = IrhpApplicationRepo::class;
-    protected $sutClass = ReviveFromWithdrawn::class;
+    protected string $sutClass = ReviveFromWithdrawn::class;
 }

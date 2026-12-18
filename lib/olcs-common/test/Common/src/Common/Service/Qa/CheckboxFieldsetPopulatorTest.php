@@ -63,37 +63,43 @@ final class CheckboxFieldsetPopulatorTest extends MockeryTestCase
         $checkbox = m::mock(SingleCheckbox::class);
         $checkbox->shouldReceive('setAttributes')
             ->with($expectedCheckboxAttributes)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $checkbox->shouldReceive('setLabel')
             ->with($translatedLabel)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $checkbox->shouldReceive('setLabelAttributes')
             ->with(['class' => 'form-control form-control--checkbox form-control--advanced'])
-            ->once();
+            ->once()
+            ->andReturnNull();
         $checkbox->shouldReceive('setOptions')
             ->with($expectedCheckboxOptions)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $checkbox->shouldReceive('setChecked')
             ->with($checked)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $checkboxFactory = m::mock(CheckboxFactory::class);
-        $checkboxFactory->shouldReceive('create')
+        $checkboxFactory->shouldReceive('create')->with('qaElement')
             ->once()
             ->andReturn($checkbox);
 
         $translateableTextHandler = m::mock(TranslateableTextHandler::class);
-        $translateableTextHandler->shouldReceive('translate')
+        $translateableTextHandler->expects('translate')
             ->with($labelOptions)
             ->andReturn($translatedLabel);
-        $translateableTextHandler->shouldReceive('translate')
+        $translateableTextHandler->expects('translate')
             ->with($notCheckedMessageOptions)
             ->andReturn($translatedNotCheckedMessage);
 
         $fieldset = m::mock(Fieldset::class);
         $fieldset->shouldReceive('add')
             ->with($checkbox)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $form = m::mock(Form::class);
 

@@ -178,10 +178,10 @@ final class TaskTest extends RepositoryTestCase
     public function testFlagUrgentsTasks(): void
     {
         $statement = m::mock();
-        $statement->expects('fetchOne')->andReturn('5');
+        $statement->expects('fetchOne')->withNoArgs()->andReturn('5');
 
         $query = m::mock();
-        $query->expects('execute')->andReturn($statement);
+        $query->expects('execute')->withNoArgs()->andReturn($statement);
 
         $this->dbQueryService->expects('get')->with('Task\FlagUrgentTasks')->andReturn($query);
 
@@ -203,7 +203,7 @@ final class TaskTest extends RepositoryTestCase
     public function testGetTeamReferenceByUser(): void
     {
         $user = m::mock(Entity\User\User::class);
-        $user->expects('getTeam')->andReturn('EXPECT');
+        $user->expects('getTeam')->withNoArgs()->andReturn('EXPECT');
 
         $this->em->expects('getReference')->with(Entity\User\User::class, 666)->andReturn($user);
 

@@ -22,13 +22,13 @@ final class CheckboxTest extends MockeryTestCase
         $labelTranslateableTextRepresentation = ['labelTranslateableTextRepresentation'];
 
         $labelTranslateableText = m::mock(TranslateableText::class);
-        $labelTranslateableText->shouldReceive('getRepresentation')
+        $labelTranslateableText->expects('getRepresentation')->withNoArgs()
             ->andReturn($labelTranslateableTextRepresentation);
 
         $notCheckedMessageTranslateableTextRepresentation = ['notCheckedMessageTranslateableTextRepresentation'];
 
         $notCheckedMessageTranslateableText = m::mock(TranslateableText::class);
-        $notCheckedMessageTranslateableText->shouldReceive('getRepresentation')
+        $notCheckedMessageTranslateableText->expects('getRepresentation')->withNoArgs()
             ->andReturn($notCheckedMessageTranslateableTextRepresentation);
 
         $checkbox = new Checkbox(
@@ -43,7 +43,7 @@ final class CheckboxTest extends MockeryTestCase
             'checked' => $checked
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedRepresentation,
             $checkbox->getRepresentation()
         );

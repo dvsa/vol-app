@@ -36,7 +36,7 @@ final class BusRegNotFoundTest extends MockeryTestCase
 
         $context = ['busReg' => $busReg];
 
-        $this->assertEquals($valid, $sut->isValid($value, $context));
+        $this->assertSame($valid, $sut->isValid($value, $context));
     }
 
     /**

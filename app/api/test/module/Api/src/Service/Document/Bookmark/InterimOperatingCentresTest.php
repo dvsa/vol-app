@@ -35,7 +35,7 @@ final class InterimOperatingCentresTest extends m\Adapter\Phpunit\MockeryTestCas
 
         $result = $bookmark->render();
 
-        $this->assertEquals('', $result);
+        $this->assertSame('', $result);
     }
 
     public static function dpRenderWithGoodsLicence(): \Iterator
@@ -238,7 +238,7 @@ final class InterimOperatingCentresTest extends m\Adapter\Phpunit\MockeryTestCas
         $bookmark->setParser($parser);
 
         $result = $bookmark->render();
-        $this->assertEquals('foo', $result);
+        $this->assertSame('foo', $result);
     }
 
     public function testRenderWithPsvLicence(): void
@@ -293,6 +293,6 @@ final class InterimOperatingCentresTest extends m\Adapter\Phpunit\MockeryTestCas
         $bookmark->setParser($parser);
 
         $result = $bookmark->render();
-        $this->assertEquals('foo', $result);
+        $this->assertSame('foo', $result);
     }
 }

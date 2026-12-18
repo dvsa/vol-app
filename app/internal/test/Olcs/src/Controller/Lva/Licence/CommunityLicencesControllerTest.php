@@ -25,15 +25,16 @@ use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
 use Olcs\Controller\Lva\Licence\CommunityLicencesController;
 use OlcsTest\Controller\Lva\AbstractLvaControllerTestCase;
+use Laminas\Navigation\Navigation;
 
 /**
  * Internal Licence Community Licences Controller Test
  */
 final class CommunityLicencesControllerTest extends AbstractLvaControllerTestCase
 {
-    protected $mockFormHelper;
-    protected $mockFormServiceManager;
-    protected $mockScriptFactory;
+    private FormHelperService&m\MockInterface $mockFormHelper;
+    private FormServiceManager&m\MockInterface $mockFormServiceManager;
+    private ScriptFactory&m\MockInterface $mockScriptFactory;
 
     public function setUp(): void
     {
@@ -47,7 +48,7 @@ final class CommunityLicencesControllerTest extends AbstractLvaControllerTestCas
         $this->mockScriptFactory = m::mock(ScriptFactory::class);
         $mockTransferAnnotationBuilder = m::mock(AnnotationBuilder::class);
         $mockCommandService = m::mock(CommandService::class);
-        $mockNavigation = m::mock('navigation');
+        $mockNavigation = m::mock(Navigation::class);
 
         $this->mockController(CommunityLicencesController::class, [
             $mockNiTextTranslationUtil,
@@ -72,19 +73,19 @@ final class CommunityLicencesControllerTest extends AbstractLvaControllerTestCas
 
         // No query string filters applied -> default filters/params used throughout
         $paramsPlugin = m::mock(Params::class);
-        $paramsPlugin->shouldReceive('fromQuery')
+        $paramsPlugin->shouldReceive('fromQuery')->times(8)
             ->andReturnUsing(fn($key = null, $default = null) => $key === null ? [] : $default);
-        $paramsPlugin->shouldReceive('fromRoute')
+        $paramsPlugin->expects('fromRoute')
             ->with('licence')
             ->andReturn($licenceId);
 
-        $this->sut->shouldReceive('params')
-            ->withNoArgs()
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')
+            ->withNoArgs()->times(3)
             ->andReturn($paramsPlugin);
-        $this->sut->shouldReceive('params')
-            ->with('licence')
+        $this->sut->shouldAllowMockingMethod('params')->shouldReceive('params')
+            ->with('licence')->times(3)
             ->andReturn($licenceId);
-        $this->sut->shouldReceive('plugin')
+        $this->sut->expects('plugin')
             ->with('params')
             ->andReturn($paramsPlugin);
 
@@ -114,17 +115,17 @@ final class CommunityLicencesControllerTest extends AbstractLvaControllerTestCas
         ];
 
         $communityLicencesResponse = m::mock()
-            ->shouldReceive('isOk')->andReturn(true)
-            ->shouldReceive('isClientError')->andReturn(false)
-            ->shouldReceive('isServerError')->andReturn(false)
-            ->shouldReceive('getResult')->andReturn($communityLicencesResult)
+            ->expects('isOk')->withNoArgs()->andReturn(true)
+            ->shouldReceive('isClientError')->withNoArgs()->once()->andReturn(false)
+            ->shouldReceive('isServerError')->withNoArgs()->once()->andReturn(false)
+            ->shouldReceive('getResult')->withNoArgs()->once()->andReturn($communityLicencesResult)
             ->getMock();
 
         $capturedListQuery = null;
-        $this->sut->shouldReceive('handleQuery')
+        $this->sut->shouldAllowMockingMethod('handleQuery')->shouldReceive('handleQuery')
             ->with(m::type(CommunityLicences::class))
             ->once()
-            ->andReturnUsing(function ($query) use (&$capturedListQuery, $communityLicencesResponse) {
+            ->andReturnUsing(function (CommunityLicences $query) use (&$capturedListQuery, $communityLicencesResponse) {
                 $capturedListQuery = $query;
                 return $communityLicencesResponse;
             });
@@ -137,19 +138,21 @@ final class CommunityLicencesControllerTest extends AbstractLvaControllerTestCas
         );
 
         $tableBuilder = m::mock(TableBuilder::class);
-        $tableBuilder->shouldReceive('getRows')->andReturn([]);
-        $tableBuilder->shouldReceive('removeAction');
+        $tableBuilder->shouldReceive('getRows')->withNoArgs()->times(3)->andReturn([]);
+        $tableBuilder->shouldReceive('removeAction')->times(4)->andReturnNull();
 
         $tablePlugin = m::mock();
-        $tablePlugin->shouldReceive('buildTable')->andReturn($tableBuilder);
-        $this->sut->shouldReceive('table')->andReturn($tablePlugin);
+        $tablePlugin->expects('buildTable')->andReturn($tableBuilder);
+        $this->sut->shouldAllowMockingMethod('table')->expects('table')->withNoArgs()->andReturn($tablePlugin);
 
         $urlPlugin = m::mock();
-        $urlPlugin->shouldReceive('fromRoute')->andReturn('/lva-licence/community_licences');
-        $this->sut->shouldReceive('url')->andReturn($urlPlugin);
+        $urlPlugin->expects('fromRoute')
+            ->with('lva-licence/community_licences', ['licence' => 123])->andReturn('/lva-licence/community_licences');
+        $this->sut->shouldAllowMockingMethod('url')->expects('url')->withNoArgs()->andReturn($urlPlugin);
 
         $filterForm = m::mock(Form::class);
-        $filterForm->shouldReceive('setAttribute')->once()->andReturnSelf();
+        $filterForm->shouldReceive('setAttribute')
+            ->with('action', '/lva-licence/community_licences')->once()->andReturnSelf();
         $filterForm->shouldReceive('setData')
             ->once()
             ->with(['status' => [
@@ -166,29 +169,32 @@ final class CommunityLicencesControllerTest extends AbstractLvaControllerTestCas
             ->andReturn($filterForm);
 
         $form = m::mock(Form::class);
-        $form->shouldReceive('get')->with('table')->andReturn(m::mock(\Laminas\Form\Fieldset::class));
+        $form->expects('get')->with('table')->andReturn(m::mock(\Laminas\Form\Fieldset::class));
         $form->shouldReceive('setData')
             ->once()
             ->with(['data' => ['totalActiveCommunityLicences' => 5]])
             ->andReturnSelf();
 
         $formService = m::mock();
-        $formService->shouldReceive('getForm')->andReturn($form);
-        $this->mockFormServiceManager->shouldReceive('get')
+        $formService->expects('getForm')->withNoArgs()->andReturn($form);
+        $this->mockFormServiceManager->expects('get')
             ->with('lva-licence-community_licences')
             ->andReturn($formService);
 
         $this->mockFormHelper->shouldReceive('populateFormTable')
             ->once()
-            ->with(m::any(), $tableBuilder);
+            ->with(m::any(), $tableBuilder)
+            ->andReturnNull();
 
         $this->mockFormHelper->shouldReceive('setFormActionFromRequest')
             ->once()
-            ->with($form, $this->request);
+            ->with($form, $this->request)
+            ->andReturnNull();
 
         $this->mockScriptFactory->shouldReceive('loadFiles')
             ->once()
-            ->with(['forms/filter', 'community-licence']);
+            ->with(['forms/filter', 'community-licence'])
+            ->andReturnNull();
 
         $this->sut->shouldReceive('render')
             ->once()
@@ -199,7 +205,7 @@ final class CommunityLicencesControllerTest extends AbstractLvaControllerTestCas
             )
             ->andReturn('RENDERED');
 
-        $this->assertEquals('RENDERED', $this->sut->indexAction());
+        $this->assertSame('RENDERED', $this->sut->indexAction());
 
         $this->assertNotNull($capturedListQuery);
         $this->assertEquals($expectedListParams, $capturedListQuery->getArrayCopy());

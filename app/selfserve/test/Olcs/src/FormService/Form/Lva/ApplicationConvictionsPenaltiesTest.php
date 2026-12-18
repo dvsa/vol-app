@@ -6,7 +6,6 @@ namespace OlcsTest\FormService\Form\Lva;
 
 use Common\Service\Helper\FormHelperService;
 use Common\Service\Helper\UrlHelperService;
-use Laminas\Form\ElementInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\ApplicationConvictionsPenalties;
@@ -15,24 +14,21 @@ use OlcsTest\FormService\Form\Lva\Traits\ButtonsAlterations;
 use Common\Form\Model\Form\Lva\Fieldset\ConvictionsPenaltiesData;
 use Common\Service\Helper\TranslationHelperService;
 use Common\Form\Elements\InputFilters\ActionLink;
-use Laminas\Form\Element;
+use Laminas\Form\FieldsetInterface;
 
 final class ApplicationConvictionsPenaltiesTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    /**
-     * @var ApplicationConvictionsPenalties
-     */
-    protected $sut;
+    private ApplicationConvictionsPenalties $sut;
 
-    protected $formName = 'Lva\ConvictionsPenalties';
+    private string $formName = 'Lva\ConvictionsPenalties';
 
-    private $urlHelper;
+    private UrlHelperService&m\MockInterface $urlHelper;
 
-    private $translator;
+    private TranslationHelperService&m\MockInterface $translator;
 
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void
@@ -50,7 +46,7 @@ final class ApplicationConvictionsPenaltiesTest extends MockeryTestCase
     public function checkAlterForm(string $guidePath, string $guideName): void
     {
         $this->translator
-            ->shouldReceive('translate')
+            ->expects('translate')->with('convictions-and-penalties-guidance-route-param')
             ->andReturn($guideName);
 
         $this->urlHelper
@@ -63,24 +59,18 @@ final class ApplicationConvictionsPenaltiesTest extends MockeryTestCase
             ->andReturn($guidePath);
 
         $dataTable = m::mock(ConvictionsPenaltiesData::class);
-        $dataTable
-            ->shouldReceive('add')
-            ->with(
-                \Hamcrest\Matchers::anInstanceOf(Element::class),
-                \Hamcrest\Matchers::hasKeyValuePair('priority', \Hamcrest\Matchers::integerValue())
-            );
 
-        $ConvictionsReadMoreLink = m::mock(ElementInterface::class);
+        $ConvictionsReadMoreLink = m::mock(FieldsetInterface::class);
         $ConvictionsReadMoreLink
-            ->shouldReceive('get')
+            ->expects('get')
             ->with('readMoreLink')->andReturn(
-                m::mock(ActionLink::class)->shouldReceive('setValue')->once()->with($guidePath)->getMock()
+                m::mock(ActionLink::class)->shouldReceive('setValue')->once()->with($guidePath)
+                    ->andReturnNull()->getMock()
             )->getMock();
 
         $form = m::mock(Form::class);
         $form
-            ->shouldReceive('get')->with('data')->andReturn($dataTable)
-            ->shouldReceive('get')->with('convictionsReadMoreLink')->andReturn(
+            ->shouldReceive('get')->with('convictionsReadMoreLink')->once()->andReturn(
                 $ConvictionsReadMoreLink
             )->getMock();
 

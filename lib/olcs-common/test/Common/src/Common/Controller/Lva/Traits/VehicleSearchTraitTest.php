@@ -12,8 +12,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversTrait(\Common\Controller\Lva\Traits\VehicleSearchTrait::class)]
 final class VehicleSearchTraitTest extends MockeryTestCase
 {
-    /** @var  VehicleSearchTraitStub | m\MockInterface */
-    private $sut;
+    private VehicleSearchTraitStub $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -35,7 +34,8 @@ final class VehicleSearchTraitTest extends MockeryTestCase
 
         $mockTbl
             ->expects('addAction')
-            ->withArgs($actionParams);
+            ->withArgs($actionParams)
+            ->andReturnNull();
 
         $this->sut->callAddRemovedVehiclesActions($filters, $mockTbl);
     }

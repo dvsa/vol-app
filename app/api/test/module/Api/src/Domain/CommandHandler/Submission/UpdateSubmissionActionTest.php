@@ -60,11 +60,6 @@ final class UpdateSubmissionActionTest extends AbstractCommandHandlerTestCase
 
         $command = Cmd::create($data);
 
-        $this->mockedSmServices[\Dvsa\Olcs\Api\Service\EditorJs\ConverterService::class]
-            ->shouldReceive('convertJsonToHtml')
-            ->with('testing')
-            ->andReturn('testing');
-
         /** @var SubmissionActionEntity $savedSubmissionAction */
         $submissionAction = m::mock(SubmissionActionEntity::class)->makePartial();
         $submissionAction->setId(1);
@@ -97,13 +92,13 @@ final class UpdateSubmissionActionTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         $this->assertSame(
             [$this->refData['sub_st_rec_grant_as']],
             $savedSubmissionAction->getActionTypes()
         );
-        $this->assertEquals($data['comment'], $savedSubmissionAction->getComment());
+        $this->assertSame($data['comment'], $savedSubmissionAction->getComment());
         $this->assertSame(
             $this->references[Reason::class][$data['reasons'][0]],
             $savedSubmissionAction->getReasons()[0]
@@ -124,11 +119,6 @@ final class UpdateSubmissionActionTest extends AbstractCommandHandlerTestCase
         ];
 
         $command = Cmd::create($data);
-
-        $this->mockedSmServices[\Dvsa\Olcs\Api\Service\EditorJs\ConverterService::class]
-            ->shouldReceive('convertJsonToHtml')
-            ->with('testing')
-            ->andReturn('testing');
 
         /** @var SubmissionActionEntity $savedSubmissionAction */
         $submissionAction = m::mock(SubmissionActionEntity::class)->makePartial();

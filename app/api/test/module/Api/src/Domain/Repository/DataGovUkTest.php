@@ -15,14 +15,11 @@ use Doctrine\DBAL\ParameterType;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\Repository\DataGovUk::class)]
 final class DataGovUkTest extends MockeryTestCase
 {
-    public $mockResult;
-    /** @var  m\MockInterface */
-    private $mockStmt;
-    /** @var  m\MockInterface */
-    private $mockConn;
+    public Result&m\MockInterface $mockResult;
+    private Statement&m\MockInterface $mockStmt;
+    private Connection&m\MockInterface $mockConn;
 
-    /** @var DataGovUk */
-    private $sut;
+    private DataGovUk $sut;
 
     #[\Override]
     public function setUp(): void
@@ -50,7 +47,7 @@ final class DataGovUkTest extends MockeryTestCase
             ->with(m::pattern('/data_gov_uk_psv_operator_list$/'))
             ->andReturn($this->mockStmt);
 
-        $this->assertEquals($this->mockResult, $this->sut->fetchPsvOperatorList());
+        $this->assertSame($this->mockResult, $this->sut->fetchPsvOperatorList());
     }
 
     public function testFetchOperatorLicences(): void
@@ -60,7 +57,8 @@ final class DataGovUkTest extends MockeryTestCase
         $this->mockStmt
             ->shouldReceive('bindValue')
             ->times(count($areas))
-            ->with(m::anyOf(1, 2, 3), m::pattern('/^areaKey/'), ParameterType::STRING);
+            ->with(m::anyOf(1, 2, 3), m::pattern('/^areaKey/'), ParameterType::STRING)
+            ->andReturnNull();
 
         $this->mockConn
             ->shouldReceive('prepare')
@@ -68,7 +66,7 @@ final class DataGovUkTest extends MockeryTestCase
             ->with(m::pattern('/data_gov_uk_operator_licence_view (.*)IN \(\?, \?, \?\)$/'))
             ->andReturn($this->mockStmt);
 
-        $this->assertEquals($this->mockResult, $this->sut->fetchOperatorLicences($areas));
+        $this->assertSame($this->mockResult, $this->sut->fetchOperatorLicences($areas));
     }
 
     public function testBusRegisteredOnly(): void
@@ -78,7 +76,8 @@ final class DataGovUkTest extends MockeryTestCase
         $this->mockStmt
             ->shouldReceive('bindValue')
             ->times(count($areas))
-            ->with(m::anyOf(1, 2, 3), m::pattern('/^areaKey/'), ParameterType::STRING);
+            ->with(m::anyOf(1, 2, 3), m::pattern('/^areaKey/'), ParameterType::STRING)
+            ->andReturnNull();
 
         $this->mockConn
             ->shouldReceive('prepare')
@@ -86,7 +85,7 @@ final class DataGovUkTest extends MockeryTestCase
             ->with(m::pattern('/data_gov_uk_bus_registered_only_view (.*)IN \(\?, \?, \?\)$/'))
             ->andReturn($this->mockStmt);
 
-        $this->assertEquals($this->mockResult, $this->sut->fetchBusRegisteredOnly($areas));
+        $this->assertSame($this->mockResult, $this->sut->fetchBusRegisteredOnly($areas));
     }
 
     public function testBusVariation(): void
@@ -96,7 +95,8 @@ final class DataGovUkTest extends MockeryTestCase
         $this->mockStmt
             ->shouldReceive('bindValue')
             ->times(count($areas))
-            ->with(1, 'areaKey1', ParameterType::STRING);
+            ->with(1, 'areaKey1', ParameterType::STRING)
+            ->andReturnNull();
 
         /** @var Connection $mockConn */
         $this->mockConn
@@ -105,6 +105,6 @@ final class DataGovUkTest extends MockeryTestCase
             ->with(m::pattern('/data_gov_uk_bus_variation_view (.*)IN \(\?\)$/'))
             ->andReturn($this->mockStmt);
 
-        $this->assertEquals($this->mockResult, $this->sut->fetchBusVariation($areas));
+        $this->assertSame($this->mockResult, $this->sut->fetchBusVariation($areas));
     }
 }

@@ -53,7 +53,7 @@ final class InitialDataLoadTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Successfully processed message: 99 {"companyNumber":"01234567"} Company added',
             $result
         );
@@ -84,7 +84,7 @@ final class InitialDataLoadTest extends AbstractConsumerTestCase
 
         $result = $this->sut->processMessage($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             'Failed to process message: 99 {"companyNumber":"01234567"} epic fail',
             $result
         );

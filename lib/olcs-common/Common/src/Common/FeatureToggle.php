@@ -38,4 +38,6 @@ class FeatureToggle
     public const SMS_NUMBER_CAPTURE = 'sms_number_capture';
 
     public const IDP = 'idp';
+
+    public const COMPANIES_HOUSE_PEOPLE_IMPORT = 'companies_house_people_import';
 }

@@ -69,8 +69,12 @@ final class ApproveWaiveTest extends AbstractCommandHandlerTestCase
         $fee->setId($feeId);
 
         $user = m::mock();
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($user);
         $now = new DateTime();
 
@@ -87,7 +91,7 @@ final class ApproveWaiveTest extends AbstractCommandHandlerTestCase
             ->with(
                 m::on(
                     // compare date objects
-                    fn($arg) => $arg == $now
+                    fn(DateTime $arg) => $arg == $now
                 )
             )
             ->once()
@@ -96,11 +100,11 @@ final class ApproveWaiveTest extends AbstractCommandHandlerTestCase
             ->with($user)
             ->once()
             ->andReturnSelf()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($transactionId)
             ->getMock();
 
-        $fee->shouldReceive('getOutstandingWaiveTransaction')
+        $fee->shouldReceive('getOutstandingWaiveTransaction')->withNoArgs()
             ->once()
             ->andReturn($transaction);
 
@@ -111,7 +115,8 @@ final class ApproveWaiveTest extends AbstractCommandHandlerTestCase
             ->andReturn($fee)
             ->shouldReceive('save')
             ->with($fee)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result1 = new Result();
         $expectedData = ['id' => $feeId];
@@ -121,14 +126,14 @@ final class ApproveWaiveTest extends AbstractCommandHandlerTestCase
 
         $this->assertInstanceOf(Result::class, $result);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'fee' => $feeId,
                 'transaction' => $transactionId,
             ],
             $result->getIds()
         );
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Fee updated',
                 'Waive transaction updated',
@@ -136,7 +141,7 @@ final class ApproveWaiveTest extends AbstractCommandHandlerTestCase
             $result->getMessages()
         );
 
-        $this->assertEquals($this->mapRefdata(FeeEntity::STATUS_PAID), $fee->getFeeStatus());
+        $this->assertSame($this->mapRefdata(FeeEntity::STATUS_PAID), $fee->getFeeStatus());
     }
 
     public function testHandleCommandApproveWaiveError(): void
@@ -160,7 +165,7 @@ final class ApproveWaiveTest extends AbstractCommandHandlerTestCase
             ->once()
             ->andReturn($fee);
 
-        $fee->shouldReceive('getOutstandingWaiveTransaction')
+        $fee->shouldReceive('getOutstandingWaiveTransaction')->withNoArgs()
             ->once()
             ->andReturn(false);
 

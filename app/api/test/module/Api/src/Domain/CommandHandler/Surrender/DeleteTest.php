@@ -49,7 +49,8 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $this->repoMap['Surrender']
             ->shouldReceive('delete')
             ->with(m::type(SurrenderEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 

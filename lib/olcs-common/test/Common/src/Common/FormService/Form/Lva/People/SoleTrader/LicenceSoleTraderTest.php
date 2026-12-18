@@ -6,7 +6,7 @@ namespace CommonTest\FormService\Form\Lva\People\SoleTrader;
 
 use Common\FormService\FormServiceManager;
 use Common\Service\Lva\PeopleLvaService;
-use Common\Service\Lva\VariationLvaService;
+use Common\FormService\Form\Lva\Licence as LicenceFormService;
 use Laminas\Form\ElementInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
@@ -29,10 +29,10 @@ final class LicenceSoleTraderTest extends MockeryTestCase
         $this->formHelper = m::mock(\Common\Service\Helper\FormHelperService::class);
         $authService = m::mock(AuthorizationService::class);
         $this->peopleLvaService = m::mock(PeopleLvaService::class);
-        $this->mockLicenceService = m::mock(VariationLvaService::class);
+        $this->mockLicenceService = m::mock(LicenceFormService::class);
         $fsl = m::mock(FormServiceManager::class)->makePartial();
 
-        $fsl->shouldReceive('get')
+        $fsl->expects('get')
             ->with('lva-licence')
             ->andReturn($this->mockLicenceService);
 
@@ -50,17 +50,18 @@ final class LicenceSoleTraderTest extends MockeryTestCase
         $params['canModify'] = true;
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('has')->with('disqualify')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('disqualify');
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('disqualify')->andReturn(true);
+        $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('disqualify')->andReturnNull();
 
         $form = m::mock(\Common\Form\Form::class);
 
         $this->mockLicenceService->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->with($form)
+            ->andReturnNull();
 
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->expects('has')->with('form-actions')->andReturn(true);
+        $form->expects('get')->with('form-actions')->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\SoleTrader')
@@ -80,18 +81,21 @@ final class LicenceSoleTraderTest extends MockeryTestCase
         ];
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('get->setValue')
+        $get = m::mock();
+        $formActions->shouldAllowMockingMethod('get')->expects('get')->with('disqualify')->andReturn($get);
+        $get->shouldReceive('setValue')
             ->once()
-            ->with('foo');
+            ->with('foo')
+            ->andReturnNull();
 
-        $form = m::mock();
+        $form = m::mock(\Common\Form\Form::class);
 
         $this->mockLicenceService->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->with($form)
+            ->andReturnNull();
 
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->expects('get')->with('form-actions')->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\SoleTrader')
@@ -112,18 +116,21 @@ final class LicenceSoleTraderTest extends MockeryTestCase
         ];
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('get->setValue')
+        $get = m::mock();
+        $formActions->shouldAllowMockingMethod('get')->expects('get')->with('disqualify')->andReturn($get);
+        $get->shouldReceive('setValue')
             ->once()
-            ->with('foo');
+            ->with('foo')
+            ->andReturnNull();
 
         $form = m::mock(Form::class);
 
         $this->mockLicenceService->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->with($form)
+            ->andReturnNull();
 
-        $form->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $form->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $form->expects('get')->with('form-actions')->andReturn($formActions);
 
         $this->formHelper->shouldReceive('createForm')->once()
             ->with('Lva\SoleTrader')
@@ -132,7 +139,8 @@ final class LicenceSoleTraderTest extends MockeryTestCase
         ;
         $this->peopleLvaService->shouldReceive('lockPersonForm')
             ->once()
-            ->with($form, 'bar');
+            ->with($form, 'bar')
+            ->andReturnNull();
 
         $this->sut->getForm($params);
     }

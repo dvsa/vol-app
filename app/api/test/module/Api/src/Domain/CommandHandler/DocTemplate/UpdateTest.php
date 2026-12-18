@@ -116,16 +116,18 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
                 $command->getSuppressFromOp(),
                 m::type(Entity\Letter\LetterType::class)
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $docTemplate->shouldReceive('setLetterType')
             ->with(m::type(Entity\Letter\LetterType::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $document = m::mock(DocumentEntity::class)->makePartial();
         $document->setId(222);
 
-        $docTemplate->shouldReceive('getDocument')
+        $docTemplate->shouldReceive('getDocument')->withNoArgs()
             ->andReturn($document)
             ->once();
 
@@ -139,15 +141,16 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
 
         $docTemplate->shouldReceive('updateDocument')
             ->with(m::type(DocumentEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->mockedSmServices['FileUploader']
             ->shouldReceive('upload')
             ->once()
             ->andReturnUsing(
-                function ($fileName, DsFile $file) {
+                function (string $fileName, DsFile $file) {
                     $this->assertSame(self::IDENTIFIER, $fileName);
-                    $this->assertEquals(self::BODY, $file->getContent());
+                    $this->assertSame(self::BODY, $file->getContent());
 
                     $file->setIdentifier(self::IDENTIFIER);
 
@@ -158,11 +161,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $user = m::mock(Entity\User\User::class)->makePartial();
         $user->setId(self::USER_ID);
 
-        $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser')
-            ->andReturn($user);
-
-        $this->sut->shouldReceive('getCurrentUser')
+        $this->sut->expects('getCurrentUser')->withNoArgs()
             ->andReturn(self::USER_ID);
 
         $result = new Result();

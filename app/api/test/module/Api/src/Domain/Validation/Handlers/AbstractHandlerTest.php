@@ -53,7 +53,7 @@ final class AbstractHandlerTest extends AbstractHandlerTestCase
 
         $this->setIsValid('isOwner', [$organisationProvider], true);
 
-        $this->assertEquals(true, $this->sut->isOwner($organisationProvider));
+        $this->assertSame(true, $this->sut->isOwner($organisationProvider));
     }
 
     public function testCallMissing(): void

@@ -10,17 +10,14 @@ use Dvsa\OlcsTest\Api\Entity\Organisation\OrganisationBuilder;
 use Dvsa\OlcsTest\Builder\BuilderInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 
-class LicenceBuilder implements BuilderInterface
+final class LicenceBuilder implements BuilderInterface
 {
     protected const AN_ID = 1;
     protected const ANOTHER_ID = 2;
     protected const NO_EXTRA_HGVS = 0;
     protected const ONE_VEHICLE = 1;
 
-    /**
-     * @var Licence
-     */
-    protected $instance;
+    private Licence $instance;
 
     /**
      * @param int|null $id

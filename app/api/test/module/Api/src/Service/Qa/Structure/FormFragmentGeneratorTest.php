@@ -39,18 +39,18 @@ final class FormFragmentGeneratorTest extends MockeryTestCase
         $qaContext2 = m::mock(QaContext::class);
 
         $qaContextFactory = m::mock(QaContextFactory::class);
-        $qaContextFactory->shouldReceive('create')
+        $qaContextFactory->expects('create')
             ->with($applicationStepEntity1, $irhpApplicationEntity)
             ->andReturn($qaContext1);
-        $qaContextFactory->shouldReceive('create')
+        $qaContextFactory->expects('create')
             ->with($applicationStepEntity2, $irhpApplicationEntity)
             ->andReturn($qaContext2);
 
         $applicationStepGenerator = m::mock(ApplicationStepGenerator::class);
-        $applicationStepGenerator->shouldReceive('generate')
+        $applicationStepGenerator->expects('generate')
             ->with($qaContext1, ElementContainer::FORM_FRAGMENT)
             ->andReturn($applicationStep1);
-        $applicationStepGenerator->shouldReceive('generate')
+        $applicationStepGenerator->expects('generate')
             ->with($qaContext2, ElementContainer::FORM_FRAGMENT)
             ->andReturn($applicationStep2);
 
@@ -58,14 +58,16 @@ final class FormFragmentGeneratorTest extends MockeryTestCase
         $formFragment->shouldReceive('addApplicationStep')
             ->with($applicationStep1)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $formFragment->shouldReceive('addApplicationStep')
             ->with($applicationStep2)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $formFragmentFactory = m::mock(FormFragmentFactory::class);
-        $formFragmentFactory->shouldReceive('create')
+        $formFragmentFactory->expects('create')
             ->withNoArgs()
             ->andReturn($formFragment);
 

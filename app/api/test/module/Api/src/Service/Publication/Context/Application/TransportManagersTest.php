@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Entity\Tm\TransportManagerApplication as TransportManagerAppli
 use Dvsa\Olcs\Api\Service\Publication\Context\Application\TransportManagers;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Application\Application;
 
 /**
  * Class TransportManagersTest
@@ -20,7 +21,9 @@ final class TransportManagersTest extends MockeryTestCase
     public function testProvideEmpty(): void
     {
         $publicationLink = m::mock(PublicationLink::class);
-        $publicationLink->shouldReceive('getApplication->getTransportManagers')
+        $application = m::mock(Application::class);
+        $publicationLink->expects('getApplication')->withNoArgs()->andReturn($application);
+        $application->expects('getTransportManagers')->withNoArgs()
             ->andReturn(new ArrayCollection());
 
         $sut = new TransportManagers(m::mock(\Dvsa\Olcs\Api\Domain\QueryHandlerManager::class));
@@ -40,7 +43,9 @@ Test the application transport managers filter')]
         $tma3 = $this->setupTransportManagerApplication('Nancy', 'Reagan', 'U');
 
         $publicationLink = m::mock(PublicationLink::class);
-        $publicationLink->shouldReceive('getApplication->getTransportManagers')
+        $application = m::mock(Application::class);
+        $publicationLink->expects('getApplication')->withNoArgs()->andReturn($application);
+        $application->expects('getTransportManagers')->withNoArgs()
             ->andReturn(new ArrayCollection([$tma1, $tma2, $tma3]));
 
         $sut = new TransportManagers(m::mock(\Dvsa\Olcs\Api\Domain\QueryHandlerManager::class));

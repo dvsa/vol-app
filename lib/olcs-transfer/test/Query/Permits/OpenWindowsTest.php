@@ -11,10 +11,10 @@ use Dvsa\Olcs\Transfer\Query\Permits\OpenWindows;
  */
 final class OpenWindowsTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $query = OpenWindows::create(['permitType' => 1]);
 
-        $this->assertEquals(1, $query->getPermitType());
+        $this->assertSame(1, $query->getPermitType());
     }
 }

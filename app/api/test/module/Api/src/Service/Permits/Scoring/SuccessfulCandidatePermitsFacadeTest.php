@@ -20,15 +20,15 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class SuccessfulCandidatePermitsFacadeTest extends MockeryTestCase
 {
-    private $candidatePermits;
+    private array $candidatePermits;
 
-    private $successfulCandidatePermitsGenerator;
+    private SuccessfulCandidatePermitsGenerator&m\MockInterface $successfulCandidatePermitsGenerator;
 
-    private $successfulCandidatePermitsWriter;
+    private SuccessfulCandidatePermitsWriter&m\MockInterface $successfulCandidatePermitsWriter;
 
-    private $successfulCandidatePermitsLogger;
+    private SuccessfulCandidatePermitsLogger&m\MockInterface $successfulCandidatePermitsLogger;
 
-    private $successfulCandidatePermitsFacade;
+    private SuccessfulCandidatePermitsFacade $successfulCandidatePermitsFacade;
 
     #[\Override]
     public function setUp(): void
@@ -77,11 +77,11 @@ final class SuccessfulCandidatePermitsFacadeTest extends MockeryTestCase
             ]
         ];
 
-        $this->successfulCandidatePermitsGenerator->shouldReceive('generate')
+        $this->successfulCandidatePermitsGenerator->expects('generate')
             ->with($this->candidatePermits, $stockId, $quotaRemaining)
             ->andReturn($generatedCandidatePermits);
 
-        $this->assertEquals(
+        $this->assertSame(
             $generatedCandidatePermits,
             $this->successfulCandidatePermitsFacade->generate($this->candidatePermits, $stockId, $quotaRemaining)
         );
@@ -91,7 +91,8 @@ final class SuccessfulCandidatePermitsFacadeTest extends MockeryTestCase
     {
         $this->successfulCandidatePermitsWriter->shouldReceive('write')
             ->with($this->candidatePermits)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->successfulCandidatePermitsFacade->write($this->candidatePermits);
     }
@@ -102,7 +103,8 @@ final class SuccessfulCandidatePermitsFacadeTest extends MockeryTestCase
 
         $this->successfulCandidatePermitsLogger->shouldReceive('log')
             ->with($this->candidatePermits, $result)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->successfulCandidatePermitsFacade->log($this->candidatePermits, $result);
     }

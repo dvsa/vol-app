@@ -63,7 +63,7 @@ final class DisqualifyUrlTest extends MockeryTestCase
         $this->permissionService->expects('isInternalReadOnly')->withNoArgs()->andReturnTrue();
         $data = ['disqualificationStatus' => 'foo>'];
 
-        $this->assertEquals('foo&gt;', $this->sut->format($data));
+        $this->assertSame('foo&gt;', $this->sut->format($data));
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
@@ -72,28 +72,28 @@ final class DisqualifyUrlTest extends MockeryTestCase
         $mockParams = m::mock(ParametersInterface::class);
         $mockParams->expects('toArray')->withNoArgs()->andReturn(['foo' => 'bar']);
 
-        $this->request->shouldReceive('getQuery')->withNoArgs()->andReturn($mockParams);
+        $this->request->expects('getQuery')->withNoArgs()->andReturn($mockParams);
 
         $this->router->expects('match')->with($this->request)->andReturn($this->mockRouteMatch);
 
         $this->permissionService->expects('isInternalReadOnly')->withNoArgs()->andReturnFalse();
 
         $this->mockRouteMatch
-            ->shouldReceive('getMatchedRouteName')
+            ->shouldReceive('getMatchedRouteName')->withNoArgs()
             ->andReturn($routeMatch)
             ->once()
-            ->shouldReceive('getParams')
+            ->shouldReceive('getParams')->withNoArgs()
             ->andReturn($params)
             ->once();
 
         if ($expectedRoute !== null) {
             $this->urlHelper
-                ->shouldReceive('fromRoute')
+                ->expects('fromRoute')
                 ->with($expectedRoute, $expectedRouteParams, ['query' => ['foo' => 'bar']], true)
                 ->andReturn('the_url');
         }
 
-        $this->assertEquals($expectedLink, $this->sut->format($data, []));
+        $this->assertSame($expectedLink, $this->sut->format($data, []));
     }
 
     public static function provider(): \Iterator

@@ -31,18 +31,18 @@ final class ApplicationPeopleAdapterTest extends MockeryTestCase
 
         $mockResp = m::mock(Response::class);
         $mockResp
-            ->shouldReceive('isOk')->andReturn(true)
-            ->shouldReceive('getResult')->andReturn($data);
+            ->expects('isOk')->withNoArgs()->andReturn(true)
+            ->shouldReceive('getResult')->withNoArgs()->once()->andReturn($data);
 
         /** @var ApplicationPeopleAdapter | m\MockInterface $sut */
         $sut = m::mock(ApplicationPeopleAdapter::class)
             ->makePartial()
             ->shouldAllowMockingProtectedMethods();
-        $sut->shouldReceive('handleQuery')->andReturn($mockResp);
+        $sut->expects('handleQuery')->andReturn($mockResp);
 
         $sut->loadPeopleData(AbstractController::LVA_LIC, 999);
 
-        $this->assertEquals($expect, $sut->canModify());
+        $this->assertSame($expect, $sut->canModify());
     }
 
     /**

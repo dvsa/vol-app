@@ -79,11 +79,13 @@ final class NoOfPermitsFieldsetPopulatorTest extends MockeryTestCase
         $fieldset->shouldReceive('add')
             ->with($expectedText1AddParams)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $fieldset->shouldReceive('add')
             ->with($expectedText2AddParams)
             ->once()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $noOfPermitsFieldsetPopulator = new NoOfPermitsFieldsetPopulator();
         $noOfPermitsFieldsetPopulator->populate($form, $fieldset, $options);

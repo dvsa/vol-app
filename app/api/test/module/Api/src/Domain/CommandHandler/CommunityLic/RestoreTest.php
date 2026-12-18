@@ -24,6 +24,7 @@ use Dvsa\Olcs\Transfer\Command\CommunityLic\Restore as Cmd;
 use Dvsa\Olcs\Api\Entity\CommunityLic\CommunityLic as CommunityLicEntity;
 use Dvsa\Olcs\Api\Domain\Command\Licence\UpdateTotalCommunityLicences as UpdateTotalCommunityLicencesCmd;
 use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * Restore Test
@@ -56,10 +57,10 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
         parent::initReferences();
     }
 
-    protected function mockDeleteSuspensions(mixed $ids): void
+    private function mockDeleteSuspensions(mixed $ids): void
     {
         $mockSuspension = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(2)
             ->once()
             ->getMock();
@@ -71,6 +72,7 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('delete')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['CommunityLicSuspensionReason']
@@ -80,13 +82,14 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('delete')
             ->with('suspensionReason')
-            ->once();
+            ->once()
+            ->andReturnNull();
     }
 
-    protected function mockDeleteWithdrawals(mixed $ids): void
+    private function mockDeleteWithdrawals(mixed $ids): void
     {
         $mockWithdrawal = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(2)
             ->once()
             ->getMock();
@@ -98,6 +101,7 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('delete')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $this->repoMap['CommunityLicWithdrawalReason']
@@ -107,7 +111,8 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
             ->once()
             ->shouldReceive('delete')
             ->with('withdrawalReason')
-            ->once();
+            ->once()
+            ->andReturnNull();
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('statusProvider')]
@@ -124,10 +129,10 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockOfficeCopy = m::mock()
-            ->shouldReceive('getStatus')
+            ->shouldReceive('getStatus')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(CommunityLicEntity::STATUS_ACTIVE)
                 ->once()
                 ->getMock()
@@ -136,20 +141,21 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
             ->getMock();
 
         $mockCommunityLicence = m::mock(CommunityLicEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn(10)
             ->once()
-            ->shouldReceive('getSpecifiedDate')
+            ->shouldReceive('getSpecifiedDate')->withNoArgs()
             ->andReturn($specifiedDate)
             ->twice()
             ->shouldReceive('changeStatusAndExpiryDate')
             ->with($this->refData[$status], null)
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $communityLic = null;
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('hasCommunityLicenceOfficeCopy')
             ->with($communityLicenceIds)
             ->andReturn(false)
@@ -203,8 +209,8 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
         ];
 
         $result = $this->sut->handleCommand($command);
-        $this->assertEquals($expected, $result->toArray());
-        $this->assertEquals($specifiedDate, $communityLic->getSpecifiedDate());
+        $this->assertSame($expected, $result->toArray());
+        $this->assertSame($specifiedDate, $communityLic->getSpecifiedDate());
     }
 
     public static function statusProvider(): \Iterator
@@ -228,10 +234,10 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockOfficeCopy = m::mock()
-            ->shouldReceive('getStatus')
+            ->shouldReceive('getStatus')->withNoArgs()
             ->andReturn(
                 m::mock()
-                ->shouldReceive('getId')
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(CommunityLicEntity::STATUS_WITHDRAWN)
                 ->once()
                 ->getMock()
@@ -239,7 +245,7 @@ final class RestoreTest extends AbstractCommandHandlerTestCase
             ->once()
             ->getMock();
 
-        $mockLicence = m::mock()
+        $mockLicence = m::mock(Licence::class)
             ->shouldReceive('hasCommunityLicenceOfficeCopy')
             ->with($communityLicenceIds)
             ->andReturn(false)

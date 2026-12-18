@@ -30,7 +30,7 @@ final class Text3Test extends MockeryTestCase
         $sut->process($publicationLink, new ImmutableArrayObject($input));
 
         $expectedString = "LICENCE_ADDRESS\nBUS_NOTE";
-        $this->assertEquals($expectedString, $publicationLink->getText3());
+        $this->assertSame($expectedString, $publicationLink->getText3());
     }
 
     public function testProcessMinData(): void
@@ -46,6 +46,6 @@ final class Text3Test extends MockeryTestCase
         $sut->process($publicationLink, new ImmutableArrayObject($input));
 
         $expectedString = "LICENCE_ADDRESS";
-        $this->assertEquals($expectedString, $publicationLink->getText3());
+        $this->assertSame($expectedString, $publicationLink->getText3());
     }
 }

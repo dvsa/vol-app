@@ -18,6 +18,7 @@ use Dvsa\Olcs\Api\Entity\System\Sla;
 use Dvsa\Olcs\Api\Domain\Util\TimeProcessorBuilder;
 use Dvsa\Olcs\Api\Domain\Repository\PublicHoliday as PublicHolidayRepo;
 use Olcs\Logging\Log\Logger;
+use DateTime;
 
 /**
  * SlaCalculator Test
@@ -26,8 +27,8 @@ use Olcs\Logging\Log\Logger;
  */
 final class SlaCalculatorTest extends MockeryTestCase
 {
-    public $publicHolidayRepo;
-    public $dateTimeProcessor;
+    public PublicHolidayRepo&m\MockInterface $publicHolidayRepo;
+    public TimeProcessorBuilder $dateTimeProcessor;
     public function setUp(): void
     {
         Logger::setLogger(new \Psr\Log\NullLogger());
@@ -62,7 +63,7 @@ final class SlaCalculatorTest extends MockeryTestCase
 
         $this->publicHolidayRepo->shouldReceive('fetchBetweenByTa')
             ->andReturnUsing(
-                fn($startDate, $endDate, $trafficArea) => $this->generateSelectPublicHolidaysArray($startDate, $endDate)
+                fn(DateTime $startDate, DateTime $endDate, TrafficArea $trafficArea) => $this->generateSelectPublicHolidaysArray($startDate, $endDate)
             );
 
         $ta = $this->generateTa($trafficArea);
@@ -72,7 +73,7 @@ final class SlaCalculatorTest extends MockeryTestCase
 
         $result = $slaCalculator->applySla($date, $sla, $ta);
 
-        $this->assertEquals($expected, $result->format('Y-m-d'));
+        $this->assertSame($expected, $result->format('Y-m-d'));
     }
 
     private function generateTa(mixed $trafficArea): mixed

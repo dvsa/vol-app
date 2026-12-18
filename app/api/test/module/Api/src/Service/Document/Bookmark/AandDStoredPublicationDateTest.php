@@ -14,7 +14,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class AandDStoredPublicationDateTest extends MockeryTestCase
 {
-    protected $sut;
+    private AandDStoredPublicationDate $sut;
 
     #[\Override]
     public function setUp(): void
@@ -32,7 +32,7 @@ final class AandDStoredPublicationDateTest extends MockeryTestCase
     public function testRender(mixed $data, mixed $result): void
     {
         $this->sut->setData($data);
-        $this->assertEquals($result, $this->sut->render());
+        $this->assertSame($result, $this->sut->render());
     }
 
     public static function publicationsProvider(): \Iterator

@@ -37,13 +37,13 @@ final class CpidOrganisationTest extends QueryHandlerTestCase
         $query = Qry::create(['cpid' => 1]);
 
         $mockCpid = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->once()
             ->andReturn(['foo' => 'bar'])
             ->getMock();
 
         $this->repoMap['Organisation']
-            ->shouldReceive('fetchByStatusPaginated')
+            ->expects('fetchByStatusPaginated')
             ->with($query)
             ->andReturn(
                 [
@@ -53,7 +53,7 @@ final class CpidOrganisationTest extends QueryHandlerTestCase
             )
             ->getMock();
 
-        $this->assertEquals(
+        $this->assertSame(
             $this->sut->handleQuery($query),
             [
                 'result' => [['foo' => 'bar']],

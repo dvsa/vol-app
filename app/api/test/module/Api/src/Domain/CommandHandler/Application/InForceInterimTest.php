@@ -89,17 +89,17 @@ final class InForceInterimTest extends AbstractCommandHandlerTestCase
 
         $lv->setInterimApplication($application);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command)
             ->andReturn($application)
             ->shouldReceive('save')
-            ->with($application);
+            ->with($application)->once()->andReturnNull();
 
         $this->repoMap['GoodsDisc']->shouldReceive('save')
             ->once()
             ->andReturnUsing(
                 function (GoodsDisc $gd) use ($lv) {
-                    $this->assertEquals('Y', $gd->getIsInterim());
+                    $this->assertSame('Y', $gd->getIsInterim());
                     $this->assertSame($lv, $gd->getLicenceVehicle());
                 }
             );
@@ -144,7 +144,7 @@ final class InForceInterimTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
         // Assertions
 

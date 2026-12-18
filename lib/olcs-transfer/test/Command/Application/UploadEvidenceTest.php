@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Application\UploadEvidence;
  */
 final class UploadEvidenceTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $oc1 = [
             'aocId' => 1,
@@ -27,8 +27,8 @@ final class UploadEvidenceTest extends \PHPUnit\Framework\TestCase
 
         $command = UploadEvidence::create($data);
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals([$oc1], $command->getOperatingCentres());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame([$oc1], $command->getOperatingCentres());
         $this->assertTrue($command->getFinancialEvidence());
         $this->assertTrue($command->getSupportingEvidence());
     }

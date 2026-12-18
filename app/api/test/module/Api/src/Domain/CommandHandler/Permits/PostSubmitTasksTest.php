@@ -22,7 +22,7 @@ final class PostSubmitTasksTest extends AbstractCommandHandlerTestCase
 
     public const int IRHP_APPLICATION_ID = 100;
 
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
     public function setUp(): void
     {
@@ -41,7 +41,7 @@ final class PostSubmitTasksTest extends AbstractCommandHandlerTestCase
 
     public function testHandleCommandForIrhpWithoutAppSubmittedEmail(): void
     {
-        $this->irhpApplication->shouldReceive('getAppSubmittedEmailCommand')
+        $this->irhpApplication->expects('getAppSubmittedEmailCommand')->withNoArgs()
             ->andReturn(null);
 
         $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
@@ -51,7 +51,8 @@ final class PostSubmitTasksTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['PermitsCandidatePermitsIrhpCandidatePermitsCreator']->shouldReceive('createIfRequired')
             ->with($this->irhpApplication)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             IrhpApplicationSnapshotCmd::class,
@@ -70,7 +71,7 @@ final class PostSubmitTasksTest extends AbstractCommandHandlerTestCase
             )
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Snapshot created'
             ],
@@ -80,7 +81,7 @@ final class PostSubmitTasksTest extends AbstractCommandHandlerTestCase
 
     public function testHandleCommandForIrhpWithAppSubmittedEmail(): void
     {
-        $this->irhpApplication->shouldReceive('getAppSubmittedEmailCommand')
+        $this->irhpApplication->expects('getAppSubmittedEmailCommand')->withNoArgs()
             ->andReturn(SendEcmtShortTermAppSubmittedCmd::class);
 
         $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
@@ -90,7 +91,8 @@ final class PostSubmitTasksTest extends AbstractCommandHandlerTestCase
 
         $this->mockedSmServices['PermitsCandidatePermitsIrhpCandidatePermitsCreator']->shouldReceive('createIfRequired')
             ->with($this->irhpApplication)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             IrhpApplicationSnapshotCmd::class,
@@ -116,7 +118,7 @@ final class PostSubmitTasksTest extends AbstractCommandHandlerTestCase
             )
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Snapshot created'
             ],

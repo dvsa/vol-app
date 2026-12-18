@@ -13,6 +13,8 @@ use Olcs\Listener\RouteParam\BusRegMarker;
 use Mockery as m;
 use Olcs\Listener\RouteParams;
 use Olcs\Service\Marker\MarkerService;
+use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
+use Common\Service\Cqrs\Response;
 
 final class BusRegMarkerTest extends TestCase
 {
@@ -36,14 +38,15 @@ final class BusRegMarkerTest extends TestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onBusRegMarker';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
 
-    protected function setupBusRegMarker(mixed $id, mixed $busRegData): void
+    private function setupBusRegMarker(mixed $id, mixed $busRegData): void
     {
-        $mockAnnotationBuilder = m::mock();
+        $mockAnnotationBuilder = m::mock(AnnotationBuilder::class);
         $mockQueryService  = m::mock();
 
         $mockAnnotationBuilder->shouldReceive('createQuery')->once()->andReturnUsing(
@@ -53,7 +56,7 @@ final class BusRegMarkerTest extends TestCase
             }
         );
 
-        $mockResult = m::mock();
+        $mockResult = m::mock(Response::class);
         if ($busRegData === false) {
             $mockResult->shouldReceive('isOk')->with()->once()->andReturn(false);
         } else {
@@ -77,7 +80,7 @@ final class BusRegMarkerTest extends TestCase
 
         $this->setupBusRegMarker($busRegId, $busReg);
 
-        $mockMarkerService->shouldReceive('addData')->with('busReg', $busReg);
+        $mockMarkerService->expects('addData')->with('busReg', $busReg)->andReturnNull();
 
         $routeParam = new RouteParam();
         $routeParam->setValue($busRegId);
@@ -110,9 +113,9 @@ final class BusRegMarkerTest extends TestCase
         $mockMarkerService = m::mock(MarkerService::class);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('TransferAnnotationBuilder')->andReturn($mockTransferAnnotationBuilder);
-        $mockSl->shouldReceive('get')->with('QueryService')->andReturn($mockQueryService);
-        $mockSl->shouldReceive('get')->with(MarkerService::class)->andReturn($mockMarkerService);
+        $mockSl->expects('get')->with('TransferAnnotationBuilder')->andReturn($mockTransferAnnotationBuilder);
+        $mockSl->expects('get')->with('QueryService')->andReturn($mockQueryService);
+        $mockSl->expects('get')->with(MarkerService::class)->andReturn($mockMarkerService);
 
         $service = $this->sut->__invoke($mockSl, BusRegMarker::class);
 

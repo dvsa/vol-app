@@ -9,8 +9,7 @@ use Dvsa\Olcs\Api\Service\Lva\RestrictionService;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Service\Lva\RestrictionService::class)]
 final class RestrictionServiceTest extends \PHPUnit\Framework\TestCase
 {
-    /** @var  RestrictionService */
-    protected $helper;
+    private RestrictionService $helper;
 
     /**
      * Setup the helper
@@ -30,7 +29,7 @@ final class RestrictionServiceTest extends \PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpTestIsRestrictionSatisfied')]
     public function testIsRestrictionSatisfied(mixed $restrictions, mixed $accessKeys, mixed $expected, mixed $ref = null): void
     {
-        $this->assertEquals($expected, $this->helper->isRestrictionSatisfied($restrictions, $accessKeys, $ref));
+        $this->assertSame($expected, $this->helper->isRestrictionSatisfied($restrictions, $accessKeys, $ref));
     }
 
     /**
@@ -43,7 +42,7 @@ final class RestrictionServiceTest extends \PHPUnit\Framework\TestCase
         //  check callable
         yield [
             'restrictions' => function ($arg) {
-                static::assertEquals('unit_Ref', $arg);
+                static::assertSame('unit_Ref', $arg);
 
                 return 'EXPECTED';
             },

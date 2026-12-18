@@ -23,8 +23,8 @@ final class CurrentUserFactoryTest extends TestCase
         ];
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with(AuthorizationService::class)->andReturn($mockAuth);
-        $mockSl->shouldReceive('get')->with('Config')->andReturn($config);
+        $mockSl->expects('get')->with(AuthorizationService::class)->andReturn($mockAuth);
+        $mockSl->expects('get')->with('Config')->andReturn($config);
         $sut = new CurrentUserFactory();
         $service = $sut->__invoke($mockSl, CurrentUser::class);
 
@@ -41,7 +41,7 @@ final class CurrentUserFactoryTest extends TestCase
         ];
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('Config')->andReturn($config);
+        $mockSl->expects('get')->with('Config')->andReturn($config);
         $sut = new CurrentUserFactory();
         $sut->__invoke($mockSl, CurrentUser::class);
     }

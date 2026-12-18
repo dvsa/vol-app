@@ -8,6 +8,7 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\Application\DeleteTaxiPhv as CommandHand
 use Dvsa\Olcs\Transfer\Command\Application\DeleteTaxiPhv as Command;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Doctrine\Common\Collections\ArrayCollection;
 
 /**
  * DeleteTaxiPhvTest
@@ -43,7 +44,9 @@ final class DeleteTaxiPhvTest extends AbstractCommandHandlerTestCase
 
         $mockLicence = m::mock(\Dvsa\Olcs\Api\Entity\Licence\Licence::class)->makePartial();
         $mockLicence->setTrafficArea('FOO');
-        $mockLicence->shouldReceive('getPrivateHireLicences->isEmpty')->andReturn(true);
+        $privateHireLicences = m::mock(ArrayCollection::class);
+        $mockLicence->expects('getPrivateHireLicences')->withNoArgs()->andReturn($privateHireLicences);
+        $privateHireLicences->expects('isEmpty')->withNoArgs()->andReturn(true);
 
         $mockApplication = m::mock(\Dvsa\Olcs\Api\Entity\Application\Application::class)->makePartial();
         $mockApplication->setId(323);

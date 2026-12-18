@@ -22,15 +22,14 @@ use Olcs\Controller\Lva\Factory\Adapter as AdapterFactory;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Controller\Lva\Factory\Adapter\LicenceTransportManagerAdapterFactory::class)]
 final class TransportManagerAdapterFactoryTest extends MockeryTestCase
 {
-    /** @var ContainerInterface|\Mockery\MockInterface */
-    protected $container;
+    private ContainerInterface&m\MockInterface $container;
 
     #[\Override]
     public function setUp(): void
     {
         $this->container = m::mock(ContainerInterface::class);
 
-        $closure = function ($class) {
+        $closure = function (string $class) {
             $map = [
                 AnnotationBuilder::class => m::mock(\Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder::class),
                 CachingQueryService::class => m::mock(\Common\Service\Cqrs\Query\CachingQueryService::class),

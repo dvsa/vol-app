@@ -32,37 +32,19 @@ final class IrhpPermitEntityTest extends EntityTester
     /**
      * @var Entity
      */
-    protected $sut;
+    private $sut;
 
-    /**
-     * @var DateTime
-     */
-    protected $issueDate;
+    private DateTime&m\MockInterface $issueDate;
 
-    /**
-     * @var RefData
-     */
-    protected $status;
+    private RefData $status;
 
-    /**
-     * @var int
-     */
-    protected $permitNumber;
+    private int $permitNumber;
 
-    /**
-     * @var IrhpPermitApplication
-     */
-    protected $irhpPermitApplication;
+    private IrhpPermitApplication&m\MockInterface $irhpPermitApplication;
 
-    /**
-     * @var IrhpPermitRange
-     */
-    protected $irhpPermitRange;
+    private IrhpPermitRange&m\MockInterface $irhpPermitRange;
 
-    /**
-     * @var IrhpCandidatePermit
-     */
-    protected $irhpCandidatePermit;
+    private IrhpCandidatePermit&m\MockInterface $irhpCandidatePermit;
 
     #[\Override]
     public function setUp(): void
@@ -76,9 +58,9 @@ final class IrhpPermitEntityTest extends EntityTester
         $this->irhpPermitRange = m::mock(IrhpPermitRange::class);
 
         $this->irhpCandidatePermit = m::mock(IrhpCandidatePermit::class);
-        $this->irhpCandidatePermit->shouldReceive('getIrhpPermitApplication')
+        $this->irhpCandidatePermit->expects('getIrhpPermitApplication')->withNoArgs()
             ->andReturn($this->irhpPermitApplication);
-        $this->irhpCandidatePermit->shouldReceive('getIrhpPermitRange')
+        $this->irhpCandidatePermit->expects('getIrhpPermitRange')->withNoArgs()
             ->andReturn($this->irhpPermitRange);
 
         $this->sut = Entity::createNew(
@@ -105,9 +87,6 @@ final class IrhpPermitEntityTest extends EntityTester
         $issueDate = m::mock(DateTime::class);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('generateIssueDate')
-            ->withNoArgs()
-            ->andReturn($issueDate);
 
         $irhpPermitRange = m::mock(IrhpPermitRange::class);
         $status = m::mock(RefData::class);
@@ -127,7 +106,7 @@ final class IrhpPermitEntityTest extends EntityTester
         $this->assertSame($issueDate, $entity->getIssueDate());
         $this->assertNull($entity->getExpiryDate());
         $this->assertSame($status, $entity->getStatus());
-        $this->assertEquals($permitNumber, $entity->getPermitNumber());
+        $this->assertSame($permitNumber, $entity->getPermitNumber());
     }
 
     public function testCreateForIrhpApplicationWithExpiry(): void
@@ -153,14 +132,14 @@ final class IrhpPermitEntityTest extends EntityTester
         $this->assertSame($issueDate, $entity->getIssueDate());
         $this->assertSame($expiryDate, $entity->getExpiryDate());
         $this->assertSame($status, $entity->getStatus());
-        $this->assertEquals($permitNumber, $entity->getPermitNumber());
+        $this->assertSame($permitNumber, $entity->getPermitNumber());
     }
 
     public function testGetPermitNumberWithPrefix(): void
     {
         $prefix = 'UK';
 
-        $this->irhpPermitRange->shouldReceive('getPrefix')
+        $this->irhpPermitRange->expects('getPrefix')->withNoArgs()
             ->andReturn($prefix);
 
         $this->assertSame('UK00431', $this->sut->getPermitNumberWithPrefix());
@@ -172,14 +151,14 @@ final class IrhpPermitEntityTest extends EntityTester
         $this->sut->setIssueDate($issueDate);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getValidFrom')
+        $irhpPermitStock->expects('getValidFrom')
             ->with(true)
             ->andReturn($validFrom);
 
-        $this->irhpPermitRange->shouldReceive('getIrhpPermitStock')
+        $this->irhpPermitRange->expects('getIrhpPermitStock')->withNoArgs()
             ->andReturn($irhpPermitStock);
 
-        $this->assertEquals($expected, $this->sut->getStartDate());
+        $this->assertSame($expected, $this->sut->getStartDate());
     }
 
     public static function dpGetStartDate(): \Iterator
@@ -213,18 +192,18 @@ final class IrhpPermitEntityTest extends EntityTester
         $this->sut->setIssueDate($now);
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getValidFrom')
+        $irhpPermitStock->expects('getValidFrom')
             ->with(true)
             ->andReturn(new DateTime('last year'));
 
-        $this->irhpPermitRange->shouldReceive('getPrefix')
+        $this->irhpPermitRange->expects('getPrefix')->withNoArgs()
             ->andReturn($prefix)
-            ->shouldReceive('getIrhpPermitStock')
+            ->shouldReceive('getIrhpPermitStock')->withNoArgs()->once()
             ->andReturn($irhpPermitStock);
 
         $this->sut->setExpiryDate($then);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'permitNumberWithPrefix' => 'UK00431',
                 'startDate' => $now,
@@ -245,7 +224,7 @@ final class IrhpPermitEntityTest extends EntityTester
 
         $this->sut->proceedToStatus(new RefData(Entity::STATUS_AWAITING_PRINTING));
 
-        $this->assertEquals(Entity::STATUS_AWAITING_PRINTING, $this->sut->getStatus()->getId());
+        $this->assertSame(Entity::STATUS_AWAITING_PRINTING, $this->sut->getStatus()->getId());
     }
 
     public static function dpProceedToAwaitingPrinting(): \Iterator
@@ -271,7 +250,7 @@ final class IrhpPermitEntityTest extends EntityTester
 
         $this->sut->proceedToStatus(new RefData(Entity::STATUS_PRINTING));
 
-        $this->assertEquals(Entity::STATUS_PRINTING, $this->sut->getStatus()->getId());
+        $this->assertSame(Entity::STATUS_PRINTING, $this->sut->getStatus()->getId());
     }
 
     public static function dpProceedToPrinting(): \Iterator
@@ -297,7 +276,7 @@ final class IrhpPermitEntityTest extends EntityTester
 
         $this->sut->proceedToStatus(new RefData(Entity::STATUS_PRINTED));
 
-        $this->assertEquals(Entity::STATUS_PRINTED, $this->sut->getStatus()->getId());
+        $this->assertSame(Entity::STATUS_PRINTED, $this->sut->getStatus()->getId());
     }
 
     public static function dpProceedToPrinted(): \Iterator
@@ -323,7 +302,7 @@ final class IrhpPermitEntityTest extends EntityTester
 
         $this->sut->proceedToStatus(new RefData(Entity::STATUS_ERROR));
 
-        $this->assertEquals(Entity::STATUS_ERROR, $this->sut->getStatus()->getId());
+        $this->assertSame(Entity::STATUS_ERROR, $this->sut->getStatus()->getId());
     }
 
     public static function dpProceedToError(): \Iterator
@@ -349,7 +328,7 @@ final class IrhpPermitEntityTest extends EntityTester
 
         $this->sut->proceedToStatus(new RefData(Entity::STATUS_TERMINATED));
 
-        $this->assertEquals(Entity::STATUS_TERMINATED, $this->sut->getStatus()->getId());
+        $this->assertSame(Entity::STATUS_TERMINATED, $this->sut->getStatus()->getId());
     }
 
     public static function dpProceedToTerminated(): \Iterator
@@ -376,7 +355,7 @@ final class IrhpPermitEntityTest extends EntityTester
     {
         $this->sut->getStatus()->setId($statusId);
 
-        $this->assertEquals($expected, $this->sut->isPending());
+        $this->assertSame($expected, $this->sut->isPending());
     }
 
     public static function dpIsPending(): \Iterator
@@ -396,7 +375,7 @@ final class IrhpPermitEntityTest extends EntityTester
     {
         $this->sut->getStatus()->setId($statusId);
 
-        $this->assertEquals($expected, $this->sut->isAwaitingPrinting());
+        $this->assertSame($expected, $this->sut->isAwaitingPrinting());
     }
 
     public static function dpIsAwaitingPrinting(): \Iterator
@@ -416,7 +395,7 @@ final class IrhpPermitEntityTest extends EntityTester
     {
         $this->sut->getStatus()->setId($statusId);
 
-        $this->assertEquals($expected, $this->sut->isPrinting());
+        $this->assertSame($expected, $this->sut->isPrinting());
     }
 
     public static function dpIsPrinting(): \Iterator
@@ -436,7 +415,7 @@ final class IrhpPermitEntityTest extends EntityTester
     {
         $this->sut->getStatus()->setId($statusId);
 
-        $this->assertEquals($expected, $this->sut->hasError());
+        $this->assertSame($expected, $this->sut->hasError());
     }
 
     public static function dpHasError(): \Iterator
@@ -474,7 +453,7 @@ final class IrhpPermitEntityTest extends EntityTester
 
         $this->sut->cease(new RefData($statusId));
 
-        $this->assertEquals(Entity::STATUS_CEASED, $this->sut->getStatus()->getId());
+        $this->assertSame(Entity::STATUS_CEASED, $this->sut->getStatus()->getId());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpIsCeased')]
@@ -482,7 +461,7 @@ final class IrhpPermitEntityTest extends EntityTester
     {
         $this->sut->getStatus()->setId($statusId);
 
-        $this->assertEquals($expected, $this->sut->isCeased());
+        $this->assertSame($expected, $this->sut->isCeased());
     }
 
     public static function dpIsCeased(): \Iterator
@@ -502,7 +481,7 @@ final class IrhpPermitEntityTest extends EntityTester
     {
         $this->sut->getStatus()->setId($statusId);
 
-        $this->assertEquals($expected, $this->sut->isTerminated());
+        $this->assertSame($expected, $this->sut->isTerminated());
     }
 
     public static function dpIsTerminated(): \Iterator
@@ -522,7 +501,7 @@ final class IrhpPermitEntityTest extends EntityTester
     {
         $this->sut->getStatus()->setId($statusId);
 
-        $this->assertEquals($expected, $this->sut->isValid());
+        $this->assertSame($expected, $this->sut->isValid());
     }
 
     public static function dpIsValid(): \Iterator
@@ -541,7 +520,7 @@ final class IrhpPermitEntityTest extends EntityTester
     public function testIsExpired(mixed $statusId, mixed $expected): void
     {
         $this->sut->getStatus()->setId($statusId);
-        $this->assertEquals($expected, $this->sut->isExpired());
+        $this->assertSame($expected, $this->sut->isExpired());
     }
 
     public static function dpIsExpired(): \Iterator
@@ -588,7 +567,7 @@ final class IrhpPermitEntityTest extends EntityTester
         $this->assertSame($newIrhpPermitRange, $replacedEntity->getIrhpPermitRange());
         $this->assertSame($oldEntity->getExpiryDate(), $replacedEntity->getExpiryDate());
         $this->assertSame($oldEntity->getStatus(), $replacedEntity->getStatus());
-        $this->assertEquals(785, $replacedEntity->getPermitNumber());
+        $this->assertSame(785, $replacedEntity->getPermitNumber());
     }
 
     public function testCreateReplacementNoExpiry(): void
@@ -600,8 +579,9 @@ final class IrhpPermitEntityTest extends EntityTester
         $permitNumber = 473;
         $stockValidTo = new DateTime('2200-10-10 10:10:10');
 
-        $irhpPermitRange
-            ->shouldReceive('getIrhpPermitStock->getValidTo')
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
+        $irhpPermitRange->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->shouldReceive('getValidTo')
             ->once()
             ->withNoArgs()
             ->andReturn($stockValidTo);
@@ -629,7 +609,7 @@ final class IrhpPermitEntityTest extends EntityTester
         $this->assertSame($newIrhpPermitRange, $replacedEntity->getIrhpPermitRange());
         $this->assertSame($stockValidTo, $replacedEntity->getExpiryDate());
         $this->assertSame($oldEntity->getStatus(), $replacedEntity->getStatus());
-        $this->assertEquals(555, $replacedEntity->getPermitNumber());
+        $this->assertSame(555, $replacedEntity->getPermitNumber());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpGetCeasedDate')]
@@ -645,7 +625,7 @@ final class IrhpPermitEntityTest extends EntityTester
         $this->irhpPermitRange->allows('getIrhpPermitStock')
             ->andReturn($irhpPermitStock);
 
-        $this->assertEquals($expected, $this->sut->getCeasedDate());
+        $this->assertSame($expected, $this->sut->getCeasedDate());
     }
 
     public static function dpGetCeasedDate(): \Iterator
@@ -670,10 +650,10 @@ final class IrhpPermitEntityTest extends EntityTester
         $expiryDate = m::mock(DateTime::class);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('generateExpiryDate')
+        $irhpPermitApplication->expects('generateExpiryDate')
             ->withNoArgs()
             ->andReturn($expiryDate);
-        $irhpPermitApplication->shouldReceive('generateIssueDate')
+        $irhpPermitApplication->expects('generateIssueDate')
             ->withNoArgs()
             ->andReturn($issueDate);
 

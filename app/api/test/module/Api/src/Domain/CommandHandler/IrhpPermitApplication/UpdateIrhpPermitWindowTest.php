@@ -49,23 +49,25 @@ final class UpdateIrhpPermitWindowTest extends AbstractCommandHandlerTestCase
         $irhpPermitApplication = m::mock(IrhpPermitApplicationEntity::class);
 
         $this->repoMap['IrhpPermitApplication']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['id'])
             ->andReturn($irhpPermitApplication);
 
         $this->repoMap['IrhpPermitWindow']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['irhpPermitWindow'])
             ->andReturn($irhpPermitWindow);
 
         $irhpPermitApplication->shouldReceive('updateIrhpPermitWindow')
             ->once()
-            ->with($irhpPermitWindow);
+            ->with($irhpPermitWindow)
+            ->andReturnNull();
 
         $this->repoMap['IrhpPermitApplication']
             ->shouldReceive('save')
             ->once()
-            ->with($irhpPermitApplication);
+            ->with($irhpPermitApplication)
+            ->andReturnNull();
 
         $irhpPermitApplication->shouldReceive('getId')
             ->once()
@@ -79,6 +81,6 @@ final class UpdateIrhpPermitWindowTest extends AbstractCommandHandlerTestCase
             'messages' => ['IrhpPermitApplication Updated']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

@@ -26,8 +26,11 @@ final class DocumentsTest extends QueryHandlerTestCase
         $this->mockRepo(Repository\Document::class, Repository\Document::class);
 
         $authService = m::mock(AuthorizationService::class);
-        $authService->allows('isGranted')->with(Permission::INTERNAL_USER, null)->andReturn(true);
-        $authService->allows('getIdentity->getUser->getId')->andReturn(self::USER_ID);
+        $identity = m::mock();
+        $authService->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $user = m::mock();
+        $identity->expects('getUser')->withNoArgs()->andReturn($user);
+        $user->allows('getId')->andReturn(self::USER_ID);
 
         $this->mockedSmServices = [
             CacheEncryption::class => m::mock(CacheEncryption::class),
@@ -45,9 +48,9 @@ final class DocumentsTest extends QueryHandlerTestCase
             ->andReturn([11, 12]);
 
         $first = m::mock(Document::class);
-        $first->expects('serialize')->andReturn(['id' => 12]);
+        $first->expects('serialize')->with([])->andReturn(['id' => 12]);
         $second = m::mock(Document::class);
-        $second->expects('serialize')->andReturn(['id' => 11]);
+        $second->expects('serialize')->with([])->andReturn(['id' => 11]);
 
         $this->repoMap[Repository\Document::class]
             ->expects('fetchUnassignedByIdsForUser')

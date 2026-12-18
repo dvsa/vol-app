@@ -58,6 +58,14 @@ abstract class EntityTester extends MockeryTestCase
         return $object;
     }
 
+    private function expectNothingToTest(): void
+    {
+        // Mockery expectations a subclass sets up in setUp() still count as assertions
+        if (\Mockery::getContainer()->mockery_getExpectationCount() === 0) {
+            $this->expectNotToPerformAssertions();
+        }
+    }
+
     public function testLifecycleCallbacks(): void
     {
         $classToTestName = $this->getClassToTestName();
@@ -68,24 +76,24 @@ abstract class EntityTester extends MockeryTestCase
         if (method_exists($entity, 'setCreatedOnBeforePersist')) {
             $tested = true;
             $entity->setCreatedOnBeforePersist();
-            $this->assertEquals(date('Y-m-d'), $entity->getCreatedOn()->format('Y-m-d'));
+            $this->assertSame(date('Y-m-d'), $entity->getCreatedOn()->format('Y-m-d'));
         }
 
         if (method_exists($entity, 'setLastModifiedOnBeforeUpdate')) {
             $tested = true;
             $entity->setLastModifiedOnBeforeUpdate();
-            $this->assertEquals(date('Y-m-d'), $entity->getLastModifiedOn()->format('Y-m-d'));
+            $this->assertSame(date('Y-m-d'), $entity->getLastModifiedOn()->format('Y-m-d'));
         }
 
         if ($tested === false) {
-            $this->assertTrue(true); // Mark the test as passed (None exist)
+            $this->expectNothingToTest();
         }
     }
 
     public function testGetDates(): void
     {
         if (empty($this->extraDateProperties)) {
-            $this->assertTrue(true); //nothing to test
+            $this->expectNothingToTest();
             return;
         }
 
@@ -103,7 +111,7 @@ abstract class EntityTester extends MockeryTestCase
 
             //add as a datetime
             $entity->$setMethod($dateTime);
-            $this->assertEquals($dateTime, $entity->$getMethod(true));
+            $this->assertSame($dateTime, $entity->$getMethod(true));
 
             //test when date is null
             $entity->$setMethod(null);
@@ -126,12 +134,12 @@ abstract class EntityTester extends MockeryTestCase
 
     public function testAddMethods(): void
     {
-        foreach ($this->getAddMethods() as $methodName) {
-            if ($methodName == null) {
-                $this->assertTrue(true); // Just mark the test as passed as there are no methods to test
-                continue;
-            }
+        $addMethods = array_filter($this->getAddMethods());
+        if ($addMethods === []) {
+            $this->expectNothingToTest();
+        }
 
+        foreach ($addMethods as $methodName) {
             $classToTestName = $this->getClassToTestName();
             $entity = $this->instantiate($classToTestName);
 

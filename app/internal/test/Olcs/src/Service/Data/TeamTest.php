@@ -10,13 +10,13 @@ use Dvsa\Olcs\Transfer\Query\Team\TeamListData as Qry;
 use Mockery as m;
 use Olcs\Service\Data\Team;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Common\Service\Cqrs\Response;
 
 final class TeamTest extends AbstractDataServiceTestCase
 {
     private Team $sut;
 
-    /** @var  m\MockInterface */
-    protected $flashMessengerHelper;
+    private FlashMessengerHelperService&m\MockInterface $flashMessengerHelper;
 
     protected function setUp(): void
     {
@@ -35,7 +35,7 @@ final class TeamTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('teamlist', $input);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(''));
+        $this->assertSame($expected, $this->sut->fetchListOptions(''));
     }
 
     public static function provideFetchListOptions(): \Iterator
@@ -60,18 +60,18 @@ final class TeamTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(true)
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()->twice()
             ->andReturn($results)
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchTeamListData());
-        $this->assertEquals($results['results'], $this->sut->fetchTeamListData());  //ensure data is cached
+        $this->assertSame($results['results'], $this->sut->fetchTeamListData());
+        $this->assertSame($results['results'], $this->sut->fetchTeamListData());  //ensure data is cached
     }
 
     public function testFetchLicenceDataWithError(): void
@@ -81,8 +81,8 @@ final class TeamTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->once()
             ->andReturn(false)
             ->getMock();
@@ -91,7 +91,8 @@ final class TeamTest extends AbstractDataServiceTestCase
 
         $this->flashMessengerHelper->shouldReceive('addErrorMessage')
             ->with('unknown-error')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->fetchTeamListData();
     }

@@ -10,24 +10,22 @@ use Common\FormService\Form\Lva\ConvictionsPenalties;
 use Common\RefData;
 use Common\Service\Helper\TranslationHelperService;
 use Common\Service\Helper\UrlHelperService;
-use Hamcrest\Matchers;
 use Laminas\Form\Element;
 use Laminas\Form\Element\Radio;
-use Laminas\Form\ElementInterface;
 use Laminas\Form\Fieldset;
 use Laminas\Form\Form;
 use Mockery as m;
+use Laminas\Form\FieldsetInterface;
 
 final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
 {
-    public $translator;
-    public $urlHelper;
+    public TranslationHelperService&m\MockInterface $translator;
+    public UrlHelperService&m\MockInterface $urlHelper;
     protected $classToTest = ConvictionsPenalties::class;
 
     protected $formName = 'Lva\ConvictionsPenalties';
 
-    /** @var  m\MockInterface|\Laminas\Form\Form */
-    private $mockedForm;
+    private Form&m\MockInterface $mockedForm;
 
     #[\Override]
     protected function setUp(): void
@@ -47,7 +45,7 @@ final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
     public function checkGetForm(string $guidePath, string $guideName): void
     {
         $this->translator
-            ->shouldReceive('translate')
+            ->shouldReceive('translate')->with('convictions-and-penalties-guidance-route-param')
             ->andReturn($guideName);
 
         $this->urlHelper
@@ -59,22 +57,15 @@ final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
             ->andReturn($guidePath);
 
         $dataTable = m::mock(ConvictionsPenaltiesData::class);
-        $dataTable
-            ->shouldReceive('add')
-            ->with(
-                Matchers::anInstanceOf(Element::class),
-                Matchers::hasKeyValuePair('priority', Matchers::integerValue())
-            );
 
-        $ConvictionsReadMoreLink = m::mock(ElementInterface::class);
+        $ConvictionsReadMoreLink = m::mock(FieldsetInterface::class);
         $ConvictionsReadMoreLink
             ->shouldReceive('get')
             ->with('readMoreLink')->andReturn(
-                m::mock(ActionLink::class)->shouldReceive('setValue')->with($guidePath)->getMock()
+                m::mock(ActionLink::class)->shouldReceive('setValue')->with($guidePath)->andReturnNull()->getMock()
             )->getMock();
 
         $this->mockedForm
-            ->shouldReceive('get')->with('data')->andReturn($dataTable)
             ->shouldReceive('get')->with('convictionsReadMoreLink')->andReturn(
                 $ConvictionsReadMoreLink
             )->getMock();
@@ -122,45 +113,47 @@ final class ConvictionsPenaltiesTest extends AbstractLvaFormServiceTestCase
     public function testAlterFormChangesLabelsForDirectorVariationType(): void
     {
         $heading = 'selfserve-app-subSection-previous-history-criminal-conviction-hasConv';
-        $this->mockedForm->shouldReceive('get')->with('data')->andReturn(
+        $this->mockedForm->expects('get')->with('data')->andReturn(
             m::mock(Fieldset::class)
-                ->shouldReceive('get')
+                ->expects('get')
                 ->with('question')
                 ->andReturn(
                     m::mock(Radio::class)
-                        ->shouldReceive('setLabel')
-                        ->with('')->getMock()
+                        ->expects('setLabel')
+                        ->with('')
+                        ->andReturnNull()->getMock()
                 )->getMock()
-                ->shouldReceive('getLabel')
+                ->expects('getLabel')->withNoArgs()
                 ->andReturn($heading)
                 ->getMock()
-                ->shouldReceive('setLabel')->with($heading . '-' . RefData::ORG_TYPE_RC . "-dc")
-                ->shouldReceive('getAttribute')->with('class')->andReturn('')
-                ->shouldReceive('setAttribute')->with('class', ' five-eights')
+                ->expects('setLabel')->with($heading . '-' . RefData::ORG_TYPE_RC . "-dc")->andReturnNull()
+                ->shouldReceive('getAttribute')->with('class')->twice()->andReturn('')
+                ->shouldReceive('setAttribute')->with('class', ' five-eights')->once()->andReturnNull()
                 ->getMock()
-                ->shouldReceive('getAttribute')->with('class')->andReturn('')
                 ->shouldReceive('setAttribute')
-                ->with('class', ' director-change')
+                ->with('class', ' director-change')->once()->andReturnNull()
                 ->getMock()
         )->getMock();
-        $this->mockedForm->shouldReceive('get')
+        $this->mockedForm->expects('get')
             ->with('form-actions')
             ->andReturn(
                 m::mock(Fieldset::class)
-                    ->shouldReceive('get')
+                    ->expects('get')
                     ->with('saveAndContinue')->andReturn(
-                        m::mock(Element::class)->shouldReceive('setLabel')
-                            ->with('Submit details')->getMock()
+                        m::mock(Element::class)->expects('setLabel')
+                            ->with('Submit details')
+                            ->andReturnNull()->getMock()
                     )->getMock()
             )->getMock();
 
-        $this->mockedForm->shouldReceive('remove')->with('convictionsConfirmation')
+        $this->mockedForm->expects('remove')->with('convictionsConfirmation')->andReturnNull()
             ->getMock();
 
         $this->formHelper
             ->shouldReceive('remove')
             ->with($this->mockedForm, 'form-actions->save')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
         $params['variationType'] = RefData::VARIATION_TYPE_DIRECTOR_CHANGE;

@@ -21,11 +21,11 @@ use RuntimeException;
  */
 final class StandardFieldsGeneratorTest extends MockeryTestCase
 {
-    private $irhpPermitStock;
+    private IrhpPermitStock&m\MockInterface $irhpPermitStock;
 
-    private $currentFieldValuesGenerator;
+    private CurrentFieldValuesGenerator&m\MockInterface $currentFieldValuesGenerator;
 
-    private $standardFieldsGenerator;
+    private StandardFieldsGenerator $standardFieldsGenerator;
 
     #[\Override]
     public function setUp(): void
@@ -49,20 +49,22 @@ final class StandardFieldsGeneratorTest extends MockeryTestCase
             $permitUsageIds
         );
 
-        $this->irhpPermitStock->shouldReceive('getApplicationPathGroup->getId')
+        $applicationPathGroup = m::mock(ApplicationPathGroup::class);
+        $this->irhpPermitStock->expects('getApplicationPathGroup')->withNoArgs()->andReturn($applicationPathGroup);
+        $applicationPathGroup->expects('getId')
             ->withNoArgs()
             ->andReturn($applicationPathGroupId);
-        $this->irhpPermitStock->shouldReceive('getPermitUsageList')
+        $this->irhpPermitStock->expects('getPermitUsageList')
             ->withNoArgs()
             ->andReturn($permitUsageList);
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
 
-        $this->currentFieldValuesGenerator->shouldReceive('generate')
+        $this->currentFieldValuesGenerator->expects('generate')
             ->with($this->irhpPermitStock, $irhpPermitApplication)
             ->andReturn($currentFieldValues);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->standardFieldsGenerator->generate($this->irhpPermitStock, $irhpPermitApplication)
         );
@@ -309,7 +311,9 @@ final class StandardFieldsGeneratorTest extends MockeryTestCase
 
         $unknownApplicationPathGroupId = 940;
 
-        $this->irhpPermitStock->shouldReceive('getApplicationPathGroup->getId')
+        $applicationPathGroup = m::mock(ApplicationPathGroup::class);
+        $this->irhpPermitStock->expects('getApplicationPathGroup')->withNoArgs()->andReturn($applicationPathGroup);
+        $applicationPathGroup->expects('getId')
             ->withNoArgs()
             ->andReturn($unknownApplicationPathGroupId);
 

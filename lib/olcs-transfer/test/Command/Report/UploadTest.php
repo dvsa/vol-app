@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Command\Report\Upload;
  */
 final class UploadTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = [
             'reportType' => 'type',
@@ -23,10 +23,10 @@ final class UploadTest extends \PHPUnit\Framework\TestCase
 
         $command = Upload::create($data);
 
-        $this->assertEquals('type', $command->getReportType());
-        $this->assertEquals('file_name.txt', $command->getFilename());
-        $this->assertEquals('file content', $command->getContent());
-        $this->assertEquals(
+        $this->assertSame('type', $command->getReportType());
+        $this->assertSame('file_name.txt', $command->getFilename());
+        $this->assertSame('file content', $command->getContent());
+        $this->assertSame(
             [
                 'reportType' => 'type',
                 'filename' => 'file_name.txt',

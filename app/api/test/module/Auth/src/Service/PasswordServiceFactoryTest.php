@@ -14,10 +14,7 @@ final class PasswordServiceFactoryTest extends MockeryTestCase
 {
     use MocksServicesTrait;
 
-    /**
-     * @var PasswordServiceFactory
-     */
-    protected $sut;
+    private PasswordServiceFactory $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void
@@ -44,7 +41,7 @@ final class PasswordServiceFactoryTest extends MockeryTestCase
         $this->assertInstanceOf(PasswordService::class, $result);
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new PasswordServiceFactory();
     }

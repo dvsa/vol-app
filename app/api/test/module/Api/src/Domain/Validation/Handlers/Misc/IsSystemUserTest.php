@@ -39,7 +39,7 @@ final class IsSystemUserTest extends AbstractHandlerTestCase
         $dto = m::mock(CommandInterface::class);
 
         $mockUser = $this->mockUser();
-        $mockUser->shouldReceive('isSystemUser')
+        $mockUser->shouldReceive('isSystemUser')->withNoArgs()
             ->andReturn(true)
             ->once();
 
@@ -52,7 +52,7 @@ final class IsSystemUserTest extends AbstractHandlerTestCase
         $dto = m::mock(CommandInterface::class);
 
         $mockUser = $this->mockUser();
-        $mockUser->shouldReceive('isSystemUser')
+        $mockUser->shouldReceive('isSystemUser')->withNoArgs()
             ->andReturn(false)
             ->once();
 

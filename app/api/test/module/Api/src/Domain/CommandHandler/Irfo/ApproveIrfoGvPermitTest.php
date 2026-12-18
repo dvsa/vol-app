@@ -17,6 +17,7 @@ use Dvsa\Olcs\Api\Entity\Irfo\IrfoGvPermit as IrfoGvPermitEntity;
 use Dvsa\Olcs\Transfer\Command\Irfo\ApproveIrfoGvPermit as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Fee\Fee;
 
 /**
  * Approve Irfo Gv Permit Test
@@ -49,7 +50,7 @@ final class ApproveIrfoGvPermitTest extends AbstractCommandHandlerTestCase
     {
         $id = 99;
 
-        $fees = [m::mock(FeeEntity::class)];
+        $fees = [m::mock(Fee::class)];
 
         $command = Cmd::Create(
             [
@@ -62,17 +63,19 @@ final class ApproveIrfoGvPermitTest extends AbstractCommandHandlerTestCase
         $irfoGvPermit->shouldReceive('approve')
             ->once()
             ->with($this->refData[IrfoGvPermitEntity::STATUS_APPROVED], $fees)
-            ->shouldReceive('getId')
+            ->andReturnNull()
+            ->shouldReceive('getId')->withNoArgs()->once()
             ->andReturn($id);
 
-        $this->repoMap['IrfoGvPermit']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrfoGvPermit']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($irfoGvPermit)
             ->shouldReceive('save')
             ->with(m::type(IrfoGvPermitEntity::class))
-            ->once();
+            ->once()
+            ->andReturnNull();
 
-        $this->repoMap['Fee']->shouldReceive('fetchFeesByIrfoGvPermitId')
+        $this->repoMap['Fee']->expects('fetchFeesByIrfoGvPermitId')
             ->with($id)
             ->andReturn($fees);
 

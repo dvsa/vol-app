@@ -18,6 +18,8 @@ use Dvsa\Olcs\Api\Entity\TrafficArea\TrafficArea;
 use Dvsa\Olcs\Transfer\Query\Fee\FeeTypeList as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Irfo\IrfoGvPermitType;
+use Dvsa\Olcs\Api\Entity\Irfo\IrfoPsvAuthType;
 
 /**
  * FeeType List Test
@@ -52,16 +54,16 @@ final class FeeTypeListTest extends QueryHandlerTestCase
         $mockTrafficArea = m::mock(TrafficArea::class);
 
         $this->repoMap['FeeType']
-            ->shouldReceive('getReference')
+            ->expects('getReference')
             ->with(Licence::class, null)
             ->andReturn(null)
             //
             ->shouldReceive('getReference')
-            ->with(Application::class, null)
+            ->with(Application::class, null)->once()
             ->andReturn(
-                m::mock()->shouldReceive('getLicence')
+                m::mock()->expects('getLicence')->withNoArgs()
                     ->andReturn(
-                        m::mock()->shouldReceive('getTrafficArea')
+                        m::mock()->expects('getTrafficArea')->withNoArgs()
                             ->andReturn($mockTrafficArea)
                             ->getMock()
                     )
@@ -86,7 +88,7 @@ final class FeeTypeListTest extends QueryHandlerTestCase
             'showVatRate' => false
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     public function testIrfo(): void
@@ -96,12 +98,12 @@ final class FeeTypeListTest extends QueryHandlerTestCase
         $mockOrganisation = m::mock(Organisation::class);
 
         $this->repoMap['FeeType']
-            ->shouldReceive('getReference')
+            ->expects('getReference')
             ->with(Licence::class, null)
             ->andReturn(null)
             //
             ->shouldReceive('getReference')
-            ->with(Application::class, null)
+            ->with(Application::class, null)->once()
             ->andReturn(null)
             //
             ->shouldReceive('getReference')
@@ -118,11 +120,11 @@ final class FeeTypeListTest extends QueryHandlerTestCase
             ->with(123)
             ->once()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('isShowQuantity')
+                m::mock(FeeType::class)
+                ->shouldReceive('isShowQuantity')->withNoArgs()
                 ->andReturn(true)
                 ->once()
-                ->shouldReceive('getVatRate')
+                ->shouldReceive('getVatRate')->withNoArgs()
                 ->andReturn(20)
                 ->once()
                 ->getMock()
@@ -130,10 +132,12 @@ final class FeeTypeListTest extends QueryHandlerTestCase
 
         //  irfo Gv Permit
         $mockPermit = m::mock(IrfoGvPermit::class);
-        $mockPermit->shouldReceive('getId')
+        $mockPermit->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn(69);
-        $mockPermit->shouldReceive('getIrfoGvPermitType->getDescription')
+        $irfoGvPermitType = m::mock(IrfoGvPermitType::class);
+        $mockPermit->expects('getIrfoGvPermitType')->withNoArgs()->andReturn($irfoGvPermitType);
+        $irfoGvPermitType->shouldReceive('getDescription')->withNoArgs()
             ->once()
             ->andReturn('permit description');
 
@@ -145,10 +149,12 @@ final class FeeTypeListTest extends QueryHandlerTestCase
 
         //  irfo Psv Auth
         $mockAuth = m::mock(IrfoPsvAuth::class);
-        $mockAuth->shouldReceive('getId')
+        $mockAuth->shouldReceive('getId')->withNoArgs()
             ->twice()
             ->andReturn(69);
-        $mockAuth->shouldReceive('getIrfoPsvAuthType->getDescription')
+        $irfoPsvAuthType = m::mock(IrfoPsvAuthType::class);
+        $mockAuth->expects('getIrfoPsvAuthType')->withNoArgs()->andReturn($irfoPsvAuthType);
+        $irfoPsvAuthType->shouldReceive('getDescription')->withNoArgs()
             ->once()
             ->andReturn('auth description');
 
@@ -175,7 +181,7 @@ final class FeeTypeListTest extends QueryHandlerTestCase
             'showVatRate' => true
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dataProviderTestFilter')]
@@ -202,10 +208,10 @@ final class FeeTypeListTest extends QueryHandlerTestCase
         }
 
         $repo = $this->repoMap['FeeType'];
-        $repo->shouldReceive('getReference')
+        $repo->expects('getReference')->with(Licence::class, null)
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getTrafficArea')
+                    ->expects('getTrafficArea')->withNoArgs()
                     ->andReturn($mockTrafficArea)
                     ->getMock()
             );
@@ -356,7 +362,7 @@ final class FeeTypeListTest extends QueryHandlerTestCase
         $irfoFeeTypeRefData = null;
         if ($irfoFeeRefId) {
             $irfoFeeTypeRefData = m::mock(RefData::class)
-                ->shouldReceive('getId')
+                ->expects('getId')->withNoArgs()
                 ->andReturn($irfoFeeRefId)
                 ->getMock();
         }
@@ -364,7 +370,7 @@ final class FeeTypeListTest extends QueryHandlerTestCase
         $feeTypeRefData = null;
         if ($feeRefId) {
             $feeTypeRefData = m::mock(RefData::class)
-                ->shouldReceive('getId')
+                ->expects('getId')->withNoArgs()
                 ->andReturn($feeRefId)
                 ->getMock();
         }
@@ -391,16 +397,12 @@ final class FeeTypeListTest extends QueryHandlerTestCase
             ->andReturn($trafficArea)
             //
             ->shouldReceive('getIrfoFeeType')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($irfoFeeTypeRefData)
             //
             ->shouldReceive('getFeeType')
-            ->withNoArgs()
+            ->withNoArgs()->once()
             ->andReturn($feeTypeRefData)
-            //
-            ->shouldReceive('getVatRate')
-            ->withNoArgs()
-            ->andReturn(0)
             //
             ->getMock();
     }

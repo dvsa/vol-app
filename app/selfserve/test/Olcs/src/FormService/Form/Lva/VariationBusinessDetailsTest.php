@@ -9,6 +9,8 @@ use Common\RefData;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\VariationBusinessDetails;
+use Common\FormService\FormServiceManager;
+use Common\Service\Helper\FormHelperService;
 
 /**
  * Variation Business Details Form Test
@@ -17,11 +19,11 @@ use Olcs\FormService\Form\Lva\VariationBusinessDetails;
  */
 final class VariationBusinessDetailsTest extends MockeryTestCase
 {
-    protected $sut;
+    private VariationBusinessDetails $sut;
 
-    protected $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
-    protected $fh;
+    private FormHelperService&m\MockInterface $fh;
 
     #[\Override]
     public function setUp(): void
@@ -50,21 +52,25 @@ final class VariationBusinessDetailsTest extends MockeryTestCase
         $this->fsm->setService('lva-lock-business_details', $mockLockBusinessDetailsFormService);
 
         // Expectations
-        $mockApplicationFormService->shouldReceive('alterForm')
+        $mockApplicationFormService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->with($form)
+            ->andReturnNull();
 
         $this->fh->shouldReceive('remove')
             ->with($form, 'allow-email')
             ->once()
+            ->andReturnNull()
             ->shouldReceive('remove')
             ->with($form, 'form-actions->cancel')
             ->once()
+            ->andReturnNull()
             ->getMock();
 
-        $mockLockBusinessDetailsFormService->shouldReceive('alterForm')
+        $mockLockBusinessDetailsFormService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
-            ->with($form);
+            ->with($form)
+            ->andReturnNull();
 
         $this->sut->alterForm($form, $params);
     }

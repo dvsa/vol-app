@@ -51,7 +51,7 @@ final class UpdateDeliveryStatusTest extends AbstractCommandHandlerTestCase
     {
         $message = $this->message();
         $this->messageRepo->shouldReceive('fetchByNotifyId')->once()->with(self::NOTIFY_ID)->andReturn($message);
-        $this->messageRepo->shouldReceive('save')->once()->with($message);
+        $this->messageRepo->shouldReceive('save')->once()->with($message)->andReturnNull();
 
         $this->sut->handleCommand(Cmd::create([
             'id' => self::NOTIFY_ID,
@@ -69,7 +69,7 @@ final class UpdateDeliveryStatusTest extends AbstractCommandHandlerTestCase
     {
         $message = $this->message();
         $this->messageRepo->shouldReceive('fetchByNotifyId')->once()->with(self::NOTIFY_ID)->andReturn($message);
-        $this->messageRepo->shouldReceive('save')->once()->with($message);
+        $this->messageRepo->shouldReceive('save')->once()->with($message)->andReturnNull();
 
         $this->sut->handleCommand(Cmd::create(['id' => self::NOTIFY_ID, 'status' => $notifyStatus]));
 
@@ -109,7 +109,7 @@ final class UpdateDeliveryStatusTest extends AbstractCommandHandlerTestCase
         $message->setErrorMessage('timed out');
         $this->messageRepo->shouldReceive('fetchByNotifyId')->once()->with(self::NOTIFY_ID)->andReturn(null);
         $this->messageRepo->shouldReceive('fetchById')->once()->with(555)->andReturn($message);
-        $this->messageRepo->shouldReceive('save')->once()->with($message);
+        $this->messageRepo->shouldReceive('save')->once()->with($message)->andReturnNull();
 
         $this->sut->handleCommand(Cmd::create([
             'id' => self::NOTIFY_ID,
@@ -130,7 +130,7 @@ final class UpdateDeliveryStatusTest extends AbstractCommandHandlerTestCase
         $message = $this->message();
         $this->messageRepo->shouldReceive('fetchByNotifyId')->once()->with(self::NOTIFY_ID)->andReturn(null);
         $this->messageRepo->shouldReceive('fetchById')->once()->with(555)->andReturn($message);
-        $this->messageRepo->shouldReceive('save')->once()->with($message);
+        $this->messageRepo->shouldReceive('save')->once()->with($message)->andReturnNull();
 
         $this->sut->handleCommand(Cmd::create([
             'id' => self::NOTIFY_ID,

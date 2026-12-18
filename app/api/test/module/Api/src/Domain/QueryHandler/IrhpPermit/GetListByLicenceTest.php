@@ -54,10 +54,10 @@ final class GetListByLicenceTest extends QueryHandlerTestCase
         ];
         $irhpPermitsCount = 7;
 
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchList')
+        $this->repoMap['IrhpPermit']->expects('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn($irhpPermits);
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchCount')
+        $this->repoMap['IrhpPermit']->expects('fetchCount')
             ->andReturn($irhpPermitsCount);
 
         $expectedBundle = [
@@ -153,12 +153,12 @@ final class GetListByLicenceTest extends QueryHandlerTestCase
             ],
         ];
 
-        $this->sut->shouldReceive('resultList')
+        $this->sut->expects('resultList')
             ->with($irhpPermits, $expectedBundle)
             ->andReturn($bundledIrhpPermits);
 
         $this->mockedSmServices['PermitsCommonRangeBasedRestrictedCountriesProvider']
-            ->shouldReceive('getList')
+            ->expects('getList')
             ->with(101)
             ->andReturn(
                 [
@@ -170,7 +170,7 @@ final class GetListByLicenceTest extends QueryHandlerTestCase
                 ]
             )
             ->shouldReceive('getList')
-            ->with(102)
+            ->with(102)->once()
             ->andReturn(
                 [
                     ['id' => 'IT', 'countryDesc' => 'Italy'],
@@ -273,7 +273,7 @@ final class GetListByLicenceTest extends QueryHandlerTestCase
         ];
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 
     public function testHandleQueryWithEmptyList(): void
@@ -289,10 +289,10 @@ final class GetListByLicenceTest extends QueryHandlerTestCase
         $irhpPermits = [];
         $irhpPermitsCount = 0;
 
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchList')
+        $this->repoMap['IrhpPermit']->expects('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn($irhpPermits);
-        $this->repoMap['IrhpPermit']->shouldReceive('fetchCount')
+        $this->repoMap['IrhpPermit']->expects('fetchCount')
             ->andReturn($irhpPermitsCount);
 
         $expectedBundle = [
@@ -310,10 +310,6 @@ final class GetListByLicenceTest extends QueryHandlerTestCase
 
         $bundledIrhpPermits = [];
 
-        $this->sut->shouldReceive('resultList')
-            ->with($irhpPermits, $expectedBundle)
-            ->andReturn($bundledIrhpPermits);
-
         $this->mockedSmServices['PermitsCommonRangeBasedRestrictedCountriesProvider']
             ->shouldReceive('getList')
             ->never();
@@ -324,6 +320,6 @@ final class GetListByLicenceTest extends QueryHandlerTestCase
         ];
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 }

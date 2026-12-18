@@ -6,7 +6,7 @@ namespace Dvsa\OlcsTest\Api\Entity\Traits;
 
 use Dvsa\Olcs\Api\Entity\Traits\ClearPropertiesTrait;
 
-class StubClearPropertiesTrait
+final class StubClearPropertiesTrait
 {
     use ClearPropertiesTrait;
 

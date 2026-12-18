@@ -36,55 +36,25 @@ use Laminas\View\Renderer\PhpRenderer;
  */
 final class GeneratorTest extends MockeryTestCase
 {
-    /**
-     * @var \Mockery\MockInterface|PhpRenderer
-     */
-    protected $viewRenderer;
+    private PhpRenderer&m\MockInterface $viewRenderer;
 
-    /**
-     * @var \Mockery\MockInterface|NiTextTranslation
-     */
-    protected $niTextTranslation;
+    private NiTextTranslation&m\MockInterface $niTextTranslation;
 
-    /**
-     * @var \Mockery\MockInterface|TransportManagerMainReviewService
-     */
-    protected $transportManagerMainReviewService;
+    private TransportManagerMainReviewService&m\MockInterface $transportManagerMainReviewService;
 
-    /**
-     * @var \Mockery\MockInterface|TransportManagerResponsibilityReviewService
-     */
-    protected $transportManagerResponsibilityReviewService;
+    private TransportManagerResponsibilityReviewService&m\MockInterface $transportManagerResponsibilityReviewService;
 
-    /**
-     * @var \Mockery\MockInterface|TransportManagerOtherEmploymentReviewService
-     */
-    protected $transportManagerOtherEmploymentReviewService;
+    private TransportManagerOtherEmploymentReviewService&m\MockInterface $transportManagerOtherEmploymentReviewService;
 
-    /**
-     * @var \Mockery\MockInterface|TransportManagerPreviousConvictionReviewService
-     */
-    protected $transportManagerPreviousConvictionReviewService;
+    private TransportManagerPreviousConvictionReviewService&m\MockInterface $transportManagerPreviousConvictionReviewService;
 
-    /**
-     * @var \Mockery\MockInterface|TransportManagerPreviousLicenceReviewService
-     */
-    protected $transportManagerPreviousLicenceReviewService;
+    private TransportManagerPreviousLicenceReviewService&m\MockInterface $transportManagerPreviousLicenceReviewService;
 
-    /**
-     * @var \Mockery\MockInterface|TransportManagerDeclarationReviewService
-     */
-    protected $transportManagerDeclarationReviewService;
+    private TransportManagerDeclarationReviewService&m\MockInterface $transportManagerDeclarationReviewService;
 
-    /**
-     * @var \Mockery\MockInterface|TransportManagerSignatureReviewService
-     */
-    protected $transportManagerSignatureReviewService;
+    private TransportManagerSignatureReviewService&m\MockInterface $transportManagerSignatureReviewService;
 
-    /**
-     * @var Generator
-     */
-    protected $sut;
+    private Generator $sut;
 
     #[\Override]
     public function setUp(): void
@@ -92,7 +62,7 @@ final class GeneratorTest extends MockeryTestCase
         $this->viewRenderer = m::mock(PhpRenderer::class);
 
         $abstractGeneratorServices = m::mock(AbstractGeneratorServices::class);
-        $abstractGeneratorServices->shouldReceive('getRenderer')
+        $abstractGeneratorServices->expects('getRenderer')
             ->withNoArgs()
             ->andReturn($this->viewRenderer);
 
@@ -129,8 +99,8 @@ final class GeneratorTest extends MockeryTestCase
 
         /** @var TransportManagerApplication $tma */
         $tma = m::mock(TransportManagerApplication::class);
-        $tma->shouldReceive('getApplication')->andReturn($application);
-        $tma->shouldReceive('getTmApplicationStatus')
+        $tma->expects('getApplication')->withNoArgs()->andReturn($application);
+        $tma->shouldReceive('getTmApplicationStatus')->withNoArgs()->twice()
             ->andReturn(new \Dvsa\Olcs\Api\Entity\System\RefData('foobar'));
 
         $this->setMainServicesExpectations($tma);
@@ -139,14 +109,14 @@ final class GeneratorTest extends MockeryTestCase
             ->once()
             ->with(m::type(ViewModel::class))
             ->andReturnUsing(
-                fn($view) => $view
+                fn(ViewModel $view) => $view
             );
 
         /** @var ViewModel $result */
         $result = $this->sut->generate($tma);
 
         $this->assertInstanceOf(ViewModel::class, $result);
-        $this->assertEquals('layout/review', $result->getTemplate());
+        $this->assertSame('layout/review', $result->getTemplate());
 
         $params = $result->getVariables();
 
@@ -180,7 +150,7 @@ final class GeneratorTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $params);
+        $this->assertSame($expected, $params);
     }
 
     public function testGenerateWithSignatureOpSigned(): void
@@ -190,11 +160,10 @@ final class GeneratorTest extends MockeryTestCase
         $licence = $this->mockLicence($organisation);
 
         $application = $this->mockApplication($licence);
-        $application->shouldReceive('isVariation')->andReturn(false);
         /** @var TransportManagerApplication $tma */
         $tma = m::mock(TransportManagerApplication::class);
-        $tma->shouldReceive('getApplication')->andReturn($application);
-        $tma->shouldReceive('getTmApplicationStatus')
+        $tma->expects('getApplication')->withNoArgs()->andReturn($application);
+        $tma->expects('getTmApplicationStatus')->withNoArgs()
             ->andReturn(new \Dvsa\Olcs\Api\Entity\System\RefData(TransportManagerApplication::STATUS_OPERATOR_SIGNED));
 
         $this->setMainServicesExpectations($tma);
@@ -209,14 +178,14 @@ final class GeneratorTest extends MockeryTestCase
             ->once()
             ->with(m::type(ViewModel::class))
             ->andReturnUsing(
-                fn($view) => $view
+                fn(ViewModel $view) => $view
             );
 
         /** @var ViewModel $result */
         $result = $this->sut->generate($tma);
 
         $this->assertInstanceOf(ViewModel::class, $result);
-        $this->assertEquals('layout/review', $result->getTemplate());
+        $this->assertSame('layout/review', $result->getTemplate());
 
         $params = $result->getVariables();
 
@@ -229,7 +198,7 @@ final class GeneratorTest extends MockeryTestCase
             'sections' => $this->getWithSignatureSections()
         ];
 
-        $this->assertEquals($expected, $params);
+        $this->assertSame($expected, $params);
     }
 
     public function testGenerateWithSignatureOpSignedDigitally(): void
@@ -239,11 +208,10 @@ final class GeneratorTest extends MockeryTestCase
         $licence = $this->mockLicence($organisation);
 
         $application = $this->mockApplication($licence);
-        $application->shouldReceive('isVariation')->andReturn(false);
         /** @var TransportManagerApplication $tma */
         $tma = m::mock(TransportManagerApplication::class);
-        $tma->shouldReceive('getApplication')->andReturn($application);
-        $tma->shouldReceive('getTmApplicationStatus')
+        $tma->expects('getApplication')->withNoArgs()->andReturn($application);
+        $tma->shouldReceive('getTmApplicationStatus')->withNoArgs()->twice()
             ->andReturn(new \Dvsa\Olcs\Api\Entity\System\RefData(TransportManagerApplication::STATUS_RECEIVED));
 
         $this->setMainServicesExpectations($tma);
@@ -258,14 +226,14 @@ final class GeneratorTest extends MockeryTestCase
             ->once()
             ->with(m::type(ViewModel::class))
             ->andReturnUsing(
-                fn($view) => $view
+                fn(ViewModel $view) => $view
             );
 
         /** @var ViewModel $result */
         $result = $this->sut->generate($tma);
 
         $this->assertInstanceOf(ViewModel::class, $result);
-        $this->assertEquals('layout/review', $result->getTemplate());
+        $this->assertSame('layout/review', $result->getTemplate());
 
         $params = $result->getVariables();
 
@@ -278,7 +246,7 @@ final class GeneratorTest extends MockeryTestCase
             'sections' => $this->getWithSignatureSections()
         ];
 
-        $this->assertEquals($expected, $params);
+        $this->assertSame($expected, $params);
     }
 
     /**
@@ -288,9 +256,9 @@ final class GeneratorTest extends MockeryTestCase
     private function mockApplication(mixed $licence): m\MockInterface
     {
         $application = m::mock(Application::class);
-        $application->shouldReceive('getLicence')->andReturn($licence);
-        $application->shouldReceive('getId')->andReturn(111);
-        $application->shouldReceive('getNiFlag')->andReturn('N');
+        $application->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $application->expects('getId')->withNoArgs()->andReturn(111);
+        $application->expects('getNiFlag')->withNoArgs()->andReturn('N');
         return $application;
     }
 
@@ -301,8 +269,8 @@ final class GeneratorTest extends MockeryTestCase
     private function mockLicence(mixed $organisation): m\MockInterface
     {
         $licence = m::mock(Licence::class);
-        $licence->shouldReceive('getOrganisation')->andReturn($organisation);
-        $licence->shouldReceive('getLicNo')->andReturn('AB1234567');
+        $licence->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $licence->expects('getLicNo')->withNoArgs()->andReturn('AB1234567');
         return $licence;
     }
 
@@ -312,7 +280,7 @@ final class GeneratorTest extends MockeryTestCase
     private function mockOrganisation(): m\MockInterface
     {
         $organisation = m::mock(Organisation::class);
-        $organisation->shouldReceive('getName')->andReturn('Foo ltd');
+        $organisation->expects('getName')->withNoArgs()->andReturn('Foo ltd');
         return $organisation;
     }
 
@@ -322,7 +290,7 @@ final class GeneratorTest extends MockeryTestCase
     private function setMainServicesExpectations(mixed $tma): void
     {
         $this->niTextTranslation
-            ->shouldReceive('setLocaleForNiFlag')->once()->with('N');
+            ->shouldReceive('setLocaleForNiFlag')->once()->with('N')->andReturnNull();
 
         $this->transportManagerMainReviewService
             ->shouldReceive('getConfig')->once()->with($tma)->andReturn('tmMain');

@@ -33,11 +33,11 @@ final class AvailableCountriesTest extends QueryHandlerTestCase
 
         $query = AvailableCountriesQuery::create([]);
 
-        $this->repoMap['Country']->shouldReceive('fetchAvailableCountriesForIrhpApplication')
+        $this->repoMap['Country']->expects('fetchAvailableCountriesForIrhpApplication')
             ->with(IrhpPermitType::IRHP_PERMIT_TYPE_ID_BILATERAL, m::type(DateTime::class))
             ->andReturn($countries);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['countries' => $countries],
             $this->sut->handleQuery($query)
         );

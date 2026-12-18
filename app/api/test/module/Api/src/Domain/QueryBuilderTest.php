@@ -13,11 +13,9 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\QueryBuilder::class)]
 final class QueryBuilderTest extends MockeryTestCase
 {
-    /** @var  QueryBuilder */
-    private $sut;
+    private QueryBuilder $sut;
 
-    /** @var  m\MockInterface */
-    private $mockQueryPartialSrvMngr;
+    private QueryPartialServiceManager&m\MockInterface $mockQueryPartialSrvMngr;
 
     #[\Override]
     public function setUp(): void
@@ -41,7 +39,7 @@ final class QueryBuilderTest extends MockeryTestCase
         $mockQb = m::mock(\Doctrine\ORM\QueryBuilder::class);
 
         $mockPartial = m::mock(QueryPartialInterface::class)
-            ->shouldReceive('modifyQuery')->once()->with($mockQb, ['unit_Arg1', 'unit_Arg2'])
+            ->shouldReceive('modifyQuery')->once()->with($mockQb, ['unit_Arg1', 'unit_Arg2'])->andReturnNull()
             ->getMock();
 
         $this->mockQueryPartialSrvMngr

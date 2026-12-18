@@ -82,16 +82,13 @@ final class ReplaceTest extends AbstractCommandHandlerTestCase
         $oldPermit->setId($cmdData['id']);
 
         $this->repoMap['IrhpPermit']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['id'])
             ->andReturn($oldPermit);
 
-        $oldPermit->shouldReceive('getStatus->getId')
-            ->andReturn(IrhpPermit::STATUS_PRINTED);
-
         $this->sut->shouldReceive('handleQuery')
             ->once()
-            ->andReturnUsing(function ($query) {
+            ->andReturnUsing(function (RangeByPermitNumber $query) {
                 $targetRange = m::mock(IrhpPermitRange::class)->makePartial();
                 $targetRange->setId(7);
                 return [
@@ -129,7 +126,7 @@ final class ReplaceTest extends AbstractCommandHandlerTestCase
             'messages' => ['The replacement permit has been successfully issued and can now be printed']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -151,11 +148,11 @@ final class ReplaceTest extends AbstractCommandHandlerTestCase
         $oldPermit->setStatus(new RefData(IrhpPermit::STATUS_CEASED));
 
         $this->repoMap['IrhpPermit']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['id'])
             ->andReturn($oldPermit);
 
-        $oldPermit->shouldReceive('isPrinted')
+        $oldPermit->expects('isPrinted')->withNoArgs()
             ->andReturn(false);
 
         $this->sut->handleCommand($command);
@@ -188,11 +185,11 @@ final class ReplaceTest extends AbstractCommandHandlerTestCase
         $oldPermit->setId($cmdData['id']);
 
         $this->repoMap['IrhpPermit']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['id'])
             ->andReturn($oldPermit);
 
-        $oldPermit->shouldReceive('isPrinted')
+        $oldPermit->expects('isPrinted')->withNoArgs()
             ->andReturn(true);
 
         $this->sut->shouldReceive('handleQuery')
@@ -228,16 +225,13 @@ final class ReplaceTest extends AbstractCommandHandlerTestCase
         $oldPermit->setId($cmdData['id']);
 
         $this->repoMap['IrhpPermit']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($cmdData['id'])
             ->andReturn($oldPermit);
 
-        $oldPermit->shouldReceive('getStatus->getId')
-            ->andReturn(IrhpPermit::STATUS_PRINTED);
-
         $this->sut->shouldReceive('handleQuery')
             ->once()
-            ->andReturnUsing(function ($query) {
+            ->andReturnUsing(function (RangeByPermitNumber $query) {
                 $targetRange = m::mock(IrhpPermitRange::class)->makePartial();
                 $targetRange->setId(7);
                 return [

@@ -14,6 +14,8 @@ use Dvsa\Olcs\Api\Entity\User\Permission;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\CommandHandler\Licence\SaveBusinessDetails::class)]
 final class SaveBusinessDetailsTest extends AbstractCommandHandlerTestCase
@@ -24,13 +26,10 @@ final class SaveBusinessDetailsTest extends AbstractCommandHandlerTestCase
 
     /** @var  SaveBusinessDetails */
     protected $sut;
-    /** @var  m\MockInterface */
-    private $mockAuthSrv;
+    private AuthorizationService&m\MockInterface $mockAuthSrv;
 
-    /** @var  m\MockInterface */
-    private $mockOrgEntity;
-    /** @var  m\MockInterface */
-    private $mockLicenceEntity;
+    private Organisation&m\MockInterface $mockOrgEntity;
+    private Licence&m\MockInterface $mockLicenceEntity;
 
     public function setUp(): void
     {
@@ -39,8 +38,8 @@ final class SaveBusinessDetailsTest extends AbstractCommandHandlerTestCase
         //  mock entities
         $this->mockOrgEntity = m::mock(Entity\Organisation\Organisation::class)->makePartial();
         $this->mockLicenceEntity = m::mock(Entity\Licence\Licence::class)->makePartial()
-            ->shouldReceive('getOrganisation')->once()->andReturn($this->mockOrgEntity)
-            ->shouldReceive('getId')->andReturn(self::ID)
+            ->shouldReceive('getOrganisation')->withNoArgs()->once()->andReturn($this->mockOrgEntity)
+            ->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::ID)
             ->getMock();
 
         //  mock repositories
@@ -71,9 +70,9 @@ final class SaveBusinessDetailsTest extends AbstractCommandHandlerTestCase
 
         //  mock organisation entity
         $this->mockOrgEntity
-            ->shouldReceive('hasInforceLicences')->once()->andReturn(true)
-            ->shouldReceive('getName')->once()->andReturn($orgData['name'])
-            ->shouldReceive('getCompanyOrLlpNo')->andReturn($orgData['companyNo']);
+            ->shouldReceive('hasInforceLicences')->withNoArgs()->once()->andReturn(true)
+            ->shouldReceive('getName')->withNoArgs()->once()->andReturn($orgData['name'])
+            ->shouldReceive('getCompanyOrLlpNo')->withNoArgs()->andReturn($orgData['companyNo']);
 
         //  mock licence repo
         $this->repoMap['Licence']->shouldReceive('fetchUsingId')
@@ -160,17 +159,13 @@ final class SaveBusinessDetailsTest extends AbstractCommandHandlerTestCase
 
         //  mock organisation entity
         $this->mockOrgEntity
-            ->shouldReceive('getVersion')->once()->andReturn(self::VERSION + 1)
-            ->shouldReceive('setName')->once()->with('unit_OrgName')
-            ->shouldReceive('setCompanyOrLlpNo')->once()->with('123456798')
-            ->shouldReceive('setAllowEmail')->once()->with('Yes')
-            ->shouldReceive('setNatureOfBusiness')->with('unit_NoB')->once()
-            ->shouldReceive('setContactDetails')->once()->andReturnUsing(
+            ->shouldReceive('getVersion')->withNoArgs()->once()->andReturn(self::VERSION + 1)
+            ->shouldReceive('setName')->once()->with('unit_OrgName')->andReturnNull()
+            ->shouldReceive('setCompanyOrLlpNo')->once()->with('123456798')->andReturnNull()
+            ->shouldReceive('setAllowEmail')->once()->with('Yes')->andReturnNull()
+            ->shouldReceive('setNatureOfBusiness')->with('unit_NoB')->once()->andReturnNull()
+            ->shouldReceive('setContactDetails')->with(null)->once()->andReturnUsing(
                 function () {
-                    m::mock(Repository\Licence::class)
-                        ->shouldReceive('getReference')
-                        ->with(Entity\ContactDetails\ContactDetails::class, self::CONTACT_DETAILS_ID)
-                        ->getMock();
                 }
             );
 
@@ -221,8 +216,8 @@ final class SaveBusinessDetailsTest extends AbstractCommandHandlerTestCase
 
         //  mock organisation entity
         $this->mockOrgEntity
-            ->shouldReceive('getVersion')->once()->andReturn(self::VERSION)
-            ->shouldReceive('setNatureOfBusiness')->once()->with('')
+            ->shouldReceive('getVersion')->withNoArgs()->once()->andReturn(self::VERSION)
+            ->shouldReceive('setNatureOfBusiness')->once()->with('')->andReturnNull()
             ->shouldReceive('setContactDetails')->never();
 
         //  mock licence repo
@@ -234,7 +229,7 @@ final class SaveBusinessDetailsTest extends AbstractCommandHandlerTestCase
         //  call
         $actual = $this->sut->handleCommand($command);
 
-        $this->assertEquals([
+        $this->assertSame([
             'id' => [],
             'messages' => [
                 'Trading names are not changed',
@@ -247,7 +242,7 @@ final class SaveBusinessDetailsTest extends AbstractCommandHandlerTestCase
     private function mockIsGranted(mixed $permission, mixed $result): void
     {
         $this->mockAuthSrv
-            ->shouldReceive('isGranted')
+            ->expects('isGranted')
             ->with($permission, null)
             ->andReturn($result);
     }
