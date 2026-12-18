@@ -469,12 +469,6 @@ parameters:
 			path: test/Common/src/Common/Form/View/Helper/FormErrorsTest.php
 
 		-
-			message: '#^shouldReceive\(''has''\) has no with\(\) or withNoArgs\(\)\.$#'
-			identifier: mockery.missingWith
-			count: 1
-			path: test/Common/src/Common/Form/View/Helper/FormRadioOptionTest.php
-
-		-
 			message: '#^allows\(\) is never checked; use expects\(\) or shouldReceive\(\) with a count\.$#'
 			identifier: mockery.allows
 			count: 1
