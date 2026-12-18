@@ -537,15 +537,6 @@ return [
         'path' => '/tmp/companyHouse_vs_Olcs',
     ],
 
-    // Nysiis configuration
-    'nysiis' => [
-        'rest' => [
-            'uri' => 'http://localhost:8080/nysiis-/nysiis/convert',
-            'options' => [
-                'timeout' => 5
-            ]
-        ]
-    ],
 
     'allow_file_upload' => [
         // list of allowed file extensions that can be uploaded

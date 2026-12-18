@@ -640,7 +640,6 @@
     "Dvsa\\Olcs\\Transfer\\Command\\Tm\\Merge": "Dvsa\\Olcs\\Api\\Domain\\CommandHandler\\Tm\\Merge",
     "Dvsa\\Olcs\\Transfer\\Command\\Tm\\Unmerge": "Dvsa\\Olcs\\Api\\Domain\\CommandHandler\\Tm\\Unmerge",
     "Dvsa\\Olcs\\Transfer\\Command\\Tm\\UndoDisqualification": "Dvsa\\Olcs\\Api\\Domain\\CommandHandler\\Tm\\UndoDisqualification",
-    "Dvsa\\Olcs\\Api\\Domain\\Command\\Tm\\UpdateNysiisName": "Dvsa\\Olcs\\Api\\Domain\\CommandHandler\\Tm\\UpdateNysiisName",
     "Dvsa\\Olcs\\Transfer\\Command\\Task\\CloseTasks": "Dvsa\\Olcs\\Api\\Domain\\CommandHandler\\Task\\CloseTasks",
     "Dvsa\\Olcs\\Transfer\\Command\\Task\\ReassignTasks": "Dvsa\\Olcs\\Api\\Domain\\CommandHandler\\Task\\ReassignTasks",
     "Dvsa\\Olcs\\Transfer\\Command\\Task\\UpdateTask": "Dvsa\\Olcs\\Api\\Domain\\CommandHandler\\Task\\UpdateTask",
