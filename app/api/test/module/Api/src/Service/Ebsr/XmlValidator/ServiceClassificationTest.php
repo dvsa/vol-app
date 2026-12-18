@@ -25,7 +25,7 @@ final class ServiceClassificationTest extends TestCase
 
         $sut = new ServiceClassification();
 
-        $this->assertEquals($valid, $sut->isValid($dom));
+        $this->assertSame($valid, $sut->isValid($dom));
     }
 
     public static function isValidProvider(): \Iterator

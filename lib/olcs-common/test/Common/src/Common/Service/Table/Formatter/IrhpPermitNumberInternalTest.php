@@ -62,7 +62,7 @@ final class IrhpPermitNumberInternalTest extends MockeryTestCase
             ->once()
             ->andReturn('INTERNAL_IRHP_URL');
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedOutput,
             $this->sut->format($row, null)
         );

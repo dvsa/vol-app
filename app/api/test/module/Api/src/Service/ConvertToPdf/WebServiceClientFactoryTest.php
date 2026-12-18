@@ -15,7 +15,7 @@ final class WebServiceClientFactoryTest extends MockeryTestCase
     public function testInvokeMissingConfig(): void
     {
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('config')->andReturn([]);
+        $mockSl->expects('get')->with('config')->andReturn([]);
 
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('Missing print service config[convert_to_pdf][uri]');
@@ -33,7 +33,7 @@ final class WebServiceClientFactoryTest extends MockeryTestCase
         ];
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('config')->andReturn($config);
+        $mockSl->expects('get')->with('config')->andReturn($config);
 
         $sut = new WebServiceClientFactory();
         $service = $sut->__invoke($mockSl, WebServiceClient::class);

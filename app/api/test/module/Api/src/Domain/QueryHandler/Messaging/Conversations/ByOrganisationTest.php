@@ -9,7 +9,6 @@ use Doctrine\ORM\AbstractQuery;
 use Doctrine\ORM\QueryBuilder;
 use Dvsa\Olcs\Api\Domain\QueryHandler\Messaging\Conversations\ByOrganisation;
 use Dvsa\Olcs\Api\Domain\Repository;
-use Dvsa\Olcs\Api\Entity\User\Permission;
 use Dvsa\Olcs\Transfer\Query\Messaging\Conversations\ByOrganisation as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
@@ -25,18 +24,17 @@ final class ByOrganisationTest extends QueryHandlerTestCase
 
         $this->mockedSmServices = [
             'SectionAccessService' => m::mock(),
-            AuthorizationService::class => m::mock(AuthorizationService::class)
-                ->shouldReceive('isGranted')
-                ->with(Permission::SELFSERVE_USER, null)
-                ->andReturn(true)
-                ->shouldReceive('isGranted')
-                ->with(Permission::INTERNAL_USER, null)
-                ->andReturn(false)
-                ->getMock(),
+            AuthorizationService::class => m::mock(AuthorizationService::class),
         ];
 
+        $identity = m::mock();
         $this->mockedSmServices[AuthorizationService::class]
-            ->shouldReceive('getIdentity->getUser->isInternal')
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $user = m::mock();
+        $identity->expects('getUser')->withNoArgs()->andReturn($user);
+        $user->shouldReceive('isInternal')->withNoArgs()
             ->once()
             ->andReturn(false);
 
@@ -89,6 +87,6 @@ final class ByOrganisationTest extends QueryHandlerTestCase
         $this->assertArrayHasKey('result', $result);
         $this->assertArrayHasKey('count', $result);
         $this->assertCount(2, $result['result']);
-        $this->assertEquals(10, $result['count']);
+        $this->assertSame(10, $result['count']);
     }
 }

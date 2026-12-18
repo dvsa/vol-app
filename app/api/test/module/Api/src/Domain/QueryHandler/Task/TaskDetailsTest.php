@@ -38,15 +38,15 @@ final class TaskDetailsTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $mockTask = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->andReturn(['foo' => 'bar'])
             ->once()
             ->getMock();
 
-        $this->repoMap['TaskSearchView']->shouldReceive('fetchUsingId')
+        $this->repoMap['TaskSearchView']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($mockTask);
 
-        $this->assertEquals(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
+        $this->assertSame(['foo' => 'bar'], $this->sut->handleQuery($query)->serialize());
     }
 }

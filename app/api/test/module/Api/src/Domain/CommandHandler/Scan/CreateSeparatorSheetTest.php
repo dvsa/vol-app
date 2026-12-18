@@ -21,12 +21,9 @@ final class CreateSeparatorSheetTest extends AbstractCommandHandlerTestCase
     public const int SUB_CAT_ID = 8001;
     public const int SCAN_ID = 9999;
 
-    /** @var  m\MockInterface | Category */
-    private $mockCat;
-    /** @var  m\MockInterface | SubCategory */
-    private $mockSubCat;
-    /** @var  m\MockInterface | Licence */
-    private $mockLic;
+    private Category&m\MockInterface $mockCat;
+    private SubCategory&m\MockInterface $mockSubCat;
+    private Licence&m\MockInterface $mockLic;
 
     public function setUp(): void
     {
@@ -713,11 +710,11 @@ final class CreateSeparatorSheetTest extends AbstractCommandHandlerTestCase
         $irhpApplication->setId(35);
         $irhpApplication->setLicence($this->mockLic);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with('100007')
             ->andReturn($irhpApplication);
 
-        $this->repoMap['Licence']->shouldReceive('fetchByLicNo')
+        $this->repoMap['Licence']->expects('fetchByLicNo')
             ->with('OB1234567')
             ->andReturn($this->mockLic);
 
@@ -820,7 +817,7 @@ final class CreateSeparatorSheetTest extends AbstractCommandHandlerTestCase
         );
 
         $otherLicence = m::mock(Licence::class);
-        $otherLicence->shouldReceive('getId')
+        $otherLicence->expects('getId')
             ->withNoArgs()
             ->andReturn(456);
 
@@ -829,11 +826,11 @@ final class CreateSeparatorSheetTest extends AbstractCommandHandlerTestCase
         $irhpApplication->setId(35);
         $irhpApplication->setLicence($otherLicence);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with('35')
             ->andReturn($irhpApplication);
 
-        $this->repoMap['Licence']->shouldReceive('fetchByLicNo')
+        $this->repoMap['Licence']->expects('fetchByLicNo')
             ->with('LIC001')
             ->andReturn($this->mockLic);
 

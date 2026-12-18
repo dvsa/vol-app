@@ -14,6 +14,7 @@ use Dvsa\Olcs\Email\Data\Message;
 use Dvsa\Olcs\Email\Domain\Command\SendEmail;
 use Dvsa\Olcs\Email\Service\TemplateRenderer;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 /**
  * Test the short term permit app part successful email
@@ -58,13 +59,13 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             $this->template,
             $templateVars + ['licNo' => $this->licNo], // licNo added by AbstractEmailHandler
             'default'
-        );
+        )->andReturnNull();
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('countPermitsAwarded')
+        $irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($euro5PermitsGranted);
-        $irhpPermitApplication->shouldReceive('countPermitsAwarded')
+        $irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)
             ->andReturn($euro6PermitsGranted);
 
@@ -72,25 +73,28 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             ->with($this->applicationEntity)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
-        $this->applicationEntity->shouldReceive('getFirstIrhpPermitApplication')
+        $this->applicationEntity->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
-        $this->applicationEntity->shouldReceive('getAssociatedStock->getPeriodNameKey')
+        $associatedStock = m::mock(IrhpPermitStock::class);
+        $this->applicationEntity->expects('getAssociatedStock')->withNoArgs()->andReturn($associatedStock);
+        $associatedStock->expects('getPeriodNameKey')
             ->withNoArgs()
             ->andReturn($periodNameKey);
 
-        $this->organisation->shouldReceive('getAdminEmailAddresses')->once()->andReturn($this->orgEmails);
+        $this->organisation->shouldReceive('getAdminEmailAddresses')->withNoArgs()->once()->andReturn($this->orgEmails);
 
         $this->contactDetails->shouldReceive('getEmailAddress')->once()->withNoArgs()->andReturn($this->userEmail);
         $this->userEntity->shouldReceive('isInternal')->once()->withNoArgs()->andReturn(false);
         $this->userEntity->shouldReceive('getContactDetails')->once()->withNoArgs()->andReturn($this->contactDetails);
 
-        $irhpPermitApplication->shouldReceive('getRequiredEuro5')
+        $irhpPermitApplication->expects('getRequiredEuro5')->withNoArgs()
             ->andReturn($euro5PermitsRequired);
-        $irhpPermitApplication->shouldReceive('getRequiredEuro6')
+        $irhpPermitApplication->expects('getRequiredEuro6')->withNoArgs()
             ->andReturn($euro6PermitsRequired);
 
         $this->mockedSmServices['translator']->shouldReceive('getLocale')
@@ -103,7 +107,8 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             ->with($expectedLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->mockedSmServices['translator']->shouldReceive('translate')
             ->with($periodNameKey)
             ->once()
@@ -114,10 +119,11 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             ->with($previousLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
-            ->withNoArgs()
+        $this->licence->shouldReceive('getTranslateToWelsh')
+            ->withNoArgs()->twice()
             ->andReturn($translateToWelsh);
 
         $expectedData = [
@@ -166,13 +172,13 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             $this->template,
             $templateVars + ['licNo' => $this->licNo], // licNo added by AbstractEmailHandler
             'default'
-        );
+        )->andReturnNull();
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('countPermitsAwarded')
+        $irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($euro5PermitsGranted);
-        $irhpPermitApplication->shouldReceive('countPermitsAwarded')
+        $irhpPermitApplication->expects('countPermitsAwarded')
             ->with(RefData::EMISSIONS_CATEGORY_EURO6_REF)
             ->andReturn($euro6PermitsGranted);
 
@@ -180,21 +186,22 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             ->with($this->applicationEntity)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->applicationEntity->shouldReceive('getCreatedBy')->once()->withNoArgs()->andReturn($this->userEntity);
-        $this->applicationEntity->shouldReceive('getFirstIrhpPermitApplication')
+        $this->applicationEntity->expects('getFirstIrhpPermitApplication')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
 
-        $this->organisation->shouldReceive('getAdminEmailAddresses')->once()->andReturn($this->orgEmails);
+        $this->organisation->shouldReceive('getAdminEmailAddresses')->withNoArgs()->once()->andReturn($this->orgEmails);
 
         $this->userEntity->shouldReceive('isInternal')->once()->withNoArgs()->andReturn(true);
         $this->userEntity->shouldReceive('getContactDetails')->never();
 
-        $irhpPermitApplication->shouldReceive('getRequiredEuro5')
+        $irhpPermitApplication->expects('getRequiredEuro5')->withNoArgs()
             ->andReturn($euro5PermitsRequired);
-        $irhpPermitApplication->shouldReceive('getRequiredEuro6')
+        $irhpPermitApplication->expects('getRequiredEuro6')->withNoArgs()
             ->andReturn($euro6PermitsRequired);
 
         $this->mockedSmServices['translator']->shouldReceive('getLocale')
@@ -207,7 +214,8 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             ->with($expectedLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $this->mockedSmServices['translator']->shouldReceive('translate')
             ->with($periodNameKey)
             ->once()
@@ -218,12 +226,15 @@ final class SendEcmtApsgPostScoringTest extends AbstractPermitTestCase
             ->with($previousLocale)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->applicationEntity->shouldReceive('getLicence->getTranslateToWelsh')
-            ->withNoArgs()
+        $this->licence->shouldReceive('getTranslateToWelsh')
+            ->withNoArgs()->twice()
             ->andReturn($translateToWelsh);
-        $this->applicationEntity->shouldReceive('getAssociatedStock->getPeriodNameKey')
+        $associatedStock = m::mock(IrhpPermitStock::class);
+        $this->applicationEntity->expects('getAssociatedStock')->withNoArgs()->andReturn($associatedStock);
+        $associatedStock->expects('getPeriodNameKey')
             ->withNoArgs()
             ->andReturn($periodNameKey);
 

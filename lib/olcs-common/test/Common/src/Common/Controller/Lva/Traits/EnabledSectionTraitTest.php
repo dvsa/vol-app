@@ -27,9 +27,9 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class EnabledSectionTraitTest extends MockeryTestCase
 {
-    public $mockRestrictionHelper;
-    public $mockStringHelper;
-    protected $sut;
+    public RestrictionHelperService&m\MockInterface $mockRestrictionHelper;
+    public StringHelperService&m\MockInterface $mockStringHelper;
+    private EnabledSectionTraitStub&m\MockInterface $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -55,16 +55,14 @@ final class EnabledSectionTraitTest extends MockeryTestCase
                 ->andReturn(true);
 
         $this->mockStringHelper
-                ->shouldReceive('camelToUnderscore')
+                ->expects('camelToUnderscore')
                 ->with('typeOfLicence')->andReturn('type_of_licence')
                 ->shouldReceive('camelToUnderscore')
-                ->with('businessType')->andReturn('business_type')
-                ->shouldReceive('camelToUnderscore')
-                ->with('undertakings')->andReturn('undertakings');
+                ->with('businessType')->andReturn('business_type');
 
         $result = $this->sut->setEnabledAndCompleteFlagOnSections($sections, $completions);
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 
     /**

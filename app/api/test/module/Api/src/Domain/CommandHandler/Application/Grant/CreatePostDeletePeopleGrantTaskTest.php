@@ -36,37 +36,37 @@ final class CreatePostDeletePeopleGrantTaskTest extends AbstractCommandHandlerTe
     {
         $command = CreatePostGrantPeopleTasksCommand::create(['applicationId' => 'TEST_APPLICATION_ID']);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with('TEST_APPLICATION_ID')
             ->andReturn($this->createMockApplication(null));
 
-        $this->assertEquals(['id' => [], 'messages' => []], $this->sut->handleCommand($command)->toArray());
+        $this->assertSame(['id' => [], 'messages' => []], $this->sut->handleCommand($command)->toArray());
     }
 
     public function testHandleCommandWithNonDirectorChangeVariation(): void
     {
         $command = CreatePostGrantPeopleTasksCommand::create(['applicationId' => 'TEST_APPLICATION_ID']);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with('TEST_APPLICATION_ID')
             ->andReturn($this->createMockApplication('SomeOtherVariationType'));
 
-        $this->assertEquals(['id' => [], 'messages' => []], $this->sut->handleCommand($command)->toArray());
+        $this->assertSame(['id' => [], 'messages' => []], $this->sut->handleCommand($command)->toArray());
     }
 
     public function testHandleCommandWhenPeopleRemain(): void
     {
         $command = CreatePostGrantPeopleTasksCommand::create(['applicationId' => 'TEST_APPLICATION_ID']);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with('TEST_APPLICATION_ID')
             ->andReturn($this->createMockApplication(Application::VARIATION_TYPE_DIRECTOR_CHANGE));
 
-        $this->repoMap['OrganisationPerson']->shouldReceive('fetchCountForOrganisation')
+        $this->repoMap['OrganisationPerson']->expects('fetchCountForOrganisation')
             ->with('TEST_ORGANISATION_ID')
             ->andReturn(1);
 
-        $this->assertEquals(['id' => [], 'messages' => []], $this->sut->handleCommand($command)->toArray());
+        $this->assertSame(['id' => [], 'messages' => []], $this->sut->handleCommand($command)->toArray());
     }
 
     /**
@@ -80,11 +80,11 @@ final class CreatePostDeletePeopleGrantTaskTest extends AbstractCommandHandlerTe
     {
         $command = CreatePostGrantPeopleTasksCommand::create(['applicationId' => 'TEST_APPLICATION_ID']);
 
-        $this->repoMap['Application']->shouldReceive('fetchById')
+        $this->repoMap['Application']->expects('fetchById')
             ->with('TEST_APPLICATION_ID')
             ->andReturn($this->createMockApplication(Application::VARIATION_TYPE_DIRECTOR_CHANGE, $organisationType));
 
-        $this->repoMap['OrganisationPerson']->shouldReceive('fetchCountForOrganisation')
+        $this->repoMap['OrganisationPerson']->expects('fetchCountForOrganisation')
             ->with('TEST_ORGANISATION_ID')
             ->andReturn(0);
 
@@ -99,7 +99,7 @@ final class CreatePostDeletePeopleGrantTaskTest extends AbstractCommandHandlerTe
             new Result()
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             ['id' => [], 'messages' => ['Task created as there are no people in the organisation',]],
             $this->sut->handleCommand($command)->toArray()
         );

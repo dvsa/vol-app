@@ -38,21 +38,21 @@ final class LegacyOffenceListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockLegacyOffence = m::mock(BundleSerializableInterface::class)
-            ->shouldReceive('serialize')
+            ->shouldReceive('serialize')->with([])
             ->andReturn(['foo' => 'bar'])
             ->once()
             ->getMock();
 
-        $this->repoMap['LegacyOffence']->shouldReceive('fetchList')
+        $this->repoMap['LegacyOffence']->expects('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockLegacyOffence]);
 
-        $this->repoMap['LegacyOffence']->shouldReceive('fetchCount')
+        $this->repoMap['LegacyOffence']->expects('fetchCount')
             ->with($query)
             ->andReturn(1);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(1, $result['count']);
-        $this->assertEquals($result['result'], [['foo' => 'bar']]);
+        $this->assertSame(1, $result['count']);
+        $this->assertSame($result['result'], [['foo' => 'bar']]);
     }
 }

@@ -61,7 +61,7 @@ final class FormRadioContentViewModelTest extends MockeryTestCase
         $this->setUpSut(static::A_VALUE_OPTION_WITH_ID);
 
         // Assert
-        $this->assertEquals(static::CONTENT_CONTAINER_ID, $this->sut->getVariable(static::ID_VARIABLE_KEY));
+        $this->assertSame(static::CONTENT_CONTAINER_ID, $this->sut->getVariable(static::ID_VARIABLE_KEY));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('constructInitialisesIdVariable')]
@@ -72,7 +72,7 @@ final class FormRadioContentViewModelTest extends MockeryTestCase
         $this->setUpSut(static::A_VALUE_OPTION_WITHOUT_ID);
 
         // Assert
-        $this->assertEquals(static::CONTENT_CONTAINER_ID_FOR_VALUE_OPTION_WITHOUT_ID, $this->sut->getVariable(static::ID_VARIABLE_KEY));
+        $this->assertSame(static::CONTENT_CONTAINER_ID_FOR_VALUE_OPTION_WITHOUT_ID, $this->sut->getVariable(static::ID_VARIABLE_KEY));
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -82,7 +82,7 @@ final class FormRadioContentViewModelTest extends MockeryTestCase
         $this->setUpSut(static::A_VALUE_OPTION_WITH_CONDITIONAL_CONTENT);
 
         // Assert
-        $this->assertEquals(static::CONDITIONAL_CONTENT, $this->sut->getVariable(static::CONDITIONAL_CONTENT_VARIABLE_KEY));
+        $this->assertSame(static::CONDITIONAL_CONTENT, $this->sut->getVariable(static::CONDITIONAL_CONTENT_VARIABLE_KEY));
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -92,7 +92,7 @@ final class FormRadioContentViewModelTest extends MockeryTestCase
         $this->setUpSut(static::A_VALUE_OPTION_WITH_ID);
 
         // Assert
-        $this->assertEquals(static::VIEW_TEMPLATE, $this->sut->getTemplate());
+        $this->assertSame(static::VIEW_TEMPLATE, $this->sut->getTemplate());
     }
 
     #[\PHPUnit\Framework\Attributes\Test]
@@ -102,7 +102,7 @@ final class FormRadioContentViewModelTest extends MockeryTestCase
         $this->setUpSut(static::A_VALUE_OPTION_WITH_ID);
 
         // Assert
-        $this->assertEquals(static::DEFAULT_ELEMENT_CLASS_STRING, $this->sut->getVariable(static::CLASS_VARIABLE_KEY));
+        $this->assertSame(static::DEFAULT_ELEMENT_CLASS_STRING, $this->sut->getVariable(static::CLASS_VARIABLE_KEY));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('constructSetClassVariableWithDefaultClasses')]
@@ -113,7 +113,7 @@ final class FormRadioContentViewModelTest extends MockeryTestCase
         $this->setUpSut(static::A_VALUE_OPTION_WITH_CUSTOM_CLASS_STRING);
 
         // Assert
-        $this->assertEquals(static::ELEMENT_CLASS_STRING_WITH_CUSTOM_CLASS, $this->sut->getVariable(static::CLASS_VARIABLE_KEY));
+        $this->assertSame(static::ELEMENT_CLASS_STRING_WITH_CUSTOM_CLASS, $this->sut->getVariable(static::CLASS_VARIABLE_KEY));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('constructSetClassVariableWithCustomClassesFromString')]
@@ -124,7 +124,7 @@ final class FormRadioContentViewModelTest extends MockeryTestCase
         $this->setUpSut(static::A_VALUE_OPTION_WITH_CUSTOM_CLASS_STRING_WITH_DUPLICATES);
 
         // Assert
-        $this->assertEquals(static::ELEMENT_CLASS_STRING_WITH_CUSTOM_CLASS, $this->sut->getVariable(static::CLASS_VARIABLE_KEY));
+        $this->assertSame(static::ELEMENT_CLASS_STRING_WITH_CUSTOM_CLASS, $this->sut->getVariable(static::CLASS_VARIABLE_KEY));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('constructSetClassVariableWithDefaultClasses')]
@@ -135,7 +135,7 @@ final class FormRadioContentViewModelTest extends MockeryTestCase
         $this->setUpSut(static::A_VALUE_OPTION_WITH_CUSTOM_CLASS_ARRAY);
 
         // Assert
-        $this->assertEquals(static::ELEMENT_CLASS_STRING_WITH_CUSTOM_CLASS, $this->sut->getVariable(static::CLASS_VARIABLE_KEY));
+        $this->assertSame(static::ELEMENT_CLASS_STRING_WITH_CUSTOM_CLASS, $this->sut->getVariable(static::CLASS_VARIABLE_KEY));
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('constructSetClassVariableWithCustomClassesFromArray')]
@@ -146,7 +146,7 @@ final class FormRadioContentViewModelTest extends MockeryTestCase
         $this->setUpSut(static::A_VALUE_OPTION_WITH_CUSTOM_CLASS_ARRAY_WITH_DUPLICATES);
 
         // Assert
-        $this->assertEquals(static::ELEMENT_CLASS_STRING_WITH_CUSTOM_CLASS, $this->sut->getVariable(static::CLASS_VARIABLE_KEY));
+        $this->assertSame(static::ELEMENT_CLASS_STRING_WITH_CUSTOM_CLASS, $this->sut->getVariable(static::CLASS_VARIABLE_KEY));
     }
 
     protected function setUpSut(...$args): void

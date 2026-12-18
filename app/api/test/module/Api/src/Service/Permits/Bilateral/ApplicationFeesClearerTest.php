@@ -34,79 +34,84 @@ final class ApplicationFeesClearerTest extends MockeryTestCase
         $feeRepo = m::mock(FeeRepository::class);
 
         $fee1 = m::mock(Fee::class);
-        $fee1->shouldReceive('getId')
+        $fee1->expects('getId')
             ->withNoArgs()
             ->andReturn($fee1Id);
         $fee1->shouldReceive('removeIrhpPermitApplicationAssociation')
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $feeRepo->shouldReceive('save')
             ->with($fee1)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $fee2 = m::mock(Fee::class);
-        $fee2->shouldReceive('getId')
+        $fee2->expects('getId')
             ->withNoArgs()
             ->andReturn($fee2Id);
         $fee2->shouldReceive('removeIrhpPermitApplicationAssociation')
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $feeRepo->shouldReceive('save')
             ->with($fee2)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $fee3 = m::mock(Fee::class);
-        $fee3->shouldReceive('getId')
-            ->withNoArgs()
-            ->andReturn($fee3Id);
         $fee3->shouldReceive('removeIrhpPermitApplicationAssociation')
             ->withNoArgs()
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $feeRepo->shouldReceive('save')
             ->with($fee3)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $cancelFeeCommand1 = CancelFeeCmd::create([]);
 
         $cancelFeeCommand2 = CancelFeeCmd::create([]);
 
-        $commandCreator->shouldReceive('create')
+        $commandCreator->expects('create')
             ->with(CancelFeeCmd::class, ['id' => $fee1Id])
             ->andReturn($cancelFeeCommand1);
-        $commandCreator->shouldReceive('create')
+        $commandCreator->expects('create')
             ->with(CancelFeeCmd::class, ['id' => $fee2Id])
             ->andReturn($cancelFeeCommand2);
 
         $commandHandlerManager->shouldReceive('handleCommand')
             ->with($cancelFeeCommand1, false)
-            ->once();
+            ->once()
+            ->andReturnNull();
         $commandHandlerManager->shouldReceive('handleCommand')
             ->with($cancelFeeCommand2, false)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $outstandingFees = [$fee1, $fee2];
         $fees = [$fee1, $fee2, $fee3];
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getOutstandingFees')
+        $irhpPermitApplication->expects('getOutstandingFees')
             ->withNoArgs()
             ->andReturn($outstandingFees);
-        $irhpPermitApplication->shouldReceive('getFees')
+        $irhpPermitApplication->expects('getFees')
             ->withNoArgs()
             ->andReturn($fees);
 

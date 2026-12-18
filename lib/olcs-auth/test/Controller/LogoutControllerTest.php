@@ -31,11 +31,11 @@ final class LogoutControllerTest extends MockeryTestCase
         $pm->setService('redirect', $this->redirect);
         $controller->setPluginManager($pm);
 
-        $this->redirect->shouldReceive('toUrl')
+        $this->redirect->expects('toUrl')
             ->with(self::REDIRECT_URL)
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $controller->indexAction());
+        $this->assertSame('REDIRECT', $controller->indexAction());
     }
 
     public function testIsRealmNotSelfServeThenRedirectToLogin(): void
@@ -52,10 +52,10 @@ final class LogoutControllerTest extends MockeryTestCase
         $pm->setService('redirect', $this->redirect);
         $controller->setPluginManager($pm);
 
-        $this->redirect->shouldReceive('toRoute')
+        $this->redirect->expects('toRoute')
             ->with('auth/login/GET')
             ->andReturn('REDIRECT');
 
-        $this->assertEquals('REDIRECT', $controller->indexAction());
+        $this->assertSame('REDIRECT', $controller->indexAction());
     }
 }

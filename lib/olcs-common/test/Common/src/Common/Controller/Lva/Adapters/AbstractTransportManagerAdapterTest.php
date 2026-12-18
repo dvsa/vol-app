@@ -19,11 +19,9 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class AbstractTransportManagerAdapterTest extends MockeryTestCase
 {
-    /** @var  \CommonTest\Common\Controller\Lva\Adapters\StubAbstractTransportManagerAdapter */
-    protected $sut;
+    private StubAbstractTransportManagerAdapter $sut;
 
-    /** @var  ContainerInterface|\Mockery\MockInterface */
-    protected $container;
+    private ContainerInterface&m\MockInterface $container;
 
     #[\Override]
     protected function setUp(): void
@@ -47,15 +45,17 @@ final class AbstractTransportManagerAdapterTest extends MockeryTestCase
 
     public function testGetNumberOfRows(): void
     {
-        $this->assertEquals(2, $this->sut->getNumberOfRows(888, 999));
+        $this->assertSame(2, $this->sut->getNumberOfRows(888, 999));
     }
 
     public function testGetTable(): void
     {
         $mockTable = m::mock(\stdClass::class);
-        $this->container->shouldReceive('get->prepareTable')->once()->with('template')->andReturn($mockTable);
+        $get = m::mock();
+        $this->container->expects('get')->with('Common\\Service\\Table\\TableFactory')->andReturn($get);
+        $get->shouldReceive('prepareTable')->once()->with('template')->andReturn($mockTable);
 
-        $this->assertEquals($mockTable, $this->sut->getTable('template'));
+        $this->assertSame($mockTable, $this->sut->getTable('template'));
     }
 
     public function testMustHaveAtLeastOneTm(): void
@@ -228,7 +228,7 @@ final class AbstractTransportManagerAdapterTest extends MockeryTestCase
     {
         $actual = $this->sut->sortResultForTable($data, $method);
 
-        $this->assertEquals($expect, $actual);
+        $this->assertSame($expect, $actual);
     }
 
     /**

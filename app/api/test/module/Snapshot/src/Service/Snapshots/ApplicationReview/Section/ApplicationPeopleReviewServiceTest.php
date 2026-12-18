@@ -24,10 +24,9 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class ApplicationPeopleReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private ApplicationPeopleReviewService $sut;
 
-    /** @var PeopleReviewService */
-    private $mockPeopleReview;
+    private PeopleReviewService&m\MockInterface $mockPeopleReview;
 
     #[\Override]
     public function setUp(): void
@@ -35,7 +34,7 @@ final class ApplicationPeopleReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -115,19 +114,19 @@ final class ApplicationPeopleReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->mockPeopleReview->shouldReceive('shouldShowPosition')
+        $this->mockPeopleReview->expects('shouldShowPosition')
             ->with($data)
             ->andReturn(true)
             ->shouldReceive('getConfigFromData')
-            ->with($person1, true)
+            ->with($person1, true)->once()
             ->andReturn('PERSON1')
             ->shouldReceive('getConfigFromData')
-            ->with($person2, true)
+            ->with($person2, true)->once()
             ->andReturn('PERSON2')
             ->shouldReceive('getConfigFromData')
-            ->with($person4, true)
+            ->with($person4, true)->once()
             ->andReturn('PERSON4');
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 }

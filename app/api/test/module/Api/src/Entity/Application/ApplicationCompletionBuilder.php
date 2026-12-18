@@ -8,12 +8,9 @@ use Dvsa\OlcsTest\Builder\BuilderInterface;
 use Dvsa\Olcs\Api\Entity\Application\Application;
 use Dvsa\Olcs\Api\Entity\Application\ApplicationCompletion;
 
-class ApplicationCompletionBuilder implements BuilderInterface
+final class ApplicationCompletionBuilder implements BuilderInterface
 {
-    /**
-     * @var ApplicationCompletion
-     */
-    protected $instance;
+    private ApplicationCompletion $instance;
 
     /**
      * @param int|null $id

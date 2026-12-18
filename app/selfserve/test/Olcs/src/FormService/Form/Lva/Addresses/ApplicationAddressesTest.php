@@ -25,12 +25,9 @@ final class ApplicationAddressesTest extends MockeryTestCase
 {
     use ButtonsAlterations;
 
-    /**
-     * @var ApplicationAddresses
-     */
-    protected $sut;
+    private ApplicationAddresses $sut;
 
-    protected $fh;
+    private FormHelperService&m\MockInterface $fh;
 
     private m\MockInterface $querySender;
 
@@ -89,7 +86,8 @@ final class ApplicationAddressesTest extends MockeryTestCase
             // not asked for until capture is on
             $this->fh->shouldReceive('removeFieldList')
                 ->once()
-                ->with($mockForm, 'contact', ['phone_sms', 'phone_sms_id', 'phone_sms_version']);
+                ->with($mockForm, 'contact', ['phone_sms', 'phone_sms_id', 'phone_sms_version'])
+                ->andReturnNull();
             $mockForm->shouldReceive('getInputFilter')->never();
             return;
         }
@@ -100,11 +98,11 @@ final class ApplicationAddressesTest extends MockeryTestCase
         $contact->shouldReceive('get')->with('phone_sms')->once()->andReturn($smsInput);
         $inputFilter = m::mock(InputFilter::class);
         $inputFilter->shouldReceive('get')->with('contact')->once()->andReturn($contact);
-        $mockForm->shouldReceive('getInputFilter')->once()->andReturn($inputFilter);
+        $mockForm->shouldReceive('getInputFilter')->withNoArgs()->once()->andReturn($inputFilter);
 
         // Required, so the label drops "(optional)".
         $smsElement = m::mock(\Laminas\Form\Element::class);
-        $smsElement->shouldReceive('setLabel')->once()->with('contact-number-sms');
+        $smsElement->shouldReceive('setLabel')->once()->with('contact-number-sms')->andReturnNull();
         $contactFieldset = m::mock(\Laminas\Form\Fieldset::class);
         $contactFieldset->shouldReceive('get')->with('phone_sms')->once()->andReturn($smsElement);
         $mockForm->shouldReceive('get')->with('contact')->once()->andReturn($contactFieldset);

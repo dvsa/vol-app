@@ -22,6 +22,9 @@ use Dvsa\Olcs\Api\Service\EventHistory\Creator as EventHistoryCreator;
 use Dvsa\Olcs\Api\Service\Permits\GrantabilityChecker;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitApplication;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitType;
 
 final class GrantTest extends AbstractCommandHandlerTestCase
 {
@@ -57,7 +60,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $irhpApplication = m::mock(IrhpApplication::class);
         $feeType = m::mock(FeeType::class);
 
-        $this->mockedSmServices['PermitsGrantabilityChecker']->shouldReceive('isGrantable')
+        $this->mockedSmServices['PermitsGrantabilityChecker']->expects('isGrantable')
             ->with($irhpApplication)
             ->andReturn(true);
 
@@ -70,13 +73,19 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->once()
             ->with($this->refData[IrhpInterface::STATUS_AWAITING_FEE])
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
-        $irhpApplication->shouldReceive('getFirstIrhpPermitApplication->countPermitsAwarded')
+        $firstIrhpPermitApplication = m::mock(IrhpPermitApplication::class);
+        $irhpApplication
+            ->expects('getFirstIrhpPermitApplication')
+            ->withNoArgs()
+            ->andReturn($firstIrhpPermitApplication);
+        $firstIrhpPermitApplication->shouldReceive('countPermitsAwarded')
             ->once()
             ->withNoArgs()
             ->andReturn(10);
@@ -86,7 +95,9 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn($issueFeeProductReference);
 
-        $irhpApplication->shouldReceive('getLicence->getId')
+        $licence = m::mock(Licence::class);
+        $irhpApplication->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getId')
             ->once()
             ->withNoArgs()
             ->andReturn(7);
@@ -96,12 +107,14 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->withNoArgs()
             ->andReturn(55);
 
-        $irhpApplication->shouldReceive('getIrhpPermitType->isEcmtShortTerm')
+        $irhpPermitType = m::mock(IrhpPermitType::class);
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->shouldReceive('isEcmtShortTerm')
             ->once()
             ->withNoArgs()
             ->andReturn($isEcmtShortTerm);
 
-        $this->repoMap['FeeType']->shouldReceive('getLatestByProductReference')
+        $this->repoMap['FeeType']->expects('getLatestByProductReference')
             ->with($issueFeeProductReference)
             ->andReturn($feeType);
 
@@ -119,11 +132,13 @@ final class GrantTest extends AbstractCommandHandlerTestCase
             ->with($irhpApplication)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->mockedSmServices['EventHistoryCreator']->shouldReceive('create')
             ->with($irhpApplication, EventHistoryTypeEntity::IRHP_APPLICATION_GRANTED)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             CreateFee::class,
@@ -147,17 +162,17 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         );
 
         $command = m::mock(CommandInterface::class);
-        $command->shouldReceive('getId')
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['IRHP application granted'],
             $result->getMessages()
         );
 
-        $this->assertEquals($irhpApplicationId, $result->getId('irhpApplication'));
+        $this->assertSame($irhpApplicationId, $result->getId('irhpApplication'));
     }
 
     public static function dpHandleCommand(): \Iterator
@@ -179,11 +194,11 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 66;
         $irhpApplication = m::mock(IrhpApplication::class);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
-        $this->mockedSmServices['PermitsGrantabilityChecker']->shouldReceive('isGrantable')
+        $this->mockedSmServices['PermitsGrantabilityChecker']->expects('isGrantable')
             ->with($irhpApplication)
             ->andReturn(true);
 
@@ -194,7 +209,7 @@ final class GrantTest extends AbstractCommandHandlerTestCase
 
         $command = m::mock(CommandInterface::class);
 
-        $command->shouldReceive('getId')
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $this->expectException(ForbiddenException::class);
@@ -208,17 +223,17 @@ final class GrantTest extends AbstractCommandHandlerTestCase
         $irhpApplicationId = 66;
         $irhpApplication = m::mock(IrhpApplication::class);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchById')
+        $this->repoMap['IrhpApplication']->expects('fetchById')
             ->with($irhpApplicationId)
             ->andReturn($irhpApplication);
 
-        $this->mockedSmServices['PermitsGrantabilityChecker']->shouldReceive('isGrantable')
+        $this->mockedSmServices['PermitsGrantabilityChecker']->expects('isGrantable')
             ->with($irhpApplication)
             ->andReturn(false);
 
         $command = m::mock(CommandInterface::class);
 
-        $command->shouldReceive('getId')
+        $command->shouldAllowMockingMethod('getId')->expects('getId')->withNoArgs()
             ->andReturn($irhpApplicationId);
 
         $this->expectException(ForbiddenException::class);

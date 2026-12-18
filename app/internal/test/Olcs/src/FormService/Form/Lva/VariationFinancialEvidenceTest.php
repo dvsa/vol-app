@@ -16,20 +16,17 @@ use Laminas\Validator\ValidatorPluginManager;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\VariationFinancialEvidence;
+use Common\Service\Helper\FormHelperService;
 
 #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\FormService\Form\Lva\VariationFinancialEvidence::class)]
 final class VariationFinancialEvidenceTest extends MockeryTestCase
 {
-    /** @var  VariationFinancialEvidence */
-    protected $sut;
+    private VariationFinancialEvidence $sut;
 
-    /** @var  m\MockInterface|\Common\Service\Helper\FormHelperService */
-    protected $formHelper;
-    /** @var  m\MockInterface */
-    protected $urlHelper;
-    /** @var  m\MockInterface */
-    protected $translator;
+    private FormHelperService&m\MockInterface $formHelper;
+    private UrlHelperService&m\MockInterface $urlHelper;
+    private TranslationHelperService&m\MockInterface $translator;
 
     #[\Override]
     public function setUp(): void
@@ -39,15 +36,13 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
         $this->urlHelper = m::mock(UrlHelperService::class);
         $this->translator = m::mock(TranslationHelperService::class);
         $validatorPluginManager = m::mock(ValidatorPluginManager::class);
-        $validatorPluginManager->shouldReceive('get')->with(ValidateIf::class)->andReturn($this->createMock(ValidateIf::class));
+        $validatorPluginManager->expects('get')->with(ValidateIf::class)->andReturn($this->createMock(ValidateIf::class));
 
         $serviceManager = $this->createMock(ServiceLocatorInterface::class);
         $serviceManager->method('get')->willReturnMap([
             ['Helper\Url', $this->urlHelper],
             ['Helper\Translation', $this->translator],
         ]);
-
-        $fsm->shouldReceive('getServiceLocator')->andReturn($serviceManager);
 
         $this->sut = new VariationFinancialEvidence(
             $this->formHelper,
@@ -81,60 +76,65 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
         $mockForm = m::mock(Form::class);
 
         $validatorChain = m::mock(ValidatorChain::class);
-        $validatorChain->shouldReceive('attach');
-        $validatorChain->shouldReceive('getValidators')->andReturn([]);
+        $validatorChain->expects('attach')->andReturnNull();
 
         $inputFilter = m::mock(InputFilter::class);
-        $inputFilter->shouldReceive('get')->andReturnSelf();
-        $inputFilter->shouldReceive('setRequired');
-        $inputFilter->shouldReceive('getValidatorChain')->andReturn($validatorChain);
+        $inputFilter->shouldReceive('get')->times(4)->andReturnSelf();
+        $inputFilter->shouldAllowMockingMethod('setRequired')->shouldReceive('setRequired')->with(false)->twice()->andReturnNull();
+        $inputFilter->shouldAllowMockingMethod('getValidatorChain')->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChain);
 
-        $mockForm->shouldReceive('getInputFilter')->andReturn($inputFilter);
+        $mockForm->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         $formActions = m::mock(ElementInterface::class);
-        $formActions->shouldReceive('has')->with('saveAndContinue')->andReturn(true);
-        $formActions->shouldReceive('remove')->once()->with('saveAndContinue');
-        $formActions->shouldReceive('get->setLabel')->once();
+        $formActions->shouldAllowMockingMethod('has')->expects('has')->with('saveAndContinue')->andReturn(true);
+        $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('saveAndContinue')->andReturnNull();
+        $get = m::mock();
+        $formActions->shouldAllowMockingMethod('get')->expects('get')->with('save')->andReturn($get);
+        $get->shouldReceive('setLabel')->with('internal.save.button')->once()->andReturnNull();
 
-        $mockForm->shouldReceive('has')->with('form-actions')->andReturn(true);
-        $mockForm->shouldReceive('get')->with('form-actions')->andReturn($formActions);
+        $mockForm->expects('has')->with('form-actions')->andReturn(true);
+        $mockForm->shouldReceive('get')->with('form-actions')->twice()->andReturn($formActions);
         $mockForm->shouldReceive('get')
             ->with('evidence')
             ->andReturn(
                 m::mock(ElementInterface::class)
-                    ->shouldReceive('get')
+                    ->shouldAllowMockingMethod('get')->shouldReceive('get')
                     ->with('uploadNowRadio')
                     ->andReturn(
                         m::mock()
                             ->shouldReceive('setName')
                             ->with('uploadNow')
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()
-                    ->shouldReceive('get')
+                    ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
                     ->with('uploadLaterRadio')
                     ->andReturn(
                         m::mock(ElementInterface::class)
                             ->shouldReceive('setName')
                             ->with('uploadNow')
                             ->once()
+                            ->andReturnNull()
                             ->getMock()
                     )
                     ->once()
                     ->shouldReceive('setOption')
                     ->with('hint', 'BAR')
                     ->once()
+                    ->andReturnNull()
                     ->getMock()
             )
             ->once();
 
-        $this->formHelper->shouldReceive('createFormWithRequest')
+        $this->formHelper->expects('createFormWithRequest')
             ->with('Lva\FinancialEvidence', $request)
             ->andReturn($mockForm)
             ->shouldReceive('remove')
             ->with($mockForm, 'evidence->uploadNow')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $form = $this->sut->getForm($request);
 

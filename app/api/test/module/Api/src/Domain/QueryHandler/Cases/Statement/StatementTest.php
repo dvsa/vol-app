@@ -69,7 +69,7 @@ final class StatementTest extends QueryHandlerTestCase
 
         /** @var m\Mock|User $caseworker */
         $caseworker = m::mock(User::class)
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn('DUMMY_USER_ID')
             ->getMock();
 
@@ -86,14 +86,14 @@ final class StatementTest extends QueryHandlerTestCase
         $this->assertSame('DUMMY_USER_ID', $serializedResult['assignedCaseworker']['id']);
     }
 
-    protected function createMockStatement(mixed $query, mixed $caseworker): mixed
+    private function createMockStatement(mixed $query, mixed $caseworker): mixed
     {
         $statement = m::mock(StatementEntity::class);
-        $statement->shouldReceive('getAssignedCaseworker')->andReturn($caseworker);
-        $statement->shouldReceive('serialize')
+        $statement->expects('getAssignedCaseworker')->withNoArgs()->andReturn($caseworker);
+        $statement->expects('serialize')
             ->andReturn(['DUMMY_STATEMENT_KEY' => 'DUMMY_STATEMENT_VALUE']);
 
-        $this->repoMap['Statement']->shouldReceive('fetchUsingId')
+        $this->repoMap['Statement']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($statement);
 

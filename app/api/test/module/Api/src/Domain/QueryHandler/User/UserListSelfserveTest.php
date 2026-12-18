@@ -21,6 +21,7 @@ use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use LmcRbacMvc\Service\AuthorizationService;
 use ReflectionClass;
+use Dvsa\Olcs\Api\Entity\User\Team;
 
 /**
  * UserListSelfserveTest
@@ -64,7 +65,7 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         /** @var ContactDetailsEntity $partnerContactDetails */
         $partnerContactDetails = m::mock(ContactDetailsEntity::class)->makePartial();
         $partnerContactDetails->setId(1000);
-        $partnerContactDetails->shouldReceive('getId')->once()->andReturn(1000);
+        $partnerContactDetails->shouldReceive('getId')->withNoArgs()->once()->andReturn(1000);
 
         /** @var UserEntity $currentUser */
         $currentUser = m::mock(UserEntity::class)->makePartial();
@@ -75,7 +76,13 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         $property = $reflectionClass->getProperty('userType');
         $property->setValue($currentUser, \Dvsa\Olcs\Api\Entity\User\User::USER_TYPE_PARTNER);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
 
         $this->commonHandleQueryTest();
@@ -86,7 +93,7 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         /** @var LocalAuthorityEntity $localAuthority */
         $localAuthority = m::mock(LocalAuthorityEntity::class)->makePartial();
         $localAuthority->setId(1000);
-        $localAuthority->shouldReceive('getId')->once()->andReturn(1000);
+        $localAuthority->shouldReceive('getId')->withNoArgs()->once()->andReturn(1000);
 
         /** @var UserEntity $currentUser */
         $currentUser = m::mock(UserEntity::class)->makePartial();
@@ -97,7 +104,13 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         $property = $reflectionClass->getProperty('userType');
         $property->setValue($currentUser, \Dvsa\Olcs\Api\Entity\User\User::USER_TYPE_LOCAL_AUTHORITY);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
 
         $this->commonHandleQueryTest();
@@ -108,7 +121,7 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         /** @var OrganisationEntity $organisation */
         $organisation = m::mock(OrganisationEntity::class)->makePartial();
         $organisation->setId(1000);
-        $organisation->shouldReceive('getId')->once()->andReturn(1000);
+        $organisation->shouldReceive('getId')->withNoArgs()->once()->andReturn(1000);
 
         /** @var OrganisationUserEntity $organisation */
         $organisationUser = m::mock(OrganisationUserEntity::class)->makePartial();
@@ -119,7 +132,13 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         $currentUser->setId(222);
         $currentUser->getOrganisationUsers()->add($organisationUser);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
 
         $this->commonHandleQueryTest();
@@ -145,7 +164,13 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         $currentUser->setTransportManager($transportManager);
         $currentUser->getOrganisationUsers()->add($organisationUser);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
 
         $this->commonHandleQueryTest();
@@ -167,7 +192,12 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         $property = $reflectionClass->getProperty('userType');
         $property->setValue($currentUser, 'wrong_user_type');
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($currentUser);
 
         $this->commonHandleQueryTest();
@@ -180,7 +210,7 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         /** @var ContactDetailsEntity $partnerContactDetails */
         $partnerContactDetails = m::mock(ContactDetailsEntity::class)->makePartial();
         $partnerContactDetails->setId(1000);
-        $partnerContactDetails->shouldReceive('getId')->once()->andReturn();
+        $partnerContactDetails->shouldReceive('getId')->withNoArgs()->once()->andReturnNull();
 
         /** @var UserEntity $currentUser */
         $currentUser = m::mock(UserEntity::class)->makePartial();
@@ -191,7 +221,13 @@ final class UserListSelfserveTest extends QueryHandlerTestCase
         $property = $reflectionClass->getProperty('userType');
         $property->setValue($currentUser, \Dvsa\Olcs\Api\Entity\User\User::USER_TYPE_PARTNER);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->shouldReceive('getIdentity')
+            ->withNoArgs()
+            ->twice()
+            ->andReturn($identity);
+        $identity->shouldReceive('getUser')->withNoArgs()->twice()
             ->andReturn($currentUser);
 
         $this->commonHandleQueryTest();

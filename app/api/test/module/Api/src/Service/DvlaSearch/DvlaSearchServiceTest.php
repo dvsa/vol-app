@@ -22,25 +22,13 @@ use Psr\Log\LoggerInterface;
 
 final class DvlaSearchServiceTest extends MockeryTestCase
 {
-    /**
-     * @var DvlaSearchService
-     */
-    protected $sut;
+    private DvlaSearchService $sut;
 
-    /**
-     * @var MockHandler
-     */
-    protected $mockHandler;
+    private MockHandler $mockHandler;
 
-    /**
-     * @var LoggerInterface
-     */
-    protected $logger;
+    private LoggerInterface&m\MockInterface $logger;
 
-    /**
-     * @var GuzzleHttpClient
-     */
-    protected $httpClient;
+    private GuzzleHttpClient $httpClient;
 
     public function setUp(): void
     {
@@ -63,15 +51,16 @@ final class DvlaSearchServiceTest extends MockeryTestCase
 
         $this->logger
             ->shouldReceive('debug')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $vehicle = $this->sut->getVehicle("ABC123");
 
-        $this->assertEquals(
+        $this->assertSame(
             'vehicle',
             $this->mockHandler->getLastRequest()->getUri()->getPath()
         );
-        $this->assertEquals(
+        $this->assertSame(
             'identifier=ABC123',
             $this->mockHandler->getLastRequest()->getUri()->getQuery()
         );
@@ -88,7 +77,8 @@ final class DvlaSearchServiceTest extends MockeryTestCase
 
         $this->logger
             ->shouldReceive('debug')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->getVehicle("ABC123");
     }
@@ -103,7 +93,8 @@ final class DvlaSearchServiceTest extends MockeryTestCase
 
         $this->logger
             ->shouldReceive('error')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->getVehicle("ABC123");
     }
@@ -118,7 +109,8 @@ final class DvlaSearchServiceTest extends MockeryTestCase
 
         $this->logger
             ->shouldReceive('error')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->getVehicle("ABC123");
     }
@@ -133,7 +125,8 @@ final class DvlaSearchServiceTest extends MockeryTestCase
 
         $this->logger
             ->shouldReceive('error')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->getVehicle("ABC123");
     }
@@ -148,7 +141,8 @@ final class DvlaSearchServiceTest extends MockeryTestCase
 
         $this->logger
             ->shouldReceive('error')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->getVehicle("ABC123");
     }
@@ -163,7 +157,8 @@ final class DvlaSearchServiceTest extends MockeryTestCase
 
         $this->logger
             ->shouldReceive('debug')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sut->getVehicle("ABC123");
     }

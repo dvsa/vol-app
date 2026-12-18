@@ -13,12 +13,9 @@ use Dvsa\Olcs\Api\Entity\View\BusRegHistoryView;
  */
 final class BusRegHistoryViewTest extends \PHPUnit\Framework\TestCase
 {
-    protected $entity;
+    private BusRegHistoryView $entity;
 
-    /**
-     * @var array
-     */
-    protected $testData;
+    private array $testData;
 
     public function setUp(): void
     {
@@ -45,7 +42,7 @@ final class BusRegHistoryViewTest extends \PHPUnit\Framework\TestCase
     {
         foreach ($this->testData as $property => $value) {
             $getter = 'get' . ucfirst((string) $property);
-            $this->assertEquals($value, $this->entity->$getter());
+            $this->assertSame($value, $this->entity->$getter());
         }
     }
 }

@@ -13,6 +13,7 @@ use Dvsa\Olcs\Transfer\Command\IrhpCandidatePermit\Update as UpdateCmd;
 use Dvsa\Olcs\Api\Entity\Permits\IrhpCandidatePermit as IrhpCandidatePermitEntity;
 use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitRange as IrhpPermitRangeEntity;
 use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitStock;
 
 /**
  * Update Irhp Candidate Permit Test
@@ -44,26 +45,32 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $range = m::mock(IrhpPermitRangeEntity::class);
 
         $this->repoMap['IrhpCandidatePermit']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($command->getId())
             ->andReturn($entity);
 
         $this->repoMap['IrhpPermitRange']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($command->getIrhpPermitRange())
             ->andReturn($range);
 
-        $range->shouldReceive('getIrhpPermitStock->getId')
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
+        $range->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->shouldReceive('getId')
             ->once()
             ->withNoArgs()
             ->andReturn(44);
 
-        $entity->shouldReceive('getIrhpPermitRange->getIrhpPermitStock->getId')
+        $irhpPermitRange = m::mock(IrhpPermitRangeEntity::class);
+        $entity->expects('getIrhpPermitRange')->withNoArgs()->andReturn($irhpPermitRange);
+        $irhpPermitStockMock = m::mock();
+        $irhpPermitRange->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock);
+        $irhpPermitStockMock->shouldReceive('getId')
             ->once()
             ->withNoArgs()
             ->andReturn(44);
 
-        $entity->shouldReceive('getId')
+        $entity->shouldReceive('getId')->withNoArgs()
             ->once()
             ->andReturn($id);
 
@@ -71,14 +78,16 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ->with($range)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $this->repoMap['IrhpCandidatePermit']
             ->shouldReceive('save')
             ->once()
             ->globally()
             ->ordered()
-            ->with($entity);
+            ->with($entity)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -87,7 +96,7 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'messages' => ['IRHP Candidate Permit Updated']
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     public function testHandleCommandBadRange(): void
@@ -105,21 +114,27 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $range = m::mock(IrhpPermitRangeEntity::class);
 
         $this->repoMap['IrhpCandidatePermit']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($command->getId())
             ->andReturn($entity);
 
         $this->repoMap['IrhpPermitRange']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($command->getIrhpPermitRange())
             ->andReturn($range);
 
-        $range->shouldReceive('getIrhpPermitStock->getId')
+        $irhpPermitStock = m::mock(IrhpPermitStock::class);
+        $range->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->shouldReceive('getId')
             ->once()
             ->withNoArgs()
             ->andReturn(44);
 
-        $entity->shouldReceive('getIrhpPermitRange->getIrhpPermitStock->getId')
+        $irhpPermitRange = m::mock(IrhpPermitRangeEntity::class);
+        $entity->expects('getIrhpPermitRange')->withNoArgs()->andReturn($irhpPermitRange);
+        $irhpPermitStockMock = m::mock();
+        $irhpPermitRange->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStockMock);
+        $irhpPermitStockMock->shouldReceive('getId')
             ->once()
             ->withNoArgs()
             ->andReturn(48);

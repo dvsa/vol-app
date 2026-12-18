@@ -17,7 +17,7 @@ use Dvsa\Olcs\Transfer\Command\GovUkAccount\GetGovUkAccountRedirect as GetGovUkA
  */
 final class GetGovUkAccountRedirectTest extends AbstractCommandHandlerTestCase
 {
-    public $acctService = null;
+    public (GovUkAccountService&m\MockInterface)|null $acctService = null;
 
     public function setUp(): void
     {
@@ -39,11 +39,11 @@ final class GetGovUkAccountRedirectTest extends AbstractCommandHandlerTestCase
 
         $urlResponse = new GetAuthorisationUrlResponse('http://url/', 'state', '123');
 
-        $this->acctService->shouldReceive('createStateToken')
+        $this->acctService->expects('createStateToken')
             ->with($command->getArrayCopy())
             ->andReturn('stateToken')
             ->shouldReceive('getAuthorisationUrl')
-            ->with('stateToken', true)
+            ->with('stateToken', true)->once()
             ->andReturn($urlResponse);
 
         $result = $this->sut->handleCommand($command);
@@ -53,6 +53,6 @@ final class GetGovUkAccountRedirectTest extends AbstractCommandHandlerTestCase
             'messages' => ["http://url/"]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

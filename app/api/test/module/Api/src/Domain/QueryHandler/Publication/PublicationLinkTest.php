@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Entity\Publication\PublicationLink as PublicationLinkEntity;
 use Dvsa\Olcs\Transfer\Query\Publication\PublicationLink as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Publication\Publication;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Api\Domain\QueryHandler\Publication\PublicationLink::class)]
 final class PublicationLinkTest extends QueryHandlerTestCase
@@ -29,17 +30,20 @@ final class PublicationLinkTest extends QueryHandlerTestCase
 
         $publicationLink = m::mock(PublicationLinkEntity::class);
         $publicationLink
-            ->shouldReceive('serialize')->once()->andReturn(['PublicationLink' => 'data'])
-            ->shouldReceive('getPublication->isNew')->once()->andReturn($isNew);
+            ->shouldReceive('serialize')
+            ->with([0 => 'publicationSection', 'publication' => ['pubStatus', 'trafficArea']])->once()->andReturn(['PublicationLink' => 'data']);
+        $publication = m::mock(Publication::class);
+        $publicationLink->expects('getPublication')->withNoArgs()->andReturn($publication);
+        $publication->shouldReceive('isNew')->withNoArgs()->once()->andReturn($isNew);
 
-        $this->repoMap['PublicationLink']->shouldReceive('fetchUsingId')
+        $this->repoMap['PublicationLink']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($publicationLink);
 
         /** @var \Dvsa\Olcs\Api\Domain\QueryHandler\Result $result */
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'PublicationLink' => 'data',
                 'isNew' => $isNew,

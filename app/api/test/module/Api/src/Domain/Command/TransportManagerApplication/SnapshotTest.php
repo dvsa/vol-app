@@ -27,6 +27,6 @@ final class SnapshotTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(1, $command->getUser());
+        $this->assertSame(1, $command->getUser());
     }
 }

@@ -8,6 +8,7 @@ use Dvsa\Olcs\Api\Domain\RepositoryServiceManager;
 use Mockery\MockInterface;
 use Dvsa\Olcs\Api\Domain\Repository\Licence as LicenceRepository;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Dvsa\Olcs\Transfer\Command\Licence\UpdateOperatingCentres;
 
 trait MocksLicenceRepositoryTrait
 {
@@ -34,12 +35,11 @@ trait MocksLicenceRepositoryTrait
         $repositoryServiceManager = $this->repositoryServiceManager();
         if (! $repositoryServiceManager->has('Licence')) {
             $instance = $this->setUpMockService(LicenceRepository::class);
-            $instance->allows('injectEntity')->andReturnUsing(function (Licence $entity) {
+            $instance->shouldAllowMockingMethod('injectEntity')->allows('injectEntity')->andReturnUsing(function (Licence $entity) {
                 /* @see \Dvsa\OlcsTest\MocksRepositoriesTrait::injectEntities() */
                 $this->licenceRepositoryStorage['id'][$entity->getId()] = $entity;
             });
-            $instance->allows('fetchUsingId')->andReturnUsing(fn($command) => $this->licenceRepositoryStorage['id'][$command->getId()] ?? null)->byDefault();
-            $instance->allows('fetchById')->andReturnUsing(fn(int $id) => $this->licenceRepositoryStorage['id'][$id] ?? null)->byDefault();
+            $instance->allows('fetchUsingId')->andReturnUsing(fn(UpdateOperatingCentres $command) => $this->licenceRepositoryStorage['id'][$command->getId()] ?? null)->byDefault();
             $repositoryServiceManager->setService('Licence', $instance);
             $repositoryServiceManager->setService('RepositoryFor__' . Licence::class, $instance);
         }

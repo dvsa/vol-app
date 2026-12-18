@@ -50,24 +50,28 @@ final class FieldsetPopulatorTest extends MockeryTestCase
             ->with($fieldset, $applicationStep1, $usageContext)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $fieldsetAdder->shouldReceive('add')
             ->with($fieldset, $applicationStep2, $usageContext)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $validatorsAdder = m::mock(ValidatorsAdder::class);
         $validatorsAdder->shouldReceive('add')
             ->with($fieldset, $applicationStep1)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $validatorsAdder->shouldReceive('add')
             ->with($fieldset, $applicationStep2)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $fieldsetPopulator = new FieldsetPopulator($fieldsetAdder, $validatorsAdder);
         $fieldsetPopulator->populate($fieldset, $applicationSteps, $usageContext);

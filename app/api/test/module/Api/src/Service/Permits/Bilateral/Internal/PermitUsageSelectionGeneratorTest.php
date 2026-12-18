@@ -16,7 +16,7 @@ use RuntimeException;
  */
 final class PermitUsageSelectionGeneratorTest extends MockeryTestCase
 {
-    private $permitUsageSelectionGenerator;
+    private PermitUsageSelectionGenerator $permitUsageSelectionGenerator;
 
     #[\Override]
     public function setUp(): void
@@ -27,7 +27,7 @@ final class PermitUsageSelectionGeneratorTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpGenerate')]
     public function testGenerate(mixed $requiredPermits, mixed $expected): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->permitUsageSelectionGenerator->generate($requiredPermits)
         );

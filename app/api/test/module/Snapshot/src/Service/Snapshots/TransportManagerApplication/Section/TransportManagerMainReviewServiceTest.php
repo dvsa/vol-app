@@ -26,11 +26,9 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class TransportManagerMainReviewServiceTest extends MockeryTestCase
 {
-    /** @var  TransportManagerMainReviewService */
-    protected $sut;
+    private TransportManagerMainReviewService $sut;
 
-    /** @var TranslatorInterface */
-    protected $mockTranslator;
+    private TranslatorInterface&m\MockInterface $mockTranslator;
 
     #[\Override]
     public function setUp(): void
@@ -38,7 +36,7 @@ final class TransportManagerMainReviewServiceTest extends MockeryTestCase
         $this->mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($this->mockTranslator);
 
@@ -50,12 +48,12 @@ final class TransportManagerMainReviewServiceTest extends MockeryTestCase
     {
         $tma = self::createTransportManagerApplications()[$tmaKey];
 
-        $this->mockTranslator->shouldReceive('translate')
+        $this->mockTranslator->shouldReceive('translate')->with('tm-review-main-no-files')
             ->andReturnUsing(
-                fn($string) => $string . '-translated'
+                fn(string $string) => $string . '-translated'
             );
 
-        $this->assertEquals($expected, $this->sut->getConfig($tma));
+        $this->assertSame($expected, $this->sut->getConfig($tma));
     }
 
     public static function provider(): array

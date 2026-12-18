@@ -31,6 +31,8 @@ services:
     volumes:
       - ./app/api:/var/www/html
       - *php-development-mount
+      # tools/phpstan is reached as ../../tools/phpstan from /var/www/html
+      - ./tools/phpstan:/var/tools/phpstan:ro
       # In-tree shared libs are symlinked into vendor/ by composer; the relative
       # symlink can't resolve when only app/api is mounted, so bind-mount the real
       # source over the vendor path (keeps live edits working host + container).
@@ -62,6 +64,7 @@ services:
     volumes:
       - ./app/api:/var/www/html
       - *php-development-mount
+      - ./tools/phpstan:/var/tools/phpstan:ro
       # In-tree shared libs are symlinked into vendor/ by composer; the relative
       # symlink can't resolve when only app/api is mounted, so bind-mount the real
       # source over the vendor path (keeps live edits working host + container).
@@ -88,6 +91,7 @@ services:
     volumes:
       - ./app/selfserve:/var/www/html
       - *php-development-mount
+      - ./tools/phpstan:/var/tools/phpstan:ro
       - ./lib/olcs-logging:/var/www/html/vendor/olcs/olcs-logging
       - ./lib/vol-logging-mvc:/var/www/html/vendor/olcs/vol-logging-mvc
       - ./lib/olcs-utils:/var/www/html/vendor/olcs/olcs-utils
@@ -118,6 +122,7 @@ services:
     volumes:
       - ./app/internal:/var/www/html
       - *php-development-mount
+      - ./tools/phpstan:/var/tools/phpstan:ro
       - ./lib/olcs-logging:/var/www/html/vendor/olcs/olcs-logging
       - ./lib/vol-logging-mvc:/var/www/html/vendor/olcs/vol-logging-mvc
       - ./lib/olcs-utils:/var/www/html/vendor/olcs/olcs-utils

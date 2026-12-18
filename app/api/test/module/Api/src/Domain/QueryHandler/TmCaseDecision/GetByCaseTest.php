@@ -32,28 +32,28 @@ final class GetByCaseTest extends QueryHandlerTestCase
     {
         $query = Qry::create(['case' => 1]);
 
-        $this->repoMap['TmCaseDecision']->shouldReceive('fetchLatestUsingCase')
+        $this->repoMap['TmCaseDecision']->expects('fetchLatestUsingCase')
             ->with($query)
             ->andReturn(
                 m::mock(BundleSerializableInterface::class)
-                    ->shouldReceive('serialize')
+                    ->expects('serialize')->with(['rehabMeasures', 'unfitnessReasons'])
                     ->andReturn(['foo'])
                     ->getMock()
             );
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(['foo'], $result->serialize());
+        $this->assertSame(['foo'], $result->serialize());
     }
 
     public function testHandleQueryNoResult(): void
     {
         $query = Qry::create(['case' => 1]);
 
-        $this->repoMap['TmCaseDecision']->shouldReceive('fetchLatestUsingCase')
+        $this->repoMap['TmCaseDecision']->expects('fetchLatestUsingCase')
             ->with($query)
             ->andReturn(false);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals([], $result);
+        $this->assertSame([], $result);
     }
 }

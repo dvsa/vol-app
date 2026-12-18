@@ -28,7 +28,7 @@ use Dvsa\Olcs\Api\Entity\System\SystemParameter;
  */
 final class PrintDiscsTest extends AbstractCommandHandlerTestCase
 {
-    protected $batchSize = 180;
+    private int $batchSize = 180;
 
     public function setUp(): void
     {
@@ -67,7 +67,7 @@ final class PrintDiscsTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $this->repoMap['SystemParameter']
-            ->shouldReceive('fetchIsEnabled')
+            ->expects('fetchIsEnabled')
             ->with($toggle)
             ->andReturn($toggleValue === '1');
 
@@ -112,7 +112,8 @@ final class PrintDiscsTest extends AbstractCommandHandlerTestCase
         $this->repoMap[$repo]
             ->shouldReceive('setIsPrintingOn')
             ->with($discs)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -120,7 +121,7 @@ final class PrintDiscsTest extends AbstractCommandHandlerTestCase
             'id' => ['document' => 12],
             'messages' => ['Discs printed']
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -137,7 +138,7 @@ final class PrintDiscsTest extends AbstractCommandHandlerTestCase
         yield 'psv, toggle on' => ['PSV', SystemParameter::PSV_DISC_PINNED_LAYOUT, 'PsvDisc', 'Psv_Disc_Page', '1', 'PSVDiscTemplateGotenberg'];
     }
 
-    protected function getDiscs(): mixed
+    private function getDiscs(): mixed
     {
         $discs = [];
         for ($i = 0; $i <= $this->batchSize +  2; $i++) {
@@ -146,7 +147,7 @@ final class PrintDiscsTest extends AbstractCommandHandlerTestCase
         return $discs;
     }
 
-    protected function getKnownValues(string $bookmark, mixed $startNumber): mixed
+    private function getKnownValues(string $bookmark, mixed $startNumber): mixed
     {
         $knownValues = [
             $bookmark => []

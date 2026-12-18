@@ -26,16 +26,16 @@ final class StockAvailabilityCounterTest extends MockeryTestCase
         $expectedCount = 32;
 
         $emissionsCategoryAvailabilityCounter = m::mock(EmissionsCategoryAvailabilityCounter::class);
-        $emissionsCategoryAvailabilityCounter->shouldReceive('getCount')
+        $emissionsCategoryAvailabilityCounter->expects('getCount')
             ->with($irhpPermitStockId, RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($euro5Available);
-        $emissionsCategoryAvailabilityCounter->shouldReceive('getCount')
+        $emissionsCategoryAvailabilityCounter->expects('getCount')
             ->with($irhpPermitStockId, RefData::EMISSIONS_CATEGORY_EURO6_REF)
             ->andReturn($euro6Available);
 
         $stockAvailabilityCounter = new StockAvailabilityCounter($emissionsCategoryAvailabilityCounter);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedCount,
             $stockAvailabilityCounter->getCount($irhpPermitStockId)
         );

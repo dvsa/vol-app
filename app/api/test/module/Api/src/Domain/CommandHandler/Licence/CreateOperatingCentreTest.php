@@ -62,7 +62,7 @@ final class CreateOperatingCentreTest extends AbstractCommandHandlerTestCase
 
         $this->expectException(ForbiddenException::class);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(false);
 
@@ -76,18 +76,18 @@ final class CreateOperatingCentreTest extends AbstractCommandHandlerTestCase
         ];
         $command = Cmd::create($data);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('isGranted')
+        $this->mockedSmServices[AuthorizationService::class]->expects('isGranted')
             ->with(Permission::INTERNAL_USER, null)
             ->andReturn(true)
             ->shouldReceive('isGranted')
-            ->with(Permission::SELFSERVE_USER, null)
+            ->with(Permission::SELFSERVE_USER, null)->once()
             ->andReturn(false);
 
         /** @var Licence $licence */
         $licence = m::mock(Licence::class)->makePartial();
         $licence->initCollections();
 
-        $this->repoMap['Licence']->shouldReceive('fetchById')
+        $this->repoMap['Licence']->expects('fetchById')
             ->with(111)
             ->andReturn($licence);
 
@@ -96,12 +96,13 @@ final class CreateOperatingCentreTest extends AbstractCommandHandlerTestCase
         $this->mockedSmServices['OperatingCentreHelper']->shouldReceive('validate')
             ->once()
             ->with($licence, $command, false)
+            ->andReturnNull()
             ->shouldReceive('createOperatingCentre')
             ->once()
             ->with($command, $this->commandHandler, m::type(Result::class), $this->repoMap['OperatingCentre'])
             ->andReturn($oc)
             ->shouldReceive('saveDocuments')
-            ->with($licence, $oc, $this->repoMap['Document'])
+            ->with($licence, $oc, $this->repoMap['Document'])->once()->andReturnNull()
             ->shouldReceive('updateOperatingCentreLink')
             ->once()
             ->with(
@@ -109,7 +110,8 @@ final class CreateOperatingCentreTest extends AbstractCommandHandlerTestCase
                 $licence,
                 $command,
                 $this->repoMap['LicenceOperatingCentre']
-            );
+            )
+            ->andReturnNull();
 
         $this->expectedLicenceCacheClear($licence);
         $this->sut->handleCommand($command);

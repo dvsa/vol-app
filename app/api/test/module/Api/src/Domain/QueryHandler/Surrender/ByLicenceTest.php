@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Domain\Util\DateTime\DateTime;
 use Dvsa\Olcs\Api\Entity\Surrender;
 use Dvsa\Olcs\Transfer\Query\Surrender\ByLicence;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 final class ByLicenceTest extends QueryHandlerTestCase
 {
@@ -33,20 +34,28 @@ final class ByLicenceTest extends QueryHandlerTestCase
         $query = ByLicence::create(['id' => 1]);
 
         $surrender = m::mock(Surrender::class);
-        $surrender->shouldReceive('getLicence->getCorrespondenceCd->getAddress->getLastModifiedOn')->andReturn(new DateTime());
-        $surrender->shouldReceive('getLicence->getLicenceType->getId')->andReturn('ltyp_si');
-        $this->repoMap['Surrender']->shouldReceive(
+        $licence = m::mock(Licence::class);
+        $surrender->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licence);
+        $correspondenceCd = m::mock();
+        $licence->expects('getCorrespondenceCd')->withNoArgs()->andReturn($correspondenceCd);
+        $address = m::mock();
+        $correspondenceCd->expects('getAddress')->withNoArgs()->andReturn($address);
+        $address->expects('getLastModifiedOn')->withNoArgs()->andReturn(new DateTime());
+        $licenceType = m::mock();
+        $licence->expects('getLicenceType')->withNoArgs()->andReturn($licenceType);
+        $licenceType->expects('getId')->withNoArgs()->andReturn('ltyp_si');
+        $this->repoMap['Surrender']->shouldAllowMockingMethod('fetchOneByLicence')->expects(
             'fetchOneByLicence'
-        )->andReturn($surrender);
+        )->with(1, 1)->andReturn($surrender);
 
-        $this->repoMap['SystemParameter']->shouldReceive(
+        $this->repoMap['SystemParameter']->expects(
             'getDisableGdsVerifySignatures'
-        )->andReturn(true);
+        )->withNoArgs()->andReturn(true);
 
-        $this->repoMap['GoodsDisc']->shouldReceive('countForLicence')->with($query->getId())
+        $this->repoMap['GoodsDisc']->expects('countForLicence')->with($query->getId())
             ->andReturn(9);
 
-        $this->repoMap['PsvDisc']->shouldReceive('countForLicence')->with($query->getId())
+        $this->repoMap['PsvDisc']->expects('countForLicence')->with($query->getId())
             ->andReturn(7);
 
         $expected = new Result(

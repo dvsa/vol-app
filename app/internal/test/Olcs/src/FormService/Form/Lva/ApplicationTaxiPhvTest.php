@@ -5,18 +5,17 @@ declare(strict_types=1);
 namespace OlcsTest\FormService\Form\Lva;
 
 use Common\Form\Form;
-use Laminas\Form\ElementInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\FormService\Form\Lva\ApplicationTaxiPhv;
+use Laminas\Form\FieldsetInterface;
+use Common\Service\Helper\FormHelperService;
 
 final class ApplicationTaxiPhvTest extends MockeryTestCase
 {
-    /** @var  ApplicationTaxiPhv */
-    protected $sut;
+    private ApplicationTaxiPhv $sut;
 
-    /** @var  m\MockInterface|\Common\Service\Helper\FormHelperService */
-    protected $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
     #[\Override]
     public function setUp(): void
@@ -29,11 +28,11 @@ final class ApplicationTaxiPhvTest extends MockeryTestCase
 
     public function testGetForm(): void
     {
-        $formActions = m::mock(ElementInterface::class);
+        $formActions = m::mock(FieldsetInterface::class);
         $formActions->shouldReceive('has')->with('cancel')->andReturn(true)->once();
-        $formActions->shouldReceive('remove')->once()->with('cancel')->once();
+        $formActions->shouldReceive('remove')->once()->with('cancel')->once()->andReturnNull();
         $formActions->shouldReceive('has')->with('save')->andReturn(true)->once();
-        $formActions->shouldReceive('remove')->with('save')->once();
+        $formActions->shouldReceive('remove')->with('save')->once()->andReturnNull();
 
         $form = m::mock(Form::class);
         $form->shouldReceive('has')->with('form-actions')->andReturn(true)->twice();

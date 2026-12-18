@@ -26,7 +26,7 @@ final class PostSubmitTasksTest extends AbstractConsumerTestCase
 
         $result = $this->sut->getCommandData($item);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => 187,
                 'irhpPermitType' => 1,

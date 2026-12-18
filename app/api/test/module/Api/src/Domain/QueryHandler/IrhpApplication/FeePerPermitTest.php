@@ -42,15 +42,15 @@ final class FeePerPermitTest extends QueryHandlerTestCase
         $feePerPermit2020 = 133;
 
         $irhpPermitApplication2019 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication2019->shouldReceive('getId')
+        $irhpPermitApplication2019->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitApplication2019Id);
-        $irhpPermitApplication2019->shouldReceive('getIssueFeeProductReference')
+        $irhpPermitApplication2019->expects('getIssueFeeProductReference')->withNoArgs()
             ->andReturn($issueFee2019ProdRef);
 
         $irhpPermitApplication2020 = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication2020->shouldReceive('getId')
+        $irhpPermitApplication2020->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitApplication2020Id);
-        $irhpPermitApplication2020->shouldReceive('getIssueFeeProductReference')
+        $irhpPermitApplication2020->expects('getIssueFeeProductReference')->withNoArgs()
             ->andReturn($issueFee2020ProdRef);
 
         $irhpPermitApplications = [$irhpPermitApplication2019, $irhpPermitApplication2020];
@@ -59,35 +59,37 @@ final class FeePerPermitTest extends QueryHandlerTestCase
         $issueFeeType2019 = m::mock(FeeType::class);
         $issueFeeType2020 = m::mock(FeeType::class);
 
-        $this->repoMap['FeeType']->shouldReceive('getLatestByProductReference')
+        $this->repoMap['FeeType']->expects('getLatestByProductReference')
             ->with($applicationFeeProdRef)
             ->andReturn($applicationFeeType);
 
-        $this->repoMap['FeeType']->shouldReceive('getLatestByProductReference')
+        $this->repoMap['FeeType']->expects('getLatestByProductReference')
             ->with($issueFee2019ProdRef)
             ->andReturn($issueFeeType2019);
 
-        $this->repoMap['FeeType']->shouldReceive('getLatestByProductReference')
+        $this->repoMap['FeeType']->expects('getLatestByProductReference')
             ->with($issueFee2020ProdRef)
             ->andReturn($issueFeeType2020);
 
         $irhpApplication = m::mock(IrhpApplication::class)->makePartial();
-        $irhpApplication->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock(IrhpPermitType::class);
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($permitTypeId);
-        $irhpApplication->shouldReceive('getApplicationFeeProductReference')
+        $irhpApplication->expects('getApplicationFeeProductReference')->withNoArgs()
             ->andReturn($applicationFeeProdRef);
-        $irhpApplication->shouldReceive('getFeePerPermit')
+        $irhpApplication->expects('getFeePerPermit')
             ->with($applicationFeeType, $issueFeeType2019)
             ->andReturn($feePerPermit2019);
-        $irhpApplication->shouldReceive('getFeePerPermit')
+        $irhpApplication->expects('getFeePerPermit')
             ->with($applicationFeeType, $issueFeeType2020)
             ->andReturn($feePerPermit2020);
-        $irhpApplication->shouldReceive('getIrhpPermitApplications')
+        $irhpApplication->expects('getIrhpPermitApplications')->withNoArgs()
             ->andReturn($irhpPermitApplications);
 
         $query = m::mock(FeePerPermitQry::class);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrhpApplication']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($irhpApplication);
 
@@ -98,7 +100,7 @@ final class FeePerPermitTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals($expectedResult, $result);
+        $this->assertSame($expectedResult, $result);
     }
 
     public static function dpTestHandleQuerySupportedPermitType(): \Iterator
@@ -114,12 +116,14 @@ final class FeePerPermitTest extends QueryHandlerTestCase
         $this->expectExceptionMessage('FeePerPermit query only supports bilateral and multilateral types');
 
         $irhpApplication = m::mock(IrhpApplication::class)->makePartial();
-        $irhpApplication->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock(IrhpPermitType::class);
+        $irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')->withNoArgs()
             ->andReturn($permitTypeId);
 
         $query = m::mock(FeePerPermitQry::class);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrhpApplication']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($irhpApplication);
 

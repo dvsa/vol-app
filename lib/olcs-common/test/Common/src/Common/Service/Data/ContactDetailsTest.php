@@ -8,12 +8,12 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\ContactDetails;
 use Dvsa\Olcs\Transfer\Query\ContactDetail\ContactDetailsList as Qry;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Common\Service\Data\ContactDetails::class)]
 final class ContactDetailsTest extends AbstractListDataServiceTestCase
 {
-    /** @var ContactDetails */
-    private $sut;
+    private ContactDetails $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -38,23 +38,23 @@ final class ContactDetailsTest extends AbstractListDataServiceTestCase
             ->once()
             ->andReturnUsing(
                 function (Qry $dto) use ($params) {
-                    $this->assertEquals($params['sort'], $dto->getSort());
-                    $this->assertEquals($params['order'], $dto->getOrder());
-                    $this->assertEquals($params['page'], $dto->getPage());
-                    $this->assertEquals($params['limit'], $dto->getLimit());
-                    $this->assertEquals($params['contactType'], $dto->getContactType());
+                    $this->assertSame($params['sort'], $dto->getSort());
+                    $this->assertSame($params['order'], $dto->getOrder());
+                    $this->assertSame($params['page'], $dto->getPage());
+                    $this->assertSame($params['limit'], $dto->getLimit());
+                    $this->assertSame($params['contactType'], $dto->getContactType());
                     return $this->query;
                 }
             );
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')->andReturn(true)->once()
-            ->shouldReceive('getResult')->andReturn($results)->once()
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()->andReturn(true)->once()
+            ->shouldReceive('getResult')->withNoArgs()->andReturn($results)->once()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData('unit_ContactType'));
+        $this->assertSame($results['results'], $this->sut->fetchListData('unit_ContactType'));
     }
 
     public function testSetters(): void
@@ -63,7 +63,7 @@ final class ContactDetailsTest extends AbstractListDataServiceTestCase
 
         $this->sut->setContactType('unit_ContactType');
 
-        $this->assertEquals('unit_ContactType', $this->sut->getContactType());
+        $this->assertSame('unit_ContactType', $this->sut->getContactType());
     }
 
     public function testFetchListDataCache(): void
@@ -76,7 +76,7 @@ final class ContactDetailsTest extends AbstractListDataServiceTestCase
         ];
         $this->sut->setData('ContactDetails', $data);
 
-        $this->assertEquals([9999 => 'EXPECTED'], $this->sut->fetchListOptions());
+        $this->assertSame([9999 => 'EXPECTED'], $this->sut->fetchListOptions());
     }
 
     public function testFetchListDataWithException(): void
@@ -88,8 +88,8 @@ final class ContactDetailsTest extends AbstractListDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();

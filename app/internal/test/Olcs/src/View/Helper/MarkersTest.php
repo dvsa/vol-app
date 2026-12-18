@@ -26,8 +26,8 @@ final class MarkersTest extends MockeryTestCase
 
         $mockView = m::mock(\Laminas\View\Renderer\PhpRenderer::class);
         $mockViewHelper = m::mock(\Laminas\View\Helper\Url::class);
-        $mockViewHelper->shouldReceive('__invoke');
-        $mockView->shouldReceive('plugin')->andReturn($mockViewHelper);
+        $mockViewHelper->shouldReceive('__invoke')->with('case', ['case' => 1])->andReturnNull();
+        $mockView->shouldReceive('plugin')->with('url')->andReturn($mockViewHelper);
 
         $sut->setView($mockView);
 
@@ -36,7 +36,7 @@ final class MarkersTest extends MockeryTestCase
             $this->assertSame('', $result);
         } else {
             // count individual markers
-            $this->assertEquals($expected['count'], substr_count($result, 'notice--warning'));
+            $this->assertSame($expected['count'], substr_count($result, 'notice--warning'));
         }
 
         if (isset($expected['contains'])) {

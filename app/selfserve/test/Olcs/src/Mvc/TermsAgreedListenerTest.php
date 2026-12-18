@@ -11,19 +11,20 @@ use Laminas\EventManager\EventManagerInterface;
 use Laminas\Http\Headers;
 use Laminas\Http\Request;
 use Laminas\Mvc\MvcEvent;
-use Laminas\Stdlib\ResponseInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Mvc\TermsAgreedListener;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Laminas\Http\Response;
+use Laminas\Router\RouteMatch;
 
 final class TermsAgreedListenerTest extends MockeryTestCase
 {
-    private $sut;
+    private TermsAgreedListener $sut;
 
-    private $identityProvider;
+    private JWTIdentityProvider&m\MockInterface $identityProvider;
 
-    private $urlHelper;
+    private UrlHelperService&m\MockInterface $urlHelper;
 
     #[\Override]
     public function setUp(): void
@@ -41,12 +42,13 @@ final class TermsAgreedListenerTest extends MockeryTestCase
         $em->expects('attach')
             ->with(
                 MvcEvent::EVENT_DISPATCH,
-                m::on(function ($listener) {
+                m::on(function (\Closure $listener) {
                     $rf = new \ReflectionFunction($listener);
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onDispatch';
                 }),
                 $priority
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($em, $priority);
     }
@@ -125,16 +127,16 @@ final class TermsAgreedListenerTest extends MockeryTestCase
         $this->urlHelper->expects('fromRoute')->with(TermsAgreedListener::ROUTE_WELCOME)->andReturn($redirectUrl);
 
         $responseHeaders = m::mock(Headers::class);
-        $responseHeaders->expects('addHeaderLine')->with('Location', $redirectUrl);
+        $responseHeaders->expects('addHeaderLine')->with('Location', $redirectUrl)->andReturnNull();
 
-        $response = m::mock(ResponseInterface::class);
+        $response = m::mock(Response::class);
         $response->expects('getHeaders')->withNoArgs()->andReturn($responseHeaders);
-        $response->expects('setStatusCode')->with(303);
+        $response->expects('setStatusCode')->with(303)->andReturnNull();
 
         $event = $this->getEvent();
         $event->expects('getResponse')->withNoArgs()->andReturn($response);
 
-        $this->assertEquals($response, $this->sut->onDispatch($event));
+        $this->assertSame($response, $this->sut->onDispatch($event));
     }
 
     private function getEvent(string $route = 'route'): m\MockInterface&m\LegacyMockInterface
@@ -143,7 +145,9 @@ final class TermsAgreedListenerTest extends MockeryTestCase
 
         $event = m::mock(MvcEvent::class);
         $event->expects('getRequest')->withNoArgs()->andReturn($request);
-        $event->expects('getRouteMatch->getMatchedRouteName')->withNoArgs()->andReturn($route);
+        $routeMatch = m::mock(RouteMatch::class);
+        $event->expects('getRouteMatch')->withNoArgs()->andReturn($routeMatch);
+        $routeMatch->expects('getMatchedRouteName')->withNoArgs()->andReturn($route);
 
         return $event;
     }

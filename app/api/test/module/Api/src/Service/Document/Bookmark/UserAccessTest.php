@@ -24,7 +24,7 @@ final class UserAccessTest extends MockeryTestCase
         $bookmark = new UserAccess();
         $bookmark->setData([]);
 
-        $this->assertEquals(
+        $this->assertSame(
             '',
             $bookmark->render()
         );
@@ -33,8 +33,8 @@ final class UserAccessTest extends MockeryTestCase
     public function testRenderWithUsers(): void
     {
         $mockTranslator = m::mock()
-            ->shouldReceive('translate')
-            ->andReturnUsing(fn($text) => $text . '_translated')
+            ->shouldReceive('translate')->times(4)
+            ->andReturnUsing(fn(string $text) => $text . '_translated')
             ->getMock();
 
         $bookmark = m::mock(UserAccess::class)
@@ -48,7 +48,7 @@ final class UserAccessTest extends MockeryTestCase
             ->with('UserAccess')
             ->andReturn('userAccessSnippet')
             ->once()
-            ->shouldReceive('getTranslator')
+            ->shouldReceive('getTranslator')->withNoArgs()->times(4)
             ->andReturn($mockTranslator)
             ->getMock();
 
@@ -207,13 +207,13 @@ final class UserAccessTest extends MockeryTestCase
                     'SELF_SERVE_MESSAGE' => "You can log in and select 'Manage users' to amend the current users.",
                     'USERS_TABLE' => 'header|row1|row2|row3|row4|' . str_repeat('emptyrow|', 11)
                 ]
-            )
+            )->once()
             ->andReturn('UserAccessPageContent')
             ->getMock();
 
         $bookmark->setParser($mockParser);
 
-        $this->assertEquals(
+        $this->assertSame(
             'UserAccessPageContent',
             $bookmark->render()
         );
@@ -230,10 +230,10 @@ final class UserAccessTest extends MockeryTestCase
         $bookmark = m::mock(UserAccess::class)
             ->makePartial()
             ->shouldAllowMockingProtectedMethods()
-            ->shouldReceive('getSnippet')
+            ->expects('getSnippet')
             ->with('UserAccess')
             ->andReturn('snippet')
-            ->shouldReceive('generateUserTable')
+            ->shouldReceive('generateUserTable')->withNoArgs()->once()
             ->andReturn('table')
             ->getMock();
 
@@ -265,7 +265,7 @@ final class UserAccessTest extends MockeryTestCase
         $bookmark->setData($data);
         $bookmark->setParser($mockParser);
 
-        $this->assertEquals('replacedstring', $bookmark->render());
+        $this->assertSame('replacedstring', $bookmark->render());
     }
 
     public static function selfServeMessageDataProvider(): \Iterator

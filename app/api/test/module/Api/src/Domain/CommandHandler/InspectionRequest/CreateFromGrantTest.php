@@ -109,10 +109,10 @@ final class CreateFromGrantTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
-    protected function mockAuthService(): void
+    private function mockAuthService(): void
     {
         /** @var Team $mockTeam */
         $mockTeam = m::mock(Team::class)->makePartial();
@@ -123,7 +123,12 @@ final class CreateFromGrantTest extends AbstractCommandHandlerTestCase
         $mockUser->setId(1);
         $mockUser->setTeam($mockTeam);
 
-        $this->mockedSmServices[AuthorizationService::class]->shouldReceive('getIdentity->getUser')
+        $identity = m::mock();
+        $this->mockedSmServices[AuthorizationService::class]
+            ->expects('getIdentity')
+            ->withNoArgs()
+            ->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()
             ->andReturn($mockUser);
     }
 
@@ -141,13 +146,13 @@ final class CreateFromGrantTest extends AbstractCommandHandlerTestCase
 
         $enforcementArea = 'EA-N';
         $mockApplication = m::mock()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getEnforcementArea')
+                    ->shouldReceive('getEnforcementArea')->withNoArgs()
                     ->andReturn(
                         m::mock(EnforcementArea::class)
-                            ->shouldReceive('getId')
+                            ->expects('getId')->withNoArgs()
                             ->andReturn($enforcementArea)
                             ->getMock()
                     )
@@ -176,7 +181,7 @@ final class CreateFromGrantTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 
     /**
@@ -195,28 +200,28 @@ final class CreateFromGrantTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $mockOperatingCentre = m::mock()
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()
             ->andReturn($ocId)
             ->once()
             ->getMock();
 
         $operatingCentres = [$mockOperatingCentre];
 
-        $mockApplication = m::mock()
-            ->shouldReceive('getOcForInspectionRequest')
+        $mockApplication = m::mock(ApplicationEntity::class)
+            ->shouldReceive('getOcForInspectionRequest')->withNoArgs()
             ->andReturn($operatingCentres)
             ->once()
-            ->shouldReceive('getLicence')
+            ->shouldReceive('getLicence')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($licenceId)
                     ->once()
                     ->getMock()
-                    ->shouldReceive('getEnforcementArea')
+                    ->shouldReceive('getEnforcementArea')->withNoArgs()
                     ->andReturn(
                         m::mock(EnforcementArea::class)
-                            ->shouldReceive('getId')
+                            ->expects('getId')->withNoArgs()
                             ->andReturn($enforcementArea)
                             ->getMock()
                     )

@@ -12,6 +12,7 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * People review service test
@@ -20,21 +21,20 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class PeopleReviewServiceTest extends MockeryTestCase
 {
-    /** @var PeopleReviewService review service */
-    protected $sut;
+    private PeopleReviewService $sut;
 
     #[\Override]
     public function setUp(): void
     {
         $mockTranslator = m::mock(TranslatorInterface::class)
-            ->shouldReceive('translate')
+            ->shouldReceive('translate')->with('continuations.people-empty-table-message.org_t_rc')
             ->andReturnUsing(
-                fn($arg) => $arg . '_translated'
+                fn(string $arg) => $arg . '_translated'
             )
             ->getMock();
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -48,22 +48,22 @@ final class PeopleReviewServiceTest extends MockeryTestCase
         $organisationPersons = new ArrayCollection();
 
         $organisationPerson1 = m::mock()
-            ->shouldReceive('getPerson')
+            ->shouldReceive('getPerson')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getTitle')
+                    ->shouldReceive('getTitle')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getDescription')
+                            ->shouldReceive('getDescription')->withNoArgs()
                             ->andReturn('Mr')
                             ->once()
                             ->getMock()
                     )
                     ->once()
-                    ->shouldReceive('getForename')
+                    ->shouldReceive('getForename')->withNoArgs()
                     ->andReturn('Foo')
                     ->once()
-                    ->shouldReceive('getFamilyName')
+                    ->shouldReceive('getFamilyName')->withNoArgs()
                     ->andReturn('Bar')
                     ->once()
                     ->shouldReceive('getBirthDate')
@@ -76,22 +76,22 @@ final class PeopleReviewServiceTest extends MockeryTestCase
             ->getMock();
 
         $organisationPerson2 = m::mock()
-            ->shouldReceive('getPerson')
+            ->shouldReceive('getPerson')->withNoArgs()
             ->andReturn(
                 m::mock()
-                    ->shouldReceive('getTitle')
+                    ->shouldReceive('getTitle')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getDescription')
+                            ->shouldReceive('getDescription')->withNoArgs()
                             ->andReturn('Doctor')
                             ->once()
                             ->getMock()
                     )
                     ->once()
-                    ->shouldReceive('getForename')
+                    ->shouldReceive('getForename')->withNoArgs()
                     ->andReturn('Baz')
                     ->once()
-                    ->shouldReceive('getFamilyName')
+                    ->shouldReceive('getFamilyName')->withNoArgs()
                     ->andReturn('Cake')
                     ->once()
                     ->shouldReceive('getBirthDate')
@@ -107,10 +107,10 @@ final class PeopleReviewServiceTest extends MockeryTestCase
         $organisationPersons->add($organisationPerson2);
 
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getOrganisationPersons')
+                m::mock(Organisation::class)
+                    ->shouldReceive('getOrganisationPersons')->withNoArgs()
                     ->andReturn($organisationPersons)
                     ->once()
                     ->getMock()
@@ -135,7 +135,7 @@ final class PeopleReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($continuationDetail));
     }
 
     public function testGetConfigFromDataNoPersons(): void
@@ -145,16 +145,16 @@ final class PeopleReviewServiceTest extends MockeryTestCase
         $organisationPersons = new ArrayCollection();
 
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getOrganisation')
+            ->shouldReceive('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getOrganisationPersons')
+                m::mock(Organisation::class)
+                    ->shouldReceive('getOrganisationPersons')->withNoArgs()
                     ->andReturn($organisationPersons)
                     ->once()
-                    ->shouldReceive('getType')
+                    ->shouldReceive('getType')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                        ->shouldReceive('getId')
+                        ->shouldReceive('getId')->withNoArgs()
                         ->andReturn('org_t_rc')
                         ->once()
                         ->getMock()
@@ -167,7 +167,7 @@ final class PeopleReviewServiceTest extends MockeryTestCase
 
         $continuationDetail->setLicence($mockLicence);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['emptyTableMessage' => 'continuations.people-empty-table-message.org_t_rc_translated'],
             $this->sut->getConfigFromData($continuationDetail)
         );

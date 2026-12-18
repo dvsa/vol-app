@@ -17,9 +17,9 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class JsonDecodingFilteredTranslateableTextGeneratorTest extends MockeryTestCase
 {
-    private $filteredTranslateableTextGenerator;
+    private FilteredTranslateableTextGenerator&m\MockInterface $filteredTranslateableTextGenerator;
 
-    private $jsonDecodingFilteredTranslateableTextGenerator;
+    private JsonDecodingFilteredTranslateableTextGenerator $jsonDecodingFilteredTranslateableTextGenerator;
 
     #[\Override]
     public function setUp(): void
@@ -46,7 +46,7 @@ final class JsonDecodingFilteredTranslateableTextGeneratorTest extends MockeryTe
 
         $filteredTranslateableText = m::mock(FilteredTranslateableText::class);
 
-        $this->filteredTranslateableTextGenerator->shouldReceive('generate')
+        $this->filteredTranslateableTextGenerator->expects('generate')
             ->with($decodedValue)
             ->andReturn($filteredTranslateableText);
 

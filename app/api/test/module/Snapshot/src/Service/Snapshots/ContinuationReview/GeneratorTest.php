@@ -17,6 +17,7 @@ use Dvsa\Olcs\Api\Service\Lva\SectionAccessService;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\AbstractGeneratorServices;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\ContinuationReview\Section\OperatingCentresReviewService;
 use Dvsa\Olcs\Utils\Translation\NiTextTranslation;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * Generator Test
@@ -25,24 +26,15 @@ use Dvsa\Olcs\Utils\Translation\NiTextTranslation;
  */
 final class GeneratorTest extends MockeryTestCase
 {
-    /**
-     * @var \Mockery\MockInterface|SectionAccessService
-     */
-    protected $sectionAccessService;
+    private SectionAccessService&m\MockInterface $sectionAccessService;
 
-    /**
-     * @var \Mockery\MockInterface|NiTextTranslation
-     */
-    protected $niTextTranslation;
+    private NiTextTranslation&m\MockInterface $niTextTranslation;
 
-    /**
-     * @var Generator
-     */
-    protected $sut;
+    private Generator $sut;
 
-    protected $services;
+    private array $services;
 
-    protected PhpRenderer $viewRenderer;
+    private PhpRenderer $viewRenderer;
 
     #[\Override]
     public function setUp(): void
@@ -55,17 +47,17 @@ final class GeneratorTest extends MockeryTestCase
             'ViewRenderer' => m::mock()
         ];
 
-        $sm->shouldReceive('get')->andReturnUsing(
-            fn($key) => $this->services[$key]
+        $sm->shouldReceive('get')->twice()->andReturnUsing(
+            fn(string $key) => $this->services[$key]
         );
         $sm->shouldReceive('has')->andReturnUsing(
-            fn($key) => array_key_exists($key, $this->services)
+            fn(string $key) => array_key_exists($key, $this->services)
         );
 
         $this->viewRenderer = m::mock(PhpRenderer::class);
 
         $abstractGeneratorServices = m::mock(AbstractGeneratorServices::class);
-        $abstractGeneratorServices->shouldReceive('getRenderer')
+        $abstractGeneratorServices->expects('getRenderer')
             ->withNoArgs()
             ->andReturn($this->viewRenderer);
 
@@ -92,7 +84,7 @@ final class GeneratorTest extends MockeryTestCase
         $result = $this->sut->generate($mockContinuationDetail);
 
         $this->assertInstanceOf(ViewModel::class, $result);
-        $this->assertEquals('layout/continuation-review', $result->getTemplate());
+        $this->assertSame('layout/continuation-review', $result->getTemplate());
 
         $params = $result->getVariables();
 
@@ -105,7 +97,7 @@ final class GeneratorTest extends MockeryTestCase
         $this->assertEquals($expected, $params);
     }
 
-    protected function getSections(): array
+    private function getSections(): array
     {
         return [
             'type_of_licence' => 'foo' ,
@@ -119,24 +111,24 @@ final class GeneratorTest extends MockeryTestCase
         ];
     }
 
-    protected function setUpLicence(bool $isPsv, string $licenceType, string $vehicleType): m\MockInterface
+    private function setUpLicence(bool $isPsv, string $licenceType, string $vehicleType): m\MockInterface
     {
         $isRestricted = $licenceType == Licence::LICENCE_TYPE_RESTRICTED;
 
         $mockLicence = m::mock(Licence::class);
         $mockLicence->expects('getNiFlag')->withNoArgs()->andReturn('N');
-        $mockLicence->shouldReceive('getLicenceType')->withNoArgs()
+        $mockLicence->expects('getLicenceType')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getId')
+                m::mock(RefData::class)
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($licenceType)
                     ->once()
                     ->getMock()
             );
         $mockLicence->expects('getVehicleType')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getId')
+                m::mock(RefData::class)
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn($vehicleType)
                     ->once()
                     ->getMock()
@@ -145,17 +137,17 @@ final class GeneratorTest extends MockeryTestCase
         $mockLicence->expects('getConditionUndertakings')->withNoArgs()->andReturn([]);
         $mockLicence->expects('getOrganisation')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getType')
+                m::mock(Organisation::class)
+                    ->shouldReceive('getType')->withNoArgs()
                     ->andReturn(
                         m::mock()
-                            ->shouldReceive('getId')
+                            ->shouldReceive('getId')->withNoArgs()
                             ->andReturn('org_typ_rc')
                             ->once()
                             ->getMock()
                     )
                     ->once()
-                    ->shouldReceive('getName')
+                    ->shouldReceive('getName')->withNoArgs()
                     ->andReturn('BAR LTD')
                     ->once()
                     ->getMock()
@@ -170,7 +162,7 @@ final class GeneratorTest extends MockeryTestCase
         return $mockLicence;
     }
 
-    protected function setUpContinuationDetail(mixed $mockLicence): mixed
+    private function setUpContinuationDetail(mixed $mockLicence): mixed
     {
         $continuationDetail = m::mock(ContinuationDetail::class);
         $continuationDetail->expects('getLicence')
@@ -181,12 +173,13 @@ final class GeneratorTest extends MockeryTestCase
         return $continuationDetail;
     }
 
-    protected function setUpServices(mixed $mockLicence, mixed $mockContinuationDetail, mixed $sections): void
+    private function setUpServices(mixed $mockLicence, mixed $mockContinuationDetail, mixed $sections): void
     {
         $this->niTextTranslation
             ->shouldReceive('setLocaleForNiFlag')
             ->with('N')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->sectionAccessService
             ->shouldReceive('getAccessibleSectionsForLicenceContinuation')
@@ -218,7 +211,7 @@ final class GeneratorTest extends MockeryTestCase
             ->once()
             ->with(m::type(ViewModel::class))
             ->andReturnUsing(
-                fn($view) => $view
+                fn(ViewModel $view) => $view
             );
     }
 

@@ -39,11 +39,11 @@ final class PeriodFieldsetGeneratorTest extends TestCase
         'fields' => self::PERIOD_FIELDS,
     ];
 
-    private $formFactory;
+    private FormFactory&m\MockInterface $formFactory;
 
-    private $periodFieldsetGenerator;
+    private PeriodFieldsetGenerator $periodFieldsetGenerator;
 
-    private $fieldsetPopulatorType2;
+    private FieldsetPopulatorInterface&m\MockInterface $fieldsetPopulatorType2;
 
     #[\Override]
     public function setUp(): void
@@ -83,13 +83,14 @@ final class PeriodFieldsetGeneratorTest extends TestCase
             ]
         ];
 
-        $this->formFactory->shouldReceive('create')
+        $this->formFactory->expects('create')
             ->with($periodFieldsetParams)
             ->andReturn($periodFieldset);
 
         $this->fieldsetPopulatorType2->shouldReceive('populate')
             ->with($periodFieldset, self::PERIOD_FIELDS)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->assertSame(
             $periodFieldset,

@@ -17,11 +17,9 @@ use Laminas\Http\Response;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Address\Service\Address::class)]
 final class AddressTest extends MockeryTestCase
 {
-    /**  @var Client */
-    protected $client;
+    private Client&m\MockInterface $client;
 
-    /**  @var Address */
-    protected $sut;
+    private Address $sut;
 
     #[\Override]
     public function setUp(): void
@@ -42,7 +40,7 @@ final class AddressTest extends MockeryTestCase
 
         $this->assertCount(1, $objAsArray);
         $this->assertArrayHasKey('address_line1', $objAsArray[0]);
-        $this->assertEquals('bar', $objAsArray[0]['address_line1']);
+        $this->assertSame('bar', $objAsArray[0]['address_line1']);
     }
 
     public function testFetchByPostcodeWithoutResults(): void
@@ -58,7 +56,7 @@ final class AddressTest extends MockeryTestCase
         $this->sut->lookupAddress($postcode);
     }
 
-    protected function mockClientLookup(mixed $postcode, mixed $content = null, int $statusCode = 200): void
+    private function mockClientLookup(mixed $postcode, mixed $content = null, int $statusCode = 200): void
     {
         /** @var Response $response */
         $response = m::mock(Response::class)->makePartial();
@@ -68,7 +66,8 @@ final class AddressTest extends MockeryTestCase
         $this->client->shouldReceive('setUri')
             ->once()
             ->with('address/' . urlencode((string) $postcode))
-            ->shouldReceive('send')
+            ->andReturnNull()
+            ->shouldReceive('send')->withNoArgs()
             ->once()
             ->andReturn($response);
     }

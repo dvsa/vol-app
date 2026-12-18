@@ -42,12 +42,12 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $entity = m::mock(PresidingTc::class);
 
         $this->repoMap['PresidingTc']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->andReturn($entity);
 
-        $entity->shouldReceive('update');
+        $entity->expects('update')->andReturnNull();
 
-        $entity->shouldReceive('getId')->twice()->andReturn(3);
+        $entity->shouldReceive('getId')->withNoArgs()->twice()->andReturn(3);
 
         $this->repoMap['PresidingTc']
             ->shouldReceive('save')
@@ -62,6 +62,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             'id' => ['PresidingTc' => 3],
             'messages' => ["PresidingTc '3' updated"]
         ];
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

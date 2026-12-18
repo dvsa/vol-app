@@ -13,6 +13,8 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\QuestionText\QuestionTextFactory;
 use Dvsa\Olcs\Api\Service\Qa\Structure\QuestionText\QuestionTextGenerator;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Generic\ApplicationStep;
+use Dvsa\Olcs\Api\Entity\Generic\Question;
 
 /**
  * QuestionTextGeneratorTest
@@ -38,19 +40,19 @@ final class QuestionTextGeneratorTest extends MockeryTestCase
         $questionText = m::mock(QuestionText::class);
 
         $questionTextEntity = m::mock(QuestionTextEntity::class);
-        $questionTextEntity->shouldReceive('getQuestionKey')
+        $questionTextEntity->expects('getQuestionKey')->withNoArgs()
             ->andReturn($questionKey);
-        $questionTextEntity->shouldReceive('getQuestionSummaryKey')
+        $questionTextEntity->expects('getQuestionSummaryKey')->withNoArgs()
             ->andReturn($questionSummaryKey);
-        $questionTextEntity->shouldReceive('getDetailsKey')
+        $questionTextEntity->expects('getDetailsKey')->withNoArgs()
             ->andReturn($detailsKey);
-        $questionTextEntity->shouldReceive('getGuidanceKey')
+        $questionTextEntity->expects('getGuidanceKey')->withNoArgs()
             ->andReturn($guidanceKey);
-        $questionTextEntity->shouldReceive('getAdditionalGuidanceKey')
+        $questionTextEntity->expects('getAdditionalGuidanceKey')->withNoArgs()
             ->andReturn($additionalGuidanceKey);
 
         $questionTextFactory = m::mock(QuestionTextFactory::class);
-        $questionTextFactory->shouldReceive('create')
+        $questionTextFactory->expects('create')
             ->with(
                 $transformedQuestionKey,
                 $transformedQuestionSummaryKey,
@@ -63,24 +65,28 @@ final class QuestionTextGeneratorTest extends MockeryTestCase
         $jsonDecodingFilteredTranslateableTextGenerator = m::mock(
             JsonDecodingFilteredTranslateableTextGenerator::class
         );
-        $jsonDecodingFilteredTranslateableTextGenerator->shouldReceive('generate')
+        $jsonDecodingFilteredTranslateableTextGenerator->expects('generate')
             ->with($questionKey)
             ->andReturn($transformedQuestionKey);
-        $jsonDecodingFilteredTranslateableTextGenerator->shouldReceive('generate')
+        $jsonDecodingFilteredTranslateableTextGenerator->expects('generate')
             ->with($questionSummaryKey)
             ->andReturn($transformedQuestionSummaryKey);
-        $jsonDecodingFilteredTranslateableTextGenerator->shouldReceive('generate')
+        $jsonDecodingFilteredTranslateableTextGenerator->expects('generate')
             ->with($detailsKey)
             ->andReturn($transformedDetailsKey);
-        $jsonDecodingFilteredTranslateableTextGenerator->shouldReceive('generate')
+        $jsonDecodingFilteredTranslateableTextGenerator->expects('generate')
             ->with($guidanceKey)
             ->andReturn($transformedGuidanceKey);
-        $jsonDecodingFilteredTranslateableTextGenerator->shouldReceive('generate')
+        $jsonDecodingFilteredTranslateableTextGenerator->expects('generate')
             ->with($additionalGuidanceKey)
             ->andReturn($transformedAdditionalGuidanceKey);
 
         $qaContext = m::mock(QaContext::class);
-        $qaContext->shouldReceive('getApplicationStepEntity->getQuestion->getActiveQuestionText')
+        $applicationStepEntity = m::mock(ApplicationStep::class);
+        $qaContext->expects('getApplicationStepEntity')->withNoArgs()->andReturn($applicationStepEntity);
+        $question = m::mock(Question::class);
+        $applicationStepEntity->expects('getQuestion')->withNoArgs()->andReturn($question);
+        $question->expects('getActiveQuestionText')->withNoArgs()
             ->andReturn($questionTextEntity);
 
         $questionTextGenerator = new QuestionTextGenerator(

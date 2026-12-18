@@ -15,6 +15,8 @@ use Dvsa\Olcs\Api\Service\Publication\ImmutableArrayObject;
 use Dvsa\Olcs\Api\Service\Publication\Process\Impounding\Text1;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\System\RefData;
+use Dvsa\Olcs\Api\Entity\Cases\Impounding;
 
 /**
  * Class Text1Test
@@ -51,40 +53,37 @@ Test the hearing text1 filter')]
         $personName = $personForename . ' ' . $personFamilyName;
 
         $tradingName = m::mock(TradingNameEntity::class);
-        $tradingName->shouldReceive('getId')
+        $tradingName->expects('getId')->withNoArgs()
             ->andReturn(5);
-        $tradingName->shouldReceive('getName')
+        $tradingName->expects('getName')->withNoArgs()
             ->andReturn($organisationTradingName);
 
         $tradingName2 = m::mock(TradingNameEntity::class);
-        $tradingName2->shouldReceive('getId')->andReturn(6);
-        $tradingName2->shouldReceive('getName')->andReturn($organisationTradingName2);
+        $tradingName2->expects('getId')->withNoArgs()->andReturn(6);
         $tradingNames = new ArrayCollection([$tradingName, $tradingName2]);
 
         $personMock = m::mock(PersonEntity::class);
-        $personMock->shouldReceive('getForename')->andReturn($personForename);
-        $personMock->shouldReceive('getFamilyName')->andReturn($personFamilyName);
-        $personMock->shouldReceive('getFullName')->andReturn($personForename . ' ' . $personFamilyName);
+        $personMock->expects('getFullName')->withNoArgs()->andReturn($personForename . ' ' . $personFamilyName);
 
         $organisationPerson = m::mock(OrganisationPersonEntity::class);
-        $organisationPerson->shouldReceive('getPerson')->andReturn($personMock);
         $organisationPersons = new ArrayCollection([$organisationPerson]);
 
         $organisationMock = m::mock(OrganisationEntity::class);
-        $organisationMock->shouldReceive('getName')->andReturn($organisationName);
-        $organisationMock->shouldReceive('getTradingNames')->andReturn($tradingNames);
-        $organisationMock->shouldReceive('getOrganisationPersons')->andReturn($organisationPersons);
-        $organisationMock->shouldReceive('getType->getId')->andReturn($organisationType);
-        $organisationMock->shouldReceive('isSoleTrader')->andReturn(false);
+        $organisationMock->expects('getName')->withNoArgs()->andReturn($organisationName);
+        $organisationMock->expects('getTradingNames')->withNoArgs()->andReturn($tradingNames);
+        $type = m::mock(RefData::class);
+        $organisationMock->expects('getType')->withNoArgs()->andReturn($type);
+        $type->expects('getId')->withNoArgs()->andReturn($organisationType);
+        $organisationMock->expects('isSoleTrader')->withNoArgs()->andReturn(false);
 
         $licenceMock = m::mock(LicenceEntity::class)->makePartial();
-        $licenceMock->shouldReceive('getOrganisation')->andReturn($organisationMock);
-        $licenceMock->shouldReceive('getLicNo')->andReturn($licNo);
+        $licenceMock->shouldReceive('getOrganisation')->withNoArgs()->twice()->andReturn($organisationMock);
 
         $publicationLink = m::mock(PublicationLink::class)->makePartial();
-        $publicationLink->shouldReceive('getLicence')->andReturn($licenceMock);
-        $publicationLink->shouldReceive('getLicence->getOrganisation')->andReturn($organisationMock);
-        $publicationLink->shouldReceive('getImpounding->getId')->andReturn($impoundingId);
+        $publicationLink->shouldReceive('getLicence')->withNoArgs()->twice()->andReturn($licenceMock);
+        $impounding = m::mock(Impounding::class);
+        $publicationLink->expects('getImpounding')->withNoArgs()->andReturn($impounding);
+        $impounding->expects('getId')->withNoArgs()->andReturn($impoundingId);
 
         $input = [
             'licenceAddress' => $licenceAddress,
@@ -113,7 +112,7 @@ Test the hearing text1 filter')]
         );
 
         $output = $sut->process($publicationLink, new ImmutableArrayObject($input));
-        $this->assertEquals($expectedString, $output->getText1());
+        $this->assertSame($expectedString, $output->getText1());
     }
 
     /**

@@ -11,6 +11,8 @@ use Dvsa\Olcs\Api\Entity\DataRetention\DataRetention as Entity;
 use Dvsa\Olcs\Transfer\Query\DataRetention\Records as RecordsQry;
 use Gedmo\SoftDeleteable\Filter\SoftDeleteableFilter;
 use Mockery as m;
+use Doctrine\DBAL\Connection;
+use Doctrine\ORM\Query\Filter\SQLFilter;
 
 final class DataRetentionTest extends RepositoryTestCase
 {
@@ -110,12 +112,16 @@ final class DataRetentionTest extends RepositoryTestCase
     public function testRunCleanupProc(): void
     {
         $statement = m::mock(\PDOStatement::class);
-        $statement->shouldReceive('execute')->andReturn(true)
-            ->shouldReceive('rowCount')->andReturn(1)
-            ->shouldReceive('nextRowset')->andReturn(false)
-            ->shouldReceive('closeCursor')->andReturn(true);
+        $statement->expects('execute')->withNoArgs()->andReturn(true)
+            ->shouldReceive('rowCount')->withNoArgs()->once()->andReturn(1)
+            ->shouldReceive('nextRowset')->withNoArgs()->once()->andReturn(false)
+            ->shouldReceive('closeCursor')->withNoArgs()->once()->andReturn(true);
 
-        $this->em->expects('getConnection->getNativeConnection->prepare')
+        $connection = m::mock(Connection::class);
+        $this->em->expects('getConnection')->withNoArgs()->andReturn($connection);
+        $nativeConnection = m::mock();
+        $connection->expects('getNativeConnection')->withNoArgs()->andReturn($nativeConnection);
+        $nativeConnection->expects('prepare')
             ->with('CALL sp_dr_cleanup(2, 10, 0)')
             ->andReturn($statement);
 
@@ -129,13 +135,13 @@ final class DataRetentionTest extends RepositoryTestCase
     public function testFetchAllProcessedForRule(): void
     {
         $filter = m::mock(SoftDeleteableFilter::class);
-        $filter->shouldReceive('disableForEntity')->with(Entity::class);
+        $filter->expects('disableForEntity')->with(Entity::class)->andReturnNull();
 
         $filters = m::mock(FilterCollection::class);
-        $filters->shouldReceive('isEnabled')->with('soft-deleteable')->andReturnTrue();
-        $filters->shouldReceive('getFilter')->with('soft-deleteable')->andReturn($filter);
-        $filters->shouldReceive('enable')->with('soft-deleteable');
-        $this->em->shouldReceive('getFilters')->withNoArgs()->andReturn($filters);
+        $filters->expects('isEnabled')->with('soft-deleteable')->andReturnTrue();
+        $filters->expects('getFilter')->with('soft-deleteable')->andReturn($filter);
+        $filters->expects('enable')->with('soft-deleteable')->andReturn(m::mock(SQLFilter::class));
+        $this->em->shouldReceive('getFilters')->withNoArgs()->times(3)->andReturn($filters);
 
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_ARRAY)->andReturn(['RESULTS']);

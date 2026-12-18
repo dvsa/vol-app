@@ -20,8 +20,9 @@ use Dvsa\Olcs\Api\Entity\Doc\Document as DocumentEntity;
 use Dvsa\Olcs\Api\Entity\System\Category as CategoryEntity;
 use Dvsa\Olcs\Api\Service\Nr\MsiResponse as MsiResponseService;
 use LmcRbacMvc\Service\AuthorizationService;
-use LmcRbacMvc\Identity\IdentityInterface;
 use Dvsa\Olcs\Transfer\Command\Document\Upload as UploadCmd;
+use Dvsa\Olcs\Api\Rbac\Identity;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 final class CreateResponseTest extends AbstractCommandHandlerTestCase
 {
@@ -89,14 +90,16 @@ final class CreateResponseTest extends AbstractCommandHandlerTestCase
         $case = m::mock(CasesEntity::class);
         $case->expects('getId')->withNoArgs()->andReturn($caseId);
         $case->expects('getErruRequest')->withNoArgs()->andReturn($erruRequest);
-        $case->shouldReceive('getLicence->getId')->once()->andReturn($licenceId);
+        $licence = m::mock(Licence::class);
+        $case->expects('getLicence')->withNoArgs()->andReturn($licence);
+        $licence->shouldReceive('getId')->withNoArgs()->once()->andReturn($licenceId);
         $case->expects('hasErruRequestedPenalties')->withNoArgs()->andReturnTrue();
 
         $this->repoMap['Cases']->expects('fetchById')->with($caseId)->andReturn($case);
-        $this->repoMap['ErruRequest']->expects('save')->with(m::type(ErruRequestEntity::class));
+        $this->repoMap['ErruRequest']->expects('save')->with(m::type(ErruRequestEntity::class))->andReturnNull();
         $this->repoMap['Document']->expects('fetchById')->with($documentId)->andReturn($responseDocument);
 
-        $rbacIdentity = m::mock(IdentityInterface::class);
+        $rbacIdentity = m::mock(Identity::class);
         $rbacIdentity->expects('getUser')->withNoArgs()->andReturn($user);
 
         $this->mockedSmServices[AuthorizationService::class]
@@ -125,9 +128,9 @@ final class CreateResponseTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
         $messages = $result->getMessages();
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($caseId, $result->getId('case'));
-        $this->assertEquals($erruRequestId, $result->getId('erruRequest'));
-        $this->assertEquals($documentId, $result->getId('document'));
+        $this->assertSame($caseId, $result->getId('case'));
+        $this->assertSame($erruRequestId, $result->getId('erruRequest'));
+        $this->assertSame($documentId, $result->getId('document'));
         $this->assertContains(CreateResponse::MSG_RESPONSE_CREATED, $messages);
         $this->assertNotContains(CreateResponse::MSG_RESPONSE_NOT_REQUIRED, $messages);
         $this->assertContains($msiSentMessage, $messages);
@@ -154,7 +157,7 @@ final class CreateResponseTest extends AbstractCommandHandlerTestCase
         $case->expects('hasErruRequestedPenalties')->withNoArgs()->andReturnFalse();
 
         $this->repoMap['Cases']->expects('fetchById')->with($caseId)->andReturn($case);
-        $this->repoMap['ErruRequest']->expects('save')->with(m::type(ErruRequestEntity::class));
+        $this->repoMap['ErruRequest']->expects('save')->with(m::type(ErruRequestEntity::class))->andReturnNull();
 
         //no attempt to create msi response
         $this->mockedSmServices[MsiResponseService::class]
@@ -164,8 +167,8 @@ final class CreateResponseTest extends AbstractCommandHandlerTestCase
         $result = $this->sut->handleCommand($command);
         $messages = $result->getMessages();
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals($caseId, $result->getId('case'));
-        $this->assertEquals($erruRequestId, $result->getId('erruRequest'));
+        $this->assertSame($caseId, $result->getId('case'));
+        $this->assertSame($erruRequestId, $result->getId('erruRequest'));
         $this->assertContains(CreateResponse::MSG_RESPONSE_NOT_REQUIRED, $messages);
         $this->assertNotContains(CreateResponse::MSG_RESPONSE_CREATED, $messages);
     }

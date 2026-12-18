@@ -68,7 +68,7 @@ final class DataRetentionRecordLinkTest extends TestCase
         $this->getUrlHelperMock();
         $this->getViewHelperWithStatusMock($statusArray, $statusLabel);
 
-        $this->assertEquals(
+        $this->assertSame(
             '<a class="govuk-link" href="DATA_RETENTION_RECORD_URL" target="_self">' . $queryData['organisationName'] . '</a> / ' .
             '<a class="govuk-link" href="DATA_RETENTION_RECORD_URL" target="_self">' . $queryData['licNo'] . '</a> / ' .
             '<a class="govuk-link" href="DATA_RETENTION_RECORD_URL" target="_self">' .
@@ -170,7 +170,7 @@ final class DataRetentionRecordLinkTest extends TestCase
             'nextReviewDate' => null
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $queryData['organisationName'] . ' / ' .
             $queryData['licNo'] . ' / ' .
             $queryData['entityName'] . ' ' .
@@ -197,7 +197,7 @@ final class DataRetentionRecordLinkTest extends TestCase
             'nextReviewDate' => null
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $queryData['organisationName'] . ' / ' .
             $queryData['licNo'] . ' / ' .
             $queryData['entityName'] . ' ' .
@@ -221,13 +221,13 @@ final class DataRetentionRecordLinkTest extends TestCase
             ->with($statusArray)
             ->andReturn($statusLabel);
 
-        $this->viewHelperManager->shouldReceive('get')->with('status')->andReturn($mockStatusHelper);
+        $this->viewHelperManager->expects('get')->with('status')->andReturn($mockStatusHelper);
     }
 
     private function getUrlHelperMock(): void
     {
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with(
                 'licence-no',
                 ['licNo' => self::LIC_NO],

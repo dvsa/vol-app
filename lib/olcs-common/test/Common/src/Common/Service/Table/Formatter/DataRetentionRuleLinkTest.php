@@ -39,14 +39,14 @@ final class DataRetentionRuleLinkTest extends TestCase
         ];
 
         $this->urlHelper
-            ->shouldReceive('fromRoute')
+            ->expects('fromRoute')
             ->with(
                 'admin-dashboard/admin-data-retention/review/records',
                 ['dataRetentionRuleId' => 1]
             )
             ->andReturn('DATA_RETENTION_EDIT_URL');
 
-        $this->assertEquals(
+        $this->assertSame(
             '<a class="govuk-link" href="DATA_RETENTION_EDIT_URL" target="_self">Test</a>',
             $this->sut->format($data, [])
         );

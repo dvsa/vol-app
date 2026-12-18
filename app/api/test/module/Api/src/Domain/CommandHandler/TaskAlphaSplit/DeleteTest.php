@@ -41,11 +41,11 @@ final class DeleteTest extends AbstractCommandHandlerTestCase
         $tas->setId(1304);
 
         $this->repoMap['TaskAlphaSplit']->shouldReceive('fetchUsingId')->with($command)->once()->andReturn($tas);
-        $this->repoMap['TaskAlphaSplit']->shouldReceive('delete')->with($tas)->once();
+        $this->repoMap['TaskAlphaSplit']->shouldReceive('delete')->with($tas)->once()->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'id' => [
                 ],

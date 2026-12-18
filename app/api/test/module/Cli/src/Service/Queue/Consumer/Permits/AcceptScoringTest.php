@@ -30,6 +30,6 @@ final class AcceptScoringTest extends AbstractConsumerTestCase
 
         $result = $this->sut->getCommandData($item);
 
-        $this->assertEquals(['id' => 188], $result);
+        $this->assertSame(['id' => 188], $result);
     }
 }

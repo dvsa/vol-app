@@ -62,6 +62,6 @@ final class TableFactoryTest extends MockeryTestCase
             ->willReturn($mockTable);
 
         $result = $tableFactory->buildTable($name, $data, $params, $render);
-        $this->assertEquals('TABLE', $result);
+        $this->assertSame('TABLE', $result);
     }
 }

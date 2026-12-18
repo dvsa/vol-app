@@ -33,16 +33,16 @@ final class GracePeriodsTest extends QueryHandlerTestCase
         $mockEntity->shouldReceive('serialize')->once()->with(['gracePeriodType'])->andReturn('unit_SERIALIZED');
 
         $this->repoMap['GracePeriod']
-            ->shouldReceive('fetchList')
+            ->expects('fetchList')
             ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockEntity])
             ->shouldReceive('fetchCount')
-            ->with($query)
+            ->with($query)->once()
             ->andReturn('unit_Count');
 
         $actual = $this->sut->handleQuery($query);
 
-        $this->assertEquals([
+        $this->assertSame([
             'result' => ['unit_SERIALIZED'],
             'count' => 'unit_Count',
         ], $actual);

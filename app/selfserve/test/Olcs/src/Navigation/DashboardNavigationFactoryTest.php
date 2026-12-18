@@ -17,6 +17,6 @@ final class DashboardNavigationFactoryTest extends \PHPUnit\Framework\TestCase
     {
         $sut = new DashboardNavigationFactory();
 
-        $this->assertEquals('dashboard', $sut->getName());
+        $this->assertSame('dashboard', $sut->getName());
     }
 }

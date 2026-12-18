@@ -11,12 +11,12 @@ use Dvsa\Olcs\Transfer\Command\IrhpApplication\ResetToNotYetSubmittedFromValid;
  */
 final class ResetToNotYetSubmittedFromValidTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $data = ['id' => 114];
 
         $command = ResetToNotYetSubmittedFromValid::create($data);
 
-        $this->assertEquals(114, $command->getId());
+        $this->assertSame(114, $command->getId());
     }
 }

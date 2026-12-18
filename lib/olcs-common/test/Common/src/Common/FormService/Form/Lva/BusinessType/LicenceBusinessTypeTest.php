@@ -11,17 +11,15 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Common\FormService\Form\Lva\BusinessType\LicenceBusinessType;
 use Common\Form\Form;
 use LmcRbacMvc\Service\AuthorizationService;
+use Common\FormService\FormServiceManager;
 
 final class LicenceBusinessTypeTest extends MockeryTestCase
 {
-    /**
-     * @var LicenceBusinessType
-     */
-    protected $sut;
+    private LicenceBusinessType $sut;
 
-    protected $fsm;
+    private FormServiceManager&m\MockInterface $fsm;
 
-    protected $fh;
+    private FormHelperService&m\MockInterface $fh;
 
     #[\Override]
     protected function setUp(): void
@@ -48,7 +46,8 @@ final class LicenceBusinessTypeTest extends MockeryTestCase
 
         $mockLicence = m::mock(Licence::class);
         $mockLicence->expects('alterForm')
-            ->with($mockForm);
+            ->with($mockForm)
+            ->andReturnNull();
 
         $this->fsm->setService('lva-licence', $mockLicence);
 

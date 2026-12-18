@@ -27,10 +27,10 @@ final class EndIrhpApplicationsAndPermitsTest extends TestCase
             ]
         );
 
-        $this->assertEquals($id, $sut->getId());
-        $this->assertEquals($reason, $sut->getReason());
-        $this->assertEquals($context, $sut->getContext());
-        $this->assertEquals([
+        $this->assertSame($id, $sut->getId());
+        $this->assertSame($reason, $sut->getReason());
+        $this->assertSame($context, $sut->getContext());
+        $this->assertSame([
             'id' => $id,
             'reason' => $reason,
             'context' => $context,

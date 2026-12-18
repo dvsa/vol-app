@@ -8,6 +8,7 @@ use Common\Exception\DataServiceException;
 use Common\Service\Data\ApplicationPathGroup;
 use Dvsa\Olcs\Transfer\Query\IrhpApplication\ApplicationPathGroupList as Qry;
 use Mockery as m;
+use Common\Service\Cqrs\Response;
 
 /**
  * Class Application Path Group Test
@@ -15,8 +16,7 @@ use Mockery as m;
  */
 final class ApplicationPathGroupTest extends AbstractDataServiceTestCase
 {
-    /** @var ApplicationPathGroup */
-    private $sut;
+    private ApplicationPathGroup $sut;
 
     #[\Override]
     protected function setUp(): void
@@ -30,7 +30,7 @@ final class ApplicationPathGroupTest extends AbstractDataServiceTestCase
         $source = self::getSingleSource();
         $expected = self::getSingleExpected();
 
-        $this->assertEquals($expected, $this->sut->formatData($source));
+        $this->assertSame($expected, $this->sut->formatData($source));
     }
 
     /**
@@ -42,7 +42,7 @@ final class ApplicationPathGroupTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('ApplicationPathGroup', $input);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions(''));
+        $this->assertSame($expected, $this->sut->fetchListOptions(''));
     }
 
     /**
@@ -65,18 +65,18 @@ final class ApplicationPathGroupTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(true)
             ->once()
-            ->shouldReceive('getResult')
+            ->shouldReceive('getResult')->withNoArgs()
             ->andReturn($results)
             ->twice()
             ->getMock();
 
         $this->mockHandleQuery($mockResponse);
 
-        $this->assertEquals($results['results'], $this->sut->fetchListData());
+        $this->assertSame($results['results'], $this->sut->fetchListData());
     }
 
     public function testFetchListDataWithException(): void
@@ -88,8 +88,8 @@ final class ApplicationPathGroupTest extends AbstractDataServiceTestCase
             ->once()
             ->andReturn($this->query);
 
-        $mockResponse = m::mock()
-            ->shouldReceive('isOk')
+        $mockResponse = m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()
             ->andReturn(false)
             ->once()
             ->getMock();
@@ -102,7 +102,7 @@ final class ApplicationPathGroupTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleExpected()
+    private static function getSingleExpected()
     {
         return [
             '1' => 'APG1',
@@ -114,7 +114,7 @@ final class ApplicationPathGroupTest extends AbstractDataServiceTestCase
     /**
      * @return array
      */
-    protected static function getSingleSource()
+    private static function getSingleSource()
     {
         return [
             ['id' => '1', 'name' => 'APG1'],

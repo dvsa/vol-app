@@ -48,14 +48,14 @@ final class LicenceVehiclesByIdTest extends QueryHandlerTestCase
         $this->assertIsArray($result);
         $this->assertArrayHasKey('results', $result);
         $this->assertArrayHasKey('count', $result);
-        $this->assertEquals(2, $result['count']);
+        $this->assertSame(2, $result['count']);
 
         $this->assertArrayHasKey('vehicle', $result['results'][0]);
         $this->assertArrayHasKey('vrm', $result['results'][0]['vehicle']);
-        $this->assertEquals('ABC123', $result['results'][0]['vehicle']['vrm']);
+        $this->assertSame('ABC123', $result['results'][0]['vehicle']['vrm']);
 
         $this->assertArrayHasKey('vehicle', $result['results'][1]);
         $this->assertArrayHasKey('vrm', $result['results'][1]['vehicle']);
-        $this->assertEquals('ABC321', $result['results'][1]['vehicle']['vrm']);
+        $this->assertSame('ABC321', $result['results'][1]['vehicle']['vrm']);
     }
 }

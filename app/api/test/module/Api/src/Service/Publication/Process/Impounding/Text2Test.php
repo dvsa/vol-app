@@ -12,6 +12,7 @@ use Dvsa\Olcs\Api\Service\Publication\ImmutableArrayObject;
 use Dvsa\Olcs\Api\Service\Publication\Process\Impounding\Text2;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Cases\Impounding;
 
 /**
  * Class Text2Test
@@ -32,14 +33,15 @@ Test the hearing text1 filter')]
 
         $legislation1 = m::mock(RefDataEntity::class);
         $legislation2 = m::mock(RefDataEntity::class);
-        $legislation1->shouldReceive('getDescription')->andReturn('leg1');
-        $legislation2->shouldReceive('getDescription')->andReturn('leg2');
+        $legislation1->expects('getDescription')->withNoArgs()->andReturn('leg1');
+        $legislation2->expects('getDescription')->withNoArgs()->andReturn('leg2');
         $legislationTypes = new ArrayCollection([$legislation1, $legislation2]);
 
         $publicationLink = m::mock(PublicationLink::class)->makePartial();
-        $publicationLink->shouldReceive('getImpounding->getId')->andReturn($impoundingId);
-        $publicationLink->shouldReceive('getImpounding->getVrm')->andReturn($vrm);
-        $publicationLink->shouldReceive('getImpounding->getImpoundingLegislationTypes')->andReturn($legislationTypes);
+        $impounding = m::mock(Impounding::class);
+        $publicationLink->shouldReceive('getImpounding')->withNoArgs()->twice()->andReturn($impounding);
+        $impounding->expects('getVrm')->withNoArgs()->andReturn($vrm);
+        $impounding->expects('getImpoundingLegislationTypes')->withNoArgs()->andReturn($legislationTypes);
 
         $input = [];
 
@@ -50,6 +52,6 @@ Test the hearing text1 filter')]
         );
 
         $output = $sut->process($publicationLink, new ImmutableArrayObject($input));
-        $this->assertEquals($expectedString, $output->getText2());
+        $this->assertSame($expectedString, $output->getText2());
     }
 }

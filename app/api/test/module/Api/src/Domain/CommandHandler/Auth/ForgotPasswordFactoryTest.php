@@ -6,6 +6,7 @@ namespace Dvsa\OlcsTest\Api\Domain\CommandHandler\Auth;
 
 use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\ForgotPassword;
 use Dvsa\Olcs\Api\Domain\CommandHandler\Auth\ForgotPasswordFactory;
+use Dvsa\Olcs\Auth\Adapter\IdentityProviderAdapterInterface;
 use Dvsa\Olcs\Auth\Service\PasswordService;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\MocksAbstractCommandHandlerServicesTrait;
 use Laminas\Authentication\Adapter\ValidatableAdapterInterface;
@@ -20,10 +21,7 @@ final class ForgotPasswordFactoryTest extends MockeryTestCase
     use MocksServicesTrait;
     use MocksAbstractCommandHandlerServicesTrait;
 
-    /**
-     * @var ForgotPasswordFactory
-     */
-    protected $sut;
+    private ForgotPasswordFactory $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeIsCallable(): void
@@ -55,7 +53,7 @@ final class ForgotPasswordFactoryTest extends MockeryTestCase
         $this->setUpServiceManager();
     }
 
-    protected function setUpSut(): void
+    private function setUpSut(): void
     {
         $this->sut = new ForgotPasswordFactory();
     }
@@ -71,7 +69,7 @@ final class ForgotPasswordFactoryTest extends MockeryTestCase
     /**
      * @return PasswordService|m\MockInterface
      */
-    protected function passwordService(): m\MockInterface
+    private function passwordService(): m\MockInterface
     {
         if (! $this->serviceManager->has(PasswordService::class)) {
             $this->serviceManager->setService(
@@ -84,14 +82,14 @@ final class ForgotPasswordFactoryTest extends MockeryTestCase
     }
 
     /**
-     * @return ValidatableAdapterInterface|m\MockInterface
+     * @return IdentityProviderAdapterInterface|m\MockInterface
      */
-    protected function adapter(): m\MockInterface
+    private function adapter(): m\MockInterface
     {
         if (! $this->serviceManager->has(ValidatableAdapterInterface::class)) {
             $this->serviceManager->setService(
                 ValidatableAdapterInterface::class,
-                $this->setUpMockService(ValidatableAdapterInterface::class)
+                $this->setUpMockService(IdentityProviderAdapterInterface::class)
             );
         }
 

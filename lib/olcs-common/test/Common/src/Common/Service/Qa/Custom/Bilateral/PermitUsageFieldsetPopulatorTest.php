@@ -50,7 +50,8 @@ final class PermitUsageFieldsetPopulatorTest extends MockeryTestCase
         $this->fieldset = m::mock(Fieldset::class);
         $this->fieldset->shouldReceive('add')
             ->with($warningElementAttributes)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->radioFieldsetPopulator = m::mock(RadioFieldsetPopulator::class);
 
@@ -76,13 +77,14 @@ final class PermitUsageFieldsetPopulatorTest extends MockeryTestCase
             ]
         ];
 
-        $this->translator->shouldReceive('translate')
+        $this->translator->expects('translate')
             ->with($expectedTranslationKey)
             ->andReturn('Translated option caption');
 
         $this->htmlAdder->shouldReceive('add')
             ->with($this->fieldset, 'qaHtml', '<p class="govuk-body-l">Translated option caption</p>')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $expectedHiddenParams = [
             'name' => 'qaElement',
@@ -95,20 +97,22 @@ final class PermitUsageFieldsetPopulatorTest extends MockeryTestCase
         $submitButton = m::mock(Submit::class);
         $submitButton->shouldReceive('setValue')
             ->with('permits.button.continue')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $submitFieldset = m::mock(Fieldset::class);
-        $submitFieldset->shouldReceive('get')
+        $submitFieldset->expects('get')
             ->with('SubmitButton')
             ->andReturn($submitButton);
 
-        $this->form->shouldReceive('get')
+        $this->form->expects('get')
             ->with('Submit')
             ->andReturn($submitFieldset);
 
         $this->fieldset->shouldReceive('add')
             ->with($expectedHiddenParams)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->permitUsageFieldsetPopulator->populate($this->form, $this->fieldset, $options);
     }
@@ -165,7 +169,8 @@ final class PermitUsageFieldsetPopulatorTest extends MockeryTestCase
 
         $this->radioFieldsetPopulator->shouldReceive('populate')
             ->with($this->form, $this->fieldset, $expectedUpdatedOptions)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->permitUsageFieldsetPopulator->populate($this->form, $this->fieldset, $options);
     }

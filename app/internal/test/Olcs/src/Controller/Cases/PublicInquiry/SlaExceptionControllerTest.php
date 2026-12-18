@@ -59,25 +59,26 @@ final class SlaExceptionControllerTest extends MockeryTestCase
         $params->shouldReceive('fromPost')->with('form-actions')->andReturn(null)->once();
 
         $placeholder = m::mock(Placeholder::class);
-        $placeholder->shouldReceive('setPlaceholder')->with('form', m::type(Form::class))->once();
-        $placeholder->shouldReceive('setPlaceholder')->with('contentTitle', 'Add SLA Exception')->once();
+        $placeholder->shouldReceive('setPlaceholder')->with('form', m::type(Form::class))->once()->andReturnNull();
+        $placeholder->shouldReceive('setPlaceholder')->with('contentTitle', 'Add SLA Exception')->once()
+            ->andReturnNull();
 
         $form = $this->createSlaExceptionForm($slaExceptionId);
 
         $controller->shouldReceive('plugin')->with('params')->andReturn($params)->once();
-        $controller->shouldReceive('params')->withNoArgs()->andReturn($params);
-        $controller->shouldReceive('placeholder')->withNoArgs()->andReturn($placeholder)->twice();
+        $controller->shouldAllowMockingMethod('params')->shouldReceive('params')->withNoArgs()->times(3)->andReturn($params);
+        $controller->shouldAllowMockingMethod('placeholder')->shouldReceive('placeholder')->withNoArgs()->andReturn($placeholder)->twice();
         $controller->shouldReceive('getRequest')->withNoArgs()->andReturn($request)->twice();
         $controller->shouldReceive('getForm')->with(PublicInquirySlaException::class)->andReturn($form)->once();
 
         $formHelper->shouldReceive('processAddressLookupForm')->with($form, $request)->andReturn(false)->once();
 
         $response = m::mock(Response::class);
-        $response->shouldReceive('isOk')->andReturn(true)->once();
-        $response->shouldReceive('getResult')->andReturn([])->once();
+        $response->shouldReceive('isOk')->withNoArgs()->andReturn(true)->once();
+        $response->shouldReceive('getResult')->withNoArgs()->andReturn([])->once();
 
-        $controller->shouldReceive('handleCommand')
-            ->with(m::on(function ($command) use ($caseId, $slaExceptionId): bool {
+        $controller->shouldAllowMockingMethod('handleCommand')->shouldReceive('handleCommand')
+            ->with(m::on(function (CreatePiSlaException $command) use ($caseId, $slaExceptionId): bool {
                 self::assertInstanceOf(CreatePiSlaException::class, $command);
                 self::assertSame($caseId, $command->getCase());
                 self::assertSame($slaExceptionId, $command->getSlaException());
@@ -89,7 +90,8 @@ final class SlaExceptionControllerTest extends MockeryTestCase
 
         $flashMessenger->shouldReceive('addSuccessMessage')
             ->with('SLA Exception added successfully')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $controller->shouldReceive('redirectTo')->with([])->andReturn('redirected')->once();
 

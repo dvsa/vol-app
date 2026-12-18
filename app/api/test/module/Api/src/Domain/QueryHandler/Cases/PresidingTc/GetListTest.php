@@ -27,13 +27,14 @@ final class GetListTest extends QueryHandlerTestCase
         $query = Query::create(['QUERY']);
 
         $presidingTcEntity = m::mock(PresidingTcEntity::class);
-        $presidingTcEntity->shouldReceive('serialize')->once()->andReturn('SERIALIZED');
+        $presidingTcEntity->shouldReceive('serialize')
+            ->with(['user' => ['contactDetails' => ['person']]])->once()->andReturn('SERIALIZED');
 
         $this->repoMap['PresidingTc']
-            ->shouldReceive('fetchList')
+            ->expects('fetchList')
             ->with($query, \Doctrine\ORM\Query::HYDRATE_OBJECT)
             ->andReturn([$presidingTcEntity])
-            ->shouldReceive('fetchCount')->with($query)->andReturn('COUNT');
+            ->shouldReceive('fetchCount')->with($query)->once()->andReturn('COUNT');
 
         $result = $this->sut->handleQuery($query);
 

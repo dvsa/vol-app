@@ -11,6 +11,7 @@ use Dvsa\Olcs\Api\Service\Permits\Availability\EmissionsCategoriesGrantabilityCh
 use Dvsa\Olcs\Api\Service\Permits\Availability\EmissionsCategoryAvailabilityCounter;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 /**
  * EmissionsCategoriesGrantabilityCheckerTest
@@ -25,19 +26,23 @@ final class EmissionsCategoriesGrantabilityCheckerTest extends MockeryTestCase
         $irhpPermitStockId = 57;
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getId')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getId')->withNoArgs()
             ->andReturn($irhpPermitStockId);
-        $irhpPermitApplication->shouldReceive('getRequiredEuro5')
+        $irhpPermitApplication->expects('getRequiredEuro5')->withNoArgs()
             ->andReturn($requiredEuro5);
-        $irhpPermitApplication->shouldReceive('getRequiredEuro6')
+        $irhpPermitApplication->shouldReceive('getRequiredEuro6')->withNoArgs()
             ->andReturn($requiredEuro6);
 
         $irhpApplication = m::mock(IrhpApplication::class);
-        $irhpApplication->shouldReceive('getFirstIrhpPermitApplication')
+        $irhpApplication->expects('getFirstIrhpPermitApplication')->withNoArgs()
             ->andReturn($irhpPermitApplication);
 
         $emissionsCategoryAvailabilityCounter = m::mock(EmissionsCategoryAvailabilityCounter::class);
-        $emissionsCategoryAvailabilityCounter->shouldReceive('getCount')
+        $emissionsCategoryAvailabilityCounter->expects('getCount')
             ->with($irhpPermitStockId, RefData::EMISSIONS_CATEGORY_EURO5_REF)
             ->andReturn($availableEuro5);
         $emissionsCategoryAvailabilityCounter->shouldReceive('getCount')
@@ -48,7 +53,7 @@ final class EmissionsCategoriesGrantabilityCheckerTest extends MockeryTestCase
             $emissionsCategoryAvailabilityCounter
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             $isGrantable,
             $emissionsCategoriesGrantabilityChecker->isGrantable($irhpApplication)
         );

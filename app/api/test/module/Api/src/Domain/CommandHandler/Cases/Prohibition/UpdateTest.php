@@ -68,42 +68,34 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
         $command = UpdateCommand::create($data);
 
         $this->repoMap['Prohibition']
-            ->shouldReceive('fetchById')
+            ->expects('fetchById')
             ->with($id, \Doctrine\Orm\Query::HYDRATE_OBJECT, $version)
             ->andReturn(
                 m::mock(ProhibitionEntity::class)
 
-                    ->shouldReceive('setProhibitionType')
+                    ->expects('setProhibitionType')
                     ->andReturn(
                         m::mock(Entity\System\RefData::class)
-                            ->shouldReceive('getId')
-                            ->andReturn('pro_t_si')
-                            ->getMock()
                     )
 
                     // Get ID
-                    ->shouldReceive('getId')
+                    ->shouldReceive('getId')->withNoArgs()->once()
                     ->andReturn($id)
 
                     ->shouldReceive('setProhibitionDate')
-                    ->with("Yes")
-
-                    ->shouldReceive('setProhibitionDate')
-                    ->with(m::type(\DateTime::class))
+                    ->with(m::type(\DateTime::class))->once()->andReturnNull()
 
                     ->shouldReceive('setClearedDate')
-                    ->with(m::type(\DateTime::class))
+                    ->with(m::type(\DateTime::class))->once()->andReturnNull()
 
                     ->shouldReceive('setIsTrailer')
-                    ->with("N")
-
-                    ->shouldReceive('setImposedAt')
-                    ->with("test imposed at")
+                    ->with("N")->once()->andReturnNull()
 
                     ->getMock()
             )
             ->shouldReceive('save')
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -116,6 +108,6 @@ final class UpdateTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expectedResult, $result->toArray());
+        $this->assertSame($expectedResult, $result->toArray());
     }
 }

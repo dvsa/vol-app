@@ -38,6 +38,6 @@ final class DataRetentionRuleActionTypeTest extends TestCase
             "retentionPeriod" => "60"
         ];
 
-        $this->assertEquals($data['actionType']['id'], new \Common\Service\Table\Formatter\DataRetentionRuleActionType()->format($data));
+        $this->assertSame($data['actionType']['id'], new \Common\Service\Table\Formatter\DataRetentionRuleActionType()->format($data));
     }
 }

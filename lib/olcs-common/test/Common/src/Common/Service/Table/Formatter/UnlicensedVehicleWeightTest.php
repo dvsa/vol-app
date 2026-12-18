@@ -29,7 +29,7 @@ final class UnlicensedVehicleWeightTest extends TestCase
             'name' => 'weight',
         ];
 
-        $this->assertEquals($expected, new \Common\Service\Table\Formatter\UnlicensedVehicleWeight(new StackHelperService())->format($data, $column));
+        $this->assertSame($expected, new \Common\Service\Table\Formatter\UnlicensedVehicleWeight(new StackHelperService())->format($data, $column));
     }
 
     /**

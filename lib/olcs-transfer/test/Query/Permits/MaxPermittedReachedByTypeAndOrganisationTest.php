@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\Permits\MaxPermittedReachedByTypeAndOrganisation;
  */
 final class MaxPermittedReachedByTypeAndOrganisationTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $irhpPermitTypeId = 3;
         $organisationId = 88;
@@ -23,7 +23,7 @@ final class MaxPermittedReachedByTypeAndOrganisationTest extends \PHPUnit\Framew
             ]
         );
 
-        $this->assertEquals($irhpPermitTypeId, $query->getIrhpPermitType());
-        $this->assertEquals($organisationId, $query->getOrganisation());
+        $this->assertSame($irhpPermitTypeId, $query->getIrhpPermitType());
+        $this->assertSame($organisationId, $query->getOrganisation());
     }
 }

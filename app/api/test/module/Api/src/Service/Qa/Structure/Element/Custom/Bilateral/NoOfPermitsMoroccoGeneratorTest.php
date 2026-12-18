@@ -11,6 +11,7 @@ use Dvsa\Olcs\Api\Service\Qa\Structure\Element\Custom\Bilateral\NoOfPermitsMoroc
 use Dvsa\Olcs\Api\Service\Qa\Structure\Element\ElementGeneratorContext;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Entity\Permits\IrhpPermitWindow;
 
 /**
  * NoOfPermitsMoroccoGeneratorTest
@@ -29,22 +30,26 @@ final class NoOfPermitsMoroccoGeneratorTest extends MockeryTestCase
         ];
 
         $irhpPermitApplication = m::mock(IrhpPermitApplication::class);
-        $irhpPermitApplication->shouldReceive('getIrhpPermitWindow->getIrhpPermitStock->getPeriodNameKey')
+        $irhpPermitWindow = m::mock(IrhpPermitWindow::class);
+        $irhpPermitApplication->expects('getIrhpPermitWindow')->withNoArgs()->andReturn($irhpPermitWindow);
+        $irhpPermitStock = m::mock();
+        $irhpPermitWindow->expects('getIrhpPermitStock')->withNoArgs()->andReturn($irhpPermitStock);
+        $irhpPermitStock->expects('getPeriodNameKey')
             ->withNoArgs()
             ->andReturn($label);
-        $irhpPermitApplication->shouldReceive('getFilteredBilateralRequired')
+        $irhpPermitApplication->expects('getFilteredBilateralRequired')
             ->withNoArgs()
             ->andReturn($filteredBilateralRequired);
 
         $elementGeneratorContext = m::mock(ElementGeneratorContext::class);
-        $elementGeneratorContext->shouldReceive('getQaEntity')
+        $elementGeneratorContext->expects('getQaEntity')
             ->withNoArgs()
             ->andReturn($irhpPermitApplication);
 
         $noOfPermitsMorocco = m::mock(NoOfPermitsMorocco::class);
 
         $noOfPermitsMoroccoFactory = m::mock(NoOfPermitsMoroccoFactory::class);
-        $noOfPermitsMoroccoFactory->shouldReceive('create')
+        $noOfPermitsMoroccoFactory->expects('create')
             ->with($label, $value)
             ->andReturn($noOfPermitsMorocco);
 

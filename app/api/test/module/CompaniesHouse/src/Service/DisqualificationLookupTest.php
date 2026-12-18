@@ -40,8 +40,7 @@ final class DisqualificationLookupTest extends MockeryTestCase
 
     private DisqualificationLookup $sut;
 
-    /** @var Client|m\MockInterface */
-    private $client;
+    private Client&m\MockInterface $client;
 
     #[\Override]
     public function setUp(): void
@@ -95,10 +94,10 @@ final class DisqualificationLookupTest extends MockeryTestCase
 
     public function testFullDateOfBirthMatchIsFlagged(): void
     {
-        $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(
+        $this->client->expects('searchDisqualifiedOfficers')->with('Jordan SMITHSON')->andReturn(
             [$this->item('Jordan Lee SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e')]
         );
-        $this->client->shouldReceive('getNaturalDisqualification')->andReturn(self::RECORD);
+        $this->client->expects('getNaturalDisqualification')->with('aB1_cD2-e')->andReturn(self::RECORD);
 
         $found = $this->sut->find('Jordan', 'SMITHSON', new \DateTime('1985-03-14'));
 
@@ -107,10 +106,10 @@ final class DisqualificationLookupTest extends MockeryTestCase
 
     public function testNameAloneIsUsedWithoutADateOfBirth(): void
     {
-        $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(
+        $this->client->expects('searchDisqualifiedOfficers')->with('Jordan Smithson')->andReturn(
             [$this->item('Jordan Lee SMITHSON', '1970-01-01T00:00:00', 'aB1_cD2-e')]
         );
-        $this->client->shouldReceive('getNaturalDisqualification')->once()->andReturn(self::RECORD);
+        $this->client->shouldReceive('getNaturalDisqualification')->with('aB1_cD2-e')->once()->andReturn(self::RECORD);
 
         $this->assertCount(1, $this->sut->find('Jordan', 'Smithson', null)['matches']);
     }
@@ -120,10 +119,10 @@ final class DisqualificationLookupTest extends MockeryTestCase
         $record = self::RECORD;
         unset($record['date_of_birth']);
 
-        $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(
+        $this->client->expects('searchDisqualifiedOfficers')->with('Jordan Smithson')->andReturn(
             [$this->item('Jordan SMITHSON', null, 'aB1_cD2-e')]
         );
-        $this->client->shouldReceive('getNaturalDisqualification')->once()->andReturn($record);
+        $this->client->shouldReceive('getNaturalDisqualification')->with('aB1_cD2-e')->once()->andReturn($record);
 
         $match = $this->sut->find('Jordan', 'Smithson', new \DateTime('1985-03-14'))['matches'][0];
 
@@ -133,20 +132,20 @@ final class DisqualificationLookupTest extends MockeryTestCase
 
     public function testNamesWithAccentsMatchWhateverTheirCase(): void
     {
-        $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(
+        $this->client->expects('searchDisqualifiedOfficers')->with('JOSÉ González')->andReturn(
             [$this->item('José  GONZÁLEZ', '1985-03-14T00:00:00', 'aB1_cD2-e')]
         );
-        $this->client->shouldReceive('getNaturalDisqualification')->once()->andReturn(self::RECORD);
+        $this->client->shouldReceive('getNaturalDisqualification')->with('aB1_cD2-e')->once()->andReturn(self::RECORD);
 
         $this->assertCount(1, $this->sut->find('JOSÉ', 'González', null)['matches']);
     }
 
     public function testARecordCompaniesHouseWillNotReturnIsStillAMatch(): void
     {
-        $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(
+        $this->client->expects('searchDisqualifiedOfficers')->with('Jordan Smithson')->andReturn(
             [$this->item('Jordan  Lee SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e')]
         );
-        $this->client->shouldReceive('getNaturalDisqualification')
+        $this->client->expects('getNaturalDisqualification')->with('aB1_cD2-e')
             ->andThrow(new ServiceException('Error response (500) Unable to process the request.'));
 
         $this->assertSame(
@@ -168,10 +167,11 @@ final class DisqualificationLookupTest extends MockeryTestCase
 
     public function testNoMoreThanFiveRecordsAreFetched(): void
     {
-        $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(
+        $this->client->expects('searchDisqualifiedOfficers')->with('Jordan Smithson')->andReturn(
             array_fill(0, 8, $this->item('Jordan SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e'))
         );
-        $this->client->shouldReceive('getNaturalDisqualification')->times(5)->andReturn(self::RECORD);
+        $this->client->shouldReceive('getNaturalDisqualification')
+            ->with('aB1_cD2-e')->times(5)->andReturn(self::RECORD);
 
         $found = $this->sut->find('Jordan', 'Smithson', null);
 
@@ -181,17 +181,18 @@ final class DisqualificationLookupTest extends MockeryTestCase
 
     public function testExactlyFiveMatchesAreNotReportedAsMore(): void
     {
-        $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(
+        $this->client->expects('searchDisqualifiedOfficers')->with('Jordan Smithson')->andReturn(
             array_fill(0, 5, $this->item('Jordan SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e'))
         );
-        $this->client->shouldReceive('getNaturalDisqualification')->times(5)->andReturn(self::RECORD);
+        $this->client->shouldReceive('getNaturalDisqualification')
+            ->with('aB1_cD2-e')->times(5)->andReturn(self::RECORD);
 
         $this->assertFalse($this->sut->find('Jordan', 'Smithson', null)['more']);
     }
 
     public function testNoResults(): void
     {
-        $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn([]);
+        $this->client->expects('searchDisqualifiedOfficers')->with('Jordan Smithson')->andReturn([]);
         $this->client->shouldReceive('getNaturalDisqualification')->never();
 
         $this->assertSame(['matches' => [], 'more' => false], $this->sut->find('Jordan', 'Smithson', null));
@@ -199,7 +200,7 @@ final class DisqualificationLookupTest extends MockeryTestCase
 
     public function testBlankNamesNeverMatch(): void
     {
-        $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(
+        $this->client->expects('searchDisqualifiedOfficers')->with('Smithson')->andReturn(
             [$this->item('Jordan SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e')]
         );
         $this->client->shouldReceive('getNaturalDisqualification')->never();
@@ -212,10 +213,10 @@ final class DisqualificationLookupTest extends MockeryTestCase
         $record = self::RECORD;
         unset($record['disqualifications'][0]['disqualified_until']);
 
-        $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(
+        $this->client->expects('searchDisqualifiedOfficers')->with('Jordan Smithson')->andReturn(
             [$this->item('Jordan SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e')]
         );
-        $this->client->shouldReceive('getNaturalDisqualification')->andReturn($record);
+        $this->client->expects('getNaturalDisqualification')->with('aB1_cD2-e')->andReturn($record);
 
         $disqualification = $this->sut->find('Jordan', 'Smithson', null)['matches'][0]['disqualifications'][0];
 
@@ -225,7 +226,8 @@ final class DisqualificationLookupTest extends MockeryTestCase
 
     public function testAFailedSearchIsNotSwallowed(): void
     {
-        $this->client->shouldReceive('searchDisqualifiedOfficers')->andThrow(new ServiceException('down'));
+        $this->client->expects('searchDisqualifiedOfficers')
+            ->with('Jordan Smithson')->andThrow(new ServiceException('down'));
 
         $this->expectException(ServiceException::class);
 
@@ -234,10 +236,11 @@ final class DisqualificationLookupTest extends MockeryTestCase
 
     public function testTheRateLimitIsNotMistakenForAMissingRecord(): void
     {
-        $this->client->shouldReceive('searchDisqualifiedOfficers')->andReturn(
+        $this->client->expects('searchDisqualifiedOfficers')->with('Jordan Smithson')->andReturn(
             [$this->item('Jordan SMITHSON', '1985-03-14T00:00:00', 'aB1_cD2-e')]
         );
-        $this->client->shouldReceive('getNaturalDisqualification')->andThrow(new RateLimitException('slow down'));
+        $this->client->expects('getNaturalDisqualification')
+            ->with('aB1_cD2-e')->andThrow(new RateLimitException('slow down'));
 
         $this->expectException(RateLimitException::class);
 

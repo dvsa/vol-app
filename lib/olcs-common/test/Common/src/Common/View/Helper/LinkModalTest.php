@@ -23,7 +23,7 @@ final class LinkModalTest extends MockeryTestCase
         $adjustedLinkClass = $linkClass . ' ' . LinkModal::EXTRA_MODAL_CLASS;
 
         $view = m::mock(RendererInterface::class);
-        $view->expects('link')->with($url, $linkText, $adjustedLinkClass)->andReturn($output);
+        $view->shouldAllowMockingMethod('link')->expects('link')->with($url, $linkText, $adjustedLinkClass)->andReturn($output);
 
         $sut = new LinkModal();
         $sut->setView($view);

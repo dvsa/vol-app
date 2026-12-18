@@ -33,27 +33,27 @@ final class RecipientListTest extends QueryHandlerTestCase
     {
         $query = Qry::create([]);
 
-        $this->repoMap['Recipient']->shouldReceive('fetchList')
+        $this->repoMap['Recipient']->expects('fetchList')
             ->with($query, DoctrineQuery::HYDRATE_OBJECT)
             ->andReturn(
                 [
                     m::mock(BundleSerializableInterface::class)
-                        ->shouldReceive('serialize')
+                        ->expects('serialize')->with([])
                         ->andReturn(['foo'])
                         ->getMock(),
                     m::mock(BundleSerializableInterface::class)
-                        ->shouldReceive('serialize')
+                        ->expects('serialize')->with([])
                         ->andReturn(['bar'])
                         ->getMock()
                 ]
             );
 
-        $this->repoMap['Recipient']->shouldReceive('fetchCount')
+        $this->repoMap['Recipient']->expects('fetchCount')
             ->with($query)
             ->andReturn(2);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(2, $result['count']);
-        $this->assertEquals([['foo'], ['bar']], $result['result']);
+        $this->assertSame(2, $result['count']);
+        $this->assertSame([['foo'], ['bar']], $result['result']);
     }
 }

@@ -32,7 +32,7 @@ final class FormFileUploadListTest extends MockeryTestCase
         /** @var Element | m\MockInterface $mockUplElmChildItem */
         $mockUplElmChildItem = m::mock(Element::class)->makePartial();
         $mockUplElmChildItem->setName("unit_elm1");
-        $mockUplElmChildItem->shouldReceive('setOption')->with('disable_html_escape', true)->times(4);
+        $mockUplElmChildItem->shouldReceive('setOption')->with('disable_html_escape', true)->times(4)->andReturnNull();
 
         $mockUplElmChildItem2 = (clone $mockUplElmChildItem);
         $mockUplElmChildItem2->setName("unit_elm2");
@@ -46,7 +46,7 @@ final class FormFileUploadListTest extends MockeryTestCase
 
         /** @var Address | m\MockInterface $mockOtherElm */
         $mockOtherElm = m::mock(Address::class);
-        $mockOtherElm->shouldReceive('getName')->withAnyArgs()->andReturn('unit_Address');
+        $mockOtherElm->expects('getName')->withAnyArgs()->andReturn('unit_Address');
 
         $list = new FileUploadList()
             ->add($mockFileItem)
@@ -54,14 +54,14 @@ final class FormFileUploadListTest extends MockeryTestCase
             ->add($mockFileItem2);
 
         $mockFormItem = m::mock(Helper\Readonly\FormItem::class);
-        $mockFormItem->shouldReceive('render')->andReturn('_FORM_ITEM_RENDER_RESULT_');
+        $mockFormItem->shouldReceive('render')->times(4)->andReturn('_FORM_ITEM_RENDER_RESULT_');
 
         /** @var \Laminas\View\Renderer\PhpRenderer | m\MockInterface $mockView */
         $mockView = m::mock(\Laminas\View\Renderer\PhpRenderer::class);
         $mockView
-            ->shouldReceive('plugin')->with('readonlyformitem')->andReturn($mockFormItem)
-            ->shouldReceive('translate')->andReturnUsing(
-                static fn($arg) => '_TRANSL_' . $arg
+            ->shouldReceive('plugin')->with('readonlyformitem')->times(4)->andReturn($mockFormItem)
+            ->getMock()->shouldAllowMockingMethod('translate')->shouldReceive('translate')->with('common.file-upload.table.col.FileName')->once()->andReturnUsing(
+                static fn(string $arg) => '_TRANSL_' . $arg
             );
 
         $sut = new FormFileUploadList();

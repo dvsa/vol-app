@@ -19,6 +19,6 @@ final class DateDeltaTest extends MockeryTestCase
         $date = new DateTime();
         $date->sub(new \DateInterval('P' . abs(DateDeltaStub::DELTA) . 'D'));
 
-        $this->assertEquals($date->format(DateDelta::FORMAT), $sut->render());
+        $this->assertSame($date->format(DateDelta::FORMAT), $sut->render());
     }
 }

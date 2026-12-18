@@ -94,7 +94,7 @@ final class CreateBusFeeTest extends AbstractCommandHandlerTestCase
         $feeTypeEntity->setDescription('Fee description');
         $feeTypeEntity->setFixedValue(10.5);
 
-        $this->repoMap['FeeType']->shouldReceive('fetchLatest')
+        $this->repoMap['FeeType']->expects('fetchLatest')
             ->with(
                 $feeTypeRef,
                 $goodsOrPsv,
@@ -105,7 +105,7 @@ final class CreateBusFeeTest extends AbstractCommandHandlerTestCase
             ->andReturn($feeTypeEntity);
 
         $this->repoMap['Bus']
-            ->shouldReceive('fetchUsingId')
+            ->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT)
             ->andReturn($busReg);
 

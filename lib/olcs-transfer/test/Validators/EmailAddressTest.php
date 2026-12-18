@@ -19,7 +19,7 @@ use Dvsa\Olcs\Transfer\Validators\EmailAddress;
  */
 final class EmailAddressTest extends \PHPUnit\Framework\TestCase
 {
-    protected $sut;
+    private EmailAddress $sut;
 
     public function setUp(): void
     {
@@ -27,9 +27,9 @@ final class EmailAddressTest extends \PHPUnit\Framework\TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('isValidProvider')]
-    public function testIsValid($value, $expected)
+    public function testIsValid($value, $expected): void
     {
-        $this->assertEquals($expected, $this->sut->isValid($value));
+        $this->assertSame($expected, $this->sut->isValid($value));
     }
 
     public static function isValidProvider(): \Iterator

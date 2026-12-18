@@ -34,29 +34,31 @@ final class DeleteFinancialStandingRateListTest extends AbstractCommandHandlerTe
         $command = Command::create($data);
 
         $mockRate1 = m::mock(Entity::class)
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(69)
             ->getMock();
 
         $mockRate2 = m::mock(Entity::class)
-            ->shouldReceive('getId')
+            ->expects('getId')->withNoArgs()
             ->andReturn(99)
             ->getMock();
 
         $this->repoMap['FinancialStandingRate']
-            ->shouldReceive('fetchByIds')
+            ->shouldReceive('fetchByIds')->with([69, 99])
             ->once()
             ->andReturn([$mockRate1, $mockRate2])
             ->shouldReceive('delete')
             ->with($mockRate1)
             ->once()
+            ->andReturnNull()
             ->shouldReceive('delete')
             ->with($mockRate2)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Financial Standing Rate ID 69 deleted',
                 'Financial Standing Rate ID 99 deleted',

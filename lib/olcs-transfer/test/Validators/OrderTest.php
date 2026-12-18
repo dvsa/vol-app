@@ -13,7 +13,7 @@ use Dvsa\Olcs\Transfer\Validators\Order;
  */
 final class OrderTest extends \PHPUnit\Framework\TestCase
 {
-    protected $sut;
+    private Order $sut;
 
     public function setUp(): void
     {
@@ -21,9 +21,9 @@ final class OrderTest extends \PHPUnit\Framework\TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dataProviderIsValid')]
-    public function testIsValid($value, $expected)
+    public function testIsValid($value, $expected): void
     {
-        $this->assertEquals($expected, $this->sut->isValid($value));
+        $this->assertSame($expected, $this->sut->isValid($value));
     }
 
     public static function dataProviderIsValid(): \Iterator

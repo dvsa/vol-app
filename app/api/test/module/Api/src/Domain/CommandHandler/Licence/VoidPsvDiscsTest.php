@@ -55,22 +55,24 @@ final class VoidPsvDiscsTest extends AbstractCommandHandlerTestCase
         $command = Cmd::create($data);
 
         $psvDisc1 = m::mock(PsvDiscEntity::class)->makePartial();
-        $psvDisc1->shouldReceive('cease')->once();
+        $psvDisc1->shouldReceive('cease')->withNoArgs()->once()->andReturnNull();
         $psvDisc2 = m::mock(PsvDiscEntity::class)->makePartial();
-        $psvDisc2->shouldReceive('cease')->once();
+        $psvDisc2->shouldReceive('cease')->withNoArgs()->once()->andReturnNull();
 
-        $this->repoMap['PsvDisc']->shouldReceive('fetchById')
+        $this->repoMap['PsvDisc']->expects('fetchById')
             ->with(111)
             ->andReturn($psvDisc1)
             ->shouldReceive('fetchById')
-            ->with(222)
+            ->with(222)->once()
             ->andReturn($psvDisc2)
             ->shouldReceive('save')
             ->once()
             ->with($psvDisc1)
+            ->andReturnNull()
             ->shouldReceive('save')
             ->once()
-            ->with($psvDisc2);
+            ->with($psvDisc2)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -81,6 +83,6 @@ final class VoidPsvDiscsTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

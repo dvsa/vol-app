@@ -29,6 +29,6 @@ final class ConfirmationCallbackTest extends \PHPUnit\Framework\TestCase
             'input' => [['name' => 'foo', 'value' => 0]]
         ];
 
-        $this->assertEquals($expected, $result);
+        $this->assertSame($expected, $result);
     }
 }

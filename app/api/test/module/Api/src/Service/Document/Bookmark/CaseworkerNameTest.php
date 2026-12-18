@@ -35,7 +35,7 @@ final class CaseworkerNameTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(
+        $this->assertSame(
             'Bob Smith',
             $bookmark->render()
         );
@@ -59,7 +59,7 @@ final class CaseworkerNameTest extends \PHPUnit\Framework\TestCase
             $bookmark = new CaseworkerName();
             $bookmark->setData([]);
 
-            $this->assertEquals('Caseworker', $bookmark->render());
+            $this->assertSame('Caseworker', $bookmark->render());
             $this->assertNotEmpty(
                 array_filter($spyLogger->records, static fn($r) => $r[0] === 'warning')
             );

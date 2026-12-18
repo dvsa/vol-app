@@ -20,6 +20,6 @@ final class CloseExpiredWindowsTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals('TEST', $sut->getSince());
+        $this->assertSame('TEST', $sut->getSince());
     }
 }

@@ -22,8 +22,7 @@ use CommonTest\Common\Service\Data\AbstractDataServiceTestCase;
  */
 final class UserWithNameTest extends AbstractDataServiceTestCase
 {
-    /** @var UserWithName */
-    private $sut;
+    private UserWithName $sut;
 
     protected function setUp(): void
     {
@@ -59,7 +58,7 @@ final class UserWithNameTest extends AbstractDataServiceTestCase
 
         $this->sut->setData('userlist', $users);
 
-        $this->assertEquals($expected, $this->sut->fetchListOptions([]));
+        $this->assertSame($expected, $this->sut->fetchListOptions([]));
     }
 
     /**
@@ -69,6 +68,6 @@ final class UserWithNameTest extends AbstractDataServiceTestCase
     {
         $this->sut->setData('userlist', 'foo');
 
-        $this->assertEquals([], $this->sut->fetchListOptions([]));
+        $this->assertSame([], $this->sut->fetchListOptions([]));
     }
 }

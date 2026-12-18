@@ -38,11 +38,11 @@ final class LicenceStatusSelfserveTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('provider')]
     public function testFormat($data, $expected): void
     {
-        $this->translator->shouldReceive('translate')->andReturnUsing(
-            static fn($message) => 'TRANSLATED_' . $message
+        $this->translator->expects('translate')->andReturnUsing(
+            static fn(string $message) => 'TRANSLATED_' . $message
         );
 
-        $this->assertEquals($expected, $this->sut->format($data, []));
+        $this->assertSame($expected, $this->sut->format($data, []));
     }
 
     /**

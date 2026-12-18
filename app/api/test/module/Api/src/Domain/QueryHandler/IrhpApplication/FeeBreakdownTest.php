@@ -16,9 +16,9 @@ use Mockery as m;
 
 final class FeeBreakdownTest extends QueryHandlerTestCase
 {
-    private $irhpApplication;
+    private IrhpApplication&m\MockInterface $irhpApplication;
 
-    private $query;
+    private QueryInterface&m\MockInterface $query;
 
     public function setUp(): void
     {
@@ -28,7 +28,7 @@ final class FeeBreakdownTest extends QueryHandlerTestCase
 
         $this->mockRepo('IrhpApplication', IrhpApplicationRepo::class);
 
-        $this->repoMap['IrhpApplication']->shouldReceive('fetchUsingId')
+        $this->repoMap['IrhpApplication']->expects('fetchUsingId')
             ->with($this->query)
             ->andReturn($this->irhpApplication);
 
@@ -56,7 +56,9 @@ final class FeeBreakdownTest extends QueryHandlerTestCase
             ],
         ];
 
-        $this->irhpApplication->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock(IrhpPermitType::class);
+        $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
@@ -65,7 +67,7 @@ final class FeeBreakdownTest extends QueryHandlerTestCase
             ->once()
             ->andReturn($feeBreakdown);
 
-        $this->assertEquals(
+        $this->assertSame(
             $feeBreakdown,
             $this->sut->handleQuery($this->query)
         );
@@ -86,11 +88,13 @@ final class FeeBreakdownTest extends QueryHandlerTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpGenerateFeeBreakdownNotAvailable')]
     public function testGenerateFeeBreakdownNotAvailable(mixed $irhpPermitTypeId): void
     {
-        $this->irhpApplication->shouldReceive('getIrhpPermitType->getId')
+        $irhpPermitType = m::mock(IrhpPermitType::class);
+        $this->irhpApplication->expects('getIrhpPermitType')->withNoArgs()->andReturn($irhpPermitType);
+        $irhpPermitType->expects('getId')
             ->withNoArgs()
             ->andReturn($irhpPermitTypeId);
 
-        $this->assertEquals(
+        $this->assertSame(
             [],
             $this->sut->handleQuery($this->query)
         );

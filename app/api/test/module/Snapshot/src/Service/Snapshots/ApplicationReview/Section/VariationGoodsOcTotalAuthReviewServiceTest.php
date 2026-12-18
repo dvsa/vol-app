@@ -24,7 +24,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class VariationGoodsOcTotalAuthReviewServiceTest extends MockeryTestCase
 {
-    protected $sut;
+    private VariationGoodsOcTotalAuthReviewService $sut;
 
     #[\Override]
     public function setUp(): void
@@ -38,7 +38,7 @@ final class VariationGoodsOcTotalAuthReviewServiceTest extends MockeryTestCase
             ->andReturn('increased from %s to %s');
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -48,7 +48,7 @@ final class VariationGoodsOcTotalAuthReviewServiceTest extends MockeryTestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('dpGetConfigFromData')]
     public function testGetConfigFromData(mixed $data, mixed $expected): void
     {
-        $this->assertEquals($expected, $this->sut->getConfigFromData($data));
+        $this->assertSame($expected, $this->sut->getConfigFromData($data));
     }
 
     public static function dpGetConfigFromData(): \Iterator

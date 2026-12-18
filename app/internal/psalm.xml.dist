@@ -31,16 +31,5 @@
         <file name="module/Olcs/src/View/Model/ViewModel.php"/>
       </errorLevel>
     </InvalidExtendClass>
-    <!-- SlaException entity lives in api package, not available in internal scope -->
-    <UndefinedClass>
-      <errorLevel type="suppress">
-        <file name="module/Olcs/src/Service/Data/SlaException.php"/>
-      </errorLevel>
-    </UndefinedClass>
-    <UndefinedDocblockClass>
-      <errorLevel type="suppress">
-        <file name="module/Olcs/src/Service/Data/SlaException.php"/>
-      </errorLevel>
-    </UndefinedDocblockClass>
   </issueHandlers>
 </psalm>

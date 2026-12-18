@@ -24,11 +24,11 @@ final class PeriodGeneratorTest extends MockeryTestCase
 
     public const int STOCK_ID = 99;
 
-    private $irhpPermitStockRepo;
+    private IrhpPermitStockRepository&m\MockInterface $irhpPermitStockRepo;
 
-    private $periodGenerator;
+    private PeriodGenerator $periodGenerator;
 
-    private $fieldsGenerator;
+    private FieldsGeneratorInterface&m\MockInterface $fieldsGenerator;
 
     #[\Override]
     public function setUp(): void
@@ -67,14 +67,14 @@ final class PeriodGeneratorTest extends MockeryTestCase
         $periodNameKey = 'period.name.key';
 
         $irhpPermitStock = m::mock(IrhpPermitStock::class);
-        $irhpPermitStock->shouldReceive('getPeriodNameKey')
+        $irhpPermitStock->expects('getPeriodNameKey')->withNoArgs()
             ->andReturn($periodNameKey);
 
-        $this->irhpPermitStockRepo->shouldReceive('fetchById')
+        $this->irhpPermitStockRepo->expects('fetchById')
             ->with(self::STOCK_ID)
             ->andReturn($irhpPermitStock);
 
-        $this->fieldsGenerator->shouldReceive('generate')
+        $this->fieldsGenerator->expects('generate')
             ->with($irhpPermitStock, $irhpPermitApplication)
             ->andReturn($fieldsResponse);
 
@@ -84,7 +84,7 @@ final class PeriodGeneratorTest extends MockeryTestCase
             'fields' => $fieldsResponse
         ];
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             $this->periodGenerator->generate(self::STOCK_ID, self::BEHAVIOUR_NAME, $irhpPermitApplication)
         );

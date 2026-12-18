@@ -17,6 +17,7 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\Licence\UpdateSafety;
 use Dvsa\Olcs\Transfer\Command\Licence\UpdateSafety as Cmd;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Entity\Licence\Licence as LicenceEntity;
+use Dvsa\Olcs\Api\Entity\System\RefData;
 
 /**
  * Update Safety Test
@@ -87,7 +88,7 @@ final class UpdateSafetyTest extends AbstractCommandHandlerTestCase
         /** @var LicenceEntity $licence */
         $licence = m::mock(LicenceEntity::class)->makePartial();
         $licence->setTotAuthTrailers($totAuthTrailers);
-        $licence->shouldReceive('canHaveTrailer')
+        $licence->expects('canHaveTrailer')
             ->withNoArgs()
             ->andReturn($canHaveTrailer);
         $licence->shouldReceive('updateSafetyDetails')
@@ -95,7 +96,7 @@ final class UpdateSafetyTest extends AbstractCommandHandlerTestCase
                 function (
                     $safetyInsVehicles,
                     $safetyInsTrailers,
-                    $tachographIns,
+                    RefData $tachographIns,
                     $tachographInsName,
                     $safetyInsVaries
                 ) use ($expectedSafetyInsTrailers) {
@@ -107,7 +108,8 @@ final class UpdateSafetyTest extends AbstractCommandHandlerTestCase
                     return true;
                 }
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->repoMap['Licence']->shouldReceive('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
@@ -115,7 +117,8 @@ final class UpdateSafetyTest extends AbstractCommandHandlerTestCase
             ->andReturn($licence)
             ->shouldReceive('save')
             ->once()
-            ->with($licence);
+            ->with($licence)
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
@@ -126,6 +129,6 @@ final class UpdateSafetyTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
     }
 }

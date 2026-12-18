@@ -30,8 +30,8 @@ final class CreateFeeTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(111, $command->getId());
-        $this->assertEquals('feetype', $command->getFeeTypeFeeType());
+        $this->assertSame(111, $command->getId());
+        $this->assertSame('feetype', $command->getFeeTypeFeeType());
         $this->assertTrue($command->getOptional());
     }
 }

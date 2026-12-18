@@ -14,17 +14,16 @@ use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Dvsa\Olcs\Api\Entity\DigitalSignature;
 
 /**
  * DeclarationReviewServiceTest
  */
 final class DeclarationReviewServiceTest extends MockeryTestCase
 {
-    /** @var DeclarationReviewService */
-    protected $sut;
+    private DeclarationReviewService $sut;
 
-    /** @var ContinuationDetail */
-    private $continuationDetail;
+    private ContinuationDetail $continuationDetail;
 
     #[\Override]
     public function setUp(): void
@@ -43,7 +42,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
         $this->continuationDetail->setLicence($mockLicence);
 
         $mockTranslator = m::mock(TranslatorInterface::class)->shouldReceive('translate')->andReturnUsing(
-            function ($message) {
+            function (string $message) {
                 if (
                     $message == 'markup-continuation-declaration-goods-gb' ||
                     $message == 'markup-continuation-declaration-goods-ni'
@@ -60,7 +59,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
         )->getMock();
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -71,7 +70,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
     {
         $this->continuationDetail->setSignatureType(null);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'mainItems' => [
                     ['markup' => 'markup-continuation-declaration-psv-restricted_translated()'],
@@ -103,7 +102,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
             ->withNoArgs()
             ->andReturn($isLgv);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'mainItems' => [
                     ['markup' => $expectedMarkup],
@@ -269,7 +268,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
     {
         $this->continuationDetail->setSignatureType(new RefData(RefData::SIG_SIGNATURE_NOT_REQUIRED));
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'mainItems' => [
                     ['markup' => 'markup-continuation-declaration-psv-restricted_translated()'],
@@ -293,7 +292,7 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
         $this->continuationDetail->setSignatureType(new RefData(RefData::SIG_PHYSICAL_SIGNATURE));
         $this->continuationDetail->getLicence()->setTrafficArea(new TrafficArea()->setIsNi(false));
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'mainItems' => [
                     ['markup' => 'markup-continuation-declaration-psv-restricted_translated()'],
@@ -319,14 +318,14 @@ final class DeclarationReviewServiceTest extends MockeryTestCase
     public function testGetConfigFromDataDigitalSignature(): void
     {
         $this->continuationDetail->setSignatureType(new RefData(RefData::SIG_DIGITAL_SIGNATURE));
-        $mockDigitalSignature = m::mock();
+        $mockDigitalSignature = m::mock(DigitalSignature::class);
         $mockDigitalSignature->shouldReceive('getSignatureName')->with()->once()->andReturn('NAME');
         $mockDigitalSignature->shouldReceive('getDateOfBirth')->with()->once()->andReturn('2017-08-01');
         $mockDigitalSignature->shouldReceive('getCreatedOn')->with()->once()->andReturn('1900-01-01');
 
         $this->continuationDetail->setDigitalSignature($mockDigitalSignature);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'mainItems' => [
                     ['markup' => 'markup-continuation-declaration-psv-restricted_translated()'],

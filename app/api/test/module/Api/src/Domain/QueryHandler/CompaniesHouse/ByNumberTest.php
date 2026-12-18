@@ -42,7 +42,7 @@ final class ByNumberTest extends QueryHandlerTestCase
             'count' => 1,
             'result' => [['test']]
         ];
-        $this->assertEquals($expected, $actual);
+        $this->assertSame($expected, $actual);
     }
 
     public function testExpectedExceptionWhenCompanyNotFound(): void
@@ -91,6 +91,6 @@ final class ByNumberTest extends QueryHandlerTestCase
             'count' => 1,
             'result' => [['test']]
         ];
-        $this->assertEquals($expected, $actual);
+        $this->assertSame($expected, $actual);
     }
 }

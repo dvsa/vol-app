@@ -47,24 +47,24 @@ final class CreateTaskTest extends \PHPUnit\Framework\TestCase
 
         $command = CreateTask::create($data);
 
-        $this->assertEquals(111, $command->getCategory());
-        $this->assertEquals(222, $command->getSubCategory());
-        $this->assertEquals('Some Task', $command->getDescription());
-        $this->assertEquals('2015-01-01', $command->getActionDate());
-        $this->assertEquals(333, $command->getAssignedToUser());
-        $this->assertEquals(444, $command->getAssignedToTeam());
-        $this->assertEquals(true, $command->getIsClosed());
-        $this->assertEquals(true, $command->getUrgent());
-        $this->assertEquals(555, $command->getApplication());
-        $this->assertEquals(666, $command->getLicence());
-        $this->assertEquals(123, $command->getBusReg());
-        $this->assertEquals(124, $command->getCase());
-        $this->assertEquals(125, $command->getTransportManager());
-        $this->assertEquals(126, $command->getIrfoOrganisation());
-        $this->assertEquals(973, $command->getIrhpApplication());
-        $this->assertEquals(765, $command->getSubmission());
-        $this->assertEquals(7, $command->getAssignedByUser());
-        $this->assertEquals(112, $command->getSurrender());
+        $this->assertSame(111, $command->getCategory());
+        $this->assertSame(222, $command->getSubCategory());
+        $this->assertSame('Some Task', $command->getDescription());
+        $this->assertSame('2015-01-01', $command->getActionDate());
+        $this->assertSame(333, $command->getAssignedToUser());
+        $this->assertSame(444, $command->getAssignedToTeam());
+        $this->assertSame(true, $command->getIsClosed());
+        $this->assertSame(true, $command->getUrgent());
+        $this->assertSame(555, $command->getApplication());
+        $this->assertSame(666, $command->getLicence());
+        $this->assertSame(123, $command->getBusReg());
+        $this->assertSame(124, $command->getCase());
+        $this->assertSame(125, $command->getTransportManager());
+        $this->assertSame(126, $command->getIrfoOrganisation());
+        $this->assertSame(973, $command->getIrhpApplication());
+        $this->assertSame(765, $command->getSubmission());
+        $this->assertSame(7, $command->getAssignedByUser());
+        $this->assertSame(112, $command->getSurrender());
 
         $this->assertEquals(
             [

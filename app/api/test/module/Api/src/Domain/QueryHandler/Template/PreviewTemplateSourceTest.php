@@ -12,6 +12,7 @@ use Dvsa\Olcs\Transfer\Query\Template\PreviewTemplateSource as PreviewTemplateSo
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
 use RuntimeException;
+use Dvsa\Olcs\Api\Entity\Template\Template;
 
 final class PreviewTemplateSourceTest extends QueryHandlerTestCase
 {
@@ -60,13 +61,13 @@ final class PreviewTemplateSourceTest extends QueryHandlerTestCase
         ];
 
         $template = m::mock(Template::class);
-        $template->shouldReceive('getDecodedTestData')
+        $template->expects('getDecodedTestData')->withNoArgs()
             ->andReturn($testData);
-        $template->shouldReceive('getLocale')
+        $template->expects('getLocale')->withNoArgs()
             ->andReturn($locale);
-        $template->shouldReceive('getFormat')
+        $template->expects('getFormat')->withNoArgs()
             ->andReturn($format);
-        $template->shouldReceive('getDescription')
+        $template->expects('getDescription')->withNoArgs()
             ->andReturn('Test template');
 
         $query = PreviewTemplateSourceQry::create(
@@ -76,23 +77,23 @@ final class PreviewTemplateSourceTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->mockedSmServices['TemplateTwigRenderer']->shouldReceive('renderString')
+        $this->mockedSmServices['TemplateTwigRenderer']->expects('renderString')
             ->with($source, $dataset1Values)
             ->andReturn($renderedDataset1Content);
 
-        $this->mockedSmServices['TemplateStrategySelectingViewRenderer']->shouldReceive('render')
+        $this->mockedSmServices['TemplateStrategySelectingViewRenderer']->expects('render')
             ->with($locale, $format, 'default', ['content' => $renderedDataset1Content])
             ->andReturn($renderedDataset1Full);
 
-        $this->mockedSmServices['TemplateTwigRenderer']->shouldReceive('renderString')
+        $this->mockedSmServices['TemplateTwigRenderer']->expects('renderString')
             ->with($source, $dataset2Values)
             ->andReturn($renderedDataset2Content);
 
-        $this->mockedSmServices['TemplateStrategySelectingViewRenderer']->shouldReceive('render')
+        $this->mockedSmServices['TemplateStrategySelectingViewRenderer']->expects('render')
             ->with($locale, $format, 'default', ['content' => $renderedDataset2Content])
             ->andReturn($renderedDataset2Full);
 
-        $this->repoMap['Template']->shouldReceive('fetchUsingId')
+        $this->repoMap['Template']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($template);
 
@@ -103,27 +104,27 @@ final class PreviewTemplateSourceTest extends QueryHandlerTestCase
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals($expectedResponse, $result);
+        $this->assertSame($expectedResponse, $result);
     }
 
     public function testSmsPreviewIncludesLength(): void
     {
         $source = 'Hi {{name}}';
         $template = m::mock(Template::class);
-        $template->shouldReceive('getDecodedTestData')->andReturn(['Example' => ['name' => 'Bob']]);
-        $template->shouldReceive('getLocale')->andReturn('en_GB');
-        $template->shouldReceive('getFormat')->andReturn('sms');
-        $template->shouldReceive('getDescription')->andReturn('Letter issued SMS');
+        $template->expects('getDecodedTestData')->withNoArgs()->andReturn(['Example' => ['name' => 'Bob']]);
+        $template->expects('getLocale')->withNoArgs()->andReturn('en_GB');
+        $template->expects('getFormat')->withNoArgs()->andReturn('sms');
+        $template->expects('getDescription')->withNoArgs()->andReturn('Letter issued SMS');
 
         $query = PreviewTemplateSourceQry::create(['id' => 7, 'source' => $source]);
 
-        $this->mockedSmServices['TemplatePlainTextTwigRenderer']->shouldReceive('renderString')
+        $this->mockedSmServices['TemplatePlainTextTwigRenderer']->expects('renderString')
             ->with($source, ['name' => 'Bob'])
             ->andReturn('Hi Bob');
         $this->mockedSmServices['TemplateTwigRenderer']->shouldNotReceive('renderString');
         $this->mockedSmServices['TemplateStrategySelectingViewRenderer']->shouldNotReceive('render');
 
-        $this->repoMap['Template']->shouldReceive('fetchUsingId')->with($query)->andReturn($template);
+        $this->repoMap['Template']->expects('fetchUsingId')->with($query)->andReturn($template);
 
         $this->assertSame(
             ['Example' => ['text' => 'Hi Bob', 'characters' => 6, 'fragments' => 1]],
@@ -136,20 +137,21 @@ final class PreviewTemplateSourceTest extends QueryHandlerTestCase
         $name = "Smith & Sons' <Haulage>";
         $source = 'Hi {{ name }}';
         $template = m::mock(Template::class);
-        $template->shouldReceive('getDecodedTestData')->andReturn(['Example' => ['name' => $name]]);
-        $template->shouldReceive('getLocale')->andReturn('en_GB');
-        $template->shouldReceive('getFormat')->andReturn('sms');
-        $template->shouldReceive('getDescription')->andReturn('Letter issued SMS');
+        $template->expects('getDecodedTestData')->withNoArgs()->andReturn(['Example' => ['name' => $name]]);
+        $template->expects('getLocale')->withNoArgs()->andReturn('en_GB');
+        $template->expects('getFormat')->withNoArgs()->andReturn('sms');
+        $template->expects('getDescription')->withNoArgs()->andReturn('Letter issued SMS');
 
         $query = PreviewTemplateSourceQry::create(['id' => 7, 'source' => $source]);
 
         $container = m::mock(\Psr\Container\ContainerInterface::class);
-        $container->shouldReceive('get')->with('TemplateDatabaseTwigLoader')->andReturn(new \Twig\Loader\ArrayLoader([]));
+        $container->expects('get')->with('TemplateDatabaseTwigLoader')->andReturn(new \Twig\Loader\ArrayLoader([]));
         $real = (new \Dvsa\Olcs\Api\Service\Template\PlainTextTwigRendererFactory())($container, 'x');
-        $this->mockedSmServices['TemplatePlainTextTwigRenderer']->shouldReceive('renderString')
-            ->andReturnUsing(fn ($src, $vars) => $real->renderString($src, $vars));
+        $this->mockedSmServices['TemplatePlainTextTwigRenderer']->expects('renderString')
+            ->with('Hi {{ name }}', ['name' => 'Smith & Sons\' <Haulage>'])
+            ->andReturnUsing(fn (string $src, array $vars) => $real->renderString($src, $vars));
 
-        $this->repoMap['Template']->shouldReceive('fetchUsingId')->with($query)->andReturn($template);
+        $this->repoMap['Template']->expects('fetchUsingId')->with($query)->andReturn($template);
 
         $expected = 'Hi ' . $name;
         $this->assertSame(
@@ -181,16 +183,16 @@ final class PreviewTemplateSourceTest extends QueryHandlerTestCase
         ];
 
         $template = m::mock(Template::class);
-        $template->shouldReceive('getDecodedTestData')
+        $template->expects('getDecodedTestData')->withNoArgs()
             ->andReturn($testData);
-        $template->shouldReceive('getLocale')
+        $template->expects('getLocale')->withNoArgs()
             ->andReturn($locale);
-        $template->shouldReceive('getFormat')
+        $template->expects('getFormat')->withNoArgs()
             ->andReturn($format);
-        $template->shouldReceive('getDescription')
+        $template->expects('getDescription')->withNoArgs()
             ->andReturn('Test template');
 
-        $this->mockedSmServices['TemplateTwigRenderer']->shouldReceive('renderString')
+        $this->mockedSmServices['TemplateTwigRenderer']->expects('renderString')
             ->with($source, $dataset1Values)
             ->andThrow(new RuntimeException('Something went wrong'));
 
@@ -201,7 +203,7 @@ final class PreviewTemplateSourceTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->repoMap['Template']->shouldReceive('fetchUsingId')
+        $this->repoMap['Template']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($template);
 
@@ -218,16 +220,16 @@ final class PreviewTemplateSourceTest extends QueryHandlerTestCase
     public function testFlatDatasetIsAnErrorResultNotATypeError(): void
     {
         $template = m::mock(Template::class);
-        $template->shouldReceive('getDecodedTestData')
+        $template->expects('getDecodedTestData')->withNoArgs()
             ->andReturn(['name' => 'Example Haulage Ltd', 'dayOfWeek' => 'Monday']);
-        $template->shouldReceive('getLocale')->andReturn('en_GB');
-        $template->shouldReceive('getFormat')->andReturn('sms');
-        $template->shouldReceive('getDescription')->andReturn('Letter issued SMS');
+        $template->expects('getLocale')->withNoArgs()->andReturn('en_GB');
+        $template->expects('getFormat')->withNoArgs()->andReturn('sms');
+        $template->expects('getDescription')->withNoArgs()->andReturn('Letter issued SMS');
 
         $query = PreviewTemplateSourceQry::create(['id' => 7, 'source' => 'Hi {{ name }}']);
 
         $this->mockedSmServices['TemplatePlainTextTwigRenderer']->shouldNotReceive('renderString');
-        $this->repoMap['Template']->shouldReceive('fetchUsingId')->with($query)->andReturn($template);
+        $this->repoMap['Template']->expects('fetchUsingId')->with($query)->andReturn($template);
 
         $this->assertSame(
             ['error' => true, 'name' => 'Test data set "name" is not a set of variables'],
@@ -238,14 +240,14 @@ final class PreviewTemplateSourceTest extends QueryHandlerTestCase
     public function testMissingTestDataIsAnErrorResult(): void
     {
         $template = m::mock(Template::class);
-        $template->shouldReceive('getDecodedTestData')->andReturn(null);
-        $template->shouldReceive('getLocale')->andReturn('en_GB');
-        $template->shouldReceive('getFormat')->andReturn('sms');
-        $template->shouldReceive('getDescription')->andReturn('Letter issued SMS');
+        $template->expects('getDecodedTestData')->withNoArgs()->andReturn(null);
+        $template->expects('getLocale')->withNoArgs()->andReturn('en_GB');
+        $template->expects('getFormat')->withNoArgs()->andReturn('sms');
+        $template->expects('getDescription')->withNoArgs()->andReturn('Letter issued SMS');
 
         $query = PreviewTemplateSourceQry::create(['id' => 7, 'source' => 'Hi']);
 
-        $this->repoMap['Template']->shouldReceive('fetchUsingId')->with($query)->andReturn($template);
+        $this->repoMap['Template']->expects('fetchUsingId')->with($query)->andReturn($template);
 
         $this->assertSame(
             ['error' => true, 'Test data' => 'Test data is not valid JSON'],
@@ -256,16 +258,16 @@ final class PreviewTemplateSourceTest extends QueryHandlerTestCase
     public function testRendererErrorIsAnErrorResult(): void
     {
         $template = m::mock(Template::class);
-        $template->shouldReceive('getDecodedTestData')->andReturn(['Default' => ['name' => 'Bob']]);
-        $template->shouldReceive('getLocale')->andReturn('en_GB');
-        $template->shouldReceive('getFormat')->andReturn('sms');
-        $template->shouldReceive('getDescription')->andReturn('Letter issued SMS');
+        $template->expects('getDecodedTestData')->withNoArgs()->andReturn(['Default' => ['name' => 'Bob']]);
+        $template->expects('getLocale')->withNoArgs()->andReturn('en_GB');
+        $template->expects('getFormat')->withNoArgs()->andReturn('sms');
+        $template->expects('getDescription')->withNoArgs()->andReturn('Letter issued SMS');
 
         $query = PreviewTemplateSourceQry::create(['id' => 7, 'source' => 'Hi']);
 
-        $this->mockedSmServices['TemplatePlainTextTwigRenderer']->shouldReceive('renderString')
+        $this->mockedSmServices['TemplatePlainTextTwigRenderer']->expects('renderString')->with('Hi', ['name' => 'Bob'])
             ->andThrow(new \TypeError('bad argument'));
-        $this->repoMap['Template']->shouldReceive('fetchUsingId')->with($query)->andReturn($template);
+        $this->repoMap['Template']->expects('fetchUsingId')->with($query)->andReturn($template);
 
         $this->assertSame(
             ['error' => true, 'Default' => 'bad argument'],

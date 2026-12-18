@@ -7,7 +7,7 @@ namespace OlcsTest\Controller\Traits\Stub;
 /**
  * Stub ListDataTrait
  */
-class StubListDataTrait
+final class StubListDataTrait
 {
     use \Olcs\Controller\Traits\ListDataTrait;
 
@@ -18,7 +18,7 @@ class StubListDataTrait
         $this->handleQueryResponse = $response;
     }
 
-    protected function handleQuery(): mixed
+    private function handleQuery(): mixed
     {
         return $this->handleQueryResponse;
     }

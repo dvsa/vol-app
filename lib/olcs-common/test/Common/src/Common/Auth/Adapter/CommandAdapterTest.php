@@ -25,7 +25,7 @@ final class CommandAdapterTest extends MockeryTestCase
     /**
      * @var CommandAdapter
      */
-    protected $sut;
+    private $sut;
 
     #[\PHPUnit\Framework\Attributes\Test]
     public function authenticateReturnsFailureWhenCommandReturnsNotOk(): void
@@ -48,8 +48,8 @@ final class CommandAdapterTest extends MockeryTestCase
         $result = $sut->authenticate();
 
         //Assert
-        $this->assertEquals(Result::FAILURE, $result->getCode());
-        $this->assertEquals($cmdResult['messages'], $result->getMessages());
+        $this->assertSame(Result::FAILURE, $result->getCode());
+        $this->assertSame($cmdResult['messages'], $result->getMessages());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('commandResultDataProvider')]
@@ -76,9 +76,9 @@ final class CommandAdapterTest extends MockeryTestCase
         $result = $sut->authenticate();
 
         //Assert
-        $this->assertEquals($code, $result->getCode());
-        $this->assertEquals($identity, $result->getIdentity());
-        $this->assertEquals($messages, $result->getMessages());
+        $this->assertSame($code, $result->getCode());
+        $this->assertSame($identity, $result->getIdentity());
+        $this->assertSame($messages, $result->getMessages());
     }
 
     /**
@@ -113,27 +113,27 @@ final class CommandAdapterTest extends MockeryTestCase
         ];
     }
 
-    protected function response(bool $isOk, array $result): MockInterface|Response
+    private function response(bool $isOk, array $result): MockInterface|Response
     {
         $mockResponse = m::mock(Response::class);
-        $mockResponse->shouldReceive('isOk')
+        $mockResponse->expects('isOk')->withNoArgs()
             ->andReturn($isOk);
-        $mockResponse->shouldReceive('getResult')
+        $mockResponse->expects('getResult')->withNoArgs()
             ->andReturn($result);
 
         return $mockResponse;
     }
 
-    protected function commandSender(Response $response): MockInterface|CommandSender
+    private function commandSender(Response $response): MockInterface|CommandSender
     {
         $mockSender = m::mock(CommandSender::class);
-        $mockSender->shouldReceive('send')
+        $mockSender->expects('send')
             ->andReturn($response);
 
         return $mockSender;
     }
 
-    protected function setupSut(CommandSender $commandSender): CommandAdapter
+    private function setupSut(CommandSender $commandSender): CommandAdapter
     {
         return new CommandAdapter($commandSender);
     }

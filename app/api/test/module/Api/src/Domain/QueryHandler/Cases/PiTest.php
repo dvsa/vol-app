@@ -29,7 +29,8 @@ final class PiTest extends QueryHandlerTestCase
                     \Dvsa\Olcs\Api\Entity\Pi\PresidingTc::class,
                 ]
             )
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         parent::setUp();
     }
@@ -42,11 +43,11 @@ final class PiTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 1]);
 
         $this->repoMap['Pi']
-            ->shouldReceive('fetchUsingCase')
+            ->expects('fetchUsingCase')
             ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn(null);
 
-        $this->assertEquals([], $this->sut->handleQuery($query));
+        $this->assertSame([], $this->sut->handleQuery($query));
     }
 
     public function testHandleQuery(): void
@@ -54,10 +55,10 @@ final class PiTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 1]);
 
         $pi = m::mock(PiEntity::class);
-        $pi->shouldReceive('flattenSlaTargetDates')->once()->andReturn([]);
+        $pi->shouldReceive('flattenSlaTargetDates')->withNoArgs()->once()->andReturn([]);
 
         $this->repoMap['Pi']
-            ->shouldReceive('fetchUsingCase')
+            ->expects('fetchUsingCase')
             ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn($pi);
 

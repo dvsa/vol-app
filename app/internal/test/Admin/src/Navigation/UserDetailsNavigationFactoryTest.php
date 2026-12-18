@@ -25,6 +25,6 @@ final class UserDetailsNavigationFactoryTest extends MockeryTestCase
     {
         $sut = new UserDetailsNavigationFactory();
 
-        $this->assertEquals('user-details', $sut->getName());
+        $this->assertSame('user-details', $sut->getName());
     }
 }

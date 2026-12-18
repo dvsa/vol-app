@@ -20,6 +20,7 @@ use Dvsa\Olcs\Api\Domain\CommandHandler\Application\UpdateVehicles;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
 use Dvsa\Olcs\Api\Domain\Repository\Application as ApplicationRepo;
 use Dvsa\Olcs\Transfer\Command\Application\UpdateVehicles as Cmd;
+use Doctrine\Common\Collections\ArrayCollection;
 
 /**
  * Update Vehicles Test
@@ -60,10 +61,12 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
 
-        $application->shouldReceive('getActiveVehicles->count')
+        $activeVehicles = m::mock(ArrayCollection::class);
+        $application->expects('getActiveVehicles')->withNoArgs()->andReturn($activeVehicles);
+        $activeVehicles->expects('count')->withNoArgs()
             ->andReturn(0);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application);
 
@@ -83,15 +86,18 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
 
-        $application->shouldReceive('getActiveVehicles->count')
+        $activeVehicles = m::mock(ArrayCollection::class);
+        $application->expects('getActiveVehicles')->withNoArgs()->andReturn($activeVehicles);
+        $activeVehicles->expects('count')->withNoArgs()
             ->andReturn(1);
 
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $data = [
             'id' => 111,
@@ -113,9 +119,9 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('Y', $application->getHasEnteredReg());
+        $this->assertSame('Y', $application->getHasEnteredReg());
     }
 
     public function testHandleCommandWithoutVehiclesWithPartial(): void
@@ -131,15 +137,13 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
         /** @var ApplicationEntity $application */
         $application = m::mock(ApplicationEntity::class)->makePartial();
 
-        $application->shouldReceive('getActiveVehicles->count')
-            ->andReturn(0);
-
-        $this->repoMap['Application']->shouldReceive('fetchUsingId')
+        $this->repoMap['Application']->expects('fetchUsingId')
             ->with($command, Query::HYDRATE_OBJECT, 1)
             ->andReturn($application)
             ->shouldReceive('save')
             ->once()
-            ->with($application);
+            ->with($application)
+            ->andReturnNull();
 
         $data = [
             'id' => 111,
@@ -161,8 +165,8 @@ final class UpdateVehiclesTest extends AbstractCommandHandlerTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $result->toArray());
+        $this->assertSame($expected, $result->toArray());
 
-        $this->assertEquals('Y', $application->getHasEnteredReg());
+        $this->assertSame('Y', $application->getHasEnteredReg());
     }
 }

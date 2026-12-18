@@ -35,7 +35,7 @@ final class DataRetentionAssignedToTest extends MockeryTestCase
      */
     public function testFormatUnassigned(): void
     {
-        $this->assertEquals('', $this->sut->format([]));
+        $this->assertSame('', $this->sut->format([]));
     }
 
     /**
@@ -71,6 +71,6 @@ final class DataRetentionAssignedToTest extends MockeryTestCase
             ->andReturn($personFormatted);
 
         $this->viewHelperManager->shouldReceive('get')->with('personName')->once()->andReturn($personHelper);
-        $this->assertEquals($personFormatted, $this->sut->format($data, []));
+        $this->assertSame($personFormatted, $this->sut->format($data, []));
     }
 }

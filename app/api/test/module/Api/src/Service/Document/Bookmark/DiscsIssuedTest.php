@@ -30,6 +30,6 @@ final class DiscsIssuedTest extends \PHPUnit\Framework\TestCase
             ]
         );
 
-        $this->assertEquals(76253, $bookmark->render());
+        $this->assertSame(76253, $bookmark->render());
     }
 }

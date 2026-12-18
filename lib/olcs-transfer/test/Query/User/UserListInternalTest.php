@@ -10,7 +10,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
 #[\PHPUnit\Framework\Attributes\CoversClass(\Dvsa\Olcs\Transfer\Query\User\UserListInternal::class)]
 final class UserListInternalTest extends MockeryTestCase
 {
-    public function testGetSet()
+    public function testGetSet(): void
     {
         $data = [
             'sort' => 'p.forename',
@@ -21,9 +21,9 @@ final class UserListInternalTest extends MockeryTestCase
 
         $sut = UserListInternal::create($data);
 
-        $this->assertEquals('p.forename', $sut->getSort());
-        $this->assertEquals('ASC', $sut->getOrder());
-        $this->assertEquals(12, $sut->getTeam());
-        $this->assertEquals(true, $sut->getExcludeLimitedReadOnly());
+        $this->assertSame('p.forename', $sut->getSort());
+        $this->assertSame('ASC', $sut->getOrder());
+        $this->assertSame(12, $sut->getTeam());
+        $this->assertSame(true, $sut->getExcludeLimitedReadOnly());
     }
 }

@@ -28,10 +28,10 @@ final class IrfoPermitStockTest extends RepositoryTestCase
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn(['result']);
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getIrfoCountry')->andReturn(99);
-        $query->shouldReceive('getValidForYear')->andReturn(2015);
-        $query->shouldReceive('getSerialNoStart')->andReturn(1);
-        $query->shouldReceive('getSerialNoEnd')->andReturn(2);
+        $query->shouldAllowMockingMethod('getIrfoCountry')->expects('getIrfoCountry')->withNoArgs()->andReturn(99);
+        $query->shouldAllowMockingMethod('getValidForYear')->expects('getValidForYear')->withNoArgs()->andReturn(2015);
+        $query->shouldAllowMockingMethod('getSerialNoStart')->expects('getSerialNoStart')->withNoArgs()->andReturn(1);
+        $query->shouldAllowMockingMethod('getSerialNoEnd')->expects('getSerialNoEnd')->withNoArgs()->andReturn(2);
 
         $this->assertSame(['result'], $this->sut->fetchUsingSerialNoStartEnd($query));
 

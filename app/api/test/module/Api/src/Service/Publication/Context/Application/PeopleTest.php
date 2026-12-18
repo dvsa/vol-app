@@ -10,6 +10,7 @@ use Dvsa\Olcs\Api\Entity\Publication\PublicationSection;
 use Dvsa\Olcs\Api\Entity\System\RefData;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
+use Dvsa\Olcs\Api\Service\Publication\Context\Application\People;
 
 /**
  * Class PeopleTest
@@ -18,10 +19,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  */
 final class PeopleTest extends MockeryTestCase
 {
-    /**
-     * @var \Dvsa\Olcs\Api\Service\Publication\Context\Application\People
-     */
-    private $sut;
+    private People $sut;
 
     public function setUp(): void
     {

@@ -13,12 +13,13 @@ use Olcs\Listener\RouteParam\CaseMarker;
 use Mockery as m;
 use Olcs\Listener\RouteParams;
 use Olcs\Service\Marker\MarkerService;
+use Dvsa\Olcs\Transfer\Util\Annotation\AnnotationBuilder;
 
 final class CaseMarkerTest extends TestCase
 {
-    protected $sut;
-    protected $mockQueryService;
-    protected $mockAnnotationBuilderService;
+    private CaseMarker $sut;
+    private m\MockInterface $mockQueryService;
+    private AnnotationBuilder&m\MockInterface $mockAnnotationBuilderService;
 
     #[\Override]
     public function setUp(): void
@@ -26,7 +27,7 @@ final class CaseMarkerTest extends TestCase
         $this->sut = new CaseMarker();
 
         $this->mockQueryService = m::mock();
-        $this->mockAnnotationBuilderService = m::mock();
+        $this->mockAnnotationBuilderService = m::mock(AnnotationBuilder::class);
 
         $this->sut->setAnnotationBuilderService($this->mockAnnotationBuilderService);
         $this->sut->setQueryService($this->mockQueryService);
@@ -43,12 +44,13 @@ final class CaseMarkerTest extends TestCase
                     return $rf->getClosureThis() === $this->sut && $rf->getName() === 'onCase';
                 }),
                 1
-            );
+            )
+            ->andReturnNull();
 
         $this->sut->attach($mockEventManager);
     }
 
-    protected function mockQuery(mixed $expectedDtoParams, mixed $result = false): void
+    private function mockQuery(mixed $expectedDtoParams, mixed $result = false): void
     {
         $mockResponse = m::mock();
 
@@ -81,9 +83,9 @@ final class CaseMarkerTest extends TestCase
         ];
 
         $this->mockQuery(['id' => 128,], $case);
-        $mockMarkerService->shouldReceive('addData')->with('organisation', 'ORG')->once();
-        $mockMarkerService->shouldReceive('addData')->with('cases', [$case])->once();
-        $mockMarkerService->shouldReceive('addData')->with('configCase', ['hideLink' => true])->once();
+        $mockMarkerService->shouldReceive('addData')->with('organisation', 'ORG')->once()->andReturnNull();
+        $mockMarkerService->shouldReceive('addData')->with('cases', [$case])->once()->andReturnNull();
+        $mockMarkerService->shouldReceive('addData')->with('configCase', ['hideLink' => true])->once()->andReturnNull();
 
         $routeParam = new RouteParam();
         $routeParam->setValue(128);

@@ -24,7 +24,7 @@ final class OperatingCentreActionTest extends MockeryTestCase
     protected function setUp(): void
     {
         $this->table = m::mock(TableBuilder::class);
-        $this->table->expects('isInternalReadOnly')->andReturnFalse();
+        $this->table->expects('isInternalReadOnly')->withNoArgs()->andReturnFalse();
 
         $this->sut = new OperatingCentreAction($this->table);
     }

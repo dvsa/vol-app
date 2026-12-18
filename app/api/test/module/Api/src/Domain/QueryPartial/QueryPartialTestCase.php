@@ -14,7 +14,7 @@ use Mockery\Adapter\Phpunit\MockeryTestCase;
  *
  * @author Rob Caiger <rob@clocal.co.uk>
  */
-class QueryPartialTestCase extends MockeryTestCase
+abstract class QueryPartialTestCase extends MockeryTestCase
 {
     /**
      * @var QueryPartialInterface

@@ -15,6 +15,7 @@ use Dvsa\Olcs\Transfer\Command\ContinuationDetail\Submit as UpdateCommand;
 use Dvsa\Olcs\Api\Entity\Licence\ContinuationDetail as ContinuationDetailEntity;
 use Dvsa\Olcs\Api\Domain\Repository;
 use Mockery as m;
+use Dvsa\Olcs\Api\Entity\Licence\Licence;
 
 /**
  * SubmitTest
@@ -60,7 +61,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchById')->with(154, Query::HYDRATE_OBJECT, 7)->once()
             ->andReturn($continuationDetail);
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->once()->andReturnNull();
 
         $this->repoMap['Fee']->shouldReceive('fetchOutstandingContinuationFeesByLicenceId')
             ->with(654)->once()->andReturn(['FEE 1']);
@@ -70,8 +71,8 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $this->assertSame($this->refData[RefData::SIG_PHYSICAL_SIGNATURE], $continuationDetail->getSignatureType());
         $this->assertTrue($continuationDetail->getIsDigital());
 
-        $this->assertEquals(['ContinuationDetail submitted'], $result->getMessages());
-        $this->assertEquals(['continuationDetail' => 154], $result->getIds());
+        $this->assertSame(['ContinuationDetail submitted'], $result->getMessages());
+        $this->assertSame(['continuationDetail' => 154], $result->getIds());
     }
 
     public function testHandleCommandDigitalSignature(): void
@@ -94,7 +95,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchById')->with(154, Query::HYDRATE_OBJECT, 7)->once()
             ->andReturn($continuationDetail);
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->once()->andReturnNull();
 
         $this->repoMap['Fee']->shouldReceive('fetchOutstandingContinuationFeesByLicenceId')
             ->with(654)->once()->andReturn(['FEE 1']);
@@ -104,8 +105,8 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $this->assertSame($this->refData[RefData::SIG_DIGITAL_SIGNATURE], $continuationDetail->getSignatureType());
         $this->assertTrue($continuationDetail->getIsDigital());
 
-        $this->assertEquals(['ContinuationDetail submitted'], $result->getMessages());
-        $this->assertEquals(['continuationDetail' => 154], $result->getIds());
+        $this->assertSame(['ContinuationDetail submitted'], $result->getMessages());
+        $this->assertSame(['continuationDetail' => 154], $result->getIds());
     }
 
     public function testHandleCommandNoFees(): void
@@ -120,7 +121,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $continuationDetail->setId(154);
         $continuationDetail->setSignatureType($this->refData[RefData::SIG_DIGITAL_SIGNATURE]);
         $continuationDetail->setLicence(
-            m::mock()
+            m::mock(Licence::class)
                 ->shouldReceive('getId')->with()->twice()->andReturn(654)
                 ->shouldReceive('getVersion')->with()->once()->andReturn(99)
                 ->shouldReceive('getTotAuthVehicles')->with()->once()->andReturn(456)
@@ -131,7 +132,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchById')->with(154, Query::HYDRATE_OBJECT, 7)->once()
             ->andReturn($continuationDetail);
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once()->andReturnNull();
 
         $this->repoMap['Fee']->shouldReceive('fetchOutstandingContinuationFeesByLicenceId')
             ->with(654)->once()->andReturn([]);
@@ -148,8 +149,8 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $this->assertSame(567, $continuationDetail->getTotCommunityLicences());
         $this->assertSame(2, $continuationDetail->getTotPsvDiscs());
 
-        $this->assertEquals(['CONTINUE_LICENCE', 'ContinuationDetail submitted'], $result->getMessages());
-        $this->assertEquals(['continuationDetail' => 154], $result->getIds());
+        $this->assertSame(['CONTINUE_LICENCE', 'ContinuationDetail submitted'], $result->getMessages());
+        $this->assertSame(['continuationDetail' => 154], $result->getIds());
     }
 
     public function testHandleCommandNoFeesDontUseDefaultsForTotals(): void
@@ -175,7 +176,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
 
         $this->repoMap['ContinuationDetail']->shouldReceive('fetchById')->with(154, Query::HYDRATE_OBJECT, 7)->once()
             ->andReturn($continuationDetail);
-        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once();
+        $this->repoMap['ContinuationDetail']->shouldReceive('save')->with($continuationDetail)->once()->andReturnNull();
 
         $this->repoMap['Fee']->shouldReceive('fetchOutstandingContinuationFeesByLicenceId')
             ->with(654)->once()->andReturn([]);
@@ -192,7 +193,7 @@ final class SubmitTest extends AbstractCommandHandlerTestCase
         $this->assertSame(2, $continuationDetail->getTotCommunityLicences());
         $this->assertSame(3, $continuationDetail->getTotPsvDiscs());
 
-        $this->assertEquals(['CONTINUE_LICENCE', 'ContinuationDetail submitted'], $result->getMessages());
-        $this->assertEquals(['continuationDetail' => 154], $result->getIds());
+        $this->assertSame(['CONTINUE_LICENCE', 'ContinuationDetail submitted'], $result->getMessages());
+        $this->assertSame(['continuationDetail' => 154], $result->getIds());
     }
 }

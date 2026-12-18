@@ -70,7 +70,7 @@ final class ConditionUndertakingTest extends RepositoryTestCase
         $qb = $this->createRealQb();
 
         $query = m::mock(QueryInterface::class);
-        $query->shouldReceive('getCase')->andReturn(1);
+        $query->shouldAllowMockingMethod('getCase')->expects('getCase')->withNoArgs()->andReturn(1);
 
         $this->sut->applyListFilters($qb, $query);
 
@@ -202,7 +202,7 @@ final class ConditionUndertakingTest extends RepositoryTestCase
     public function testHasLightGoodsVehicleUndertakings(int $count, bool $expected): void
     {
         $qb = $this->createRealQb();
-        $qb->stubbedQuery()->expects('getSingleScalarResult')->andReturn($count);
+        $qb->stubbedQuery()->expects('getSingleScalarResult')->withNoArgs()->andReturn($count);
 
         $this->assertSame($expected, $this->sut->hasLightGoodsVehicleUndertakings(7));
 
@@ -232,8 +232,8 @@ final class ConditionUndertakingTest extends RepositoryTestCase
         $qb = $this->createRealQb();
         $qb->stubbedQuery()->expects('getResult')->with(Query::HYDRATE_OBJECT)->andReturn([$first, $second]);
 
-        $this->sut->expects('delete')->with($first);
-        $this->sut->expects('delete')->with($second);
+        $this->sut->expects('delete')->with($first)->andReturnNull();
+        $this->sut->expects('delete')->with($second)->andReturnNull();
 
         $this->assertSame(2, $this->sut->deleteFromVariations([1, 2]));
 

@@ -18,7 +18,6 @@ use Dvsa\Olcs\Api\Entity\ContactDetails\Country;
 use Dvsa\Olcs\Api\Entity\Licence\Licence as LicenceEntity;
 use Dvsa\Olcs\Api\Entity\Licence\LicenceOperatingCentre;
 use Dvsa\Olcs\Api\Entity\OperatingCentre\OperatingCentre;
-use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 use Dvsa\Olcs\Api\Service\Document\DocumentGenerator;
 use Dvsa\Olcs\Api\Service\Document\NamingService;
 use Dvsa\OlcsTest\Api\Domain\CommandHandler\AbstractCommandHandlerTestCase;
@@ -97,7 +96,7 @@ final class GenerateAndStoreWithMultipleAddressesTest extends AbstractCommandHan
         $this->assertSame(['documents' => 102, 'correspondenceAddress' => 102], $second->getIds());
     }
 
-    protected function getAddresses(): mixed
+    private function getAddresses(): mixed
     {
         $addresses = [];
         $addresses['correspondenceAddress'] = $this->addressProvider('correspondenceAddress')['correspondenceAddress'];
@@ -133,44 +132,45 @@ final class GenerateAndStoreWithMultipleAddressesTest extends AbstractCommandHan
     public function testInsolvencyPractitioner(mixed $practitioners, mixed $expected): void
     {
         $mockCommand = m::mock(Cmd::class);
-        $mockCommand->shouldReceive('getGenerateCommandData')->andReturn(
+        $mockCommand->expects('getGenerateCommandData')->withNoArgs()->andReturn(
             [
                 'description' => ' REG 29 Standard',
                 'licence' => 1
             ]
         )->getMock()
-            ->shouldReceive('getAddressBookmark')->andReturn('licence_holder_address')
+            ->expects('getAddressBookmark')->withNoArgs()->andReturn('licence_holder_address')
             ->getMock()
-            ->shouldReceive('getBookmarkBundle')->andReturn([
+            ->expects('getBookmarkBundle')->withNoArgs()->andReturn([
                 'correspondenceCd' => ['address']
             ])->getMock()
-            ->shouldReceive('getSendToAddresses')->andReturn([
+            ->expects('getSendToAddresses')->withNoArgs()->andReturn([
                 'correspondenceAddress' => false,
                 'insolvencyPractitionerAddresses' => true
             ]);
         $mockLicence = m::mock(Licence::class);
-        $mockLicence->shouldReceive('getOrganisation->getCompanyOrLlpNo')->andReturn('1234567');
+        $organisation = m::mock();
+        $mockLicence->shouldAllowMockingMethod('getOrganisation')->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->expects('getCompanyOrLlpNo')->withNoArgs()->andReturn('1234567');
         $this->setUpMockLicence($mockLicence, true);
 
         $mockPractitioners = [];
         foreach ($practitioners as $practitioner) {
             $mockPractitioner = m::mock(CompaniesHouseInsolvencyPractitioner::class);
-            $mockPractitioner->shouldReceive('getName')->andReturn($practitioner['name']);
-            $mockPractitioner->shouldReceive('getAddressLine1')->andReturn($practitioner['addressLine1']);
-            $mockPractitioner->shouldReceive('getAddressLine2')->andReturn($practitioner['addressLine2']);
-            $mockPractitioner->shouldReceive('getAddressLine3')->andReturn($practitioner['addressLine3']);
-            $mockPractitioner->shouldReceive('getLocality')->andReturn($practitioner['locality']);
-            $mockPractitioner->shouldReceive('getPostalCode')->andReturn($practitioner['postalCode']);
+            $mockPractitioner->expects('getName')->withNoArgs()->andReturn($practitioner['name']);
+            $mockPractitioner->expects('getAddressLine1')->withNoArgs()->andReturn($practitioner['addressLine1']);
+            $mockPractitioner->expects('getAddressLine2')->withNoArgs()->andReturn($practitioner['addressLine2']);
+            $mockPractitioner->expects('getLocality')->withNoArgs()->andReturn($practitioner['locality']);
+            $mockPractitioner->expects('getPostalCode')->withNoArgs()->andReturn($practitioner['postalCode']);
             $mockPractitioners[] = $mockPractitioner;
         }
 
         $mockCompany = m::mock(CompaniesHouseCompanyEntity::class);
-        $mockCompany->shouldReceive('getInsolvencyPractitioners')->andReturn(
+        $mockCompany->expects('getInsolvencyPractitioners')->withNoArgs()->andReturn(
             new ArrayCollection($mockPractitioners)
         );
 
         $this->repoMap['CompaniesHouseCompany']
-            ->shouldReceive('getLatestByCompanyNumber')
+            ->expects('getLatestByCompanyNumber')
             ->with('1234567')
             ->andReturn($mockCompany);
 
@@ -179,7 +179,7 @@ final class GenerateAndStoreWithMultipleAddressesTest extends AbstractCommandHan
         $this->sut->handleCommand($mockCommand);
     }
 
-    protected function addressProvider(mixed $addressType, bool $skipCorrespondence = false): array
+    private function addressProvider(mixed $addressType, bool $skipCorrespondence = false): array
     {
 
         if ($addressType === 'operatingCentresAddresses') {
@@ -215,40 +215,12 @@ final class GenerateAndStoreWithMultipleAddressesTest extends AbstractCommandHan
      *
      * @param $mockLicence
      */
-    protected function setUpMockLicence(mixed $mockLicence, bool $noCorrespondanceAddress = false): void
+    private function setUpMockLicence(mixed $mockLicence, bool $noCorrespondanceAddress = false): void
     {
-        $this->repoMap['Licence']->shouldReceive('fetchWithAddressesUsingId')->andReturn(
-            $mockLicence->shouldReceive('getCorrespondenceCd')->andReturn(
+        $this->repoMap['Licence']->expects('fetchWithAddressesUsingId')->with(1)->andReturn(
+            $mockLicence->shouldAllowMockingMethod('getCorrespondenceCd')->shouldReceive('getCorrespondenceCd')->withNoArgs()->andReturn(
                 $this->addressProvider('correspondenceAddress', $noCorrespondanceAddress)['correspondenceAddress']
             )->getMock()
-                ->shouldReceive('getEstablishmentCd')
-                ->andReturn(
-                    $this->addressProvider('establishmentAddress')['establishmentAddress']
-                )
-                ->getMock()
-                ->shouldReceive('getTransportConsultantCd')
-                ->andReturn(
-                    $this->addressProvider('transportConsultantAddress')['transportConsultantAddress']
-                )
-                ->getMock()
-                ->shouldReceive('getOrganisation')
-                ->andReturn(
-                    m::mock(Organisation::class)->shouldReceive('getContactDetails')->andReturn(
-                        $this->addressProvider('registeredAddress')['registeredAddress']
-                    )->getMock()
-                )
-                ->getMock()
-        );
-        $mockLicence->shouldReceive('getOperatingCentres')->andReturn(
-            [
-                m::mock(LicenceOperatingCentre::class)->shouldReceive('getOperatingCentre')->andReturn(
-                    m::mock(OperatingCentre::class)->shouldReceive('getAddress')->andReturn(
-                        m::mock(Address::class)->shouldReceive('serialize')->andReturn(
-                            $this->addressProvider('operatingCentreAddress')['operatingCentreAddress']->getAddress()->serialize()
-                        )->getMock()
-                    )->getMock()
-                )->getMock()
-            ]
         );
     }
 
@@ -259,18 +231,18 @@ final class GenerateAndStoreWithMultipleAddressesTest extends AbstractCommandHan
      */
     private function setUpMockCommand(mixed $mockCommand): void
     {
-        $mockCommand->shouldReceive('getGenerateCommandData')->andReturn(
+        $mockCommand->expects('getGenerateCommandData')->withNoArgs()->andReturn(
             [
                 'description' => ' Last TM letter Licence 1',
                 'licence' => 1
             ]
         )->getMock()
-            ->shouldReceive('getAddressBookmark')->andReturn('licence_holder_address')
+            ->expects('getAddressBookmark')->withNoArgs()->andReturn('licence_holder_address')
             ->getMock()
-            ->shouldReceive('getBookmarkBundle')->andReturn([
+            ->expects('getBookmarkBundle')->withNoArgs()->andReturn([
                 'correspondenceCd' => ['address']
             ])->getMock()
-            ->shouldReceive('getSendToAddresses')->andReturn($this->getAddresses());
+            ->expects('getSendToAddresses')->withNoArgs()->andReturn($this->getAddresses());
     }
 
     public static function insolvencyPractitioners(): \Iterator

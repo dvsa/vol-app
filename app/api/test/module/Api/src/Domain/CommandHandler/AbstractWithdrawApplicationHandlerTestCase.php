@@ -69,15 +69,16 @@ abstract class AbstractWithdrawApplicationHandlerTestCase extends AbstractComman
             )
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
         $application->shouldReceive('getAppWithdrawnEmailCommand')
             ->with($withdrawReason)
             ->once()
             ->andReturn($emailCommand);
 
         $command = m::mock(WithdrawApplicationInterface::class);
-        $command->shouldReceive('getId')->andReturn($id);
-        $command->shouldReceive('getReason')->withNoArgs()->andReturn($withdrawReason);
+        $command->shouldReceive('getId')->withNoArgs()->twice()->andReturn($id);
+        $command->expects('getReason')->withNoArgs()->andReturn($withdrawReason);
 
         $fee1 = m::mock(Fee::class);
         $fee1->shouldReceive('getId')->once()->withNoArgs()->andReturn($feeId1);
@@ -110,12 +111,13 @@ abstract class AbstractWithdrawApplicationHandlerTestCase extends AbstractComman
             ->with($application)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($id, $result->getId($this->repoServiceName));
-        $this->assertEquals(['Application withdrawn'], $result->getMessages());
+        $this->assertSame($id, $result->getId($this->repoServiceName));
+        $this->assertSame(['Application withdrawn'], $result->getMessages());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dpReasonProvider')]
@@ -136,14 +138,15 @@ abstract class AbstractWithdrawApplicationHandlerTestCase extends AbstractComman
             )
             ->once()
             ->globally()
-            ->ordered();
-        $application->shouldReceive('getAppWithdrawnEmailCommand')
+            ->ordered()
+            ->andReturnNull();
+        $application->expects('getAppWithdrawnEmailCommand')
             ->with($withdrawReason)
             ->andReturnNull();
 
         $command = m::mock(WithdrawApplicationInterface::class);
-        $command->shouldReceive('getId')->andReturn($id);
-        $command->shouldReceive('getReason')->withNoArgs()->andReturn($withdrawReason);
+        $command->shouldReceive('getId')->withNoArgs()->twice()->andReturn($id);
+        $command->expects('getReason')->withNoArgs()->andReturn($withdrawReason);
 
         $fee1 = m::mock(Fee::class);
         $fee1->shouldReceive('getId')->once()->withNoArgs()->andReturn($feeId1);
@@ -174,12 +177,13 @@ abstract class AbstractWithdrawApplicationHandlerTestCase extends AbstractComman
             ->with($application)
             ->once()
             ->globally()
-            ->ordered();
+            ->ordered()
+            ->andReturnNull();
 
         $result = $this->sut->handleCommand($command);
 
-        $this->assertEquals($id, $result->getId($this->repoServiceName));
-        $this->assertEquals(['Application withdrawn'], $result->getMessages());
+        $this->assertSame($id, $result->getId($this->repoServiceName));
+        $this->assertSame(['Application withdrawn'], $result->getMessages());
     }
 
     public static function dpReasonProvider(): \Iterator

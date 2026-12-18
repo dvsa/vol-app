@@ -15,6 +15,7 @@ use Dvsa\Olcs\Api\Domain\Repository\Hearing as StayRepo;
 use Dvsa\Olcs\Transfer\Query\Cases\Hearing\StayList as Qry;
 use Dvsa\OlcsTest\Api\Domain\QueryHandler\QueryHandlerTestCase;
 use Mockery as m;
+use Doctrine\ORM\Query;
 
 /**
  * StayList Test
@@ -36,18 +37,18 @@ final class StayListTest extends QueryHandlerTestCase
         $query = Qry::create([]);
 
         $mockResult = m::mock();
-        $mockResult->shouldReceive('serialize')->once()->andReturn('foo');
+        $mockResult->shouldReceive('serialize')->with(['case'])->once()->andReturn('foo');
 
-        $this->repoMap['Stay']->shouldReceive('fetchList')
-            ->with($query, m::type('integer'))
+        $this->repoMap['Stay']->expects('fetchList')
+            ->with($query, Query::HYDRATE_OBJECT)
             ->andReturn([$mockResult]);
 
-        $this->repoMap['Stay']->shouldReceive('fetchCount')
+        $this->repoMap['Stay']->expects('fetchCount')
             ->with($query)
             ->andReturn(2);
 
         $result = $this->sut->handleQuery($query);
-        $this->assertEquals(2, $result['count']);
-        $this->assertEquals($result['result'], ['foo']);
+        $this->assertSame(2, $result['count']);
+        $this->assertSame($result['result'], ['foo']);
     }
 }

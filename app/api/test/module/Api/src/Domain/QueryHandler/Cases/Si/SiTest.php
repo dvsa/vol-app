@@ -37,15 +37,15 @@ final class SiTest extends QueryHandlerTestCase
         $query = Qry::create(['id' => 111]);
 
         $si = m::mock(SiEntity::class)->makePartial();
-        $si->shouldReceive('serialize')
+        $si->expects('serialize')
             ->andReturn(['foo']);
 
-        $this->repoMap['SeriousInfringement']->shouldReceive('fetchUsingId')
+        $this->repoMap['SeriousInfringement']->expects('fetchUsingId')
             ->with($query)
             ->andReturn($si);
 
         $result = $this->sut->handleQuery($query);
 
-        $this->assertEquals(['foo'], $result->serialize());
+        $this->assertSame(['foo'], $result->serialize());
     }
 }

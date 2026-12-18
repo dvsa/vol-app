@@ -62,19 +62,19 @@ final class ProcessContinuationNotSoughtTest extends AbstractCommandHandlerTestC
 
         $licenceVehicles = [];
         $licence = m::mock(LicenceEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()->times(7)
             ->andReturn($licenceId)
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->withNoArgs()->once()
             ->andReturn(true)
-            ->shouldReceive('getLicenceVehicles')
-            ->andReturn($licenceVehicles)
             ->shouldReceive('setStatus')
             ->once()
             ->with($this->mapRefData(LicenceEntity::LICENCE_STATUS_CONTINUATION_NOT_SOUGHT))
+            ->andReturnNull()
             ->shouldReceive('setCnsDate')
             ->with(m::type(DateTime::class))
             ->once()
-            ->shouldReceive('isNi')
+            ->andReturnNull()
+            ->shouldReceive('isNi')->withNoArgs()
             ->andReturn(false)
             ->twice()
             ->getMock();
@@ -86,7 +86,8 @@ final class ProcessContinuationNotSoughtTest extends AbstractCommandHandlerTestC
             ->andReturn($licence)
             ->shouldReceive('save')
             ->with($licence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             CeaseGoodsDiscs::class,
@@ -160,7 +161,7 @@ final class ProcessContinuationNotSoughtTest extends AbstractCommandHandlerTestC
 
         $response = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Licence vehicles removed',
                 'Removed transport managers for licence',
@@ -183,21 +184,19 @@ final class ProcessContinuationNotSoughtTest extends AbstractCommandHandlerTestC
         $licenceVehicles = ['LICENCE_VEHICLES'];
 
         $licence = m::mock(LicenceEntity::class)
-            ->shouldReceive('getId')
+            ->shouldReceive('getId')->withNoArgs()->times(7)
             ->andReturn($licenceId)
-            ->shouldReceive('isGoods')
+            ->shouldReceive('isGoods')->withNoArgs()->once()
             ->andReturn(false)
-            ->shouldReceive('getPsvDiscs')
-            ->andReturn($psvDiscs)
-            ->shouldReceive('getLicenceVehicles')
-            ->andReturn($licenceVehicles)
             ->shouldReceive('setStatus')
             ->once()
             ->with($this->mapRefData(LicenceEntity::LICENCE_STATUS_CONTINUATION_NOT_SOUGHT))
+            ->andReturnNull()
             ->shouldReceive('setCnsDate')
             ->with(m::type(DateTime::class))
             ->once()
-            ->shouldReceive('isNi')
+            ->andReturnNull()
+            ->shouldReceive('isNi')->withNoArgs()
             ->andReturn(true)
             ->twice()
             ->getMock();
@@ -209,7 +208,8 @@ final class ProcessContinuationNotSoughtTest extends AbstractCommandHandlerTestC
             ->andReturn($licence)
             ->shouldReceive('save')
             ->with($licence)
-            ->once();
+            ->once()
+            ->andReturnNull();
 
         $this->expectedSideEffect(
             CeasePsvDiscs::class,
@@ -282,7 +282,7 @@ final class ProcessContinuationNotSoughtTest extends AbstractCommandHandlerTestC
 
         $response = $this->sut->handleCommand($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Licence vehicles removed',
                 'Removed transport managers for licence',

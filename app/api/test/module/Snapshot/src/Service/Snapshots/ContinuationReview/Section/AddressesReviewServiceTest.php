@@ -22,8 +22,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
  */
 final class AddressesReviewServiceTest extends MockeryTestCase
 {
-    /** @var AddressesReviewService review service */
-    protected $sut;
+    private AddressesReviewService $sut;
 
     #[\Override]
     public function setUp(): void
@@ -31,7 +30,7 @@ final class AddressesReviewServiceTest extends MockeryTestCase
         $mockTranslator = m::mock(TranslatorInterface::class);
 
         $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->shouldReceive('getTranslator')
+        $abstractReviewServiceServices->expects('getTranslator')
             ->withNoArgs()
             ->andReturn($mockTranslator);
 
@@ -57,7 +56,7 @@ final class AddressesReviewServiceTest extends MockeryTestCase
         $establishmentAddress->setTown('London');
 
         $mockCorrespondenceCd = m::mock(ContactDetails::class)
-            ->shouldReceive('getAddress')
+            ->shouldReceive('getAddress')->withNoArgs()
             ->andReturn($correspondenceAddress)
             ->once()
             ->shouldReceive('getPhoneContactNumber')
@@ -68,7 +67,7 @@ final class AddressesReviewServiceTest extends MockeryTestCase
             ->with(RefData::PHONE_NUMBER_SECONDARY_TYPE)
             ->andReturn('456')
             ->once()
-            ->shouldReceive('getPhoneContacts')
+            ->shouldReceive('getPhoneContacts')->withNoArgs()->once()
             // an older duplicate SMS row loses to the newest one
             ->andReturn(new ArrayCollection([
                 $this->smsContact(1, '+447700900999', '2026-01-01 09:00:00'),
@@ -77,22 +76,22 @@ final class AddressesReviewServiceTest extends MockeryTestCase
             ->getMock();
 
         $mockEstablishmentCd = m::mock(ContactDetails::class)
-            ->shouldReceive('getAddress')
+            ->shouldReceive('getAddress')->withNoArgs()
             ->andReturn($establishmentAddress)
             ->once()
             ->getMock();
 
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getCorrespondenceCd')
+            ->shouldReceive('getCorrespondenceCd')->withNoArgs()
             ->andReturn($mockCorrespondenceCd)
             ->once()
-            ->shouldReceive('getEstablishmentCd')
+            ->shouldReceive('getEstablishmentCd')->withNoArgs()
             ->andReturn($mockEstablishmentCd)
             ->once()
-            ->shouldReceive('getLicenceType')
+            ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn(
-                m::mock()
-                ->shouldReceive('getId')
+                m::mock(RefData::class)
+                ->shouldReceive('getId')->withNoArgs()
                 ->andReturn(Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL)
                 ->once()
                 ->getMock()
@@ -125,7 +124,7 @@ final class AddressesReviewServiceTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($continuationDetail));
     }
 
     public function testGetConfigFromDataNoEstablishmentAddress(): void
@@ -140,7 +139,7 @@ final class AddressesReviewServiceTest extends MockeryTestCase
         $correspondenceAddress->setTown('Leeds');
 
         $mockCorrespondenceCd = m::mock(ContactDetails::class)
-            ->shouldReceive('getAddress')
+            ->shouldReceive('getAddress')->withNoArgs()
             ->andReturn($correspondenceAddress)
             ->once()
             ->shouldReceive('getPhoneContactNumber')
@@ -151,21 +150,21 @@ final class AddressesReviewServiceTest extends MockeryTestCase
             ->with(RefData::PHONE_NUMBER_SECONDARY_TYPE)
             ->andReturn(null)
             ->once()
-            ->shouldReceive('getPhoneContacts')
+            ->shouldReceive('getPhoneContacts')->withNoArgs()->once()
             ->andReturn(new ArrayCollection())
             ->getMock();
 
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getCorrespondenceCd')
+            ->shouldReceive('getCorrespondenceCd')->withNoArgs()
             ->andReturn($mockCorrespondenceCd)
             ->once()
-            ->shouldReceive('getEstablishmentCd')
+            ->shouldReceive('getEstablishmentCd')->withNoArgs()
             ->andReturn(null)
             ->once()
-            ->shouldReceive('getLicenceType')
+            ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getId')
+                m::mock(RefData::class)
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL)
                     ->once()
                     ->getMock()
@@ -186,7 +185,7 @@ final class AddressesReviewServiceTest extends MockeryTestCase
             ],
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($continuationDetail));
     }
 
     public function testGetConfigFromDataSpecialRestricted(): void
@@ -201,7 +200,7 @@ final class AddressesReviewServiceTest extends MockeryTestCase
         $correspondenceAddress->setTown('Leeds');
 
         $mockCorrespondenceCd = m::mock(ContactDetails::class)
-            ->shouldReceive('getAddress')
+            ->shouldReceive('getAddress')->withNoArgs()
             ->andReturn($correspondenceAddress)
             ->once()
             ->shouldReceive('getPhoneContactNumber')
@@ -212,21 +211,21 @@ final class AddressesReviewServiceTest extends MockeryTestCase
             ->with(RefData::PHONE_NUMBER_SECONDARY_TYPE)
             ->andReturn(null)
             ->once()
-            ->shouldReceive('getPhoneContacts')
+            ->shouldReceive('getPhoneContacts')->withNoArgs()->once()
             ->andReturn(new ArrayCollection())
             ->getMock();
 
         $mockLicence = m::mock(Licence::class)
-            ->shouldReceive('getCorrespondenceCd')
+            ->shouldReceive('getCorrespondenceCd')->withNoArgs()
             ->andReturn($mockCorrespondenceCd)
             ->once()
-            ->shouldReceive('getEstablishmentCd')
+            ->shouldReceive('getEstablishmentCd')->withNoArgs()
             ->andReturn(null)
             ->once()
-            ->shouldReceive('getLicenceType')
+            ->shouldReceive('getLicenceType')->withNoArgs()
             ->andReturn(
-                m::mock()
-                    ->shouldReceive('getId')
+                m::mock(RefData::class)
+                    ->shouldReceive('getId')->withNoArgs()
                     ->andReturn(Licence::LICENCE_TYPE_SPECIAL_RESTRICTED)
                     ->once()
                     ->getMock()
@@ -243,20 +242,19 @@ final class AddressesReviewServiceTest extends MockeryTestCase
             ]
         ];
 
-        $this->assertEquals($expected, $this->sut->getConfigFromData($continuationDetail));
+        $this->assertSame($expected, $this->sut->getConfigFromData($continuationDetail));
     }
 
     private function smsContact(int $id, string $number, string $modifiedOn): PhoneContact
     {
         $type = m::mock(\Dvsa\Olcs\Api\Entity\System\RefData::class);
-        $type->shouldReceive('getId')->andReturn(PhoneContact::TYPE_SMS);
+        $type->expects('getId')->withNoArgs()->andReturn(PhoneContact::TYPE_SMS);
 
         $contact = m::mock(PhoneContact::class);
-        $contact->shouldReceive('getPhoneContactType')->andReturn($type);
-        $contact->shouldReceive('getPhoneNumber')->andReturn($number);
-        $contact->shouldReceive('getLastModifiedOn')->andReturn(new \DateTime($modifiedOn));
-        $contact->shouldReceive('getCreatedOn')->andReturn(null);
-        $contact->shouldReceive('getId')->andReturn($id);
+        $contact->expects('getPhoneContactType')->withNoArgs()->andReturn($type);
+        $contact->shouldReceive('getPhoneNumber')->withNoArgs()->andReturn($number);
+        $contact->expects('getLastModifiedOn')->withNoArgs()->andReturn(new \DateTime($modifiedOn));
+        $contact->expects('getId')->withNoArgs()->andReturn($id);
 
         return $contact;
     }

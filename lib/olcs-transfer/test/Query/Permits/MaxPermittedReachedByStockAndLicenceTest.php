@@ -11,7 +11,7 @@ use Dvsa\Olcs\Transfer\Query\Permits\MaxPermittedReachedByStockAndLicence;
  */
 final class MaxPermittedReachedByStockAndLicenceTest extends \PHPUnit\Framework\TestCase
 {
-    public function testStructure()
+    public function testStructure(): void
     {
         $irhpPermitStockId = 40;
         $licenceId = 9;
@@ -23,7 +23,7 @@ final class MaxPermittedReachedByStockAndLicenceTest extends \PHPUnit\Framework\
             ]
         );
 
-        $this->assertEquals($irhpPermitStockId, $query->getIrhpPermitStock());
-        $this->assertEquals($licenceId, $query->getLicence());
+        $this->assertSame($irhpPermitStockId, $query->getIrhpPermitStock());
+        $this->assertSame($licenceId, $query->getLicence());
     }
 }

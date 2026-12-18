@@ -31,13 +31,13 @@ final class DataRetentionAssignTest extends MockeryTestCase
             'ids' => $ids
         ];
 
-        $this->assertEquals($expected, Sut::mapFromForm($input));
+        $this->assertSame($expected, Sut::mapFromForm($input));
     }
 
     public function testMapFromResult(): void
     {
         $inputData = ['inputData'];
-        $this->assertEquals($inputData, Sut::mapFromResult($inputData));
+        $this->assertSame($inputData, Sut::mapFromResult($inputData));
     }
 
     public function testMapFromErrors(): void
@@ -45,6 +45,6 @@ final class DataRetentionAssignTest extends MockeryTestCase
         $mockForm = m::mock(FormInterface::class);
         $errors = ['field' => 'data'];
 
-        $this->assertEquals($errors, Sut::mapFromErrors($mockForm, $errors));
+        $this->assertSame($errors, Sut::mapFromErrors($mockForm, $errors));
     }
 }

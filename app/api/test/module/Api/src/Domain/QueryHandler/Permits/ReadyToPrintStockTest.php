@@ -39,11 +39,11 @@ final class ReadyToPrintStockTest extends QueryHandlerTestCase
             ]
         );
 
-        $this->repoMap['IrhpPermitStock']->shouldReceive('fetchReadyToPrint')
+        $this->repoMap['IrhpPermitStock']->expects('fetchReadyToPrint')
             ->with($irhpPermitType, $country)
             ->andReturn($irhpPermitStocks);
 
-        $this->assertEquals(
+        $this->assertSame(
             ['results' => $irhpPermitStocks],
             $this->sut->handleQuery($query)
         );

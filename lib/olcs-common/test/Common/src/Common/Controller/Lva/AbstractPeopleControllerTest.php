@@ -8,9 +8,13 @@ use Common\Controller\Interfaces\ToggleAwareInterface;
 use Common\Controller\Lva\AbstractController;
 use Common\Controller\Lva\AbstractPeopleController;
 use Common\Controller\Lva\Adapters\AbstractPeopleAdapter;
+use Common\Controller\Plugin\Redirect;
 use Common\FormService\FormServiceManager;
+use Common\Form\Elements\Types\Table;
+use Common\FormService\Form\Lva\People\AbstractPeople;
 use Common\RefData;
 use Common\Service\Cqrs\Exception as CqrsException;
+use Common\Service\Cqrs\Response;
 use Common\Service\Helper\FlashMessengerHelperService;
 use Common\Service\Helper\FormHelperService;
 use Common\Service\Helper\GuidanceHelperService;
@@ -27,7 +31,8 @@ use Laminas\Form\Element;
 use Laminas\Form\Fieldset;
 use Laminas\Form\Form;
 use Laminas\Http\Request;
-use Laminas\InputFilter\InputFilter;
+use Laminas\Mvc\Controller\Plugin\Params;
+use Laminas\Mvc\Controller\Plugin\Url;
 use Laminas\Stdlib\Parameters;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
@@ -58,23 +63,17 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
         'birthDate' => ['day' => null, 'month' => '03', 'year' => 1985],
     ];
 
-    /** @var AbstractPeopleController|m\MockInterface */
-    private $sut;
+    private AbstractPeopleController&m\MockInterface $sut;
 
-    /** @var AbstractPeopleAdapter|m\MockInterface */
-    private $adapter;
+    private AbstractPeopleAdapter&m\MockInterface $adapter;
 
-    /** @var FlashMessengerHelperService|m\MockInterface */
-    private $flashMessenger;
+    private FlashMessengerHelperService&m\MockInterface $flashMessenger;
 
-    /** @var FormHelperService|m\MockInterface */
-    private $formHelper;
+    private FormHelperService&m\MockInterface $formHelper;
 
-    /** @var FormServiceManager|m\MockInterface */
-    private $formServiceManager;
+    private FormServiceManager&m\MockInterface $formServiceManager;
 
-    /** @var GuidanceHelperService|m\MockInterface */
-    private $guidance;
+    private GuidanceHelperService&m\MockInterface $guidance;
 
     private Parameters $query;
 
@@ -102,9 +101,13 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
                 $this->flashMessenger,
             ]
         )->makePartial()->shouldAllowMockingProtectedMethods();
+        // Plugins are reached through __call(), and completeSection() comes from each LVA's trait
+        foreach (['completeSection', 'handleCommand', 'handleQuery', 'params', 'redirect', 'render', 'url'] as $method) {
+            $this->sut->shouldAllowMockingMethod($method);
+        }
 
         $this->setLva('application');
-        $this->sut->shouldReceive('getIdentifier')->andReturn(self::APPLICATION_ID);
+        $this->sut->shouldReceive('getIdentifier')->withNoArgs()->andReturn(self::APPLICATION_ID);
     }
 
     /**
@@ -119,7 +122,7 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
     public function testImportActionListsOfficers(): void
     {
         $this->expectApplication();
-        $this->adapter->expects('loadPeopleData')->with('application', self::APPLICATION_ID);
+        $this->adapter->expects('loadPeopleData')->with('application', self::APPLICATION_ID)->andReturn(false);
 
         $withId = ['officerId' => self::OFFICER_ID, 'name' => 'SMITHSON, Jordan', 'isCorporate' => false];
         $withoutId = ['officerId' => null, 'name' => 'SMITH, John', 'isCorporate' => false];
@@ -128,7 +131,7 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
         $this->sut->expects('handleQuery')->with(m::on($this->isOfficersQuery(null)))
             ->andReturn($this->response(['result' => [$withId, $withoutId, $corporate]]));
 
-        $url = m::mock();
+        $url = m::mock(Url::class);
         $url->expects('fromRoute')
             ->with(
                 'lva-application/people/action',
@@ -137,7 +140,7 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
                 true
             )
             ->andReturn('/add-url');
-        $this->sut->shouldReceive('url')->andReturn($url);
+        $this->sut->expects('url')->withNoArgs()->andReturn($url);
 
         $table = m::mock(TableBuilder::class);
         $this->adapter->expects('createImportTable')
@@ -161,12 +164,14 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
     public function testImportActionFallsBackToThePeoplePageWhenTheListCannotBeRead(mixed $outcome): void
     {
         $this->expectApplication();
-        $this->adapter->expects('loadPeopleData');
+        $this->adapter->expects('loadPeopleData')->with('application', '7')->andReturn(false);
         $this->expectQueryOutcome($this->isOfficersQuery(null), $outcome);
 
-        $this->flashMessenger->expects('addErrorMessage')->with('lva-people-import.unavailable');
-        $this->sut->shouldReceive('redirect->toRoute')->with('lva-application/people', [], [], true)
+        $this->flashMessenger->expects('addErrorMessage')->with('lva-people-import.unavailable')->andReturnNull();
+        $redirect = m::mock(Redirect::class);
+        $redirect->expects('toRoute')->with('lva-application/people', [], [], true)
             ->andReturn('REDIRECT');
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
 
         $this->assertSame('REDIRECT', $this->sut->importAction());
     }
@@ -184,15 +189,15 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
     {
         $this->setLva($lva);
         $this->expectApplication(['canImportFromCompaniesHouse' => $apiAllows], $canModify);
-        $this->adapter->expects('loadPeopleData');
+        $this->adapter->expects('loadPeopleData')->andReturn(false);
         $this->sut->shouldReceive('handleQuery')->never();
 
-        $this->sut->shouldReceive('addErrorMessage')->once()->with('cannot-perform-action');
-        $redirect = m::mock();
+        $this->sut->shouldReceive('addErrorMessage')->once()->with('cannot-perform-action')->andReturnNull();
+        $redirect = m::mock(Redirect::class);
         $redirect->expects('toRouteAjax')->with('lva-' . $lva . '/people', ['application' => self::APPLICATION_ID])
             ->andReturn('REDIRECT');
-        $this->sut->shouldReceive('getIdentifierIndex')->andReturn('application');
-        $this->sut->shouldReceive('redirect')->andReturn($redirect);
+        $this->sut->expects('getIdentifierIndex')->withNoArgs()->andReturn('application');
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
 
         $this->assertSame('REDIRECT', $this->sut->importAction());
     }
@@ -214,10 +219,10 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
         $this->expectOfficerLookup(self::OFFICER);
 
         [$form, $actions] = $this->personForm();
-        $this->formHelper->expects('lockPersonFromCompaniesHouse')->with($form, true, true);
-        $actions->expects('remove')->with('addAnother');
-        $this->guidance->expects('append')->with('lva-people-import.locked.add');
-        $form->expects('setData')->with(['data' => self::OFFICER_FORM_DATA]);
+        $this->formHelper->expects('lockPersonFromCompaniesHouse')->with($form, true, true)->andReturnNull();
+        $actions->expects('remove')->with('addAnother')->andReturnNull();
+        $this->guidance->expects('append')->with('lva-people-import.locked.add')->andReturnNull();
+        $form->expects('setData')->with(['data' => self::OFFICER_FORM_DATA])->andReturnNull();
         $this->sut->expects('render')->with('add_people', $form)->andReturn('RENDERED');
 
         $this->assertSame('RENDERED', $this->sut->addAction());
@@ -230,9 +235,9 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
         $this->expectOfficerLookup(['title' => null, 'birthMonth' => null, 'birthYear' => null] + self::OFFICER);
 
         [$form, $actions] = $this->personForm();
-        $this->formHelper->expects('lockPersonFromCompaniesHouse')->with($form, false, false);
-        $actions->shouldReceive('remove');
-        $this->guidance->shouldReceive('append');
+        $this->formHelper->expects('lockPersonFromCompaniesHouse')->with($form, false, false)->andReturnNull();
+        $actions->expects('remove')->with('addAnother')->andReturnNull();
+        $this->guidance->expects('append')->with('lva-people-import.locked.add')->andReturnNull();
         $form->expects('setData')->with(
             [
                 'data' => [
@@ -240,7 +245,7 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
                     'birthDate' => ['day' => null, 'month' => null, 'year' => null],
                 ] + self::OFFICER_FORM_DATA,
             ]
-        );
+        )->andReturnNull();
         $this->sut->expects('render')->andReturn('RENDERED');
 
         $this->assertSame('RENDERED', $this->sut->addAction());
@@ -268,12 +273,12 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
         $saved = ['birthDate' => '1985-03-14'] + self::OFFICER_FORM_DATA;
 
         [$form, $actions] = $this->personForm();
-        $actions->shouldReceive('remove');
-        $this->formHelper->expects('lockPersonFromCompaniesHouse')->with($form, true, true);
-        $this->guidance->shouldReceive('append');
-        $form->expects('setData')->with(['data' => $locked]);
-        $form->expects('isValid')->andReturnTrue();
-        $form->expects('getData')->andReturn(['data' => $saved]);
+        $actions->expects('remove')->with('addAnother')->andReturnNull();
+        $this->formHelper->expects('lockPersonFromCompaniesHouse')->with($form, true, true)->andReturnNull();
+        $this->guidance->expects('append')->with('lva-people-import.locked.add')->andReturnNull();
+        $form->expects('setData')->with(['data' => $locked])->andReturnNull();
+        $form->expects('isValid')->withNoArgs()->andReturnTrue();
+        $form->expects('getData')->withNoArgs()->andReturn(['data' => $saved]);
 
         $this->adapter->shouldReceive('create')->never();
         $this->sut->expects('handleCommand')
@@ -287,10 +292,12 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
                 )
             )
             ->andReturn($this->response(['id' => ['person' => 102]]));
-        $this->sut->expects('postSaveCommands');
-        $this->flashMessenger->expects('addSuccessMessage')->with('section.add.people');
-        $this->sut->shouldReceive('redirect->toRoute')
+        $this->sut->expects('postSaveCommands')->withNoArgs()->andReturnNull();
+        $this->flashMessenger->expects('addSuccessMessage')->with('section.add.people')->andReturnNull();
+        $redirect = m::mock(Redirect::class);
+        $redirect->expects('toRoute')
             ->with('lva-application/people/action', ['action' => 'import'], [], true)->andReturn('REDIRECT');
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
 
         $this->assertSame('REDIRECT', $this->sut->addAction());
     }
@@ -302,18 +309,20 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
         $this->expectOfficerLookup(self::OFFICER);
 
         [$form, $actions] = $this->personForm();
-        $actions->shouldReceive('remove');
-        $this->formHelper->shouldReceive('lockPersonFromCompaniesHouse');
-        $this->guidance->shouldReceive('append');
-        $form->expects('setData');
-        $form->expects('isValid')->andReturnTrue();
-        $form->expects('getData')->andReturn(['data' => ['birthDate' => '1985-03-14']]);
+        $actions->expects('remove')->with('addAnother')->andReturnNull();
+        $this->formHelper->expects('lockPersonFromCompaniesHouse')->andReturnNull();
+        $this->guidance->expects('append')->with('lva-people-import.locked.add')->andReturnNull();
+        $form->expects('setData')->andReturnNull();
+        $form->expects('isValid')->withNoArgs()->andReturnTrue();
+        $form->expects('getData')->withNoArgs()->andReturn(['data' => ['birthDate' => '1985-03-14']]);
 
         $this->sut->expects('handleCommand')->with(m::type(CreatePeople::class))->andReturn($this->response([], false));
         $this->sut->shouldReceive('postSaveCommands')->never();
-        $this->flashMessenger->expects('addErrorMessage')->with('lva-people-import.save-failed');
-        $this->sut->shouldReceive('redirect->toRoute')
+        $this->flashMessenger->expects('addErrorMessage')->with('lva-people-import.save-failed')->andReturnNull();
+        $redirect = m::mock(Redirect::class);
+        $redirect->expects('toRoute')
             ->with('lva-application/people/action', ['action' => 'import'], [], true)->andReturn('REDIRECT');
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
 
         $this->assertSame('REDIRECT', $this->sut->addAction());
     }
@@ -322,19 +331,20 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
     public function testAddGoesBackToTheListWhenTheOfficerCannotBeRead(bool $isPost, mixed $outcome): void
     {
         $this->expectApplication();
-        $this->adapter->expects('loadPeopleData');
+        $this->adapter->expects('loadPeopleData')->with('application', '7')->andReturn(false);
         $request = m::mock(Request::class);
-        $request->shouldReceive('isPost')->andReturn($isPost);
-        $this->sut->shouldReceive('getRequest')->andReturn($request);
+        $this->sut->expects('getRequest')->withNoArgs()->andReturn($request);
         $this->expectOfficerInQuery(self::OFFICER_ID);
         $this->expectQueryOutcome($this->isOfficersQuery(self::OFFICER_ID), $outcome);
 
         $this->formHelper->shouldReceive('createFormWithRequest')->never();
         $this->adapter->shouldReceive('create')->never();
         $this->sut->shouldReceive('handleCommand')->never();
-        $this->flashMessenger->expects('addErrorMessage')->with('lva-people-import.save-failed');
-        $this->sut->shouldReceive('redirect->toRoute')
+        $this->flashMessenger->expects('addErrorMessage')->with('lva-people-import.save-failed')->andReturnNull();
+        $redirect = m::mock(Redirect::class);
+        $redirect->expects('toRoute')
             ->with('lva-application/people/action', ['action' => 'import'], [], true)->andReturn('REDIRECT');
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
 
         $this->assertSame('REDIRECT', $this->sut->addAction());
     }
@@ -359,7 +369,7 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
 
         [$form] = $this->personForm();
         $this->formHelper->shouldReceive('lockPersonFromCompaniesHouse')->never();
-        $form->expects('setData')->with([]);
+        $form->expects('setData')->with([])->andReturnNull();
         $this->sut->expects('render')->with('add_people', $form)->andReturn('RENDERED');
 
         $this->assertSame('RENDERED', $this->sut->addAction());
@@ -381,7 +391,7 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
         $this->sut->shouldReceive('handleQuery')->never();
 
         [$form] = $this->personForm();
-        $form->expects('setData')->with([]);
+        $form->expects('setData')->with([])->andReturnNull();
         $this->sut->expects('render')->andReturn('RENDERED');
 
         $this->assertSame('RENDERED', $this->sut->addAction());
@@ -395,12 +405,12 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
         $this->expectPersonRequest(isPost: true, officer: null, post: $post);
 
         [$form] = $this->personForm();
-        $form->expects('setData')->with($post);
-        $form->expects('isValid')->andReturnTrue();
-        $form->expects('getData')->andReturn($post);
+        $form->expects('setData')->with($post)->andReturnNull();
+        $form->expects('isValid')->withNoArgs()->andReturnTrue();
+        $form->expects('getData')->withNoArgs()->andReturn($post);
 
-        $this->adapter->expects('create')->with(['forename' => 'Sian', 'familyName' => 'Jones']);
-        $this->sut->expects('postSaveCommands');
+        $this->adapter->expects('create')->with(['forename' => 'Sian', 'familyName' => 'Jones'])->andReturnNull();
+        $this->sut->expects('postSaveCommands')->withNoArgs()->andReturnNull();
         $this->sut->expects('handlePostSave')->with(null, false)->andReturn('SAVED');
 
         $this->assertSame('SAVED', $this->sut->addAction());
@@ -413,10 +423,10 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
         $this->expectPersonRequest(isPost: false, officer: null, editing: $person);
 
         [$form, $actions] = $this->personForm();
-        $actions->expects('remove')->with('addAnother');
-        $this->formHelper->expects('lockPersonFromCompaniesHouse')->with($form, true, true);
-        $this->guidance->expects('append')->with('lva-people-import.locked.edit');
-        $form->expects('setData')->with(['data' => ['position' => null] + $person]);
+        $actions->expects('remove')->with('addAnother')->andReturnNull();
+        $this->formHelper->expects('lockPersonFromCompaniesHouse')->with($form, true, true)->andReturnNull();
+        $this->guidance->expects('append')->with('lva-people-import.locked.edit')->andReturnNull();
+        $form->expects('setData')->with(['data' => ['position' => null] + $person])->andReturnNull();
         $this->sut->expects('render')->with('edit_people', $form)->andReturn('RENDERED');
 
         $this->assertSame('RENDERED', $this->sut->editAction());
@@ -451,15 +461,15 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
         $saved = ['birthDate' => '1985-03-20'] + $locked;
 
         [$form, $actions] = $this->personForm();
-        $actions->shouldReceive('remove');
-        $this->formHelper->expects('lockPersonFromCompaniesHouse')->with($form, true, true);
-        $this->guidance->shouldReceive('append');
-        $form->expects('setData')->with(['data' => $locked]);
-        $form->expects('isValid')->andReturnTrue();
-        $form->expects('getData')->andReturn(['data' => $saved]);
+        $actions->expects('remove')->with('addAnother')->andReturnNull();
+        $this->formHelper->expects('lockPersonFromCompaniesHouse')->with($form, true, true)->andReturnNull();
+        $this->guidance->expects('append')->with('lva-people-import.locked.edit')->andReturnNull();
+        $form->expects('setData')->with(['data' => $locked])->andReturnNull();
+        $form->expects('isValid')->withNoArgs()->andReturnTrue();
+        $form->expects('getData')->withNoArgs()->andReturn(['data' => $saved]);
 
-        $this->adapter->expects('update')->with($saved);
-        $this->sut->expects('postSaveCommands');
+        $this->adapter->expects('update')->with($saved)->andReturnNull();
+        $this->sut->expects('postSaveCommands')->withNoArgs()->andReturnNull();
         $this->sut->expects('handlePostSave')->with(null, false)->andReturn('SAVED');
 
         $this->assertSame('SAVED', $this->sut->editAction());
@@ -472,9 +482,9 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
         $this->expectPersonRequest(isPost: false, officer: null, editing: $person);
 
         [$form, $actions] = $this->personForm();
-        $actions->shouldReceive('remove');
+        $actions->expects('remove')->with('addAnother')->andReturnNull();
         $this->formHelper->shouldReceive('lockPersonFromCompaniesHouse')->never();
-        $form->expects('setData')->with(['data' => ['position' => null] + $person]);
+        $form->expects('setData')->with(['data' => ['position' => null] + $person])->andReturnNull();
         $this->sut->expects('render')->andReturn('RENDERED');
 
         $this->assertSame('RENDERED', $this->sut->editAction());
@@ -485,13 +495,13 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
         $this->expectApplication(['peopleCompaniesHouseDetails' => 'One director has resigned']);
         [$form, $table, $details] = $this->expectPeopleIndex(isPost: false);
 
-        $table->expects('removeColumn')->with('companiesHouse');
+        $table->expects('removeColumn')->with('companiesHouse')->andReturnNull();
         $table->expects('addAction')->with(
             'import',
             ['label' => 'lva-people-import.action', 'class' => 'govuk-button govuk-button--secondary']
-        );
-        $table->expects('setSetting')->with('collapseAt', 2);
-        $details->expects('setValue')->with('One director has resigned');
+        )->andReturnNull();
+        $table->expects('setSetting')->with('collapseAt', 2)->andReturnNull();
+        $details->expects('setValue')->with('One director has resigned')->andReturnNull();
         $this->formHelper->shouldReceive('remove')->never();
 
         $this->sut->expects('render')
@@ -508,9 +518,9 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
         $this->expectApplication(['canImportFromCompaniesHouse' => $apiAllows], $canModify);
         [$form, $table] = $this->expectPeopleIndex(isPost: false, canModify: $canModify);
 
-        $table->expects('removeColumn')->with('companiesHouse');
+        $table->expects('removeColumn')->with('companiesHouse')->andReturnNull();
         $table->shouldReceive('addAction', 'setSetting', 'getSetting')->never();
-        $this->formHelper->expects('remove')->with($form, 'companiesHouse');
+        $this->formHelper->expects('remove')->with($form, 'companiesHouse')->andReturnNull();
         $this->sut->shouldReceive('handleQuery')->never();
 
         $this->sut->expects('render')->andReturn('RENDERED');
@@ -536,9 +546,10 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
             post: ['table' => ['action' => 'import'], 'companiesHouse' => ['details' => 'Two directors have resigned']]
         );
         $table->shouldReceive('addAction', 'setSetting', 'removeColumn');
-        $details->shouldReceive('setValue');
-        $form->expects('isValid')->andReturnTrue();
-        $form->expects('getData')->andReturn(['companiesHouse' => ['details' => 'Two directors have resigned']]);
+        $details->expects('setValue')->with('One director has resigned')->andReturnNull();
+        $form->expects('isValid')->withNoArgs()->andReturnTrue();
+        $form->expects('getData')
+            ->withNoArgs()->andReturn(['companiesHouse' => ['details' => 'Two directors have resigned']]);
 
         $this->sut->expects('handleCommand')
             ->with(
@@ -567,13 +578,14 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
             post: ['table' => ['action' => 'add'], 'companiesHouse' => ['details' => 'One director has resigned']]
         );
         $table->shouldReceive('addAction', 'setSetting', 'removeColumn');
-        $details->shouldReceive('setValue');
-        $form->expects('isValid')->andReturnTrue();
-        $form->expects('getData')->andReturn(['companiesHouse' => ['details' => 'One director has resigned']]);
+        $details->expects('setValue')->with(null)->andReturnNull();
+        $form->expects('isValid')->withNoArgs()->andReturnTrue();
+        $form->expects('getData')
+            ->withNoArgs()->andReturn(['companiesHouse' => ['details' => 'One director has resigned']]);
 
         $this->sut->expects('handleCommand')->with(m::type(UpdatePeopleCompaniesHouseDetails::class))
             ->andReturn($this->response([], false));
-        $this->flashMessenger->expects('addCurrentUnknownError');
+        $this->flashMessenger->expects('addCurrentUnknownError')->withNoArgs()->andReturnNull();
         $this->sut->shouldReceive('getCrudAction', 'handleCrudAction', 'completeSection')->never();
         $this->sut->expects('render')->andReturn('RENDERED');
 
@@ -588,13 +600,14 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
             post: ['table' => [], 'companiesHouse' => ['details' => 'One director has resigned']]
         );
         $table->shouldReceive('addAction', 'setSetting', 'removeColumn');
-        $details->shouldReceive('setValue');
-        $form->expects('isValid')->andReturnTrue();
-        $form->expects('getData')->andReturn(['companiesHouse' => ['details' => 'One director has resigned']]);
+        $details->expects('setValue')->with('One director has resigned')->andReturnNull();
+        $form->expects('isValid')->withNoArgs()->andReturnTrue();
+        $form->expects('getData')
+            ->withNoArgs()->andReturn(['companiesHouse' => ['details' => 'One director has resigned']]);
 
         $this->sut->shouldReceive('handleCommand')->with(m::type(UpdatePeopleCompaniesHouseDetails::class))->never();
-        $this->sut->expects('getCrudAction')->andReturnNull();
-        $this->sut->expects('handleCommand')->with(m::type(UpdateCompletion::class));
+        $this->sut->expects('getCrudAction')->with([[]])->andReturnNull();
+        $this->sut->expects('handleCommand')->with(m::type(UpdateCompletion::class))->andReturnNull();
         $this->sut->expects('completeSection')->with('people')->andReturn('COMPLETE');
 
         $this->assertSame('COMPLETE', $this->sut->indexAction());
@@ -608,14 +621,15 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
             post: ['table' => [], 'companiesHouse' => ['details' => '']]
         );
         $table->shouldReceive('addAction', 'setSetting', 'removeColumn');
-        $details->shouldReceive('setValue');
-        $form->expects('isValid')->andReturnTrue();
-        $form->expects('getData')->andReturn(['companiesHouse' => ['details' => '']]);
-        $this->sut->expects('getCrudAction')->andReturnNull();
+        $details->expects('setValue')->with(null)->andReturnNull();
+        $form->expects('isValid')->withNoArgs()->andReturnTrue();
+        $form->expects('getData')->withNoArgs()->andReturn(['companiesHouse' => ['details' => '']]);
+        $this->sut->expects('getCrudAction')->with([[]])->andReturnNull();
 
-        $this->sut->expects('handleCommand')->with(m::type(UpdateCompletion::class))->globally()->ordered();
+        $this->sut->expects('handleCommand')->with(m::type(UpdateCompletion::class))->globally()->ordered()
+            ->andReturnNull();
         $details->expects('setMessages')->with(['lva-people-companies-house.details.required'])
-            ->globally()->ordered();
+            ->globally()->ordered()->andReturnNull();
         $this->sut->shouldReceive('completeSection')->never();
         $this->sut->expects('render')->andReturn('RENDERED');
 
@@ -631,11 +645,11 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
             post: ['table' => [], 'companiesHouse' => ['details' => $details]]
         );
         $table->shouldReceive('addAction', 'setSetting', 'removeColumn');
-        $element->shouldReceive('setValue');
-        $form->expects('isValid')->andReturnTrue();
-        $form->expects('getData')->andReturn(['companiesHouse' => ['details' => $details]]);
+        $element->expects('setValue')->with(null)->andReturnNull();
+        $form->expects('isValid')->withNoArgs()->andReturnTrue();
+        $form->expects('getData')->withNoArgs()->andReturn(['companiesHouse' => ['details' => $details]]);
         $this->sut->shouldReceive('handleCommand')->andReturn($this->response([]));
-        $this->sut->expects('getCrudAction')->andReturnNull();
+        $this->sut->expects('getCrudAction')->with([[]])->andReturnNull();
         $element->shouldReceive('setMessages')->never();
         $this->sut->expects('completeSection')->with('people')->andReturn('COMPLETE');
 
@@ -675,10 +689,10 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
                     ],
                 ],
             ]
-        );
-        $table->shouldReceive('addAction');
-        $table->shouldReceive('setSetting')->with('collapseAt', 2);
-        $details->shouldReceive('setValue');
+        )->andReturnNull();
+        $table->expects('addAction')->andReturnNull();
+        $table->expects('setSetting')->with('collapseAt', 2)->andReturnNull();
+        $details->expects('setValue')->with(null)->andReturnNull();
         $this->sut->expects('render')->andReturn('RENDERED');
 
         $this->assertSame('RENDERED', $this->sut->indexAction());
@@ -691,9 +705,9 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
         [$form, $table] = $this->expectPeopleIndex(isPost: false, canModify: false);
 
         $table->expects('getSetting')->with('crud', [])->andReturn([]);
-        $table->expects('setSetting')->with('crud', m::hasKey('links'));
+        $table->expects('setSetting')->with('crud', m::hasKey('links'))->andReturnNull();
         $table->shouldReceive('addAction')->never();
-        $this->formHelper->expects('remove')->with($form, 'companiesHouse');
+        $this->formHelper->expects('remove')->with($form, 'companiesHouse')->andReturnNull();
         $this->sut->expects('render')->andReturn('RENDERED');
 
         $this->assertSame('RENDERED', $this->sut->indexAction());
@@ -703,7 +717,7 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
     {
         $this->setLocation('internal');
         $this->expectApplication(['peopleCompaniesHouseDetails' => 'markup-<b>{x}</b>'], false);
-        $this->adapter->expects('loadPeopleData')->with('application', self::APPLICATION_ID);
+        $this->adapter->expects('loadPeopleData')->with('application', self::APPLICATION_ID)->andReturn(false);
 
         $rows = [['name' => 'SMITHSON, Jordan Lee', 'result' => 'match']];
 
@@ -741,12 +755,14 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
     {
         $this->setLocation('internal');
         $this->expectApplication();
-        $this->adapter->expects('loadPeopleData');
+        $this->adapter->expects('loadPeopleData')->with('application', '7')->andReturn(false);
         $this->expectQueryOutcome(static fn($query) => $query instanceof CompaniesHousePeopleComparison, $outcome);
 
-        $this->flashMessenger->expects('addErrorMessage')->with('lva-people-compare.unavailable');
-        $this->sut->shouldReceive('redirect->toRoute')->with('lva-application/people', [], [], true)
+        $this->flashMessenger->expects('addErrorMessage')->with('lva-people-compare.unavailable')->andReturnNull();
+        $redirect = m::mock(Redirect::class);
+        $redirect->expects('toRoute')->with('lva-application/people', [], [], true)
             ->andReturn('REDIRECT');
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
 
         $this->assertSame('REDIRECT', $this->sut->compareAction());
     }
@@ -754,9 +770,11 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
     public function testCompareActionIsInternalOnly(): void
     {
         $this->expectApplication();
-        $this->adapter->expects('loadPeopleData');
-        $this->sut->shouldReceive('addErrorMessage')->once()->with('cannot-perform-action');
-        $this->sut->shouldReceive('redirect->toRouteAjax')->andReturn('REFUSED');
+        $this->adapter->expects('loadPeopleData')->with('application', '7')->andReturn(false);
+        $this->sut->shouldReceive('addErrorMessage')->once()->with('cannot-perform-action')->andReturnNull();
+        $redirect = m::mock(Redirect::class);
+        $redirect->expects('toRouteAjax')->with('lva-application/people', ['application' => '7'])->andReturn('REFUSED');
+        $this->sut->expects('redirect')->withNoArgs()->andReturn($redirect);
         $this->sut->shouldReceive('handleQuery')->never();
 
         $this->assertSame('REFUSED', $this->sut->compareAction());
@@ -764,43 +782,49 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
 
     private function expectPeopleIndex(bool $isPost, array $post = [], bool $canModify = true): array
     {
-        $this->adapter->expects('loadPeopleData')->with($this->lva(), self::APPLICATION_ID);
-        $this->adapter->shouldReceive('isSoleTrader')->andReturnFalse();
-        $this->adapter->shouldReceive('isPartnership')->andReturnFalse();
-        $this->adapter->shouldReceive('getOrganisationType')->andReturn(RefData::ORG_TYPE_REGISTERED_COMPANY);
-        $this->adapter->shouldReceive('hasMoreThanOneValidCurtailedOrSuspendedLicences')->andReturnFalse();
-        $this->guidance->shouldReceive('append');
+        $this->adapter->expects('loadPeopleData')->with($this->lva(), self::APPLICATION_ID)->andReturn(false);
+        $this->adapter->expects('isSoleTrader')->withNoArgs()->andReturnFalse();
+        $this->adapter->expects('isPartnership')->withNoArgs()->andReturnFalse();
+        $this->adapter->shouldReceive('getOrganisationType')
+            ->withNoArgs()->andReturn(RefData::ORG_TYPE_REGISTERED_COMPANY);
+        $this->adapter->shouldReceive('hasMoreThanOneValidCurtailedOrSuspendedLicences')
+            ->withNoArgs()->andReturnFalse();
+        $this->guidance->shouldReceive('append')->andReturnNull();
 
         $table = m::mock(TableBuilder::class);
-        $table->shouldReceive('getRows')->andReturn([]);
-        $table->shouldReceive('removeColumn')->with('disqual');
-        $table->shouldReceive('removeColumn')->with('position');
-        $this->adapter->expects('createTable')->andReturn($table);
+        $table->expects('getRows')->withNoArgs()->andReturn([]);
+        $table->shouldReceive('removeColumn')->with('disqual')->andReturnNull();
+        $table->expects('removeColumn')->with('position')->andReturnNull();
+        $this->adapter->expects('createTable')->withNoArgs()->andReturn($table);
 
         $details = m::mock(Element::class);
+        $tableElement = m::mock(Table::class);
+        $tableElement->expects('setTable')->with($table)->andReturnNull();
+        $tableElement->expects('setValue')->with(0)->andReturnNull();
         $tableFieldset = m::mock(Fieldset::class);
-        $tableFieldset->shouldReceive('get')->andReturn(m::mock(Element::class)->shouldIgnoreMissing());
+        $tableFieldset->expects('get')->with('table')->andReturn($tableElement);
+        $tableFieldset->expects('get')->with('rows')->andReturn($tableElement);
         $companiesHouseFieldset = m::mock(Fieldset::class);
         $companiesHouseFieldset->shouldReceive('get')->with('details')->andReturn($details);
         $form = m::mock(Form::class);
-        $form->shouldReceive('get')->with('table')->andReturn($tableFieldset);
+        $form->shouldReceive('get')->with('table')->twice()->andReturn($tableFieldset);
         $form->shouldReceive('get')->with('companiesHouse')->andReturn($companiesHouseFieldset);
-        $this->adapter->expects('alterFormForOrganisation')->with($form, $table);
-        $this->sut->shouldReceive('alterFormForLva')->with($form);
+        $this->adapter->expects('alterFormForOrganisation')->with($form, $table)->andReturnNull();
+        $this->sut->expects('alterFormForLva')->with($form)->andReturnNull();
 
-        $formService = m::mock();
+        $formService = m::mock(AbstractPeople::class);
         $formService->expects('getForm')->with(['canModify' => $canModify, 'isPartnership' => false])
             ->andReturn($form);
         $this->formServiceManager->expects('get')->with('lva-' . $this->lva() . '-people')->andReturn($formService);
 
         $request = m::mock(Request::class);
-        $request->shouldReceive('isPost')->andReturn($isPost);
-        $request->shouldReceive('getPost')->andReturn($post);
-        $request->shouldReceive('getQuery')->andReturn($this->query);
-        $this->sut->shouldReceive('getRequest')->andReturn($request);
+        $request->expects('isPost')->withNoArgs()->andReturn($isPost);
+        $request->shouldReceive('getPost')->withNoArgs()->andReturn($post);
+        $request->expects('getQuery')->withNoArgs()->andReturn($this->query);
+        $this->sut->expects('getRequest')->withNoArgs()->andReturn($request);
 
         if ($isPost) {
-            $form->expects('setData')->with($post);
+            $form->expects('setData')->with($post)->andReturnNull();
         }
 
         return [$form, $table, $details];
@@ -808,15 +832,15 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
 
     private function expectPersonRequest(bool $isPost, mixed $officer, array $post = [], ?array $editing = null): void
     {
-        $this->adapter->expects('loadPeopleData');
-        $this->adapter->shouldReceive('getOrganisation')->andReturn(self::ORGANISATION);
-        $this->adapter->expects('alterAddOrEditFormForOrganisation');
+        $this->adapter->expects('loadPeopleData')->with('application', '7')->andReturn(false);
+        $this->adapter->expects('getOrganisation')->withNoArgs()->andReturn(self::ORGANISATION);
+        $this->adapter->expects('alterAddOrEditFormForOrganisation')->andReturnNull();
         $this->adapter->shouldReceive('canModify')->andReturnTrue()->byDefault();
 
         $request = m::mock(Request::class);
-        $request->shouldReceive('isPost')->andReturn($isPost);
-        $request->shouldReceive('getPost')->andReturn($post);
-        $this->sut->shouldReceive('getRequest')->andReturn($request);
+        $request->shouldReceive('isPost')->withNoArgs()->twice()->andReturn($isPost);
+        $request->shouldReceive('getPost')->withNoArgs()->andReturn($post);
+        $this->sut->expects('getRequest')->withNoArgs()->andReturn($request);
 
         if ($editing === null) {
             $this->expectOfficerInQuery($officer);
@@ -824,7 +848,7 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
             return;
         }
 
-        $this->sut->shouldReceive('params')->with('child_id')->andReturn((string) $editing['id']);
+        $this->sut->expects('params')->with('child_id')->andReturn((string) $editing['id']);
         $this->adapter->expects('getPersonData')->with($editing['id'])
             ->andReturn(['position' => null, 'person' => $editing]);
     }
@@ -860,21 +884,21 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
 
     private function expectApplication(array $application = [], bool $canModify = true): void
     {
-        $this->adapter->shouldReceive('getApplication')->andReturn(
+        $this->adapter->shouldReceive('getApplication')->withNoArgs()->andReturn(
             $application + [
                 'canImportFromCompaniesHouse' => true,
                 'companiesHouseExplanationRequired' => false,
                 'peopleCompaniesHouseDetails' => null,
             ]
         );
-        $this->adapter->shouldReceive('canModify')->andReturn($canModify);
+        $this->adapter->shouldReceive('canModify')->withNoArgs()->andReturn($canModify);
     }
 
     private function expectOfficerInQuery(mixed $officer): void
     {
-        $params = m::mock();
-        $params->shouldReceive('fromQuery')->with('officer')->andReturn($officer);
-        $this->sut->shouldReceive('params')->withNoArgs()->andReturn($params);
+        $params = m::mock(Params::class);
+        $params->expects('fromQuery')->with('officer')->andReturn($officer);
+        $this->sut->expects('params')->withNoArgs()->andReturn($params);
     }
 
     private function expectOfficerLookup(array $officer): void
@@ -906,19 +930,15 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
     {
         $element = m::mock(Fieldset::class);
         $element->shouldIgnoreMissing($element);
-        $filter = m::mock(InputFilter::class);
-        $filter->shouldIgnoreMissing($filter);
         $actions = m::mock(Fieldset::class);
 
         $form = m::mock(Form::class);
         $form->shouldReceive('get')->with('form-actions')->andReturn($actions);
-        $form->shouldReceive('get')->andReturn($element);
-        $form->shouldReceive('getInputFilter')->andReturn($filter);
+        $form->shouldReceive('get')->with('data')->andReturn($element);
         $this->formHelper->expects('createFormWithRequest')->with('Lva\Person', m::type(Request::class))
             ->andReturn($form);
-        $this->formHelper->shouldReceive('remove');
-        $this->adapter->shouldReceive('getFirstPersonData')->andReturnNull();
-        $this->adapter->shouldReceive('isSoleTrader')->andReturnFalse();
+        $this->formHelper->shouldReceive('remove')->twice()->andReturnNull();
+        $this->adapter->expects('getFirstPersonData')->withNoArgs()->andReturnNull();
 
         return [$form, $actions];
     }
@@ -932,9 +952,9 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
 
     private function response(array $result, bool $isOk = true): m\MockInterface
     {
-        return m::mock()
-            ->shouldReceive('isOk')->andReturn($isOk)
-            ->shouldReceive('getResult')->andReturn($result)
+        return m::mock(Response::class)
+            ->shouldReceive('isOk')->withNoArgs()->andReturn($isOk)
+            ->shouldReceive('getResult')->withNoArgs()->andReturn($result)
             ->getMock();
     }
 }

@@ -11,6 +11,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use LmcRbacMvc\Service\AuthorizationService;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 
 /**
  * Read User Selfserve Test
@@ -19,9 +20,9 @@ use LmcRbacMvc\Service\AuthorizationService;
  */
 final class ReadUserSelfserveTest extends MockeryTestCase
 {
-    protected $sut;
+    private Sut $sut;
 
-    protected $auth;
+    private AuthorizationService&m\MockInterface $auth;
 
     #[\Override]
     public function setUp(): void
@@ -39,22 +40,28 @@ final class ReadUserSelfserveTest extends MockeryTestCase
         mixed $expected
     ): void {
         $currentUserOrgUser = m::mock(OrganisationUser::class);
-        $currentUserOrgUser->shouldReceive('getOrganisation->getId')->andReturn($currentUserEntityId);
+        $organisation = m::mock(Organisation::class);
+        $currentUserOrgUser->expects('getOrganisation')->withNoArgs()->andReturn($organisation);
+        $organisation->expects('getId')->withNoArgs()->andReturn($currentUserEntityId);
 
         $currentUser = m::mock(User::class)->makePartial();
-        $currentUser->shouldReceive('getUserType')->andReturn($currentUserType);
-        $currentUser->shouldReceive('getOrganisationUsers')->andReturn(new ArrayCollection([$currentUserOrgUser]));
+        $currentUser->shouldReceive('getOrganisationUsers')
+            ->withNoArgs()->twice()->andReturn(new ArrayCollection([$currentUserOrgUser]));
 
         $userOrgUser = m::mock(OrganisationUser::class);
-        $userOrgUser->shouldReceive('getOrganisation->getId')->andReturn($userEntityId);
+        $organisationMock = m::mock(Organisation::class);
+        $userOrgUser->expects('getOrganisation')->withNoArgs()->andReturn($organisationMock);
+        $organisationMock->expects('getId')->withNoArgs()->andReturn($userEntityId);
 
         $user = m::mock(User::class)->makePartial();
-        $user->shouldReceive('getUserType')->andReturn($userType);
-        $user->shouldReceive('getOrganisationUsers')->andReturn(new ArrayCollection([$userOrgUser]));
+        $user->shouldReceive('getOrganisationUsers')
+            ->withNoArgs()->twice()->andReturn(new ArrayCollection([$userOrgUser]));
 
-        $this->auth->shouldReceive('getIdentity->getUser')->andReturn($currentUser);
+        $identity = m::mock();
+        $this->auth->expects('getIdentity')->withNoArgs()->andReturn($identity);
+        $identity->expects('getUser')->withNoArgs()->andReturn($currentUser);
 
-        $this->assertEquals($expected, $this->sut->assert($this->auth, $user));
+        $this->assertSame($expected, $this->sut->assert($this->auth, $user));
     }
 
     public static function getAssertForOperatorDataProvider(): \Iterator

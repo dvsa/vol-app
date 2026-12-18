@@ -21,17 +21,17 @@ final class RequestFactoryTest extends TestCase
         $mockRequestId->shouldReceive('getIdentifier')->withNoArgs()->once()->andReturn('IDENT1');
 
         $mockRequest = m::mock(Request::class);
-        $mockRequest->shouldReceive('getCookie')->andReturn($cookies);
+        $mockRequest->expects('getCookie')->withNoArgs()->andReturn($cookies);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('Request')->andReturn($mockRequest);
-        $mockSl->shouldReceive('get')->with(RequestId::class)->andReturn($mockRequestId);
+        $mockSl->expects('get')->with('Request')->andReturn($mockRequest);
+        $mockSl->expects('get')->with(RequestId::class)->andReturn($mockRequestId);
 
         $sut = new RequestFactory();
         $service = $sut->__invoke($mockSl, Request::class);
 
         $this->assertInstanceOf(Request::class, $service);
-        $this->assertEquals(
+        $this->assertSame(
             [
                 'Accept' => 'application/json',
                 'Content-Type' => 'application/json',
@@ -49,11 +49,11 @@ final class RequestFactoryTest extends TestCase
         $mockRequestId->shouldReceive('getIdentifier')->withNoArgs()->once()->andReturn('IDENT1');
 
         $mockRequest = m::mock(Request::class);
-        $mockRequest->shouldReceive('getCookie')->andReturn($cookies);
+        $mockRequest->expects('getCookie')->withNoArgs()->andReturn($cookies);
 
         $mockSl = m::mock(ContainerInterface::class);
-        $mockSl->shouldReceive('get')->with('Request')->andReturn($mockRequest);
-        $mockSl->shouldReceive('get')->with(RequestId::class)->andReturn($mockRequestId);
+        $mockSl->expects('get')->with('Request')->andReturn($mockRequest);
+        $mockSl->expects('get')->with(RequestId::class)->andReturn($mockRequestId);
 
         $sut = new RequestFactory();
         $service = $sut->__invoke($mockSl, Request::class);

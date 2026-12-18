@@ -7,6 +7,8 @@ namespace OlcsTest\Service\Data;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Olcs\Service\Data\AbstractPublicInquiryData;
+use Common\Service\Data\Licence;
+use Common\Service\Data\Application;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\Olcs\Service\Data\AbstractPublicInquiryData::class)]
 final class AbstractPublicInquiryDataTest extends MockeryTestCase
@@ -14,8 +16,7 @@ final class AbstractPublicInquiryDataTest extends MockeryTestCase
     public const int LIC_ID = 9999;
     public const int APP_ID = 8888;
 
-    /** @var  m\MockInterface | AbstractPublicInquiryData */
-    private $sut;
+    private AbstractPublicInquiryData&m\MockInterface $sut;
 
     #[\Override]
     public function setUp(): void
@@ -27,7 +28,7 @@ final class AbstractPublicInquiryDataTest extends MockeryTestCase
 
     public function testFetchListOptionsLicGoodsOrPsvIsNullAndAppIdIsNull(): void
     {
-        $this->sut->shouldReceive('getLicenceContext')
+        $this->sut->shouldReceive('getLicenceContext')->withNoArgs()
             ->once()
             ->andReturn(
                 [
@@ -43,14 +44,18 @@ final class AbstractPublicInquiryDataTest extends MockeryTestCase
             ],
         ];
 
-        $this->sut->shouldReceive('getLicenceService->getId')->once()->andReturn(self::LIC_ID);
-        $this->sut->shouldReceive('getLicenceService->fetchLicenceData')
+        $licenceService = m::mock(Licence::class);
+        $this->sut->shouldReceive('getLicenceService')->withNoArgs()->twice()->andReturn($licenceService);
+        $licenceService->shouldReceive('getId')->withNoArgs()->once()->andReturn(self::LIC_ID);
+        $licenceService->shouldReceive('fetchLicenceData')
             ->once()
             ->with(self::LIC_ID)
             ->andReturn($licData);
-        $this->sut->shouldReceive('getApplicationService->getId')->once()->andReturnNull();
-        $this->sut->shouldReceive('getApplicationService->setId')->once()->with(self::APP_ID);
-        $this->sut->shouldReceive('getApplicationContext')
+        $applicationService = m::mock(Application::class);
+        $this->sut->shouldReceive('getApplicationService')->withNoArgs()->twice()->andReturn($applicationService);
+        $applicationService->shouldReceive('getId')->withNoArgs()->once()->andReturnNull();
+        $applicationService->shouldReceive('setId')->once()->with(self::APP_ID)->andReturnNull();
+        $this->sut->shouldReceive('getApplicationContext')->withNoArgs()
             ->once()
             ->andReturn(
                 [
@@ -70,7 +75,7 @@ final class AbstractPublicInquiryDataTest extends MockeryTestCase
         //  call & check
         $actual = $this->sut->fetchListOptions(null);
 
-        $this->assertEquals([], $actual);
+        $this->assertSame([], $actual);
     }
 
     public function testFetchListOptionsEmptyLicenceId(): void
@@ -80,14 +85,16 @@ final class AbstractPublicInquiryDataTest extends MockeryTestCase
             'unit_CtxKey' => 'unit_CtxValue',
         ];
 
-        $this->sut->shouldReceive('getLicenceContext')
+        $this->sut->shouldReceive('getLicenceContext')->withNoArgs()
             ->once()
             ->andReturn(
                 [
                     'unit_LicCtxKey' => 'unit_LicCtxVal',
                 ]
             );
-        $this->sut->shouldReceive('getLicenceService->getId')->once()->andReturn(null);
+        $licenceService = m::mock(Licence::class);
+        $this->sut->expects('getLicenceService')->withNoArgs()->andReturn($licenceService);
+        $licenceService->shouldReceive('getId')->withNoArgs()->once()->andReturn(null);
         $this->sut->shouldReceive('fetchPublicInquiryData')
             ->once()
             ->with(
@@ -103,21 +110,23 @@ final class AbstractPublicInquiryDataTest extends MockeryTestCase
         //  call & check
         $actual = $this->sut->fetchListOptions($ctx);
 
-        $this->assertEquals('EXPECT', $actual);
+        $this->assertSame('EXPECT', $actual);
     }
 
     public function testFetchListOptionsEmptyLicenceIdUseGroup(): void
     {
         $expectPubInqData = ['DATA'];
 
-        $this->sut->shouldReceive('getLicenceContext')
+        $this->sut->shouldReceive('getLicenceContext')->withNoArgs()
             ->once()
             ->andReturn(
                 [
                     'unit_LicCtxKey' => 'unit_LicCtxVal',
                 ]
             );
-        $this->sut->shouldReceive('getLicenceService->getId')->once()->andReturn(null);
+        $licenceService = m::mock(Licence::class);
+        $this->sut->expects('getLicenceService')->withNoArgs()->andReturn($licenceService);
+        $licenceService->shouldReceive('getId')->withNoArgs()->once()->andReturn(null);
         $this->sut->shouldReceive('fetchPublicInquiryData')
             ->once()
             ->with(
@@ -132,6 +141,6 @@ final class AbstractPublicInquiryDataTest extends MockeryTestCase
         //  call & check
         $actual = $this->sut->fetchListOptions(null, true);
 
-        $this->assertEquals('EXPECT', $actual);
+        $this->assertSame('EXPECT', $actual);
     }
 }

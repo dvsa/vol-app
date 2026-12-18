@@ -25,7 +25,7 @@ final class NewTmUserTest extends MockeryTestCase
 {
     public function testMapFromResult(): void
     {
-        $this->assertEquals(['foo' => 'bar'], NewTmUser::mapFromResult(['foo' => 'bar']));
+        $this->assertSame(['foo' => 'bar'], NewTmUser::mapFromResult(['foo' => 'bar']));
     }
 
     public function testMapFormErrors(): void
@@ -55,9 +55,10 @@ final class NewTmUserTest extends MockeryTestCase
                         ]
                     ]
                 ]
-            );
+            )
+            ->andReturnNull();
 
-        $fm->shouldReceive('addCurrentErrorMessage')->once()->with('other-error');
+        $fm->shouldReceive('addCurrentErrorMessage')->once()->with('other-error')->andReturnNull();
 
         NewTmUser::mapFormErrors($form, $messages, $fm);
     }
