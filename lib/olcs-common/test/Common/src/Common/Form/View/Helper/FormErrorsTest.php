@@ -963,7 +963,13 @@ final class FormErrorsTest extends MockeryTestCase
             ->once()
             ->with('formErrorsParagraph')
             ->andReturn(null)
-            ->shouldReceive('getOption')->times(10)
+            ->shouldReceive('getOption')->with('shouldEscapeMessages')->twice()
+            ->andReturn(null)
+            ->shouldReceive('getOption')->with('short-label')->twice()
+            ->andReturn(null)
+            ->shouldReceive('getOption')->with('error-message')->twice()
+            ->andReturn(null)
+            ->shouldReceive('getOption')->with('error-anchor')->twice()
             ->andReturn(null)
             ->shouldReceive('getAttribute')->with('id')->twice()
             ->andReturn(null)
@@ -1153,10 +1159,8 @@ final class FormErrorsTest extends MockeryTestCase
 
     private function createView(): \Laminas\View\Renderer\RendererInterface
     {
-        $view = m::mock(\Laminas\View\Renderer\RendererInterface::class);
-        $view->shouldReceive('addTags')
-            ->andReturnUsing(static fn(string $message): string => (new \Common\View\Helper\AddTags())($message))
-            ->byDefault();
+        $view = new \Laminas\View\Renderer\PhpRenderer();
+        $view->getHelperPluginManager()->setService('addTags', new \Common\View\Helper\AddTags());
 
         return $view;
     }
