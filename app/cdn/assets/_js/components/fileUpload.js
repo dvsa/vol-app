@@ -79,7 +79,7 @@ OLCS.fileUpload = (function (document, $, undefined) {
       if (OLCS.modal.isVisible(true)) {
         OLCS.modal.updateBody(response.body);
       } else {
-        F.render(mainBodySelector, response.body);
+        F.renderPage(mainBodySelector, response);
       }
     });
 

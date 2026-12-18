@@ -98,7 +98,7 @@ class LvaOperatingCentre extends CommonOperatingCentre
                 $this->getUrl()->fromRoute('guides/guide', ['guide' => $guideName])
             ]
         );
-        $form->get('data')->get('guidance')->setValue($guidance);
+        $form->get('advertDetails')->get('guidance')->setValue($guidance);
 
         $valuesOptions = $radio->getValueOptions();
 

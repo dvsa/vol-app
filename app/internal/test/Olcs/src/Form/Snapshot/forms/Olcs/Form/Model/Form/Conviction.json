@@ -115,6 +115,7 @@
               },
               "type": "DateSelect",
               "options": {
+                "input_type": "Common\\InputFilter\\DateParts",
                 "label": "Offence date",
                 "create_empty_option": true,
                 "render_delimiters": false
@@ -130,6 +131,7 @@
                 "id": ""
               },
               "options": {
+                "input_type": "Common\\InputFilter\\DateParts",
                 "label": "Conviction date",
                 "create_empty_option": true,
                 "render_delimiters": false
@@ -328,8 +330,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],
@@ -416,6 +420,7 @@
       "birthDate": {
         "name": "birthDate",
         "required": false,
+        "type": "Common\\InputFilter\\OffenceDateOfBirth",
         "filters": [
           {
             "name": "DateSelectNullifier"
@@ -448,7 +453,10 @@
                   }
                 },
                 {
-                  "name": "\\Common\\Form\\Elements\\Validators\\DateNotInFuture"
+                  "name": "\\Dvsa\\Olcs\\Transfer\\Validators\\DateOfBirth",
+                  "options": {
+                    "format": "Y-m-d"
+                  }
                 }
               ]
             }
@@ -507,6 +515,7 @@
       "offenceDate": {
         "name": "offenceDate",
         "required": true,
+        "type": "Common\\InputFilter\\DateParts",
         "filters": [
           {
             "name": "Laminas\\Filter\\DateSelect",
@@ -546,6 +555,7 @@
       },
       "convictionDate": {
         "name": "convictionDate",
+        "type": "Common\\InputFilter\\DateParts",
         "filters": [
           {
             "name": "DateSelectNullifier"

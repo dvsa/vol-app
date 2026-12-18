@@ -49,9 +49,7 @@
             "spec": {
               "name": "uploadedFileCount",
               "options": {
-                "fieldset-attributes": {
-                  "id": "files"
-                }
+                "error-anchor": "evidence[files][file]"
               },
               "attributes": {
                 "required": false,
@@ -269,8 +267,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],

@@ -15,6 +15,7 @@ class BusinessDetails
 
     #[Form\Name('data')]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\BusinessDetails')]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $data;
 
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\RegisteredAddress')]
@@ -23,6 +24,7 @@ class BusinessDetails
 
     #[Form\Name('table')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\Table')]
+    #[Form\Options(['wrapperElement' => 'div'])]
     #[Form\Attributes(['id' => 'table'])]
     public $table;
 

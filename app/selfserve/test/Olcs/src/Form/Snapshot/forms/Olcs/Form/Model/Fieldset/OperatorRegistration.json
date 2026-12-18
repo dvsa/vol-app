@@ -30,7 +30,8 @@
           "id": "forename",
           "placeholder": "",
           "class": "medium",
-          "required": false
+          "required": false,
+          "autocomplete": "given-name"
         },
         "options": {
           "label": "first-name"
@@ -46,7 +47,8 @@
           "id": "familyName",
           "placeholder": "",
           "class": "medium",
-          "required": false
+          "required": false,
+          "autocomplete": "family-name"
         },
         "options": {
           "label": "last-name"
@@ -59,7 +61,8 @@
       "spec": {
         "name": "emailAddress",
         "attributes": {
-          "class": "long"
+          "class": "long",
+          "autocomplete": "email"
         },
         "options": {
           "label": "email-address"
@@ -129,7 +132,7 @@
         "options": {
           "label": "translate-to-welsh",
           "label_attributes": {
-            "class": "form-control form-control--checkbox form-control--confirm"
+            "class": "govuk-label govuk-checkboxes__label"
           },
           "checked_value": "Y",
           "unchecked_value": "N"
@@ -148,11 +151,12 @@
         "options": {
           "label": "user-registration.field.termsAgreed.label",
           "label_attributes": {
-            "class": "form-control form-control--checkbox form-control--confirm"
+            "class": "govuk-label govuk-checkboxes__label"
           },
           "checked_value": "Y",
           "unchecked_value": "N",
-          "must_be_value": "Y"
+          "must_be_value": "Y",
+          "error-message": "checkbox.error.terms"
         },
         "type": "\\Common\\Form\\Elements\\InputFilters\\SingleCheckbox"
       }

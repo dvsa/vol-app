@@ -70,7 +70,7 @@ final class CheckboxFieldsetPopulatorTest extends MockeryTestCase
             ->once()
             ->andReturnNull();
         $checkbox->shouldReceive('setLabelAttributes')
-            ->with(['class' => 'form-control form-control--checkbox form-control--advanced'])
+            ->with(['class' => 'govuk-label govuk-checkboxes__label'])
             ->once()
             ->andReturnNull();
         $checkbox->shouldReceive('setOptions')

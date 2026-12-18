@@ -14,17 +14,6 @@
           {
             "flags": [],
             "spec": {
-              "name": "rows",
-              "attributes": {
-                "required": "required",
-                "value": ""
-              },
-              "type": "Hidden"
-            }
-          },
-          {
-            "flags": [],
-            "spec": {
               "name": "table",
               "options": {
                 "label": "row"
@@ -45,6 +34,16 @@
           {
             "flags": [],
             "spec": {
+              "name": "rows",
+              "attributes": {
+                "value": ""
+              },
+              "type": "Hidden"
+            }
+          },
+          {
+            "flags": [],
+            "spec": {
               "name": "id",
               "attributes": {
                 "value": ""
@@ -55,7 +54,10 @@
         ],
         "fieldsets": [],
         "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "error-anchor": "add",
+          "wrapperElement": "div"
+        }
       }
     },
     {
@@ -63,7 +65,7 @@
       "spec": {
         "name": "dataTrafficArea",
         "attributes": {
-          "class": "traffic-area"
+          "class": "traffic-area govuk-!-margin-bottom-6"
         },
         "elements": [
           {
@@ -76,7 +78,10 @@
               },
               "options": {
                 "label": "application_operating-centres_authorisation.dataTrafficArea.label.new",
-                "hint": "markup-traffic-area-help",
+                "label_attributes": {
+                  "class": "legend"
+                },
+                "supplementary-content": "markup-traffic-area-help",
                 "value_options": [],
                 "empty_option": "Please Select",
                 "disable_inarray_validator": false
@@ -94,8 +99,9 @@
                 "label_attributes": {
                   "class": "legend"
                 },
-                "hint": "markup-traffic-area-help",
-                "hint-position": "below"
+                "supplementary-content": "markup-traffic-area-help",
+                "supplementary-content-position": "below",
+                "label-as-heading": true
               }
             }
           },
@@ -118,15 +124,19 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     },
     {
       "flags": [],
       "spec": {
         "name": "data",
-        "attributes": [],
+        "attributes": {
+          "class": "fieldset"
+        },
         "elements": [
           {
             "flags": [],
@@ -158,8 +168,7 @@
                     },
                     "type": "Text",
                     "options": {
-                      "label": "application_operating-centres_authorisation.data.totAuthHgvVehicles.hgvs-label",
-                      "hint-below-class": "govuk-hint govuk-body govuk-!-font-size-16 govuk-!-margin-top-2"
+                      "label": "application_operating-centres_authorisation.data.totAuthHgvVehicles.hgvs-label"
                     }
                   }
                 }
@@ -168,7 +177,11 @@
               "options": {
                 "label": "application_operating-centres_authorisation.data.totAuthHgvVehiclesFieldset.hgvs-label",
                 "hint": "markup-operating-centres-authorisation",
-                "hint-position": "below"
+                "hint-position": "below",
+                "hint-wrapper-element": "div",
+                "hint-for": "totAuthHgvVehicles",
+                "wrapperElement": "div",
+                "label-as-heading": true
               },
               "type": "Laminas\\Form\\Fieldset"
             }
@@ -200,7 +213,9 @@
               ],
               "fieldsets": [],
               "options": {
-                "label": "application_operating-centres_authorisation.data.totAuthLgvVehiclesFieldset.label"
+                "label": "application_operating-centres_authorisation.data.totAuthLgvVehiclesFieldset.label",
+                "wrapperElement": "div",
+                "label-as-heading": true
               },
               "type": "Laminas\\Form\\Fieldset"
             }
@@ -231,7 +246,9 @@
               ],
               "fieldsets": [],
               "options": {
-                "label": "application_operating-centres_authorisation.data.totAuthTrailersFieldset.label"
+                "label": "application_operating-centres_authorisation.data.totAuthTrailersFieldset.label",
+                "wrapperElement": "div",
+                "label-as-heading": true
               },
               "type": "Laminas\\Form\\Fieldset"
             }
@@ -259,13 +276,17 @@
               ],
               "fieldsets": [],
               "options": {
-                "label": "application_operating-centres_authorisation.data.totCommunityLicencesFieldset.label"
+                "label": "application_operating-centres_authorisation.data.totCommunityLicencesFieldset.label",
+                "wrapperElement": "div",
+                "label-as-heading": true
               },
               "type": "Laminas\\Form\\Fieldset"
             }
           }
         ],
-        "options": [],
+        "options": {
+          "wrapperElement": "div"
+        },
         "type": "Laminas\\Form\\Fieldset"
       }
     },
@@ -324,8 +345,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],
@@ -334,21 +357,6 @@
   },
   "type": "Common\\Form\\Form",
   "input_filter": {
-    "table": {
-      "rows": {
-        "name": "rows",
-        "required": true,
-        "validators": [
-          {
-            "name": "Common\\Form\\Elements\\Validators\\TableRequiredValidator",
-            "options": {
-              "label": "record"
-            }
-          }
-        ]
-      },
-      "type": "Laminas\\InputFilter\\InputFilter"
-    },
     "dataTrafficArea": {
       "enforcementArea": {
         "name": "enforcementArea",
@@ -364,9 +372,7 @@
           "validators": [
             {
               "name": "Digits",
-              "options": {
-                "break_chain_on_failure": true
-              }
+              "break_chain_on_failure": true
             },
             {
               "name": "Between",
@@ -394,9 +400,7 @@
           "validators": [
             {
               "name": "Digits",
-              "options": {
-                "break_chain_on_failure": true
-              }
+              "break_chain_on_failure": true
             },
             {
               "name": "Between",
@@ -423,7 +427,8 @@
           "required": true,
           "validators": [
             {
-              "name": "Digits"
+              "name": "Digits",
+              "break_chain_on_failure": true
             },
             {
               "name": "Between",
@@ -449,7 +454,8 @@
           "name": "totCommunityLicences",
           "validators": [
             {
-              "name": "Digits"
+              "name": "Digits",
+              "break_chain_on_failure": true
             },
             {
               "name": "Between",

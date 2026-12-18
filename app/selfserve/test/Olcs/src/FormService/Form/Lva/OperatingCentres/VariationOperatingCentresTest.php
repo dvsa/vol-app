@@ -7,16 +7,12 @@ namespace OlcsTest\FormService\Form\Lva\OperatingCentres;
 use Common\Form\Element\DynamicMultiCheckbox;
 use Common\Form\Element\DynamicRadio;
 use Common\Form\Element\DynamicSelect;
-use Common\Form\Elements\Validators\TableRequiredValidator;
 use Common\Service\Helper\TranslationHelperService;
 use Common\Service\Translator\TranslationLoader;
 use Laminas\Form\ElementInterface;
 use Laminas\I18n\Translator\LoaderPluginManager;
-use Laminas\InputFilter\InputFilterInterface;
-use Laminas\InputFilter\InputInterface;
 use Laminas\Mvc\Service\ServiceManagerConfig;
 use Laminas\ServiceManager\ServiceManager;
-use Laminas\Validator\ValidatorChain;
 use Olcs\FormService\Form\Lva\OperatingCentres\VariationOperatingCentres;
 use Common\FormService\FormServiceManager;
 use Common\Service\Table\TableBuilder;
@@ -228,28 +224,6 @@ final class VariationOperatingCentresTest extends MockeryTestCase
                     ->andReturnNull()
                     ->getMock()
             );
-
-        $inputFilterMock = m::mock(InputFilterInterface::class);
-        $tableInputMock = m::mock(InputInterface::class);
-        $rowsInputMock = m::mock(InputInterface::class);
-        $validatorChainMock = m::mock(ValidatorChain::class);
-
-        // Set up the input filter mock to return table input and rows input mocks
-        $inputFilterMock->expects('get')->with('table')->andReturn($tableInputMock);
-        $tableInputMock->shouldAllowMockingMethod('get')->expects('get')->with('rows')->andReturn($rowsInputMock);
-
-        // Set up the rows input mock to return the validator chain mock
-        $rowsInputMock->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChainMock);
-
-        // Mock the behavior of the validator chain
-        // For simplicity, assuming no validators are initially present
-        $validatorChainMock->expects('getValidators')->withNoArgs()->andReturn([]);
-
-        // Expect the attach method to be called with an instance of TableRequiredValidator
-        $validatorChainMock->expects('attach')->with(m::type(TableRequiredValidator::class))->andReturnNull();
-
-        // Mock the form to return the input filter mock
-        $this->form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilterMock);
 
         $form = $this->sut->getForm($params);
         $this->assertSame($this->form, $form);

@@ -12,18 +12,27 @@ class TransportManagerDetails
 {
     #[Form\Name('details')]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\TransportManager\Details')]
+    #[Form\Attributes(['class' => 'fieldset'])]
+    #[Form\Options(['wrapperElement' => 'div'])]
     #[Form\Flags(['priority' => -10])]
     public $details;
 
     #[Form\Name('homeAddress')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\Address')]
-    #[Form\Options(['label' => 'lva-tm-details-details-homeAddress', 'label_attributes' => ['id' => 'homeAddress']])]
+    #[Form\Options([
+        'label' => 'lva-tm-details-details-homeAddress',
+        'label_attributes' => ['id' => 'homeAddress'],
+        'address_type' => 'postcode.type.home',
+    ])]
     #[Form\Flags(['priority' => -20])]
     public $homeAddress;
 
     #[Form\Name('workAddress')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\Address')]
-    #[Form\Options(['label' => 'lva-tm-details-details-workAddress'])]
+    #[Form\Options([
+        'label' => 'lva-tm-details-details-workAddress',
+        'address_type' => 'postcode.type.work',
+    ])]
     #[Form\Flags(['priority' => -30])]
     public $workAddress;
 
@@ -35,12 +44,16 @@ class TransportManagerDetails
 
     #[Form\Name('otherEmployments')]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\TransportManager\OtherEmployments')]
+    #[Form\Attributes(['class' => 'table__form fieldset'])]
     #[Form\Flags(['priority' => -50])]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $otherEmployments;
 
     #[Form\Name('previousHistory')]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\TransportManager\PreviousHistory')]
+    #[Form\Attributes(['class' => 'table__form fieldset'])]
     #[Form\Flags(['priority' => -60])]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $previousHistory;
 
     #[Form\Name('form-actions')]

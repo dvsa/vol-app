@@ -66,7 +66,7 @@
               "name": "convictions",
               "attributes": {
                 "id": "previousConvictions",
-                "class": "help__text help__text--removePadding"
+                "class": "help__text help__text--removePadding fieldset"
               },
               "elements": [
                 {
@@ -112,7 +112,9 @@
               ],
               "fieldsets": [],
               "type": "Laminas\\Form\\Fieldset",
-              "options": []
+              "options": {
+                "wrapperElement": "div"
+              }
             }
           },
           {
@@ -123,7 +125,7 @@
               "name": "previousLicences",
               "attributes": {
                 "id": "previousLicences",
-                "class": "help__text help__text--removePadding"
+                "class": "help__text help__text--removePadding fieldset"
               },
               "elements": [
                 {
@@ -169,7 +171,9 @@
               ],
               "fieldsets": [],
               "type": "Laminas\\Form\\Fieldset",
-              "options": []
+              "options": {
+                "wrapperElement": "div"
+              }
             }
           }
         ],

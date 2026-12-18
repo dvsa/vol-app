@@ -23,21 +23,21 @@ class RegisterConsultantAccount
     #[Form\Validator('Olcs\Form\Validator\UniqueConsultantDetails')]
     public $loginId = null;
 
-    #[Form\Attributes(['id' => 'forename', 'placeholder' => '', 'class' => 'medium', 'required' => false])]
+    #[Form\Attributes(['id' => 'forename', 'placeholder' => '', 'class' => 'medium', 'required' => false, 'autocomplete' => 'given-name'])]
     #[Form\Options(['label' => 'first-name'])]
     #[Form\Type('Text')]
     #[Form\Filter('Laminas\Filter\StringTrim')]
     #[Form\Validator('Laminas\Validator\StringLength', options: ['max' => 35])]
     public $forename = null;
 
-    #[Form\Attributes(['id' => 'familyName', 'placeholder' => '', 'class' => 'medium', 'required' => false])]
+    #[Form\Attributes(['id' => 'familyName', 'placeholder' => '', 'class' => 'medium', 'required' => false, 'autocomplete' => 'family-name'])]
     #[Form\Options(['label' => 'last-name'])]
     #[Form\Type('Text')]
     #[Form\Filter('Laminas\Filter\StringTrim')]
     #[Form\Validator('Laminas\Validator\StringLength', options: ['max' => 35])]
     public $familyName = null;
 
-    #[Form\Attributes(['class' => 'long'])]
+    #[Form\Attributes(['class' => 'long', 'autocomplete' => 'email'])]
     #[Form\Options(['label' => 'email-address', 'hint' => 'user-registration.field.consultant-email.hint'])]
     #[Form\Type('Text')]
     #[Form\Filter('Laminas\Filter\StringTrim')]
@@ -53,12 +53,12 @@ class RegisterConsultantAccount
     public $emailConfirm = null;
 
     #[Form\Attributes(['id' => 'translateToWelsh', 'placeholder' => ''])]
-    #[Form\Options(['label' => 'translate-to-welsh', 'label_attributes' => ['class' => 'form-control form-control--checkbox form-control--confirm'], 'checked_value' => 'Y', 'unchecked_value' => 'N'])]
+    #[Form\Options(['label' => 'translate-to-welsh', 'label_attributes' => ['class' => 'govuk-label govuk-checkboxes__label'], 'checked_value' => 'Y', 'unchecked_value' => 'N'])]
     #[Form\Type('OlcsCheckbox')]
     public $translateToWelsh = null;
 
     #[Form\Attributes(['id' => 'termsAgreed', 'placeholder' => ''])]
-    #[Form\Options(['label' => 'user-registration.field.termsAgreed.label', 'label_attributes' => ['class' => 'form-control form-control--checkbox form-control--confirm'], 'checked_value' => 'Y', 'unchecked_value' => 'N', 'must_be_value' => 'Y'])]
+    #[Form\Options(['label' => 'user-registration.field.termsAgreed.label', 'label_attributes' => ['class' => 'govuk-label govuk-checkboxes__label'], 'checked_value' => 'Y', 'unchecked_value' => 'N', 'must_be_value' => 'Y', 'error-message' => 'checkbox.error.terms'])]
     #[Form\Type('\Common\Form\Elements\InputFilters\SingleCheckbox')]
     public $termsAgreed = null;
 }

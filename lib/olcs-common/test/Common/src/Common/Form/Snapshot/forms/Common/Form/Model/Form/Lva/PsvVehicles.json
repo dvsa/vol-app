@@ -10,7 +10,9 @@
       "flags": [],
       "spec": {
         "name": "data",
-        "attributes": [],
+        "attributes": {
+          "class": "fieldset"
+        },
         "elements": [
           {
             "flags": [],
@@ -47,7 +49,9 @@
         ],
         "fieldsets": [],
         "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        }
       }
     },
     {
@@ -99,7 +103,9 @@
         ],
         "fieldsets": [],
         "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        }
       }
     },
     {
@@ -117,7 +123,7 @@
                 "unchecked_value": "N",
                 "label": "licence.vehicles-trailers.share-info",
                 "label_attributes": {
-                  "class": "form-control form-control--checkbox form-control--advanced",
+                  "class": "govuk-label govuk-checkboxes__label",
                   "id": "label-shareInfo"
                 }
               },
@@ -127,7 +133,9 @@
         ],
         "fieldsets": [],
         "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        }
       }
     },
     {
@@ -185,8 +193,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],

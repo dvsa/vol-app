@@ -13,6 +13,7 @@ use Common\Form\Elements\Types\Table;
 use Common\Form\Elements\Types\TermsBox;
 use Common\Form\Elements\Types\TrafficAreaSet;
 use Common\Form\Elements\Validators\Messages\FormElementMessageFormatter;
+use Common\Form\Model\Form\Lva\Fieldset\TrafficArea;
 use Common\Form\View\Helper\FormElement;
 use Common\Form\View\Helper\FormElementErrors;
 use Common\Form\View\Helper\FormPlainText;
@@ -93,7 +94,7 @@ final class FormElementTest extends m\Adapter\Phpunit\MockeryTestCase
         echo $viewHelper($this->element, 'formCollection', '/');
 
         $this->expectOutputRegex(
-            '/^<p class="hint">(.*)<\/p><input type="text" name="(.*)" class="(.*)" id="(.*)" value="(.*)">$/'
+            '/^<p id="test-hint" class="hint govuk-hint">(.*)<\/p><input type="text" name="(.*)" class="(.*)" id="(.*)" aria-describedby="test-hint" value="(.*)">$/'
         );
     }
 
@@ -366,7 +367,7 @@ final class FormElementTest extends m\Adapter\Phpunit\MockeryTestCase
         $markup = $viewHelper($this->element, 'formCollection', '/');
 
         $this->assertSame(
-            '<div class="label">&lt;ABC&gt;</div><div class="hint">Hint</div>',
+            '<div class="label" aria-describedby="test-hint">&lt;ABC&gt;</div><div id="test-hint" class="hint govuk-hint">Hint</div>',
             $markup
         );
     }
@@ -400,9 +401,55 @@ final class FormElementTest extends m\Adapter\Phpunit\MockeryTestCase
         $markup = $viewHelper($this->element, 'formCollection', '/');
 
         $this->assertSame(
-            '<p class="hint">Hint</p><div class="label">ABC</div>',
+            '<p id="test-hint" class="hint govuk-hint">Hint</p><div class="label" aria-describedby="test-hint">ABC</div>',
             $markup
         );
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('trafficAreaVariants')]
+    public function testTrafficAreaSupplementaryContentIsNotAHint(
+        string $property,
+        string $type,
+        string $expectedContent
+    ): void {
+        $options = (new \ReflectionProperty(TrafficArea::class, $property))
+            ->getAttributes(\Laminas\Form\Annotation\Options::class)[0]
+            ->newInstance()
+            ->getOptions();
+        $this->prepareElement($type, array_merge(['hint' => null], $options));
+        $this->element->setValue('Eastern');
+        if ($property === 'trafficArea') {
+            $this->element->setValueOptions(['Eastern' => 'Eastern']);
+        }
+
+        $viewHelper = $this->prepareViewHelper(['markup-traffic-area-help' => '<p><a href="/guide">More</a></p>']);
+        $markup = $viewHelper($this->element, 'formCollection', '/');
+
+        $this->assertStringContainsString($expectedContent, $markup);
+        $this->assertStringNotContainsString('-hint', $markup);
+        $this->assertStringNotContainsString('aria-describedby', $markup);
+        $this->assertStringNotContainsString('class="hint', $markup);
+    }
+
+    public static function trafficAreaVariants(): array
+    {
+        return [
+            'select' => ['trafficArea', 'Select', '<p><a href="/guide">More</a></p><select'],
+            'set' => ['trafficAreaSet', TrafficAreaSet::class, '<div class="label">Eastern</div><p><a href="/guide">More</a></p>'],
+        ];
+    }
+
+    public function testSupplementaryContentDoesNotReplaceErrorDescription(): void
+    {
+        $this->prepareElement('Select', ['hint' => null, 'supplementary-content' => '<p>More</p>']);
+        $this->element->setMessages(['Message 1']);
+        $viewHelper = $this->prepareViewHelper();
+
+        $markup = $viewHelper($this->element, 'formCollection', '/');
+
+        $this->assertStringContainsString('<p>More</p>', $markup);
+        $this->assertStringContainsString('aria-describedby="test-error"', $markup);
+        $this->assertStringNotContainsString('-hint', $markup);
     }
 
     /**
@@ -486,9 +533,9 @@ final class FormElementTest extends m\Adapter\Phpunit\MockeryTestCase
         $markup = $viewHelper($this->element, 'formCollection', '/');
 
         $expected = '<ul class="attach-action__list"><li class="attach-action"><label class="attach-action__label"> '
-            . '<input type="file" name="test" class="class&#x20;attach-action__input" id="test">'
+            . '<input type="file" name="test" class="class&#x20;attach-action__input" id="test" aria-describedby="test-hint">'
             . '</label>'
-            . '<p class="attach-action__hint">Hint</p></li></ul>';
+            . '<p id="test-hint" class="attach-action__hint">Hint</p></li></ul>';
 
         $this->assertSame(
             $expected,
@@ -508,14 +555,27 @@ final class FormElementTest extends m\Adapter\Phpunit\MockeryTestCase
         $markup = $viewHelper($this->element, 'formCollection', '/');
 
         $expected = '<ul class="attach-action__list"><li class="attach-action"><label class="attach-action__label"> '
-            . '<input type="file" name="test" class="&#x20;attach-action__input" id="test">'
+            . '<input type="file" name="test" class="&#x20;attach-action__input" id="test" aria-describedby="test-hint">'
             . '</label>'
-            . '<p class="attach-action__hint">Hint</p></li></ul>';
+            . '<p id="test-hint" class="attach-action__hint">Hint</p></li></ul>';
 
         $this->assertSame(
             $expected,
             $markup
         );
+    }
+
+    public function testAttachFilesButtonDisplaysItsError(): void
+    {
+        $this->prepareElement(AttachFilesButton::class);
+        $this->element->setMessages(['missing' => 'Upload the advert']);
+        $markup = $this->prepareViewHelper()($this->element, 'formCollection', '/');
+        $document = new \DOMDocument();
+        $document->loadHTML($markup);
+        $xpath = new \DOMXPath($document);
+
+        self::assertSame(1, $xpath->query('//*[@id="test-error" and contains(text(), "Upload the advert")]')->length);
+        self::assertSame('test-hint test-error', $xpath->evaluate('string(//input[@id="test"]/@aria-describedby)'));
     }
 
     public function testRenderHintBelow(): void
@@ -527,8 +587,8 @@ final class FormElementTest extends m\Adapter\Phpunit\MockeryTestCase
         $output = $viewHelper($this->element, 'formCollection', '/');
 
         $this->assertSame(
-            '<p class="hint">Hint</p><input type="text" name="test" class="class" id="test" value="">'
-            . '<div class="hint">HINT BELOW</div>',
+            '<p id="test-hint" class="hint govuk-hint">Hint</p><input type="text" name="test" class="class" id="test" aria-describedby="test-hint" value="">'
+            . '<div id="test-hint-below" class="hint govuk-hint">HINT BELOW</div>',
             $output
         );
     }
@@ -549,7 +609,7 @@ final class FormElementTest extends m\Adapter\Phpunit\MockeryTestCase
         // Assert
         $this->assertSame(
             sprintf(
-                '<p class="A_CSS_CLASS">Hint</p><input type="text" name="test" class="class" id="test" value=""><div class="%s">%s</div>',
+                '<p id="test-hint" class="A_CSS_CLASS">Hint</p><input type="text" name="test" class="class" id="test" aria-describedby="test-hint" value=""><div id="test-hint-below" class="%s">%s</div>',
                 static::A_CUSTOM_CSS_CLASS,
                 static::A_HINT
             ),
@@ -573,7 +633,7 @@ final class FormElementTest extends m\Adapter\Phpunit\MockeryTestCase
         // Assert
         $this->assertSame(
             sprintf(
-                '<p class="hint">Hint</p><input type="text" name="test" class="class" id="test" value=""><div class="%s">%s</div>',
+                '<p id="test-hint" class="hint govuk-hint">Hint</p><input type="text" name="test" class="class" id="test" aria-describedby="test-hint" value=""><div id="test-hint-below" class="%s">%s</div>',
                 static::A_CUSTOM_CSS_CLASS,
                 static::A_HINT
             ),
@@ -590,9 +650,37 @@ final class FormElementTest extends m\Adapter\Phpunit\MockeryTestCase
         $markup = $viewHelper($this->element, 'formCollection', '/');
 
         $this->assertSame(
-            '<p class="hint">Hint</p><p class="govuk-error-message"><span class="govuk-visually-hidden">Error:</span>Message 1</p><input type="text" name="test" class="class&#x20;error__input" id="test" value="">',
+            '<p id="test-hint" class="hint govuk-hint">Hint</p><p class="govuk-error-message" id="test-error"><span class="govuk-visually-hidden">Error:</span>Message 1</p><input type="text" name="test" class="class&#x20;error__input" id="test" aria-describedby="test-hint&#x20;test-error" value="">',
             $markup
         );
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('existingDescriptionsProvider')]
+    public function testHintAndErrorIdsAreMergedWithExistingDescriptions(?string $existingDescription): void
+    {
+        $this->prepareElement();
+        $this->element->setAttribute('aria-describedby', $existingDescription);
+        $this->element->setMessages(['Message 1']);
+        $viewHelper = $this->prepareViewHelper();
+
+        $viewHelper($this->element, 'formCollection', '/');
+        $markup = $viewHelper($this->element, 'formCollection', '/');
+
+        $expected = $existingDescription === null ? 'test-hint test-error' : 'existing test-hint test-error';
+        $this->assertSame($expected, $this->element->getAttribute('aria-describedby'));
+        $this->assertStringContainsString(
+            'aria-describedby="' . $expected . '"',
+            html_entity_decode($markup, ENT_QUOTES, 'UTF-8')
+        );
+    }
+
+    public static function existingDescriptionsProvider(): array
+    {
+        return [
+            'no existing descriptions' => [null],
+            'existing description' => ['existing'],
+            'whitespace and duplicates' => [" existing\t existing\n test-hint test-error "],
+        ];
     }
 
     private function prepareViewHelper(array|null $translateMap = null): FormElement
@@ -624,6 +712,7 @@ final class FormElementTest extends m\Adapter\Phpunit\MockeryTestCase
 
         $helpers = new HelperPluginManager($container);
         $helpers->setService('formtext', new Helper\FormText());
+        $helpers->setService('formselect', new Helper\FormSelect());
         $helpers->setService('formfile', new Helper\FormFile());
         $helpers->setService('translate', $translateHelper);
         $helpers->setService('form_plain_text', $plainTextService);

@@ -42,7 +42,7 @@
         "options": {
           "label": "knowledge-experience-olat.label",
           "label_attributes": {
-            "class": "form-control form-control--checkbox form-control--advanced"
+            "class": "govuk-label govuk-checkboxes__label"
           },
           "checked_value": "Y",
           "unchecked_value": "N",
@@ -99,9 +99,7 @@
             "spec": {
               "name": "uploadedFileCount",
               "options": {
-                "fieldset-attributes": {
-                  "id": "files"
-                }
+                "error-anchor": "evidence[files][file]"
               },
               "attributes": {
                 "required": false,
@@ -321,8 +319,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],

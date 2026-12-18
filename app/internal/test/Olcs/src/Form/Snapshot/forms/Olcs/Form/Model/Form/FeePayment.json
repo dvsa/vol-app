@@ -76,6 +76,7 @@
               },
               "type": "DateSelect",
               "options": {
+                "input_type": "Olcs\\InputFilter\\FeePaymentDate",
                 "short-label": "fees.receipt_date",
                 "label": "fees.receipt_date",
                 "label_attributes": {
@@ -143,6 +144,7 @@
                 "required": false
               },
               "options": {
+                "input_type": "Olcs\\InputFilter\\FeePaymentDate",
                 "short-label": "fees.cheque_date",
                 "label": "fees.cheque_date",
                 "label_attributes": {
@@ -362,10 +364,7 @@
             "spec": {
               "name": "searchPostcode",
               "options": {
-                "label": "Postcode search",
-                "label_attributes": {
-                  "class": "form-element__label"
-                }
+                "wrapperElement": "div"
               },
               "type": "Common\\Form\\Elements\\Types\\PostcodeSearch"
             }
@@ -418,8 +417,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],
@@ -471,6 +472,7 @@
       "receiptDate": {
         "name": "receiptDate",
         "required": true,
+        "type": "Olcs\\InputFilter\\FeePaymentDate",
         "filters": [
           {
             "name": "DateSelect",
@@ -607,6 +609,7 @@
       "chequeDate": {
         "name": "chequeDate",
         "required": true,
+        "type": "Olcs\\InputFilter\\FeePaymentDate",
         "filters": [
           {
             "name": "DateSelect",
@@ -648,12 +651,7 @@
                   "name": "\\Common\\Form\\Elements\\Validators\\ChequeDate"
                 },
                 {
-                  "name": "\\Common\\Form\\Elements\\Validators\\DateNotInFuture",
-                  "options": {
-                    "messageTemplates": {
-                      "inFuture": "Cheque date cannot be in the future"
-                    }
-                  }
+                  "name": "\\Common\\Form\\Elements\\Validators\\DateNotInFuture"
                 }
               ]
             }

@@ -270,6 +270,7 @@
     "birthDate": {
       "name": "birthDate",
       "required": true,
+      "type": "Common\\InputFilter\\PersonDateOfBirth",
       "filters": [
         {
           "name": "DateSelectNullifier"
@@ -289,7 +290,10 @@
           "name": "\\Laminas\\Validator\\NotEmpty"
         },
         {
-          "name": "\\Common\\Form\\Elements\\Validators\\DateNotInFuture"
+          "name": "\\Dvsa\\Olcs\\Transfer\\Validators\\DateOfBirth",
+          "options": {
+            "format": "Y-m-d"
+          }
         }
       ]
     },

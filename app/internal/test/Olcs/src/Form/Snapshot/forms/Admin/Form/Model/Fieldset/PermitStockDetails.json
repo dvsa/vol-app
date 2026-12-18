@@ -200,7 +200,7 @@
           "unchecked_value": "0",
           "label": "Hidden from Self Serve?",
           "label_attributes": {
-            "class": "form-control form-control--checkbox form-control--advanced"
+            "class": "govuk-label govuk-checkboxes__label"
           },
           "must_be_value": "1"
         },
@@ -247,6 +247,7 @@
     "validFrom": {
       "name": "validFrom",
       "required": false,
+      "type": "Admin\\InputFilter\\PermitStockDate",
       "filters": [
         {
           "name": "DateSelectNullifier"
@@ -267,6 +268,7 @@
     "validTo": {
       "name": "validTo",
       "required": false,
+      "type": "Admin\\InputFilter\\PermitStockDate",
       "filters": [
         {
           "name": "DateSelectNullifier"

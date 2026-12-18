@@ -79,6 +79,7 @@
             "spec": {
               "name": "actionDate",
               "options": {
+                "input_type": "Common\\InputFilter\\DateParts",
                 "label": "tasks.data.actionDate",
                 "create_empty_option": true,
                 "render_delimiters": false,
@@ -301,8 +302,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],
@@ -314,6 +317,7 @@
     "details": {
       "actionDate": {
         "name": "actionDate",
+        "type": "Common\\InputFilter\\DateParts",
         "validators": [
           {
             "name": "\\Common\\Validator\\Date"

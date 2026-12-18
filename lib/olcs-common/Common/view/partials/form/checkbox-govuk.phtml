@@ -1,0 +1,23 @@
+<?php
+/** @var Laminas\Form\Element\Checkbox $element */
+$element = $this->element;
+$id = $element->getAttribute('id');
+?>
+<?php if ($element->getOption('render-form-group') !== false) { ?>
+<div class="govuk-form-group">
+<?php } ?>
+    <div class="govuk-checkboxes app-checkboxes--single<?= $this->small ? ' govuk-checkboxes--small' : '' ?>" data-module="govuk-checkboxes">
+        <div class="govuk-checkboxes__item">
+            <?= $this->input ?>
+            <?= $this->formLabel($element, $this->translate($element->getLabel())) ?>
+        </div>
+        <?php if ($this->content) { ?>
+            <div class="govuk-checkboxes__conditional<?= $element->isChecked() ? '' : ' govuk-checkboxes__conditional--hidden' ?> help__text"
+                 id="<?= $this->escapeHtmlAttr($id) ?>-hidden">
+                <?= $this->partial($this->content, ['data' => $this->data]) ?>
+            </div>
+        <?php } ?>
+    </div>
+<?php if ($element->getOption('render-form-group') !== false) { ?>
+</div>
+<?php } ?>

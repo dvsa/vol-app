@@ -5,8 +5,12 @@ declare(strict_types=1);
 namespace Common\Form\Elements\Validators\Messages;
 
 use Laminas\Form\ElementInterface;
+use Laminas\Form\Element\Checkbox;
 use Laminas\I18n\Translator\TranslatorInterface;
+use Laminas\Validator\NotEmpty;
 use Common\Helper\Str;
+use Dvsa\Olcs\Transfer\Validators\DateNotInFuture;
+use Dvsa\Olcs\Transfer\Validators\DateOfBirth;
 
 /**
  * @see FormElementMessageFormatterFactory
@@ -57,8 +61,21 @@ class FormElementMessageFormatter
      */
     public function formatElementMessage(ElementInterface $element, $message, mixed $messageKey = null): string
     {
+        if (
+            $element instanceof Checkbox
+            && $messageKey === NotEmpty::IS_EMPTY
+            && $element->getOption('not_checked_message')
+        ) {
+            $defaultMessage = (new NotEmpty())->getMessageTemplates()[NotEmpty::IS_EMPTY];
+            if ($message === $defaultMessage || $message === $this->translator->translate($defaultMessage)) {
+                $message = $element->getOption('not_checked_message');
+            }
+        }
+
         $label = $this->getElementShortLabel($element);
-        if ($label === '' || $label === '0') {
+        if ($this->isPastDateMessage($messageKey, $message)) {
+            $message = $this->translator->translate($message);
+        } elseif ($label === '' || $label === '0' || str_contains($message, self::FIELD_LABEL_PLACEHOLDER)) {
             $message = $this->replaceDefaultValidationMessages($element, $messageKey, $message);
             $message = $this->translator->translate($message);
             $message = $this->replaceMessageVariables($element, $message);
@@ -77,6 +94,21 @@ class FormElementMessageFormatter
         }
 
         return ucfirst($message);
+    }
+
+    private function isPastDateMessage(mixed $messageKey, string $message): bool
+    {
+        if ($messageKey !== DateNotInFuture::IN_FUTURE) {
+            return false;
+        }
+
+        foreach ([DateNotInFuture::MESSAGE_IN_FUTURE, DateOfBirth::MESSAGE_IN_FUTURE] as $key) {
+            if ($message === $key || $message === $this->translator->translate($key)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -137,7 +169,7 @@ class FormElementMessageFormatter
 
     protected function getFieldLabelForElement(ElementInterface $element): string
     {
-        $label = $element->getLabel();
+        $label = $element->getLabel() ?: $element->getOption('validation-label');
         if (! is_string($label)) {
             return '';
         }

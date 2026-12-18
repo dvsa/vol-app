@@ -5,9 +5,7 @@ declare(strict_types=1);
 namespace OlcsTest\FormService\Form\Lva\OperatingCentres;
 
 use Laminas\Form\ElementInterface;
-use Laminas\InputFilter\InputFilter;
 use Laminas\ServiceManager\ServiceLocatorInterface;
-use Laminas\Validator\ValidatorChain;
 use Olcs\FormService\Form\Lva\OperatingCentres\ApplicationOperatingCentres;
 use Common\Form\Elements\Types\Table;
 use Common\FormService\FormServiceManager;
@@ -74,8 +72,8 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
             'isPsv' => false,
             'trafficArea' => null,
             'niFlag' => null,
-            'possibleTrafficAreas' => 'POSSIBLE_TRAFFIC_AREAS',
-            'possibleEnforcementAreas' => 'POSSIBLE_ENFORCEMENT_AREAS',
+            'possibleTrafficAreas' => ['T' => 'Traffic area'],
+            'possibleEnforcementAreas' => ['E' => 'Enforcement area'],
             'licenceType' => ['id' => RefData::LICENCE_TYPE_STANDARD_INTERNATIONAL],
             'vehicleType' => ['id' => RefData::APP_VEHICLE_TYPE_MIXED],
             'totAuthLgvVehicles' => 0,
@@ -83,28 +81,56 @@ final class ApplicationOperatingCentresTest extends MockeryTestCase
 
         $this->mockPopulateFormTable([]);
 
-        $mockTaElement = m::mock(ElementInterface::class);
+        $mockTaElement = m::mock(Fieldset::class);
         $this->form->shouldReceive('get')->with('dataTrafficArea')->once()->andReturn($mockTaElement);
 
-        $validatorChain = m::mock(ValidatorChain::class);
-        $validatorChain->expects('attach')->andReturnNull();
-        $validatorChain->expects('getValidators')->withNoArgs()->andReturn([]);
+        $get = m::mock(\Laminas\Form\Element\Select::class);
+        $mockTaElement->shouldReceive('get')->with('trafficArea')->once()->andReturn($get);
+        $mockTaElement->shouldReceive('get')->with('enforcementArea')->once()->andReturn($get);
+        $get->shouldReceive('setValueOptions')->with(['T' => 'Traffic area'])->once()->andReturnSelf();
+        $mockTaElement->shouldReceive('remove')->with('trafficAreaSet')->once()->andReturnNull();
 
-        $inputFilter = m::mock(InputFilter::class);
-        $inputFilter->shouldReceive('get')->twice()->andReturnSelf();
-        $inputFilter->shouldAllowMockingMethod('getValidatorChain')->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChain);
-
-        $this->form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
-
-        $get = m::mock();
-        $mockTaElement->shouldAllowMockingMethod('get')->shouldReceive('get')->withAnyArgs()->twice()->andReturn($get);
-        $get->shouldReceive('setValueOptions')->with('POSSIBLE_TRAFFIC_AREAS')->once()->andReturnNull();
-        $mockTaElement->shouldAllowMockingMethod('remove')->shouldReceive('remove')->with('trafficAreaSet')->once()->andReturnNull();
-
-        $get->shouldReceive('setValueOptions')->with('POSSIBLE_ENFORCEMENT_AREAS')->once()->andReturnNull();
+        $get->shouldReceive('setValueOptions')->with(['E' => 'Enforcement area'])->once()->andReturnSelf();
 
         $form = $this->sut->getForm($params);
         $this->assertSame($this->form, $form);
+    }
+
+    public function testNorthernIrelandSetTrafficAreaHasNoSupplementaryContent(): void
+    {
+        $params = [
+            'operatingCentres' => [],
+            'canHaveSchedule41' => false,
+            'canHaveCommunityLicences' => true,
+            'isPsv' => false,
+            'trafficArea' => ['id' => RefData::NORTHERN_IRELAND_TRAFFIC_AREA_CODE, 'name' => 'Northern Ireland'],
+            'niFlag' => 'Y',
+            'possibleEnforcementAreas' => ['N' => 'Northern Ireland'],
+            'licenceType' => ['id' => RefData::LICENCE_TYPE_STANDARD_INTERNATIONAL],
+            'vehicleType' => ['id' => RefData::APP_VEHICLE_TYPE_MIXED],
+            'totAuthLgvVehicles' => 0,
+        ];
+        $this->mockPopulateFormTable([]);
+
+        $trafficAreaSet = m::mock(ElementInterface::class);
+        $trafficAreaSet->shouldReceive('setOption')->with('supplementary-content', null)->once()->andReturnSelf();
+        $trafficAreaSet->shouldReceive('setValue')->with('Northern Ireland')->once()->andReturnSelf();
+        $enforcementArea = m::mock(\Laminas\Form\Element\Select::class);
+        $enforcementArea->shouldReceive('setValueOptions')->with(['N' => 'Northern Ireland'])->once()->andReturnSelf();
+
+        $fieldset = m::mock(Fieldset::class);
+        $fieldset->shouldReceive('get')->with('trafficAreaSet')->twice()->andReturn($trafficAreaSet);
+        $fieldset->shouldReceive('get')->with('enforcementArea')->once()->andReturn($enforcementArea);
+        $this->form->shouldReceive('get')->with('dataTrafficArea')->twice()->andReturn($fieldset);
+        $this->mockFormHelper->shouldReceive('remove')->with($this->form, 'dataTrafficArea->trafficArea')->once()->andReturnSelf();
+
+        $trafficAreaFilter = m::mock(\Laminas\InputFilter\InputFilter::class);
+        $trafficAreaFilter->shouldReceive('getInputs')->withNoArgs()->once()->andReturn([]);
+        $inputFilter = m::mock(\Laminas\InputFilter\InputFilter::class);
+        $inputFilter->shouldReceive('get')->with('dataTrafficArea')->once()->andReturn($trafficAreaFilter);
+        $this->form->shouldReceive('getInputFilter')->withNoArgs()->once()->andReturn($inputFilter);
+
+        $this->assertSame($this->form, $this->sut->getForm($params));
     }
 
     private function mockPopulateFormTable(mixed $data): m\MockInterface

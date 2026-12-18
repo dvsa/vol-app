@@ -76,25 +76,33 @@
             "spec": {
               "name": "tradingNames",
               "attributes": {
-                "class": "add-another"
+                "class": "add-another trading-names"
               },
               "type": "Laminas\\Form\\Element\\Collection",
               "options": {
                 "count": 1,
                 "label": "application_your-business_business-details.data.trading_names_optional",
-                "hint": "markup-trading-name-hint",
-                "hint-position": "below",
+                "label-as-heading": true,
+                "wrapperElement": "div",
+                "action-after": "markup-trading-name-hint",
                 "target_element": {
                   "name": "TradingNames",
-                  "attributes": [],
+                  "attributes": {
+                    "class": "trading-name-field"
+                  },
                   "elements": [
                     {
                       "flags": [],
                       "spec": {
                         "name": "name",
                         "attributes": {
-                          "class": "long",
-                          "id": ""
+                          "class": "long"
+                        },
+                        "options": {
+                          "label": "trading-name",
+                          "label_options": {
+                            "always_wrap": true
+                          }
                         },
                         "type": "Text"
                       }
@@ -121,8 +129,8 @@
                     }
                   ],
                   "fieldsets": [],
-                  "type": "Laminas\\Form\\InputFilterProviderFieldset",
                   "options": {
+                    "wrapperElement": "div",
                     "input_filter_spec": {
                       "name": {
                         "name": "name",
@@ -145,14 +153,17 @@
                       "type": "Laminas\\InputFilter\\InputFilter"
                     },
                     "target_type": "Common\\Form\\Model\\Form\\Lva\\Fieldset\\TradingNames"
-                  }
+                  },
+                  "type": "Laminas\\Form\\InputFilterProviderFieldset"
                 }
               }
             }
           }
         ],
         "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        }
       }
     },
     {
@@ -330,7 +341,9 @@
         ],
         "fieldsets": [],
         "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        }
       }
     },
     {
@@ -388,8 +401,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],

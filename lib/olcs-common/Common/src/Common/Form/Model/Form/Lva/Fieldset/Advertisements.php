@@ -15,6 +15,7 @@ class Advertisements
     public $radio;
 
     #[Form\ComposedObject('\Common\Form\Model\Form\Lva\Fieldset\AdvertisementsAdPlacedNow')]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $adPlacedContent;
 
     #[Form\Attributes(['data-container-class' => 'ad-upload-later'])]
@@ -23,7 +24,7 @@ class Advertisements
 
     #[Form\AllowEmpty(true)]
     #[Form\Input('Common\InputFilter\ContinueIfEmptyInput')]
-    #[Form\Options(['fieldset-attributes' => ['id' => 'advertisements[file][file]']])]
+    #[Form\Options(['error-anchor' => 'advertisements[file][file]'])]
     #[Form\Required(true)]
     #[Form\Attributes(['required' => false, 'id' => 'uploadedFileCount'])]
     #[Form\Type('Hidden')]

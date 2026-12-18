@@ -17,12 +17,13 @@ class PublicHoliday
     #[Form\Type('MultiCheckbox')]
     #[Form\Required(true)]
     #[Form\Attributes(['id' => 'areas', 'name' => 'areas'])]
-    #[Form\Options(['label' => 'Area:', 'value_options' => ['isEngland' => 'England', 'isWales' => 'Wales', 'isScotland' => 'Scotland', 'isNi' => 'Northern Ireland']])]
+    #[Form\Options(['label' => 'Area:', 'value_options' => ['isEngland' => 'England', 'isWales' => 'Wales', 'isScotland' => 'Scotland', 'isNi' => 'Northern Ireland'], 'error-message' => 'checkbox.error.public-holiday-areas'])]
     public $areas;
 
     #[Form\Type('DateSelect')]
     #[Form\Required(true)]
     #[Form\Options(['label' => 'Holiday Date:', 'create_empty_option' => true, 'max_year_delta' => '+5'])]
+    #[Form\Input('Common\InputFilter\DateParts')]
     #[Form\Filter('DateSelectNullifier')]
     #[Form\Validator('Date', options: ['format' => 'Y-m-d'])]
     public $holidayDate = null;

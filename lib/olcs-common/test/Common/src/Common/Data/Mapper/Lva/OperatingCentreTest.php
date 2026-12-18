@@ -47,6 +47,8 @@ final class OperatingCentreTest extends MockeryTestCase
             'data' => [
                 'noOfVehiclesRequired' => 10,
                 'noOfTrailersRequired' => 11,
+            ],
+            'advertDetails' => [
                 'permission' => [
                     'permission' => 13,
                 ]
@@ -95,7 +97,6 @@ final class OperatingCentreTest extends MockeryTestCase
     /**
      * @return \Iterator<(int | string), array<array<(array<(array<string> | int | string)> | int | string)>>>
      *
-     * @psalm-return list{list{array{version: 1, address: array{foo: 'bar'}, data: array{noOfVehiclesRequired: 10, noOfTrailersRequired: 11, permission: array{permission: 'Y'}}, advertisements: array{radio: 'adPlaced', adPlacedContent: array{adPlacedIn: 'Donny Star', adPlacedDate: '2015-01-01'}}}, array{version: 1, address: array{foo: 'bar'}, noOfVehiclesRequired: 10, noOfTrailersRequired: 11, permission: 'Y', adPlaced: 1, adPlacedIn: 'Donny Star', adPlacedDate: '2015-01-01', taIsOverridden: 'N'}}, list{array{version: 1, address: array{foo: 'bar'}, data: array{noOfVehiclesRequired: 10, noOfTrailersRequired: 11, permission: array{permission: 'Y'}}, advertisements: array{radio: 'adSendByPost', adPlacedContent: array{adPlacedIn: 'Donny Star', adPlacedDate: '2015-01-01'}}}, array{version: 1, address: array{foo: 'bar'}, noOfVehiclesRequired: 10, noOfTrailersRequired: 11, permission: 'Y', adPlaced: 0, adPlacedIn: 'Donny Star', adPlacedDate: '2015-01-01', taIsOverridden: 'N'}}, list{array{version: 1, address: array{foo: 'bar'}, data: array{noOfVehiclesRequired: 10, noOfTrailersRequired: 11, permission: array{permission: 'Y'}}, advertisements: array{radio: 'adPlacedLater', adPlacedContent: array{adPlacedIn: 'Donny Star', adPlacedDate: '2015-01-01'}}}, array{version: 1, address: array{foo: 'bar'}, noOfVehiclesRequired: 10, noOfTrailersRequired: 11, permission: 'Y', adPlaced: 2, adPlacedIn: 'Donny Star', adPlacedDate: '2015-01-01', taIsOverridden: 'N'}}}
      */
     public static function mapFromFormProvider(): \Iterator
     {
@@ -106,6 +107,8 @@ final class OperatingCentreTest extends MockeryTestCase
                 'data' => [
                     'noOfVehiclesRequired' => 10,
                     'noOfTrailersRequired' => 11,
+                ],
+                'advertDetails' => [
                     'permission' => [
                         'permission' => 'Y'
                     ]
@@ -138,6 +141,8 @@ final class OperatingCentreTest extends MockeryTestCase
                 'data' => [
                     'noOfVehiclesRequired' => 10,
                     'noOfTrailersRequired' => 11,
+                ],
+                'advertDetails' => [
                     'permission' => [
                         'permission' => 'Y'
                     ]
@@ -186,6 +191,8 @@ final class OperatingCentreTest extends MockeryTestCase
                 'noOfTrailersRequired' => [
                     'bar2'
                 ],
+            ],
+            'advertDetails' => [
                 'permission' => [
                     'permission' => [
                         'bar6'
@@ -193,11 +200,10 @@ final class OperatingCentreTest extends MockeryTestCase
                 ]
             ],
             'advertisements' => [
-                'adPlacedIn' => [
-                    'bar3'
-                ],
-                'adPlacedDate' => [
-                    'bar4'
+                'adPlacedContent' => [
+                    'adPlacedIn' => ['bar3'],
+                    'adPlacedDate' => ['bar4'],
+                    'file' => ['file' => ['bar5']],
                 ]
             ],
             'address' => [
@@ -229,6 +235,9 @@ final class OperatingCentreTest extends MockeryTestCase
             'adPlacedDate' => [
                 'foo' => 'bar4'
             ],
+            'file' => [
+                'foo' => 'bar5'
+            ],
             'permission' => [
                 'foo' => 'bar6'
             ],
@@ -250,6 +259,61 @@ final class OperatingCentreTest extends MockeryTestCase
             ->andReturnNull();
 
         OperatingCentre::mapFormErrors($form, $errors, $fm, $th, $location, 'url');
+    }
+
+    public function testAdvertisementErrorsReachFormElements(): void
+    {
+        $spec = \Laminas\Stdlib\ArrayUtils::iteratorToArray(
+            (new \Laminas\Form\Annotation\AttributeBuilder())->getFormSpecification(
+                \Common\Form\Model\Form\Lva\OperatingCentre::class
+            )
+        );
+        $spec['fieldsets'] = array_values(array_filter(
+            $spec['fieldsets'],
+            static fn(array $item): bool => $item['spec']['name'] === 'advertisements'
+        ));
+        $spec['elements'] = [];
+        unset($spec['input_filter']);
+        $elements = new \Laminas\Form\FormElementManager(new \Laminas\ServiceManager\ServiceManager());
+        $elements->setAlias('DateSelect', \Common\Form\Elements\Custom\DateSelect::class);
+        $elements->setInvokableClass(
+            \Common\Form\Elements\Custom\DateSelect::class,
+            \Common\Form\Elements\Custom\DateSelect::class
+        );
+        $form = (new \Laminas\Form\Factory($elements))->createForm($spec);
+        $errors = [
+            'adPlacedIn' => ['newspaper' => 'Newspaper error'],
+            'adPlacedDate' => ['date' => 'Date error'],
+            'file' => ['file' => 'File error'],
+        ];
+
+        OperatingCentre::mapFormErrors(
+            $form,
+            $errors,
+            m::mock(FlashMessengerHelperService::class),
+            m::mock(TranslationHelperService::class),
+            OperatingCentre::LOC_EXTERNAL,
+            ''
+        );
+
+        $content = $form->get('advertisements')->get('adPlacedContent');
+        self::assertSame(['Newspaper error'], $content->get('adPlacedIn')->getMessages());
+        self::assertSame(['Date error'], $content->get('adPlacedDate')->getMessages());
+        self::assertSame(['File error'], $content->get('file')->get('file')->getMessages());
+
+        $translator = new \CommonTest\Common\Util\DummyTranslator();
+        $summary = new \Common\Form\View\Helper\FormErrors(
+            new \Common\Form\Elements\Validators\Messages\FormElementMessageFormatter($translator),
+            $translator
+        );
+        $view = new \Laminas\View\Renderer\PhpRenderer();
+        $view->getHelperPluginManager()->setService('addTags', new \Common\View\Helper\AddTags());
+        $summary->setView($view);
+        $markup = $summary($form);
+        $form->prepare();
+        self::assertStringContainsString('href="#adPlacedIn"', $markup);
+        self::assertStringContainsString('href="#adPlacedDate_day"', $markup);
+        self::assertStringContainsString('href="#' . $content->get('file')->get('file')->getName() . '"', $markup);
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('mapFromPostProvider')]

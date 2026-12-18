@@ -1,1 +1,9 @@
-<input type="checkbox" name="id[]" value="{{id}}"/>
+<div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">
+    <div class="govuk-checkboxes__item">
+        <input id="{{selectionId}}" class="govuk-checkboxes__input" type="checkbox" name="id[]" value="{{id}}" />
+        <label class="govuk-label govuk-checkboxes__label" for="{{selectionId}}">
+            <span class="govuk-visually-hidden">{{selectionLabel}}</span>
+        </label>
+    </div>
+
+</div>

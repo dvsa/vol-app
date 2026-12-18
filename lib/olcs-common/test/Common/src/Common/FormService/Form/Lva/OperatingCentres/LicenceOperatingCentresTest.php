@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace CommonTest\Common\FormService\Form\Lva\OperatingCentres;
 
 use Common\Form\Elements\Types\Table;
-use Common\Form\Elements\Validators\TableRequiredValidator;
 use Common\Form\Form;
 use Common\FormService\Form\Lva\Licence;
 use Common\FormService\Form\Lva\OperatingCentres\LicenceOperatingCentres;
@@ -13,9 +12,7 @@ use Common\FormService\FormServiceManager;
 use Common\Service\Helper\TranslationHelperService;
 use Common\Service\Table\TableBuilder;
 use Common\Service\Table\TableFactory;
-use Laminas\InputFilter\Input;
-use Laminas\InputFilter\InputFilter;
-use Laminas\Validator\ValidatorChain;
+use Laminas\Form\ElementInterface;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Laminas\Form\Element;
@@ -45,25 +42,7 @@ final class LicenceOperatingCentresTest extends MockeryTestCase
 
         $fsm = m::mock(FormServiceManager::class)->makePartial();
 
-        $validators = [
-            0 => [
-                'instance' => m::mock(TableRequiredValidator::class),
-            ],
-        ];
-
-        $validatorChain = m::mock(ValidatorChain::class);
-        $validatorChain->expects('getValidators')->withNoArgs()->andReturn($validators);
-        $rowsInput = m::mock(Input::class);
-        $rowsInput->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChain);
-
-        $tableElement = m::mock(Table::class);
-        $tableElement->shouldAllowMockingMethod('get')->expects('get')->with('rows')->andReturn($rowsInput);
-
-        $inputFilter = m::mock(InputFilter::class);
-        $inputFilter->expects('get')->with('table')->andReturn($tableElement);
-
         $this->form = m::mock(Form::class);
-        $this->form->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
         $lvaLicence = m::mock(Licence::class);
         $lvaLicence->expects('alterForm')

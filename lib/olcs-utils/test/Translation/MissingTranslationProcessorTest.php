@@ -158,6 +158,57 @@ final class MissingTranslationProcessorTest extends TestCase
         );
     }
 
+    public function testNestedTranslationPreservesDoubleBraceVariables(): void
+    {
+        $translator = $this->createMock(TranslatorInterface::class);
+        $translator->expects($this->once())
+            ->method('translate')
+            ->with('nested.translation.key')
+            ->willReturn('translated substring');
+
+        $event = $this->createStub(Event::class);
+        $event->method('getTarget')->willReturn($translator);
+        $event->method('getParams')->willReturn([
+            'message' => '{{fieldLabel}} must include a {nested.translation.key}',
+        ]);
+
+        self::assertSame(
+            '{{fieldLabel}} must include a translated substring',
+            $this->getService()->processEvent($event),
+        );
+    }
+
+    public function testNestedTranslationDoesNotReplaceMatchingDoubleBraceVariables(): void
+    {
+        $translator = $this->createMock(TranslatorInterface::class);
+        $translator->expects($this->exactly(2))
+            ->method('translate')
+            ->with('key')
+            ->willReturn('translated');
+
+        $event = $this->createStub(Event::class);
+        $event->method('getTarget')->willReturn($translator);
+        $event->method('getParams')->willReturn([
+            'message' => '{{key}} {key} {key} {{key}}',
+        ]);
+
+        self::assertSame(
+            '{{key}} translated translated {{key}}',
+            $this->getService()->processEvent($event),
+        );
+    }
+
+    public function testDoubleBraceVariableIsNotTranslated(): void
+    {
+        $translator = $this->createMock(TranslatorInterface::class);
+        $translator->expects($this->never())->method('translate');
+        $event = $this->createStub(Event::class);
+        $event->method('getTarget')->willReturn($translator);
+        $event->method('getParams')->willReturn(['message' => '{{fieldLabel}} must include a month']);
+
+        self::assertNull($this->getService()->processEvent($event));
+    }
+
     public function testOtherMissingKeysDontTriggerTemplateResolver(): void
     {
         $event = $this->createStub(Event::class);

@@ -14,8 +14,7 @@
         },
         "type": "Text",
         "options": {
-          "label": "application_operating-centres_authorisation.data.totAuthHgvVehicles.hgvs-label",
-          "hint-below-class": "govuk-hint govuk-body govuk-!-font-size-16 govuk-!-margin-top-2"
+          "label": "application_operating-centres_authorisation.data.totAuthHgvVehicles.hgvs-label"
         }
       }
     }
@@ -29,9 +28,7 @@
       "validators": [
         {
           "name": "Digits",
-          "options": {
-            "break_chain_on_failure": true
-          }
+          "break_chain_on_failure": true
         },
         {
           "name": "Between",

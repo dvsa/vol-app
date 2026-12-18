@@ -32,6 +32,9 @@ final class DateNotInFutureTest extends \PHPUnit\Framework\TestCase
     public function testIsValid($input, $expected): void
     {
         $this->assertSame($expected, $this->sut->isValid($input));
+        if (!$expected) {
+            self::assertSame(['inFuture' => 'validation.date.must-be-in-the-past'], $this->sut->getMessages());
+        }
     }
 
     /**

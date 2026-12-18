@@ -9,6 +9,7 @@
 namespace Common\Form\Elements\Types;
 
 use Laminas\Form\Fieldset;
+use Laminas\Form\FormInterface;
 
 /**
  * Address fieldset
@@ -17,6 +18,23 @@ use Laminas\Form\Fieldset;
  */
 class Address extends Fieldset
 {
+    #[\Override]
+    public function prepareElement(FormInterface $form): void
+    {
+        if ($this->getLabel() === null || $this->getLabel() === '') {
+            $this->setLabel('postcode.address.legend');
+        }
+
+        if ($this->has('searchPostcode')) {
+            $search = $this->get('searchPostcode');
+            if ($search instanceof PostcodeSearch) {
+                $search->setOption('address_type', $this->getOption('address_type'));
+            }
+        }
+
+        parent::prepareElement($form);
+    }
+
     /**
      * The shared address fieldsets give some fields a fixed id, e.g. "postcode". Where a form has more than one
      * address, call this on each address after the first, so that its fields use their names as ids instead,
