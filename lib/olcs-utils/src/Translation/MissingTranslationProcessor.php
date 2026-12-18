@@ -74,11 +74,13 @@ class MissingTranslationProcessor implements ListenerAggregateInterface
             return;
         }
 
-        if (preg_match_all('/(?<!\{)\{([^{}]+)}(?!})/', $message, $matches)) {
-            // handles text with translation keys inside curly braces {}
-            foreach ($matches[0] as $key => $match) {
-                $message = str_replace($match, $translator->translate($matches[1][$key]), $message);
-            }
+        $message = preg_replace_callback(
+            '/(?<!\{)\{([^{}]+)}(?!})/',
+            static fn(array $match): string => $translator->translate($match[1]),
+            $message,
+        );
+        if ($message === null) {
+            throw new \RuntimeException('Unable to replace nested translations: ' . preg_last_error_msg());
         }
 
         // handles partials as translations. Note we only try to resolve keys

@@ -178,6 +178,26 @@ final class MissingTranslationProcessorTest extends TestCase
         );
     }
 
+    public function testNestedTranslationDoesNotReplaceMatchingDoubleBraceVariables(): void
+    {
+        $translator = $this->createMock(TranslatorInterface::class);
+        $translator->expects($this->exactly(2))
+            ->method('translate')
+            ->with('key')
+            ->willReturn('translated');
+
+        $event = $this->createStub(Event::class);
+        $event->method('getTarget')->willReturn($translator);
+        $event->method('getParams')->willReturn([
+            'message' => '{{key}} {key} {key} {{key}}',
+        ]);
+
+        self::assertSame(
+            '{{key}} translated translated {{key}}',
+            $this->getService()->processEvent($event),
+        );
+    }
+
     public function testDoubleBraceVariableIsNotTranslated(): void
     {
         $translator = $this->createMock(TranslatorInterface::class);
