@@ -97,9 +97,12 @@ final class FormRadioVerticalTest extends MockeryTestCase
         $renderer->setResolver(new \Laminas\View\Resolver\TemplatePathStack([
             'script_paths' => [__DIR__ . '/../../../../../../../Common/view'],
         ]));
+        $radio = new Element\Radio($vertical ? 'licence-type' : 'yesNo');
         $helpers = $renderer->getHelperPluginManager();
         $formatter = \Mockery::mock(\Common\Form\Elements\Validators\Messages\FormElementMessageFormatter::class);
-        $formatter->shouldReceive('formatElementMessage')->andReturn('Required');
+        if ($hasErrors) {
+            $formatter->shouldReceive('formatElementMessage')->with($radio, 'Required', 0)->once()->andReturn('Required');
+        }
         $errorsHelper = new \Common\Form\View\Helper\FormElementErrors(
             $formatter,
             new \Laminas\I18n\Translator\Translator()
@@ -114,7 +117,6 @@ final class FormRadioVerticalTest extends MockeryTestCase
         $translate->setTranslator(new \Laminas\I18n\Translator\Translator());
         $helpers->setService('translate', $translate);
         $partial = \Mockery::mock(\Laminas\View\Helper\Partial::class);
-        $partial->shouldReceive('__invoke')->andReturn('');
         $helpers->setService('partial', $partial);
 
         $fieldset = new Fieldset('licence-type');
@@ -122,7 +124,7 @@ final class FormRadioVerticalTest extends MockeryTestCase
         $fieldset->setLabelAttributes(['class' => 'form-control form-control--radio']);
         $fieldset->setOption('hint', $hasHint ? 'Group hint' : null);
         $fieldset->setAttribute('aria-describedby', $existingDescription);
-        $radio = new Element\Radio($vertical ? 'licence-type' : 'yesNo');
+
         $radio->setAttribute('id', '');
         $radio->setAttribute('aria-describedby', $existingDescription);
         $radio->setValueOptions([

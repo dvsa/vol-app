@@ -56,7 +56,7 @@
       "spec": {
         "name": "tradingNames",
         "attributes": {
-          "class": "add-another"
+          "class": "add-another trading-names"
         },
         "type": "Laminas\\Form\\Element\\Collection",
         "options": {

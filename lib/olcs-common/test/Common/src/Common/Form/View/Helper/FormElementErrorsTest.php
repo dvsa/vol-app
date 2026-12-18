@@ -98,9 +98,10 @@ final class FormElementErrorsTest extends MockeryTestCase
     public function testRenderTranslatesTheErrorPrefix(): void
     {
         $translator = m::mock(TranslatorInterface::class);
-        $translator->shouldReceive('translate')->andReturnUsing(
-            static fn(string $message): string => $message === 'Error' ? 'Gwall' : $message
-        );
+        $translator->shouldReceive('translate')
+            ->twice()
+            ->with(m::on(static fn(string $message): bool => in_array($message, ['Error', 'Message'], true)))
+            ->andReturnUsing(static fn(string $message): string => $message === 'Error' ? 'Gwall' : $message);
         $element = new Element('test');
         $element->setMessages(['Message']);
         $sut = new FormElementErrors(new FormElementMessageFormatter($translator), $translator);
@@ -185,7 +186,9 @@ final class FormElementErrorsTest extends MockeryTestCase
     protected function setUpTranslator(): MockInterface
     {
         $instance = $this->setUpMockService(Translator::class);
-        $instance->shouldReceive('translate')->andReturnUsing(static fn(string $key) => $key)->byDefault();
+        $instance->shouldReceive('translate')
+            ->with(m::type('string'))
+            ->andReturnUsing(static fn(string $key) => $key);
         return $instance;
     }
 

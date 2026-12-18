@@ -519,7 +519,7 @@ final class FormErrorsTest extends MockeryTestCase
     public function invokeRenderWithMessagesWithAnchorToFirstRadioInput(): void
     {
         $idGenerator = m::mock(\Common\View\Helper\UniqidGenerator::class);
-        $idGenerator->shouldReceive('generateId')->twice()->andReturn('generated_id');
+        $idGenerator->shouldReceive('generateId')->withNoArgs()->twice()->andReturn('generated_id');
 
         $radio = new Radio('existingOperatorLicence', [], $idGenerator);
         $radio->setValueOptions([

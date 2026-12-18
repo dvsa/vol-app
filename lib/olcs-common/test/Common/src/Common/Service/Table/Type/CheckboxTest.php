@@ -131,7 +131,7 @@ final class CheckboxTest extends MockeryTestCase
 
     public function testRenderWithRowSpecificLabel(): void
     {
-        $this->table->shouldReceive('getFieldset')->andReturn(null);
+        $this->table->shouldReceive('getFieldset')->twice()->withNoArgs()->andReturn(null);
 
         $response = $this->sut->render(
             ['id' => 7, 'printerName' => 'Office & <Warehouse>'],
@@ -149,7 +149,7 @@ final class CheckboxTest extends MockeryTestCase
 
     public function testLabelTargetsIdContainingSpecialCharacters(): void
     {
-        $this->table->shouldReceive('getFieldset')->andReturn('table');
+        $this->table->shouldReceive('getFieldset')->twice()->withNoArgs()->andReturn('table');
 
         $response = $this->sut->render(['id' => 'A&B"'], []);
         $document = new \DOMDocument();

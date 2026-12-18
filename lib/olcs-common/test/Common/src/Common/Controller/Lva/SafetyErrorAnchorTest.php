@@ -36,14 +36,14 @@ final class SafetyErrorAnchorTest extends MockeryTestCase
 
         $table = m::mock(TableBuilder::class);
         if ($location === 'external') {
-            $table->shouldReceive('removeColumn')->once()->with('isExternal');
+            $table->shouldReceive('removeColumn')->once()->with('isExternal')->andReturnNull();
         }
         $tableFactory = m::mock(TableFactory::class);
         $tableFactory->shouldReceive('prepareTable')->once()->with('lva-safety', [], [])->andReturn($table);
         $formHelper = m::mock(FormHelperService::class);
-        $formHelper->shouldReceive('populateFormTable')->once()->with($fieldset, $table);
+        $formHelper->shouldReceive('populateFormTable')->once()->with($fieldset, $table)->andReturnNull();
         $service = m::mock(Safety::class);
-        $service->shouldReceive('getForm')->once()->andReturn($form);
+        $service->shouldReceive('getForm')->once()->withNoArgs()->andReturn($form);
         $services = m::mock(FormServiceManager::class);
         $services->shouldReceive('get')->once()->with('lva-' . $lva . '-safety')->andReturn($service);
 

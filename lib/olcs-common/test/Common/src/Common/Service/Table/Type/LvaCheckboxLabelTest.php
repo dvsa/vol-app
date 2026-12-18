@@ -18,8 +18,10 @@ final class LvaCheckboxLabelTest extends MockeryTestCase
         $config = require __DIR__ . '/../../../../../../../Common/src/Common/Table/Tables/' . $tableName . '.table.php';
         $column = end($config['columns']);
         $table = m::mock(TableBuilder::class);
-        $table->shouldReceive('getFieldset')->andReturn('table');
-        $table->shouldReceive('isRowDisabled')->andReturn(false);
+        $table->shouldReceive('getFieldset')->withNoArgs()->twice()->andReturn('table');
+        if (isset($column['disableIfRowIsDisabled'])) {
+            $table->shouldReceive('isRowDisabled')->with($row)->once()->andReturn(false);
+        }
 
         $output = (new Checkbox($table))->render($row, $column);
 

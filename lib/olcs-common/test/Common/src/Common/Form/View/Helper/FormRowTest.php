@@ -305,7 +305,7 @@ final class FormRowTest extends MockeryTestCase
         $this->setUpSut();
         $renderer = $this->phpRenderer();
         $helpers = $this->viewHelperPluginManager();
-        $helpers->get(Doctype::class)->shouldReceive('isXhtml')->andReturn(false);
+        $helpers->get(Doctype::class)->shouldReceive('isXhtml')->once()->withNoArgs()->andReturn(false);
         $helpers->get('form_element')->setView($renderer);
         $choiceHelper = $type === 'Radio' ? new CommonHelper\FormRadio() : new LaminasHelper\FormMultiCheckbox();
         $choiceHelper->setView($renderer);

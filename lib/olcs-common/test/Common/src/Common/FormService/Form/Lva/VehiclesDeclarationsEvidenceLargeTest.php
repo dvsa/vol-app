@@ -54,26 +54,27 @@ final class VehiclesDeclarationsEvidenceLargeTest extends MockeryTestCase
         $request = m::mock(Request::class);
 
         $uploadNowRadioElement = m::mock(\Laminas\Form\Element\Radio::class);
-        $uploadNowRadioElement->expects('setName')->with('uploadNow');
-        $uploadNowRadioElement->expects('getValueOptions')->andReturn([
+        $uploadNowRadioElement->expects('setName')->with('uploadNow')->andReturnNull();
+        $uploadNowRadioElement->expects('getValueOptions')->withNoArgs()->andReturn([
             RefData::AD_UPLOAD_NOW => 'lva-financial-evidence-upload-now.yes',
         ]);
         $uploadNowRadioElement->expects('setValueOptions')->with([
             RefData::AD_UPLOAD_NOW => 'lva-financial-evidence-upload-now.yes',
             RefData::AD_UPLOAD_LATER => 'lva-financial-evidence-upload-now.later',
-        ]);
-        $uploadNowRadioElement->expects('setOption')->with('single-radio', false);
-        $uploadNowRadioElement->expects('setAttribute')->with('required', true);
+        ])->andReturnNull();
+
+        $uploadNowRadioElement->expects('setOption')->with('single-radio', false)->andReturnNull();
+        $uploadNowRadioElement->expects('setAttribute')->with('required', true)->andReturnNull();
 
         $uploadLaterRadioElement = m::mock(\Laminas\Form\Element\Radio::class);
-        $uploadLaterRadioElement->expects('getValueOptions')->andReturn([
+        $uploadLaterRadioElement->expects('getValueOptions')->withNoArgs()->andReturn([
             RefData::AD_UPLOAD_LATER => 'lva-financial-evidence-upload-now.later',
         ]);
 
         $evidenceFieldset = m::mock(FieldsetInterface::class);
         $evidenceFieldset->expects('get')->with('uploadNowRadio')->andReturn($uploadNowRadioElement);
         $evidenceFieldset->expects('get')->with('uploadLaterRadio')->andReturn($uploadLaterRadioElement);
-        $evidenceFieldset->expects('remove')->with('uploadLaterRadio');
+        $evidenceFieldset->expects('remove')->with('uploadLaterRadio')->andReturnNull();
 
         $validateIfValidator = m::mock(ValidateIf::class);
         $validateIfValidator->expects('setOptions')->with([
@@ -95,7 +96,7 @@ final class VehiclesDeclarationsEvidenceLargeTest extends MockeryTestCase
             'messages' => [
                 NotEmpty::IS_EMPTY => 'financialEvidence_uploadNow-error',
             ],
-        ]);
+        ])->andReturnNull();
 
         $this->validatorPluginManager->expects('get')
             ->with(NotEmpty::class)
@@ -109,14 +110,14 @@ final class VehiclesDeclarationsEvidenceLargeTest extends MockeryTestCase
         $fileCountInput = m::mock(InputInterface::class);
         $fileCountValidatorChain = m::mock(ValidatorChain::class);
         $fileCountInput->expects('getValidatorChain')->withNoArgs()->andReturn($fileCountValidatorChain);
-        $fileCountValidatorChain->expects('attach')->with($validateIfValidator);
+        $fileCountValidatorChain->expects('attach')->with($validateIfValidator)->andReturnSelf();
 
         $uploadNowInput = m::mock(Input::class);
-        $uploadNowInput->expects('setRequired')->with(false);
-        $uploadNowInput->expects('setContinueIfEmpty')->with(true);
+        $uploadNowInput->expects('setRequired')->with(false)->andReturnSelf();
+        $uploadNowInput->expects('setContinueIfEmpty')->with(true)->andReturnSelf();
         $uploadNowValidatorChain = m::mock(ValidatorChain::class);
         $uploadNowInput->expects('getValidatorChain')->withNoArgs()->andReturn($uploadNowValidatorChain);
-        $uploadNowValidatorChain->expects('attach')->with($requiredChoiceValidator);
+        $uploadNowValidatorChain->expects('attach')->with($requiredChoiceValidator)->andReturnSelf();
 
         $evidenceInputFilter = m::mock(InputFilterInterface::class);
         $evidenceInputFilter->expects('get')->with('uploadedFileCount')->andReturn($fileCountInput);

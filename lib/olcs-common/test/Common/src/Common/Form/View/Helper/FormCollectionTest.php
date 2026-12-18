@@ -230,11 +230,10 @@ final class FormCollectionTest extends MockeryTestCase
             __DIR__ . '/../../../../../../../Common/config/language/partials/en_GB/markup-trading-name-hint.phtml'
         );
         $translator = m::mock(Translator::class)->makePartial();
-        $translator->shouldReceive('translate')->andReturnUsing(
-            static fn($key) => $key === 'markup-trading-name-hint'
-                ? $actionMarkup
-                : $key
-        );
+        $translator->shouldReceive('translate')
+            ->with('markup-trading-name-hint', 'default', null)
+            ->once()
+            ->andReturn($actionMarkup);
         $helper = $this->prepareViewHelper(true);
         $helper->setTranslator($translator);
         $helper->getView()->plugin('translate')->setTranslator($translator);
@@ -243,9 +242,9 @@ final class FormCollectionTest extends MockeryTestCase
         $document->loadHTML($helper($element, true));
         $xpath = new \DOMXPath($document);
 
-        self::assertSame(1, $xpath->query('//div[@class="add-another" and not(@aria-describedby)]')->length);
-        self::assertSame(1, $xpath->query('//div[@class="add-another"]/p[not(@id) and @class="hint"]/input[@type="submit" and @name="data[submit_add_trading_name]"]')->length);
-        self::assertSame(1, $xpath->query('//div[@class="add-another"]/input[@name="name"]/following-sibling::p')->length);
+        self::assertSame(1, $xpath->query('//div[contains(concat(" ", normalize-space(@class), " "), " add-another ") and not(@aria-describedby)]')->length);
+        self::assertSame(1, $xpath->query('//div[contains(concat(" ", normalize-space(@class), " "), " add-another ")]/p[not(@id) and @class="hint"]/input[@type="submit" and @name="data[submit_add_trading_name]"]')->length);
+        self::assertSame(1, $xpath->query('//div[contains(concat(" ", normalize-space(@class), " "), " add-another ")]/input[@name="name"]/following-sibling::p')->length);
     }
 
     public function testSafetyTableRendersTranslatedSubtitleAfterLegend(): void
@@ -262,13 +261,14 @@ final class FormCollectionTest extends MockeryTestCase
         $element->add(['name' => 'rows', 'type' => 'Hidden']);
 
         $translator = m::mock(Translator::class)->makePartial();
-        $translator->shouldReceive('translate')->andReturnUsing(
-            static fn($key) => match ($key) {
-                'safety-inspection-providers.table.title' => 'Inspection providers',
-                'safety-inspection-providers.table.subtitle' => '<p>Provider <strong>guidance</strong></p>',
-                default => $key,
-            }
-        );
+        $translator->shouldReceive('translate')
+            ->with('safety-inspection-providers.table.title', 'default')
+            ->once()
+            ->andReturn('Inspection providers');
+        $translator->shouldReceive('translate')
+            ->with('safety-inspection-providers.table.subtitle', 'default', null)
+            ->once()
+            ->andReturn('<p>Provider <strong>guidance</strong></p>');
         $helper = $this->prepareViewHelper(true);
         $helper->setTranslator($translator);
         $helper->getView()->plugin('translate')->setTranslator($translator);
@@ -763,9 +763,27 @@ final class FormCollectionTest extends MockeryTestCase
 
         foreach ($translations as $messages) {
             $translator = m::mock(\Laminas\I18n\Translator\TranslatorInterface::class);
-            $translator->shouldReceive('translate')->andReturnUsing(
-                static fn($key) => $messages[$key] ?? $key
-            );
+            foreach ($messages as $key => $translation) {
+                $translator->shouldReceive('translate')->with($key)->once()->andReturn($translation);
+            }
+            foreach (['postcode.input' => 2, 'postcode.find' => 3] as $key => $count) {
+                $label = ucfirst(sprintf($messages[$key], $messages['postcode.type.home']));
+                $translator->shouldReceive('translate')->with($label, 'default')->times($count)->andReturn($label);
+            }
+            $translator->shouldReceive('translate')
+                ->with('postcode.select_address.label', 'default')
+                ->twice()
+                ->andReturn('postcode.select_address.label');
+            $translator->shouldReceive('translate')->with('Select', 'default')->times(3)->andReturn('Select');
+            $translator->shouldReceive('translate')
+                ->with('postcode.error.not-available', 'default', null)
+                ->once()
+                ->andReturn('postcode.error.not-available');
+            $manualEntry = ucfirst(sprintf($messages['postcode.manual_entry'], $messages['postcode.type.home']));
+            $translator->shouldReceive('translate')->with($manualEntry, 'default', null)->once()->andReturn($manualEntry);
+            $manualLink = '<p class="govuk-visually-hidden hint govuk-hint postcode-connectionLost">%s</p>'
+                . '<p class="hint govuk-hint"><a class="govuk-link" href=#>%s</a></p>';
+            $translator->shouldReceive('translate')->with($manualLink, 'default', null)->once()->andReturn($manualLink);
             $helper = $this->prepareViewHelper(true);
             $view = $helper->getView();
             $view->plugin('translate')->setTranslator($translator);
@@ -872,7 +890,6 @@ final class FormCollectionTest extends MockeryTestCase
 
     private function translator(): Translator
     {
-        $translator = m::mock(Translator::class)->makePartial();
         $messages = [
             'postcode.input' => '%s address postcode',
             'postcode.find' => 'Find %s address',
@@ -883,9 +900,19 @@ final class FormCollectionTest extends MockeryTestCase
             'postcode.type.establishment' => 'establishment',
             'postcode.type.consultant' => 'consultant',
         ];
-        $translator->shouldReceive('translate')->andReturnUsing(
-            static fn($key) => $messages[$key] ?? $key
-        );
+        $loader = new class ($messages) implements \Laminas\I18n\Translator\Loader\RemoteLoaderInterface {
+            public function __construct(private readonly array $messages)
+            {
+            }
+
+            public function load($locale, $textDomain): \Laminas\I18n\Translator\TextDomain
+            {
+                return new \Laminas\I18n\Translator\TextDomain($this->messages);
+            }
+        };
+        $translator = new Translator();
+        $translator->getPluginManager()->setService('test-messages', $loader);
+        $translator->addRemoteTranslations('test-messages');
         return $translator;
     }
 
@@ -941,8 +968,7 @@ final class FormCollectionTest extends MockeryTestCase
 
         $mockFieldset = m::mock(\Laminas\Form\FieldsetInterface::class);
         $mockFieldset->expects('getMessages')->withNoArgs()->andReturn([]);
-        $mockFieldset->shouldReceive('getAttribute')->with('class')->andReturn('unit_CssClass');
-        $mockFieldset->shouldReceive('getAttribute')->with('id')->andReturn('unit-test');
+        $mockFieldset->shouldReceive('getAttribute')->once()->with('id')->andReturn('unit-test');
         $mockFieldset->expects('getAttributes')->withNoArgs()->andReturn([]);
         $mockFieldset->expects('getIterator')->withNoArgs()->andReturn($iterator);
         $mockFieldset->expects('getOption')->with('readonly')->andReturn(true);
@@ -991,9 +1017,16 @@ final class FormCollectionTest extends MockeryTestCase
         /** @var \Laminas\View\Renderer\PhpRenderer | m\MockInterface $mockView */
         $mockView = m::mock($viewHelper->getView())->makePartial();
         $mockView
-            ->shouldAllowMockingMethod('translate')->shouldReceive('translate')->twice()->andReturnUsing(
-                static fn(string $arg) => '_TRANSL_' . $arg
-            );
+            ->shouldAllowMockingMethod('translate')
+            ->shouldReceive('translate')
+            ->with('common.file-upload.table.col.FileName')
+            ->once()
+            ->andReturn('_TRANSL_common.file-upload.table.col.FileName');
+        $mockView
+            ->shouldReceive('translate')
+            ->with('@unit_hint@')
+            ->once()
+            ->andReturn('_TRANSL_@unit_hint@');
         $viewHelper->setView($mockView);
 
         $actual = $viewHelper($this->element, true);

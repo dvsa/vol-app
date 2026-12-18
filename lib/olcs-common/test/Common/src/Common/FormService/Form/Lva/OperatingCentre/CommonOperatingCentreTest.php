@@ -115,10 +115,12 @@ final class CommonOperatingCentreTest extends MockeryTestCase
 
         $dataFieldset = m::mock(Fieldset::class);
         $this->form->shouldReceive('get')
+            ->once()
             ->with('advertDetails')
             ->andReturn(
                 m::mock(Fieldset::class)
                     ->shouldReceive('get')
+                    ->once()
                     ->with('permission')
                     ->andReturn(
                         m::mock(Fieldset::class)
