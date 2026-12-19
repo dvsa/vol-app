@@ -48,7 +48,6 @@ class Queue extends AbstractQueue
     public const TYPE_PERMIT_REPORT = 'que_typ_permit_report';
     public const TYPE_CREATE_GOODS_VEHICLE_LIST = 'que_typ_create_gds_vehicle_list';
     public const TYPE_CREATE_PSV_VEHICLE_LIST = 'que_typ_create_psv_vehicle_list';
-    public const TYPE_UPDATE_NYSIIS_TM_NAME = 'que_typ_update_nysiis_tm_name';
     public const TYPE_CNS = 'que_typ_cns';
     public const TYPE_CNS_EMAIL = 'que_typ_cns_email';
     public const TYPE_CREATE_COM_LIC = 'que_typ_create_com_lic';
@@ -85,7 +84,6 @@ class Queue extends AbstractQueue
         self::TYPE_PERMIT_REPORT,
         self::TYPE_CREATE_GOODS_VEHICLE_LIST,
         self::TYPE_CREATE_PSV_VEHICLE_LIST,
-        self::TYPE_UPDATE_NYSIIS_TM_NAME,
         self::TYPE_CNS,
         self::TYPE_CNS_EMAIL,
         self::TYPE_CREATE_COM_LIC,

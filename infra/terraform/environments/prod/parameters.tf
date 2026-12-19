@@ -80,7 +80,6 @@ module "parameters" {
     olcs_notify_template_cy_gb                   = " "
     olcs_notify_template_en_gb                   = " "
     olcs_notify_test_dsn                         = " "
-    olcs_nysiis_version                          = "1.3"
     olcs_send_all_mail_to                        = "olcs-prd@dvsa.gov.uk"
     olcs_ss_cookie                               = "www.vehicle-operator-licensing.service.gov.uk"
     olcs_ss_uri                                  = "https://www.vehicle-operator-licensing.service.gov.uk"

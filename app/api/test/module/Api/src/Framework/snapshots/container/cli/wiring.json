@@ -80,7 +80,6 @@
     "Dvsa\\Olcs\\Api\\Service\\Nr\\InrClientInterface": "Dvsa\\Olcs\\Api\\Service\\Nr\\InrClientFactory",
     "Dvsa\\Olcs\\Api\\Service\\Nr\\Mapping\\CgrResponseXml": "Dvsa\\Olcs\\Api\\Service\\Nr\\Mapping\\CgrResponseXmlFactory",
     "Dvsa\\Olcs\\Api\\Service\\Nr\\MsiResponse": "Dvsa\\Olcs\\Api\\Service\\Nr\\MsiResponseFactory",
-    "Dvsa\\Olcs\\Api\\Service\\Nysiis\\NysiisRestClient": "Dvsa\\Olcs\\Api\\Service\\Nysiis\\NysiisRestClientFactory",
     "Dvsa\\Olcs\\Api\\Service\\Permits\\Allocate\\BilateralCriteriaFactory": "Laminas\\ServiceManager\\Factory\\InvokableFactory",
     "Dvsa\\Olcs\\Api\\Service\\Permits\\Allocate\\EmissionsStandardCriteriaFactory": "Laminas\\ServiceManager\\Factory\\InvokableFactory",
     "Dvsa\\Olcs\\Api\\Service\\Permits\\AnswersSummary\\AnswersSummaryFactory": "Laminas\\ServiceManager\\Factory\\InvokableFactory",
