@@ -51,6 +51,11 @@ var sass = require("sass");
       ];
 
       if (theme === "internal") {
+        files.splice(
+          files.indexOf("assets/_js/components/*.js"),
+          0,
+          "node_modules/@vitriltd/editor-js-govuk-frontend/dist/editor-js-govuk-frontend.js",
+        );
         files.push("node_modules/pace-progress/pace.min.js");
       }
       if (theme === "selfserve") {
