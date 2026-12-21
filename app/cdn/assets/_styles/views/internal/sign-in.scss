@@ -3,7 +3,6 @@
  */
 
 .sign-in {
-
   background: $grey-4;
 
   legend {
@@ -25,6 +24,27 @@
   [type="password"] {
     width: 100%;
     padding: 0.5em 3%;
+  }
+
+  [name="username"],
+  .govuk-password-input__input {
+    width: calc(100% - 95px);
+  }
+
+  .login-password-input__wrapper {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+
+  .login-password-input__wrapper .govuk-password-input__input {
+    flex: 0 0 calc(100% - 95px);
+  }
+
+  .govuk-password-input__toggle {
+    flex: 0 0 90px;
+    width: 90px;
+    margin: 0 0 0 5px;
   }
 
   .full-width {
@@ -57,5 +77,4 @@
   .validation-summary {
     margin-top: 0;
   }
-
 }

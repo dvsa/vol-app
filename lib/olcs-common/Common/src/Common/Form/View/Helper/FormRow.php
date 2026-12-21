@@ -70,6 +70,10 @@ class FormRow extends \Laminas\Form\View\Helper\FormRow
             return '';
         }
 
+        if ($element->getAttribute('type') === 'password') {
+            return $this->getElementHelper()->render($element);
+        }
+
         if ($element instanceof Table) {
             $markup = $element->render();
         } elseif ($element instanceof DateSelect) {

@@ -65,6 +65,10 @@ class FormElement extends LaminasFormElement
             return '';
         }
 
+        if ($element->getAttribute('type') === 'password') {
+            return parent::render($element);
+        }
+
         if ($element instanceof DynamicRadioHtml) {
             $values = $element->getValueOptions();
             $search = [];
