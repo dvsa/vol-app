@@ -43,6 +43,10 @@ permissions:
   id-token: write
   contents: read
 
+concurrency:
+  group: environment-refresh-${{ inputs.target_group }}-${{ inputs.platform_environment }}
+  cancel-in-progress: false
+
 jobs:
   refresh-database:
     name: Refresh database
