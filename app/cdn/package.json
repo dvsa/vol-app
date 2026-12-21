@@ -21,11 +21,11 @@
     "@editorjs/editorjs": "^2.31.7",
     "@editorjs/header": "^2.8.9",
     "@editorjs/list": "^1.8.0",
-    "@editorjs/paragraph": "^2.10.0",
+    "@editorjs/paragraph": "^2.11.8",
     "@editorjs/underline": "^1.2.1",
     "autoprefixer": "^10.4.20",
     "govuk-frontend": "^6.5.0",
-    "jquery": "^4.0.0",
+    "jquery": "^4.1.0",
     "pace-progress": "^1.0.2"
   },
   "devDependencies": {
