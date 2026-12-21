@@ -102,9 +102,7 @@ COMMIT;
 
 UPDATE transport_manager_hist a
 JOIN transport_manager b ON a.id = b.id
-SET a.nysiis_forename=b.nysiis_forename,
-    a.nysiis_family_name=b.nysiis_family_name,
-    a.hist_db_user = "anon";
+SET a.hist_db_user = "anon";
 COMMIT;
     
 UPDATE trading_name_hist a
