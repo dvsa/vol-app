@@ -1,0 +1,63 @@
+name: Environment Refresh
+
+run-name: Refresh ${{ inputs.target_group }}/${{ inputs.platform_environment }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_group:
+        description: AWS account group that owns the target environment
+        required: true
+        type: choice
+        options:
+          - nonprod
+          - prod
+        default: nonprod
+      platform_environment:
+        description: Use dev, int, or reg with nonprod; prod is restricted to prep
+        required: true
+        type: choice
+        options:
+          - dev
+          - int
+          - reg
+          - prep
+        default: dev
+      engine_version:
+        description: Aurora MySQL engine version
+        required: true
+        default: 8.0.mysql_aurora.3.13.0
+        type: string
+      cluster_tags:
+        description: JSON array of tags to apply to the restored cluster
+        required: true
+        default: '[]'
+        type: string
+      dry_run:
+        description: Preview missing Cognito users without creating them (database refresh still runs)
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  refresh-database:
+    name: Refresh database
+    uses: ./.github/workflows/db-refresh.yaml
+    with:
+      target_group: ${{ inputs.target_group }}
+      platform_environment: ${{ inputs.platform_environment }}
+      engine_version: ${{ inputs.engine_version }}
+      cluster_tags: ${{ inputs.cluster_tags }}
+
+  refresh-cognito:
+    name: Refresh Cognito users
+    needs: refresh-database
+    uses: ./.github/workflows/cognito-refresh.yaml
+    with:
+      account: ${{ inputs.target_group }}
+      environment: ${{ inputs.platform_environment }}
+      dry_run: ${{ inputs.dry_run }}

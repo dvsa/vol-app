@@ -33,6 +33,20 @@ on:
         required: true
         default: '[]'
         type: string
+  workflow_call:
+    inputs:
+      target_group:
+        required: true
+        type: string
+      platform_environment:
+        required: true
+        type: string
+      engine_version:
+        required: true
+        type: string
+      cluster_tags:
+        required: true
+        type: string
 
 permissions:
   id-token: write
