@@ -38,13 +38,17 @@
   }
 
   .login-password-input__wrapper .govuk-password-input__input {
-    flex: 0 0 calc(100% - 95px);
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
   }
 
   .govuk-password-input__toggle {
-    flex: 0 0 90px;
-    width: 90px;
+    flex: 0 0 auto;
+    min-width: 90px;
+    width: auto;
     margin: 0 0 0 5px;
+    white-space: nowrap;
   }
 
   .full-width {
