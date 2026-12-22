@@ -5,10 +5,27 @@ declare(strict_types=1);
 namespace Common\Form\View\Helper;
 
 use Laminas\Form\ElementInterface;
+use Laminas\Form\View\Helper\AbstractHelper;
 use Laminas\Form\View\Helper\FormPassword as LaminasFormPassword;
+use Laminas\View\Renderer\RendererInterface;
 
-class FormPassword extends LaminasFormPassword
+class FormPassword extends AbstractHelper
 {
+    private LaminasFormPassword $passwordInput;
+
+    public function __construct()
+    {
+        $this->passwordInput = new LaminasFormPassword();
+    }
+
+    #[\Override]
+    public function setView(RendererInterface $view): static
+    {
+        parent::setView($view);
+        $this->passwordInput->setView($view);
+        return $this;
+    }
+
     public function __invoke(?ElementInterface $element = null, array $options = [])
     {
         return $element === null ? $this : $this->render($element, $options);
@@ -61,11 +78,62 @@ class FormPassword extends LaminasFormPassword
         $view = $this->getView();
         $language = $options['language'] ?? $view->plugin('languageNavigation')->currentLanguage();
 
+        $this->passwordInput->setTranslator($this->getTranslator(), $this->getTranslatorTextDomain());
+        $this->passwordInput->setTranslatorEnabled($this->isTranslatorEnabled());
+
         return $view->render('partials/auth/password-input', [
             'element' => $element,
-            'input' => parent::render($element),
+            'input' => $this->passwordInput->render($element),
             'language' => $language,
             'forgotPasswordUrl' => $options['forgotPasswordUrl'] ?? null,
         ]);
+    }
+
+    #[\Override]
+    public function setDoctype(string $doctype)
+    {
+        parent::setDoctype($doctype);
+        $this->passwordInput->setDoctype($doctype);
+        return $this;
+    }
+
+    #[\Override]
+    public function setEncoding(string $encoding)
+    {
+        parent::setEncoding($encoding);
+        $this->passwordInput->setEncoding($encoding);
+        return $this;
+    }
+
+    #[\Override]
+    public function addValidAttribute(string $attribute)
+    {
+        parent::addValidAttribute($attribute);
+        $this->passwordInput->addValidAttribute($attribute);
+        return $this;
+    }
+
+    #[\Override]
+    public function addValidAttributePrefix(string $prefix)
+    {
+        parent::addValidAttributePrefix($prefix);
+        $this->passwordInput->addValidAttributePrefix($prefix);
+        return $this;
+    }
+
+    #[\Override]
+    public function addTranslatableAttribute(string $attribute)
+    {
+        parent::addTranslatableAttribute($attribute);
+        $this->passwordInput->addTranslatableAttribute($attribute);
+        return $this;
+    }
+
+    #[\Override]
+    public function addTranslatableAttributePrefix(string $prefix)
+    {
+        parent::addTranslatableAttributePrefix($prefix);
+        $this->passwordInput->addTranslatableAttributePrefix($prefix);
+        return $this;
     }
 }

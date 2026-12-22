@@ -16,6 +16,7 @@ use DOMXPath;
 use Laminas\Form\Element\Password;
 use Laminas\Form\View\Helper\FormLabel;
 use Laminas\I18n\Translator\Translator;
+use Laminas\I18n\Translator\TranslatorInterface;
 use Laminas\I18n\View\Helper\Translate;
 use Laminas\ServiceManager\Factory\InvokableFactory;
 use Laminas\ServiceManager\ServiceManager;
@@ -92,6 +93,72 @@ final class FormPasswordTest extends TestCase
 
         self::assertSame(1, $xpath->query('//div[@data-i18n.hide-password-aria-label="Cuddio cyfrinair"]')->length);
         self::assertSame(1, $xpath->query('//button[@aria-label="Datgelu cyfrinair" and normalize-space()="Datguddia"]')->length);
+    }
+
+    public function testDelegatedInputUsesHelperConfiguration(): void
+    {
+        $view = $this->view();
+        $helper = $view->plugin('formPassword');
+        $translator = $this->createStub(TranslatorInterface::class);
+        $translator->method('translate')->willReturnCallback(
+            static fn ($message, $domain = 'default') => $domain . ':' . $message
+        );
+        $helper->setTranslator($translator, 'passwords');
+        $helper->addValidAttribute('custom');
+        $helper->addValidAttributePrefix('extra-');
+        $helper->addTranslatableAttribute('custom');
+        $helper->addTranslatableAttributePrefix('extra-');
+
+        $element = new Password('password');
+        $element->setAttributes([
+            'type' => 'text',
+            'placeholder' => 'placeholder',
+            'custom' => 'custom-value',
+            'extra-label' => 'extra-value',
+        ]);
+        $element->setValue('must not be rendered');
+
+        self::assertSame($helper, $helper());
+        $xpath = $this->parse($helper($element, ['language' => 'en']));
+        self::assertSame(
+            1,
+            $xpath->query('//input[@type="password" and @value="" and @placeholder="passwords:placeholder" and @custom="passwords:custom-value" and @extra-label="passwords:extra-value"]')->length
+        );
+        self::assertSame('text', $element->getAttribute('type'));
+        self::assertSame('must not be rendered', $element->getValue());
+
+        $helper->setTranslatorTextDomain('updated');
+        $xpath = $this->parse($helper->render($element, ['language' => 'en']));
+        self::assertSame(1, $xpath->query('//input[@placeholder="updated:placeholder"]')->length);
+
+        $helper->setTranslatorEnabled(false);
+        $xpath = $this->parse($helper->render($element, ['language' => 'en']));
+        self::assertSame(1, $xpath->query('//input[@placeholder="placeholder" and @custom="custom-value" and @extra-label="extra-value"]')->length);
+    }
+
+    public function testEncodingCanBeConfiguredBeforeAttachingTheView(): void
+    {
+        $helper = new FormPassword();
+        $helper->setEncoding('ISO-8859-1');
+        $view = $this->view();
+        $view->plugin('escapeHtml')('already used');
+        $view->plugin('escapeHtmlAttr')('already used');
+        $helper->setView($view);
+
+        $xpath = $this->parse($helper->render(new Password('password'), ['language' => 'en']));
+        self::assertSame(1, $xpath->query('//input[@type="password" and @name="password"]')->length);
+    }
+
+    public function testEncodingCanBeConfiguredAfterAttachingTheView(): void
+    {
+        $view = $this->view();
+        $helper = $view->plugin('formPassword');
+        $helper->setEncoding('UTF-8');
+
+        $element = new Password('password');
+        $helper->render($element, ['language' => 'en']);
+        $xpath = $this->parse($helper->render($element, ['language' => 'en']));
+        self::assertSame(1, $xpath->query('//input[@type="password" and @name="password"]')->length);
     }
 
     private function view(string $language = 'en'): PhpRenderer
