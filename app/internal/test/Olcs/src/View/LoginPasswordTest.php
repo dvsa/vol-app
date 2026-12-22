@@ -7,6 +7,8 @@ namespace OlcsTest\View;
 use Common\Form\Elements\Validators\Messages\FormElementMessageFormatter;
 use Common\Form\View\Helper\FormElementErrors;
 use Common\Form\View\Helper\FormPassword;
+use Common\Preference\Language;
+use Common\View\Helper\LanguageNavigation;
 use DOMDocument;
 use DOMXPath;
 use Laminas\Form\Element\Password;
@@ -30,7 +32,8 @@ final class LoginPasswordTest extends TestCase
         self::assertSame(1, $xpath->query('//div[@data-module="govuk-password-input"]')->length);
         self::assertSame(1, $xpath->query('//label[@for="auth.login.password" and normalize-space()="Password"]')->length);
         self::assertSame(1, $xpath->query('//input[@id="auth.login.password" and @name="password" and @type="password" and @autocomplete="current-password" and @spellcheck="false" and @autocapitalize="none" and @value=""]')->length);
-        self::assertSame(1, $xpath->query('//button[@type="button" and @hidden and @aria-controls="auth.login.password" and @aria-label="Show password" and normalize-space()="Show"]')->length);
+        self::assertSame(1, $xpath->query('//button[@type="button" and @hidden and @aria-controls="auth.login.password" and @aria-label="Show" and normalize-space()="Show"]')->length);
+        self::assertSame(1, $xpath->query('//div[@data-i18n.show-password="Show" and @data-i18n.hide-password="Hide" and @data-i18n.show-password-aria-label="Show" and @data-i18n.hide-password-aria-label="Hide"]')->length);
         self::assertSame(1, $xpath->query('//div[@data-module="govuk-password-input"]/div[contains(@class, "govuk-input__wrapper")]/following-sibling::p[contains(@class, "govuk-body")]/a[@href="/auth/forgot-password" and contains(@class, "govuk-link") and normalize-space()="auth.forgot-password.label"]')->length);
         self::assertSame(0, $xpath->query('//a[@href="/auth/forgot-password" and @tabindex]')->length);
         self::assertSame(0, $xpath->query('//*[@aria-describedby]')->length);
@@ -47,6 +50,14 @@ final class LoginPasswordTest extends TestCase
         self::assertSame(1, $xpath->query('//div[@id="auth.login.password-error"]/p[contains(@class, "govuk-error-message") and contains(., "Enter a password")]')->length);
     }
 
+    public function testRendersWelshToggleTranslations(): void
+    {
+        $xpath = $this->renderPassword($this->password(), 'cy');
+
+        self::assertSame(1, $xpath->query('//div[@data-i18n.show-password="Datguddia" and @data-i18n.hide-password="Cuddio" and @data-i18n.show-password-aria-label="Datguddia" and @data-i18n.hide-password-aria-label="Cuddio" and @data-i18n.password-hidden-announcement="Mae eich cyfrinair wedi\'i guddio."]')->length);
+        self::assertSame(1, $xpath->query('//button[@aria-label="Datguddia" and normalize-space()="Datguddia"]')->length);
+    }
+
     private function password(): Password
     {
         $element = new Password('password');
@@ -55,7 +66,7 @@ final class LoginPasswordTest extends TestCase
         return $element;
     }
 
-    private function renderPassword(Password $element): DOMXPath
+    private function renderPassword(Password $element, string $language = 'en'): DOMXPath
     {
         $translator = new Translator();
         $translate = new Translate();
@@ -66,6 +77,9 @@ final class LoginPasswordTest extends TestCase
         $helpers->setService('formLabel', new FormLabel());
         $passwordHelper = new FormPassword();
         $helpers->setService('formPassword', $passwordHelper);
+        $preference = $this->createStub(Language::class);
+        $preference->method('getPreference')->willReturn($language);
+        $helpers->setService('languageNavigation', new LanguageNavigation($preference));
         $helpers->setService('formElementErrors', new FormElementErrors(
             new FormElementMessageFormatter($translator),
             $translator

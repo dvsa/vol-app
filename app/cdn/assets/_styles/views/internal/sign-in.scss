@@ -45,6 +45,16 @@
     align-items: flex-start;
   }
 
+  .login-password-input__wrapper--contextual {
+    display: block;
+
+    .govuk-password-input__toggle {
+      max-width: 100%;
+      margin: 5px 0 0;
+      white-space: normal;
+    }
+  }
+
   .login-password-input__wrapper .govuk-password-input__input {
     flex: 1 1 0;
     min-width: 0;

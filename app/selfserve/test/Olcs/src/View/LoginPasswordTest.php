@@ -41,7 +41,8 @@ final class LoginPasswordTest extends TestCase
         self::assertSame(1, $xpath->query('//input[@id="auth.login.password" and @name="password" and @type="password" and @autocomplete="current-password" and @spellcheck="false" and @autocapitalize="none" and @value=""]')->length);
         self::assertSame(1, $xpath->query('//input[contains(concat(" ", normalize-space(@class), " "), " govuk-input ")]')->length);
         self::assertSame(0, $xpath->query('//input[contains(concat(" ", normalize-space(@class), " "), " long ")]')->length);
-        self::assertSame(1, $xpath->query('//button[@type="button" and @hidden and @aria-controls="auth.login.password" and @aria-label="Show password" and normalize-space()="Show"]')->length);
+        self::assertSame(1, $xpath->query('//button[@type="button" and @hidden and @aria-controls="auth.login.password" and @aria-label="Show" and normalize-space()="Show"]')->length);
+        self::assertSame(1, $xpath->query('//div[@data-i18n.show-password="Show" and @data-i18n.hide-password="Hide" and @data-i18n.show-password-aria-label="Show" and @data-i18n.hide-password-aria-label="Hide"]')->length);
         self::assertSame(0, $xpath->query('//*[@aria-describedby]')->length);
     }
 
@@ -60,8 +61,8 @@ final class LoginPasswordTest extends TestCase
     {
         $xpath = $this->renderPassword($this->password(), 'cy');
 
-        self::assertSame(1, $xpath->query('//div[@data-i18n.hide-password="Cuddio" and @data-i18n.hide-password-aria-label="Cuddio cyfrinair" and @data-i18n.password-hidden-announcement="Mae eich cyfrinair wedi\'i guddio."]')->length);
-        self::assertSame(1, $xpath->query('//button[@aria-label="Datgelu cyfrinair" and normalize-space()="Datguddia"]')->length);
+        self::assertSame(1, $xpath->query('//div[@data-i18n.show-password="Datguddia" and @data-i18n.hide-password="Cuddio" and @data-i18n.show-password-aria-label="Datguddia" and @data-i18n.hide-password-aria-label="Cuddio" and @data-i18n.password-hidden-announcement="Mae eich cyfrinair wedi\'i guddio."]')->length);
+        self::assertSame(1, $xpath->query('//button[@aria-label="Datguddia" and normalize-space()="Datguddia"]')->length);
     }
 
     #[DataProvider('authPasswordFields')]
@@ -103,19 +104,14 @@ final class LoginPasswordTest extends TestCase
 
         self::assertSame(1, $xpath->query(
             '//div[@data-i18n.show-password-aria-label="' . $showLabel
-            . '" and @data-i18n.hide-password-aria-label="' . $hideLabel . '"]'
+            . '" and @data-i18n.hide-password-aria-label="' . $hideLabel
+            . '" and @data-i18n.show-password="' . $showLabel
+            . '" and @data-i18n.hide-password="' . $hideLabel . '"]'
         )->length);
-        $showText = $language === 'cy' ? 'Datguddia' : 'Show';
-        if ($language === 'cy') {
-            self::assertSame(1, $xpath->query(
-                '//div[@data-i18n.show-password="Datguddia" and @data-i18n.hide-password="Cuddio"]'
-            )->length);
-        } else {
-            self::assertSame(0, $xpath->query('//div[@data-i18n.show-password or @data-i18n.hide-password]')->length);
-        }
+        self::assertSame(1, $xpath->query('//div[contains(@class, "login-password-input__wrapper--contextual")]')->length);
         self::assertSame(1, $xpath->query(
             '//button[@aria-controls="' . $element->getAttribute('id') . '" and @aria-label="' . $showLabel
-            . '" and normalize-space()="' . $showText . '"]'
+            . '" and normalize-space()="' . $showLabel . '"]'
         )->length);
     }
 

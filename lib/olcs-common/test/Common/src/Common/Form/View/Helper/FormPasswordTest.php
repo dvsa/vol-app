@@ -91,8 +91,8 @@ final class FormPasswordTest extends TestCase
         $element->setLabel('Password');
         $xpath = $this->parse($view->formRow($element));
 
-        self::assertSame(1, $xpath->query('//div[@data-i18n.hide-password-aria-label="Cuddio cyfrinair"]')->length);
-        self::assertSame(1, $xpath->query('//button[@aria-label="Datgelu cyfrinair" and normalize-space()="Datguddia"]')->length);
+        self::assertSame(1, $xpath->query('//div[@data-i18n.show-password="Datguddia" and @data-i18n.hide-password="Cuddio" and @data-i18n.show-password-aria-label="Datguddia" and @data-i18n.hide-password-aria-label="Cuddio"]')->length);
+        self::assertSame(1, $xpath->query('//button[@aria-label="Datguddia" and normalize-space()="Datguddia"]')->length);
     }
 
     public function testDelegatedInputUsesHelperConfiguration(): void
