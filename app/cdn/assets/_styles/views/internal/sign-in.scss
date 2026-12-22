@@ -67,11 +67,6 @@
     width: auto;
   }
 
-  .login-password-input--with-forgot-password > .govuk-label {
-    float: left;
-    width: 50%;
-  }
-
   .hint {
     @extend %h6;
     float: left;
