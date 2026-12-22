@@ -28,6 +28,7 @@ final class LoginPasswordTest extends TestCase
         $xpath = $this->renderPassword($element);
 
         self::assertSame(1, $xpath->query('//div[@data-module="govuk-password-input"]')->length);
+        self::assertSame(1, $xpath->query('//div[contains(concat(" ", normalize-space(@class), " "), " login-password-input--with-forgot-password ")]')->length);
         self::assertSame(1, $xpath->query('//label[@for="auth.login.password" and normalize-space()="Password"]')->length);
         self::assertSame(1, $xpath->query('//input[@id="auth.login.password" and @name="password" and @type="password" and @autocomplete="current-password" and @spellcheck="false" and @autocapitalize="none" and @value=""]')->length);
         self::assertSame(1, $xpath->query('//button[@type="button" and @hidden and @aria-controls="auth.login.password" and @aria-label="Show password" and normalize-space()="Show"]')->length);

@@ -21,7 +21,7 @@
         }
 
         $username = $form->get('username');
-        $username->setAttribute('class', $username->getAttribute('class') . ' long');
+        $username->setAttribute('class', trim($username->getAttribute('class') . ' govuk-input'));
 
         echo $this->form()->openTag($form); ?>
             <fieldset>
@@ -29,7 +29,6 @@
                 <?php echo $this->partial('partials/auth/login-password', [
                     'element' => $form->get('password'),
                     'language' => $this->plugin('languageNavigation')->currentLanguage(),
-                    'inputClass' => 'long',
                 ]); ?>
                 <div class="govuk-button-group">
                     <?php echo $this->formElement($form->get('submit')); ?>

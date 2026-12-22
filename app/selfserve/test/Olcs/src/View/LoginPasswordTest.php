@@ -36,9 +36,11 @@ final class LoginPasswordTest extends TestCase
         $xpath = $this->renderPassword($element, 'en');
 
         self::assertSame(1, $xpath->query('//div[contains(@class, "govuk-password-input") and @data-module="govuk-password-input"]')->length);
+        self::assertSame(0, $xpath->query('//div[contains(concat(" ", normalize-space(@class), " "), " login-password-input--with-forgot-password ")]')->length);
         self::assertSame(1, $xpath->query('//label[@for="auth.login.password" and normalize-space()="Password"]')->length);
         self::assertSame(1, $xpath->query('//input[@id="auth.login.password" and @name="password" and @type="password" and @autocomplete="current-password" and @spellcheck="false" and @autocapitalize="none" and @value=""]')->length);
-        self::assertSame(1, $xpath->query('//input[contains(concat(" ", normalize-space(@class), " "), " long ")]')->length);
+        self::assertSame(1, $xpath->query('//input[contains(concat(" ", normalize-space(@class), " "), " govuk-input ")]')->length);
+        self::assertSame(0, $xpath->query('//input[contains(concat(" ", normalize-space(@class), " "), " long ")]')->length);
         self::assertSame(1, $xpath->query('//button[@type="button" and @hidden and @aria-controls="auth.login.password" and @aria-label="Show password" and normalize-space()="Show"]')->length);
         self::assertSame(0, $xpath->query('//*[@aria-describedby]')->length);
     }
@@ -71,6 +73,7 @@ final class LoginPasswordTest extends TestCase
         $xpath = $this->renderPassword($element, 'en', true);
 
         self::assertSame(1, $xpath->query('//input[@name="' . $field . '" and @autocomplete="' . $autocomplete . '"]')->length);
+        self::assertSame(0, $xpath->query('//input[contains(concat(" ", normalize-space(@class), " "), " long ")]')->length);
         self::assertSame(1, $xpath->query('//button[@aria-controls="' . $element->getAttribute('id') . '"]')->length);
         self::assertSame(1, $xpath->query('//div[@data-module="govuk-password-input"]')->length);
         self::assertSame(0, $xpath->query('//label//input | //label//button')->length);
@@ -177,7 +180,7 @@ final class LoginPasswordTest extends TestCase
         $document = new DOMDocument();
         $html = $viaRow
             ? $view->formRow($element)
-            : $view->render('login-password', compact('element', 'language') + ['inputClass' => 'long']);
+            : $view->render('login-password', compact('element', 'language'));
         $document->loadHTML($html);
         return new DOMXPath($document);
     }
