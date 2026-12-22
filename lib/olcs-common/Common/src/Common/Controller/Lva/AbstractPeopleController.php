@@ -621,6 +621,7 @@ abstract class AbstractPeopleController extends AbstractController
             [
                 'sectionText' => 'lva-people-import.intro',
                 'table' => $adapter->createImportTable($officers),
+                'returnUrl' => $this->url()->fromRoute($this->getBaseRoute(), [], [], true),
             ]
         );
     }
