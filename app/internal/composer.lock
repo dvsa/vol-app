@@ -614,22 +614,22 @@
     },
     {
       "name": "guzzlehttp/guzzle",
-      "version": "8.5.5",
+      "version": "8.8.1",
       "source": {
         "type": "git",
         "url": "https://github.com/guzzle/guzzle.git",
-        "reference": "d1a26e6ce24268e740af501de8748d1c945e6f4b"
+        "reference": "fbc5dc33a2e3acbac915b72caa9a61340c4103e4"
       },
       "dist": {
         "type": "zip",
-        "url": "https://api.github.com/repos/guzzle/guzzle/zipball/d1a26e6ce24268e740af501de8748d1c945e6f4b",
-        "reference": "d1a26e6ce24268e740af501de8748d1c945e6f4b",
+        "url": "https://api.github.com/repos/guzzle/guzzle/zipball/fbc5dc33a2e3acbac915b72caa9a61340c4103e4",
+        "reference": "fbc5dc33a2e3acbac915b72caa9a61340c4103e4",
         "shasum": ""
       },
       "require": {
         "ext-json": "*",
-        "guzzlehttp/promises": "^3.1.1",
-        "guzzlehttp/psr7": "^3.5.1",
+        "guzzlehttp/promises": "^3.2",
+        "guzzlehttp/psr7": "^3.6.2",
         "php": "^7.4 || ^8.0",
         "psr/http-client": "^1.0",
         "psr/http-factory": "^1.0",
@@ -719,7 +719,7 @@
       ],
       "support": {
         "issues": "https://github.com/guzzle/guzzle/issues",
-        "source": "https://github.com/guzzle/guzzle/tree/8.5.5"
+        "source": "https://github.com/guzzle/guzzle/tree/8.8.1"
       },
       "funding": [
         {
@@ -735,7 +735,7 @@
           "type": "tidelift"
         }
       ],
-      "time": "2026-11-21T21:14:02+00:00"
+      "time": "2026-12-17T00:46:46+00:00"
     },
     {
       "name": "guzzlehttp/promises",
@@ -819,16 +819,16 @@
     },
     {
       "name": "guzzlehttp/psr7",
-      "version": "3.5.1",
+      "version": "3.7.0",
       "source": {
         "type": "git",
         "url": "https://github.com/guzzle/psr7.git",
-        "reference": "ef2058cc884d864affa6ef7cd23a68d45e015c2f"
+        "reference": "97cc897a292daba6e5d89d864d9012edb8d2d2f4"
       },
       "dist": {
         "type": "zip",
-        "url": "https://api.github.com/repos/guzzle/psr7/zipball/ef2058cc884d864affa6ef7cd23a68d45e015c2f",
-        "reference": "ef2058cc884d864affa6ef7cd23a68d45e015c2f",
+        "url": "https://api.github.com/repos/guzzle/psr7/zipball/97cc897a292daba6e5d89d864d9012edb8d2d2f4",
+        "reference": "97cc897a292daba6e5d89d864d9012edb8d2d2f4",
         "shasum": ""
       },
       "require": {
@@ -918,7 +918,7 @@
       ],
       "support": {
         "issues": "https://github.com/guzzle/psr7/issues",
-        "source": "https://github.com/guzzle/psr7/tree/3.5.1"
+        "source": "https://github.com/guzzle/psr7/tree/3.7.0"
       },
       "funding": [
         {
@@ -934,20 +934,20 @@
           "type": "tidelift"
         }
       ],
-      "time": "2026-11-19T20:35:18+00:00"
+      "time": "2026-12-17T02:59:12+00:00"
     },
     {
       "name": "laminas/laminas-authentication",
-      "version": "2.20.0",
+      "version": "2.20.1",
       "source": {
         "type": "git",
         "url": "https://github.com/laminas/laminas-authentication.git",
-        "reference": "c988c726da63662b946b7010d83a6f5cde3978e1"
+        "reference": "3b7c782f165fcd3bec436572193d6a1bc74ada24"
       },
       "dist": {
         "type": "zip",
-        "url": "https://api.github.com/repos/laminas/laminas-authentication/zipball/c988c726da63662b946b7010d83a6f5cde3978e1",
-        "reference": "c988c726da63662b946b7010d83a6f5cde3978e1",
+        "url": "https://api.github.com/repos/laminas/laminas-authentication/zipball/3b7c782f165fcd3bec436572193d6a1bc74ada24",
+        "reference": "3b7c782f165fcd3bec436572193d6a1bc74ada24",
         "shasum": ""
       },
       "require": {
@@ -1004,7 +1004,7 @@
           "type": "custom"
         }
       ],
-      "time": "2026-11-10T04:07:00+00:00"
+      "time": "2026-12-18T15:30:04+00:00"
     },
     {
       "name": "laminas/laminas-code",
@@ -1250,16 +1250,16 @@
     },
     {
       "name": "laminas/laminas-filter",
-      "version": "2.43.0",
+      "version": "2.43.1",
       "source": {
         "type": "git",
         "url": "https://github.com/laminas/laminas-filter.git",
-        "reference": "c642cb8a3c7af900a38332e1751e5e197d0ba9ec"
+        "reference": "cccc566edf19afde78e4da27dc3466ef1cabc87c"
       },
       "dist": {
         "type": "zip",
-        "url": "https://api.github.com/repos/laminas/laminas-filter/zipball/c642cb8a3c7af900a38332e1751e5e197d0ba9ec",
-        "reference": "c642cb8a3c7af900a38332e1751e5e197d0ba9ec",
+        "url": "https://api.github.com/repos/laminas/laminas-filter/zipball/cccc566edf19afde78e4da27dc3466ef1cabc87c",
+        "reference": "cccc566edf19afde78e4da27dc3466ef1cabc87c",
         "shasum": ""
       },
       "require": {
@@ -1321,7 +1321,7 @@
           "type": "custom"
         }
       ],
-      "time": "2026-11-19T12:20:46+00:00"
+      "time": "2026-12-11T16:41:30+00:00"
     },
     {
       "name": "laminas/laminas-form",
@@ -1420,16 +1420,16 @@
     },
     {
       "name": "laminas/laminas-http",
-      "version": "2.23.0",
+      "version": "2.23.2",
       "source": {
         "type": "git",
         "url": "https://github.com/laminas/laminas-http.git",
-        "reference": "9462fc84330d25b23383823831380abb33907fdd"
+        "reference": "d593d9ea37a270355f56f17b19b5ce09de224eff"
       },
       "dist": {
         "type": "zip",
-        "url": "https://api.github.com/repos/laminas/laminas-http/zipball/9462fc84330d25b23383823831380abb33907fdd",
-        "reference": "9462fc84330d25b23383823831380abb33907fdd",
+        "url": "https://api.github.com/repos/laminas/laminas-http/zipball/d593d9ea37a270355f56f17b19b5ce09de224eff",
+        "reference": "d593d9ea37a270355f56f17b19b5ce09de224eff",
         "shasum": ""
       },
       "require": {
@@ -1471,11 +1471,11 @@
       },
       "funding": [
         {
-          "url": "https://funding.communitybridge.org/projects/laminas-project",
-          "type": "community_bridge"
+          "url": "https://crowdfunding.linuxfoundation.org/initiatives/laminas-project",
+          "type": "custom"
         }
       ],
-      "time": "2025-12-05T11:02:08+00:00"
+      "time": "2026-12-11T15:09:34+00:00"
     },
     {
       "name": "laminas/laminas-hydrator",
@@ -2192,16 +2192,16 @@
     },
     {
       "name": "laminas/laminas-session",
-      "version": "2.27.0",
+      "version": "2.27.1",
       "source": {
         "type": "git",
         "url": "https://github.com/laminas/laminas-session.git",
-        "reference": "4b80f42ebada8efbf8e124ecb20c6fbaf725b513"
+        "reference": "696fdcdeb881d7519f61cccd82426bb0f031d6b6"
       },
       "dist": {
         "type": "zip",
-        "url": "https://api.github.com/repos/laminas/laminas-session/zipball/4b80f42ebada8efbf8e124ecb20c6fbaf725b513",
-        "reference": "4b80f42ebada8efbf8e124ecb20c6fbaf725b513",
+        "url": "https://api.github.com/repos/laminas/laminas-session/zipball/696fdcdeb881d7519f61cccd82426bb0f031d6b6",
+        "reference": "696fdcdeb881d7519f61cccd82426bb0f031d6b6",
         "shasum": ""
       },
       "require": {
@@ -2264,11 +2264,11 @@
       },
       "funding": [
         {
-          "url": "https://funding.communitybridge.org/projects/laminas-project",
-          "type": "community_bridge"
+          "url": "https://crowdfunding.linuxfoundation.org/initiatives/laminas-project",
+          "type": "custom"
         }
       ],
-      "time": "2026-05-20T11:04:31+00:00"
+      "time": "2026-12-14T17:21:26+00:00"
     },
     {
       "name": "laminas/laminas-stdlib",
@@ -2656,16 +2656,16 @@
     },
     {
       "name": "league/csv",
-      "version": "9.29.0",
+      "version": "9.29.1",
       "source": {
         "type": "git",
         "url": "https://github.com/thephpleague/csv.git",
-        "reference": "13d5600d2c935c8785707e7d1d44ca1f2a22d6f4"
+        "reference": "fb9ea14460001b62fcb54d8ac247cc501f60e6e0"
       },
       "dist": {
         "type": "zip",
-        "url": "https://api.github.com/repos/thephpleague/csv/zipball/13d5600d2c935c8785707e7d1d44ca1f2a22d6f4",
-        "reference": "13d5600d2c935c8785707e7d1d44ca1f2a22d6f4",
+        "url": "https://api.github.com/repos/thephpleague/csv/zipball/fb9ea14460001b62fcb54d8ac247cc501f60e6e0",
+        "reference": "fb9ea14460001b62fcb54d8ac247cc501f60e6e0",
         "shasum": ""
       },
       "require": {
@@ -2741,7 +2741,7 @@
           "type": "github"
         }
       ],
-      "time": "2026-10-28T08:56:24+00:00"
+      "time": "2026-11-22T13:51:45+00:00"
     },
     {
       "name": "lm-commons/lmc-rbac-mvc",
@@ -3088,7 +3088,7 @@
       "dist": {
         "type": "path",
         "url": "../../lib/olcs-auth",
-        "reference": "8c4c3cd036d57ef3290abb58afd223cf4572733c"
+        "reference": "b1ed41924d4cfdda19632b81458b380c09e0ce56"
       },
       "require": {
         "laminas/laminas-authentication": "^2.18",
@@ -3141,7 +3141,10 @@
         "test": ["phpunit"],
         "phpcs": ["phpcs"],
         "psalm": ["psalm"],
-        "phpstan": ["phpstan --memory-limit=1G"],
+        "phpstan": [
+          "phpstan --memory-limit=1G",
+          "phpstan analyse --memory-limit=1G -c phpstan-mockery.neon.dist"
+        ],
         "all": ["@test", "@phpcs", "@psalm", "@phpstan"]
       },
       "license": ["MIT"],
@@ -4505,16 +4508,16 @@
     },
     {
       "name": "symfony/cache",
-      "version": "v8.1.11",
+      "version": "v8.1.15",
       "source": {
         "type": "git",
         "url": "https://github.com/symfony/cache.git",
-        "reference": "60b6bfd51e671219b1ab9066b94c617d1760d7cf"
+        "reference": "9955e25447bb1952be769edbd0915312343e0942"
       },
       "dist": {
         "type": "zip",
-        "url": "https://api.github.com/repos/symfony/cache/zipball/60b6bfd51e671219b1ab9066b94c617d1760d7cf",
-        "reference": "60b6bfd51e671219b1ab9066b94c617d1760d7cf",
+        "url": "https://api.github.com/repos/symfony/cache/zipball/9955e25447bb1952be769edbd0915312343e0942",
+        "reference": "9955e25447bb1952be769edbd0915312343e0942",
         "shasum": ""
       },
       "require": {
@@ -4571,7 +4574,7 @@
       "homepage": "https://symfony.com",
       "keywords": ["caching", "psr6"],
       "support": {
-        "source": "https://github.com/symfony/cache/tree/v8.1.11"
+        "source": "https://github.com/symfony/cache/tree/v8.1.15"
       },
       "funding": [
         {
@@ -4591,7 +4594,7 @@
           "type": "tidelift"
         }
       ],
-      "time": "2026-11-01T22:27:46+00:00"
+      "time": "2026-12-16T07:07:55+00:00"
     },
     {
       "name": "symfony/cache-contracts",
