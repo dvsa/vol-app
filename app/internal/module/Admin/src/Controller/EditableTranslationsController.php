@@ -42,6 +42,9 @@ class EditableTranslationsController extends AbstractInternalController implemen
     protected $locationsTablePlaceholderName = 'locationsTable';
     protected $translationsTableName = 'translation-key-texts';
     protected $detailsContentTitle = 'Editable Translations';
+    protected $resultsTableTitle = 'Editable Translations';
+    protected $translationRoute = 'admin-dashboard/admin-editable-translations';
+    protected $longTextMode = false;
 
     /**
      * @var array
@@ -72,8 +75,8 @@ class EditableTranslationsController extends AbstractInternalController implemen
     public function indexAction()
     {
         $this->placeholder()->setPlaceholder('translationSearch', urldecode((string) $this->params()->fromQuery('translationSearch')));
-        $this->placeholder()->setPlaceholder('resultsTableTitle', 'Editable Translations');
-        $this->placeholder()->setPlaceholder('jsonBaseUrl', $this->url()->fromRoute('admin-dashboard/admin-editable-translations'));
+        $this->placeholder()->setPlaceholder('resultsTableTitle', $this->resultsTableTitle);
+        $this->placeholder()->setPlaceholder('jsonBaseUrl', $this->url()->fromRoute($this->translationRoute));
         return parent::indexAction();
     }
 
@@ -90,10 +93,19 @@ class EditableTranslationsController extends AbstractInternalController implemen
                     'page' => 1,
                     'sort' => 'id',
                     'translationSearch' => $this->params()->fromQuery('translationSearch'),
-                ]
+                ] + $this->getListFilters((bool) $this->params()->fromQuery('includeText'))
             )
         );
-        return new JsonModel($response->getResult());
+
+        $result = $response->getResult();
+        foreach ($result['results'] ?? [] as $index => $row) {
+            $result['results'][$index]['detailsUrl'] = $this->url()->fromRoute(
+                $this->translationRoute,
+                ['action' => 'details', 'id' => $row['id']]
+            );
+        }
+
+        return new JsonModel($result);
     }
 
     /**
@@ -124,7 +136,12 @@ class EditableTranslationsController extends AbstractInternalController implemen
     protected function modifyListQueryParameters($parameters)
     {
         $parameters['translationSearch'] = urldecode((string) $this->params()->fromQuery('translationSearch'));
-        return $parameters;
+        return $parameters + $this->getListFilters();
+    }
+
+    protected function getListFilters(bool $includeText = false): array
+    {
+        return ['format' => 'text'];
     }
 
     /**
@@ -145,9 +162,12 @@ class EditableTranslationsController extends AbstractInternalController implemen
             if ($response->isOk()) {
                 $this->flashMessengerHelperService->addSuccessMessage($this->editSuccessMessage);
                 return $this->redirectTo($response->getResult());
-            } else {
-                $message = isset($result['messages']) ? implode('<br />', $result['messages']) : 'Error saving translations';
-                $this->flashMessengerHelperService->addErrorMessage($message);
+            } elseif ($response->isClientError()) {
+                if ($this->flashMessengerHelperService->addErrorMessages($result) === 0) {
+                    $this->flashMessengerHelperService->addErrorMessage('Error saving translations');
+                }
+            } elseif ($response->isServerError()) {
+                $this->handleErrors($result);
             }
         }
 
@@ -169,7 +189,7 @@ class EditableTranslationsController extends AbstractInternalController implemen
      * @param  $addEdit
      * @return mixed
      */
-    private function setupAddEditForm($addEdit)
+    protected function setupAddEditForm($addEdit)
     {
         $form = $this->getForm(TranslationKey::class);
         if ($addEdit == 'edit') {
@@ -179,15 +199,21 @@ class EditableTranslationsController extends AbstractInternalController implemen
         $form->get('jsonUrl')
             ->setValue(
                 $this->url()->fromRoute(
-                    'admin-dashboard/admin-editable-translations'
+                    $this->translationRoute
                 )
             );
 
         $form->get('resultsKey')->setValue('translationKeyTexts');
         $form->get('translationVar')->setValue('translatedText');
         $form->get('addedit')->setValue($addEdit);
+        $form->get('longTextMode')->setValue($this->longTextMode ? '1' : '0');
+        $form->get('fields')->get('format')->setValue($this->longTextMode && $addEdit == 'add' ? 'editorjs' : 'text');
+        if ($this->longTextMode) {
+            $form->get('fields')->get('translationKey')->setLabel('UID / Content key');
+            $form->get('fields')->get('description')->setLabel('Page name / description');
+        }
 
-        $this->placeholder()->setPlaceholder('pageTitle', ucfirst((string) $addEdit) . ' Translation Key');
+        $this->placeholder()->setPlaceholder('pageTitle', ucfirst((string) $addEdit) . ($this->longTextMode ? ' Long Text' : ' Translation Key'));
 
         return $form;
     }
@@ -218,7 +244,7 @@ class EditableTranslationsController extends AbstractInternalController implemen
                 $this->handleErrors($response->getResult());
             }
             return $this->redirect()->toRouteAjax(
-                'admin-dashboard/admin-editable-translations',
+                $this->translationRoute,
                 [
                     'action' => 'details',
                     'id' => $this->params()->fromRoute('id')
@@ -242,7 +268,7 @@ class EditableTranslationsController extends AbstractInternalController implemen
             $postData = (array)$request->getPost();
             if ($postData['action'] == 'Edittexts') {
                 return $this->redirect()->toRoute(
-                    'admin-dashboard/admin-editable-translations',
+                    $this->translationRoute,
                     [
                         'action' => 'editkey',
                         'id' => $this->params()->fromRoute('id')
@@ -250,7 +276,7 @@ class EditableTranslationsController extends AbstractInternalController implemen
                 );
             } elseif ($postData['action'] == 'DeleteText') {
                 return $this->redirect()->toRoute(
-                    'admin-dashboard/admin-editable-translations',
+                    $this->translationRoute,
                     [
                         'action' => 'subdelete',
                         'id' => $this->params()->fromRoute('id'),
@@ -261,6 +287,7 @@ class EditableTranslationsController extends AbstractInternalController implemen
         }
 
         $this->placeholder()->setPlaceholder('contentTitle', $this->detailsContentTitle);
+        $this->placeholder()->setPlaceholder('translationRoute', $this->translationRoute);
         $query = $this->itemDto::create(['id' => $this->params()->fromRoute('id')]);
 
         $response = $this->handleQuery($query);
