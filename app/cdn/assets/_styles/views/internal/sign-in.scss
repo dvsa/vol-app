@@ -3,7 +3,6 @@
  */
 
 .sign-in {
-
   background: $grey-4;
 
   legend {
@@ -11,20 +10,62 @@
     margin-bottom: 20px;
   }
 
+  .sign-in__heading {
+    box-sizing: border-box;
+    display: block;
+    font-size: 24px;
+    max-width: 400px;
+    margin: 40px auto 0;
+  }
+
+  .sign-in__heading + form {
+    margin-top: 20px;
+  }
+
   form {
+    box-sizing: border-box;
+    display: flow-root;
     box-shadow: 0 1px 5px $grey-3;
     background: $white;
     max-width: 400px;
     margin: 40px auto;
     padding: 20px 32px 0 30px;
     float: none;
-    overflow: auto;
   }
 
-  [type="text"],
-  [type="password"] {
+  [name="username"] {
+    display: block;
+    clear: both;
     width: 100%;
     padding: 0.5em 3%;
+  }
+
+  .login-password-input__wrapper {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .login-password-input__wrapper--contextual {
+    display: block;
+
+    .govuk-password-input__toggle {
+      max-width: 100%;
+      margin: 5px 0 0;
+      white-space: normal;
+    }
+  }
+
+  .login-password-input__wrapper .govuk-password-input__input {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .govuk-password-input__toggle {
+    flex: 0 0 auto;
+    min-width: 90px;
+    width: auto;
+    margin: 0 0 0 5px;
+    white-space: nowrap;
   }
 
   .full-width {
@@ -43,6 +84,11 @@
     margin-right: 0;
   }
 
+  .govuk-password-input > .govuk-label {
+    float: none;
+    width: auto;
+  }
+
   .hint {
     @extend %h6;
     float: left;
@@ -57,5 +103,4 @@
   .validation-summary {
     margin-top: 0;
   }
-
 }

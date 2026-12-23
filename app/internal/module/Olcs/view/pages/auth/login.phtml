@@ -1,7 +1,7 @@
 <?php echo $this->flashMessengerAll(); ?>
+<h1 class="sign-in__heading"><?php echo $this->escapeHtml($this->translate('auth.login.title')); ?></h1>
 <?php echo $this->form()->openTag($form); ?>
     <fieldset>
-        <legend><?php echo $this->escapeHtml($this->translate('auth.login.title')); ?></legend>
         <?php
         echo $this->formErrors($form);
         if (isset($failed) && $failed) {
@@ -13,17 +13,12 @@
             <?php
         }
 
-        $form->get('password')->setOption(
-            'hint',
-            sprintf('<a tabindex="4" class="govuk-link" href="%s">%s</a>',
-                $this->url('auth/forgot-password'),
-                $this->translate('auth.forgot-password.label')
-            )
-        );
-        $form->get('password')->setOption('hint-position', 'above');
         ?>
         <?php echo $this->formRow($form->get('username')); ?>
-        <?php echo $this->formRow($form->get('password')); ?>
+        <?php echo $this->partial('partials/auth/login-password', [
+            'element' => $form->get('password'),
+            'forgotPasswordUrl' => $this->url('auth/forgot-password'),
+        ]); ?>
         <div class="govuk-inset-text">
             <h2><?php echo $this->escapeHtml($this->translate('auth.login.declaration.title')); ?></h2>
             <?php echo $this->escapeHtml($this->translate('auth.login.declaration.text')); ?>

@@ -8,22 +8,22 @@ use Laminas\Form\Annotation as Form;
 #[Form\Attributes(['method' => 'post'])]
 class ChangePasswordForm
 {
-    #[Form\Options(['label' => 'auth.change-password.old-password', 'short-label' => 'auth.change-password.old-password', 'error-message' => 'auth.change-password.old-password.error'])]
+    #[Form\Options(['label' => 'auth.change-password.old-password', 'short-label' => 'auth.change-password.old-password', 'error-message' => 'auth.change-password.old-password.error', 'password-toggle-context' => 'current'])]
     #[Form\Attributes(['id' => 'auth.change-password.old-password'])]
     #[Form\Filter('Laminas\Filter\StringTrim')]
     #[Form\Type('Password')]
     public $oldPassword;
 
-    #[Form\Options(['label' => 'auth.change-password.new-password', 'short-label' => 'auth.change-password.new-password'])]
-    #[Form\Attributes(['id' => 'auth.change-password.new-password'])]
+    #[Form\Options(['label' => 'auth.change-password.new-password', 'short-label' => 'auth.change-password.new-password', 'password-toggle-context' => 'new'])]
+    #[Form\Attributes(['id' => 'auth.change-password.new-password', 'autocomplete' => 'new-password'])]
     #[Form\Filter('Laminas\Filter\StringTrim')]
     #[Form\Validator('Laminas\Validator\StringLength', options: ['min' => 12, 'max' => 160])]
     #[Form\Validator('Common\Form\Elements\Validators\PasswordConfirm', options: ['token' => 'confirmPassword'])]
     #[Form\Type('Password')]
     public $newPassword;
 
-    #[Form\Options(['label' => 'auth.change-password.confirm-password', 'short-label' => 'auth.change-password.confirm-password', 'error-message' => 'auth.change-password.confirm-password.error'])]
-    #[Form\Attributes(['id' => 'auth.change-password.confirm-password'])]
+    #[Form\Options(['label' => 'auth.change-password.confirm-password', 'short-label' => 'auth.change-password.confirm-password', 'error-message' => 'auth.change-password.confirm-password.error', 'password-toggle-context' => 'reentered'])]
+    #[Form\Attributes(['id' => 'auth.change-password.confirm-password', 'autocomplete' => 'new-password'])]
     #[Form\Filter('Laminas\Filter\StringTrim')]
     #[Form\Type('Password')]
     public $confirmPassword;

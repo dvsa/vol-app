@@ -21,15 +21,15 @@
         }
 
         $username = $form->get('username');
-        $username->setAttribute('class', $username->getAttribute('class') . ' long');
-
-        $password = $form->get('password');
-        $password->setAttribute('class', $password->getAttribute('class') . ' long');
+        $username->setAttribute('class', trim($username->getAttribute('class') . ' govuk-input'));
 
         echo $this->form()->openTag($form); ?>
             <fieldset>
                 <?php echo $this->formRow($form->get('username')); ?>
-                <?php echo $this->formRow($form->get('password')); ?>
+                <?php echo $this->partial('partials/auth/login-password', [
+                    'element' => $form->get('password'),
+                    'language' => $this->plugin('languageNavigation')->currentLanguage(),
+                ]); ?>
                 <div class="govuk-button-group">
                     <?php echo $this->formElement($form->get('submit')); ?>
                 </div>
