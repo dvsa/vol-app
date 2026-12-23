@@ -121,7 +121,12 @@
                   "flags": [],
                   "spec": {
                     "name": "fileCount",
-                    "type": "Hidden"
+                    "type": "Hidden",
+                    "options": {
+                      "fieldset-attributes": {
+                        "id": "details[certificate][file]"
+                      }
+                    }
                   }
                 },
                 {
@@ -1310,17 +1315,13 @@
         "fileCount": {
           "name": "fileCount",
           "required": false,
+          "continue_if_empty": true,
           "validators": [
-            {
-              "name": "Laminas\\Validator\\NotEmpty",
-              "options": [
-                "null"
-              ]
-            },
             {
               "name": "Common\\Validator\\FileUploadCountV2",
               "options": {
-                "min": 1
+                "min": 1,
+                "message": "lva-tm-details-details-certificate-required"
               }
             }
           ]
