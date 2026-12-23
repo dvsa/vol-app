@@ -1,0 +1,828 @@
+{
+  "pluginVersion": "1.1.0",
+  "components": {
+    "heading": {
+      "a": {
+        "href": true,
+        "class": [
+          "govuk-link"
+        ]
+      },
+      "b": {},
+      "i": {},
+      "em": {},
+      "br": {},
+      "strong": {
+        "class": [
+          "govuk-tag",
+          "govuk-tag--grey",
+          "govuk-tag--green",
+          "govuk-tag--teal",
+          "govuk-tag--purple",
+          "govuk-tag--magenta",
+          "govuk-tag--red",
+          "govuk-tag--orange",
+          "govuk-tag--yellow"
+        ]
+      },
+      "span": {
+        "class": [
+          "govuk-visually-hidden"
+        ]
+      },
+      "h1": {
+        "class": [
+          "govuk-heading-xl",
+          "govuk-heading-l",
+          "govuk-heading-m",
+          "govuk-heading-s"
+        ]
+      },
+      "h2": {
+        "class": [
+          "govuk-heading-xl",
+          "govuk-heading-l",
+          "govuk-heading-m",
+          "govuk-heading-s"
+        ]
+      },
+      "h3": {
+        "class": [
+          "govuk-heading-xl",
+          "govuk-heading-l",
+          "govuk-heading-m",
+          "govuk-heading-s"
+        ]
+      },
+      "h4": {
+        "class": [
+          "govuk-heading-xl",
+          "govuk-heading-l",
+          "govuk-heading-m",
+          "govuk-heading-s"
+        ]
+      },
+      "h5": {
+        "class": [
+          "govuk-heading-xl",
+          "govuk-heading-l",
+          "govuk-heading-m",
+          "govuk-heading-s"
+        ]
+      },
+      "h6": {
+        "class": [
+          "govuk-heading-xl",
+          "govuk-heading-l",
+          "govuk-heading-m",
+          "govuk-heading-s"
+        ]
+      }
+    },
+    "paragraph": {
+      "a": {
+        "href": true,
+        "class": [
+          "govuk-link"
+        ]
+      },
+      "b": {},
+      "i": {},
+      "em": {},
+      "br": {},
+      "strong": {
+        "class": [
+          "govuk-tag",
+          "govuk-tag--grey",
+          "govuk-tag--green",
+          "govuk-tag--teal",
+          "govuk-tag--purple",
+          "govuk-tag--magenta",
+          "govuk-tag--red",
+          "govuk-tag--orange",
+          "govuk-tag--yellow"
+        ]
+      },
+      "span": {
+        "class": [
+          "govuk-visually-hidden"
+        ]
+      },
+      "p": {
+        "class": [
+          "govuk-body",
+          "govuk-body-l",
+          "govuk-body-s"
+        ]
+      }
+    },
+    "list": {
+      "a": {
+        "href": true,
+        "class": [
+          "govuk-link"
+        ]
+      },
+      "b": {},
+      "i": {},
+      "em": {},
+      "br": {},
+      "strong": {
+        "class": [
+          "govuk-tag",
+          "govuk-tag--grey",
+          "govuk-tag--green",
+          "govuk-tag--teal",
+          "govuk-tag--purple",
+          "govuk-tag--magenta",
+          "govuk-tag--red",
+          "govuk-tag--orange",
+          "govuk-tag--yellow"
+        ]
+      },
+      "span": {
+        "class": [
+          "govuk-visually-hidden"
+        ]
+      },
+      "ul": {
+        "class": [
+          "govuk-list",
+          "govuk-list--bullet",
+          "govuk-list--number",
+          "govuk-list--spaced"
+        ]
+      },
+      "ol": {
+        "class": [
+          "govuk-list",
+          "govuk-list--bullet",
+          "govuk-list--number",
+          "govuk-list--spaced"
+        ]
+      },
+      "li": {}
+    },
+    "inset-text": {
+      "a": {
+        "href": true,
+        "class": [
+          "govuk-link"
+        ]
+      },
+      "b": {},
+      "i": {},
+      "em": {},
+      "br": {},
+      "strong": {
+        "class": [
+          "govuk-tag",
+          "govuk-tag--grey",
+          "govuk-tag--green",
+          "govuk-tag--teal",
+          "govuk-tag--purple",
+          "govuk-tag--magenta",
+          "govuk-tag--red",
+          "govuk-tag--orange",
+          "govuk-tag--yellow"
+        ]
+      },
+      "span": {
+        "class": [
+          "govuk-visually-hidden"
+        ]
+      },
+      "p": {
+        "class": [
+          "govuk-body",
+          "govuk-body-l",
+          "govuk-body-s"
+        ]
+      },
+      "ul": {
+        "class": [
+          "govuk-list",
+          "govuk-list--bullet",
+          "govuk-list--number",
+          "govuk-list--spaced"
+        ]
+      },
+      "ol": {
+        "class": [
+          "govuk-list",
+          "govuk-list--bullet",
+          "govuk-list--number",
+          "govuk-list--spaced"
+        ]
+      },
+      "li": {},
+      "div": {
+        "class": [
+          "govuk-inset-text"
+        ]
+      }
+    },
+    "warning-text": {
+      "a": {
+        "href": true,
+        "class": [
+          "govuk-link"
+        ]
+      },
+      "b": {},
+      "i": {},
+      "em": {},
+      "br": {},
+      "strong": {
+        "class": [
+          "govuk-tag",
+          "govuk-tag--grey",
+          "govuk-tag--green",
+          "govuk-tag--teal",
+          "govuk-tag--purple",
+          "govuk-tag--magenta",
+          "govuk-tag--red",
+          "govuk-tag--orange",
+          "govuk-tag--yellow",
+          "govuk-warning-text__text"
+        ]
+      },
+      "span": {
+        "class": [
+          "govuk-visually-hidden",
+          "govuk-warning-text__icon"
+        ],
+        "aria-hidden": [
+          "true"
+        ]
+      },
+      "div": {
+        "class": [
+          "govuk-warning-text"
+        ]
+      }
+    },
+    "details": {
+      "a": {
+        "href": true,
+        "class": [
+          "govuk-link"
+        ]
+      },
+      "b": {},
+      "i": {},
+      "em": {},
+      "br": {},
+      "strong": {
+        "class": [
+          "govuk-tag",
+          "govuk-tag--grey",
+          "govuk-tag--green",
+          "govuk-tag--teal",
+          "govuk-tag--purple",
+          "govuk-tag--magenta",
+          "govuk-tag--red",
+          "govuk-tag--orange",
+          "govuk-tag--yellow"
+        ]
+      },
+      "span": {
+        "class": [
+          "govuk-visually-hidden",
+          "govuk-details__summary-text"
+        ]
+      },
+      "p": {
+        "class": [
+          "govuk-body",
+          "govuk-body-l",
+          "govuk-body-s"
+        ]
+      },
+      "ul": {
+        "class": [
+          "govuk-list",
+          "govuk-list--bullet",
+          "govuk-list--number",
+          "govuk-list--spaced"
+        ]
+      },
+      "ol": {
+        "class": [
+          "govuk-list",
+          "govuk-list--bullet",
+          "govuk-list--number",
+          "govuk-list--spaced"
+        ]
+      },
+      "li": {},
+      "details": {
+        "class": [
+          "govuk-details"
+        ]
+      },
+      "summary": {
+        "class": [
+          "govuk-details__summary"
+        ]
+      },
+      "div": {
+        "class": [
+          "govuk-details__text"
+        ]
+      }
+    },
+    "panel": {
+      "a": {
+        "href": true,
+        "class": [
+          "govuk-link"
+        ]
+      },
+      "b": {},
+      "i": {},
+      "em": {},
+      "br": {},
+      "strong": {
+        "class": [
+          "govuk-tag",
+          "govuk-tag--grey",
+          "govuk-tag--green",
+          "govuk-tag--teal",
+          "govuk-tag--purple",
+          "govuk-tag--magenta",
+          "govuk-tag--red",
+          "govuk-tag--orange",
+          "govuk-tag--yellow"
+        ]
+      },
+      "span": {
+        "class": [
+          "govuk-visually-hidden"
+        ]
+      },
+      "div": {
+        "class": [
+          "govuk-panel",
+          "govuk-panel--confirmation",
+          "govuk-panel__body"
+        ]
+      },
+      "h1": {
+        "class": [
+          "govuk-panel__title"
+        ]
+      }
+    },
+    "notification-banner": {
+      "a": {
+        "href": true,
+        "class": [
+          "govuk-link",
+          "govuk-notification-banner__link"
+        ]
+      },
+      "b": {},
+      "i": {},
+      "em": {},
+      "br": {},
+      "strong": {
+        "class": [
+          "govuk-tag",
+          "govuk-tag--grey",
+          "govuk-tag--green",
+          "govuk-tag--teal",
+          "govuk-tag--purple",
+          "govuk-tag--magenta",
+          "govuk-tag--red",
+          "govuk-tag--orange",
+          "govuk-tag--yellow"
+        ]
+      },
+      "span": {
+        "class": [
+          "govuk-visually-hidden"
+        ]
+      },
+      "p": {
+        "class": [
+          "govuk-body",
+          "govuk-body-l",
+          "govuk-body-s",
+          "govuk-notification-banner__heading"
+        ]
+      },
+      "ul": {
+        "class": [
+          "govuk-list",
+          "govuk-list--bullet",
+          "govuk-list--number",
+          "govuk-list--spaced"
+        ]
+      },
+      "ol": {
+        "class": [
+          "govuk-list",
+          "govuk-list--bullet",
+          "govuk-list--number",
+          "govuk-list--spaced"
+        ]
+      },
+      "li": {},
+      "div": {
+        "class": [
+          "govuk-notification-banner",
+          "govuk-notification-banner--success",
+          "govuk-notification-banner__header",
+          "govuk-notification-banner__content"
+        ],
+        "role": [
+          "region",
+          "alert"
+        ],
+        "aria-labelledby": true,
+        "data-module": [
+          "govuk-notification-banner"
+        ]
+      },
+      "h2": {
+        "class": [
+          "govuk-notification-banner__title"
+        ],
+        "id": true
+      }
+    },
+    "table": {
+      "a": {
+        "href": true,
+        "class": [
+          "govuk-link"
+        ]
+      },
+      "b": {},
+      "i": {},
+      "em": {},
+      "br": {},
+      "strong": {
+        "class": [
+          "govuk-tag",
+          "govuk-tag--grey",
+          "govuk-tag--green",
+          "govuk-tag--teal",
+          "govuk-tag--purple",
+          "govuk-tag--magenta",
+          "govuk-tag--red",
+          "govuk-tag--orange",
+          "govuk-tag--yellow"
+        ]
+      },
+      "span": {
+        "class": [
+          "govuk-visually-hidden"
+        ]
+      },
+      "table": {
+        "class": [
+          "govuk-table"
+        ]
+      },
+      "thead": {
+        "class": [
+          "govuk-table__head"
+        ]
+      },
+      "tbody": {
+        "class": [
+          "govuk-table__body"
+        ]
+      },
+      "tr": {
+        "class": [
+          "govuk-table__row"
+        ]
+      },
+      "th": {
+        "class": [
+          "govuk-table__header"
+        ],
+        "scope": [
+          "col",
+          "row"
+        ]
+      },
+      "td": {
+        "class": [
+          "govuk-table__cell"
+        ]
+      }
+    },
+    "summary-list": {
+      "a": {
+        "href": true,
+        "class": [
+          "govuk-link"
+        ]
+      },
+      "b": {},
+      "i": {},
+      "em": {},
+      "br": {},
+      "strong": {
+        "class": [
+          "govuk-tag",
+          "govuk-tag--grey",
+          "govuk-tag--green",
+          "govuk-tag--teal",
+          "govuk-tag--purple",
+          "govuk-tag--magenta",
+          "govuk-tag--red",
+          "govuk-tag--orange",
+          "govuk-tag--yellow"
+        ]
+      },
+      "span": {
+        "class": [
+          "govuk-visually-hidden"
+        ]
+      },
+      "dl": {
+        "class": [
+          "govuk-summary-list"
+        ]
+      },
+      "div": {
+        "class": [
+          "govuk-summary-list__row"
+        ]
+      },
+      "dt": {
+        "class": [
+          "govuk-summary-list__key"
+        ]
+      },
+      "dd": {
+        "class": [
+          "govuk-summary-list__value"
+        ]
+      }
+    },
+    "accordion": {
+      "a": {
+        "href": true,
+        "class": [
+          "govuk-link"
+        ]
+      },
+      "b": {},
+      "i": {},
+      "em": {},
+      "br": {},
+      "strong": {
+        "class": [
+          "govuk-tag",
+          "govuk-tag--grey",
+          "govuk-tag--green",
+          "govuk-tag--teal",
+          "govuk-tag--purple",
+          "govuk-tag--magenta",
+          "govuk-tag--red",
+          "govuk-tag--orange",
+          "govuk-tag--yellow"
+        ]
+      },
+      "span": {
+        "class": [
+          "govuk-visually-hidden",
+          "govuk-accordion__section-button"
+        ],
+        "id": true
+      },
+      "p": {
+        "class": [
+          "govuk-body",
+          "govuk-body-l",
+          "govuk-body-s"
+        ]
+      },
+      "ul": {
+        "class": [
+          "govuk-list",
+          "govuk-list--bullet",
+          "govuk-list--number",
+          "govuk-list--spaced"
+        ]
+      },
+      "ol": {
+        "class": [
+          "govuk-list",
+          "govuk-list--bullet",
+          "govuk-list--number",
+          "govuk-list--spaced"
+        ]
+      },
+      "li": {},
+      "div": {
+        "class": [
+          "govuk-accordion",
+          "govuk-accordion__section",
+          "govuk-accordion__section-header",
+          "govuk-accordion__section-summary",
+          "govuk-accordion__section-content",
+          "govuk-body"
+        ],
+        "data-module": [
+          "govuk-accordion"
+        ],
+        "id": true
+      },
+      "h2": {
+        "class": [
+          "govuk-accordion__section-heading"
+        ]
+      }
+    },
+    "tabs": {
+      "a": {
+        "href": true,
+        "class": [
+          "govuk-link",
+          "govuk-tabs__tab"
+        ]
+      },
+      "b": {},
+      "i": {},
+      "em": {},
+      "br": {},
+      "strong": {
+        "class": [
+          "govuk-tag",
+          "govuk-tag--grey",
+          "govuk-tag--green",
+          "govuk-tag--teal",
+          "govuk-tag--purple",
+          "govuk-tag--magenta",
+          "govuk-tag--red",
+          "govuk-tag--orange",
+          "govuk-tag--yellow"
+        ]
+      },
+      "span": {
+        "class": [
+          "govuk-visually-hidden"
+        ]
+      },
+      "p": {
+        "class": [
+          "govuk-body",
+          "govuk-body-l",
+          "govuk-body-s"
+        ]
+      },
+      "ul": {
+        "class": [
+          "govuk-list",
+          "govuk-list--bullet",
+          "govuk-list--number",
+          "govuk-list--spaced",
+          "govuk-tabs__list"
+        ]
+      },
+      "ol": {
+        "class": [
+          "govuk-list",
+          "govuk-list--bullet",
+          "govuk-list--number",
+          "govuk-list--spaced"
+        ]
+      },
+      "li": {
+        "class": [
+          "govuk-tabs__list-item",
+          "govuk-tabs__list-item--selected"
+        ]
+      },
+      "table": {
+        "class": [
+          "govuk-table"
+        ]
+      },
+      "thead": {
+        "class": [
+          "govuk-table__head"
+        ]
+      },
+      "tbody": {
+        "class": [
+          "govuk-table__body"
+        ]
+      },
+      "tr": {
+        "class": [
+          "govuk-table__row"
+        ]
+      },
+      "th": {
+        "class": [
+          "govuk-table__header"
+        ],
+        "scope": [
+          "col",
+          "row"
+        ]
+      },
+      "td": {
+        "class": [
+          "govuk-table__cell"
+        ]
+      },
+      "div": {
+        "class": [
+          "govuk-tabs",
+          "govuk-tabs__panel",
+          "govuk-tabs__panel--hidden"
+        ],
+        "data-module": [
+          "govuk-tabs"
+        ],
+        "id": true
+      },
+      "h2": {
+        "class": [
+          "govuk-tabs__title",
+          "govuk-heading-xl",
+          "govuk-heading-l",
+          "govuk-heading-m",
+          "govuk-heading-s"
+        ]
+      },
+      "h3": {
+        "class": [
+          "govuk-heading-xl",
+          "govuk-heading-l",
+          "govuk-heading-m",
+          "govuk-heading-s"
+        ]
+      }
+    },
+    "tag": {
+      "strong": {
+        "class": [
+          "govuk-tag",
+          "govuk-tag--grey",
+          "govuk-tag--green",
+          "govuk-tag--teal",
+          "govuk-tag--purple",
+          "govuk-tag--magenta",
+          "govuk-tag--red",
+          "govuk-tag--orange",
+          "govuk-tag--yellow"
+        ]
+      }
+    },
+    "button": {
+      "button": {
+        "class": [
+          "govuk-button",
+          "govuk-button--secondary",
+          "govuk-button--warning",
+          "govuk-button--start"
+        ],
+        "type": [
+          "submit"
+        ],
+        "data-module": [
+          "govuk-button"
+        ]
+      },
+      "a": {
+        "class": [
+          "govuk-button",
+          "govuk-button--secondary",
+          "govuk-button--warning",
+          "govuk-button--start"
+        ],
+        "href": true,
+        "role": [
+          "button"
+        ],
+        "draggable": [
+          "false"
+        ],
+        "data-module": [
+          "govuk-button"
+        ]
+      }
+    },
+    "section-break": {
+      "hr": {
+        "class": [
+          "govuk-section-break",
+          "govuk-section-break--xl",
+          "govuk-section-break--l",
+          "govuk-section-break--m",
+          "govuk-section-break--visible"
+        ]
+      }
+    }
+  }
+}
