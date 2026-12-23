@@ -283,6 +283,106 @@ final class FormDateTimeSelectTest extends MockeryTestCase
         $this->assertSame($expected, str_replace("\n", '', $markup));
     }
 
+    /**
+     * Regression for VOL-6996: laminas-form 3.24+ stripped the "a" from the quoted "'at'" literal, rendering " t "
+     */
+    public function testRenderKeepsQuotedLiteralDelimiter(): void
+    {
+        $element = new DateTimeSelect('date');
+        // the en_GB IntlDateFormatter::LONG date/time pattern, which VOL uses when no pattern option is set
+        $element->setOption('pattern', "d MMMM y 'at' HH:mm:ss");
+
+        $markup = str_replace("\n", '', $this->sut->render($element));
+
+        $this->assertStringContainsString('</div> at <select name="hour" id="_hour">', $markup);
+    }
+
+    /**
+     * @return array<string, array{string, bool, array<int|string, string>}>
+     */
+    public static function dpParsePattern(): array
+    {
+        return [
+            'quoted literal containing marker letters is kept' => [
+                "d MMMM y 'at' HH:mm",
+                true,
+                ['day' => 'd', 0 => ' ', 'month' => 'MMMM', 1 => ' ', 'year' => 'y', 2 => ' at ', 'hour' => 'HH', 3 => ':', 'minute' => 'mm'],
+            ],
+            'quoted literal with no marker letters is kept' => [
+                "d MMMM y 'time' HH:mm:ss",
+                true,
+                ['day' => 'd', 0 => ' ', 'month' => 'MMMM', 1 => ' ', 'year' => 'y', 2 => ' time ', 'hour' => 'HH', 3 => ':', 'minute' => 'mm', 4 => ':', 'second' => 'ss'],
+            ],
+            'unquoted am/pm marker is still stripped' => [
+                'dd/MM/y, h:mm a',
+                true,
+                ['day' => 'dd', 0 => '/', 'month' => 'MM', 1 => '/', 'year' => 'y', 2 => ', ', 'hour' => 'h', 3 => ':', 'minute' => 'mm', 4 => ' '],
+            ],
+            'non-latin literals are kept' => [
+                'y年M月d日 HH:mm',
+                true,
+                ['year' => 'y', 0 => '年', 'month' => 'M', 1 => '月', 'day' => 'd', 2 => '日 ', 'hour' => 'HH', 3 => ':', 'minute' => 'mm'],
+            ],
+            'delimiters omitted when not rendered' => [
+                "d MMMM y 'at' HH:mm",
+                false,
+                ['day' => 'd', 'month' => 'MMMM', 'year' => 'y', 'hour' => 'HH', 'minute' => 'mm'],
+            ],
+            'escaped apostrophes do not hide fields' => [
+                "d MMMM y ''HH:mm:ss''",
+                true,
+                ['day' => 'd', 0 => ' ', 'month' => 'MMMM', 1 => ' ', 'year' => 'y', 2 => " '", 'hour' => 'HH', 3 => ':', 'minute' => 'mm', 4 => ':', 'second' => 'ss', 5 => "'"],
+            ],
+            'escaped apostrophe inside a quoted literal is unescaped' => [
+                "d MMMM y 'o''clock' HH:mm",
+                true,
+                ['day' => 'd', 0 => ' ', 'month' => 'MMMM', 1 => ' ', 'year' => 'y', 2 => " o'clock ", 'hour' => 'HH', 3 => ':', 'minute' => 'mm'],
+            ],
+            'consecutive escaped apostrophes are each kept' => [
+                "d MMMM y '''' HH:mm",
+                true,
+                ['day' => 'd', 0 => ' ', 'month' => 'MMMM', 1 => ' ', 'year' => 'y', 2 => " '", 3 => "' ", 'hour' => 'HH', 4 => ':', 'minute' => 'mm'],
+            ],
+        ];
+    }
+
+    /**
+     * @param array<int|string, string> $expected
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('dpParsePattern')]
+    public function testParsePattern(string $pattern, bool $renderDelimiters, array $expected): void
+    {
+        $this->assertSame($expected, $this->parsePattern($pattern, $renderDelimiters));
+    }
+
+    public function testParsePatternThrowsWhenPartMissing(): void
+    {
+        $this->expectException(\Laminas\Form\Exception\IntlException::class);
+        $this->expectExceptionMessage("missing 'hour', 'minute'");
+
+        $this->parsePattern('d MMMM y', true);
+    }
+
+    /**
+     * parsePattern() is protected and reads the pattern from state, so drive it through a thin subclass
+     *
+     * @return array<int|string, string>
+     */
+    private function parsePattern(string $pattern, bool $renderDelimiters): array
+    {
+        $helper = new class extends FormDateTimeSelect {
+            /** @return array<int|string, string> */
+            public function parse(string $pattern, bool $renderDelimiters): array
+            {
+                $this->pattern = $pattern;
+                return $this->parsePattern($renderDelimiters);
+            }
+        };
+        $helper->setLocale('en_GB');
+
+        return $helper->parse($pattern, $renderDelimiters);
+    }
+
     public function testRenderWrongElement(): void
     {
         $this->expectException(\Laminas\Form\Exception\InvalidArgumentException::class);

@@ -84,7 +84,6 @@ module "parameters" {
     olcs_notify_template_cy_gb                   = "ea6aacab-5c9f-4363-bfce-8ae466c7eeab"
     olcs_notify_template_en_gb                   = "ea6aacab-5c9f-4363-bfce-8ae466c7eeab"
     olcs_notify_test_dsn                         = "govuknotify+mailpit://selenium-mail.olcs.dev-dvsacloud.uk:1025"
-    olcs_nysiis_version                          = " "
     olcs_send_all_mail_to                        = "olcs-pre@dvsa.gov.uk"
     olcs_ss_cookie                               = "ssweb.dev.olcs.dev-dvsacloud.uk"
     olcs_ss_uri                                  = "https://ssweb.dev.olcs.dev-dvsacloud.uk"

@@ -17,6 +17,7 @@ use Laminas\InputFilter\InputFilterInterface;
 use Laminas\Http\Request;
 use Laminas\InputFilter\InputInterface;
 use Laminas\Mvc\Controller\Plugin\Params;
+use Laminas\View\Model\ViewModel;
 use Olcs\Controller\DisqualifyController;
 
 /**
@@ -103,7 +104,7 @@ final class DisqualifyControllerTest extends MockeryTestCase
         $this->mockFormHelper->expects('attachValidator')->andReturnNull();
         $this->mockFormHelper->shouldReceive('remove')->with($mockForm, 'checkCompaniesHouse')->once()->andReturnNull();
 
-        $this->sut->expects('renderView')->andReturn('RENDERED');
+        $this->sut->expects('renderView')->with(m::type(ViewModel::class), 'Disqualification')->andReturn('RENDERED');
 
         $this->assertSame('RENDERED', $this->sut->indexAction());
     }

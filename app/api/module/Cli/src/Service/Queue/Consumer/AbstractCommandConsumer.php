@@ -6,7 +6,6 @@ use Doctrine\DBAL\Exception as DBALException;
 use Doctrine\ORM\Exception\ORMException;
 use Dvsa\Olcs\Api\Domain\Exception\Exception as DomainException;
 use Dvsa\Olcs\Api\Domain\Exception\NotReadyException;
-use Dvsa\Olcs\Api\Domain\Exception\NysiisException;
 use Olcs\Logging\Log\Logger;
 use Dvsa\Olcs\Api\Entity\Queue\Queue as QueueEntity;
 use Dvsa\Olcs\Email\Exception\EmailNotSentException;
@@ -76,7 +75,7 @@ abstract class AbstractCommandConsumer extends AbstractConsumer
 
         try {
             $result = $this->handleCommand($command);
-        } catch (NotReadyException | NysiisException $e) {
+        } catch (NotReadyException $e) {
             Logger::logException($e, LogLevel::WARNING);
             return $this->retry($item, $e->getRetryAfter(), $e->getMessage());
         } catch (EmailNotSentException $e) {
