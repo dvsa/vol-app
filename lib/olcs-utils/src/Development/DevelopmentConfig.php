@@ -36,7 +36,7 @@ final class DevelopmentConfig
         $configCache = self::configCache($appRoot, $sapi);
         $cacheKey = $configCache?->key();
 
-        if ($configCache !== null && $cacheKey !== null && !$configCache->canWriteCachesFor($cacheKey)) {
+        if ($configCache !== null && !$configCache->canWriteCachesFor($cacheKey)) {
             // Laminas fails the request when it can't write the cache, so the application runs without it
             error_log(sprintf(
                 'The Laminas configuration cache is off, which slows every request down, because PHP cannot'
