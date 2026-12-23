@@ -22,5 +22,6 @@ class LicenceType
     public $ltyp_rContent;
 
     #[Form\ComposedObject('\Common\Form\Model\Form\Lva\Fieldset\StandardInternationalVehicleType')]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $ltyp_siContent;
 }

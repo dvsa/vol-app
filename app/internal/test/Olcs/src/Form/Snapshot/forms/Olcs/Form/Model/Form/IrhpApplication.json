@@ -63,6 +63,7 @@
                 "id": "dateReceived"
               },
               "options": {
+                "input_type": "Common\\InputFilter\\DateParts",
                 "label": "Date received",
                 "create_empty_option": true,
                 "render_delimiters": false
@@ -202,9 +203,10 @@
                 "unchecked_value": "0",
                 "label": "permits.form.declaration.label",
                 "label_attributes": {
-                  "class": "form-control form-control--checkbox form-control--advanced"
+                  "class": "govuk-label govuk-checkboxes__label"
                 },
-                "must_be_value": "1"
+                "must_be_value": "1",
+                "error-message": "checkbox.error.permit-declaration"
               },
               "type": "\\Common\\Form\\Elements\\InputFilters\\SingleCheckbox"
             }
@@ -222,9 +224,10 @@
                 "unchecked_value": "0",
                 "label": "permits.form.checked.label",
                 "label_attributes": {
-                  "class": "form-control form-control--checkbox form-control--advanced"
+                  "class": "govuk-label govuk-checkboxes__label"
                 },
-                "must_be_value": "1"
+                "must_be_value": "1",
+                "error-message": "checkbox.error.permit-checked"
               },
               "type": "\\Common\\Form\\Elements\\InputFilters\\SingleCheckbox"
             }
@@ -299,8 +302,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],
@@ -317,6 +322,7 @@
       "dateReceived": {
         "name": "dateReceived",
         "required": false,
+        "type": "Common\\InputFilter\\DateParts",
         "filters": [
           {
             "name": "DateSelectNullifier"

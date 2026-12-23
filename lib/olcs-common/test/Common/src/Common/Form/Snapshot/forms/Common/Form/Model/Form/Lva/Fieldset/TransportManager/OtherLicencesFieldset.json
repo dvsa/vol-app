@@ -10,9 +10,7 @@
       "spec": {
         "name": "hasOtherLicences",
         "options": {
-          "label": "transport-manager.other-licence.form.radio.label",
-          "hint": "transport-manager.other-licence.form.radio.hint",
-          "hint-class": "",
+          "label": "transport-manager.other-licence.form.radio.hint",
           "value_options": {
             "Y": "Yes",
             "N": "No"
@@ -32,7 +30,7 @@
         "name": "otherLicences",
         "attributes": {
           "id": "otherLicences",
-          "class": "help__text help__text--removePadding"
+          "class": "help__text help__text--removePadding fieldset"
         },
         "elements": [
           {
@@ -78,10 +76,17 @@
         ],
         "fieldsets": [],
         "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        }
       }
     }
   ],
+  "options": {
+    "label": "transport-manager.other-licence.form.radio.label",
+    "wrapperElement": "div",
+    "label-as-heading": true
+  },
   "input_filter": {
     "hasOtherLicences": {
       "name": "hasOtherLicences",

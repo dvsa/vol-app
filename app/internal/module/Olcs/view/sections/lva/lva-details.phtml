@@ -25,6 +25,7 @@ if (!empty($quotedText)) {
 $messages = $this->flashMessengerAll('norender')->getMessagesFromNamespace('prominent-error');
 
 foreach ($messages as $message) {
+  $this->placeholder('pageHasErrors')->set(true);
   ?>
   <div class="validation-summary">
       <?php echo $this->translate($message); ?>
@@ -34,7 +35,11 @@ foreach ($messages as $message) {
 
 if (isset($searchForm)) {
     $searchForm->prepare();
-    echo $this->formErrors($searchForm);
+    $formErrors = $this->formErrors($searchForm);
+    if ($formErrors !== '') {
+        $this->placeholder('pageHasErrors')->set(true);
+    }
+    echo $formErrors;
     echo $this->form($searchForm);
 }
 
@@ -44,6 +49,10 @@ if (isset($table)) {
 
 if (isset($form)) {
     $form->prepare();
-    echo $this->formErrors($form);
+    $formErrors = $this->formErrors($form);
+    if ($formErrors !== '') {
+        $this->placeholder('pageHasErrors')->set(true);
+    }
+    echo $formErrors;
     echo $this->form($form);
 }

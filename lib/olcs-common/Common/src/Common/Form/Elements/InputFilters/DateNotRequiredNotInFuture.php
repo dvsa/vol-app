@@ -9,7 +9,6 @@
 namespace Common\Form\Elements\InputFilters;
 
 use Laminas\InputFilter\InputProviderInterface;
-use Laminas\Validator\Date as DateValidator;
 
 /**
  *
@@ -19,4 +18,13 @@ use Laminas\Validator\Date as DateValidator;
 class DateNotRequiredNotInFuture extends DateNotInFuture implements InputProviderInterface
 {
     protected $required = false;
+
+    #[\Override]
+    public function getValidators()
+    {
+        return [
+            ['name' => 'Date', 'options' => ['format' => 'Y-m-d']],
+            ['name' => \Dvsa\Olcs\Transfer\Validators\DateOfBirth::class, 'options' => ['format' => 'Y-m-d']],
+        ];
+    }
 }

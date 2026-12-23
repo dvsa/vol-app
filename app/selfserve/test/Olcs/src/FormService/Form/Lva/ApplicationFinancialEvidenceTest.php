@@ -7,12 +7,14 @@ namespace OlcsTest\FormService\Form\Lva;
 use Common\Service\Helper\FormHelperService;
 use Common\Service\Helper\TranslationHelperService;
 use Common\Service\Helper\UrlHelperService;
+use Common\RefData;
 use Common\Validator\ValidateIf;
 use Laminas\Form\ElementInterface;
 use Laminas\Form\Form;
 use Laminas\Http\Request;
 use Laminas\InputFilter\InputFilterInterface;
 use Laminas\Validator\ValidatorChain;
+use Laminas\Validator\NotEmpty;
 use Laminas\Validator\ValidatorPluginManager;
 use LmcRbacMvc\Service\AuthorizationService;
 use Mockery as m;
@@ -96,6 +98,30 @@ final class ApplicationFinancialEvidenceTest extends MockeryTestCase
             ->andReturnNull()
             ->getMock();
 
+        $uploadNowRadioElement = m::mock(\Laminas\Form\Element\Radio::class)
+            ->shouldReceive('setName')->with('uploadNow')->once()->andReturnSelf()
+            ->shouldReceive('getValueOptions')->withNoArgs()->once()->andReturn([
+                RefData::AD_UPLOAD_NOW => 'lva-financial-evidence-upload-now.yes',
+            ])
+            ->shouldReceive('setValueOptions')->with([
+                RefData::AD_UPLOAD_NOW => 'lva-financial-evidence-upload-now.yes',
+                RefData::AD_UPLOAD_LATER => 'lva-financial-evidence-upload-now.later',
+            ])->once()->andReturnSelf()
+            ->shouldReceive('setOption')->with('single-radio', false)->once()->andReturnSelf()
+            ->shouldReceive('setAttribute')->with('required', true)->once()->andReturnSelf()
+            ->getMock();
+        $uploadLaterRadioElement = m::mock(\Laminas\Form\Element\Radio::class)
+            ->shouldReceive('getValueOptions')->once()->withNoArgs()->andReturn([
+                RefData::AD_UPLOAD_LATER => 'lva-financial-evidence-upload-now.later',
+            ])
+            ->getMock();
+        $evidenceFieldset = m::mock(\Laminas\Form\Fieldset::class)
+            ->shouldReceive('get')->with('uploadNowRadio')->andReturn($uploadNowRadioElement)->once()
+            ->shouldReceive('get')->with('uploadLaterRadio')->andReturn($uploadLaterRadioElement)->once()
+            ->shouldReceive('remove')->with('uploadLaterRadio')->once()->andReturnSelf()
+            ->shouldReceive('setOption')->with('hint', 'BAR')->once()->andReturnSelf()
+            ->getMock();
+
         $mockForm = m::mock(Form::class)
             ->shouldReceive('get')
             ->with('form-actions')
@@ -103,36 +129,7 @@ final class ApplicationFinancialEvidenceTest extends MockeryTestCase
             ->once()
             ->shouldReceive('get')
             ->with('evidence')
-            ->andReturn(
-                m::mock(ElementInterface::class)
-                    ->shouldAllowMockingMethod('get')->shouldReceive('get')
-                    ->with('uploadNowRadio')
-                    ->andReturn(
-                        m::mock(ElementInterface::class)
-                            ->shouldReceive('setName')
-                            ->with('uploadNow')
-                            ->once()
-                            ->andReturnNull()
-                            ->getMock()
-                    )
-                    ->once()
-                    ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
-                    ->with('uploadLaterRadio')
-                    ->andReturn(
-                        m::mock(ElementInterface::class)
-                            ->shouldReceive('setName')
-                            ->with('uploadNow')
-                            ->once()
-                            ->andReturnNull()
-                            ->getMock()
-                    )
-                    ->once()
-                    ->shouldReceive('setOption')
-                    ->with('hint', 'BAR')
-                    ->once()
-                    ->andReturnNull()
-                    ->getMock()
-            )
+            ->andReturn($evidenceFieldset)
             ->once()
             ->getMock();
 
@@ -140,22 +137,47 @@ final class ApplicationFinancialEvidenceTest extends MockeryTestCase
 
         $mockInputFilter = m::mock(InputFilterInterface::class);
         $mockEvidenceInputFilter = m::mock(InputFilterInterface::class);
-        $mockUploadedFileCountInput = m::mock(ElementInterface::class);
+        $mockUploadedFileCountInput = m::mock(\Laminas\InputFilter\Input::class);
         $mockValidatorChain = m::mock(ValidatorChain::class);
+        $mockUploadNowInput = m::mock(\Laminas\InputFilter\Input::class);
 
         $mockForm->expects('getInputFilter')->withNoArgs()->andReturn($mockInputFilter);
         $mockInputFilter->expects('get')->with('evidence')->andReturn($mockEvidenceInputFilter);
 
-        $mockEvidenceInputFilter->shouldReceive('get')->with('uploadNowRadio')->andReturn(m::mock(ElementInterface::class)->shouldAllowMockingMethod('setRequired')->shouldReceive('setRequired')->with(false)->getMock());
-        $mockEvidenceInputFilter->shouldReceive('get')->with('uploadLaterRadio')->andReturn(m::mock(ElementInterface::class)->shouldAllowMockingMethod('setRequired')->shouldReceive('setRequired')->with(false)->getMock());
+        $mockEvidenceInputFilter->expects('get')->with('uploadNowRadio')->andReturn($mockUploadNowInput);
+        $mockUploadNowInput->shouldReceive('setRequired')->with(false)->once()->andReturnSelf();
+        $mockUploadNowInput->shouldReceive('setContinueIfEmpty')->with(true)->once()->andReturnSelf();
+        $mockUploadNowInput->expects('getValidatorChain')->withNoArgs()->andReturn($mockValidatorChain);
 
         $mockEvidenceInputFilter->expects('get')->with('uploadedFileCount')->andReturn($mockUploadedFileCountInput);
-        $mockUploadedFileCountInput->shouldAllowMockingMethod('getValidatorChain')->expects('getValidatorChain')->withNoArgs()->andReturn($mockValidatorChain);
+        $mockUploadedFileCountInput->expects('getValidatorChain')->withNoArgs()->andReturn($mockValidatorChain);
 
         $mockValidateIfValidator = m::mock(ValidateIf::class);
-        $this->vpm->expects('get')->with(ValidateIf::class)->andReturn($mockValidateIfValidator);
-        $mockValidateIfValidator->shouldReceive('setOptions')->once()->andReturnNull();
-        $mockValidatorChain->shouldReceive('attach')->with($mockValidateIfValidator)->once()->andReturnNull();
+        $mockRequiredChoiceValidator = m::mock(NotEmpty::class);
+        $this->vpm->shouldReceive('get')
+            ->with(NotEmpty::class)
+            ->andReturn($mockRequiredChoiceValidator)
+            ->once();
+        $this->vpm->shouldReceive('get')
+            ->with(ValidateIf::class)
+            ->andReturn($mockValidateIfValidator)
+            ->once();
+        $mockRequiredChoiceValidator->shouldReceive('setOptions')->once()->andReturnSelf();
+        $mockValidatorChain->shouldReceive('attach')->with($mockRequiredChoiceValidator)->once()->andReturnSelf();
+        $mockValidateIfValidator->shouldReceive('setOptions')->with([
+            'context_field' => 'uploadNowRadio',
+            'context_values' => ['1'],
+            'validators' => [
+                [
+                    'name' => \Common\Validator\FileUploadCount::class,
+                    'options' => [
+                        'min' => 1,
+                        'message' => 'lva-financial-evidence-upload.required',
+                    ],
+                ],
+            ],
+        ])->once()->andReturnSelf();
+        $mockValidatorChain->shouldReceive('attach')->with($mockValidateIfValidator)->once()->andReturnSelf();
 
         $this->fh->shouldReceive('createFormWithRequest')
             ->once()

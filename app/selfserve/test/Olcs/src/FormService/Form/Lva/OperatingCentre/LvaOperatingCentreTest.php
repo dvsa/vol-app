@@ -80,7 +80,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
             ->getMock();
 
         $form->shouldReceive('get')
-            ->with('data')
+            ->with('advertDetails')
             ->andReturn(
                 m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
@@ -189,7 +189,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
             ->getMock();
 
         $form->shouldReceive('get')
-            ->with('data')
+            ->with('advertDetails')
             ->andReturn(
                 m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')

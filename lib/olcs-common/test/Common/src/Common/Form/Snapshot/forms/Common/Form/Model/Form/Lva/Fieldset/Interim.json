@@ -14,14 +14,26 @@
         "options": {
           "label": "interim.application.undertakings.form.checkbox.label",
           "value_options": {
-            "Y": "Yes",
-            "N": "No"
+            "Y": {
+              "label": "Yes",
+              "value": "Y",
+              "attributes": {
+                "id": "interim-goods-application-yes"
+              }
+            },
+            "N": {
+              "label": "No",
+              "value": "N",
+              "attributes": {
+                "id": "interim-goods-application-no"
+              }
+            }
           },
           "label_attributes": {
             "class": "form-control form-control--radio form-control--inline"
           }
         },
-        "type": "\\Laminas\\Form\\Element\\Radio"
+        "type": "\\Common\\Form\\Elements\\Types\\Radio"
       }
     }
   ],
@@ -59,7 +71,10 @@
                 "class": "long js-interim-reason",
                 "data-container-class": "interimFee"
               },
-              "type": "TextArea"
+              "type": "TextArea",
+              "options": {
+                "label": "interim.application.undertakings.form.textarea.label"
+              }
             }
           },
           {
@@ -77,7 +92,9 @@
         ],
         "fieldsets": [],
         "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        }
       }
     }
   ],

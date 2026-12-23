@@ -11,7 +11,7 @@
         <input type="hidden" name="security" id="security" value="token" />
         <textarea name="reply"></textarea>
 
-        <fieldset class="file-uploader" data-group="file">
+        <div class="file-uploader" data-group="file">
           <ul class="attach-action__list">
             <li class="attach-action">
               <label class="attach-action__label">
@@ -21,14 +21,14 @@
             </li>
           </ul>
           <button type="submit" name="file[upload]" class="js-upload" id="upload">Upload</button>
-        </fieldset>
+        </div>
 
         <button type="submit" name="send" id="send">Send message</button>
         <button type="submit" name="locked" id="locked" disabled>Not available</button>
       </form>
 
       <form id="section" method="post" action="http://localhost:9/upload">
-        <fieldset class="file-uploader" data-group="attachments">
+        <div class="file-uploader" data-group="attachments">
           <ul class="attach-action__list">
             <li class="attach-action">
               <label class="attach-action__label">
@@ -38,7 +38,7 @@
             </li>
           </ul>
           <button type="submit" name="attachments[upload]" class="js-upload">Upload</button>
-        </fieldset>
+        </div>
 
         <button type="submit" name="save" id="save">Save</button>
       </form>

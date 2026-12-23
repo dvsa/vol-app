@@ -7,31 +7,29 @@ var OLCS = OLCS || {};
  * an OLCS.formHandler to it
  */
 
-OLCS.modalForm = (function(document, $, undefined) {
-
+OLCS.modalForm = (function (document, $, undefined) {
   "use strict";
 
   return function init(options) {
-
     OLCS.eventEmitter.on("render", function transform() {
       OLCS.transform({
-          selector: ".modal",
-          replace: {
-              ".js-modal-alert": ".modal--alert"
-          }
+        selector: ".modal",
+        replace: {
+          ".js-modal-alert": ".modal--alert",
+        },
       });
 
       OLCS.transform({
         selector: ".modal--alert",
         replace: {
-          ".js-modal": ".modal"
-        }
+          ".js-modal": ".modal",
+        },
       });
     });
 
     // ... assume that the response we get back should be shown in
     // a modal
-    OLCS.modal.show(options.body, options.title);
+    OLCS.modal.show(options.body, options.title, options.errorTitlePrefix);
 
     // also assume that we've got a form within the rendered modal
     // and bind a form handler to it
@@ -40,7 +38,7 @@ OLCS.modalForm = (function(document, $, undefined) {
       isModal: true,
       container: ".modal__content",
       onChange: false,
-      success: options.success
+      success: options.success,
     });
 
     // because handler uses event delegation, the listeners it sets
@@ -51,5 +49,4 @@ OLCS.modalForm = (function(document, $, undefined) {
       handler.unbind();
     });
   };
-
-}(document, window.jQuery));
+})(document, window.jQuery);

@@ -12,6 +12,7 @@ class FinancialHistory
 {
     #[Form\Name('data')]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\FinancialHistoryData')]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $data;
 
     #[Form\Name('form-actions')]

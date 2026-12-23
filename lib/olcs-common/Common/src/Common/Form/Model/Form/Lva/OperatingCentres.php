@@ -10,7 +10,8 @@ use Laminas\Form\Annotation as Form;
 class OperatingCentres
 {
     #[Form\Name('table')]
-    #[Form\ComposedObject('Common\Form\Model\Fieldset\TableRequired')]
+    #[Form\ComposedObject('Common\Form\Model\Fieldset\Table')]
+    #[Form\Options(['error-anchor' => 'add', 'wrapperElement' => 'div'])]
     public $table;
 
     #[Form\Name('dataTrafficArea')]
@@ -19,6 +20,8 @@ class OperatingCentres
 
     #[Form\Name('data')]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\OperatingCentres')]
+    #[Form\Options(['wrapperElement' => 'div'])]
+    #[Form\Attributes(['class' => 'fieldset'])]
     public $data;
 
     #[Form\Name('form-actions')]

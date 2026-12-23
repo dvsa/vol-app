@@ -18,12 +18,4 @@ class OperatingCentreData
     #[Form\Options(['label' => 'application_operating-centres_authorisation-sub-action.data.noOfTrailersRequired', 'error-message' => 'Your total number of trailers'])]
     #[Form\Validator('Between', options: ['min' => 0, 'max' => 1000000])]
     public $noOfTrailersRequired;
-
-    #[Form\Name('permission')]
-    #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\OperatingCentrePermission')]
-    #[Form\Options(['label' => 'lva-operating-centre-newspaper-permission'])]
-    public $permission;
-
-    #[Form\Type('\Common\Form\Elements\Types\HtmlTranslated')]
-    public $guidance;
 }

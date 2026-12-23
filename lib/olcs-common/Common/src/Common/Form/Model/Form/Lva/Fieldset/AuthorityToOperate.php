@@ -17,6 +17,7 @@ class AuthorityToOperate
     #[Form\AllowEmpty(true)]
     #[Form\Type('TextArea')]
     #[Form\Attributes(['required' => false, 'id' => 'applicationInterimReason', 'class' => 'long js-interim-reason', 'data-container-class' => 'interimFee'])]
+    #[Form\Options(['label' => 'interim.application.undertakings.form.textarea.label'])]
     #[Form\Filter('Laminas\Filter\StringTrim')]
     #[Form\Validator('ValidateIf', options: ['context_field' => 'goodsApplicationInterim', 'context_values' => ['Y'], 'inject_post_data' => 'interim->goodsApplicationInterim', 'validators' => [['name' => 'NotEmpty', 'options' => ['messages' => ['isEmpty' => "Value is required and can't be empty"]]]]])]
     public $goodsApplicationInterimReason;

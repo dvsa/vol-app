@@ -157,8 +157,10 @@
           }
         ],
         "fieldsets": [],
-        "type": "Laminas\\Form\\Fieldset",
-        "options": []
+        "options": {
+          "wrapperElement": "div"
+        },
+        "type": "Laminas\\Form\\Fieldset"
       }
     }
   ],
@@ -207,6 +209,7 @@
       },
       "startDate": {
         "name": "startDate",
+        "type": "Common\\InputFilter\\DateTimeParts",
         "required": true,
         "filters": [
           {
@@ -230,6 +233,7 @@
       },
       "endDate": {
         "name": "endDate",
+        "type": "Common\\InputFilter\\DateTimeParts",
         "required": true,
         "filters": [
           {

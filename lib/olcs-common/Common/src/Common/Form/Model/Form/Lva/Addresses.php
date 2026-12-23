@@ -16,6 +16,9 @@ class Addresses
 
     #[Form\Name('correspondence_address')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\Address')]
+    #[Form\Options([
+        'address_type' => 'postcode.type.correspondence',
+    ])]
     public $correspondenceAddress;
 
     #[Form\Name('contact')]
@@ -24,11 +27,16 @@ class Addresses
 
     #[Form\Name('establishment')]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\Establishment')]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $establishment;
 
     #[Form\Name('establishment_address')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\AddressOptional')]
-    #[Form\Options(['label' => 'application_your-business_business-type.establishment.label', 'hint' => 'application_your-business_business-type.establishment.hint'])]
+    #[Form\Options([
+        'label' => 'application_your-business_business-type.establishment.label',
+        'hint' => 'application_your-business_business-type.establishment.hint',
+        'address_type' => 'postcode.type.establishment',
+    ])]
     public $establishmentAddress;
 
     #[Form\Name('consultant')]
@@ -38,10 +46,15 @@ class Addresses
 
     #[Form\Name('consultantAddress')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\Address')]
+    #[Form\Options([
+        'address_type' => 'postcode.type.consultant',
+    ])]
     public $transportConsultantAddress;
 
     #[Form\Name('consultantContact')]
     #[Form\ComposedObject('Common\Form\Model\Fieldset\ContactOptional')]
+    #[Form\Options(['wrapperElement' => 'div'])]
+    #[Form\Attributes(['class' => 'fieldset'])]
     public $transportConsultantContact;
 
     #[Form\Name('form-actions')]

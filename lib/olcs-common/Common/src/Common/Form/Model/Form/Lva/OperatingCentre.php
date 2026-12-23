@@ -23,6 +23,11 @@ class OperatingCentre
     #[Form\Options(['label' => 'application_operating-centres_authorisation-sub-action.data'])]
     public $data;
 
+    #[Form\Name('advertDetails')]
+    #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\OperatingCentreAdvertDetails')]
+    #[Form\Options(['wrapperElement' => 'div'])]
+    public $advertDetails;
+
     #[Form\Name('advertisements')]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\Advertisements')]
     #[Form\Options(['label' => 'application_operating-centres_authorisation-sub-action.advertisements', 'error-messages' => 'test', 'fieldset-data-group' => 'advertisements'])]

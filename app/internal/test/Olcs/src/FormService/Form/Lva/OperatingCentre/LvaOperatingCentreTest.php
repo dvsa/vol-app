@@ -93,7 +93,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
                 ->getMock()
             )
             ->shouldReceive('get')
-            ->with('data')->twice()
+            ->with('advertDetails')->twice()
             ->andReturn(
                 m::mock(FieldsetInterface::class)
                     ->shouldReceive('get')
@@ -124,7 +124,7 @@ final class LvaOperatingCentreTest extends MockeryTestCase
 
         $this->formHelper
             ->shouldReceive('removeValidator')
-            ->with($form, 'data->permission->permission', ValidatorIdentical::class)
+            ->with($form, 'advertDetails->permission->permission', ValidatorIdentical::class)
             ->once()
             ->andReturnNull()
             ->shouldReceive('removeValidator')

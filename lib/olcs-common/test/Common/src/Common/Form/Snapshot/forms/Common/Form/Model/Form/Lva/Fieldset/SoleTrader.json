@@ -125,6 +125,7 @@
     },
     "birthDate": {
       "name": "birthDate",
+      "type": "Common\\InputFilter\\PersonDateOfBirth",
       "filters": [
         {
           "name": "DateSelectNullifier"
@@ -136,6 +137,12 @@
         },
         {
           "name": "Date",
+          "options": {
+            "format": "Y-m-d"
+          }
+        },
+        {
+          "name": "\\Dvsa\\Olcs\\Transfer\\Validators\\DateOfBirth",
           "options": {
             "format": "Y-m-d"
           }

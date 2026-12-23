@@ -90,7 +90,7 @@ class CommonOperatingCentre
     {
         $this->formHelper->remove($form, 'data->noOfTrailersRequired');
         $this->formHelper->remove($form, 'advertisements');
-        $this->formHelper->remove($form, 'data->guidance');
+        $this->formHelper->remove($form, 'advertDetails->guidance');
 
         $this->formHelper->alterElementLabel(
             $form->get('data'),
@@ -98,7 +98,7 @@ class CommonOperatingCentre
             FormHelperService::ALTER_LABEL_APPEND
         );
         $this->formHelper->alterElementLabel(
-            $form->get('data')->get('permission')->get('permission'),
+            $form->get('advertDetails')->get('permission')->get('permission'),
             '-psv',
             FormHelperService::ALTER_LABEL_APPEND
         );

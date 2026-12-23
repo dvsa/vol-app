@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OlcsTest\FormService\Form\Lva;
 
 use Common\Form\Form;
+use Common\RefData;
 use Common\Service\Helper\TranslationHelperService;
 use Common\Service\Helper\UrlHelperService;
 use Common\Validator\ValidateIf;
@@ -12,6 +13,7 @@ use Laminas\Form\ElementInterface;
 use Laminas\InputFilter\InputFilter;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 use Laminas\Validator\ValidatorChain;
+use Laminas\Validator\NotEmpty;
 use Laminas\Validator\ValidatorPluginManager;
 use Mockery as m;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
@@ -36,7 +38,14 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
         $this->urlHelper = m::mock(UrlHelperService::class);
         $this->translator = m::mock(TranslationHelperService::class);
         $validatorPluginManager = m::mock(ValidatorPluginManager::class);
-        $validatorPluginManager->expects('get')->with(ValidateIf::class)->andReturn($this->createMock(ValidateIf::class));
+        $validatorPluginManager->shouldReceive('get')
+            ->with(NotEmpty::class)
+            ->andReturn($this->createMock(NotEmpty::class))
+            ->once();
+        $validatorPluginManager->shouldReceive('get')
+            ->with(ValidateIf::class)
+            ->andReturn($this->createMock(ValidateIf::class))
+            ->once();
 
         $serviceManager = $this->createMock(ServiceLocatorInterface::class);
         $serviceManager->method('get')->willReturnMap([
@@ -76,12 +85,20 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
         $mockForm = m::mock(Form::class);
 
         $validatorChain = m::mock(ValidatorChain::class);
-        $validatorChain->expects('attach')->andReturnNull();
+        $validatorChain->expects('attach')->with(m::type(NotEmpty::class))->andReturnSelf();
+        $validatorChain->expects('attach')->with(m::type(ValidateIf::class))->andReturnSelf();
 
         $inputFilter = m::mock(InputFilter::class);
-        $inputFilter->shouldReceive('get')->times(4)->andReturnSelf();
-        $inputFilter->shouldAllowMockingMethod('setRequired')->shouldReceive('setRequired')->with(false)->twice()->andReturnNull();
-        $inputFilter->shouldAllowMockingMethod('getValidatorChain')->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChain);
+        $evidenceInputFilter = m::mock(InputFilter::class);
+        $inputFilter->expects('get')->with('evidence')->andReturn($evidenceInputFilter);
+        $uploadNowInput = m::mock(\Laminas\InputFilter\Input::class);
+        $uploadNowInput->expects('setRequired')->once()->with(false)->andReturnSelf();
+        $uploadNowInput->expects('setContinueIfEmpty')->once()->with(true)->andReturnSelf();
+        $uploadNowInput->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChain);
+        $uploadedFileCountInput = m::mock(\Laminas\InputFilter\Input::class);
+        $uploadedFileCountInput->expects('getValidatorChain')->withNoArgs()->andReturn($validatorChain);
+        $evidenceInputFilter->expects('get')->with('uploadNowRadio')->andReturn($uploadNowInput);
+        $evidenceInputFilter->expects('get')->with('uploadedFileCount')->andReturn($uploadedFileCountInput);
 
         $mockForm->expects('getInputFilter')->withNoArgs()->andReturn($inputFilter);
 
@@ -94,38 +111,33 @@ final class VariationFinancialEvidenceTest extends MockeryTestCase
 
         $mockForm->expects('has')->with('form-actions')->andReturn(true);
         $mockForm->shouldReceive('get')->with('form-actions')->twice()->andReturn($formActions);
+        $uploadNowRadioElement = m::mock(\Laminas\Form\Element\Radio::class)
+            ->shouldReceive('setName')->with('uploadNow')->once()->andReturnSelf()
+            ->shouldReceive('getValueOptions')->once()->withNoArgs()->andReturn([
+                RefData::AD_UPLOAD_NOW => 'lva-financial-evidence-upload-now.yes',
+            ])
+            ->shouldReceive('setValueOptions')->with([
+                RefData::AD_UPLOAD_NOW => 'lva-financial-evidence-upload-now.yes',
+                RefData::AD_UPLOAD_LATER => 'lva-financial-evidence-upload-now.later',
+            ])->once()->andReturnSelf()
+            ->shouldReceive('setOption')->with('single-radio', false)->once()->andReturnSelf()
+            ->shouldReceive('setAttribute')->with('required', true)->once()->andReturnSelf()
+            ->getMock();
+        $uploadLaterRadioElement = m::mock(\Laminas\Form\Element\Radio::class)
+            ->shouldReceive('getValueOptions')->once()->withNoArgs()->andReturn([
+                RefData::AD_UPLOAD_LATER => 'lva-financial-evidence-upload-now.later',
+            ])
+            ->getMock();
+        $evidenceFieldset = m::mock(\Laminas\Form\Fieldset::class)
+            ->shouldReceive('get')->with('uploadNowRadio')->andReturn($uploadNowRadioElement)->once()
+            ->shouldReceive('get')->with('uploadLaterRadio')->andReturn($uploadLaterRadioElement)->once()
+            ->shouldReceive('remove')->with('uploadLaterRadio')->once()->andReturnSelf()
+            ->shouldReceive('setOption')->with('hint', 'BAR')->once()->andReturnSelf()
+            ->getMock();
+
         $mockForm->shouldReceive('get')
             ->with('evidence')
-            ->andReturn(
-                m::mock(ElementInterface::class)
-                    ->shouldAllowMockingMethod('get')->shouldReceive('get')
-                    ->with('uploadNowRadio')
-                    ->andReturn(
-                        m::mock()
-                            ->shouldReceive('setName')
-                            ->with('uploadNow')
-                            ->once()
-                            ->andReturnNull()
-                            ->getMock()
-                    )
-                    ->once()
-                    ->getMock()->shouldAllowMockingMethod('get')->shouldReceive('get')
-                    ->with('uploadLaterRadio')
-                    ->andReturn(
-                        m::mock(ElementInterface::class)
-                            ->shouldReceive('setName')
-                            ->with('uploadNow')
-                            ->once()
-                            ->andReturnNull()
-                            ->getMock()
-                    )
-                    ->once()
-                    ->shouldReceive('setOption')
-                    ->with('hint', 'BAR')
-                    ->once()
-                    ->andReturnNull()
-                    ->getMock()
-            )
+            ->andReturn($evidenceFieldset)
             ->once();
 
         $this->formHelper->expects('createFormWithRequest')

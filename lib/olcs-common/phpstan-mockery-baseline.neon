@@ -397,12 +397,6 @@ parameters:
 			path: test/Common/src/Common/Form/View/Helper/Extended/FormRadioTest.php
 
 		-
-			message: '#^shouldReceive\(''translate''\) has no with\(\) or withNoArgs\(\)\.$#'
-			identifier: mockery.missingWith
-			count: 1
-			path: test/Common/src/Common/Form/View/Helper/FormCollectionTest.php
-
-		-
 			message: '#^shouldReceive\(''translate''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
 			identifier: mockery.missingCount
 			count: 1
@@ -429,12 +423,6 @@ parameters:
 		-
 			message: '#^shouldReceive\(''translate''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
 			identifier: mockery.missingCount
-			count: 1
-			path: test/Common/src/Common/Form/View/Helper/FormElementErrorsTest.php
-
-		-
-			message: '#^shouldReceive\(''translate''\) has no with\(\) or withNoArgs\(\)\.$#'
-			identifier: mockery.missingWith
 			count: 1
 			path: test/Common/src/Common/Form/View/Helper/FormElementErrorsTest.php
 
@@ -445,12 +433,6 @@ parameters:
 			path: test/Common/src/Common/Form/View/Helper/FormElementTest.php
 
 		-
-			message: '#^shouldReceive\(''getOption''\) has no with\(\) or withNoArgs\(\)\.$#'
-			identifier: mockery.missingWith
-			count: 1
-			path: test/Common/src/Common/Form/View/Helper/FormErrorsTest.php
-
-		-
 			message: '#^shouldReceive\(''has''\) has no with\(\) or withNoArgs\(\)\.$#'
 			identifier: mockery.missingWith
 			count: 1
@@ -467,12 +449,6 @@ parameters:
 			identifier: mockery.missingWith
 			count: 1
 			path: test/Common/src/Common/Form/View/Helper/FormErrorsTest.php
-
-		-
-			message: '#^shouldReceive\(''has''\) has no with\(\) or withNoArgs\(\)\.$#'
-			identifier: mockery.missingWith
-			count: 1
-			path: test/Common/src/Common/Form/View/Helper/FormRadioOptionTest.php
 
 		-
 			message: '#^allows\(\) is never checked; use expects\(\) or shouldReceive\(\) with a count\.$#'

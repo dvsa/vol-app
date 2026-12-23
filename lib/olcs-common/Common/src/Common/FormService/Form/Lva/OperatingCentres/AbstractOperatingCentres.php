@@ -2,7 +2,6 @@
 
 namespace Common\FormService\Form\Lva\OperatingCentres;
 
-use Common\Form\Elements\Validators\TableRequiredValidator;
 use Common\FormService\Form\Lva\AbstractLvaFormService;
 use Common\RefData;
 use Common\Service\Helper\FormHelperService;
@@ -76,17 +75,6 @@ abstract class AbstractOperatingCentres extends AbstractLvaFormService
             $this->alterFormForGoodsLicences($form, $params);
         }
 
-        $rowsInput = $form->getInputFilter()->get('table')->get('rows');
-        $validatorChain = $rowsInput->getValidatorChain();
-
-        $validatorExists = array_reduce($validatorChain->getValidators(), static fn($found, $item) => $found || $item['instance'] instanceof TableRequiredValidator, false);
-
-        if (!$validatorExists) {
-            $tableRequiredValidator = new TableRequiredValidator(['label' => 'record']);
-            $validatorChain->attach($tableRequiredValidator);
-            $tableRequiredValidator->setMessage('OperatingCentreNoOfOperatingCentres.required', 'required');
-        }
-
         $this->alterFormForVehicleType($form, $params);
 
         if ($this->removeTrafficAreaElements($params)) {
@@ -103,7 +91,7 @@ abstract class AbstractOperatingCentres extends AbstractLvaFormService
 
         // if application/licence is NI then don't show trafficArea help
         if ($params['niFlag'] === 'Y') {
-            $form->get('dataTrafficArea')->get('trafficAreaSet')->setOption('hint', null);
+            $form->get('dataTrafficArea')->get('trafficAreaSet')->setOption('supplementary-content', null);
         }
 
         if (empty($trafficAreaId) || $this->allowChangingTrafficArea($trafficAreaId)) {

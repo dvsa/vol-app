@@ -49,7 +49,7 @@ final class FormElementMessageFormatterFactoryTest extends MockeryTestCase
         $container = m::mock(ContainerInterface::class);
         $container->expects('has')->with('config')-> andReturnTrue();
         $container->expects('get')->with('config')-> andReturn($config);
-        $container->expects('get')->with(TranslatorInterface::class)->andReturn($translator);
+        $container->expects('get')->with('translator')->andReturn($translator);
         $container->expects('get')->with('ValidatorManager')->andReturn($validatorPluginManager);
 
         $sut = new FormElementMessageFormatterFactory();

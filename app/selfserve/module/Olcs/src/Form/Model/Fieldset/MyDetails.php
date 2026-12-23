@@ -25,7 +25,7 @@ class MyDetails extends Base
     #[Form\Validator('Laminas\Validator\StringLength', options: ['max' => 35])]
     public $familyName = null;
 
-    #[Form\Attributes(['class' => 'long'])]
+    #[Form\Attributes(['class' => 'long', 'autocomplete' => 'email'])]
     #[Form\Options(['label' => 'email-address', 'error-message' => 'myDetails_emailAddress-error'])]
     #[Form\Type('Text')]
     #[Form\Filter('Laminas\Filter\StringTrim')]
@@ -40,7 +40,7 @@ class MyDetails extends Base
     public $emailConfirm = null;
 
     #[Form\Attributes(['id' => 'translateToWelsh', 'placeholder' => ''])]
-    #[Form\Options(['label' => 'translate-to-welsh', 'label_attributes' => ['class' => 'form-control form-control--checkbox form-control--confirm'], 'checked_value' => 'Y', 'unchecked_value' => 'N'])]
+    #[Form\Options(['label' => 'translate-to-welsh', 'label_attributes' => ['class' => 'govuk-label govuk-checkboxes__label'], 'checked_value' => 'Y', 'unchecked_value' => 'N'])]
     #[Form\Type('OlcsCheckbox')]
     public $translateToWelsh = null;
 }

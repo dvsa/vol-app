@@ -16,6 +16,8 @@ use Common\Service\Helper\FormHelperService;
 
 final class VariationSoleTraderTest extends MockeryTestCase
 {
+    use AutocompleteAssertions;
+
     private Sut $sut;
 
     private FormHelperService&m\MockInterface $formHelper;
@@ -57,6 +59,10 @@ final class VariationSoleTraderTest extends MockeryTestCase
         $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('disqualify')->andReturnNull();
 
         $form = m::mock(Form::class);
+        if ($params['location'] === 'external') {
+            $person = $this->createPersonFieldset();
+            $form->shouldReceive('get')->once()->with('data')->andReturn($person);
+        }
 
         $this->mockVariationService->shouldAllowMockingMethod('alterForm')->shouldReceive('alterForm')
             ->once()
@@ -71,6 +77,9 @@ final class VariationSoleTraderTest extends MockeryTestCase
             ->andReturn($form);
 
         $this->sut->getForm($params);
+        if (isset($person)) {
+            $this->assertPersonAutocomplete($person);
+        }
     }
 
     public function testGetForm(): void

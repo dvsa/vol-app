@@ -28,6 +28,7 @@ use Laminas\Form\Element;
 final class ApplicationSoleTraderTest extends MockeryTestCase
 {
     use ButtonsAlterations;
+    use AutocompleteAssertions;
 
     private ApplicationSoleTrader $sut;
 
@@ -58,6 +59,10 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
         $formActions->shouldAllowMockingMethod('remove')->shouldReceive('remove')->once()->with('disqualify')->andReturnNull();
 
         $form = m::mock(Form::class);
+        if ($params['location'] === 'external') {
+            $person = $this->createPersonFieldset();
+            $form->shouldReceive('get')->once()->with('data')->andReturn($person);
+        }
 
         $form->expects('has')->with('form-actions')->andReturn(true);
         $form->shouldReceive('get')->with('form-actions')->times(5)->andReturn($formActions);
@@ -69,6 +74,9 @@ final class ApplicationSoleTraderTest extends MockeryTestCase
         $this->mockAlterButtons($form, $this->formHelper, $formActions);
 
         $this->sut->getForm($params);
+        if (isset($person)) {
+            $this->assertPersonAutocomplete($person);
+        }
     }
 
     public function testGetForm(): void

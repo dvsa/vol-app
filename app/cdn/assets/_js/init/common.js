@@ -33,7 +33,7 @@ OLCS.ready(function () {
     disable: false,
     success: OLCS.normaliseResponse(function (data) {
       if (data.hasErrors) {
-        OLCS.formHelper.render(".js-body", data.body);
+        OLCS.formHelper.renderPage(".js-body", data);
         return;
       }
       OLCS.modalForm(data);

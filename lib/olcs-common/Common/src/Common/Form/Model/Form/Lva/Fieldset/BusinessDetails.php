@@ -23,8 +23,8 @@ class BusinessDetails
     #[Form\Validator('Laminas\Validator\StringLength', options: ['min' => 0, 'max' => 200])]
     public $name;
 
-    #[Form\Attributes(['class' => 'add-another'])]
-    #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\TradingNames', true, options: ['count' => 1, 'label' => 'application_your-business_business-details.data.trading_names_optional', 'hint' => 'markup-trading-name-hint', 'hint-position' => 'below'])]
+    #[Form\Attributes(['class' => 'add-another trading-names'])]
+    #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\TradingNames', true, options: ['count' => 1, 'label' => 'application_your-business_business-details.data.trading_names_optional', 'label-as-heading' => true, 'wrapperElement' => 'div', 'action-after' => 'markup-trading-name-hint'])]
     public $tradingNames;
 
     #[Form\Attributes(['id' => 'natureOfBusiness', 'placeholder' => '', 'class' => 'extra-long'])]

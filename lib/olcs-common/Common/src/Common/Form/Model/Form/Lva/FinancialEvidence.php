@@ -12,6 +12,7 @@ class FinancialEvidence
 {
     #[Form\Name('finance')]
     #[Form\ComposedObject('Common\Form\Model\Form\Lva\Fieldset\FinancialEvidenceFinance')]
+    #[Form\Options(['wrapperElement' => 'div'])]
     public $finance;
 
     #[Form\Name('evidence')]
