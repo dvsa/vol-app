@@ -1,5 +1,49 @@
 # Changelog
 
+## [9.9.0](https://github.com/dvsa/vol-app/compare/v9.8.1...v9.9.0) (2026-12-23)
+
+
+### Features
+
+* 7769 data refresh - line breaks ([#1958](https://github.com/dvsa/vol-app/issues/1958)) ([eac0cc5](https://github.com/dvsa/vol-app/commit/eac0cc5fe008b28c6c8bb488cd03a5a77c3c63e9))
+* 7780 slack alerting for prod ([#1969](https://github.com/dvsa/vol-app/issues/1969)) ([d603d89](https://github.com/dvsa/vol-app/commit/d603d893f0ac1464d11ba64766a2577848182844))
+* add new data refresh workflow ([#1954](https://github.com/dvsa/vol-app/issues/1954)) ([d10509a](https://github.com/dvsa/vol-app/commit/d10509a94875e399cbb515065516d363ac833764))
+* added env refresh job ([#1992](https://github.com/dvsa/vol-app/issues/1992)) ([accba29](https://github.com/dvsa/vol-app/commit/accba29341cac040fe7b1b76b4bfe3ce540318ce))
+* companies house journey improvements VOL-7857 ([c594f95](https://github.com/dvsa/vol-app/commit/c594f950144d5f3d616dbf8d6b9370c5fcf60c8a))
+* companies house journey improvements VOL-7857 ([647bfd6](https://github.com/dvsa/vol-app/commit/647bfd60f43d802a27434f095f6bbb4b58532f7d))
+* **docker:** add the AWS Emulator to the local stack, with telemetry off VOL-7807 ([#1934](https://github.com/dvsa/vol-app/issues/1934)) ([2971bd4](https://github.com/dvsa/vol-app/commit/2971bd4f297ae69450fc3431e8dad9b4f4561b0e))
+* gate IDP on the idp toggle and GuardDuty scan, deploy to int ([#1957](https://github.com/dvsa/vol-app/issues/1957)) ([497d325](https://github.com/dvsa/vol-app/commit/497d325e07960930c2efe96b885196a895dfeb08))
+* import people from Companies House VOL-7127 ([#1964](https://github.com/dvsa/vol-app/issues/1964)) ([9bd127e](https://github.com/dvsa/vol-app/commit/9bd127e07989ce2f62a61034647144270fa141da))
+* remove creation of inr nysiis queue job ([#1975](https://github.com/dvsa/vol-app/issues/1975)) ([fc609c3](https://github.com/dvsa/vol-app/commit/fc609c3a194254366c3ca01949c8b6057042ae97))
+* show licence number at the top of Notify emails VOL-7731 ([#1947](https://github.com/dvsa/vol-app/issues/1947)) ([f64ec02](https://github.com/dvsa/vol-app/commit/f64ec02d7807fcc795c692e9df0aaba356bde64c))
+* vol 7061 amend minutes clock for suspension, revocation and curtail ([#1959](https://github.com/dvsa/vol-app/issues/1959)) ([e2f975a](https://github.com/dvsa/vol-app/commit/e2f975ad1d06aa58c2dd27d17b1e5b097a3ca09a))
+* vol 7760 google tag manager tracking ([#1949](https://github.com/dvsa/vol-app/issues/1949)) ([a8b9c6f](https://github.com/dvsa/vol-app/commit/a8b9c6ffa069869f663ac80040f4f13caec86916))
+
+
+### Bug Fixes
+
+* build the documentation site with docmd instead of Docusaurus VOL-7808 ([#1935](https://github.com/dvsa/vol-app/issues/1935)) ([1b758cd](https://github.com/dvsa/vol-app/commit/1b758cda0046a240bbe73b795db2c41cd439db48))
+* improve IDP review guidance ([#1985](https://github.com/dvsa/vol-app/issues/1985)) ([7366b33](https://github.com/dvsa/vol-app/commit/7366b33b0e6537ccc0fc30552b396b7ea4f16812))
+* keep "at" in date-time select fields after laminas-form 3.24 VOL-6996 ([#1982](https://github.com/dvsa/vol-app/issues/1982)) ([03bd031](https://github.com/dvsa/vol-app/commit/03bd0318f944fe1a5d9ee57d28040d0ad99ea93a))
+* keep consultant on the account page when the username is taken VOL-5970 ([#1962](https://github.com/dvsa/vol-app/issues/1962)) ([aff6ff3](https://github.com/dvsa/vol-app/commit/aff6ff37048b146e78dda27610d8914fd1649aca))
+* lock tf providers ([#1972](https://github.com/dvsa/vol-app/issues/1972)) ([f7d39d9](https://github.com/dvsa/vol-app/commit/f7d39d9f8e4969c312663b9ff432c221221c44e3))
+* redirect tasks for a deleted bus registration VOL-7811 ([#1967](https://github.com/dvsa/vol-app/issues/1967)) ([0fb4486](https://github.com/dvsa/vol-app/commit/0fb44868cd728a8692455e198f393341d5467742))
+* reset permit handler state for each call to stop duplicate permit print jobs ([#1970](https://github.com/dvsa/vol-app/issues/1970)) ([d7e115a](https://github.com/dvsa/vol-app/commit/d7e115af3505de2eb751a8f11e8fe175702a2702))
+* txc nonprod env split ([#1961](https://github.com/dvsa/vol-app/issues/1961)) ([7d2c107](https://github.com/dvsa/vol-app/commit/7d2c10741ddd7c283393964813216af80eeba16b))
+* upgrade @docmd/core from 0.10.1 to 0.10.2 ([23f200c](https://github.com/dvsa/vol-app/commit/23f200cf086b98e9e8d3ed295c63d8eab06e94cc))
+* upgrade @editorjs/paragraph from 2.11.7 to 2.11.8 ([59d97f6](https://github.com/dvsa/vol-app/commit/59d97f68b83cf7722c787a89dd3a7e711477d1b6))
+* upgrade jquery from 4.0.0 to 4.1.0 ([26ec799](https://github.com/dvsa/vol-app/commit/26ec799bbad001334ed7531b9d974cd4d116be8f))
+* upgrade jquery from 4.0.0 to 4.1.0 ([7f13342](https://github.com/dvsa/vol-app/commit/7f133425e2f9de0191248812c2da557e32fb8681))
+* upgrade jquery from 4.0.0 to 4.1.0 ([9024c5f](https://github.com/dvsa/vol-app/commit/9024c5f89ba56ef563a39d19132e6054075cbb49))
+* upgrade jquery from 4.0.0 to 4.1.0 ([b160808](https://github.com/dvsa/vol-app/commit/b1608086ab2b0c1018434022406b480c72637c1c))
+* upgrade jquery from 4.0.0 to 4.1.0 ([818c2ec](https://github.com/dvsa/vol-app/commit/818c2ec16e44c45419d1139670b62acd44b33806))
+* upgrade jquery from 4.0.0 to 4.1.0 ([5099dbf](https://github.com/dvsa/vol-app/commit/5099dbfa1c22fe59dc19b3f663f0c5b740ef593b))
+* upgrade jquery from 4.0.0 to 4.1.0 ([ad6f087](https://github.com/dvsa/vol-app/commit/ad6f087c6a21bbc8628fa7ebfe9af1cec5ab8757))
+* upgrade jquery from 4.0.0 to 4.1.0 ([d5203c6](https://github.com/dvsa/vol-app/commit/d5203c61fa598cf49a0f99109bbfd05edc46915a))
+* upgrade jquery from 4.0.0 to 4.1.0 ([0149086](https://github.com/dvsa/vol-app/commit/0149086a8c64b8fd751d099bb4255f4a979d7b8f))
+* vol 6630 operating centre list export bug ([#1938](https://github.com/dvsa/vol-app/issues/1938)) ([bca31af](https://github.com/dvsa/vol-app/commit/bca31af2da1d60e06646fcb8cad4bbae54458394))
+* vol 7810 existing user error bug and API 400 error flashmessenger bug ([#1953](https://github.com/dvsa/vol-app/issues/1953)) ([8bbf849](https://github.com/dvsa/vol-app/commit/8bbf8495735d388c14a3ebd1290cc60a1e032b33))
+
 ## [9.8.1](https://github.com/dvsa/vol-app/compare/v9.8.0...v9.8.1) (2026-11-26)
 
 
