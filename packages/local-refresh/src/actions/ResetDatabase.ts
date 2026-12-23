@@ -10,10 +10,11 @@ import createDebug from "debug";
 import { GenericBar } from "cli-progress";
 
 const debug = createDebug("refresh:actions:ResetDatabase");
+const metadataLockWaitSeconds = 60;
 
 const cache = flatCache.createFromFile("reset-database");
 
-enum DatabaseRefreshEnum {
+export enum DatabaseRefreshEnum {
   NONE,
   FULL,
   MIGRATIONS,
@@ -118,50 +119,67 @@ export default class ResetDatabase implements ActionInterface {
 
     progress.start(10, 0);
 
-    if (isFullRefresh) {
-      await this.#createBaseDatabase();
-    }
+    try {
+      if (isFullRefresh) {
+        await this.#createBaseDatabase();
+      }
 
-    progress.increment(4);
+      progress.increment(4);
 
-    if (this.createLiquibaseProperties) {
-      this.#createLiquidbasePropertiesFile();
-    }
+      if (this.createLiquibaseProperties) {
+        this.#createLiquidbasePropertiesFile();
+      }
 
-    progress.increment(1);
+      progress.increment(1);
 
-    await this.#runLiquibaseUpdate();
-
-    progress.increment(5);
-
-    if (isFullRefresh) {
-      await this.#fetchAnonymisedDataset();
-
-      // The anonymised dump recreates a handful of tables (including `document`), wiping any
-      // test data Liquibase seeded into them. A second update only re-runs runAlways changesets
-      // (e.g. idp_stub_data), so seeds that depend on those tables survive a full refresh.
       await this.#runLiquibaseUpdate();
-    }
 
-    progress.stop();
+      progress.increment(5);
+
+      if (isFullRefresh) {
+        await this.#fetchAnonymisedDataset();
+
+        // The anonymised dump recreates a handful of tables (including `document`), wiping any
+        // test data Liquibase seeded into them. A second update only re-runs runAlways changesets
+        // (e.g. idp_stub_data), so seeds that depend on those tables survive a full refresh.
+        await this.#runLiquibaseUpdate();
+      }
+    } finally {
+      progress.stop();
+    }
   }
 
   async #createBaseDatabase(): Promise<void> {
+    // Keep the lock timeout on the mysql client sessions, rather than changing the server default.
     const myCnf = dedent`
     [client]
     user=root
     password=olcs
     host=host.docker.internal
-    port=3306`;
+    port=3306
+    [mysql]
+    init-command=SET SESSION lock_wait_timeout=${metadataLockWaitSeconds}`;
 
-    exec(
-      dedent`docker compose exec db /bin/bash -c "\
-        echo '${myCnf}' > ~/.my.cnf; \
-        cd /var/lib/etl \
-        && ./create-base.sh olcs_be
-      "`,
-      debug,
-    );
+    try {
+      exec(
+        dedent`docker compose exec -T db /bin/bash -c "\
+          echo '${myCnf}' > ~/.my.cnf \
+          && cd /var/lib/etl \
+          && bash -e ./create-base.sh olcs_be
+        "`,
+        debug,
+      );
+    } catch (error: unknown) {
+      if (error instanceof Error && /ERROR 1205\b/.test(error.message)) {
+        throw new Error(
+          `Database reset failed with MySQL error 1205 (lock wait timeout). A metadata lock held by another session ` +
+            `may have blocked it for ${metadataLockWaitSeconds} seconds. The database may be partially reset. ` +
+            `Stop the database container and any other running refreshes before starting it again, ` +
+            `then run one full refresh. See docs/app/local-setup for recovery steps.`,
+        );
+      }
+      throw error;
+    }
   }
 
   #createLiquidbasePropertiesFile(): void {
