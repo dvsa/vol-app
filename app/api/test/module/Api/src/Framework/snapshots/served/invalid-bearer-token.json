@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "GET",
+    "uri": "/api/licence/101/?dto=Dvsa%5COlcs%5CTransfer%5CQuery%5CLicence%5CLicence",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+      "X-Correlation-Id": "framework-test-correlation-id",
+      "Authorization": "Bearer framework-test.not-a-real.token"
+    },
+    "body": ""
+  },
+  "response": {
+    "status": 500,
+    "reason": "Internal Server Error",
+    "headers": {
+      "Content-type": [
+        "text/html; charset=UTF-8"
+      ]
+    },
+    "body": ""
+  }
+}
