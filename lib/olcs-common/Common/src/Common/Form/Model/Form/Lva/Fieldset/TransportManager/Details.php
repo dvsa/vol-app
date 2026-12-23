@@ -40,7 +40,7 @@ class Details
     public $birthPlace;
 
     #[Form\Attributes(['id' => 'certificate', 'class' => 'file-upload'])]
-    #[Form\ComposedObject('\Common\Form\Model\Fieldset\MultipleFileUpload')]
+    #[Form\ComposedObject(Certificate::class)]
     #[Form\Options(['label' => 'lva-tm-details-details-certificate', 'hint' => 'markup-professional-competence-certificates-obtained-abroad.phtml', 'hint-position' => 'above', 'label_attributes' => ['class' => 'legend']])]
     #[Form\Flags(['priority' => -60])]
     public $certificate;

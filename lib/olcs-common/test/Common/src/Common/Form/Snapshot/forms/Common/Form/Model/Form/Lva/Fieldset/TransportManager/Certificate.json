@@ -1,0 +1,89 @@
+{
+  "name": "Certificate",
+  "attributes": {
+    "class": "file-uploader"
+  },
+  "elements": [
+    {
+      "flags": [],
+      "spec": {
+        "name": "fileCount",
+        "type": "Hidden",
+        "options": {
+          "fieldset-attributes": {
+            "id": "details[certificate][file]"
+          }
+        }
+      }
+    },
+    {
+      "flags": [],
+      "spec": {
+        "name": "file",
+        "attributes": {
+          "class": "js-visually-hidden"
+        },
+        "options": {
+          "value": "common.file-upload.browse.title",
+          "hint": "common.file-upload.browse.hint"
+        },
+        "type": "\\Common\\Form\\Elements\\Types\\AttachFilesButton"
+      }
+    },
+    {
+      "flags": [],
+      "spec": {
+        "name": "__messages__",
+        "attributes": [],
+        "options": [],
+        "type": "Hidden"
+      }
+    },
+    {
+      "flags": [],
+      "spec": {
+        "name": "upload",
+        "attributes": {
+          "data-module": "govuk-button",
+          "type": "submit",
+          "class": "inline-upload govuk-button js-upload"
+        },
+        "options": {
+          "label": "Upload"
+        },
+        "type": "\\Common\\Form\\Elements\\InputFilters\\ActionButton"
+      }
+    }
+  ],
+  "fieldsets": [
+    {
+      "flags": [],
+      "spec": {
+        "name": "list",
+        "attributes": {
+          "class": "js-upload-list"
+        },
+        "options": {
+          "preview_images": "true"
+        },
+        "type": "\\Common\\Form\\Elements\\Types\\FileUploadList"
+      }
+    }
+  ],
+  "input_filter": {
+    "fileCount": {
+      "name": "fileCount",
+      "required": false,
+      "continue_if_empty": true,
+      "validators": [
+        {
+          "name": "Common\\Validator\\FileUploadCountV2",
+          "options": {
+            "min": 1,
+            "message": "lva-tm-details-details-certificate-required"
+          }
+        }
+      ]
+    }
+  }
+}
