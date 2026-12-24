@@ -76,11 +76,6 @@ RUN apk add --no-cache linux-headers $PHPIZE_DEPS \
   && docker-php-ext-enable xdebug \
   && apk del linux-headers $PHPIZE_DEPS
 
-RUN apk update && \
-  apk add --no-cache openldap-dev \
-  && docker-php-ext-install ldap \
-  && docker-php-ext-enable ldap
-
 # The development PHP settings (OPcache on, Xdebug off until it is asked for) are in
 # infra/docker/php-development.d, which compose.yaml mounts into the container so that the four PHP
 # images share one copy.
