@@ -136,7 +136,7 @@ The local dataset has a number of different users that you can log in as.
 
 :::info
 
-The default password for all users while using LDAP is `Password1`.
+The password for all of them is `Password1`. Locally, users sign in through the Cognito in [AWS Emulator](./aws-emulator.md#signing-in-to-vol).
 
 :::
 
