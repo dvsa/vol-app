@@ -87,29 +87,6 @@
             "type": "parameter"
           },
           {
-            "configPath": ["auth", "adapters", "cognito", "clientId"],
-            "awsPath": "DEVAPP{ENV}-BASE-SM-APPLICATION-{SERVICE}",
-            "type": "secret",
-            "secretKey": "aws_cognito_client_id"
-          },
-          {
-            "configPath": ["auth", "adapters", "cognito", "clientSecret"],
-            "awsPath": "DEVAPP{ENV}-BASE-SM-APPLICATION-{SERVICE}",
-            "type": "secret",
-            "secretKey": "aws_cognito_client_secret"
-          },
-          {
-            "configPath": ["auth", "adapters", "cognito", "poolId"],
-            "awsPath": "DEVAPP{ENV}-BASE-SM-APPLICATION-{SERVICE}",
-            "type": "secret",
-            "secretKey": "aws_cognito_pool_id"
-          },
-          {
-            "configPath": ["auth", "adapters", "cognito", "region"],
-            "awsPath": "/applicationparams/{env}/aws_cognito_region",
-            "type": "parameter"
-          },
-          {
             "configPath": ["dvla_search", "base_uri"],
             "awsPath": "/applicationparams/{env}/olcs_dvla_search_base_uri",
             "type": "parameter"

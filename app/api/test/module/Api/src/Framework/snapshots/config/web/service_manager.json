@@ -33,8 +33,6 @@
     "Dvsa\\Authentication\\Cognito\\Client": "Dvsa\\Olcs\\Auth\\Client\\CognitoClientFactory",
     "Dvsa\\Olcs\\Auth\\Adapter\\CognitoAdapter": "Dvsa\\Olcs\\Auth\\Adapter\\CognitoAdapterFactory",
     "Dvsa\\Olcs\\Auth\\Service\\PasswordService": "Dvsa\\Olcs\\Auth\\Service\\PasswordServiceFactory",
-    "Dvsa\\Authentication\\Ldap\\Client": "Dvsa\\Olcs\\Auth\\Client\\LdapClientFactory",
-    "Dvsa\\Olcs\\Auth\\Adapter\\LdapAdapter": "Dvsa\\Olcs\\Auth\\Adapter\\LdapAdapterFactory",
     "Dvsa\\Olcs\\Snapshot\\Service\\Snapshots\\ContinuationReview\\Section\\TypeOfLicenceReviewService": "Dvsa\\Olcs\\Snapshot\\Service\\Snapshots\\ContinuationReview\\Section\\GenericFactory",
     "Dvsa\\Olcs\\Snapshot\\Service\\Snapshots\\ContinuationReview\\Section\\BusinessTypeReviewService": "Dvsa\\Olcs\\Snapshot\\Service\\Snapshots\\ContinuationReview\\Section\\GenericFactory",
     "Dvsa\\Olcs\\Snapshot\\Service\\Snapshots\\ContinuationReview\\Section\\BusinessDetailsReviewService": "Dvsa\\Olcs\\Snapshot\\Service\\Snapshots\\ContinuationReview\\Section\\GenericFactory",

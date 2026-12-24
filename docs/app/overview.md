@@ -34,7 +34,6 @@ These are still consumed as published Composer packages.
 | Library                           | Description                                                            | Link                                                                   |
 | --------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | `authentication-cognito`          | PHP adapter for AWS Cognito authentication                             | [GitHub](https://github.com/dvsa/authentication-cognito)               |
-| `authentication-ldap`             | PHP adapter for LDAP authentication                                    | [GitHub](https://github.com/dvsa/authentication-ldap)                  |
 | `laminas-config-cloud-parameters` | Replaces Laminas configuration placeholders with cloud provider values | [GitHub](https://github.com/dvsa/dvsa-laminas-config-cloud-parameters) |
 | `php-govuk-account`               | PHP adapter for GOV.UK One Login                                       | [GitHub](https://github.com/dvsa/php-govuk-account)                    |
 
@@ -54,7 +53,6 @@ flowchart LR
     api --> `olcs-transfer`
     api --> `php-govuk-account`
     api --> `authentication-cognito`
-    api --> `authentication-ldap`
     api --> `laminas-config-cloud-parameters`
 ```
 

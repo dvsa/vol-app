@@ -17,6 +17,7 @@ data/db/test-olcs-refdata.sql
 test/coverage/
 .scannerwork/
 config/development.config.php
+config/aws-emulator/
 vendor-bin/**/composer.lock
 .phpunit.result.cache
 
