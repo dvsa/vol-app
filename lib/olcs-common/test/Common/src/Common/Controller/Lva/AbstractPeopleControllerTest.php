@@ -140,7 +140,8 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
                 true
             )
             ->andReturn('/add-url');
-        $this->sut->expects('url')->withNoArgs()->andReturn($url);
+        $url->expects('fromRoute')->with('lva-application/people', [], [], true)->andReturn('/people-url');
+        $this->sut->expects('url')->withNoArgs()->twice()->andReturn($url);
 
         $table = m::mock(TableBuilder::class);
         $this->adapter->expects('createImportTable')
@@ -154,7 +155,11 @@ final class AbstractPeopleControllerTest extends MockeryTestCase
             ->andReturn($table);
 
         $this->sut->expects('render')
-            ->with('import_people', null, ['sectionText' => 'lva-people-import.intro', 'table' => $table])
+            ->with(
+                'import_people',
+                null,
+                ['sectionText' => 'lva-people-import.intro', 'table' => $table, 'returnUrl' => '/people-url']
+            )
             ->andReturn('RENDERED');
 
         $this->assertSame('RENDERED', $this->sut->importAction());

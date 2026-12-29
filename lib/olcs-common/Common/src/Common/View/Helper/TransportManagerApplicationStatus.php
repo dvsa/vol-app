@@ -34,7 +34,7 @@ class TransportManagerApplicationStatus extends AbstractHelper
      */
     public function render($statusId, $description)
     {
-        $statusClass = self::$statusColors[$statusId] ?? '';
+        $statusClass = self::$statusColors[$statusId ?? ''] ?? '';
 
         if (!isset($description) || $description === '') {
             return '';

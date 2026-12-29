@@ -76,6 +76,24 @@ final class FinancialEvidenceAssessmentReviewTest extends TestCase
         );
     }
 
+    public function testSkippedIssueIsYellowUntilChanged(): void
+    {
+        $skipped = ['flag' => 'skipped', 'remark' => 'Not assessed', 'value' => null];
+        $page = FinancialEvidenceAssessmentReview::mapFromAnalysis($this->givenAnalysis(['statementDate' => $skipped]));
+
+        $this->assertSame('SKIPPED', $page['issues'][0]['flag']);
+        $this->assertSame('govuk-tag--yellow', $page['issues'][0]['flagTag']);
+
+        $changed = $skipped;
+        $changed['flag'] = 'pass';
+        $changed['override'] = ['originalFlag' => 'skipped'];
+        $page = FinancialEvidenceAssessmentReview::mapFromAnalysis($this->givenAnalysis(['statementDate' => $changed]));
+
+        $this->assertSame('SKIPPED', $page['issues'][0]['flag']);
+        $this->assertSame('govuk-tag--grey', $page['issues'][0]['flagTag']);
+        $this->assertSame('govuk-tag--green', $page['issues'][0]['changedToTag']);
+    }
+
     public function testAChangedIssueKeepsItsOriginalFlagGreyedOutAndCarriesTheComment(): void
     {
         $page = FinancialEvidenceAssessmentReview::mapFromAnalysis($this->givenAnalysis([

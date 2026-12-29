@@ -1171,16 +1171,16 @@ class Licence extends AbstractLicence implements ContextProviderInterface, Organ
      */
     public function getLatestPublicationByType($type)
     {
-        $iterator = $this->getPublicationLinks()->getIterator();
+        $publicationLinks = $this->getPublicationLinks()->toArray();
 
-        $iterator->uasort(
+        uasort(
+            $publicationLinks,
             fn($a, $b) =>
                 /** @var PublicationLinkEntity $a */
                 /** @var PublicationLinkEntity $b */
                 strtotime((string) $b->getPublication()->getPubDate()) -
                 strtotime((string) $a->getPublication()->getPubDate())
         );
-        $publicationLinks = new ArrayCollection(iterator_to_array($iterator));
 
         /** @var PublicationLinkEntity $pLink */
         foreach ($publicationLinks as $pLink) {

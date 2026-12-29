@@ -116,6 +116,12 @@ echo $this->partial(
           echo $table;
         }
 
+        if (isset($returnUrl)) {
+          ?>
+          <a class="govuk-button" role="button" draggable="false" data-module="govuk-button" href="<?php echo $this->escapeHtmlAttr($returnUrl); ?>"><?php echo $this->escapeHtml($this->translate('common.link.back.label')); ?></a>
+          <?php
+        }
+
         if (isset($form)) {
           $form->prepare();
           echo $this->formErrors($form);

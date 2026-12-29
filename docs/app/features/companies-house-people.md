@@ -17,7 +17,7 @@ page behaves as it did before.
 **Operators (self-serve) and caseworkers (internal), on the People page of a new application**
 
 - _Import from Companies House_ lists the company's current directors or members. _Add_ opens the add-person
-  form filled in from Companies House.
+  form filled in from Companies House. On self-serve a _Back_ button under the list returns to the People page.
 - The names, the title when Companies House gives one, and the month and year of birth are locked. Only the
   day of birth is typed: Companies House does not release it.
 - The person keeps the Companies House officer id (`person.companies_house_officer_id`). From then on only
@@ -32,7 +32,7 @@ page behaves as it did before.
 - _Compare with Companies House_ shows each person and officer as a match, not at Companies House, not on
   the application, date of birth differs, or not a person, with the operator's explanation above the table.
   It changes nothing.
-- _Check Companies House_ on the Disqualify form looks the person up on the disqualified officers register
+- _Check Companies House_ on the Disqualification form looks the person up on the disqualified officers register
   and fills in the form for the caseworker to confirm. Nothing is saved until the caseworker saves.
 - The operator's explanation is added to a submission's People section as its first comment.
 
@@ -93,7 +93,7 @@ placeholder to `config.global.php`. Adding one person costs about eight Companie
    before they got an error.
 3. **Switch the toggle on** in the internal admin's feature toggle screen. The API reads the toggle on
    every request, so the People pages change at once. The sites cache a toggle's state for ten minutes
-   (`cqrs_cache_medium_ttl`). Only _Check Companies House_ on the Disqualify form uses that cache, so the
+   (`cqrs_cache_medium_ttl`). Only _Check Companies House_ on the Disqualification form uses that cache, so the
    button can take up to ten minutes to appear.
 
 Switching the toggle off again hides the import, the explanation box, the _Source_ column and the

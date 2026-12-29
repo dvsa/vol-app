@@ -1,0 +1,40 @@
+{
+  "request": {
+    "method": "POST",
+    "uri": "/api/presiding-tc/",
+    "headers": {
+      "Host": "olcs-backend",
+      "Accept": "application/json",
+      "X-Correlation-Id": "framework-test-correlation-id"
+    },
+    "body": "{\"name\":\"Framework Test\",\"user\":3}"
+  },
+  "uncaught": "Error: Call to a member function getMediaType() on false",
+  "logs": [
+    {
+      "level": "DEBUG",
+      "message": "Request received",
+      "context": {
+        "data": {
+          "path": "http://olcs-backend/api/presiding-tc/",
+          "method": "POST",
+          "route_params": [],
+          "get": [],
+          "post": [],
+          "headers": {
+            "Host": "olcs-backend",
+            "Accept": "application/json",
+            "X-Correlation-Id": "framework-test-correlation-id"
+          },
+          "content": "MAX_CONTENT_LENGTH_TO_LOG exceeded"
+        }
+      },
+      "extra": {
+        "correlationId": "framework-test-correlation-id",
+        "remoteIp": "10.0.0.1",
+        "requestId": "0f4ab260448a6b5bf64e885225222a42e41c56e2",
+        "userId": "anon"
+      }
+    }
+  ]
+}

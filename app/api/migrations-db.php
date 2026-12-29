@@ -34,6 +34,6 @@ return [
     'password' => $doctrineConfig['params']['password'],
     'charset' => 'utf8',
     'driverOptions' => [
-        \PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES 'UTF8'"
+        \Pdo\Mysql::ATTR_INIT_COMMAND => "SET NAMES 'UTF8'"
     ]
 ];

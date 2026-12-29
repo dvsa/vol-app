@@ -2404,8 +2404,6 @@ transport_manager,disqualification_tm_case_id
 transport_manager,removed_date
 transport_manager,deleted_date
 transport_manager,last_licence_date
-transport_manager,nysiis_family_name
-transport_manager,nysiis_forename
 transport_manager,merge_details
 transport_manager,merge_to_transport_manager_id
 transport_manager,created_by

@@ -465,7 +465,7 @@ class User extends AbstractUser implements OrganisationProviderInterface
         foreach ($orgs as $org) {
             $id = $org->getId();
 
-            if (!empty($collection[$id])) {
+            if ($id !== null && !empty($collection[$id])) {
                 // update
                 $collection[$id]->setIsAdministrator($this->isAdministrator() ? 'Y' : 'N');
 

@@ -16,4 +16,26 @@ ignore:
           this project. Introduced as a transitive dependency of paragonie/halite
           which replaces the abandoned laminas/laminas-crypt package.
         expires: 2099-12-31T00:00:00.000Z
+  'SNYK-PHP-SABREDAV-24633772':
+    - '*':
+        reason: >-
+          No fixed version yet. The flaw is in Sabre\DAV\FS\Directory, the file
+          system backend of the WebDAV server. The API only uses the WebDAV
+          client, through league/flysystem-webdav.
+        expires: 2027-02-21T00:00:00.000Z
+        created: 2026-12-21T00:00:00.000Z
+  'SNYK-PHP-EZYANGHTMLPURIFIER-24633760':
+    - '*':
+        reason: >-
+          No fixed version yet. Only the URI.HostBlacklist setting of HTML
+          Purifier is affected, and we do not set it.
+        expires: 2027-02-21T00:00:00.000Z
+        created: 2026-12-21T00:00:00.000Z
+  'SNYK-PHP-EZYANGHTMLPURIFIER-24633762':
+    - '*':
+        reason: >-
+          No fixed version yet. Only the URI.HostBlacklist setting of HTML
+          Purifier is affected, and we do not set it.
+        expires: 2027-02-21T00:00:00.000Z
+        created: 2026-12-21T00:00:00.000Z
 patch: {}

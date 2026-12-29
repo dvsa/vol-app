@@ -10,6 +10,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Dvsa\Olcs\Api\Domain\Command\User\RegisterUserSelfserveByOrganisation as RegisterUserSelfServeByOrganisationCommand;
 use Dvsa\Olcs\Api\Domain\CommandHandler\AbstractUserCommandHandler;
 use Dvsa\Olcs\Api\Domain\CommandHandler\TransactionedInterface;
+use Dvsa\Olcs\Api\Domain\Exception\ValidationException;
 use Dvsa\Olcs\Api\Entity\User\Role as RoleEntity;
 use Dvsa\Olcs\Api\Entity\User\User as UserEntity;
 use Dvsa\Olcs\Transfer\Command\CommandInterface;
@@ -27,6 +28,16 @@ final class RegisterConsultantAndOperator extends AbstractUserCommandHandler imp
         $operatorDetails = $command->getOperatorDetails();
         $operatorDetails['createdByConsultant'] = true;
 
+        // Check both usernames up front, so nothing is created (or left in the auth service) if one is taken
+        $consultantDetails = $command->getConsultantDetails();
+        $this->validateUsername($consultantDetails['loginId']);
+
+        try {
+            $this->validateUsername($operatorDetails['loginId']);
+        } catch (ValidationException) {
+            throw new ValidationException(['operatorLoginId' => [self::ERR_USERNAME_EXISTS]]);
+        }
+
         // Register the operator first, a new Org will be created.
         $this->result->merge($this->handleSideEffect(RegisterUserSelfServeCommand::create($operatorDetails)));
 
@@ -37,7 +48,6 @@ final class RegisterConsultantAndOperator extends AbstractUserCommandHandler imp
         // We use the internal RegisterUserSelfserveByOrganisation command (not the public, anonymous
         // RegisterUserSelfserve, which no longer accepts a raw organisation id — VOL-7370). The id here is
         // trusted: it belongs to the organisation we just created above, never to client input.
-        $consultantDetails = $command->getConsultantDetails();
         $consultantDetails['organisation'] = $user->getOrganisationUsers()->first()->getOrganisation()->getId();
 
         $this->result->merge(

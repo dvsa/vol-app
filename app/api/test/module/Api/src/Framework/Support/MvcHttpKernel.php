@@ -9,6 +9,7 @@ use Laminas\Http\Header\MultipleHeaderInterface;
 use Laminas\Http\PhpEnvironment\Request as HttpRequest;
 use Laminas\Http\Response as HttpResponse;
 use Psr\Http\Message\ServerRequestInterface;
+use Psr\Http\Message\UploadedFileInterface;
 
 /**
  * Today's front door: a fresh api per request, run the way public/index.php runs it.
@@ -17,8 +18,10 @@ use Psr\Http\Message\ServerRequestInterface;
  * its own Laminas request from them, so header parsing, base URL detection and body decoding are the
  * application's own. The body the client would receive is captured from the output buffer, as
  * SendResponseListener echoes it (or GenericController streams it straight to php://output). Status and
- * headers come from the response object. One thing cannot be observed in-process: headers a controller
- * sends itself with header() — the CLI SAPI discards them. Today only stream downloads do that.
+ * headers come from the response object. Two things cannot be observed in-process, as the CLI SAPI sends
+ * no headers: those a controller sends itself with header() (today only stream downloads), and the
+ * text/html Content-Type PHP adds to a response that sets none (the 404 and error pages). ServedHttpTest
+ * covers both over real HTTP.
  *
  * The superglobals are restored afterwards, whether or not the suite backs up globals.
  */
@@ -149,8 +152,36 @@ final class MvcHttpKernel implements HttpKernel
 
         $_SERVER = $server;
         $_GET = $request->getQueryParams();
-        $_POST = is_array($request->getParsedBody()) ? $request->getParsedBody() : [];
-        $_FILES = [];
         $_COOKIE = $request->getCookieParams();
+
+        // PHP parses a request body into $_POST and $_FILES for POST only, so no other request arrives with either
+        if ($request->getMethod() !== 'POST' && ($request->getParsedBody() !== null || $request->getUploadedFiles() !== [])) {
+            throw new \LogicException(sprintf(
+                'PHP parses a body for POST only: build the %s request without a parsed body or uploaded files',
+                $request->getMethod()
+            ));
+        }
+
+        $_POST = is_array($request->getParsedBody()) ? $request->getParsedBody() : [];
+        $_FILES = array_map(self::asPhpUpload(...), $request->getUploadedFiles());
+    }
+
+    /**
+     * One $_FILES entry. The temporary file is the stream's own path, which is_uploaded_file() rejects, as
+     * PHP only accepts a file it received itself: a test cannot reach code past that check in-process.
+     *
+     * @return array{name: ?string, type: ?string, tmp_name: string, error: int, size: ?int}
+     */
+    private static function asPhpUpload(UploadedFileInterface $file): array
+    {
+        $ok = $file->getError() === UPLOAD_ERR_OK;
+
+        return [
+            'name' => $file->getClientFilename(),
+            'type' => $file->getClientMediaType(),
+            'tmp_name' => $ok ? (string) $file->getStream()->getMetadata('uri') : '',
+            'error' => $file->getError(),
+            'size' => $ok ? $file->getSize() : 0,
+        ];
     }
 }

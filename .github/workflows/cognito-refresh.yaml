@@ -29,6 +29,17 @@ on:
         required: true
         type: boolean
         default: true
+  workflow_call:
+    inputs:
+      account:
+        required: true
+        type: string
+      environment:
+        required: true
+        type: string
+      dry_run:
+        required: true
+        type: boolean
 
 concurrency:
   group: cognito-refresh-${{ inputs.account }}-${{ inputs.environment }}

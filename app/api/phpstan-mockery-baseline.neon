@@ -6052,19 +6052,19 @@ parameters:
 			message: '#^expects\(''decodeToken''\) has no andReturn\.\.\.\(\) or andThrow\.\.\.\(\)\.$#'
 			identifier: mockery.missingReturn
 			count: 1
-			path: test/module/Api/src/Framework/HttpContractTest.php
+			path: test/module/Api/src/Framework/Support/StandIns.php
 
 		-
 			message: '#^expects\(''handleCommand''\) has no andReturn\.\.\.\(\) or andThrow\.\.\.\(\)\.$#'
 			identifier: mockery.missingReturn
 			count: 1
-			path: test/module/Api/src/Framework/HttpContractTest.php
+			path: test/module/Api/src/Framework/Support/StandIns.php
 
 		-
 			message: '#^expects\(''handleQuery''\) has no andReturn\.\.\.\(\) or andThrow\.\.\.\(\)\.$#'
 			identifier: mockery.missingReturn
 			count: 1
-			path: test/module/Api/src/Framework/HttpContractTest.php
+			path: test/module/Api/src/Framework/Support/StandIns.php
 
 		-
 			message: '#^shouldReceive\(''get''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'

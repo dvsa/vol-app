@@ -173,16 +173,6 @@ final class Update extends AbstractCommand
     #[Transfer\Optional]
     public $workCountryCode;
 
-    #[Transfer\Optional]
-    #[Transfer\Filter('Laminas\Filter\StringTrim')]
-    #[Transfer\Validator('Laminas\Validator\StringLength', options: ['min' => 1, 'max' => 100])]
-    public $nysiisForename;
-
-    #[Transfer\Optional]
-    #[Transfer\Filter('Laminas\Filter\StringTrim')]
-    #[Transfer\Validator('Laminas\Validator\StringLength', options: ['min' => 1, 'max' => 100])]
-    public $nysiisFamilyname;
-
     public function getId()
     {
         return $this->id;
@@ -341,15 +331,5 @@ final class Update extends AbstractCommand
     public function getWorkCountryCode()
     {
         return $this->workCountryCode;
-    }
-
-    public function getNysiisForename()
-    {
-        return $this->nysiisForename;
-    }
-
-    public function getNysiisFamilyname()
-    {
-        return $this->nysiisFamilyname;
     }
 }

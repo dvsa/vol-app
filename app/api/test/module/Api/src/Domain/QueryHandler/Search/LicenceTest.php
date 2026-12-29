@@ -151,6 +151,7 @@ final class LicenceTest extends QueryHandlerTestCase
             ->andReturn('OOO');
         $application->expects('hasOpposition')->withNoArgs()
             ->andReturn(true);
+        $application->setId(1);
         $applications = [
             $application
         ];

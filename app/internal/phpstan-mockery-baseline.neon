@@ -133,12 +133,6 @@ parameters:
 			path: test/Olcs/src/Controller/DisqualifyControllerTest.php
 
 		-
-			message: '#^expects\(''renderView''\) has no with\(\) or withNoArgs\(\)\.$#'
-			identifier: mockery.missingWith
-			count: 1
-			path: test/Olcs/src/Controller/DisqualifyControllerTest.php
-
-		-
 			message: '#^expects\(''setFormActionFromRequest''\) has no with\(\) or withNoArgs\(\)\.$#'
 			identifier: mockery.missingWith
 			count: 4

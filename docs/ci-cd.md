@@ -199,3 +199,13 @@ The stability is only as good as the test coverage that assures it. For example,
 | Integration    | INT   | A stable environment assured by the E2E tests.                 | Stable    | End-to-End (E2E) tests        |
 | Pre-production | PREP  | Used to test the application in a production-like environment. | Stable    | Release tests                 |
 | Production     | PROD  | The live environment.                                          | Stable    | User Acceptance Testing (UAT) |
+
+## Environment refresh
+
+Run the **Environment Refresh** workflow manually to refresh the database and
+then Cognito users for the same environment. Cognito runs only if the database
+refresh succeeds. Choose `nonprod` with `dev`, `int`, or `reg`, or `prod` with
+`prep`. The database and Cognito workflows can still be run separately.
+
+The Cognito dry-run option defaults to true and only previews missing Cognito
+users; it does **not** prevent the database refresh from making changes.

@@ -56,10 +56,6 @@ SET forename= IF(forename IS NOT NULL,SUBSTRING_INDEX((SUBSTRING_INDEX(@forename
 
 SELECT CONCAT(now(),' ...previous_conviction updated...') as '';
 
-UPDATE transport_manager
-SET nysiis_forename= IF(nysiis_forename IS NOT NULL,SUBSTRING_INDEX((SUBSTRING_INDEX(@forenameList, ',', CEIL(RAND() * @name_seed_count))), ',', -1),nysiis_forename),
-    nysiis_family_name=IF(nysiis_family_name IS NOT NULL,SUBSTRING_INDEX((SUBSTRING_INDEX(@familynameList, ',', CEIL(RAND() * @name_seed_count))), ',', -1),nysiis_family_name);
-
 SELECT CONCAT(now(),' ...transport_manager updated...') as '';
 
 UPDATE companies_house_officer

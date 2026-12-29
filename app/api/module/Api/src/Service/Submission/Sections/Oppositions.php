@@ -2,7 +2,6 @@
 
 namespace Dvsa\Olcs\Api\Service\Submission\Sections;
 
-use Doctrine\Common\Collections\ArrayCollection;
 use Dvsa\Olcs\Api\Entity\Cases\Cases as CasesEntity;
 use Dvsa\Olcs\Api\Entity\Opposition\Opposition;
 use Dvsa\Olcs\Api\Entity\System\RefData;
@@ -24,9 +23,10 @@ final class Oppositions extends AbstractSection
     #[\Override]
     public function generateSection(CasesEntity $case)
     {
-        $iterator = $case->getOppositions()->getIterator();
+        $oppositions = $case->getOppositions()->toArray();
 
-        $iterator->uasort(
+        uasort(
+            $oppositions,
             fn($a, $b) =>
                 /** @var Opposition $a */
                 /** @var Opposition $b */
@@ -36,7 +36,8 @@ final class Oppositions extends AbstractSection
                 )
         );
 
-        $iterator->uasort(
+        uasort(
+            $oppositions,
             function ($a, $b) {
                 /** @var Opposition $a */
                 /** @var Opposition $b */
@@ -55,8 +56,6 @@ final class Oppositions extends AbstractSection
                 return $bDate - $aDate;
             }
         );
-
-        $oppositions = new ArrayCollection(iterator_to_array($iterator));
 
         $data = [];
         /** @var Opposition $entity */

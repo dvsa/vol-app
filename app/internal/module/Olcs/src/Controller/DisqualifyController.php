@@ -92,7 +92,7 @@ class DisqualifyController extends AbstractController
         $view = new ViewModel(['form' => $form]);
         $view->setTemplate('pages/form');
 
-        return $this->renderView($view, 'Disqualify');
+        return $this->renderView($view, 'Disqualification');
     }
 
     protected function canCheckCompaniesHouse(): bool

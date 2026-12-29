@@ -1,0 +1,25 @@
+{
+  "request": {
+    "method": "GET",
+    "uri": "/api/no-such-thing/",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+      "X-Correlation-Id": "framework-test-correlation-id"
+    },
+    "body": ""
+  },
+  "response": {
+    "status": 404,
+    "reason": "Not Found",
+    "headers": {
+      "Content-type": [
+        "text/html; charset=UTF-8"
+      ]
+    },
+    "body": "{\"message\":\"Page not found.\"}",
+    "json": {
+      "message": "Page not found."
+    }
+  }
+}

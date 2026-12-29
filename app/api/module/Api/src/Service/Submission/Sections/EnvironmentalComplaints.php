@@ -2,7 +2,6 @@
 
 namespace Dvsa\Olcs\Api\Service\Submission\Sections;
 
-use Doctrine\Common\Collections\ArrayCollection;
 use Dvsa\Olcs\Api\Entity\Cases\Cases as CasesEntity;
 use Dvsa\Olcs\Api\Entity\Cases\Complaint;
 use Dvsa\Olcs\Api\Entity\OperatingCentre\OperatingCentre;
@@ -25,9 +24,10 @@ final class EnvironmentalComplaints extends AbstractSection
     #[\Override]
     public function generateSection(CasesEntity $case)
     {
-        $iterator = $case->getEnvironmentalComplaints()->getIterator();
+        $complaints = $case->getEnvironmentalComplaints()->toArray();
 
-        $iterator->uasort(
+        uasort(
+            $complaints,
             function (Complaint $a, Complaint $b) {
                 $aDate = (
                     $a->getComplaintDate() instanceof \DateTime
@@ -44,8 +44,6 @@ final class EnvironmentalComplaints extends AbstractSection
                 return $aDate - $bDate;
             }
         );
-
-        $complaints = new ArrayCollection(iterator_to_array($iterator));
 
         $data = [];
         /** @var Complaint $entity */

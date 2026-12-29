@@ -143,22 +143,6 @@ abstract class AbstractTransportManager implements BundleSerializableInterface, 
     protected $lastLicenceDate;
 
     /**
-     * Family name recognised by nysiis - cross Europe name resolution
-     *
-     * @var string|null
-     */
-    #[ORM\Column(type: 'string', name: 'nysiis_family_name', length: 100, nullable: true)]
-    protected $nysiisFamilyName;
-
-    /**
-     * First name recognised by nysiis - cross Europe name resolution
-     *
-     * @var string|null
-     */
-    #[ORM\Column(type: 'string', name: 'nysiis_forename', length: 100, nullable: true)]
-    protected $nysiisForename;
-
-    /**
      * Merge details
      *
      * @var array|null
@@ -563,54 +547,6 @@ abstract class AbstractTransportManager implements BundleSerializableInterface, 
         }
 
         return $this->lastLicenceDate;
-    }
-
-    /**
-     * Set the nysiis family name
-     *
-     * @param string $nysiisFamilyName new value being set
-     *
-     * @return static
-     */
-    public function setNysiisFamilyName($nysiisFamilyName)
-    {
-        $this->nysiisFamilyName = $nysiisFamilyName;
-
-        return $this;
-    }
-
-    /**
-     * Get the nysiis family name
-     *
-     * @return string
-     */
-    public function getNysiisFamilyName()
-    {
-        return $this->nysiisFamilyName;
-    }
-
-    /**
-     * Set the nysiis forename
-     *
-     * @param string $nysiisForename new value being set
-     *
-     * @return static
-     */
-    public function setNysiisForename($nysiisForename)
-    {
-        $this->nysiisForename = $nysiisForename;
-
-        return $this;
-    }
-
-    /**
-     * Get the nysiis forename
-     *
-     * @return string
-     */
-    public function getNysiisForename()
-    {
-        return $this->nysiisForename;
     }
 
     /**
