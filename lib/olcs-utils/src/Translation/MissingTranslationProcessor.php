@@ -92,6 +92,17 @@ class MissingTranslationProcessor implements ListenerAggregateInterface
             // Check for the non-NI version of the file
             if ($foundPath === false && str_contains($locale, 'NI')) {
                 $fallbackLocale = str_replace('NI', 'GB', $locale);
+
+                // Read the GB messages directly: translate() loops when the fallback locale is already NI,
+                // which happens when one process builds more than one NI snapshot
+                $edited = $translator instanceof Translator
+                    ? $translator->getAllMessages($params['text_domain'] ?? 'default', $fallbackLocale)[$message] ?? null
+                    : null;
+
+                if (is_string($edited) && $edited !== '') {
+                    return $edited;
+                }
+
                 $partial   = $fallbackLocale . '/' . $message;
                 $foundPath = $this->resolver->resolve($partial);
             }

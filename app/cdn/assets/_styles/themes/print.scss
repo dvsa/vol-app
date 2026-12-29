@@ -75,6 +75,28 @@ ul {
   list-style: disc;
 }
 
+// Long Text is stored with GOV.UK classes, which would set it in a different typeface and size to the document around it
+.govuk-body,
+.govuk-list {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+[class*="govuk-heading-"] {
+  font-family: inherit;
+}
+
+// Without this a heading inside Long Text takes the size of the section title above it
+.review-section [class*="govuk-heading-"] {
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.review-section .govuk-heading-s {
+  font-size: 19px;
+}
+
 hr {
   float: left;
   margin: 15px 0;

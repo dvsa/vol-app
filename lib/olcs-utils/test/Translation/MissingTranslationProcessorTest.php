@@ -8,6 +8,8 @@ use Dvsa\Olcs\Utils\Translation\MissingTranslationProcessor;
 use Dvsa\Olcs\Utils\View\Helper\GetPlaceholder as PlaceholderContainer;
 use Laminas\EventManager\Event;
 use Laminas\EventManager\EventManagerInterface;
+use Laminas\I18n\Translator\TextDomain;
+use Laminas\I18n\Translator\Translator;
 use Laminas\I18n\Translator\TranslatorInterface;
 use Laminas\View\Renderer\RendererInterface;
 use Laminas\View\Resolver\ResolverInterface;
@@ -128,6 +130,53 @@ final class MissingTranslationProcessorTest extends TestCase
             ]);
 
         $this->assertSame('gb-markup', $this->getService()->processEvent($event));
+    }
+
+    public function testProcessEventForPartialNiPrefersTheEditedGbText(): void
+    {
+        $translator = $this->createMock(Translator::class);
+        $translator->expects($this->once())
+            ->method('getAllMessages')
+            ->with('default', 'en_GB')
+            ->willReturn(new TextDomain(['markup-some-partial' => 'edited']));
+
+        $event = $this->createStub(Event::class);
+        $event->method('getTarget')->willReturn($translator);
+        $event->method('getParams')->willReturn([
+            'message' => 'markup-some-partial',
+            'locale' => 'en_NI',
+            'text_domain' => 'default',
+        ]);
+
+        $this->mockResolver->method('resolve')->willReturnMap([
+            ['en_NI/markup-some-partial', null, false],
+            ['en_GB/markup-some-partial', null, 'path_to_the_partial'],
+        ]);
+        $this->mockRenderer->method('render')->willReturn('shipped');
+
+        $this->assertSame('edited', $this->getService()->processEvent($event));
+    }
+
+    public function testProcessEventForPartialNiUsesTheGbFileWhenNothingWasEdited(): void
+    {
+        $translator = $this->createStub(Translator::class);
+        $translator->method('getAllMessages')->willReturn(new TextDomain([]));
+
+        $event = $this->createStub(Event::class);
+        $event->method('getTarget')->willReturn($translator);
+        $event->method('getParams')->willReturn([
+            'message' => 'markup-some-partial',
+            'locale' => 'en_NI',
+            'text_domain' => 'default',
+        ]);
+
+        $this->mockResolver->method('resolve')->willReturnMap([
+            ['en_NI/markup-some-partial', null, false],
+            ['en_GB/markup-some-partial', null, 'path_to_the_partial'],
+        ]);
+        $this->mockRenderer->method('render')->willReturn('shipped');
+
+        $this->assertSame('shipped', $this->getService()->processEvent($event));
     }
 
     public function testProcessEventForNestedTranslation(): void

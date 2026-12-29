@@ -32,6 +32,22 @@ A Welsh page with no Welsh wording shows the English. Northern Ireland pages use
 
 Do not pass Long Text through `vsprintf` or `translateReplace`. An admin can type a `%`, and the page would break.
 
+## Review and declarations
+
+These declarations are Long Text:
+
+- new application: the selfserve review and declarations page and the application snapshot
+- variation: the variation snapshot (the selfserve variation page does not show the full declaration)
+- continuation: the selfserve declaration page and the continuation snapshot
+
+There is one record for each combination of goods or PSV, licence type and GB or Northern Ireland, for example `markup-application-declaration-goods-gb`, `markup-variation-declaration-goods-ni-upgrade` or `markup-continuation-full-declaration-psv-standard`. The review services (`ApplicationUndertakingsReviewService`, `VariationUndertakingsReviewService` and the continuation `DeclarationReviewService`) only choose the key.
+
+Selfserve, internal and every snapshot read the same record. Internal snapshots add the statement to sign (`markup-application_undertakings_*-declare`) and, for variations, the signature box around it. Those stay as partials.
+
+Each record ships as an ordinary partial in `app/api/module/Snapshot/config/language/partials/<locale>/`, and a database row replaces it once an admin saves.
+
+The short "check your answers" guidance above each declaration (`markup-review-text` and similar) is not Long Text. It has slots filled when the page is built: who must sign, and the link to that application's answers.
+
 ## Moving existing wording into Long Text
 
 **Add** on the Long Text list can create a new key, or find an existing plain `markup-` key to move across. Opening a plain key from Long Text offers **Review and convert existing HTML to rich text**: the library's `fromHtml()` reads the stored HTML into the editor and lists anything it could not carry over.
@@ -39,6 +55,11 @@ Do not pass Long Text through `vsprintf` or `translateReplace`. An admin can typ
 - Every language the key already has must be converted in the same save.
 - A Long Text key cannot be changed back to plain text.
 - The Long Text list only shows keys that have a `translation_key` row with `format = 'editorjs'`. Wording that exists only as a partial needs a row seeding in olcs-etl before an admin can see it.
+
+## Adding a record
+
+1. Write the partial as the library renders it. `DeclarationPartialsTest` fails if a declaration partial holds markup the editor would not save.
+2. Seed a `translation_key` row with `format = 'editorjs'` and a `translation_key_text` row per language in olcs-etl, so the record shows in the Long Text list. The declarations seed is `patches/9.9.0/VOL-7358-long-text-seed.sql`. Its HTML and source come from the library's `fromHtml()` and `renderToHtml()`, so they match the partials exactly.
 
 ## Upgrading the editor library
 

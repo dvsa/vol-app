@@ -7929,12 +7929,6 @@ parameters:
 		-
 			message: '#^shouldReceive\(''translate''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
 			identifier: mockery.missingCount
-			count: 14
-			path: test/module/Snapshot/src/Service/Snapshots/ApplicationReview/Section/ApplicationUndertakingsReviewServiceTest.php
-
-		-
-			message: '#^shouldReceive\(''translate''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
-			identifier: mockery.missingCount
 			count: 1
 			path: test/module/Snapshot/src/Service/Snapshots/ApplicationReview/Section/GoodsOperatingCentreReviewServiceTest.php
 
@@ -7955,12 +7949,6 @@ parameters:
 			identifier: mockery.missingCount
 			count: 2
 			path: test/module/Snapshot/src/Service/Snapshots/ApplicationReview/Section/VariationPsvOcTotalAuthReviewServiceTest.php
-
-		-
-			message: '#^shouldReceive\(''translate''\) has no count; use expects\(\) or add once\(\), twice\(\) or times\(\)\.$#'
-			identifier: mockery.missingCount
-			count: 20
-			path: test/module/Snapshot/src/Service/Snapshots/ApplicationReview/Section/VariationUndertakingsReviewServiceTest.php
 
 		-
 			message: '#^shouldReceive\(''get''\) has no with\(\) or withNoArgs\(\)\.$#'

@@ -10,819 +10,105 @@ declare(strict_types=1);
 
 namespace Dvsa\OlcsTest\Snapshot\Service\Snapshots\ApplicationReview\Section;
 
-use Mockery as m;
-use Mockery\Adapter\Phpunit\MockeryTestCase;
+use PHPUnit\Framework\TestCase;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\ApplicationReview\Section\AbstractReviewServiceServices;
 use Dvsa\Olcs\Snapshot\Service\Snapshots\ApplicationReview\Section\VariationUndertakingsReviewService;
 use Dvsa\Olcs\Api\Entity\Licence\Licence;
+use Dvsa\Olcs\Api\Entity\Organisation\Organisation;
 use Dvsa\Olcs\Api\Entity\System\RefData;
 use Laminas\I18n\Translator\TranslatorInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Variation Undertakings Review Service Test
  *
  * @author Rob Caiger <rob@clocal.co.uk>
  */
-final class VariationUndertakingsReviewServiceTest extends MockeryTestCase
+final class VariationUndertakingsReviewServiceTest extends TestCase
 {
-    private VariationUndertakingsReviewService $sut;
+    private const string SIGNATURE_GB = '[sign: [undertakings_directors_signature] [markup-application_undertakings_signature_address_gb]]';
+    private const string SIGNATURE_NI = '[sign: [undertakings_directors_signature] [markup-application_undertakings_signature_address_ni]]';
 
-    private TranslatorInterface&m\MockInterface $mockTranslator;
+    protected $sut;
 
     #[\Override]
     public function setUp(): void
     {
-        $this->mockTranslator = m::mock(TranslatorInterface::class);
+        $translator = $this->createStub(TranslatorInterface::class);
+        $translator->method('translate')->willReturnCallback(
+            static fn(string $key): string => $key === 'markup-application_undertakings_signature'
+                ? '[sign: %s %s]'
+                : '[' . $key . ']'
+        );
 
-        $abstractReviewServiceServices = m::mock(AbstractReviewServiceServices::class);
-        $abstractReviewServiceServices->expects('getTranslator')
-            ->withNoArgs()
-            ->andReturn($this->mockTranslator);
+        $abstractReviewServiceServices = $this->createStub(AbstractReviewServiceServices::class);
+        $abstractReviewServiceServices->method('getTranslator')->willReturn($translator);
 
         $this->sut = new VariationUndertakingsReviewService($abstractReviewServiceServices);
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('providerGetConfigFromData')]
-    public function testGetConfigFromData(mixed $data, mixed $expected): void
-    {
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_PSV430')
-            ->andReturn('PSV430-translated [%s] [%s] [%s]');
+    #[DataProvider('providerDeclarations')]
+    public function testCaseworkersGetTheOperatorsDeclarationWithTheStatementAndSignatureBox(
+        array $data,
+        string $key,
+        string $declare,
+        bool $signedAfter,
+    ): void {
+        $signed = '[markup-application_undertakings_' . $declare . ']'
+            . ($data['niFlag'] === 'Y' ? self::SIGNATURE_NI : self::SIGNATURE_GB);
 
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_PSV430-Standard')
-            ->andReturn('PSV430-standard-translated');
-
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_PSV430-declare')
-            ->andReturn('PSV430-declare-translated');
-
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_signature')
-            ->andReturn('signature-translated [%s] [%s]');
-
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_signature_address_gb')
-            ->andReturn('signature-address-gb-translated');
-
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_signature_address_ni')
-            ->andReturn('signature-address-ni-translated');
-
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('undertakings_directors_signature')
-            ->andReturn('undertakings-directors-signature-translated');
-
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_GV80A')
-            ->andReturn('GV80A-translated [%s] [%s]');
-
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_GV80A-NI')
-            ->andReturn('GV80A-NI-translated [%s] [%s]');
-
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_GV80A-declare')
-            ->andReturn('GV80A-declare-translated');
-
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_GV80A-NI-declare')
-            ->andReturn('GV80A-NI-declare-translated');
-
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_GV81')
-            ->andReturn('GV81-translated [%s] [%s] [%s] [%s]');
-
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_GV81-NI')
-            ->andReturn('GV81-NI-translated [%s] [%s] [%s] [%s]');
-
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_GV81-auth-lgv')
-            ->andReturn('GV81-auth-lgv-translated');
-
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_GV81-auth-other')
-            ->andReturn('GV81-auth-other-translated');
-
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_GV81-NI-auth-other')
-            ->andReturn('GV81-NI-auth-other-translated');
-
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_GV81-Standard')
-            ->andReturn('GV81-standard-translated');
-
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_GV81-declare')
-            ->andReturn('GV81-declare-translated');
-
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_GV81-NI-Standard')
-            ->andReturn('GV81-NI-standard-translated');
-
-        $this->mockTranslator->shouldReceive('translate')
-            ->with('markup-application_undertakings_GV81-NI-declare')
-            ->andReturn('GV81-NI-declare-translated');
-
-        $this->assertSame($expected, $this->sut->getConfigFromData($data));
+        self::assertSame(
+            ['markup' => '[' . $key . ']'],
+            $this->sut->getConfigFromData($data + ['isInternal' => false])
+        );
+        self::assertSame(
+            ['markup' => $signedAfter ? '[' . $key . ']' . $signed : $signed . '[' . $key . ']'],
+            $this->sut->getConfigFromData($data + ['isInternal' => true])
+        );
     }
 
-    public static function providerGetConfigFromData(): \Iterator
+    public static function providerDeclarations(): \Iterator
     {
-        yield 'psv, special restricted, not internal' => [
-            [
-                'isGoods' => false,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_SPECIAL_RESTRICTED
-                ],
-                'isInternal' => false,
-            ],
-            [
-                'markup' => 'PSV430-translated [] [] []'
-            ]
+        $psv = RefData::APP_VEHICLE_TYPE_PSV;
+        $hgv = RefData::APP_VEHICLE_TYPE_HGV;
+        $mixed = RefData::APP_VEHICLE_TYPE_MIXED;
+        $lgv = RefData::APP_VEHICLE_TYPE_LGV;
+        $restricted = Licence::LICENCE_TYPE_RESTRICTED;
+        $national = Licence::LICENCE_TYPE_STANDARD_NATIONAL;
+        $international = Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL;
+
+        $cases = [
+            'psv, restricted' => [false, $restricted, $restricted, $psv, 'N', 'psv-restricted', 'PSV430-declare', false],
+            'psv, standard' => [false, $national, $national, $psv, 'N', 'psv-standard', 'PSV430-declare', false],
+            'psv, restricted to standard' => [false, $restricted, $national, $psv, 'N', 'psv-standard', 'PSV430-declare', false],
+            'goods, restricted' => [true, $restricted, $restricted, $hgv, 'N', 'goods-gb-restricted', 'GV81-declare', false],
+            'goods, standard national' => [true, $national, $national, $hgv, 'N', 'goods-gb-standard', 'GV81-declare', false],
+            'goods, standard international, mixed' => [true, $national, $international, $mixed, 'N', 'goods-gb-standard', 'GV81-declare', false],
+            'goods, standard international, lgv' => [true, $international, $international, $lgv, 'N', 'goods-gb-lgv', 'GV81-declare', false],
+            'goods, restricted to standard' => [true, $restricted, $national, $hgv, 'N', 'goods-gb-upgrade', 'GV80A-declare', true],
+            'goods, restricted to lgv' => [true, $restricted, $international, $lgv, 'N', 'goods-gb-upgrade', 'GV80A-declare', true],
+            'goods, restricted, ni' => [true, $restricted, $restricted, $hgv, 'Y', 'goods-ni-restricted', 'GV81-NI-declare', false],
+            'goods, standard national, ni' => [true, $national, $national, $hgv, 'Y', 'goods-ni-standard', 'GV81-NI-declare', false],
+            'goods, standard international, lgv, ni' => [true, $international, $international, $lgv, 'Y', 'goods-ni-lgv', 'GV81-NI-declare', false],
+            'goods, restricted to standard, ni' => [true, $restricted, $international, $mixed, 'Y', 'goods-ni-upgrade', 'GV80A-NI-declare', true],
         ];
-        yield 'psv, restricted, not internal' => [
-            [
-                'isGoods' => false,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_RESTRICTED
-                ],
-                'isInternal' => false,
-            ],
-            [
-                'markup' => 'PSV430-translated [] [] []'
-            ]
-        ];
-        yield 'psv, standard national, not internal' => [
-            [
-                'isGoods' => false,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_NATIONAL
-                ],
-                'isInternal' => false,
-            ],
-            [
-                'markup' => 'PSV430-translated [] [] [PSV430-standard-translated]'
-            ]
-        ];
-        yield 'psv, standard international, not internal' => [
-            [
-                'isGoods' => false,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                ],
-                'isInternal' => false,
-            ],
-            [
-                'markup' => 'PSV430-translated [] [] [PSV430-standard-translated]'
-            ]
-        ];
-        yield 'psv, special restricted, internal' => [
-            [
-                'isGoods' => false,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_SPECIAL_RESTRICTED
-                ],
-                'isInternal' => true,
-                'licence' => [
-                    'organisation' => [
-                        'type' => [
-                            'id' => 'org_t_rc'
-                        ]
-                    ]
-                ],
-                'niFlag' => 'N'
-            ],
-            [
-                'markup' => 'PSV430-translated [PSV430-declare-translated] [signature-translated' .
-                    ' [undertakings-directors-signature-translated] [signature-address-gb-translated]] []'
-            ]
-        ];
-        yield 'psv, restricted, internal' => [
-            [
-                'isGoods' => false,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_RESTRICTED
-                ],
-                'isInternal' => true,
-                'licence' => [
-                    'organisation' => [
-                        'type' => [
-                            'id' => 'org_t_rc'
-                        ]
-                    ]
-                ],
-                'niFlag' => 'N'
-            ],
-            [
-                'markup' => 'PSV430-translated [PSV430-declare-translated] [signature-translated' .
-                    ' [undertakings-directors-signature-translated] [signature-address-gb-translated]] []'
-            ]
-        ];
-        yield 'psv, standard national, internal' => [
-            [
-                'isGoods' => false,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_NATIONAL
-                ],
-                'isInternal' => true,
-                'licence' => [
-                    'organisation' => [
-                        'type' => [
-                            'id' => 'org_t_rc'
-                        ]
-                    ]
-                ],
-                'niFlag' => 'N'
-            ],
-            [
-                'markup' => 'PSV430-translated [PSV430-declare-translated] [signature-translated' .
-                    ' [undertakings-directors-signature-translated] [signature-address-gb-translated]]' .
-                    ' [PSV430-standard-translated]'
-            ]
-        ];
-        yield 'psv, standard international, internal' => [
-            [
-                'isGoods' => false,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                ],
-                'isInternal' => true,
-                'licence' => [
-                    'organisation' => [
-                        'type' => [
-                            'id' => 'org_t_rc'
-                        ]
-                    ]
-                ],
-                'niFlag' => 'N'
-            ],
-            [
-                'markup' => 'PSV430-translated [PSV430-declare-translated] [signature-translated' .
-                    ' [undertakings-directors-signature-translated] [signature-address-gb-translated]]' .
-                    ' [PSV430-standard-translated]'
-            ]
-        ];
-        yield 'upgrade from restricted to standard national, not internal, not ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_NATIONAL
-                ],
-                'isInternal' => false,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_RESTRICTED
+
+        foreach ($cases as $name => [$isGoods, $current, $applied, $vehicleType, $niFlag, $variant, $declare, $signedAfter]) {
+            yield $name => [
+                [
+                    'isGoods' => $isGoods,
+                    'licenceType' => ['id' => $applied],
+                    'vehicleType' => ['id' => $vehicleType],
+                    'niFlag' => $niFlag,
+                    'licence' => [
+                        'licenceType' => ['id' => $current],
+                        'organisation' => ['type' => ['id' => Organisation::ORG_TYPE_REGISTERED_COMPANY]],
                     ],
                 ],
-                'niFlag' => 'N'
-            ],
-            [
-                'markup' => 'GV80A-translated [] []',
-            ]
-        ];
-        yield 'upgrade from restricted to standard international, not internal, not ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                ],
-                'isInternal' => false,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_RESTRICTED
-                    ],
-                ],
-                'niFlag' => 'N'
-            ],
-            [
-                'markup' => 'GV80A-translated [] []',
-            ]
-        ];
-        yield 'upgrade from restricted to standard national, not internal, ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_NATIONAL
-                ],
-                'isInternal' => false,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_RESTRICTED
-                    ],
-                ],
-                'niFlag' => 'Y'
-            ],
-            [
-                'markup' => 'GV80A-NI-translated [] []',
-            ]
-        ];
-        yield 'upgrade from restricted to standard international, not internal, ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                ],
-                'isInternal' => false,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_RESTRICTED
-                    ],
-                ],
-                'niFlag' => 'Y'
-            ],
-            [
-                'markup' => 'GV80A-NI-translated [] []',
-            ]
-        ];
-        yield 'upgrade from restricted to standard national, internal, not ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_NATIONAL
-                ],
-                'isInternal' => true,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_RESTRICTED
-                    ],
-                    'organisation' => [
-                        'type' => [
-                            'id' => 'org_t_rc'
-                        ]
-                    ]
-                ],
-                'niFlag' => 'N'
-            ],
-            [
-                'markup' => 'GV80A-translated [GV80A-declare-translated] [signature-translated' .
-                    ' [undertakings-directors-signature-translated] [signature-address-gb-translated]]',
-            ]
-        ];
-        yield 'upgrade from restricted to standard international, internal, not ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                ],
-                'isInternal' => true,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_RESTRICTED
-                    ],
-                    'organisation' => [
-                        'type' => [
-                            'id' => 'org_t_rc'
-                        ]
-                    ]
-                ],
-                'niFlag' => 'N'
-            ],
-            [
-                'markup' => 'GV80A-translated [GV80A-declare-translated] [signature-translated' .
-                    ' [undertakings-directors-signature-translated] [signature-address-gb-translated]]',
-            ]
-        ];
-        yield 'upgrade from restricted to standard national, internal, ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_NATIONAL
-                ],
-                'isInternal' => true,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_RESTRICTED
-                    ],
-                    'organisation' => [
-                        'type' => [
-                            'id' => 'org_t_rc'
-                        ]
-                    ]
-                ],
-                'niFlag' => 'Y'
-            ],
-            [
-                'markup' => 'GV80A-NI-translated [GV80A-NI-declare-translated] [signature-translated' .
-                    ' [undertakings-directors-signature-translated] [signature-address-ni-translated]]',
-            ]
-        ];
-        yield 'upgrade from restricted to standard international, internal, ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                ],
-                'isInternal' => true,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_RESTRICTED
-                    ],
-                    'organisation' => [
-                        'type' => [
-                            'id' => 'org_t_rc'
-                        ]
-                    ]
-                ],
-                'niFlag' => 'Y'
-            ],
-            [
-                'markup' => 'GV80A-NI-translated [GV80A-NI-declare-translated] [signature-translated' .
-                    ' [undertakings-directors-signature-translated] [signature-address-ni-translated]]',
-            ]
-        ];
-        yield 'goods, restricted, hgv, not internal, not ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_RESTRICTED
-                ],
-                'vehicleType' => [
-                    'id' => RefData::APP_VEHICLE_TYPE_HGV
-                ],
-                'isInternal' => false,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_RESTRICTED
-                    ]
-                ],
-                'niFlag' => 'N'
-            ],
-            [
-                'markup' => 'GV81-translated [] [] [GV81-auth-other-translated] []'
-            ]
-        ];
-        yield 'goods, standard national, hgv, not internal, not ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_NATIONAL
-                ],
-                'vehicleType' => [
-                    'id' => RefData::APP_VEHICLE_TYPE_HGV
-                ],
-                'isInternal' => false,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_STANDARD_NATIONAL
-                    ]
-                ],
-                'niFlag' => 'N'
-            ],
-            [
-                'markup' => 'GV81-translated [] [] [GV81-auth-other-translated] [GV81-standard-translated]'
-            ]
-        ];
-        yield 'goods, standard international, mixed, not internal, not ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                ],
-                'vehicleType' => [
-                    'id' => RefData::APP_VEHICLE_TYPE_MIXED
-                ],
-                'isInternal' => false,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                    ]
-                ],
-                'niFlag' => 'N'
-            ],
-            [
-                'markup' => 'GV81-translated [] [] [GV81-auth-other-translated] [GV81-standard-translated]'
-            ]
-        ];
-        yield 'goods, standard international, lgv, not internal, not ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                ],
-                'vehicleType' => [
-                    'id' => RefData::APP_VEHICLE_TYPE_LGV
-                ],
-                'isInternal' => false,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                    ]
-                ],
-                'niFlag' => 'N'
-            ],
-            [
-                'markup' => 'GV81-translated [] [] [GV81-auth-lgv-translated] [GV81-standard-translated]'
-            ]
-        ];
-        yield 'goods, restricted, hgv, internal, not ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_RESTRICTED
-                ],
-                'vehicleType' => [
-                    'id' => RefData::APP_VEHICLE_TYPE_HGV
-                ],
-                'isInternal' => true,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_RESTRICTED
-                    ],
-                    'organisation' => [
-                        'type' => [
-                            'id' => 'org_t_rc'
-                        ]
-                    ]
-                ],
-                'niFlag' => 'N'
-            ],
-            [
-                'markup' => 'GV81-translated [GV81-declare-translated] [signature-translated' .
-                    ' [undertakings-directors-signature-translated] [signature-address-gb-translated]]' .
-                    ' [GV81-auth-other-translated] []'
-            ]
-        ];
-        yield 'goods, standard national, hgv, internal, not ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_NATIONAL
-                ],
-                'vehicleType' => [
-                    'id' => RefData::APP_VEHICLE_TYPE_HGV
-                ],
-                'isInternal' => true,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_STANDARD_NATIONAL
-                    ],
-                    'organisation' => [
-                        'type' => [
-                            'id' => 'org_t_rc'
-                        ]
-                    ]
-                ],
-                'niFlag' => 'N'
-            ],
-            [
-                'markup' => 'GV81-translated [GV81-declare-translated] [signature-translated' .
-                    ' [undertakings-directors-signature-translated] [signature-address-gb-translated]]' .
-                    ' [GV81-auth-other-translated] [GV81-standard-translated]'
-            ]
-        ];
-        yield 'goods, standard international, mixed, internal, not ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                ],
-                'vehicleType' => [
-                    'id' => RefData::APP_VEHICLE_TYPE_MIXED
-                ],
-                'isInternal' => true,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                    ],
-                    'organisation' => [
-                        'type' => [
-                            'id' => 'org_t_rc'
-                        ]
-                    ]
-                ],
-                'niFlag' => 'N'
-            ],
-            [
-                'markup' => 'GV81-translated [GV81-declare-translated] [signature-translated' .
-                    ' [undertakings-directors-signature-translated] [signature-address-gb-translated]]' .
-                    ' [GV81-auth-other-translated] [GV81-standard-translated]'
-            ]
-        ];
-        yield 'goods, standard international, lgv, internal, not ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                ],
-                'vehicleType' => [
-                    'id' => RefData::APP_VEHICLE_TYPE_LGV
-                ],
-                'isInternal' => true,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                    ],
-                    'organisation' => [
-                        'type' => [
-                            'id' => 'org_t_rc'
-                        ]
-                    ]
-                ],
-                'niFlag' => 'N'
-            ],
-            [
-                'markup' => 'GV81-translated [GV81-declare-translated] [signature-translated' .
-                    ' [undertakings-directors-signature-translated] [signature-address-gb-translated]]' .
-                    ' [GV81-auth-lgv-translated] [GV81-standard-translated]'
-            ]
-        ];
-        yield 'goods, restricted, hgv, not internal, ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_RESTRICTED
-                ],
-                'vehicleType' => [
-                    'id' => RefData::APP_VEHICLE_TYPE_HGV
-                ],
-                'isInternal' => false,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_RESTRICTED
-                    ]
-                ],
-                'niFlag' => 'Y'
-            ],
-            [
-                'markup' => 'GV81-NI-translated [] [] [GV81-NI-auth-other-translated] []'
-            ]
-        ];
-        yield 'goods, standard national, hgv, not internal, ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_NATIONAL
-                ],
-                'vehicleType' => [
-                    'id' => RefData::APP_VEHICLE_TYPE_HGV
-                ],
-                'isInternal' => false,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_STANDARD_NATIONAL
-                    ]
-                ],
-                'niFlag' => 'Y'
-            ],
-            [
-                'markup' => 'GV81-NI-translated [] [] [GV81-NI-auth-other-translated] [GV81-NI-standard-translated]'
-            ]
-        ];
-        yield 'goods, standard international, mixed, not internal, ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                ],
-                'vehicleType' => [
-                    'id' => RefData::APP_VEHICLE_TYPE_MIXED
-                ],
-                'isInternal' => false,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                    ]
-                ],
-                'niFlag' => 'Y'
-            ],
-            [
-                'markup' => 'GV81-NI-translated [] [] [GV81-NI-auth-other-translated] [GV81-NI-standard-translated]'
-            ]
-        ];
-        yield 'goods, standard international, lgv, not internal, ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                ],
-                'vehicleType' => [
-                    'id' => RefData::APP_VEHICLE_TYPE_LGV
-                ],
-                'isInternal' => false,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                    ]
-                ],
-                'niFlag' => 'Y'
-            ],
-            [
-                'markup' => 'GV81-NI-translated [] [] [GV81-auth-lgv-translated] [GV81-NI-standard-translated]'
-            ]
-        ];
-        yield 'goods, restricted, hgv, internal, ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_RESTRICTED
-                ],
-                'vehicleType' => [
-                    'id' => RefData::APP_VEHICLE_TYPE_HGV
-                ],
-                'isInternal' => true,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_RESTRICTED
-                    ],
-                    'organisation' => [
-                        'type' => [
-                            'id' => 'org_t_rc'
-                        ]
-                    ]
-                ],
-                'niFlag' => 'Y'
-            ],
-            [
-                'markup' => 'GV81-NI-translated [GV81-NI-declare-translated] [signature-translated' .
-                    ' [undertakings-directors-signature-translated] [signature-address-ni-translated]]' .
-                    ' [GV81-NI-auth-other-translated] []'
-            ]
-        ];
-        yield 'goods, standard national, hgv, internal, ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_NATIONAL
-                ],
-                'vehicleType' => [
-                    'id' => RefData::APP_VEHICLE_TYPE_HGV
-                ],
-                'isInternal' => true,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_STANDARD_NATIONAL
-                    ],
-                    'organisation' => [
-                        'type' => [
-                            'id' => 'org_t_rc'
-                        ]
-                    ]
-                ],
-                'niFlag' => 'Y'
-            ],
-            [
-                'markup' => 'GV81-NI-translated [GV81-NI-declare-translated] [signature-translated' .
-                    ' [undertakings-directors-signature-translated] [signature-address-ni-translated]]' .
-                    ' [GV81-NI-auth-other-translated] [GV81-NI-standard-translated]'
-            ]
-        ];
-        yield 'goods, standard international, mixed, internal, ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                ],
-                'vehicleType' => [
-                    'id' => RefData::APP_VEHICLE_TYPE_MIXED
-                ],
-                'isInternal' => true,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                    ],
-                    'organisation' => [
-                        'type' => [
-                            'id' => 'org_t_rc'
-                        ]
-                    ]
-                ],
-                'niFlag' => 'Y'
-            ],
-            [
-                'markup' => 'GV81-NI-translated [GV81-NI-declare-translated] [signature-translated' .
-                    ' [undertakings-directors-signature-translated] [signature-address-ni-translated]]' .
-                    ' [GV81-NI-auth-other-translated] [GV81-NI-standard-translated]'
-            ]
-        ];
-        yield 'goods, standard international, lgv, internal, ni' => [
-            [
-                'isGoods' => true,
-                'licenceType' => [
-                    'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                ],
-                'vehicleType' => [
-                    'id' => RefData::APP_VEHICLE_TYPE_LGV
-                ],
-                'isInternal' => true,
-                'licence' => [
-                    'licenceType' => [
-                        'id' => Licence::LICENCE_TYPE_STANDARD_INTERNATIONAL
-                    ],
-                    'organisation' => [
-                        'type' => [
-                            'id' => 'org_t_rc'
-                        ]
-                    ]
-                ],
-                'niFlag' => 'Y'
-            ],
-            [
-                'markup' => 'GV81-NI-translated [GV81-NI-declare-translated] [signature-translated' .
-                    ' [undertakings-directors-signature-translated] [signature-address-ni-translated]]' .
-                    ' [GV81-auth-lgv-translated] [GV81-NI-standard-translated]'
-            ]
-        ];
+                'markup-variation-declaration-' . $variant,
+                $declare,
+                $signedAfter,
+            ];
+        }
     }
 }
