@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Dvsa\OlcsTest\Api\Domain\CommandHandler;
 
+use Dvsa\Olcs\Api\Domain\Command\Result;
 use Dvsa\Olcs\Api\Domain\CommandHandler\CommandHandlerInterface;
 use Dvsa\Olcs\Api\Domain\Exception\DisabledHandlerException;
 use Dvsa\Olcs\Api\Domain\Repository\TransactionManagerInterface;
@@ -92,6 +93,77 @@ final class TransactioningCommandHandlerTest extends MockeryTestCase
         $this->repo->shouldReceive('commit')->never();
 
         $this->sut->handleCommand($command);
+    }
+
+    public function testAfterCommitRunsOnceTheOutermostTransactionHasCommitted(): void
+    {
+        $command = m::mock(CommandInterface::class);
+        $wrapped = $this->handlerWithAfterCommit();
+
+        $this->repo->expects('beginTransaction')->withNoArgs()->andReturnNull();
+        $this->repo->expects('commit')->withNoArgs()->andReturnNull();
+        $this->repo->expects('isTransactionActive')->withNoArgs()->andReturnFalse();
+
+        $this->assertSame(['handled', 'after commit'], (new TransactioningCommandHandler($wrapped, $this->repo))->handleCommand($command)->getMessages());
+    }
+
+    public function testAfterCommitWaitsWhenAnotherHandlersTransactionIsStillOpen(): void
+    {
+        $command = m::mock(CommandInterface::class);
+        $wrapped = $this->handlerWithAfterCommit();
+
+        $this->repo->expects('beginTransaction')->withNoArgs()->andReturnNull();
+        $this->repo->expects('commit')->withNoArgs()->andReturnNull();
+        $this->repo->expects('isTransactionActive')->withNoArgs()->andReturnTrue();
+
+        $this->assertSame(['handled'], (new TransactioningCommandHandler($wrapped, $this->repo))->handleCommand($command)->getMessages());
+    }
+
+    public function testAfterCommitDoesNotRunWhenTheCommitFails(): void
+    {
+        $command = m::mock(CommandInterface::class);
+        $wrapped = $this->handlerWithAfterCommit();
+
+        $this->repo->expects('beginTransaction')->withNoArgs()->andReturnNull();
+        $this->repo->expects('commit')->withNoArgs()->andThrow(new \Exception('commit failed'));
+        $this->repo->expects('rollback')->withNoArgs()->andReturnNull();
+        $this->repo->shouldReceive('isTransactionActive')->never();
+
+        try {
+            (new TransactioningCommandHandler($wrapped, $this->repo))->handleCommand($command);
+            $this->fail('The commit failure was not rethrown');
+        } catch (\Exception $e) {
+            $this->assertSame('commit failed', $e->getMessage());
+        }
+
+        $this->assertSame(['handled'], $wrapped->result->getMessages());
+    }
+
+    private function handlerWithAfterCommit(): CommandHandlerInterface
+    {
+        return new class implements CommandHandlerInterface {
+            public Result $result;
+
+            #[\Override]
+            public function handleCommand(CommandInterface $command)
+            {
+                $this->result = new Result();
+                $this->result->addMessage('handled');
+
+                return $this->result;
+            }
+
+            public function afterCommit(): void
+            {
+                $this->result->addMessage('after commit');
+            }
+
+            #[\Override]
+            public function checkEnabled(): bool
+            {
+                return true;
+            }
+        };
     }
 
     public function testCheckEnabled(): void

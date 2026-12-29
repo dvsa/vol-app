@@ -36,4 +36,10 @@ final readonly class TransactionManager implements TransactionManagerInterface
     {
         $this->em->rollback();
     }
+
+    #[\Override]
+    public function isTransactionActive(): bool
+    {
+        return $this->em->getConnection()->isTransactionActive();
+    }
 }

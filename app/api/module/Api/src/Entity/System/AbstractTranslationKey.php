@@ -100,6 +100,14 @@ abstract class AbstractTranslationKey implements BundleSerializableInterface, Js
     protected $translationKeyTexts;
 
     /**
+     * Format
+     *
+     * @var string
+     */
+    #[ORM\Column(type: 'string', name: 'format', length: 16, nullable: false, options: ['default' => 'text'])]
+    protected $format = 'text';
+
+    /**
      * Initialise the collections
      */
     public function __construct()
@@ -321,6 +329,30 @@ abstract class AbstractTranslationKey implements BundleSerializableInterface, Js
         }
 
         return $this;
+    }
+
+    /**
+     * Set the format
+     *
+     * @param string $format new value being set
+     *
+     * @return static
+     */
+    public function setFormat($format)
+    {
+        $this->format = $format;
+
+        return $this;
+    }
+
+    /**
+     * Get the format
+     *
+     * @return string
+     */
+    public function getFormat()
+    {
+        return $this->format;
     }
 
     /**

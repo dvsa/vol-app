@@ -5,7 +5,7 @@
  * Follows OLCS component pattern for modal compatibility
  */
 
-/* global EditorJS, Header, List, Paragraph, Underline */
+/* global EditorJS, Header, List, Paragraph, Underline, EditorJsGovukFrontend */
 OLCS.editorjs = (function (document, $, undefined) {
   "use strict";
 
@@ -18,6 +18,10 @@ OLCS.editorjs = (function (document, $, undefined) {
 
   // Each editor's holder, so closing a modal only cleans up the editors that were in it.
   var holders = {};
+
+  // How each editor is read. A GOV.UK editor must be read through its library: the API
+  // stores the HTML and version the library adds, and rejects a save without them.
+  var readers = {};
 
   /**
    * Note a problem in the console, where the application's logger is loaded.
@@ -72,14 +76,13 @@ OLCS.editorjs = (function (document, $, undefined) {
    * the last content that could be read with the word "undefined". So the input is left
    * alone, and the page is told instead.
    *
-   * @param {object}           editor      the EditorJS instance
+   * @param {function(): Promise<object>} read reads the editor
    * @param {HTMLInputElement} hiddenInput its hidden input
    * @param {function(object)} keep        given the content, when there is some
    * @returns {Promise<boolean>} whether the editor could be read; never rejects
    */
-  function readEditor(editor, hiddenInput, keep) {
-    return editor
-      .save()
+  function readEditor(read, hiddenInput, keep) {
+    return read()
       .then(function (outputData) {
         if (!outputData || !Array.isArray(outputData.blocks)) {
           throw new Error("nothing came back");
@@ -130,7 +133,7 @@ OLCS.editorjs = (function (document, $, undefined) {
           return null;
         }
 
-        return readEditor(editor, hiddenInput, function (outputData) {
+        return readEditor(readers[name], hiddenInput, function (outputData) {
           // Only write on a real change. Callers flush speculatively — before a
           // click that may not be a save at all — and letter-edit.js watches this
           // input to decide whether there are unsaved edits. A needless write marks
@@ -159,8 +162,10 @@ OLCS.editorjs = (function (document, $, undefined) {
    * @param {string} editorId - The ID of the editor container
    * @param {string} inputName - The name of the form input
    * @param {string} initialValue - Initial value (JSON string from API)
+   * @param {string} placeholder - Shown in an empty editor
+   * @param {boolean} govuk - Use the GOV.UK component tools instead of the EditorJS ones
    */
-  function initializeEditorJs(editorId, inputName, initialValue) {
+  function initializeEditorJs(editorId, inputName, initialValue, placeholder, govuk) {
     // Check if EditorJS is available
     if (typeof EditorJS === "undefined") {
       log("EditorJS library not available");
@@ -176,13 +181,27 @@ OLCS.editorjs = (function (document, $, undefined) {
       return;
     }
 
+    if (govuk && typeof EditorJsGovukFrontend === "undefined") {
+      log("GOV.UK EditorJS library not available");
+      return;
+    }
+
     // Configure EditorJS tools
     var tools = {};
+
+    if (govuk) {
+      tools = EditorJsGovukFrontend.govukTools({
+        components: ["heading", "paragraph", "list"],
+        paragraph: { placeholder: placeholder },
+      });
+      delete tools.govukTag;
+      delete tools.govukVisuallyHidden;
+    }
 
     // Add Header tool if available.
     // VOL-7305: inlineToolbar enables Bold / Italic / Link from EditorJS core so
     // admins can format chrome headings the same way as paragraphs.
-    if (typeof Header !== "undefined") {
+    if (!govuk && typeof Header !== "undefined") {
       tools.header = {
         class: Header,
         inlineToolbar: true,
@@ -195,7 +214,7 @@ OLCS.editorjs = (function (document, $, undefined) {
     }
 
     // Add List tool if available
-    if (typeof List !== "undefined") {
+    if (!govuk && typeof List !== "undefined") {
       tools.list = {
         class: List,
         inlineToolbar: true,
@@ -206,7 +225,7 @@ OLCS.editorjs = (function (document, $, undefined) {
     }
 
     // Add Paragraph tool if available (should be default)
-    if (typeof Paragraph !== "undefined") {
+    if (!govuk && typeof Paragraph !== "undefined") {
       tools.paragraph = {
         class: Paragraph,
         inlineToolbar: true,
@@ -214,7 +233,7 @@ OLCS.editorjs = (function (document, $, undefined) {
     }
 
     // Add Underline tool if available
-    if (typeof Underline !== "undefined") {
+    if (!govuk && typeof Underline !== "undefined") {
       tools.underline = Underline;
     }
 
@@ -233,8 +252,16 @@ OLCS.editorjs = (function (document, $, undefined) {
       }
     }
 
+    if (govuk) {
+      initialData = EditorJsGovukFrontend.migrate(initialData);
+    }
+
     var writeToInput = function (outputData) {
       hiddenInput.value = JSON.stringify(outputData);
+    };
+
+    var read = function () {
+      return govuk ? EditorJsGovukFrontend.saveWithHtml(editor) : editor.save();
     };
 
     try {
@@ -242,12 +269,12 @@ OLCS.editorjs = (function (document, $, undefined) {
       var editor = new EditorJS({
         holder: editorId,
         tools: tools,
-        placeholder: "Enter your submission comment...",
+        placeholder: placeholder,
         autofocus: false,
         data: initialData,
         onChange: function () {
           // Save editor content to hidden input on change
-          readEditor(editor, hiddenInput, writeToInput);
+          readEditor(read, hiddenInput, writeToInput);
         },
       });
 
@@ -255,7 +282,7 @@ OLCS.editorjs = (function (document, $, undefined) {
       editor.isReady
         .then(function () {
           // Save initial state to hidden input
-          readEditor(editor, hiddenInput, writeToInput);
+          readEditor(read, hiddenInput, writeToInput);
 
           // Enable spellcheck on all contenteditable elements
           var editableElements = editorContainer.querySelectorAll("[contenteditable=true]");
@@ -299,6 +326,7 @@ OLCS.editorjs = (function (document, $, undefined) {
 
       // Store editor instance for cleanup, and its input so it can be flushed on demand
       editorInstances[inputName] = editor;
+      readers[inputName] = read;
       hiddenInputs[inputName] = hiddenInput;
       holders[inputName] = editorContainer;
     } catch (error) {
@@ -377,6 +405,8 @@ OLCS.editorjs = (function (document, $, undefined) {
           var editorId = editor.attr("id");
           var hiddenInput = container.find("input[type='hidden']");
           var initialValue = hiddenInput.val() || "";
+          var placeholder = container.data("placeholder") || "Enter your submission comment...";
+          var govuk = container.data("tools") === "govuk";
 
           // Skip if already initialized (prevent duplicate editors)
           if (container.data("editorjs-initialized")) {
@@ -384,7 +414,7 @@ OLCS.editorjs = (function (document, $, undefined) {
           }
 
           container.data("editorjs-initialized", true);
-          initializeEditorJs(editorId, elementName, initialValue);
+          initializeEditorJs(editorId, elementName, initialValue, placeholder, govuk);
         }
       });
     }
@@ -422,6 +452,7 @@ OLCS.editorjs = (function (document, $, undefined) {
 
         delete editorInstances[name + "_observer"];
         delete editorInstances[name];
+        delete readers[name];
         delete hiddenInputs[name];
         delete holders[name];
       });

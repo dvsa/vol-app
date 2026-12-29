@@ -101,6 +101,11 @@ OLCS.modal = (function(document, $, undefined) {
     $(wrapper).scrollTop(0);
 
     $(document).keyup(function(e) {
+      // Escape inside an EditorJS editor closes one of its menus; closing the modal too would discard the edit
+      if ($(e.target).closest('.editorjs-container').length) {
+        return;
+      }
+
       if (e.keyCode === 27 && exports.isVisible()) {
         e.preventDefault();
         exports.hide();

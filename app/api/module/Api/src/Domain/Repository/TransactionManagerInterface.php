@@ -12,4 +12,6 @@ interface TransactionManagerInterface
     public function commit();
 
     public function rollback();
+
+    public function isTransactionActive(): bool;
 }

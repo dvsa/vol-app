@@ -38,7 +38,6 @@ class TransactioningCommandHandler implements CommandHandlerInterface
             $this->repo->beginTransaction();
             $result = $this->wrapped->handleCommand($command);
             $this->repo->commit();
-            return $result;
         } catch (\Throwable $e) {
             if (method_exists($this->wrapped, 'rollbackCommand')) {
                 // wrapped command rollback
@@ -47,6 +46,14 @@ class TransactioningCommandHandler implements CommandHandlerInterface
             $this->repo->rollback();
             throw $e;
         }
+
+        // Outside the try: the work is committed, so a failure here must not roll back.
+        // Still active means this handler ran inside another one's transaction, which has yet to commit.
+        if (method_exists($this->wrapped, 'afterCommit') && !$this->repo->isTransactionActive()) {
+            $this->wrapped->afterCommit();
+        }
+
+        return $result;
     }
 
     /**

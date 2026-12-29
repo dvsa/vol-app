@@ -15,8 +15,11 @@ use Setono\EditorJS\BlockRenderer\ParagraphBlockRenderer;
  */
 class ConverterService
 {
+    private const string GOVUK_SANITIZE_SCHEMA = __DIR__ . '/../../../config/editorjs/govuk-sanitize-schema.json';
+
     private readonly Parser $parser;
     private readonly Renderer $renderer;
+    private ?GovukHtmlPurifier $govukPurifier = null;
 
     public function __construct()
     {
@@ -51,6 +54,16 @@ class ConverterService
         }
     }
 
+
+    public function purifyGovukHtml(string $html): string
+    {
+        $this->govukPurifier ??= GovukHtmlPurifier::fromSchemaFile(
+            $this->buildPurifierConfig(),
+            self::GOVUK_SANITIZE_SCHEMA
+        );
+
+        return $this->govukPurifier->purify($html);
+    }
 
     /**
      * Clean HTML output after conversion

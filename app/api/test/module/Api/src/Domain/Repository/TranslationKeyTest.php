@@ -30,6 +30,8 @@ final class TranslationKeyTest extends RepositoryTestCase
 
         $query = m::mock(GetList::class);
         $query->shouldReceive('getTranslationSearch')->withNoArgs()->twice()->andReturn('searchText');
+        $query->expects('getFormat')->withNoArgs()->andReturnNull();
+        $query->expects('getMarkupOnly')->withNoArgs()->andReturnFalse();
 
         $this->sut->applyListFilters($qb, $query);
 
@@ -54,6 +56,8 @@ final class TranslationKeyTest extends RepositoryTestCase
 
         if ($stubSearch) {
             $query->expects('getTranslationSearch')->withNoArgs()->andReturnNull();
+            $query->expects('getFormat')->withNoArgs()->andReturnNull();
+            $query->expects('getMarkupOnly')->withNoArgs()->andReturnFalse();
         }
 
         $this->assertNull($this->sut->applyListFilters($qb, $query));
@@ -65,5 +69,29 @@ final class TranslationKeyTest extends RepositoryTestCase
     {
         yield 'an empty search' => [GetList::class, true];
         yield 'another query type' => [QueryInterface::class, false];
+    }
+
+    public function testFormatAndMarkupFiltersConstrainSearchResults(): void
+    {
+        $qb = $this->createRealQb();
+        $query = m::mock(GetList::class);
+        $query->shouldReceive('getTranslationSearch')->withNoArgs()->andReturn('declaration')->twice();
+        $query->shouldReceive('getFormat')->withNoArgs()->andReturn('editorjs')->twice();
+        $query->expects('getMarkupOnly')->withNoArgs()->andReturn(true);
+
+        $this->sut->applyListFilters($qb, $query);
+
+        // The search ORs sit in their own brackets so the format and markup filters still apply to every match
+        $this->assertSame(
+            self::SELECT . ' LEFT JOIN m.translationKeyTexts tkt'
+            . ' WHERE m.format = :format AND m.translationKey LIKE :markupPrefix'
+            . ' AND (m.id LIKE :translationSearch'
+            . ' OR m.description LIKE :translationSearch'
+            . ' OR m.translationKey LIKE :translationSearch'
+            . ' OR tkt.translatedText LIKE :translationSearch)',
+            $qb->getDQL(),
+        );
+        $this->assertSame('editorjs', $qb->getParameter('format')->getValue());
+        $this->assertSame('markup-%', $qb->getParameter('markupPrefix')->getValue());
     }
 }
