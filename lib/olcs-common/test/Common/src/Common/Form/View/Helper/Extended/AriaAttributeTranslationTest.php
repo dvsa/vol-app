@@ -25,7 +25,7 @@ use Laminas\Form\View\Helper\FormMonth;
 use Laminas\Form\View\Helper\FormMonthSelect;
 use Laminas\Form\View\Helper\FormMultiCheckbox;
 use Laminas\Form\View\Helper\FormNumber;
-use Laminas\Form\View\Helper\FormPassword;
+use Common\Form\View\Helper\FormPassword;
 use Common\Form\View\Helper\FormRadio;
 use Laminas\Form\View\Helper\FormRange;
 use Laminas\Form\View\Helper\FormReset;

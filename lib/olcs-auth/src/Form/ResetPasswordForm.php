@@ -8,16 +8,16 @@ use Laminas\Form\Annotation as Form;
 #[Form\Attributes(['method' => 'post'])]
 class ResetPasswordForm
 {
-    #[Form\Options(['label' => 'auth.reset-password.new-password', 'short-label' => 'auth.reset-password.new-password', 'shouldEscapeMessages' => false])]
-    #[Form\Attributes(['id' => 'auth.reset-password.new-password'])]
+    #[Form\Options(['label' => 'auth.reset-password.new-password', 'short-label' => 'auth.reset-password.new-password', 'shouldEscapeMessages' => false, 'password-toggle-context' => 'new'])]
+    #[Form\Attributes(['id' => 'auth.reset-password.new-password', 'autocomplete' => 'new-password'])]
     #[Form\Filter('Laminas\Filter\StringTrim')]
     #[Form\Validator('Laminas\Validator\StringLength', options: ['min' => 12])]
     #[Form\Validator('Laminas\Validator\Regex', options: ['pattern' => '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{12,}$/', 'message' => 'auth.expired-password.failed.reason.New password does not meet the password policy requirements.'])]
     #[Form\Type('Password')]
     public $newPassword;
 
-    #[Form\Options(['label' => 'auth.reset-password.confirm-password', 'short-label' => 'auth.reset-password.confirm-password'])]
-    #[Form\Attributes(['id' => 'auth.reset-password.confirm-password'])]
+    #[Form\Options(['label' => 'auth.reset-password.confirm-password', 'short-label' => 'auth.reset-password.confirm-password', 'password-toggle-context' => 'reentered'])]
+    #[Form\Attributes(['id' => 'auth.reset-password.confirm-password', 'autocomplete' => 'new-password'])]
     #[Form\Filter('Laminas\Filter\StringTrim')]
     #[Form\Validator('Laminas\Validator\Identical', options: ['token' => 'newPassword'])]
     #[Form\Validator('Laminas\Validator\StringLength', options: ['min' => 12])]
