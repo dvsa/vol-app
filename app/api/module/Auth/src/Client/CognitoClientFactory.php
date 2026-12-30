@@ -23,6 +23,11 @@ class CognitoClientFactory implements FactoryInterface
     public const CONFIG_NBF_LEEWAY = 'nbfLeeway';
     public const CONFIG_HTTP = 'http';
 
+    // Only for a stand-in for Cognito, such as AWS Emulator
+    public const CONFIG_ENDPOINT = 'endpoint';
+    public const CONFIG_CREDENTIALS = 'credentials';
+    public const CONFIG_ISSUER = 'issuer';
+
     /**
      * PSR-6 pool backing the JSON Web Key Set cache.
      *
@@ -55,7 +60,8 @@ class CognitoClientFactory implements FactoryInterface
         $awsClient = new CognitoIdentityProviderClient([
             'version' => '2016-04-18',
             'region' => $config[static::CONFIG_REGION],
-            'http' => $config[static::CONFIG_HTTP]
+            'http' => $config[static::CONFIG_HTTP],
+            ...array_intersect_key($config, array_flip([static::CONFIG_ENDPOINT, static::CONFIG_CREDENTIALS])),
         ]);
 
         // Account for clock skew - https://self-issued.info/docs/draft-ietf-oauth-json-web-token.html#nbfDe
@@ -71,6 +77,7 @@ class CognitoClientFactory implements FactoryInterface
 
         $httpClient = new HttpClient($config[static::CONFIG_HTTP]);
         $instance->setHttpClient($httpClient);
+        $instance->setIssuer($config[static::CONFIG_ISSUER] ?? null);
 
         return $instance;
     }

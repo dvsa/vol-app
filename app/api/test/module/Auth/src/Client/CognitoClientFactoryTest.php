@@ -77,6 +77,64 @@ final class CognitoClientFactoryTest extends MockeryTestCase
     }
 
     #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
+    #[\PHPUnit\Framework\Attributes\DataProvider('issuerProvider')]
+    #[\PHPUnit\Framework\Attributes\Test]
+    public function invokeUsesTheEndpointAndIssuerWhenConfigured(array $config, string $expectedIssuer): void
+    {
+        // Setup
+        $this->setUpSut();
+        $this->configService([...static::CONFIG_WITH_WITH_VALID_SETTINGS, ...$config]);
+
+        // Execute
+        $result = $this->sut->__invoke($this->serviceManager(), null);
+
+        // Assert
+        $this->assertSame($expectedIssuer, $result->getIssuer());
+    }
+
+    /**
+     * Unless an issuer is configured, it is the endpoint the client calls followed by the pool id.
+     */
+    public static function issuerProvider(): \Iterator
+    {
+        yield 'Neither, as deployed' => [
+            [],
+            'https://cognito-idp.region.amazonaws.com/pool_id',
+        ];
+        yield 'Endpoint' => [
+            [CognitoClientFactory::CONFIG_ENDPOINT => 'https://127.0.0.1:9297'],
+            'https://127.0.0.1:9297/pool_id',
+        ];
+        yield 'Endpoint and issuer' => [
+            [
+                CognitoClientFactory::CONFIG_ENDPOINT => 'https://127.0.0.1:9297',
+                CognitoClientFactory::CONFIG_ISSUER => 'https://issuer.example.org/pool_id',
+            ],
+            'https://issuer.example.org/pool_id',
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
+    #[\PHPUnit\Framework\Attributes\Test]
+    public function invokeGivesTheAwsClientTheConfiguredCredentials(): void
+    {
+        // Setup
+        $this->setUpSut();
+        $this->configService([
+            ...static::CONFIG_WITH_WITH_VALID_SETTINGS,
+            CognitoClientFactory::CONFIG_CREDENTIALS => ['key' => 'local key', 'secret' => 'local secret'],
+        ]);
+
+        // Execute
+        $result = $this->sut->__invoke($this->serviceManager(), null);
+
+        // Assert
+        $awsClient = (new \ReflectionProperty(Client::class, 'cognitoClient'))->getValue($result);
+        $credentials = $awsClient->getCredentials()->wait();
+        $this->assertSame(['local key', 'local secret'], [$credentials->getAccessKeyId(), $credentials->getSecretKey()]);
+    }
+
+    #[\PHPUnit\Framework\Attributes\Depends('invokeIsCallable')]
     #[\PHPUnit\Framework\Attributes\Test]
     public function invokeThrowsExceptionWhenConfigCognitoNamespaceNotDefined(): void
     {

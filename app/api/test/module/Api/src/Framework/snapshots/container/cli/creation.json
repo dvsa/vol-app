@@ -61,13 +61,6 @@
     "DocumentNamingService": "Dvsa\\Olcs\\Api\\Service\\Document\\NamingService",
     "DomainValidatorManager": "Dvsa\\Olcs\\Api\\Domain\\ValidatorManager",
     "Dvsa\\Authentication\\Cognito\\Client": "Dvsa\\Authentication\\Cognito\\Client",
-    "Dvsa\\Authentication\\Ldap\\Client": {
-      "error": "Laminas\\ServiceManager\\Exception\\ServiceNotCreatedException: Service with name \"Dvsa\\Authentication\\Ldap\\Client\" could not be created. Reason: The option \"host\" with value null is expected to be of type \"string\", but is of type \"null\".",
-      "warnings": [
-        "Undefined array key \"ldap\" in {app}/module/Auth/src/Client/LdapClientFactory.php",
-        "Trying to access array offset on null in {app}/module/Auth/src/Client/LdapClientFactory.php"
-      ]
-    },
     "Dvsa\\Contracts\\Auth\\OAuthClientInterface": "Dvsa\\Authentication\\Cognito\\Client",
     "Dvsa\\Olcs\\Address\\Service\\Address": "Dvsa\\Olcs\\Address\\Service\\Address",
     "Dvsa\\Olcs\\Api\\Domain\\Logger\\EntityAccessLogger": "Dvsa\\Olcs\\Api\\Domain\\Logger\\EntityAccessLogger",
@@ -221,13 +214,6 @@
     "Dvsa\\Olcs\\Api\\Service\\Submission\\SubmissionGenerator": "Dvsa\\Olcs\\Api\\Service\\Submission\\SubmissionGenerator",
     "Dvsa\\Olcs\\Api\\Service\\Toggle\\ToggleService": "Dvsa\\OlcsTest\\Api\\Framework\\Support\\FixedToggleService",
     "Dvsa\\Olcs\\Auth\\Adapter\\CognitoAdapter": "Dvsa\\Olcs\\Auth\\Adapter\\CognitoAdapter",
-    "Dvsa\\Olcs\\Auth\\Adapter\\LdapAdapter": {
-      "error": "Laminas\\ServiceManager\\Exception\\ServiceNotCreatedException: Service with name \"Dvsa\\Authentication\\Ldap\\Client\" could not be created. Reason: The option \"host\" with value null is expected to be of type \"string\", but is of type \"null\".",
-      "warnings": [
-        "Undefined array key \"ldap\" in {app}/module/Auth/src/Client/LdapClientFactory.php",
-        "Trying to access array offset on null in {app}/module/Auth/src/Client/LdapClientFactory.php"
-      ]
-    },
     "Dvsa\\Olcs\\Auth\\Service\\AuthenticationServiceInterface": "Dvsa\\Olcs\\Auth\\Service\\AuthenticationService",
     "Dvsa\\Olcs\\Auth\\Service\\PasswordService": "Dvsa\\Olcs\\Auth\\Service\\PasswordService",
     "Dvsa\\Olcs\\Cli\\Request\\CliRequest": "Dvsa\\Olcs\\Cli\\Request\\CliRequest",

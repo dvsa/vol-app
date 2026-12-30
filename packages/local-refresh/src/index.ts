@@ -25,7 +25,7 @@ const actionOrder = [
   "DevelopmentSettings",
   "FlushRedis",
   "ResetDatabase",
-  "ResetLdap",
+  "ResetCognito",
   "UpdateDtoSnapshots",
   "UpdateFormSnapshots",
 ];

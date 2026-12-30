@@ -177,18 +177,6 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
-  openldap:
-    image: bitnamilegacy/openldap:2.6
-    ports:
-      - "1389:1389"
-    environment:
-      - LDAP_ADMIN_USERNAME=admin
-      - LDAP_ADMIN_PASSWORD=admin
-      - LDAP_ROOT=dc=vol,dc=dvsa
-      - LDAP_ADMIN_DN=cn=admin,dc=vol,dc=dvsa
-    volumes:
-      - "openldap-data:/bitnami/openldap"
-
   mailpit:
     image: axllent/mailpit:v1.33.1
     container_name: mailpit
@@ -255,8 +243,31 @@ services:
       # Not a bind mount: the emulator (uid 1000) can't write to one owned by another uid.
       - aws-emulator:/home/emulator/.aws/emulator
 
+  # Creates the Cognito user pool that local sign-in uses, then exits. `restart: true` runs it again
+  # when Compose restarts the emulator, which empties it.
+  cognito-setup:
+    build:
+      context: infra/docker/cli
+      target: development
+    # The emulator's certificate is only valid for 127.0.0.1.
+    network_mode: service:aws-emulator
+    # Only root can read the keys that the emulator (uid 1000) writes.
+    user: root
+    entrypoint: ["php", "/setup/setup-cognito.php"]
+    volumes:
+      - ./app/api:/var/www/html
+      - ./tools/aws-emulator:/setup:ro
+      - aws-emulator:/emulator:ro
+    depends_on:
+      aws-emulator:
+        condition: service_healthy
+        restart: true
+      db:
+        condition: service_started
+      redis:
+        condition: service_started
+
 volumes:
   aws-emulator:
   db-data:
-  openldap-data:
   printpit-pdfs:
