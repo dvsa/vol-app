@@ -522,6 +522,12 @@ final class LicenceTest extends RepositoryTestCase
             $dql,
         );
         $this->assertSame(GracePeriodEntity::TYPE_TM, $qb->getParameter('tmGraceType')->getValue());
+
+        // Finance and stable establishment grace periods must not stop the letter issuing
+        $boundValues = array_map(static fn($param) => $param->getValue(), $qb->getParameters()->toArray());
+        $this->assertNotContains(GracePeriodEntity::TYPE_FINANCE, $boundValues);
+        $this->assertNotContains(GracePeriodEntity::TYPE_STABLE_ESTABLISHMENT, $boundValues);
+
         $this->assertStringContainsString(
             '(m.id NOT IN(SELECT IDENTITY(tml2.licence) FROM ' . TMLicenceEntity::class . ' tml2'
             . ' WHERE (tml2.deletedDate >= :tomorrow OR tml2.deletedDate IS NULL)'

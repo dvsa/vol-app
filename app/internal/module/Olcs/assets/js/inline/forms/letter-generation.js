@@ -223,7 +223,7 @@ OLCS.ready(function () {
     $.ajax({
       url: generateUrl,
       type: "POST",
-      data: $form.serialize(),
+      data: OLCS.formHelper.serialize($form),
       dataType: "json",
       success: function (response) {
         if (response.success) {

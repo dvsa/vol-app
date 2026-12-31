@@ -18,6 +18,7 @@ class GracePeriod extends AbstractGracePeriod
     public const string TYPE_CATEGORY = 'grace_period_type';
     public const string TYPE_FINANCE = 'gpt_finance';
     public const string TYPE_TM = 'gpt_tm';
+    public const string TYPE_STABLE_ESTABLISHMENT = 'gpt_stable_establishment';
 
     protected $isActive = false;
 
